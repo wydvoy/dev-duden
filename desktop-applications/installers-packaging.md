@@ -266,7 +266,7 @@
 **Related:** compression, NSIS, Inno Setup
 
 ### portal (Flatpak portal)
-**Meaning:** A hostmediated IPC service brokers granting sandboxed apps controlled access to files, cameras, and notifications.
+**Meaning:** A host-mediated IPC service brokers granting sandboxed apps controlled access to files, cameras, and notifications.
 **Usage:** "The file portal returns a FUSE path the sandbox can open."
 **Related:** Flatpak, sandbox, permission
 

@@ -33,5 +33,16 @@ Update the counts in this README whenever entries are added.
 | embedded-hardware/ | 411 | firmware/RTOS, buses and JTAG, MCUs, secure boot, industrial IoT |
 | mobile-development/ | 674 | Android, iOS, app analysis, stores, cross-platform |
 | databases-data/ | 353 | SQL, query plans, transactions, sharding, storage engines, caching |
+| compilers-toolchain/ | 784 | parsing, IR, codegen, linking, debug formats, runtimes, JIT, build systems |
+| programming-languages/ | 454 | memory models, concurrency, type systems, error handling, metaprogramming, FFI, idioms |
+| media-streaming/ | 622 | codecs, encoding, streaming protocols, DRM, WebRTC, delivery |
+| desktop-applications/ | 770 | Windows/cross-platform/macOS frameworks, installers, auto-update, OS integration, desktop security |
+| robotics/ | 586 | ROS, kinematics, SLAM, planning, control, sensors, autonomy safety |
+| blockchain-web3/ | 412 | consensus, smart contracts, L2, MEV, wallets, DeFi, token standards |
+| scientific-computing/ | 743 | HPC, numerical methods, simulation, linear algebra, schedulers, precision |
+| detection-response/ | 425 | SOC/SIEM, detection engineering, threat intel, hunting, IR, forensics, SOAR |
+| recompilation-porting/ | 429 | binary translation, decompilation-to-source, ABI/API mapping, graphics translation, porting strategy, asset conversion, equivalence testing |
+| game-engine-architecture/ | 400 | engine layers, ECS, rendering backends, job systems, allocators, asset pipelines, plugins, editor tooling |
+| console-development/ | 578 | devkits, platform SDKs, console OS, certification, platform graphics, store packaging, platform services, hardware budgets |
 
-Total: 6,592 entries.
+Total: 12,796 entries across 194 files in 23 categories.

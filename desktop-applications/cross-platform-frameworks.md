@@ -263,7 +263,7 @@
 ### GTK
 **Meaning:** The cross-platform widget toolkit underlying Linux desktop environments such as GNOME.
 **Usage:** "The GTK build needs libayatana-appindicator for the tray icon."
-**Related:** WebKitGTK, Linux, meaning desktop theme
+**Related:** WebKitGTK, Linux, desktop theme
 
 ### appindicator
 **Meaning:** The Linux status-notifier protocol/library providing system tray icons in modern desktops.
