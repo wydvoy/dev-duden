@@ -164,9 +164,9 @@
 **Related:** Illegal Instruction, Code Corruption, 0xD
 
 ### Bugcheck 0x1A
-**Meaning:** KERNEL_MODE_EXCEPTION_NOT_HANDLED; a general exception in kernel mode.
-**Usage:** Similar to 0x1e but with different parameter layout.
-**Related:** Exception Type, 0x1e, Different Layout
+**Meaning:** MEMORY_MANAGEMENT; the memory manager found corrupted or inconsistent memory structures.
+**Usage:** Read the first parameter to see which check failed, then suspect a driver that corrupts memory or faulty RAM.
+**Related:** Pool Corruption, Driver Verifier, PTE, 0x50
 
 ### Bugcheck 0x12
 **Meaning:** BAD_POOL_CALLER; a driver called ExAllocatePool with an incorrect pool type or tag.
@@ -237,13 +237,3 @@
 **Meaning:** PFN_LIST_CORRUPT; the page frame list has been corrupted.
 **Usage:** Often caused by driver writes to page frame database.
 **Related:** Page Frame, Database, Driver Write, 0x19E
-
-### Bugcheck 0x1A
-**Meaning:** KERNEL_MODE_EXCEPTION_NOT_HANDLED; an exception in kernel mode that was not handled.
-**Usage:** Similar to 0x1e with different parameter layout.
-**Related:** Exception Type, 0x1e, Different Layout, 0x1A
-
-### Bugcheck 0x1E
-**Meaning:** KMODE_EXCEPTION_NOT_HANDLED; a kernel-mode exception not handled.
-**Usage:** Often caused by dividing by zero or invalid function pointers in kernel mode.
-**Related:** Division By Zero, Function Pointer, 0x1E

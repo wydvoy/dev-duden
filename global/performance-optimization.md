@@ -339,15 +339,6 @@ Terms for measuring, hunting and fixing cost. Every claim here should be backed 
 **Meaning:** Limited by arithmetic and execution resources, not by memory or I/O. Adding parallelism or vectorizing helps only if the work really is compute-bound.
 **Related:** memory bandwidth, I/O bound, saturation
 
-### memory bandwidth (bandwidth-bound)
-**Meaning:** The ceiling on data movement to and from memory, sometimes the real limit even with idle CPU cores. Arithmetic-bound loops look different from bandwidth-bound ones.
-**Usage:** "Adding threads doesn't help; we're already at the memory bandwidth limit."
-**Related:** saturation, compute-bound, vectorization, cache locality
-
-### compute-bound (CPU-bound)
-**Meaning:** Limited by arithmetic and execution resources, not by memory or I/O. Adding parallelism or vectorizing helps only if the work really is compute-bound.
-**Related:** memory bandwidth, I/O bound, saturation
-
 ### I/O bound
 **Meaning:** Limited by waiting on disks, networks or other devices. More CPU is irrelevant; batching, pipelining and concurrency are the remedies.
 **Usage:** "It's I/O bound: adding cores won't touch the 400 milliseconds."

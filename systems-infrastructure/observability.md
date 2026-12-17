@@ -90,21 +90,6 @@
 **Usage:** "The Jaeger UI lets us jump from the trace ID to the exact span where latency increased."
 **Related:** distributed tracing, context, parent span, root span
 
-### SLO (Service Level Objective)
-**Meaning:** A quantified goal for the level of service a system provides, expressed as a percentage over a time window (e.g. 99.9 percent of requests serve in less than 200 ms).
-**Usage:** "The SLO is 99.9 percent success rate over a 30-day window; we track burn rate against the error budget."
-**Related:** error budget, SLA, reliability, target
-
-### Error Budget
-**Meaning:** The remaining allowance of unreliability (100 percent minus SLO) that a team can spend on new features without violating the SLA. When exhausted, deployment freezes.
-**Usage:** "We have used 80 percent of the error budget this sprint, so we pause non-essential releases."
-**Related:** SLO, reliability, deployment gate, burn rate
-
-### SLA (Service Level Agreement)
-**Meaning:** A customer-facing contract that defines the expected level of service, often with penalties if missed. SLOs internally drive SLA commitments.
-**Usage:** "The SLA promises 99.9 percent uptime per month; the SLO helps us stay within that commitment."
-**Related:** SLO, uptime, penalty, NOC, customer
-
 ### Incident Command
 **Meaning:** A structured role-based approach (Incident Commander, Incident Manager, Communications, etc.) for coordinating response during a production outage.
 **Usage:** "The incident commander opens a bridge assigns a triage lead and sets the update cadence every 15 minutes."
@@ -115,11 +100,6 @@
 **Usage:** "P1 means customer-facing outage; P2 means a major feature is degraded but workarounds exist."
 **Related:** incident, P1/P2/P3/P4, escalation, runbook
 
-### Mitigation vs Root Cause
-**Meaning:** Mitigation stops the immediate pain (workaround, rollback); root cause fixes the underlying bug so the symptom does not recur. Both are needed in a post-mortem.
-**Usage:** "We applied the cache warm-up as mitigation while the index rebuild fixed the root cause."
-**Related:** post-mortem, fix, workaround, recurrence
-
 ### Capacity Planning
 **Meaning:** Using historical metrics and growth trends to forecast future resource needs and avoid performance cliffs.
 **Usage:** "Capacity planning says we need two more nodes in Q3 based on the zero-point-five TB per month data growth rate."
@@ -129,11 +109,6 @@
 **Meaning:** The discipline of introducing controlled failures into a system to prove its resilience and uncover latent weaknesses.
 **Usage:** "The chaos engineer terminated a random pod during the game day to verify the replica set recovers."
 **Related:** game day, resilience, fault injection, resilience testing
-
-### Game Day
-**Meaning:** A scheduled, team-wide exercise that simulates real-world failure scenarios to validate incident response and system resilience.
-**Usage:** "The game day covered a zone outage a database master failover and the backup restore procedure."
-**Related:** chaos engineering, drill, resilience, scenario
 
 ### Disaster Recovery Drills
 **Meaning:** Planned exercises that test the organization's ability to recover services after a catastrophic event (region outage, data center loss).

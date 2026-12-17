@@ -133,11 +133,6 @@
 **Usage:** "Deploy DNSSEC and rate limiting to harden the DNS layer."
 **Related:** DNSSEC, DoH, DoT, amplification, mitigation
 
-### DNS over QUIC (DoQ)
-**Meaning:** Transport of DNS queries over QUIC protocol, providing encrypted and transport-efficient resolution.
-**Usage:** "The latest DNS client config enables DoQ: reduced latency and UDP transport."
-**Related:** QUIC, encrypted DNS, transport, DoH, DoT
-
 ### DNS-based Service Discovery
 **Meaning:** Using DNS records (particularly SRV) to locate services and endpoints dynamically.
 **Usage:** "The client queries SRV records to find the nearest XMPP server."

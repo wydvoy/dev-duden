@@ -92,20 +92,10 @@ Terms for technical debt, quality metrics and safe improvement.
 **Usage:** "The code review caught the off-by-one error; the author fixed it and we merged."
 **Related:** pair programming, quality, merge, gate
 
-### review checklist (review criteria, rubric)
-**Meaning:** A defined set of items to check during a code review, such as tests, documentation, complexity and style. A checklist makes reviews consistent and faster.
-**Usage:** "The review checklist requires: unit tests, no new CC > 30, and alignment with the design doc."
-**Related:** code review, criteria, quality, consistency
-
 ### pull request (PR, merge request)
 **Meaning:** A mechanism in version control to propose changes, initiate discussion and request review before merging into the default branch.
 **Usage:** "Open a PR against main; the pipeline will run and the team will review."
 **Related:** merge, branch, review, CI
-
-### merge conflict (conflict, three-way merge)
-**Meaning:** A situation where two changes modify the same lines and the tool cannot automatically reconcile them. Must be resolved manually before merge.
-**Usage:** "There's a merge conflict in the config file; both sides added different defaults."
-**Related:** version control, git, resolve, rebase
 
 ### semantic merge (intelligent merge)
 **Meaning:** A merge that understands code structure (AST) rather than just text, reducing false conflicts and preserving intent.

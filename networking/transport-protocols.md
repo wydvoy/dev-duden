@@ -167,14 +167,3 @@
 **Meaning:** TCP mechanism that retransmits only missing segments rather than the entire window, improving efficiency.
 **Usage:** "Selective retransmission (SACK) improves throughput: the receiver acknowledges non-contiguous blocks."
 **Related:** TCP, SACK, efficiency, recovery
-
-### Priority Flow Control (PFC)
-**Meaning:** Data Center Bridging extension that provides per-class flow control, pausing traffic for a specific class without affecting other classes.
-**Usage:** "PFC pauses lossless storage traffic: the CEE standard for data center bridging."
-**Related:** Data Center Bridging, priority, flow control, lossless
-
-### Enhanced Transmission Selection (ETS)
-**Meaning:** Data Center Bridging allocation of bandwidth to different traffic classes, providing guaranteed minimum rates.
-**Usage:** "ETS allocates 50% of bandwidth to storage traffic: the remaining is shared by other classes."
-**Related:** Data Center Bridging, bandwidth allocation, minimum rates, QoS
-(continues on next page)

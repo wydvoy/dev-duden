@@ -43,11 +43,6 @@
 **Usage:** "Volumetric fog rays sell the atmosphere; we sample the density buffer along the view ray."
 **Related:** Ray marching, density, scattering coefficient, height fog
 
-### shadow acne
-**Meaning:** Artifacts in shadow mapping where depth comparison fails near the light's geometry, producing "pimples" or leaking shadows.
-**Usage:** "Shadow acne on the geometry near the light bias; we increased the bias slightly."
-**Related:** shadow mapping, depth comparison, bias scale, slope scale
-
 ### peter-panning (shadow peter-panning)
 **Meaning:** Shadow acne artifact where shadows appear to detach from the casting object, as if the shadow is a few units behind.
 **Usage:** "Peter-panning occurs when the light depth bias is too low; we add a world-space bias."
