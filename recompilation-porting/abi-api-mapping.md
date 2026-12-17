@@ -167,11 +167,6 @@ Terms for the binary-interface and operating-system differences a port must brid
 **Usage:** "Mixed-endian systems are why the sound DMA needed its own swap flag."
 **Related:** endianness, byte swapping, device emulation, OS API shim
 
-### endian-aware parsers (byte-order-aware readers)
-**Meaning:** Parsers that read a declared byte order explicitly and convert fields as they go. They document the format's order in one place.
-**Usage:** "Endian-aware parsers read the header marker and branch once, cleanly."
-**Related:** endianness, byte swapping, asset format conversion, file format versioning
-
 ### network byte order (wire byte order)
 **Meaning:** The fixed big-endian convention used on the wire to keep protocols machine-independent. Host order is converted at exactly the socket boundary.
 **Usage:** "Network byte order conversion happens in the packet layer, nowhere else."

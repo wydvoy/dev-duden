@@ -262,5 +262,5 @@
 
 ### capability (app capability)
 **Meaning:** A declared permission such as internetClient or runFullTrust granting a packaged app access to a resource.
-**Usage:** "Declare runFullTrust or Windows will sandbox the full-trust process."
+**Usage:** "Declare runFullTrust so the packaged desktop app can run outside the AppContainer sandbox."
 **Related:** AppContainer, manifest, full trust

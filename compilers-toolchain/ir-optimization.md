@@ -95,7 +95,7 @@
 
 ### loop-invariant code motion (LICM)
 **Meaning:** Hoisting computations that produce the same value on every loop iteration out of the loop body.
-**Usage:** "LICM pulls the division out of the loop;";
+**Usage:** "LICM pulls the division out of the loop."
 **Related:** hoisting, loop, invariants
 
 ### strength reduction
@@ -133,11 +133,6 @@
 **Usage:** "interchange the loops so the inner loop strides by one;";
 **Related:** locality, vectorization, nested loops
 
-### software pipelining
-**Meaning:** Overlapping iterations of a loop by interleaving stages, sustaining high throughput with an initiation interval.
-**Usage:** "the scheduler software-pipelines the inner loop;";
-**Related:** initiation interval, VLIW, modulo scheduling
-
 ### partial redundancy elimination (PRE)
 **Meaning:** Making a computation fully available along all paths, by hoisting it or sinking duplicate copies.
 **Usage:** "PRE eliminates the branchy duplication;";
@@ -160,8 +155,8 @@
 **Related:** alias analysis, restrict, reordering
 
 ### escape analysis
-**Meaning:** Determining whether an object fails to escape its allocating scope, enabling stack allocation or scalar replacement.
-**Usage:** "escape analysis lets the buffer stay on the stack;";
+**Meaning:** Determining whether an object can be reached from outside its allocating scope. If it cannot, stack allocation or scalar replacement becomes possible.
+**Usage:** "escape analysis lets the buffer stay on the stack."
 **Related:** scalar replacement, stack allocation, objects
 
 ### scalar replacement of aggregates
@@ -188,11 +183,6 @@
 **Meaning:** A cost limit controlling how much code the inliner may add per function or call site.
 **Usage:** "raise the inlining budget for the hot path;";
 **Related:** inlining, cost model, code growth
-
-### inline cache (compiler sense)
-**Meaning:** Caching resolution decisions such as devirtualization results to avoid recomputing them during optimization.
-**Usage:** "the inline cache keeps the devirtualization decision;";
-**Related:** devirtualization, memoization, call sites
 
 ### profile-guided optimization (PGO)
 **Meaning:** Using runtime execution profiles to guide optimizations like inlining, layout, and branch ordering.
@@ -400,8 +390,8 @@
 **Related:** speculation, guards, deoptimization
 
 ### speculative optimization
-**Meaning:** Optimizing under an assumption and emitting a check that recovers correctness if the assumption fails.
-**Usage:** "speculative optimization assumes no aliasing;";
+**Meaning:** Optimizing under an assumption and emitting a check that recovers correctness if the assumption fails. Typical assumptions in a JIT are types, bounds and object shapes.
+**Usage:** "speculative optimization assumes no aliasing."
 **Related:** deoptimization, guards, prediction
 
 ### code motion (sinking)

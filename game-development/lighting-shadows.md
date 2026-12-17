@@ -78,11 +78,6 @@
 **Usage:** "Z-fighting between the baseboard and the floor tile; we offset the Z slightly or increase depth precision."
 **Related:** depth buffer precision, near/far planes, floating-point depth, offset
 
-### LOD popping
-**Meaning:** Same as LOD popping (see rendering-pipeline.md); visible discontinuity when switching LOD levels.
-**Usage:** "LOD popping at the 30m radius; we added a blend transition to smooth the swap."
-**Related:** continuous LOD, LOD blending, screen-space error, lod bias
-
 ### ghosting (temporal ghosting)
 **Meaning:** A trailing artifact in temporally rendered effects (TAA, motion blur) where previous frames leave faint imprints.
 **Usage:** "Temporal ghosting from TAA; we increase the history buffer length or add a reset trigger."

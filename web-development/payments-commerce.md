@@ -297,20 +297,10 @@ Card compliance, tokenisation, strong customer authentication, payment lifecycle
 **Usage:** "Fulfil on the payment webhook, the redirect return lies during outages."
 **Related:** webhook, webhook signature, idempotency
 
-### Webhook signature (payments)
-**Meaning:** The HMAC over the raw payment-webhook body with the endpoint secret, verified before any fulfilment. Replay tolerance windows bound timestamp attacks.
-**Usage:** "Verify the payment webhook signature over raw bytes, then enqueue."
-**Related:** webhooks for payments, HMAC
-
 ### Event id (payment event deduplication)
 **Meaning:** The provider's stable event identifier used to deduplicate webhook deliveries, since retries repeat the same event. Processing must be idempotent per event id.
 **Usage:** "Deduplicate on the provider event id, refunds delivered twice."
 **Related:** webhooks for payments, idempotency key
-
-### Idempotency key (payments)
-**Meaning:** The client-supplied uniqueness key (UUID header) making payment creation retries safe: same key returns the same payment intent, never a second charge. Servers persist key->result for 24 h+.
-**Usage:** "Retry checkout creation with the same idempotency key, one intent only."
-**Related:** payment intent, deduplication
 
 ### Fraud screening (fraud checks)
 **Meaning:** Pre/post-authorisation risk scoring from device, velocity, AVS/CVV, BIN, and behavioural signals, with allow/review/decline outcomes. Screening thresholds trade conversion against loss.

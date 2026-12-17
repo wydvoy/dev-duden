@@ -144,11 +144,6 @@ How bytes are laid out, found, merged and made durable underneath the database: 
 **Usage:** "The free space map pointed the insert at a nearly empty page."
 **Related:** heap file, page, vacuum
 
-### visibility map (all-visible bitmap)
-**Meaning:** Per-page flags for pages whose rows are visible to all transactions, enabling index-only scans and faster vacuum.
-**Usage:** "Vacuum set the visibility map, and the count query dropped heap fetches."
-**Related:** MVCC, index-only scan, vacuum
-
 ### TOAST (overflow storage)
 **Meaning:** Moving oversized column values to auxiliary pages so main rows stay small and cache-friendly.
 **Usage:** "The JSON blob went to TOAST while the hot columns stayed on the main page."

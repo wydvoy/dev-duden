@@ -383,7 +383,7 @@
 **Usage:** "The steady-state hypothesis is that the error rate stays under half a percent during the experiment."
 **Related:** chaos engineering, baseline, SLO
 
-### flaky test
+### flaky test (intermittent test)
 **Meaning:** A test that passes and fails without a code change. It must be quarantined and fixed, because every flaky failure destroys trust in the whole suite.
 **Usage:** "Quarantine that flaky test and open a ticket, it's failing one run in five."
 **Related:** intermittent failure, test quarantine, test isolation

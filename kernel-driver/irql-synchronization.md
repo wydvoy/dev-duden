@@ -29,12 +29,12 @@
 **Related:** DISPATCH_LEVEL, Hard IRQ, ISR
 
 ### Spinlock
-**Meaning:** A synchronization primitive that busy-waits until the lock is available; IRQL must be raised.
-**Usage:** The driver acquires the spinlock at DISPATCH_LEVEL and releases at its original IRQL.
+**Meaning:** A synchronization primitive that busy-waits until the lock is available; the holder must not sleep. On Windows the holder runs at DISPATCH_LEVEL or higher. Linux uses spin_lock_irqsave when an interrupt handler takes the same lock.
+**Usage:** KeAcquireSpinLock raises the IRQL to DISPATCH_LEVEL, and KeReleaseSpinLock restores the old IRQL.
 **Related:** DISPATCH_LEVEL, IRQL Raising, Lock Ordering
 
 ### Mutex (Mutual Exclusion Object)
-**Meaning:** A synchronization object that allows only one thread to own it at a time; can be waited on.
+**Meaning:** A synchronization object that allows only one thread to own it at a time; can be waited on. A waiting thread sleeps, so a mutex cannot be used in interrupt context.
 **Usage:** The driver creates a mutex to serialize access to the device registry state.
 **Related:** Executive Resource, Priority Inversion, Wait Queue
 
@@ -72,11 +72,6 @@
 **Meaning:** A software interrupt that is deferred from the hardware handler; runs at a lower IRQL.
 **Usage:** The system schedules a soft IRQ to process protocol layers after the MAC layer interrupt.
 **Related:** Hard IRQ, Bottom Half, Tasklet
-
-### Hard IRQ
-**Meaning:** The physical interrupt line driven by hardware; handler runs at the device's interrupt level.
-**Usage:** The hard IRQ handler typically acquires a spinlock and queues a DPC.
-**Related:** ISR, Device Interrupt, CPU Affinity
 
 ### IRQL Raising
 **Meaning:** The act of raising the current IRQL; often paired with lowering it in a finally block.
@@ -182,11 +177,6 @@
 **Meaning:** A variable that has a separate instance per CPU core; reduces cache line contention.
 **Usage:** The per-CPU refcount eliminates the need for spinlocks in the common case.
 **Related:** SMP, Cache Line, Atomic Operation
-
-### RCU (Read-Copy-Update)
-**Meaning:** A synchronization pattern that allows readers to proceed without locks; writers copy data before replacing it.
-**Usage:** The RCU read lock/disable pair protects the device list traversal.
-**Related:** Read Lock, Writer, Grace Period
 
 ### Synchronization Debugging
 **Meaning:** Techniques for detecting lock violations, deadlocks, and IRQL bugs; often uses _VERIFIER_ENABLED flags.

@@ -246,7 +246,7 @@
 **Related:** rank, nullspace, regularisation, pseudoinverse
 
 ### nullspace (kernel)
-**Meaning:** Vectors x with Ax = 0, measuring non-uniqueness of solutions.
+**Meaning:** Vectors x with Ax = 0, measuring non-uniqueness of solutions. Vectors that A almost maps to zero form the near-nullspace, which slows down iterative solvers.
 **Usage:** "Remove the six-dimensional rigid-body nullspace before factorising."
 **Related:** rank, deflation, near-nullspace, AMG
 

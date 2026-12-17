@@ -435,11 +435,6 @@
 **Usage:** "Deflation of the constant mode fixed the stagnating pressure solve."
 **Related:** Krylov subspace recycling, eigenvalue solvers, nullspace, AMG
 
-### nullspace (near-nullspace)
-**Meaning:** Vectors annihilated or nearly annihilated by the operator, often causing solver stagnation.
-**Usage:** "Pass the rigid-body near-nullspace to AMG so coarse correction captures it."
-**Related:** deflation, AMG, singularity, rigid-body modes
-
 ### saddle-point problem
 **Meaning:** Coupled systems of the form arising from mixed formulations, notoriously indefinite for Krylov solvers.
 **Usage:** "The Stokes saddle-point system needs a block preconditioner, not plain CG."

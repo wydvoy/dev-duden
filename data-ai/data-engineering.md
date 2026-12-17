@@ -415,11 +415,6 @@
 **Usage:** "The lifecycle policy archives raw payloads after 400 days."
 **Related:** Object storage, Retention, Cost optimization
 
-### Data retention (see also privacy): pipeline schedules
-**Meaning:** How long pipeline outputs and intermediates are kept, balanced against cost, audit and replay needs. Retention decisions are made per layer, not globally.
-**Usage:** "Keep bronze for a year for replay; silver and gold follow the SLA."
-**Related:** Lifecycle policy, Medallion architecture, Retention (privacy)
-
 ### Compaction (file compaction, binpacking)
 **Meaning:** Merging many small files into fewer larger ones to restore scan performance in lakes. Uncompacted small files are the classic lake slowdown.
 **Usage:** "Compaction runs hourly: the streaming writes made ten thousand tiny files."

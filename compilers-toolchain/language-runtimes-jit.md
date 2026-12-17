@@ -113,11 +113,6 @@
 **Usage:** "state reconstruction materialized the virtual objects for the interpreter."
 **Related:** deoptimization, virtual object, frame
 
-### speculative optimization
-**Meaning:** Optimizing under assumptions (types, bounds, shape of objects) that are checked at runtime and may be invalidated.
-**Usage:** "speculative optimization assumed the array stays monomorphic."
-**Related:** guard, deoptimization, type feedback
-
 ### guard condition
 **Meaning:** The condition whose failure triggers deoptimization, checking types, shapes, or values the optimized code assumes.
 **Usage:** "the guard condition verified the object map is unchanged."
@@ -188,25 +183,10 @@
 **Usage:** "the dynamic language runtime handles the duck-typed call."
 **Related:** dispatch, runtime, JIT
 
-### intrinsic (JIT)
-**Meaning:** A runtime-known operation the JIT compiles directly to machine code or a fast path.
-**Usage:** "the JIT recognized the math intrinsic and emitted the instruction."
-**Related:** builtin, lowering, JIT
-
-### escape analysis (JIT)
-**Meaning:** Proving an allocated object does not escape, allowing allocation to be elided or put on the stack.
-**Usage:** "escape analysis removed the temporary box allocation."
-**Related:** allocation elimination, scalar replacement, JIT
-
 ### scalar replacement (JIT)
 **Meaning:** Splitting an object into its fields so the allocation disappears and fields become registers.
 **Usage:** "scalar replacement turned the point object into two locals."
 **Related:** escape analysis, allocation, optimization
-
-### loop-invariant code motion (JIT)
-**Meaning:** Hoisting work out of loops inside JIT-compiled code, often combined with bounds-check elimination.
-**Usage:** "the JIT's loop-invariant code motion hoisted the length load."
-**Related:** loop, optimization, JIT
 
 ### bounds-check elimination
 **Meaning:** Removing array bounds checks proven redundant by the JIT's range analysis.
@@ -263,11 +243,6 @@
 **Usage:** "the VM resolved the method by its signature at runtime."
 **Related:** method, dispatch, linking
 
-### symbol resolution (JIT)
-**Meaning:** Finding a call target by name or symbol in the runtime's method table at compile time or link time.
-**Usage:** "the JIT resolved the symbol to the compiled method entry."
-**Related:** method, dispatch, linkage
-
 ### tractable interpreter (partial evaluation)
 **Meaning:** A technique that partially evaluates a program at compile time to specialize an interpreter.
 **Usage:** "the interpreter was specialized by partial evaluation."
@@ -293,25 +268,15 @@
 **Usage:** "the JIT emits write barriers because the collector needs them."
 **Related:** GC, stack map, safepoint
 
-### stack map (JIT)
+### stack map
 **Meaning:** A table describing where live references sit in registers and stack slots at each safepoint.
 **Usage:** "the stack map lets the collector find the pointers in the frame."
 **Related:** GC, safepoint, deoptimization
-
-### safepoint (JIT)
-**Meaning:** A place in compiled code where the runtime may pause the thread to inspect its state.
-**Usage:** "the JIT inserts a safepoint on every loop backedge."
-**Related:** stack map, GC, polling
 
 ### allocation elimination
 **Meaning:** Removing allocations whose results are unused or can be replaced with registers.
 **Usage:** "allocation elimination deleted the string builder temporary."
 **Related:** escape analysis, scalar replacement, optimization
-
-### tail call optimization (VM)
-**Meaning:** Reusing the caller's frame for a tail call in VM-compiled code, avoiding stack growth.
-**Usage:** "the VM's tail call optimization keeps the recursive walk flat."
-**Related:** tail call, stack, JIT
 
 ### exception handling (JIT)
 **Meaning:** The compiled-code representation of try/catch/finally with exception tables and landing pads.

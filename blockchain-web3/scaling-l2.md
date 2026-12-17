@@ -88,11 +88,6 @@
 **Usage:** "Burn-and-release removes wrapped tokens from supply before unlocking native assets."
 **Related:** Lock-mint, exit, bridge
 
-### Wrapped Token
-**Meaning:** A token representing another asset locked elsewhere, enabling cross-chain representation, e.g., Wrapped Bitcoin (WBTC) backed by BTC held in reserve.
-**Usage:** "Wrapped BTC trades on Ethereum DeFi while native BTC remains in custody."
-**Related:** Bridge, pegged asset, redemption
-
 ### Canonical Token (Native Asset Representation)
 **Meaning:** The official L2 representation of an L1 asset minted by the canonical bridge, distinguished from third-party wrapped versions by its trust assumptions.
 **Usage:** "Canonical ETH on the rollup is minted 1:1 against locked ETH on L1."
@@ -172,16 +167,6 @@
 **Meaning:** A large data chunk (128KB) carried in blob transactions, stored temporarily (~18 days) by the network for rollup data posting at low cost.
 **Usage:** "ZK-rollups post validity-relevant data as blobs, slashing costs versus calldata."
 **Related:** Blob transaction, DA layer, EIP-4844, calldata
-
-### Calldata
-**Meaning:** The transaction input data field, permanent on-chain storage for rollup batches before blobs, significantly more expensive than blob space.
-**Usage:** "Early optimistic rollups posted batches as calldata, costing far more than modern blob posting."
-**Related:** Blob, DA layer, gas cost
-
-### State Root (L2 State Root)
-**Meaning:** The Merkle root committing to the entire L2 state after a batch, posted to L1 for verification and fraud/validity proof anchoring.
-**Usage:** "Each batch commit includes the new L2 state root for L1 verification."
-**Related:** State commitment, Merkle root, batch
 
 ### Batch Root / Block Root
 **Meaning:** A cryptographic commitment to a sequencer batch's contents, enabling fraud proofs to pinpoint disputed transactions.
@@ -272,4 +257,3 @@
 **Meaning:** Building chains-on-chains (L3 atop L2 atop L1) to compound throughout, with each layer inheriting security from its parent.
 **Usage:** "Recursive scaling via L3s on Arbitrum rollups pushes throughput exponentially."
 **Related:** L3, rollup, layering
-

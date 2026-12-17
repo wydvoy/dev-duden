@@ -110,11 +110,6 @@
 **Usage:** "WebRTC media is SRTP whether the app cares or not."
 **Related:** RTP, DTLS-SRTP, encryption
 
-### WebRTC (as streaming protocol)
-**Meaning:** Browser-native real-time media transport used for interactive and ultra-low-latency streaming.
-**Usage:** "For chat-like latency, WebRTC beats HLS by seconds every time."
-**Related:** realtime communication, SFU, WHIP
-
 ### WHIP (WebRTC-HTTP ingestion protocol)
 **Meaning:** A standard HTTP signalling method for publishing a WebRTC stream to a server.
 **Usage:** "WHIP replaced our proprietary publish endpoint with a standard."
@@ -449,4 +444,3 @@
 **Meaning:** HLS declarations of whether a playlist is complete, an event recording, or a sliding live window.
 **Usage:** "Mislabelled playlist type makes players treat a finished VOD as live."
 **Related:** event playlist, media playlist
-

@@ -87,16 +87,6 @@ Terms for technical debt, quality metrics and safe improvement.
 **Usage:** "Pair programming on the bug hunt caught the race condition before it reached main."
 **Related:** code review, knowledge sharing, quality, mob programming
 
-### code review (review, pull-request review)
-**Meaning:** A structured examination of a change by one or more peers before merge. Catches bugs, enforces style and spreads knowledge.
-**Usage:** "The code review caught the off-by-one error; the author fixed it and we merged."
-**Related:** pair programming, quality, merge, gate
-
-### pull request (PR, merge request)
-**Meaning:** A mechanism in version control to propose changes, initiate discussion and request review before merging into the default branch.
-**Usage:** "Open a PR against main; the pipeline will run and the team will review."
-**Related:** merge, branch, review, CI
-
 ### semantic merge (intelligent merge)
 **Meaning:** A merge that understands code structure (AST) rather than just text, reducing false conflicts and preserving intent.
 **Usage:** "The semantic merge resolved the function rename without a conflict."
@@ -106,11 +96,6 @@ Terms for technical debt, quality metrics and safe improvement.
 **Meaning:** A documented choice about the design or implementation of a system, made to explain why a particular approach was taken. Decisions are often recorded in ADRs.
 **Usage:** "The technical decision to use event sourcing was recorded in the ADR file."
 **Related:** ADR, decision log, rationale, design
-
-### ADR (architecture decision record)
-**Meaning:** A markdown file that records a technical decision, its context, options considered, and the resulting consequence. ADRs are archived for future reference.
-**Usage:** "The ADR for the database choice lives in docs/adr/001-database-choice.md."
-**Related:** technical decision, documentation, rationale, future-ref
 
 ### design decision (design choice, trade-off)
 **Meaning:** A choice between two or more design approaches, usually involving trade-offs among cost, complexity, performance and maintainability.

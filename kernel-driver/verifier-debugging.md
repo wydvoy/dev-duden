@@ -24,9 +24,9 @@
 **Related:** KDNET, Real-time Debug, Running Kernel
 
 ### Pool Tracking
-**Meaning:** A kernel feature that records the call stack of each pool allocation; enabled via Driver Verifier.
-**Usage:** Pool tracking helps identify the source of memory leaks and invalid frees.
-**Related:** Driver Verifier, Memory Leak, Invalid Frees
+**Meaning:** A Driver Verifier option that tracks every pool allocation of a driver and stops the system if any are still allocated when the driver unloads.
+**Usage:** Pool tracking shows that the driver leaks memory as soon as it unloads.
+**Related:** Driver Verifier, Memory Leak, Bugcheck 0xC4
 
 ### DMA Verification
 **Meaning:** A Driver Verifier extension that validates DMA operations; ensures devices do not access unauthorized memory.
@@ -69,8 +69,8 @@
 **Related:** Race Condition, Timing, Bug Exposure
 
 ### Pool Tag Violation
-**Meaning:** A Driver Verifier violation related to incorrect or duplicate pool tag usage.
-**Usage:** The verifier checks that every pool allocation has a valid, unique tag.
+**Meaning:** An error where a driver allocates pool with an invalid tag or frees it with a different tag than it was allocated with.
+**Usage:** The driver freed the block with the wrong tag, and the system stopped with BAD_POOL_CALLER (0xC2).
 **Related:** Pool Tag, ExAllocatePoolWithTag, Tag Checking
 
 ### Double Free Detection

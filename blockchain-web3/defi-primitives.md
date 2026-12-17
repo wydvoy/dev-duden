@@ -188,11 +188,6 @@
 **Usage:** "The vault auto-compounds lending rewards and rebalances between pools daily."
 **Related:** ERC-4626, share token, strategy
 
-### ERC-4626 (Tokenized Vault Standard)
-**Meaning:** A standard interface for yield-bearing vaults with deposit/withdraw/shares accounting, enabling composability and consistent integrations.
-**Usage:** "ERC-4626 vaults let aggregators treat all strategies through a uniform interface."
-**Related:** Vault, shares, deposit, yield
-
 ### Governance (DeFi Protocol)
 **Meaning:** On-chain voting by token holders to adjust protocol parameters (fees, collateral factors, upgrades), governed via timelocks and multisigs or DAOs.
 **Usage:** "Governance voted to lower liquidation thresholds after risk analysis."

@@ -180,11 +180,6 @@
 **Usage:** "Dynamic metadata is why HDR10+ looks better than HDR10 on cheap TVs."
 **Related:** HDR10+, Dolby Vision
 
-### chroma subsampling (production quality)
-**Meaning:** Reducing colour resolution (4:2:0, 4:2:2, 4:4:4) at capture/editing stages with quality consequences.
-**Usage:** "Chroma-keying in 4:2:0 is misery; shoot 4:2:2 for effects."
-**Related:** 4:2:2, 4:4:4, keying
-
 ### 4:2:2 chroma subsampling
 **Meaning:** Half horizontal chroma resolution only, the broadcast production standard.
 **Usage:** "4:2:2 is plenty for broadcast; 4:2:0 is for delivery."
@@ -459,4 +454,3 @@
 **Meaning:** Selecting and rendering representative stills from video for catalogues and players.
 **Usage:** "Thumbnail generation at ingest powers the whole browsing experience."
 **Related:** storyboard, frame grab
-

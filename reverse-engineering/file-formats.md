@@ -477,12 +477,7 @@ How executables and libraries are laid out on disk and in memory: PE, ELF, Mach-
 **Usage:** "RIP-relative access is why the same code relocates cleanly under ASLR."
 **Related:** PIC, addressing mode, relocation
 
-### load address (load base for firmware/flat binaries)
-**Meaning:** The address a raw image is assumed/known to run from.
-**Usage:** "Set the load address to 0x08000000 and the vectors line up."
-**Related:** flat binary, vector table, firmware
-
 ### vector table
-**Meaning:** The array of exception/reset handler addresses at a firmware image's base.
+**Meaning:** The array of exception/reset handler addresses at a firmware image's base. On Cortex-M the first entry is the initial stack pointer.
 **Usage:** "The vector table's second entry is the reset handler: our entry point."
 **Related:** firmware, entry point, Cortex-M

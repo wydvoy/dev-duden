@@ -247,11 +247,6 @@ Same-origin policy, XSS, CSRF, CORS, CSP, clickjacking, cookies and embedding at
 **Usage:** "That chat widget reads every keystroke on checkout, third-party script risk is real."
 **Related:** CSP, supply chain, tag manager
 
-### Prototype pollution (browser side)
-**Meaning:** In client code, merging attacker JSON into objects can pollute `Object.prototype` and alter defaults app-wide. Deep-extending untrusted objects is the trigger.
-**Usage:** "The deep merge polluted the prototype, every config inherited the attacker's flag."
-**Related:** sanitisation, JSON, JavaScript
-
 ### XS-Leak / cross-site leak
 **Meaning:** Inferring cross-origin state (logged in, a record exists) from timing, resource-load, or status side channels. Resource isolation and uniform responses reduce the signal.
 **Usage:** "The image load timing was an XS-Leak on whether the invoice existed."

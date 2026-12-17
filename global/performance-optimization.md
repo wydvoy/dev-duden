@@ -57,11 +57,6 @@ Terms for measuring, hunting and fixing cost. Every claim here should be backed 
 **Usage:** "After warm-up the pool reaches a steady state and allocation rate goes flat."
 **Related:** warm-up, baseline, cache hit
 
-### baseline (performance baseline)
-**Meaning:** The recorded measurement against which a change is judged, with workload and configuration fixed. Without it, "faster" is an opinion.
-**Usage:** "Commit the baseline numbers first, then optimize against them."
-**Related:** benchmark, regression, A/B comparison, noise floor
-
 ### microbenchmark
 **Meaning:** A benchmark of a very small unit of code, used to answer a narrow question. Easy to write, easy to get wrong through dead-code elimination or unrealistic inputs.
 **Usage:** "The microbenchmark says the new method is free, but in the full path it isn't called the same way."
@@ -76,11 +71,6 @@ Terms for measuring, hunting and fixing cost. Every claim here should be backed 
 **Meaning:** The level of measurement variation below which no improvement can be claimed. If the change is smaller than the noise, more runs are needed.
 **Usage:** "Your 2 percent gain is inside the noise floor on this shared host."
 **Related:** variance, confidence interval, baseline
-
-### regression (performance regression)
-**Meaning:** A change that makes steady-state behaviour worse relative to the baseline. Should block merge on critical paths just like a test failure.
-**Usage:** "This adds 12 percent to p99, that's a regression unless there's a reason."
-**Related:** baseline, budget, A/B comparison, gate
 
 ### A/B performance comparison
 **Meaning:** Comparing two builds against the same workload at the same time, ideally with multiple repetitions. It separates the change from environmental drift.
@@ -234,11 +224,6 @@ Terms for measuring, hunting and fixing cost. Every claim here should be backed 
 **Meaning:** Declining work deliberately under overload to keep the system responsive. Shed the right work early rather than timing out everything late.
 **Usage:** "At 90 percent saturation shed optional analytics first, never the checkout path."
 **Related:** backpressure, overload, degradation, priority
-
-### graceful degradation
-**Meaning:** Losing non-essential functionality under stress while preserving the critical path. An explicit design choice, not something to hope happens.
-**Usage:** "During the incident disable recommendations but keep search and checkout."
-**Related:** load shedding, fail fast, fallback, circuit breaker
 
 ### overload
 **Meaning:** Demand exceeding capacity, so work queues and latency rise. Without a control loop, overload becomes a collapse of throughput rather than a slowdown.

@@ -156,7 +156,7 @@
 **Related:** App Container, Ubiquity, Coordinated Reading, URL
 
 ### Entitlements
-**Meaning:** Key-value permissions embedded in the signed binary granting special capabilities, such as push notifications or keychain access groups. The system enforces entitlements at launch.
+**Meaning:** Key-value permissions embedded in the signed binary granting special capabilities, such as push notifications or keychain access groups. The system enforces entitlements at launch. get-task-allow lets a debugger attach and must not be in a release build.
 **Usage:** "Add the push entitlement before the registration call can succeed."
 **Related:** Capabilities, Provisioning Profile, Code Signing, Sandbox
 
@@ -184,11 +184,6 @@
 **Meaning:** The registered identifier tying a Bundle ID pattern to capabilities in the developer portal. Wildcard IDs suit development; explicit IDs are required for most features.
 **Usage:** "Wildcard IDs can't use push, so register an explicit App ID."
 **Related:** Bundle ID, Entitlements, Capabilities, Provisioning Profile
-
-### TestFlight
-**Meaning:** Apple's beta distribution platform delivering builds to internal and external testers through the TestFlight app. External testing requires App Review-style Beta App Review.
-**Usage:** "Ship the release candidate to TestFlight external testers tonight."
-**Related:** App Store Connect, Beta App Review, Build, Feedback
 
 ### App Store Connect
 **Meaning:** Apple's web portal for managing apps, builds, pricing, metadata, analytics, and submissions. TestFlight and review live inside App Store Connect.
@@ -431,7 +426,7 @@
 **Related:** Info.plist, Privacy Nutrition Label, Tracking Domains, Reason Codes
 
 ### Privacy Nutrition Label
-**Meaning:** The App Store Connect data-collection summary shown on the product page. Labels must match the app's actual data practices.
+**Meaning:** The App Store Connect data-collection summary shown on the product page. Labels must match the app's actual data practices. They also show which data is linked to the user's identity.
 **Usage:** "Declare every SDK-collected identifier in the privacy nutrition label."
 **Related:** Privacy Manifest, App Tracking Transparency, Data Collection, App Store Connect
 
@@ -519,4 +514,3 @@
 **Meaning:** Xcode debugging views visualizing object graphs and leaked allocations. Memory graphs expose retain cycles directly.
 **Usage:** "Open the memory graph after dismissing the screen to see what's retained."
 **Related:** ARC, Retain Cycle, Leaks Instrument, Debugger
-

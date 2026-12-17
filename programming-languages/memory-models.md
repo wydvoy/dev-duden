@@ -78,11 +78,6 @@
 **Usage:** "Dereferencing a null pointer typically causes a segmentation fault."
 **Related:** null safety, Option type, Maybe, nil, undefined, uninitialized memory
 
-### option type (Option)
-**Meaning:** A sum type that wraps a value or represents absence; eliminates nil/null from ordinary code paths.
-**Usage:** "In Rust, Option<T> is either Some(value) or None, forcing handling of both cases."
-**Related:** null pointer, Maybe, nil, safe navigation, pattern matching, sum type
-
 ### uninitialized memory (uninitialized)
 **Meaning:** Memory that has been allocated but not written to; reading it yields undefined behavior.
 **Usage:** "The compiler warns about reading uninitialized stack variables."

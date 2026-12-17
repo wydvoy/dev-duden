@@ -370,8 +370,8 @@
 **Usage:** "The animation tune fixes those flat-colour banding problems."
 **Related:** psychovisual optimization, preset
 
-### chroma subsampling (in codec context)
-**Meaning:** Storing colour at lower resolution than luma because vision is less sensitive to colour detail.
+### chroma subsampling
+**Meaning:** Storing colour at lower resolution than luma because vision is less sensitive to colour detail. Common formats are 4:4:4 (full colour), 4:2:2 and 4:2:0.
 **Usage:** "4:2:0 subsampling is why red text on black looks fuzzy."
 **Related:** 4:2:0, chroma, colour resolution
 
@@ -529,4 +529,3 @@
 **Meaning:** Metadata carried in the bitstream for display, mastering, or recovery signalling beyond core video data.
 **Usage:** "The SEI carries the HDR mastering display metadata to the TV."
 **Related:** mastering display metadata, bitstream metadata
-

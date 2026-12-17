@@ -201,7 +201,7 @@
 **Related:** SharedPreferences, Proto DataStore, Flow, Preferences
 
 ### SQLite
-**Meaning:** The embedded relational database Android ships for structured local storage. Room is the recommended abstraction over raw SQLite APIs.
+**Meaning:** The embedded relational database Android ships for structured local storage. Room is the recommended abstraction over raw SQLite APIs. Cross-platform apps reach it through SQLDelight (KMP), Drift (Flutter) or op-sqlite (React Native).
 **Usage:** "Cache articles in SQLite through Room so they survive offline."
 **Related:** Room, Cursor, ContentProvider, Database Migration
 

@@ -48,11 +48,6 @@
 **Usage:** "Frustum culling removed 60% of the scene; the remaining draw calls fit the GPU budget."
 **Related:** occlusion culling, LOD switching, portal rendering, visible set
 
-### occlusion culling (occlusion query)
-**Meaning:** Excluding objects whose geometry is hidden behind other geometry or walls, using depth queries or hand-authored visibility data.
-**Usage:** "Occlusion culling skips the hidden corridor rooms; the level feels less crowded."
-**Related:** hierarchical Z, stencil shadows, PVS, depth buffer testing
-
 ### LOD (level-of-detail)
 **Meaning:** Multiple representations of a model at different resolutions; the engine selects the appropriate LOD based on distance or screen size.
 **Usage:** "LOD 3 replaces the high-poly character at 15m; vertex count drops from 50k to 8k."

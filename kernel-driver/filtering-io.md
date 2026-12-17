@@ -53,20 +53,10 @@
 **Usage:** Instance setup is performed in the FilterAttach or instance setup callback.
 **Related:** FilterAttach, Volume, File Name Pattern
 
-### Volume Device Object
-**Meaning:** The device object representing a volume; minifilters can attach to the volume device object.
-**Usage:** The FilterAttach routine attaches the minifilter to the target volume.
-**Related:** Device Object, Instance Setup, Target Volume
-
 ### File Object
 **Meaning:** A kernel object representing an open file; minifilters can intercept file create, read, write, and close.
 **Usage:** The minifilter can prevent file creation by returning FLT_PREOP_SUCCESS_WITH_CALLBACK.
 **Related:** Create, Read, Write, Close
-
-### Completion Routine
-**Meaning:** A callback called when an I/O operation completes; used in minifilters to process the final result.
-**Usage:** Completion routines receive the I/O status and can adjust the final status.
-**Related:** I/O Status, Final Status, IRP
 
 ### Data Callback
 **Meaning:** A minifilter callback for data-related operations; can inspect and modify data buffers.

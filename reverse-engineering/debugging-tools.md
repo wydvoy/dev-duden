@@ -102,11 +102,6 @@ Interactive debuggers, disassemblers and instrumentation frameworks used to reas
 **Usage:** "TTD rewound ten seconds to the write that corrupted the object."
 **Related:** record and replay, snapshot, tracing
 
-### snapshot debugging
-**Meaning:** Capturing full state at a point so the session can be resumed or shared.
-**Usage:** "I snapshotted right after unpacking; every session starts there now."
-**Related:** time-travel debugging, dump, state
-
 ### remote debugging
 **Meaning:** Debugging a target on another machine or device over a network or serial link.
 **Usage:** "Remote debugging over the stub let us step the embedded target."

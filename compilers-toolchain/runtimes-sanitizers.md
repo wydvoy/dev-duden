@@ -228,8 +228,8 @@
 **Usage:** "the write barrier records the old-to-new reference."
 **Related:** generational GC, card table, barrier
 
-### safepoint (GC)
-**Meaning:** A point where the runtime can pause threads and inspect their stacks to find object references.
+### safepoint
+**Meaning:** A point where the runtime can pause threads and inspect their stacks to find object references. JIT compilers insert the checks for it, for example on loop backedges.
 **Usage:** "threads park at a safepoint before the collection."
 **Related:** GC, stack map, pause
 

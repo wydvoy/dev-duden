@@ -104,23 +104,13 @@ Extracting, identifying and debugging code that runs on embedded devices, bootlo
 
 ### header (firmware header)
 **Meaning:** Metadata prepended to an image: magic, load address, entry, size, checksum/signature.
-**Usage:** "The firmware header's load address is where the image relocates itself."
+**Usage:** "The firmware header's load address tells the bootloader where to copy the image."
 **Related:** load address, checksum, signature
 
 ### load address
 **Meaning:** The memory address an image expects to run from (or be copied to).
 **Usage:** "Set the load address from the header so the vector table matches."
 **Related:** flat binary, relocation, entry point
-
-### entry point (firmware)
-**Meaning:** The first executed address: reset handler in a vector table, or the header's entry field.
-**Usage:** "The entry point is the second vector, not the start of flash."
-**Related:** vector table, reset handler, header
-
-### vector table
-**Meaning:** The Cortex-M (ARM) array of initial stack pointer and exception/reset handler addresses.
-**Usage:** "A valid vector table's first word is a RAM address ending in `1`."
-**Related:** Cortex-M, reset handler, identification
 
 ### reset handler
 **Meaning:** The handler executed after reset; typically copies data, zeroes BSS, then calls `main`.
@@ -267,8 +257,8 @@ Extracting, identifying and debugging code that runs on embedded devices, bootlo
 **Usage:** "I2C scans found the EEPROM at 0x50 before we read it."
 **Related:** bus, EEPROM, logic analyzer
 
-### CAN bus (embedded sense)
-**Meaning:** A differential multi-master bus common in automotive/industrial systems.
+### CAN bus (Controller Area Network)
+**Meaning:** A differential multi-master bus common in automotive/industrial systems. Frames carry an 11-bit or 29-bit ID that names the message, not an address.
 **Usage:** "CAN frames at 500 kbit/s carry the motor commands."
 **Related:** protocol RE, arbitration, transceiver
 

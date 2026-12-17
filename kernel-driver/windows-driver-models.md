@@ -34,8 +34,8 @@
 **Related:** Stack Location, Completion Routine, Major Function
 
 ### IOCTL (Input/Output Control)
-**Meaning:** A mechanism for sending device-specific control codes to a driver.
-**Usage:** DeviceIoControl with FSCTL_GET_RETRIEVAL_POINTERS retrieves file layout information.
+**Meaning:** A mechanism for sending device-specific control codes to a driver. On Linux and other Unix systems, ioctl is a system call.
+**Usage:** DeviceIoControl with IOCTL_DISK_GET_DRIVE_GEOMETRY returns the geometry of the disk.
 **Related:** FSCTL, Major Function, Dispatch Routine
 
 ### FSCTL (File System Control)
@@ -82,11 +82,6 @@
 **Meaning:** The system for detecting, configuring, and managing hardware devices at runtime.
 **Usage:** The driver handles PnP IRPs in its AddDevice and dispatch routines.
 **Related:** Power IRP, Device Stack, Bus Driver
-
-### Power IRP
-**Meaning:** An IRP related to power management; IRP_MJ_POWER major code.
-**Usage:** The driver must handle Power IRPs to transition the device through D0-D3 states.
-**Related:** PnP, Device Power State, IRP_MJ_POWER
 
 ### Dispatch Routine
 **Meaning:** A driver function that handles IRPs for a specific device object and major function code.
@@ -199,14 +194,9 @@
 **Related:** Tag, Pool Allocation, Driver Debugging
 
 ### Lookaside List
-**Meaning:** A cache of frequently allocated kernel objects; reduces pool allocation overhead.
-**Usage:** The driver creates a lookaside list for device extensions.
+**Meaning:** A cache of fixed-size memory blocks that a driver allocates and frees often; reduces pool allocation overhead.
+**Usage:** The driver creates a lookaside list for its request contexts in DriverEntry.
 **Related:** Pool Allocation, Device Extension, DriverEntry
-
-### MDL (Memory Descriptor List)
-**Meaning:** Describes a physical memory region; used for I/O operations involving user buffers.
-**Usage:** The driver builds an MDL for the user buffer before calling CopyBufferToMDL.
-**Related:** User Buffer, I/O Operations, MmBuildMdlForNonPagedPool
 
 ### Mapped User Buffer
 **Meaning:** A user-mode buffer that has been mapped into kernel space.
@@ -214,13 +204,13 @@
 **Related:** User Space, Kernel Space, MDL
 
 ### Special Pool
-**Meaning:** A pool tracking mechanism that detects buffer overflows and underflows by placing memory at high addresses.
+**Meaning:** A Driver Verifier option that puts each pool allocation on its own page next to inaccessible pages, so that overflows, underflows and use after free crash at once.
 **Usage:** Drivers experiencing use-after-free issues are often run with special pool enabled.
 **Related:** Pool Corruption, Use-After-Free, Driver Verifier
 
 ### Pool Corruption
 **Meaning:** Damage to the pool heap metadata; commonly caused by buffer overflows or double frees.
-**Usage:** The system crashes with MEMORY_CORRUPTION_USER_MODE if pool corruption is detected.
+**Usage:** The system crashes with BAD_POOL_HEADER (0x19) when it finds pool corruption.
 **Related:** Special Pool, Use-After-Free, Kernel Bugcheck
 
 ### Use-After-Free
@@ -232,31 +222,6 @@
 **Meaning:** A mechanism that allows hardware subsystems to access system memory independently of the CPU.
 **Usage:** The driver programs the DMA controller to transfer data to the network card.
 **Related:** IOMMU, MSI, Scatter-Gather List
-
-### IOMMU (Input-Output Memory Management Unit)
-**Meaning:** A hardware unit that provides isolation for DMA devices; prevents unauthorized memory access.
-**Usage:** The IOMMU restricts which devices can DMA into which physical memory regions.
-**Related:** DMA, Device Isolation, VT-d
-
-### MSI (Message Signaled Interrupt)
-**Meaning:** An interrupt mechanism where the device writes a message to a specific memory address to signal an interrupt.
-**Usage:** The network card uses MSI-X to signal receive completions.
-**Related:** Interrupt, MSIX, Device Driver
-
-### MSI-X
-**Meaning:** An extended version of MSI that supports multiple vectors; each vector can have its own trigger address.
-**Usage:** The device configures MSI-X vectors through the configuration space.
-**Related:** MSI, Interrupt Vector, PCIe
-
-### BAR (Base Address Register)
-**Meaning:** A configuration space register that specifies the address and size of a device's memory or I/O region.
-**Usage:** The PCIe BAR specifies the 64-bit memory address range for the function.
-**Related:** Configuration Space, PCIe, Memory-Mapped I/O
-
-### MMIO (Memory-Mapped I/O)
-**Meaning:** A method of accessing device registers by reading/writing to memory addresses.
-**Usage:** The driver writes to the control register via MMIO to enable the device.
-**Related:** Configuration Space, Register Access, Device Enable
 
 ### ACPI (Advanced Configuration and Power Interface)
 **Meaning:** A firmware-provided table that describes the system's hardware configuration and power topology.
@@ -274,7 +239,7 @@
 **Related:** Code Signing, Certificate, WHQL
 
 ### Test Signing
-**Meaning:** A Windows boot configuration that allows unsigned or test-signed drivers to load.
+**Meaning:** A Windows boot option for development that lets drivers signed with a test certificate load; 64-bit Windows still refuses unsigned drivers.
 **Usage:** The bcdedit /set testsigning on command enables test signing mode.
 **Related:** Driver Signature, WHQL, Certification
 
@@ -282,16 +247,6 @@
 **Meaning:** Microsoft's certification program that tests and signs hardware drivers for compatibility.
 **Usage:** WHQL-signed drivers are trusted to load without test signing enabled.
 **Related:** Driver Signature, Certification, HLK
-
-### HLK (Hardware Lab Kit)
-**Meaning:** A set of tools and tests used to validate hardware compatibility before submitting to WHQL.
-**Usage:** The HLK runs automated tests to verify the driver's power management behavior.
-**Related:** WHQL, Driver Compatibility, Test Lab
-
-### Secure Boot
-**Meaning:** A UEFI feature that ensures only signed binaries execute during the boot process.
-**Usage:** Drivers must be signed with a key trusted by Secure Boot to load early in the boot sequence.
-**Related:** Firmware, Boot Chain, PKI
 
 ### HVCI (Hypervisor-Protected Code Integrity)
 **Meaning:** A security feature that protects kernel memory from being modified by unsigned code.
@@ -305,18 +260,8 @@
 
 ### PPL (Protected Process Light)
 **Meaning:** A Windows feature that marks a process as protected, preventing debugging and code modification.
-**Usage:** DRM and some security drivers use PPL to protect their code integrity.
+**Usage:** Antivirus services and LSASS can run as PPL, so that even an administrator cannot inject code into them.
 **Related:** DRM, Kernel Protection, Anti-Tamper
-
-### Kernel Patch Protection (KPP)
-**Meaning:** Also known as PatchGuard; a Windows feature that monitors and restricts changes to the kernel.
-**Usage:** KPP detects and stops unauthorized modifications to the kernel's core data structures.
-**Related:** PatchGuard, Kernel Stability, Security Update
-
-### BYOVD (Bring Your Own Vulnerable Driver)
-**Meaning:** A technique where an attacker loads a vulnerable signed driver to execute code in kernel mode.
-**Usage:** BYOVD attacks exploit drivers with known vulnerabilities that are signed by trusted CAs.
-**Related:** Vulnerable Driver, Kernel Execution, Attack Technique
 
 ### Attestation
 **Meaning:** The process of verifying a driver's integrity and authenticity before allowing it to load.

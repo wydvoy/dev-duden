@@ -158,26 +158,6 @@
 **Usage:** "Luenberger observer estimates motor velocity from current and encoder data."
 **Related:** State Estimation, Kalman, Luenberger
 
-### Kalman Filter
-**Meaning:** Recursive optimal estimator for linear systems with Gaussian noise.
-**Usage:** "Kalman filter prediction uses the motion model; update uses encoder data."
-**Related:** EKF, UKF, State Estimation
-
-### Extended Kalman Filter (EKF)
-**Meaning:** Nonlinear Kalman filter linearizing around the current estimate for prediction and update.
-**Usage:** "EKF handles nonlinear unicycle kinematics for localization."
-**Related:** Kalman Filter, Nonlinear, Linearization
-
-### Unscented Kalman Filter (UKF)
-**Meaning:** Sigma-point filter avoiding Jacobians by propagating sample points through nonlinearity.
-**Usage:** "UKF captures orientation nonlinearity better than EKF linearization."
-**Related:** Sigma Points, EKF, Nonlinear
-
-### Complementary Filter
-**Meaning:** A simple fixed-gain fusion blending gyroscope integration with accelerometer correction.
-**Usage:** "Complementary filter gives stable roll/pitch without full Kalman tuning."
-**Related:** IMU, Gyroscope, Accelerometer, Fusion
-
 ### Low-Pass Filter
 **Meaning:** A filter attenuating high-frequency components, passing slow signals.
 **Usage:** "Low-pass filter at 10 Hz removes encoder quantization noise."
@@ -377,11 +357,6 @@
 **Meaning:** A hardware timer resetting the controller if software fails to service it.
 **Usage:** "Watchdog resets the motor controller if the main loop hangs."
 **Related:** Safety, Timeout, Reset
-
-### Emergency Stop (E-Stop)
-**Meaning:** A hardwired mechanism immediately cutting actuator power on demand.
-**Usage:** "Pressing the E-stop dumps torque within 10 milliseconds."
-**Related:** Safety, Stop Category, Power Cut
 
 ### Torque Limit
 **Meaning:** Maximum allowable joint/motor torque enforced by the drive.

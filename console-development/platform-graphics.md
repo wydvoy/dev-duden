@@ -70,11 +70,6 @@
 **Usage:** "Do not assume 2160p; query display output and fall back to the safe maximum."
 **Related:** display mode, safe area, HDR, television
 
-### safe area (title-safe area, overscan area)
-**Meaning:** The central display region guaranteed visible after television overscan, used for critical text and prompts. Console UI design must fit inside it.
-**Usage:** "Keep button prompts inside the safe area or certification will flag them."
-**Related:** display output, overscan, certification, UI layout
-
 ### overscan (picture cropping)
 **Meaning:** Television cropping of image edges historically and still a safe-area concern. Games must not rely on full-frame visibility on all displays.
 **Usage:** "Account for overscan by shrinking the HUD inward from the screen edges."
@@ -279,11 +274,6 @@
 **Meaning:** The power and thermal envelope constraining sustained GPU performance on fixed console hardware. Benchmarks on cool consoles overstate shipping performance.
 **Usage:** "The GPU power budget throttles after ten minutes; the benchmark does not show it."
 **Related:** thermal throttling, hardware budgets, performance certification, stress testing
-
-### thermal throttling (GPU thermal limits)
-**Meaning:** GPU clock reduction under sustained heat on a fixed console enclosure. Games must remain stable when throttled, not just at peak clocks.
-**Usage:** "Test under thermal throttling; the GPU clocks drop and our frame budget assumes they do not."
-**Related:** GPU power budget, hardware budgets, stress testing, performance
 
 ### GPU stress test (thermal stress)
 **Meaning:** Deliberately loading the GPU to reveal thermal and stability limits before certification. Consoles throttle differently from open desktop cases.

@@ -28,11 +28,6 @@
 **Usage:** "Telemetry shows a spike in fall damage deaths; we review the level design for unintended exploits."
 **Related:** events, metrics, data pipeline, privacy, GDPR compliance
 
-### A/B testing
-**Meaning:** An experimental method where two (or more) versions of a feature are shown to different player segments; performance is compared statistically.
-**Usage:** "A/B test the new battle pass price; the $9.99 group converts 20% higher than $14.99."
-**Related:** variant, cohort, statistical significance, conversion rate
-
 ### telemetry privacy / opt-in
 **Meaning:** Systems that let players choose whether their gameplay data is collected; complies with regulations like GDPR and CCPA.
 **Usage:** "The opt-in modal appears on first launch; players can decline telemetry without blocking core features."

@@ -175,7 +175,7 @@
 
 ### symbol table
 **Meaning:** A data structure mapping declared names to their scopes and attributes during semantic analysis.
-**Usage:** "insert the identifier into the symbol table;"
+**Usage:** "insert the identifier into the symbol table."
 **Related:** scope, semantic analysis, identifier
 
 ### scope resolution
@@ -185,7 +185,7 @@
 
 ### name mangling
 **Meaning:** Encoding language-level names into unique symbol names for overloading and namespaces at the object level.
-**Usage:** "C++ name mangling encodes the parameter types;"
+**Usage:** "C++ name mangling encodes the parameter types."
 **Related:** overloading, linkage, Itanium ABI
 
 ### parse error message

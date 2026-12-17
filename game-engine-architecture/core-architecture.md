@@ -248,11 +248,6 @@
 **Usage:** "Hook your system into the simulation phase so it runs before render prep."
 **Related:** engine tick, main loop, frame state, subsystem interface
 
-### render thread
-**Meaning:** The thread that owns render command generation and GPU submission, sometimes separate from the main/game thread for parallelism.
-**Usage:** "The render thread builds the frame graph while the game thread simulates the next frame."
-**Related:** main thread, multithreaded command recording, frame loop, job system
-
 ### platform services
 **Meaning:** OS-facing services (time, files, threads, memory, input) offered by the platform layer to engine core through one API.
 **Usage:** "Platform services hide the difference between Win32 files and POSIX paths."

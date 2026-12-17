@@ -110,11 +110,6 @@
 **Usage:** "Autostart should launch the tray helper, never the full editor."
 **Related:** Run key, login item, scheduled task
 
-### login item (cross-platform)
-**Meaning:** The user-facing concept of apps opening at sign-in across macOS, Windows, and Linux desktops.
-**Usage:** "Respect the user's login-item toggle; never re-enable it silently."
-**Related:** autostart, SMAppService, Run key
-
 ### StartupApproved (Windows)
 **Meaning:** Registry state recording whether a startup item is enabled in Task Manager.
 **Usage:** "Users disabling us in StartupApproved shows as Disabled in Task Manager."

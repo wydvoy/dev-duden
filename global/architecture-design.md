@@ -22,20 +22,15 @@ Terms for fundamental system design patterns, constraints and trade-offs.
 **Usage:** "Reads are strongly consistent within the cluster; cross-region reads are eventually consistent."
 **Related:** CAP theorem, availability, partition, eventual
 
-### availability (fault tolerance, always-on)
-**Meaning:** The fraction of time a service is operational and able to serve requests, even in the face of failures. One of the three CAP choices.
-**Usage:** "The system is designed for high availability; a single node failure does not stop traffic."
-**Related:** CAP theorem, consistency, partition, fault tolerance
-
 ### partition (network partition, split-brain)
 **Meaning:** A network failure that divides a distributed system into groups that can no longer communicate. Partitions force a CAP trade-off.
 **Usage:** "During the partition, the system chose availability and accepted split-brain behavior."
 **Related:** CAP theorem, availability, consistency, split-brain
 
-### idempotency (幂等性, safe retry)
+### idempotency (safe retry)
 **Meaning:** An operation is idempotent if repeating it has the same effect as doing it once. Essential for distributed retries and exactly-once semantics.
 **Usage:** "The idempotent write endpoint can be safely retried after a network timeout."
-**Related:** retry, exactly-once, exactly-once delivery,幂等性
+**Related:** retry, exactly-once delivery
 
 ### consensus (distributed consensus, agreement protocol)
 **Meaning:** A protocol that lets distributed nodes agree on a single value or state, even with failures. Paxos and Raft are common algorithms.
@@ -137,35 +132,10 @@ Terms for fundamental system design patterns, constraints and trade-offs.
 **Usage:** "The sidecar proxies all outbound traffic; the application doesn't know about the network."
 **Related:** service mesh, proxy, observability, pattern
 
-### circuit breaker (resilience pattern)
-**Meaning:** A pattern that short-circuits calls to a failing dependency after a threshold of errors, preventing cascade failure. See also the reliability section.
-**Usage:** "The circuit breaker trips when the downstream error rate exceeds 5 percent for thirty seconds."
-**Related:** resilience, degradation, retry, fault tolerance
-
-### retry storm
-**Meaning:** Concurrent retries across many clients that amplify load and worsen the failure they are trying to recover from. See also the reliability section.
-**Usage:** "The retry storm collapsed the database; we added jitter to the backoff."
-**Related:** backoff, circuit breaker, idempotency, overload
-
-### graceful degradation (partial failure)
-**Meaning:** Losing non-essential functionality under stress while preserving the critical path. An explicit design choice, not something to hope happens. See also the reliability section.
+### graceful degradation
+**Meaning:** Losing non-essential functionality under stress while preserving the critical path. An explicit design choice, not something to hope happens.
 **Usage:** "Under load the UI degrades gracefully: recommendations are disabled but checkout stays up."
 **Related:** load shedding, circuit breaker, fallback, degradation
-
-### failover (failover, switchover)
-**Meaning:** The automated or manual process of switching to a redundant component when the primary fails. A core reliability pattern. See also the reliability section.
-**Usage:** "The failover to the secondary data center completed in under thirty seconds."
-**Related:** redundancy, failover, blast radius, DR
-
-### redundancy (high availability, HA)
-**Meaning:** Designing multiple independent paths so that failure of one does not lose service. Redundancy eliminates single points of failure. See also the reliability section.
-**Usage:** "We added a second availability zone for redundancy; the failover test passed."
-**Related:** failover, HA, blast radius, DR
-
-### blast radius (blast area, failure domain)
-**Meaning:** The scope of impact when a component fails, expressed in affected users, services or data. Used to size SLOs and plan failover. See also the reliability section.
-**Usage:** "The blast radius is limited to the us-east-1 region because the database is multi-region."
-**Related:** incident, SLO, failover, redundancy
 
 ### availability zone (AZ, region)
 **Meaning:** An isolated partition of a cloud region, with independent power, cooling and networking. Multiple AZs in a region provide redundancy.

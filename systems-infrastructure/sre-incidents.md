@@ -21,7 +21,7 @@
 **Related:** severity, post-mortem, runbook, escalation
 
 ### Severity Levels (P1-P4)
-**Meaning:** Categorization of incidents by impact and urgency. P1 is customer-facing outage; P2 is major degradation with workarounds; P3 is minor impact; P4 is cosmetic or docs issue.
+**Meaning:** Categorization of incidents by impact and urgency. P1 is customer-facing outage; P2 is major degradation with workarounds; P3 is minor impact; P4 is cosmetic or docs issue. The level decides how fast the incident is escalated.
 **Usage:** "The ticket was flagged P1 because users cannot log in."
 **Related:** incident, P1/P2/P3/P4, escalation, runbook
 
@@ -149,11 +149,6 @@
 **Meaning:** A rotation schedule and alerting platform that ensures someone is always responsible for responding to incidents.
 **Usage:** "The PagerDuty escalation chain pages the SRE lead then the platform team after 15 minutes."
 **Related:** severity escalation on-call rotation
-
-### Incident Command (IC)
-**Meaning:** The single person responsible for overall management of the incident response. The IC does not necessarily solve the technical problem but ensures the process runs smoothly.
-**Usage:** "The IC keeps the update cadence and protects the team from outside interference."
-**Related:** severity incident command war room
 
 ### Post-Incident Review (PIR)
 **Meaning:** A structured review after the incident is fully resolved focusing on process improvements rather than technical root cause alone.

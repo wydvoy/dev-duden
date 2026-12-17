@@ -90,15 +90,10 @@
 **Usage:** "The Jaeger UI lets us jump from the trace ID to the exact span where latency increased."
 **Related:** distributed tracing, context, parent span, root span
 
-### Incident Command
-**Meaning:** A structured role-based approach (Incident Commander, Incident Manager, Communications, etc.) for coordinating response during a production outage.
-**Usage:** "The incident commander opens a bridge assigns a triage lead and sets the update cadence every 15 minutes."
+### Incident Command (incident commander, IC)
+**Meaning:** A structured role-based approach (Incident Commander, Incident Manager, Communications, etc.) for coordinating response during a production outage. The incident commander is the single person in charge and does not have to solve the technical problem.
+**Usage:** "The incident commander opens a bridge, assigns a triage lead and sets the update cadence to every 15 minutes."
 **Related:** severity, post-mortem, runbook, escalation
-
-### Severity Levels
-**Meaning:** Categorization of incidents by impact and urgency (commonly P1 through P4 or Critical through Medium). Determines escalation speed and on-call response.
-**Usage:** "P1 means customer-facing outage; P2 means a major feature is degraded but workarounds exist."
-**Related:** incident, P1/P2/P3/P4, escalation, runbook
 
 ### Capacity Planning
 **Meaning:** Using historical metrics and growth trends to forecast future resource needs and avoid performance cliffs.

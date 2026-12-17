@@ -218,16 +218,6 @@
 **Usage:** "The trampoline calls the C function from the C++ wrapper; the thunk redirects to it."
 **Related:** call, redirect, FFI, thunk, callback, bridge
 
-### callback (callback)
-**Meaning:** A function passed to another function or FFI call that will be invoked later; often used for completion handlers.
-**Usage:** "Pass a callback to the C function so it notifies the caller when the operation completes."
-**Related:** FFI, call, invoke, completion, handler, asynchronous
-
-### async callback (async callback)
-**Meaning:** A callback that is invoked asynchronously, typically after an operation completes; used in FFI and event-driven code.
-**Usage:** "The async callback is invoked when the C function finishes; the JS runtime resumes."
-**Related:** callback, async, FFI, completion, handler, event-driven
-
 ### sync callback (sync callback)
 **Meaning:** A callback that is invoked synchronously, blocking the caller until the operation completes.
 **Usage:** "The sync callback blocks until the C function returns; used for simple FFI calls."

@@ -133,7 +133,7 @@ REST, GraphQL, RPC, webhooks, pagination, rate limiting, idempotency and version
 **Related:** event, signature verification, idempotency
 
 ### Webhook signature
-**Meaning:** An HMAC over the raw request body with a shared secret, proving the sender and that the body was not altered. Parsing the body first breaks verification.
+**Meaning:** An HMAC over the raw request body with a shared secret, proving the sender and that the body was not altered. Parsing the body first breaks verification. A signed timestamp with a short tolerance keeps old requests from being replayed.
 **Usage:** "Compute the webhook signature over the raw bytes, not the parsed JSON."
 **Related:** webhook, HMAC, raw body
 
@@ -188,7 +188,7 @@ REST, GraphQL, RPC, webhooks, pagination, rate limiting, idempotency and version
 **Related:** backoff, thundering herd, retry
 
 ### Idempotency key
-**Meaning:** A client-supplied unique value, usually a UUID in a header, that lets the server deduplicate a retried operation and return the original result. Standard for payment creation.
+**Meaning:** A client-supplied unique value, usually a UUID in a header, that lets the server deduplicate a retried operation and return the original result. Standard for payment creation. Servers usually keep the key and result for at least 24 hours.
 **Usage:** "Send an idempotency key so a retried checkout cannot double-charge."
 **Related:** idempotency, deduplication, payment intent
 

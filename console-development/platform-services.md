@@ -145,11 +145,6 @@
 **Usage:** "Privacy settings disabled the leaderboard, so the game hid the ranking UI."
 **Related:** privacy, platform services, parental controls, user settings
 
-### parental controls (family settings)
-**Meaning:** Platform features letting guardians restrict content ratings, play time and purchases for child accounts. Titles must respect these limits and communicate them.
-**Usage:** "Parental controls hid the unrated mode, so the game filtered it from the menu."
-**Related:** age rating, platform services, privacy, account system
-
 ### age verification (age gate)
 **Meaning:** Platform mechanisms verifying a user's age for mature content access, driven by account or regional rules. Age gates affect store listings and in-title flows.
 **Usage:** "The age verification gate blocked the mature content until confirmed."
@@ -254,11 +249,6 @@
 **Meaning:** Planned platform service unavailability announced in advance, which titles and stores must tolerate. Maintenance windows affect downloads, purchases and entitlement checks.
 **Usage:** "The maintenance window blocked store purchases, so the game queued the request."
 **Related:** platform services, network errors, offline mode, store packaging
-
-### account switching (profile change)
-**Meaning:** Changing the signed-in console user while a title runs, invalidating user-bound state such as saves, entitlements and achievements. Titles must rebind or revalidate on switch.
-**Usage:** "Account switching cleared the cached entitlements and revalidated the new profile."
-**Related:** user profiles, entitlement, saves, suspend/resume
 
 ### guest play (temporary account)
 **Meaning:** Playing under a limited or temporary profile without full account registration, with restricted persistence and services. Guest play must not corrupt entitled saves.

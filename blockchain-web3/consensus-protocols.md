@@ -509,7 +509,7 @@
 **Related:** Anchoring, sidechain, state root
 
 ### State Root
-**Meaning:** A cryptographic hash (Merkle root) representing the entire state of accounts and contracts at a given block height.
+**Meaning:** A cryptographic hash (Merkle root) representing the entire state of accounts and contracts at a given block height. Rollups post the state root of each L2 batch to L1, where fraud or validity proofs are checked against it.
 **Usage:** "The state root in the block header commits to all account balances and contract storage."
 **Related:** Merkle root, header, commitment
 
@@ -552,5 +552,3 @@
 **Meaning:** An attack isolating a victim node by controlling all its peer connections, feeding it a false view of the chain.
 **Usage:** "The eclipse attack partitioned the victim node, showing it a minority fork."
 **Related:** Sybil, peer connections, isolation
-
-

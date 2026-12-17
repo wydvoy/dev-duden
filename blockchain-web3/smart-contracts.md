@@ -54,7 +54,7 @@
 **Related:** SSTORE, storage, gas cost
 
 ### Calldata
-**Meaning:** The read-only input data passed to a contract function call, cheaper to access than memory or storage, containing the function selector and ABI-encoded arguments.
+**Meaning:** The read-only input data passed to a contract function call, containing the function selector and ABI-encoded arguments. Reading it directly saves the gas of copying it to memory. Rollups posted their batches as calldata before the much cheaper blobs existed.
 **Usage:** "Using calldata for external function parameters saves gas compared to memory copies."
 **Related:** ABI encoding, memory, gas optimization
 

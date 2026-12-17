@@ -113,11 +113,6 @@
 **Usage:** "All sensor frames are children of base_link in the tf tree."
 **Related:** Coordinate Frame, tf2, Robot State
 
-### Odometry
-**Meaning:** An estimate of pose and velocity derived from wheel encoders or visual odometry, forming the odom frame.
-**Usage:** "The wheel odometry drifts over time and needs correction from lidar."
-**Related:** Frame, tf2, Pose, Drift
-
 ### Clock
 **Meaning:** A ROS topic that provides a simulated or real time source for synchronized timestamps.
 **Usage:** "The /clock topic drives the simulation clock in Gazebo."
@@ -406,20 +401,10 @@
 **Usage:** "pluginlib loads the BT Navigator plugin based on the XML configuration."
 **Related:** Plugin, Extension, Runtime, Factory
 
-### Behavior Tree
-**Meaning:** A hierarchical decision structure used in Nav2 for task sequencing and recovery.
-**Usage:** "The behavior tree retries path planning if the first attempt fails."
-**Related:** Nav2, Planning, Recovery, Task
-
 ### Nav2
 **Meaning:** Navigation2, the ROS 2 navigation stack providing path planning, control, and recovery behaviors.
 **Usage:** "Nav2's DWB controller generates velocity commands from the costmap."
 **Related:** Navigation, Planning, Control, ROS 2
-
-### Costmap
-**Meaning:** A grid-based representation of obstacle costs used for path planning and avoidance.
-**Usage:** "The costmap inflates obstacles so the planner keeps a safety margin."
-**Related:** OccupancyGrid, Planning, Obstacle, Inflation
 
 ### Inflation Layer
 **Meaning:** A costmap layer that expands obstacle costs outward by a configurable radius.

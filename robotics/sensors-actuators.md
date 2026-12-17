@@ -186,11 +186,6 @@
 **Usage:** "INS bridges GPS outages in tunnels using IMU propagation."
 **Related:** IMU, Navigation, Dead Reckoning
 
-### IMU Bias
-**Meaning:** Systematic measurement offset in accelerometer/gyroscope.
-**Usage:** "Online bias estimation prevents exponential attitude drift."
-**Related:** Calibration, Drift, Offset
-
 ### IMU Noise Density
 **Meaning:** The white noise spectral density of an IMU axis.
 **Usage:** "Low noise density IMU smooths orientation during integration."

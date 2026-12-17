@@ -110,11 +110,6 @@
 **Usage:** "Root detection probes for magisk paths before showing the paywall."
 **Related:** Magisk, su, Detection Bypass, Integrity
 
-### Jailbreak Detection
-**Meaning:** iOS checks for Cydia paths, fork success, suspicious dylibs, and sandbox write escapes. Detection lists are maintained per community signatures.
-**Usage:** "Jailbreak detection iterates known paths then tries a sandbox write."
-**Related:** Jailbreak, Detection Bypass, Shadow, Environment Check
-
 ### Anti-Tamper (Integrity Protection)
 **Meaning:** Self-checks verifying code, signature, or resources haven't been modified. Anti-tamper compares hashes and signature certificates at runtime.
 **Usage:** "Anti-tamper kills the app if the signing certificate changed."

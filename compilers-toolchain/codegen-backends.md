@@ -149,8 +149,8 @@
 **Related:** prologue, spill slot, stack pointer
 
 ### frame pointer
-**Meaning:** A register that holds the base of the current stack frame, enabling stable addressing of locals.
-**Usage:** "with the frame pointer omitted, the debugger cannot walk the frame."
+**Meaning:** A register that holds the base of the current stack frame, enabling stable addressing of locals. It makes stack unwinding simple, but optimized builds often omit it.
+**Usage:** "with the frame pointer omitted, the debugger needs unwind tables to walk the stack."
 **Related:** stack pointer, debug info, unwinding
 
 ### red zone
@@ -170,7 +170,7 @@
 
 ### tail call optimization (TCO)
 **Meaning:** Eliminating a caller's frame when returning directly from a call, avoiding stack growth.
-**Usage:** "TCO turns the recursive descent into a loop."
+**Usage:** "TCO turns the tail-recursive function into a loop."
 **Related:** tail call, stack depth, recursion
 
 ### indirect call
@@ -279,7 +279,7 @@
 **Related:** target description, code generation, pattern
 
 ### intrinsic
-**Meaning:** A compiler-known operation, such as a vector shuffle or prefetch, that maps to specific target semantics.
+**Meaning:** A compiler-known operation, such as a vector shuffle or prefetch, that maps to specific target semantics. JIT compilers have them too, for example for math methods.
 **Usage:** "the source calls a prefetch intrinsic directly."
 **Related:** builtin, lowering, SIMD
 
@@ -347,11 +347,6 @@
 **Meaning:** The byte order used to store multi-byte values, big-endian or little-endian, which affects codegen and data layout.
 **Usage:** "the backend emits byte-swap instructions on the big-endian target."
 **Related:** data layout, ABI, byte swap
-
-### name mangling (Itanium ABI)
-**Meaning:** The encoding of typed names in symbols, used for overloading and namespaces across C++ compilers.
-**Usage:** "the mangled name encodes the parameter types."
-**Related:** ABI, symbol, C++
 
 ### symbol visibility
 **Meaning:** Controlling whether an object's symbols are exported from a shared library.

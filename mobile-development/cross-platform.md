@@ -535,11 +535,6 @@
 **Usage:** "React Navigation linking config maps URLs to nested stacks."
 **Related:** Deep Linking, Stack Navigator, Linking Config, Navigation State
 
-### SQLite (Cross-Platform Layers)
-**Meaning:** Embedded SQLite accessed via SQLDelight (KMP), Drift (Flutter), op-sqlite (RN), and WatermelonDB. Cross-platform DB layers share schemas with native drivers.
-**Usage:** "Drift generates Dart DAO code over the shared SQLite schema."
-**Related:** SQLDelight, Drift, WatermelonDB, Offline-First
-
 ### SQLDelight (KMP)
 **Meaning:** Square's type-safe SQL code generator for Kotlin Multiplatform. SQLDelight compiles .sq files to typed Kotlin APIs per platform.
 **Usage:** "SQLDelight queries compile to type-safe Kotlin for both platforms."

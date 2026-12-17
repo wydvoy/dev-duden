@@ -197,11 +197,6 @@ Rendering strategies, hydration, bundlers, module systems, and package managemen
 **Usage:** "The CSS filename carries a content hash, so run `Cache-Control: immutable`."
 **Related:** cache busting, chunk, ETag
 
-### Minification
-**Meaning:** Shrinking emitted files by removing whitespace, shortening identifiers, and folding constants. It is best done with a dedicated minifier or the bundler's built-in one.
-**Usage:** "Minification and gzip together cut the payload to a fifth."
-**Related:** compression, dead code elimination, bundler
-
 ### Transpilation
 **Meaning:** Rewriting modern syntax and non-standard extensions into code the target browsers can run, via a compiler such as Babel or TypeScript. It runs per file inside the bundler.
 **Usage:** "The framework's JSX is transpiled before the module graph is resolved."

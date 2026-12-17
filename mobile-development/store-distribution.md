@@ -5,11 +5,6 @@
 **Usage:** "Create the production release in Play Console and start the rollout."
 **Related:** App Bundle, Release Track, Play Integrity, Data Safety
 
-### App Store Connect
-**Meaning:** Apple's portal for submitting iOS apps, managing metadata, pricing, TestFlight, and analytics. App Store Connect is the center of Apple's distribution process.
-**Usage:** "Submit the build for review from App Store Connect tonight."
-**Related:** TestFlight, App Review, IPA, Metadata
-
 ### App Review (Apple)
 **Meaning:** Apple's human-plus-automated review of submitted apps against the App Store Review Guidelines. Review typically takes 24-48 hours per submission.
 **Usage:** "App Review rejected us for the missing account-deletion flow."
@@ -129,11 +124,6 @@
 **Meaning:** Play Console's disclosure of data collected, shared, purposes, and security practices. Data Safety must match actual SDK behavior.
 **Usage:** "Declare the analytics SDK's device ID in Data Safety or face removal."
 **Related:** Privacy Label, Data Collection, SDK Declaration, Policy
-
-### Privacy Nutrition Label (Apple)
-**Meaning:** App Store Connect's structured disclosure of data types collected and linked to identity. The label renders on the product page.
-**Usage:** "Fix the label: we link the email for marketing but said we don't."
-**Related:** Data Safety, Privacy Manifest, Data Linked to You, Tracking
 
 ### Data Collection Declaration
 **Meaning:** The formal statement of what user data an app and its SDKs collect, share, and retain. Declarations are audited against binary behavior.
@@ -539,4 +529,3 @@
 **Meaning:** Play requirements to ship 64-bit native code and per-ABI splits. 32-bit-only apps are blocked from modern submission.
 **Usage:** "Ship arm64 splits; 32-bit-only builds can't update anymore."
 **Related:** AAB, Split APK, 64-bit, ABI
-

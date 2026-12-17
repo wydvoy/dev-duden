@@ -347,11 +347,6 @@ Terms for observing a program while it runs: breakpoints, tracing, stepping, API
 **Usage:** "Side-channel observation on the comparison reveals the correct key byte by byte."
 **Related:** timing, taint analysis, measurement, oracle
 
-### timing check
-**Meaning:** A test of how long an operation takes, used by analyzers or used to detect debuggers and emulators.
-**Usage:** "The function fails only if the elapsed time exceeds a few milliseconds; that is an anti-debug timing check."
-**Related:** anti-debug, time-based analysis, fault injection, counter
-
 ### memory access logging
 **Meaning:** Recording every read and write of memory during a run for later analysis.
 **Usage:** "Memory access logging found the write that clears the trial flag."

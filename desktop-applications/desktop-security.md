@@ -60,9 +60,9 @@
 **Usage:** "Zone.Identifier propagates through some copy tools and not others."
 **Related:** Mark of the Web, ADS, provenance
 
-### Gatekeeper (security, see also macOS)
+### Gatekeeper
 **Meaning:** macOS's launch policy enforcing Developer ID signatures and notarization for downloaded code.
-**Usage:** "Gatekeeper is a reputation system with a signature requirement."
+**Usage:** "Gatekeeper blocked the download because the app was never notarized."
 **Related:** notarization, quarantine, codesign
 
 ### notarization ticket

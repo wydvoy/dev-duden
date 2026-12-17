@@ -14,29 +14,19 @@
 **Related:** WHQL, Driver Compatibility, Test Lab
 
 ### Secure Boot
-**Meaning:** A UEFI firmware feature that ensures only signed binaries execute during the boot process.
-**Usage:** Drivers must be signed with a key trusted by the platform's Secure Boot implementation.
+**Meaning:** A UEFI firmware feature that starts only boot software signed with a trusted key.
+**Usage:** The bootloader must be signed with a key from the firmware's Secure Boot database, or the firmware refuses to start it.
 **Related:** Firmware, Boot Chain, PKI
-
-### HVCI (Hypervisor-Protected Code Integrity)
-**Meaning:** A Windows security feature that protects kernel-mode code from being modified by unsigned code.
-**Usage:** HVCI forces all kernel-mode code to be signed and validated at runtime via CET.
-**Related:** Code Integrity, CET, Kernel Security
 
 ### Code Integrity (CI)
 **Meaning:** The Windows security subsystem that enforces driver and binary signature requirements.
 **Usage:** CI policy can be configured to block vulnerable drivers and enforce signature requirements.
 **Related:** HVCI, Driver Signature, Kernel Security
 
-### PPL (Protected Process Light)
-**Meaning:** A Windows feature that marks a process as protected, preventing debugging and code modification.
-**Usage:** DRM and some security drivers use PPL to protect their code integrity from inspection.
-**Related:** DRM, Kernel Protection, Anti-Tamper
-
-### Kernel Patch Protection (PatchGuard)
-**Meaning:** A Windows feature that monitors and restricts changes to the kernel's core data structures.
-**Usage:** KPP detects and stops unauthorized modifications to the kernel, including SSDT hooks.
-**Related:** KPP, Kernel Stability, Security Update
+### Kernel Patch Protection (KPP, PatchGuard)
+**Meaning:** A Windows feature that checks the kernel's code and core data structures and stops the system when they were changed.
+**Usage:** KPP detects unauthorized kernel changes such as SSDT hooks and crashes the system with CRITICAL_STRUCTURE_CORRUPTION (0x109).
+**Related:** PatchGuard, Kernel Stability, SSDT Hook
 
 ### Vulnerable Driver Blocklist
 **Meaning:** A Windows-maintained list of known vulnerable drivers that are blocked from loading.
@@ -52,11 +42,6 @@
 **Meaning:** The process of verifying a driver's integrity and authenticity before allowing it to load; often used in hypervisor scenarios.
 **Usage:** Attestation ensures the driver has not been tampered with since it was signed.
 **Related:** Driver Signature, Secure Boot, Trust Chain
-
-### Test Signing
-**Meaning:** A Windows boot configuration that allows unsigned or test-signed drivers to load; enabled via bcdedit.
-**Usage:** Test signing is used during driver development and debugging; not for production use.
-**Related:** Driver Signature, Development, bcdedit
 
 ### Self-Signed Certificate
 **Meaning:** A certificate signed by the same entity that created it; used for internal driver testing.

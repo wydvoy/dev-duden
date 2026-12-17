@@ -28,11 +28,6 @@
 **Usage:** Netlink is used by tools like ip route and ethtool to communicate with the kernel.
 **Related:** User-Space, Routing, ethtool
 
-### Ioctl (Input/Output Control)
-**Meaning:** A system call used to send device-specific commands to a device driver; often with struct arguments.
-**Usage:** The FIODETACH ioctl detaches a device from the kernel.
-**Related:** Device Driver, Struct Arguments, FIODETACH
-
 ### Workqueue
 **Meaning:** A kernel mechanism for deferring work to a kernel thread; similar to work items in Windows.
 **Usage:** Workqueues are used to process network packets or filesystem operations outside of interrupt context.
@@ -102,16 +97,6 @@
 **Meaning:** An operation that completes without interruption; used for reference counting and lock-free data structures.
 **Usage:** Atomic operations are provided by the kernel's atomic API; include atomic_inc and atomic_dec.
 **Related:** Reference Count, Lock-Free, atomic_inc
-
-### Spinlock (Linux)
-**Meaning:** A synchronization primitive that busy-waits; similar to Windows spinlocks; IRQL must be considered.
-**Usage:** Spinlocks are acquired with spin_lock_irqsave and released with spin_unlock_irqrestore.
-**Related:** IRQL, Interrupt Context, spin_lock_irqsave
-
-### Mutex (Linux)
-**Meaning:** A sleeping mutual exclusion lock; can block and schedule; similar to Windows mutexes.
-**Usage:** Mutexes should be used at PASSIVE_IRQ; cannot be used in interrupt context.
-**Related:** PASSIVE_LEVEL, Block, Schedule
 
 ### Semaphore
 **Meaning:** A synchronization primitive that can limit the number of concurrent users; similar to mutexes but with a count.
@@ -194,7 +179,7 @@
 **Related:** Bottom Half, NET softirq, Network Processing
 
 ### Hard IRQ
-**Meaning:** The physical interrupt line driven by hardware; handler runs at the device's interrupt level.
+**Meaning:** The Linux term for an interrupt raised by hardware and its immediate handler, which runs with local interrupts disabled and must not sleep.
 **Usage:** Hard IRQ handlers typically defer work to softirqs or tasklets.
 **Related:** Interrupt Line, Device Level, Top Half
 
@@ -204,7 +189,7 @@
 **Related:** Bottom Half, Interrupt Context, System Worker
 
 ### RCU (Read-Copy-Update)
-**Meaning:** A synchronization pattern that allows readers to proceed without locks; writers copy data before replacing it.
+**Meaning:** A synchronization pattern that allows readers to proceed without locks; writers copy data before replacing it. The old copy is freed only after a grace period, when no reader can still use it.
 **Usage:** RCU is used extensively in the Linux kernel for linked list traversal without locking.
 **Related:** Read Lock, Writer, Grace Period
 
@@ -222,11 +207,6 @@
 **Meaning:** A buffer allocated for DMA operations; similar to MDLs in Windows.
 **Usage:** DMA buffers are allocated with dma_alloc_coherent or get_dma_buf.
 **Related:** DMA, Memory Allocation, dma_alloc_coherent
-
-### IOMMU
-**Meaning:** A hardware unit that provides isolation for DMA devices; similar to Windows IOMMU.
-**Usage:** The IOMMU protects against device DMA attacks; manages DMA mapping and unmapping.
-**Related:** Device Isolation, DMA Mapping, VT-d
 
 ### PCI Driver
 **Meaning:** A driver that manages PCI devices; similar to Windows PCI bus drivers.

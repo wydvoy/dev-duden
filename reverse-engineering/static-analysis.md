@@ -348,7 +348,7 @@ Terms for understanding a binary without running it: disassembly, decompilation,
 **Related:** binary diffing, clustering, fingerprint, family attribution
 
 ### entry point
-**Meaning:** The address where execution begins, such as the executable entry or a TLS callback.
+**Meaning:** The address where execution begins, as given in the executable's header; TLS callbacks run even before it. In firmware it is the reset handler from the vector table.
 **Usage:** "The entry point is not `main`; it is the CRT startup that calls `main`."
 **Related:** startup routine, TLS callback, function identification, OEP
 

@@ -132,7 +132,7 @@
 **Related:** Guard Switch, Trapped Key, Safety
 
 ### Emergency Stop (E-Stop)
-**Meaning:** A Category 0/1 stop initiated by a mushroom button cutting or braking drives.
+**Meaning:** A Category 0/1 stop initiated by a mushroom button cutting or braking drives. Category 0 cuts power at once; Category 1 brakes under control first and then cuts power.
 **Usage:** "E-stop latching button resets only by deliberate twist-release."
 **Related:** Safety-Rated Stop, Category 0, Mushroom
 

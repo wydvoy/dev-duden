@@ -202,11 +202,6 @@ Browser fundamentals: the DOM and BOM, the render tree, the event loop, workers,
 **Usage:** "Move the diffing to the worker, it is taking 300 ms on the main thread."
 **Related:** web worker, long task, event loop
 
-### Long task
-**Meaning:** Any main-thread task over 50 ms, measured by the Long Tasks API and a contributor to poor INP. Splitting it yields to the browser between pieces.
-**Usage:** "The hydration pass shows up as a 480 ms long task."
-**Related:** main thread, INP, scheduler.yield
-
 ### requestAnimationFrame
 **Meaning:** Schedules a callback just before the next paint, so animations stay in step with the display refresh. It runs once per frame and pauses in background tabs.
 **Usage:** "Use `requestAnimationFrame` for the scroll animation, not `setInterval`."
@@ -334,7 +329,7 @@ Browser fundamentals: the DOM and BOM, the render tree, the event loop, workers,
 
 ### Origin
 **Meaning:** The scheme, host, and port triple that defines a security and storage boundary. Scripts from one origin cannot read another origin's DOM or storage.
-**Usage:** "localhost:3000 and localhost:8080 are different origins, so cookies are not shared."
+**Usage:** "localhost:3000 and localhost:8080 are different origins, so localStorage is not shared."
 **Related:** same-origin policy, CORS, cookie scope
 
 ### Content Security Policy (basics)

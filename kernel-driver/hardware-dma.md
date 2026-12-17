@@ -1,8 +1,3 @@
-### DMA (Direct Memory Access)
-**Meaning:** A mechanism that allows hardware subsystems to transfer data to and from system memory independently of the CPU.
-**Usage:** The device programs the DMA controller to transfer data to the network card buffer.
-**Related:** IOMMU, MSI, Scatter-Gather List
-
 ### IOMMU (Input-Output Memory Management Unit)
 **Meaning:** A hardware unit that provides isolation for DMA devices; prevents unauthorized memory access by peripherals.
 **Usage:** The IOMMU restricts which devices can DMA into which physical memory regions.
@@ -14,8 +9,8 @@
 **Related:** Interrupt, Device Driver, CPU Signal
 
 ### MSI-X
-**Meaning:** An extended version of MSI that supports multiple vectors; each vector can have its own trigger address and message data.
-**Usage:** The device configures MSI-X vectors through the PCI configuration space.
+**Meaning:** An extended version of MSI with up to 2048 vectors instead of 32; each vector has its own address and message data.
+**Usage:** The operating system writes the MSI-X vectors into a table in one of the device's memory BARs.
 **Related:** MSI, Multiple Vectors, PCIe
 
 ### BAR (Base Address Register)

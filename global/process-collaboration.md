@@ -43,7 +43,7 @@ Terms for how engineers plan, review and work together across teams.
 **Related:** code review, criteria, quality, consistency
 
 ### pull request (PR, merge request)
-**Meaning:** A mechanism in version control to propose changes, initiate discussion and request review before merging into the default branch. The PR is the unit of change and review.
+**Meaning:** A feature of hosting platforms such as GitHub to propose changes, discuss them and request review before they are merged into another branch. The PR is the unit of change and review.
 **Usage:** "Open a PR against main; the pipeline will run and the team will review."
 **Related:** merge, branch, review, CI
 
@@ -51,11 +51,6 @@ Terms for how engineers plan, review and work together across teams.
 **Meaning:** A situation where two changes modify the same lines and the tool cannot automatically reconcile them. Must be resolved manually before merge.
 **Usage:** "There's a merge conflict in the config file; both sides added different defaults."
 **Related:** version control, git, resolve, rebase
-
-### merge queue (merge train, commit queue)
-**Meaning:** A queue that merges PRs one at a time into the main branch, running the full pipeline on each to protect the trunk from bad changes. Merge queues serialize contributions while keeping throughput high.
-**Usage:** "The merge queue serializes PRs so the main branch always has a green build."
-**Related:** pipeline, CI, PR, trunk-based development
 
 ### branch protection rule (protected branch, branch rule)
 **Meaning:** A repository setting that requires status checks, reviews or other conditions before pushes to a branch are allowed. Common on main and release branches.
@@ -127,11 +122,6 @@ Terms for how engineers plan, review and work together across teams.
 **Usage:** "The CI/CD pipeline runs unit tests, integration tests and then deploys to staging."
 **Related:** pipeline, CI, CD, deployment
 
-### feature flag (toggle, flipper)
-**Meaning:** A runtime switch that enables or disables a code path without a new deploy. Feature flags support gradual rollout and quick rollback, and are often managed via a feature flag framework.
-**Usage:** "The feature flag lets us enable the new checkout flow for 10 percent of users."
-**Related:** deployment, canary, blue-green, toggle
-
 ### canary release (canary, incremental rollout)
 **Meaning:** Deploying a new version to a small subset of users or instances first, then expanding if no errors appear. Canary releases limit risk and provide real-world validation.
 **Usage:** "The canary is at 5 percent; monitor the error rate before expanding."
@@ -151,11 +141,6 @@ Terms for how engineers plan, review and work together across teams.
 **Meaning:** A period before a release during which no new code or features are merged into the release branch. Freeze ensures stability and allows the team to focus on testing and bug fixes.
 **Usage:** "The release freeze starts on December 1; no new features after that date."
 **Related:** release, stability, testing, bug fixes
-
-### hotfix (bugfix release, emergency patch)
-**Meaning:** A targeted release that fixes a critical bug in production, built and deployed outside the normal release cycle. Hotfixes must be low risk and well tested, and are typically cherry-picked from main.
-**Usage:** "The hotfix for the payment crash is being built and will be deployed immediately."
-**Related:** release, emergency, patch, cherry-pick
 
 ### cherry-pick (selective commit)
 **Meaning:** The act of applying a specific commit from one branch to another, typically used to bring a hotfix or a bug fix from main to a release branch without merging the entire branch.
@@ -201,8 +186,3 @@ Terms for how engineers plan, review and work together across teams.
 **Meaning:** The deliberate act of removing a feature, API or service that is no longer needed. Sunset follows a deprecation period and includes communication to affected users.
 **Usage:** "We're sunsetting the v1 API on June 1; the deprecation period ended May 1."
 **Related:** deprecation, version, migration, removal
-
-### pipeline as code (pipeline-as-code, declarative pipeline)
-**Meaning:** Defining the CI/CD pipeline in a file version-controlled alongside the application, so the pipeline itself is tracked, reviewed and changeable like application code. Pipeline as code enables governance and rapid iteration.
-**Usage:** "We moved the pipeline YAML into the repo; now a PR can change the deployment process."
-**Related:** pipeline, CD, version, governance

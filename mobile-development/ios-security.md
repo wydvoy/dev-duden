@@ -81,7 +81,7 @@
 **Related:** TCC, Info.plist, App Review, Permission Prompt
 
 ### Keychain (iOS)
-**Meaning:** Apple's encrypted per-device credential store protected by the Secure Enclave and device passcode classes. Keychain items survive app updates but not uninstall (by default).
+**Meaning:** Apple's encrypted per-device credential store protected by the Secure Enclave and device passcode classes. Keychain items survive app updates and normally stay on the device even after the app is uninstalled.
 **Usage:** "Store the refresh token in the Keychain, never UserDefaults."
 **Related:** Keychain Access Control, kSecAttrAccessible, SecItem, Secure Enclave
 
@@ -94,11 +94,6 @@
 **Meaning:** The entitlement letting apps from the same team share Keychain items. Access groups scope sharing to apps signed by the same team.
 **Usage:** "Add the shared access group so the extension reads the main app's token."
 **Related:** Entitlements, App Groups, Team ID, Sharing
-
-### Secure Enclave
-**Meaning:** The isolated coprocessor storing cryptographic keys and performing Face ID matching. Keys generated in the Enclave cannot be extracted by iOS.
-**Usage:** "The signing key lives in the Secure Enclave; the app only asks it to sign."
-**Related:** Keychain, Biometrics, SEP, Hardware Keys
 
 ### FairPlay
 **Meaning:** Apple's DRM system encrypting App Store binaries and media with per-device keys. FairPlay decryption requires loaded keys on a legitimate device, blocking simple IPA extraction.
@@ -119,11 +114,6 @@
 **Meaning:** Asset packs downloaded by the OS only when needed, purged under storage pressure. ODR tags prefetch content and release it later.
 **Usage:** "Put the tutorial videos in an on-demand tag so the install stays small."
 **Related:** App Thinning, Asset Pack, Prefetch, NSBundleResourceRequest
-
-### Code Signing (iOS)
-**Meaning:** Cryptographic signing chaining the binary to Apple certificates and entitlements. The kernel verifies signatures on load and refuses tampered code.
-**Usage:** "Re-sign the patched binary or the kernel kills it at launch."
-**Related:** Provisioning Profile, Entitlements, AMFI, Signature Verification
 
 ### AMFI (Apple MobileFileIntegrity)
 **Meaning:** The kernel subsystem enforcing code-signing policy, entitlements, and library validation. AMFI rejects unsigned or improperly entitled code.
@@ -205,11 +195,6 @@
 **Usage:** "SIP stopped the injection into Finder; target a user app instead."
 **Related:** Gatekeeper, Library Validation, Rootless, Protected Processes
 
-### Entitlements (Security)
-**Meaning:** Signed claims granting an app capabilities the sandbox otherwise denies, enforced by AMFI. Security-relevant entitlements include get-task-allow and application-groups.
-**Usage:** "get-task-allow in a release build would let debuggers attach: strip it."
-**Related:** get-task-allow, AMFI, Provisioning, Capabilities
-
 ### get-task-allow
 **Meaning:** The entitlement allowing debuggers to attach to a process, present in development builds. Shipping it enables attach attacks; App Store builds must omit it.
 **Usage:** "Review flagged get-task-allow in the production entitlements."
@@ -290,21 +275,6 @@
 **Usage:** "The banking app's jailbreak detection found /Applications/Cydia.app."
 **Related:** Root Detection, Tweak Bypass, Hooking, Integrity Check
 
-### Root Detection (Tweak Bypass)
-**Meaning:** Bypasses like Liberty Lite or Shadow hiding jailbreak traces from specific apps. Bypass tweaks hook detection APIs per app.
-**Usage:** "Enable the bypass tweak for the banking app only, not globally."
-**Related:** Jailbreak Detection, Shadow, Hooking, Arms Race
-
-### Frida Gadget (iOS)
-**Meaning:** A Frida server library embedded in an app for instrumentation on non-jailbroken devices. Repacked apps with the gadget accept script injection.
-**Usage:** "Re-sign the app with the Frida gadget to trace it without jailbreaking."
-**Related:** Frida, Repackaging, Code Signing, Instrumentation
-
-### Objection (iOS)
-**Meaning:** A Frida-based REPL toolkit for exploring iOS apps: keychain dumps, heap search, jailbreak detection bypass. Objection rides on Frida sessions.
-**Usage:** "Dump the keychain with Objection's ios keychain dump command."
-**Related:** Frida, REPL, Keychain Dump, Runtime Exploration
-
 ### App Sandbox (Seatbelt Profile) Bypass
 **Meaning:** Exploiting a privileged daemon or entitlement to escape an app container. Sandbox bypasses typically abuse overly broad entitlements.
 **Usage:** "The over-privileged helper daemon was the sandbox bypass."
@@ -359,4 +329,3 @@
 **Meaning:** Organization-managed Apple IDs and declarative policies replacing traditional MDM profiles. Declarative management declares desired state the device enforces.
 **Usage:** "Declarative management pushes the software update declaration automatically."
 **Related:** MDM, Managed Device, Apple Business Manager, Supervised
-

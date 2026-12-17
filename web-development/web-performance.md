@@ -272,11 +272,6 @@ Core Web Vitals, the critical rendering path, loading strategies, and budgets.
 **Usage:** "The service worker made repeat LCP 300 ms, first visits unchanged."
 **Related:** Cache Storage, service worker, LCP
 
-### PerformanceObserver (Web Vitals measurement)
-**Meaning:** The API delivering LCP, INP/CLS entries, long tasks, and resource timing to page code for RUM beacons. It is how field numbers get collected.
-**Usage:** "Wire a PerformanceObserver to send LCP on `visibilitychange`."
-**Related:** RUM, Core Web Vitals, field data
-
 ### Resource timing
 **Meaning:** Per-resource timing breakdowns (DNS, connect, TLS, request, response) exposed via PerformanceObserver. It pinpoints which asset class is slow.
 **Usage:** "Resource timing showed TLS was 40% of the font load."

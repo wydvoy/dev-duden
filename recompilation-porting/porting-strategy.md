@@ -92,8 +92,8 @@ Terms for choosing and executing a port: wrapper, source port or rewrite, and th
 **Usage:** "Filesystem abstraction isolates the save-directory policy from everything else."
 **Related:** save system portability, path sanitisation, case sensitivity, platform abstraction layer
 
-### path sanitisation (path validation port)
-**Meaning:** Normalising and validating file paths across platform rules: separators, lengths, forbidden characters. Path handling is where port saves silently fail.
+### path sanitisation
+**Meaning:** Normalising and validating file paths across platform rules: separators, upper and lower case, lengths, forbidden characters. Wrong path handling is a common reason why a ported game silently fails to save.
 **Usage:** "Path sanitisation rejects traversal attempts on the PC build."
 **Related:** filesystem abstraction, save system portability, security hardening
 
@@ -103,7 +103,7 @@ Terms for choosing and executing a port: wrapper, source port or rewrite, and th
 **Related:** filesystem abstraction, asset manifest, asset format conversion
 
 ### asset manifest (asset index file)
-**Meaning:** A generated table of asset names and locations used to resolve lookups portably. Manifests replace console filesystem conventions.
+**Meaning:** A generated table of asset names and locations used to resolve lookups portably. Manifests replace console filesystem conventions. In a conversion pipeline the manifest also records each conversion and its target format, so the run can be checked and repeated.
 **Usage:** "The asset manifest resolved the renamed asset paths at load time."
 **Related:** filesystem abstraction, asset format conversion, asset repacking
 

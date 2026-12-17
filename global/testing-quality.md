@@ -112,7 +112,7 @@ Terms for test design, verification strategy and measuring how much a suite is w
 **Usage:** "The old version is the oracle for this optimization; the outputs must match byte for byte."
 **Related:** differential testing, assertion, golden file
 
-### smoke test
+### smoke test (build verification test)
 **Meaning:** A shallow check that the system starts and the main path works. Its job is a quick signal after a build, not depth.
 **Usage:** "The post-deploy smoke test only logs in and fetches one page, and it catches most broken builds."
 **Related:** sanity check, tracer bullet, canary
@@ -123,12 +123,12 @@ Terms for test design, verification strategy and measuring how much a suite is w
 **Related:** smoke test, verification, baseline
 
 ### regression
-**Meaning:** A behaviour that used to work and now does not, caused by a recent change. Every regression should leave a test behind.
+**Meaning:** A behaviour that used to work and now does not, caused by a recent change. Every regression should leave a test behind. A performance regression makes speed or resource use worse than the baseline.
 **Usage:** "The search endpoint returns fewer results: that's a regression from yesterday's pagination work."
 **Related:** regression test, bisection, baseline
 
 ### baseline
-**Meaning:** A measured reference state used to detect change, in tests, performance or snapshots. Without a recorded baseline, "it feels slower" is not evidence.
+**Meaning:** A measured reference state used to detect change, in tests, performance or snapshots. Without a recorded baseline, "it feels slower" is not evidence. Workload and configuration must stay the same for both measurements.
 **Usage:** "Commit the baseline timing before touching the loop, then compare after."
 **Related:** benchmark, regression, acceptance criteria
 

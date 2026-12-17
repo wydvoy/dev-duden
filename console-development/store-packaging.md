@@ -95,20 +95,10 @@
 **Usage:** "Update store metadata separately; do not bundle it with a code patch."
 **Related:** store listing, age rating, content descriptors, review
 
-### age rating (rating submission)
-**Meaning:** The formal rating application to a regional rating body, producing a classification and certificate required for store sale. Ratings are region-specific.
-**Usage:** "Submit the age rating before store review, not after."
-**Related:** age rating certificate, region codes, content descriptors, certification
-
 ### rating certificate (classification certificate)
 **Meaning:** The official document from a rating body classifying a game for a region. It must match the submitted build's content exactly.
 **Usage:** "The rating certificate and store metadata must agree on content descriptors."
 **Related:** age rating, content descriptors, store listing, region codes
-
-### content descriptors (rating tags)
-**Meaning:** Standard labels describing violence, language, gambling or other content factors behind an age rating. They must accurately describe the submitted game.
-**Usage:** "Content descriptors missed the simulated gambling, so resubmit the rating evidence."
-**Related:** age rating, rating certificate, store metadata, certification
 
 ### region codes (regional identifiers)
 **Meaning:** Platform and rating region codes controlling where and how a title can be sold and displayed. Region codes affect language sets, ratings and store availability.
@@ -116,7 +106,7 @@
 **Related:** store submission, age rating, localisation, certification
 
 ### regional submission (per-region release)
-**Meaning:** Separate submissions or metadata updates for different sales regions, driven by rating and legal differences. One build may satisfy multiple regions with per-region listings.
+**Meaning:** Separate submissions or metadata updates for different sales regions, driven by rating and legal differences. One build may satisfy multiple regions with per-region listings. A build approved in one region may need changes for another.
 **Usage:** "Regional submission split the language set by rating territory."
 **Related:** region codes, age rating, store listing, certification
 
@@ -224,11 +214,6 @@
 **Meaning:** Encryption applied to specific package content such as assets or media, separate from package signing. Content encryption is enforced at load time.
 **Usage:** "The content encryption key was missing from the manifest, so assets failed to load."
 **Related:** encryption, package signing, entitlement, security
-
-### entitlement check (store entitlement)
-**Meaning:** Verification that a user or console is entitled to run or download a package, patch or DLC. Checks can be online, cached or hardware-bound.
-**Usage:** "The entitlement check failed offline, so show the cached owned state."
-**Related:** entitlement, package, store submission, account system
 
 ### family sharing (shared entitlements)
 **Meaning:** Platform features allowing multiple accounts or consoles to share a title's entitlement, subject to platform rules. Shared entitlements complicate DLC and save access.

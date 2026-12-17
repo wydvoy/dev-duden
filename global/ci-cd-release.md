@@ -22,16 +22,6 @@ Terms for build pipelines, delivery patterns and release management.
 **Usage:** "The pipeline publishes the Docker image as an artifact to the registry."
 **Related:** build, package, registry, version
 
-### canary release (canary, incremental rollout)
-**Meaning:** Deploying a new version to a small subset of users or instances first, then expanding if no errors appear. Used to limit risk.
-**Usage:** "The canary is at 5 percent; monitor the error rate before expanding."
-**Related:** deployment, feature flag, blue-green, gradual rollout
-
-### blue-green deployment (blue/green, dual deployment)
-**Meaning:** Running two identical production environments and switching traffic from one to the other. Blue is current, green is new.
-**Usage:** "Blue-green lets us roll back instantly by reversing the traffic switch."
-**Related:** canary, deployment, rollback, traffic shaping
-
 ### feature flag (feature toggle, flipper, flip)
 **Meaning:** A runtime switch that enables or disables a code path without a new deploy. Supports gradual rollout and quick rollback.
 **Usage:** "Flip the feature flag to enable the new checkout flow for 10 percent of users."
@@ -137,27 +127,12 @@ Terms for build pipelines, delivery patterns and release management.
 **Usage:** "The build matrix runs tests on Linux, Windows and macOS with Node 18, 20 and 22."
 **Related:** pipeline, CI, test, compatibility
 
-### smoke test ( sanity test, build verification test)
-**Meaning:** A minimal test suite that runs as the first stage of a pipeline to confirm the build is stable before running the full test set.
-**Usage:** "The pipeline runs a smoke test first; if it fails, the build is rejected without the full suite."
-**Related:** pipeline, test, gate, fast feedback
-
-### test pyramid (CI test strategy)
-**Meaning:** A CI test strategy that maximizes fast unit tests, uses fewer integration tests and reserves a small set of end-to-end tests for critical paths. Keeps pipeline time reasonable.
-**Usage:** "Our CI follows the test pyramid: 80 percent unit tests, 15 percent integration, 5 percent E2E."
-**Related:** pyramid, unit test, integration test, E2E
-
-### flaky test (intermittent test, unreliable test)
-**Meaning:** A test that passes and fails without a code change. Flaky tests in CI erode trust and should be quarantined or fixed.
-**Usage:** "The suite has two flaky tests; we've quarantined them so the pipeline isn't blocked."
-**Related:** pipeline, quarantine, test hygiene, retry
-
 ### CI cache (pipeline cache, build cache)
 **Meaning:** Persisted artifacts between pipeline runs that avoid re-running work, such as node_modules, compiled artifacts or test results. Caches speed up CI dramatically.
 **Usage:** "The CI cache on dependencies cut the build time from twenty to twelve minutes."
 **Related:** pipeline, speed, optimization, artifact
 
-### pipeline as code (pipeline-as-code, declarative pipeline)
+### pipeline as code
 **Meaning:** Defining the CI/CD pipeline in a file version-controlled alongside the application, so the pipeline itself is tracked, reviewed and changeable like application code.
 **Usage:** "We moved the pipeline YAML into the repo; now a PR can change the deployment process."
 **Related:** pipeline, version, governance, CD

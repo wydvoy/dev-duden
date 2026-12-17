@@ -159,7 +159,7 @@
 **Related:** EKF, Sigma Points, Nonlinear, Filter
 
 ### Kalman Filter
-**Meaning:** An optimal linear estimator that recursively predicts and updates state from noisy measurements.
+**Meaning:** An optimal linear estimator that recursively predicts and updates state from noisy measurements. It is optimal only for linear systems with Gaussian noise.
 **Usage:** "The Kalman filter smooths encoder noise to produce clean velocity estimates."
 **Related:** EKF, UKF, State Estimation, Prediction
 
@@ -172,11 +172,6 @@
 **Meaning:** In Kalman filtering, correcting the prediction using a new sensor measurement.
 **Usage:** "The update step incorporates the GPS fix to correct drift."
 **Related:** Kalman Filter, Measurement, Correction
-
-### State Estimation
-**Meaning:** Estimating the internal state (pose, velocity, biases) from sensor measurements.
-**Usage:** "State estimation runs at 100 Hz fusing IMU and wheel encoders."
-**Related:** Kalman Filter, Fusion, Pose, Velocity
 
 ### Complementary Filter
 **Meaning:** A simple fusion of low-pass and high-pass filtered signals, common for orientation.

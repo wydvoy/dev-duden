@@ -110,11 +110,6 @@
 **Usage:** "Staple the notarization ticket so Gatekeeper trusts the app offline."
 **Related:** Gatekeeper, Developer ID, stapler
 
-### Gatekeeper
-**Meaning:** macOS's enforcement checking signatures and notarization before launching downloaded apps.
-**Usage:** "Gatekeeper blocks the DMG if the ticket was never stapled."
-**Related:** notarization, quarantine, codesign
-
 ### quarantine attribute (com.apple.quarantine)
 **Meaning:** An extended attribute marking files downloaded from the internet, triggering Gatekeeper checks.
 **Usage:** "Browsers set the quarantine attribute; our updater must preserve it."

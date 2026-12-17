@@ -17,11 +17,6 @@ Terms for moving game data (textures, models, audio, archives) between original 
 **Usage:** "The table of contents shows compressed entries we must decompress individually."
 **Related:** asset package format, container formats, asset manifest
 
-### asset extraction (asset ripping)
-**Meaning:** Pulling files out of original packages into a working directory or intermediate format. Extraction is the entry point of every asset pipeline.
-**Usage:** "Asset extraction preserves the original paths in a manifest."
-**Related:** container formats, asset manifest, asset repacking
-
 ### endian-aware parsers (byte-order readers)
 **Meaning:** Readers that honour a declared or known byte order rather than the host's. They convert each field at read time and document the format's order.
 **Usage:** "Endian-aware parsers refuse to assume host order anywhere in the pipeline."
@@ -62,11 +57,6 @@ Terms for moving game data (textures, models, audio, archives) between original 
 **Usage:** "Asset repacking keeps the original archive boundaries so paths stay valid."
 **Related:** container formats, asset extraction, asset manifest
 
-### asset manifest (asset index)
-**Meaning:** A generated index of assets, their names, conversions and destinations. Manifests make conversion auditable and reproducible.
-**Usage:** "Asset manifest records every converted asset and its target format."
-**Related:** asset package format, asset repacking, conversion pipeline
-
 ### conversion pipeline (asset pipeline)
 **Meaning:** The automated chain (extract, convert, validate, repack) for moving assets between formats. Pipelines are deterministic and rerunnable.
 **Usage:** "Conversion pipeline reruns clean on every asset change."
@@ -91,11 +81,6 @@ Terms for moving game data (textures, models, audio, archives) between original 
 **Meaning:** Using hashes to confirm extracted and converted assets match expectations. Hashes are cheap and decisive.
 **Usage:** "Hash verification proves the extraction is byte-faithful."
 **Related:** asset verification, golden-output tests, asset extraction
-
-### path sanitisation (asset path normalisation)
-**Meaning:** Normalising asset names (case, separators, special characters) for portable loading. Names are case-mangled in original archives.
-**Usage:** "Path sanitisation lowercases all asset names into the manifest."
-**Related:** asset manifest, filesystem abstraction, case sensitivity handling
 
 ### asset case mangling (filename case folding)
 **Meaning:** Folding original case-insensitive filenames into a canonical form for case-sensitive hosts. Folding must be consistent and documented.

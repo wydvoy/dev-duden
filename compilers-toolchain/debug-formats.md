@@ -158,11 +158,6 @@
 **Usage:** "the unwinder consulted the LSDA to find the catch block."
 **Related:** exception handling, unwind tables, personality routine
 
-### frame pointer (unwinding)
-**Meaning:** A saved stack frame base register that simplifies unwinding, often omitted in optimized builds.
-**Usage:** "omit-frame-pointer makes unwinding rely on unwind tables."
-**Related:** stack walking, unwind tables, frame pointer
-
 ### shrinking wrapper
 **Meaning:** A small runtime wrapper used to unwind through calls that do not have frame information, such as assembly helpers.
 **Usage:** "a shrinking wrapper bridges the call to the C library."
@@ -302,16 +297,6 @@
 **Meaning:** A fast symbolizer translating addresses to inlined call stacks using debug info.
 **Usage:** "feed the addresses to the symbolizer to get source locations."
 **Related:** symbolization, addr2line, inlining
-
-### stack map (debug)
-**Meaning:** A table describing which stack slots and registers hold live values at a safepoint for GC or debugger use.
-**Usage:** "the stack map lists the live pointers at the safepoint."
-**Related:** unwinding, garbage collection, safepoint
-
-### safepoint (debug info)
-**Meaning:** A point where the runtime records the machine state so the stack and live references can be inspected.
-**Usage:** "the stack map exists at every safepoint."
-**Related:** stack map, runtime, garbage collection
 
 ### source-level debugger
 **Meaning:** A debugger that presents execution in terms of source statements, variables, and types via debug information.

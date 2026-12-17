@@ -8,16 +8,6 @@
 **Usage:** "A generator function uses yield to produce values lazily one at a time."
 **Related:** iterator, yield, lazy evaluation, coroutine, lazy iterator, infinite sequence
 
-### goroutine (goroutine)
-**Meaning:** A lightweight user-space thread managed by the Go runtime; thousands can run concurrently and communicate via channels.
-**Usage:** "Launch the HTTP fetch as a goroutine and continue processing other requests non-blockingly."
-**Related:** thread, coroutine, concurrency, channel, Go runtime, scheduler
-
-### channel (channel)
-**Meaning:** A conduit for message passing between goroutines or processes; can be buffered or unbuffered and implements CSP semantics.
-**Usage:** "Send the result through the channel and the main goroutine receives it."
-**Related:** goroutine, CSP, select, send, receive, buffered channel
-
 ### select (select)
 **Meaning:** A Go statement that waits on multiple channel operations and proceeds when the first one is ready; provides non-blocking choice.
 **Usage:** "Select between the response channel and the timeout channel to handle either promptly."
@@ -117,11 +107,6 @@
 **Meaning:** A special value or constant used to mark the end of a list, stream, or search space; often -1 or null.
 **Usage:** "Use nil as a sentinel to indicate no more items in the channel."
 **Related:** terminator, marker, end-of-stream, special value, boundary, signal
-
-### fail-fast (fail-fast)
-**Meaning:** An iterative design pattern that reports invalid input or state as early as possible, rather than silently continuing or delaying the error.
-**Usage:** "The parser fails fast on the first unexpected token instead of attempting recovery."
-**Related:** defensive programming, error handling, early exit, assert, early validation
 
 ### pipeline (pipeline)
 **Meaning:** A chain of processing stages where the output of one becomes the input of the next; often constructed with function composition.

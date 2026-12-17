@@ -180,11 +180,6 @@
 **Usage:** "Move the subtitles into the safe area or certification will flag them cropped."
 **Related:** display requirements, overscan, UI layout, localisation
 
-### overscan
-**Meaning:** Television cropping of picture edges historically, now mostly a safe-area design constraint. PC monitors show the full frame; living-room displays may not.
-**Usage:** "Dashboard overlays plus overscan hid our button prompts, so shrink the HUD."
-**Related:** safe area, display output, television, UI
-
 ### audio requirements
 **Meaning:** Certification expectations for output levels, ducking under system sounds, voice chat and suspend silence. Games must never blast audio over dashboard or suspend transitions.
 **Usage:** "Audio requirements failed the build because music kept playing while suspended."
@@ -284,11 +279,6 @@
 **Meaning:** Platform examination of a title and store listing for trademark, rating, privacy and regional-law compliance. Legal findings arrive alongside technical certification results.
 **Usage:** "Legal review flagged the unlicensed font before technical testing even started."
 **Related:** certification report, age rating, privacy requirements, store metadata
-
-### regional submission (per-region certification)
-**Meaning:** Meeting differing legal, rating and localisation requirements for each sales region. A build approved in one region may need changes for another.
-**Usage:** "Regional submission split the build language set by rating territory."
-**Related:** region codes, age rating, localisation, store packaging
 
 ### certification lab (external test lab)
 **Meaning:** An approved external laboratory that runs compliance testing for publishers. Labs use the same testkits and checklists but add scheduling and cost considerations.

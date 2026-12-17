@@ -105,11 +105,6 @@
 **Usage:** "The storage budget forced the audio into a separate download pack."
 **Related:** install size, package contents, hardware budgets, compression
 
-### install size (installed footprint)
-**Meaning:** The disk space a title consumes after installation, governed by platform limits and user storage. Install size affects launch decisions and store listings.
-**Usage:** "Install size dropped after we switched to a stronger texture compression."
-**Related:** storage budget, package contents, compression, store packaging
-
 ### download size (download footprint)
 **Meaning:** The data a user must download before or during play, often smaller than install size via compression and streaming. Download size affects launch conversion.
 **Usage:** "The download size stays under a gigabyte with streaming assets deferred."
@@ -131,7 +126,7 @@
 **Related:** streaming, storage budget, bandwidth, load time
 
 ### thermal throttling (thermal limits)
-**Meaning:** Clock reduction under sustained heat in a fixed console enclosure, unlike open desktop cases. Performance targets must hold when throttled.
+**Meaning:** Automatic reduction of CPU and GPU clocks under sustained heat, more likely in a compact enclosure. Performance targets must hold when throttled.
 **Usage:** "The frame budget must hold after thirty minutes of thermal throttling."
 **Related:** fixed hardware, stress testing, GPU budget, performance targets
 
@@ -154,11 +149,6 @@
 **Meaning:** The PC habit of tuning to averages fails on fixed hardware where worst-case hitches fail certification. Budgets are planned against worst cases.
 **Usage:** "Do not average the frame times; the certification tester plays the worst checkpoint."
 **Related:** frame pacing, worst-case scenario, performance certification, frame budget
-
-### frame pacing (pacing consistency)
-**Meaning:** Consistent frame delivery within the frame budget, not just a passing average. Pacing failures fail certification even when the average rate is fine.
-**Usage:** "Frame pacing failed because the loading hitch repeats every scene change."
-**Related:** frame budget, hitches, performance certification, GPU budget
 
 ### hitches (frame hitches, stalls)
 **Meaning:** Single or recurring frame-time spikes exceeding the frame budget during play. Console hitches trace to loading, allocation or shader compilation.

@@ -49,11 +49,6 @@ In-memory caches between clients and the database: patterns for loading, invalid
 **Usage:** "Cache invalidation on price update is the hard part everyone underestimates."
 **Related:** TTL, delete-on-write, stampede protection
 
-### TTL (time to live) in caching
-**Meaning:** A per-entry lifetime after which the cache drops the entry and the next read reloads it.
-**Usage:** "Give the search results a TTL of sixty seconds."
-**Related:** cache-aside, eviction policy, cache invalidation
-
 ### eviction policy (eviction algorithm)
 **Meaning:** The rule deciding which entries leave when the cache is full: LRU, LFU, FIFO, random or TTL-based.
 **Usage:** "Under LRU eviction the old campaign pages fell out first."

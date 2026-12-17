@@ -287,7 +287,7 @@ Identity, sessions, OAuth 2.0, OpenID Connect, tokens, MFA, passkeys, and access
 **Related:** policy, ABAC, authorisation
 
 ### Least privilege
-**Meaning:** Granting the minimum permissions a principal needs, for the minimum time. Scopes, roles, and break-glass access all serve it.
+**Meaning:** Granting the minimum permissions a principal needs, for the minimum time. Scopes, roles, and break-glass access all serve it. It applies to the app process and its database user too.
 **Usage:** "The deploy token had admin scopes, least privilege says read-only plus one job."
 **Related:** scope, RBAC, permission
 

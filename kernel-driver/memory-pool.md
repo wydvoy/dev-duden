@@ -13,30 +13,10 @@
 **Usage:** The driver tags allocations with 'MyDr' to track memory ownership.
 **Related:** Pool Corruption, Special Pool, ExAllocatePoolWithTag
 
-### Pool Corruption
-**Meaning:** Damage to the pool heap metadata; commonly caused by buffer overflows or writing past the allocated end.
-**Usage:** Special pool detects pool corruption by filling freed pages with 0xFEEEFEEE.
-**Related:** Special Pool, Use-After-Free, Kernel Bugcheck (0xC4)
-
-### Special Pool
-**Meaning:** A pool tracking mechanism that places allocations at high addresses and detects buffer overflows/underflows.
-**Usage:** Drivers with use-after-free bugs are encouraged to run with special pool enabled.
-**Related:** Pool Tagging, Use-After-Free, Pool Tracking
-
-### Lookaside List
-**Meaning:** A per-processor cache of frequently allocated kernel objects; reduces pool allocation overhead and fragmentation.
-**Usage:** The driver creates a lookaside list for device extensions in DriverEntry.
-**Related:** Pool Allocation, Device Extension, DriverEntry
-
 ### MDL (Memory Descriptor List)
-**Meaning:** A data structure that describes a physical memory region; used for scatter-gather I/O and DMA operations.
-**Usage:** The driver builds an MDL for the user buffer before calling MmBuildMdlForNonPagedPool.
+**Meaning:** A data structure that lists the physical pages behind a virtual memory buffer; used for scatter-gather I/O and DMA.
+**Usage:** The driver allocates an MDL for the user buffer and locks its pages with MmProbeAndLockPages.
 **Related:** User Buffer, I/O Operations, Mapped User Buffer
-
-### Mapped User Buffer
-**Meaning:** A user-mode buffer that has been mapped into kernel space using MmMapLockedPagesSpecifyFlags.
-**Usage:** The driver maps the user buffer to access data via virtual addresses.
-**Related:** User Space, Kernel Space, MDL
 
 ### Pool Allocation
 **Meaning:** The act of requesting memory from the kernel pool; can be paged or nonpaged depending on the type.
@@ -52,16 +32,6 @@
 **Meaning:** A kernel component that tracks pool allocations and detects leaks; enabled via special pool or pool tracking.
 **Usage:** The pool tracker records the call stack of each allocation for later analysis.
 **Related:** Pool Tag Violation, Memory Leak, Kernel Debugging
-
-### Pool Tag Violation
-**Meaning:** A bug check (0xC4) that occurs when pool tag checking detects an invalid or duplicate tag.
-**Usage:** The system crashes with POOL_TAGGING_IN_CORRUPTION_IN_FILE_IF a tag is misused.
-**Related:** Pool Tagging, ExAllocatePoolWithTag, Double Free
-
-### Use-After-Free
-**Meaning:** A memory bug where code continues to access a pointer after the memory has been freed; often caught by special pool.
-**Usage:** The kernel may corrupt heap metadata or crash with MEMORY_CORRUPTION if use-after-free occurs.
-**Related:** Pool Corruption, Special Pool, Driver Verifier
 
 ### Double Free
 **Meaning:** A bug where the same pool allocation is freed twice; detected by special pool and pool tracking.
@@ -102,11 +72,6 @@
 **Meaning:** A security feature that marks pool pages as non-executable; prevents code from running in pool memory.
 **Usage:** Pool Nx reduces the risk of shellcode execution in pooled allocations.
 **Related:** Pool Type Nx, HVCI, Kernel Security
-
-### Pool Tracking
-**Meaning:** A kernel feature that records the call stack of each pool allocation; enabled via _ENABLE_POOL_TRACKING.
-**Usage:** Pool tracking helps identify the source of leaks and invalid frees.
-**Related:** Pool Tag Violation, Memory Leak, Driver Debugging
 
 ### Force Inline
 **Meaning:** A pool tagging convention where the tag indicates the allocation should be inlined; used for small objects.

@@ -137,8 +137,8 @@ Injection, SSRF, XXE, upload and path handling, deserialisation, and security he
 **Usage:** "Switch to the safe YAML loader, the tags were instantiating objects."
 **Related:** deserialisation risks, gadget chain, JSON
 
-### Prototype pollution (server)
-**Meaning:** Merging attacker JSON so `__proto__` keys overwrite `Object.prototype`, altering defaults across the process. Rejecting `__proto__`/`constructor` keys is the guard.
+### Prototype pollution
+**Meaning:** Merging attacker JSON so `__proto__` keys overwrite `Object.prototype`, altering defaults across the process. Rejecting `__proto__`/`constructor` keys is the guard. It happens in browser code too.
 **Usage:** "The JSON merge accepted `__proto__` and polluted every default config."
 **Related:** deserialisation risks, deep merge, JSON
 
@@ -216,11 +216,6 @@ Injection, SSRF, XXE, upload and path handling, deserialisation, and security he
 **Meaning:** A database-enforced uniqueness rule that backs application checks, including under concurrency. It converts races into clean errors.
 **Usage:** "The unique constraint on the email is the real guard, the pre-check just improves the message."
 **Related:** race condition, idempotency key
-
-### Least privilege (server process)
-**Meaning:** Running the app and its database user with only needed permissions, so a flaw's blast radius stays small. `SELECT`-only where possible.
-**Usage:** "The app connects as a user that can DROP tables, least privilege says otherwise."
-**Related:** privilege separation, sandboxing
 
 ### Sandbox (execution sandbox)
 **Meaning:** Running untrusted code/parsers/templates in an isolated process with limited syscalls, filesystem, and network. Template and plugin engines need it most.

@@ -333,11 +333,6 @@
 **Usage:** "the inline function is emitted as linkonce and merged."
 **Related:** COMDAT, inline function, linker
 
-### incremental linking
-**Meaning:** Fast relinking by reusing previous link results for unchanged inputs, typical of MSVC and large builds.
-**Usage:** "incremental linking cut the relink after the small edit."
-**Related:** linker, incremental builds, object file
-
 ### link error (multiple definition)
 **Meaning:** A linker failure when two strong definitions of the same symbol appear in the link.
 **Usage:** "move the definition into the library to fix the multiple definition error."

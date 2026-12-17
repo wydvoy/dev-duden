@@ -58,16 +58,16 @@ Terms for SLO/SLI management, incident response and reliability engineering.
 **Related:** paging, SLI, threshold, incident
 
 ### blast radius (blast area, failure domain)
-**Meaning:** The scope of impact when a component fails, expressed in affected users, services or data. Used to size SLOs and plan failover.
+**Meaning:** The scope of impact when a component fails, expressed in affected users, services or data. Used to judge the risk of a change and to plan isolation and failover.
 **Usage:** "The blast radius is limited to the us-east-1 region because the database is multi-region."
 **Related:** incident, SLO, failover, redundancy
 
-### failover (failover, switchover)
+### failover (switchover)
 **Meaning:** The automated or manual process of switching to a redundant component when the primary fails. A core reliability pattern.
 **Usage:** "The failover to the secondary data center completed in under thirty seconds."
 **Related:** blast radius, redundancy, DR, switchover
 
-### redundancy (high availability, HA)
+### redundancy
 **Meaning:** Designing multiple independent paths so that failure of one does not lose service. Redundancy eliminates single points of failure.
 **Usage:** "We added a second availability zone for redundancy; the failover test passed."
 **Related:** failover, HA, blast radius, DR
@@ -91,11 +91,6 @@ Terms for SLO/SLI management, incident response and reliability engineering.
 **Meaning:** Concurrent retries across many clients that amplify load and worsen the failure they are trying to recover from. Often self-inflicted by uniform backoff.
 **Usage:** "The retry storm collapsed the downstream service; we added jitter to the backoff."
 **Related:** backoff, thundering herd, circuit breaker, idempotency
-
-### idempotency (safe retry)
-**Meaning:** A property of an operation where repeating it has the same effect as doing it once. Essential for safe retry and circuit breaker design.
-**Usage:** "The payment API is idempotent; we can safely retry the webhook delivery."
-**Related:** retry, circuit breaker, exactly-once,幂等性
 
 ### exactly-once
 **Meaning:** A delivery guarantee that each event or request is processed once and only once, even if retries occur. Hard to achieve in distributed systems.
@@ -153,7 +148,7 @@ Terms for SLO/SLI management, incident response and reliability engineering.
 **Related:** SRE, automation, reliability engineering, efficiency
 
 ### availability (uptime)
-**Meaning:** The fraction of time a service is operational and able to serve requests, usually expressed as a percentage. The most common SLI.
+**Meaning:** The fraction of time a service is operational and able to serve requests, usually expressed as a percentage. The most common SLI. In the CAP theorem it means something narrower: every request to a working node gets a response.
 **Usage:** "Availability is 99.8 percent this month, against the 99.9 percent SLO."
 **Related:** SLO, SLI, uptime, reliability
 

@@ -307,11 +307,6 @@ Recovering undocumented wire formats, state machines and cryptography from captu
 **Usage:** "The radio framing adds preamble and CRC on top of our message format."
 **Related:** UART, CAN, BLE, framing
 
-### CAN bus (protocol sense)
-**Meaning:** Vehicle/industrial bus frames with 11/29-bit IDs rather than addresses; RE focuses on ID traffic.
-**Usage:** "CAN RE starts by logging IDs and correlating them with dashboard actions."
-**Related:** bus analysis, arbitration, frame ID
-
 ### BLE GATT (protocol RE sense)
 **Meaning:** Bluetooth LE characteristics/properties discovered and read/written as the protocol surface.
 **Usage:** "BLE GATT enumeration found a writable characteristic holding the key."

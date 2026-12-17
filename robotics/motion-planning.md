@@ -188,11 +188,6 @@
 **Usage:** "Swept volume check ensures the arm's elbow does not clip the shelf edge."
 **Related:** Continuous Collision, Path Segment
 
-### Self-Collision
-**Meaning:** Collision between parts of the same robot.
-**Usage:** "Self-collision check disables adjacent link pairs that legitimately touch."
-**Related:** Collision, Link, Constraint
-
 ### Environment Collision
 **Meaning:** Collision between robot and world obstacles.
 **Usage:** "Environment collision uses the occupancy map as the obstacle model."

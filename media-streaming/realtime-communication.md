@@ -1,7 +1,7 @@
 # Realtime Communication
 
 ### WebRTC (Web Real-Time Communication)
-**Meaning:** An open browser and app framework for peer-to-peer audio, video and data with built-in NAT traversal, codecs and encryption.
+**Meaning:** An open browser and app framework for peer-to-peer audio, video and data with built-in NAT traversal, codecs and encryption. Also used for ultra-low-latency streaming.
 **Usage:** "WebRTC made in-browser video calls possible without plugins."
 **Related:** ICE, SFU, RTCPeerConnection
 
@@ -479,4 +479,3 @@
 **Meaning:** Total audio delay from speaker mouth to listener ear including buffers and codecs.
 **Usage:** "Mouth-to-ear over 400 ms makes conversation overlap badly."
 **Related:** playout delay, jitter buffer
-

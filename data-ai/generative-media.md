@@ -75,11 +75,6 @@
 **Usage:** "Add 'blurry, watermark, deformed hands' to the negative prompt."
 **Related:** CFG, Prompt, Guidance scale
 
-### Seed
-**Meaning:** The integer that initializes the random noise, making a generation reproducible. Same seed, prompt and settings give the same image.
-**Usage:** "Keep the seed so the client can regenerate the exact variant."
-**Related:** Sampling steps, Prompt, Reproducibility
-
 ### Text-to-image (T2I)
 **Meaning:** Generating an image from a natural-language description. It is the interface most users meet diffusion through.
 **Usage:** "Text-to-image replaced the stock-photo search for the marketing mockups."

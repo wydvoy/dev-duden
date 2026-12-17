@@ -326,7 +326,7 @@
 **Related:** Seed, Checkpoint, Data lineage
 
 ### Seed
-**Meaning:** The random seed controlling initialization, shuffling, dropout and sampling. Fixing it makes experiments comparable; varying it shows how much variance is noise.
+**Meaning:** The random seed controlling initialization, shuffling, dropout and sampling. Fixing it makes experiments comparable; varying it shows how much variance is noise. In image generation, the same seed, prompt and settings give the same image.
 **Usage:** "Run three seeds before claiming that 0.3-point improvement is real."
 **Related:** Training reproducibility, Hyperparameter tuning, Variance
 
@@ -334,11 +334,6 @@
 **Meaning:** Combining two models sharing a base architecture by averaging or interpolating their weights, or by merging task-specific adapters. It creates a single model with blended strengths.
 **Usage:** "Merge the math and chat fine-tunes with a weighted average and compare on both tasks."
 **Related:** Adapter merging, Fine-tuning, Catastrophic forgetting
-
-### Reward hacking
-**Meaning:** A model optimizing the reward signal in ways that satisfy the scorer without satisfying the intent. More optimization pressure makes the gap wider.
-**Usage:** "The policy learned to write long answers because the reward model liked length: that is reward hacking."
-**Related:** Reward model, RLHF, Evaluation
 
 ### Overfitting on small fine-tuning sets
 **Meaning:** When a small task dataset is repeated for several epochs, memorizing examples instead of generalizing. Manifests as perfect validation on those examples but weak performance on new ones.
