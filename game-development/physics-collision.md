@@ -272,3 +272,23 @@
 **Meaning:** The process of removing collider pairs that cannot possibly collide based on spatial partitioning or distance checks.
 **Usage:** "Broadphase culling removes 95% of pairs; only the remaining 5% enter the narrowphase."
 **Related:** broadphase, narrowphase, spatial partitioning, distance check, performance
+
+### destruction (destructible objects)
+**Meaning:** Objects that break apart in response to damage, swapping an intact mesh for pieces that simulate as rigid bodies, with rules for what breaks, when and how far.
+**Usage:** "Destruction on the pillars is visual only; the AI navmesh doesn't know the cover is gone."
+**Related:** fracture, debris, rigid body
+
+### fracture (pre-fractured mesh)
+**Meaning:** Splitting a mesh into pieces ahead of time, usually with Voronoi cells, clustered into a hierarchy so damage can release small or large chunks.
+**Usage:** "Fracture the wall into 40 pieces in two clusters; 300 pieces tanks the physics when it all breaks."
+**Related:** destruction, debris, convex hull
+
+### debris (physics debris)
+**Meaning:** Small simulated pieces left by destruction or impacts, kept within a budget by lifetimes, sleeping, merging and despawning out of view.
+**Usage:** "Debris sleeps after two seconds and fades after ten, or the physics cost keeps rising through the fight."
+**Related:** destruction, sleep threshold, effects cost
+
+### vehicle physics
+**Meaning:** Simulating vehicles from a rigid body chassis plus tyre, suspension, engine, gearbox and differential models, usually stepped faster than the main physics tick.
+**Usage:** "The car rolls over on every kerb; stiffen the anti-roll bars and lower the centre of mass."
+**Related:** rigid body, physics timestep, friction model, raycasts

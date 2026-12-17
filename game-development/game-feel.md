@@ -162,3 +162,8 @@
 **Meaning:** Keeping built-up velocity across jumps, slides, landings and state changes instead of resetting it.
 **Usage:** "Momentum preservation through the slide is what makes speedrunning this level fun."
 **Related:** air control, deceleration curve, mastery curve
+
+### responsiveness (input responsiveness)
+**Meaning:** How quickly and directly the game shows a reaction to input; it comes from low input latency, a visible response on the first frame and no long wind-ups on common actions.
+**Usage:** "Jump feels mushy because nothing moves for 80 ms; start the squash on the first frame."
+**Related:** input buffering, animation cancelling, input latency with temporal methods and frame generation, weight

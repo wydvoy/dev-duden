@@ -314,3 +314,13 @@
 **Meaning:** Sampling a cubemap across face edges; seams appear unless filtering and cube size are handled carefully.
 **Usage:** "Seam line down the sky reflection; the cubemap needs proper mip padding."
 **Related:** prefiltered environment map, reflection probe, cube seams
+
+### screen-space subsurface scattering (separable SSS)
+**Meaning:** Approximating light spreading under the skin by blurring the diffuse lighting in screen space with a scattering profile, masked to subsurface materials.
+**Usage:** "The screen-space SSS radius is in pixels, so the face goes waxy in close-ups; scale it with depth."
+**Related:** subsurface scattering, skin shading, translucent shading and thickness
+
+### skin shading
+**Meaning:** The shading model for human skin: subsurface scattering for soft red falloff, two specular lobes for the oily layer, and micro-detail for pores.
+**Usage:** "The faces look like plastic because the skin uses one specular lobe; add the second, rougher one."
+**Related:** screen-space subsurface scattering, eye shading, wrap lighting

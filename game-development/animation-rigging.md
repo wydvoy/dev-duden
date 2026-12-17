@@ -279,3 +279,23 @@
 **Meaning:** Constraints making one bone follow another's transform partially or fully, with offsets to preserve initial alignment.
 **Usage:** "Parent constraint attaches the weapon to the hand bone; offset keeps the grip aligned."
 **Related:** aim constraint, attachment socket, weapon mount, offset pose
+
+### full-body IK (FBIK)
+**Meaning:** An IK solver that adjusts the whole skeleton together, spine, hips and limbs, to reach several targets at once while keeping balance and natural posture.
+**Usage:** "With full-body IK the character leans into the reach instead of stretching one arm out of its socket."
+**Related:** IK/FK, two-bone IK solver, FABRIK IK, foot placement
+
+### pose blending (animation blending, crossfade)
+**Meaning:** Mixing two or more animation poses by weight, per bone, to transition between clips or combine them, such as walk to run or idle to aim.
+**Usage:** "The blend from run to stop is 0.1 s, which is why the feet slide; give it 0.25 and sync the foot phase."
+**Related:** blend tree, 1D and 2D blend spaces, additive animation
+
+### blend shapes (morph targets, shape keys)
+**Meaning:** Stored vertex offsets for a whole mesh that can be mixed in by weight, used for facial expressions, corrective shapes and other deformation bones cannot do well.
+**Usage:** "Each face has 52 blend shapes; keep them under budget on mobile or move the cheeks to bones."
+**Related:** facial rig with blendshapes, corrective blendshapes, lip sync
+
+### secondary motion (overlapping action)
+**Meaning:** Movement that follows the main action with a delay, such as hair, cloth, ears or a backpack swinging after the body stops, which makes motion feel physical.
+**Usage:** "Add secondary motion to the ponytail; the landing feels stiff because nothing keeps moving."
+**Related:** dynamic spring bone, follow-through, cloth / soft body

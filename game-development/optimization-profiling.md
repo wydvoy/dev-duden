@@ -303,3 +303,23 @@
 **Meaning:** Balancing upfront preload time against streamed pop-in so players wait less and see fewer assets late.
 **Usage:** "Loading screen shrank when navmesh tiles streamed instead of preloading."
 **Related:** streaming, preload, hitch, first-frame latency
+
+### hierarchical instanced meshes (HISM)
+**Meaning:** Instanced meshes grouped into a spatial tree so whole clusters of instances can be culled and given a LOD together, used for foliage and repeated props.
+**Usage:** "Put the fence posts in a HISM; as separate actors they cost 4,000 draw calls."
+**Related:** GPU instancing, occlusion culling, HLOD
+
+### octahedral impostor
+**Meaning:** An impostor that stores many views of an object captured over an octahedron-mapped hemisphere or sphere, picking and blending the nearest views by camera angle.
+**Usage:** "Octahedral impostors hold up from any angle, so the trees still look right from the helicopter."
+**Related:** impostor sprites, billboarding, octahedral probe encoding
+
+### runtime virtual texturing (RVT)
+**Meaning:** A virtual texture filled on the GPU at runtime by rendering materials into pages, used to cache expensive terrain blends and let meshes sample the terrain under them.
+**Usage:** "Bake the layered terrain into RVT; the rocks then blend into it by reading the same texture."
+**Related:** virtual texturing, terrain blending, landscape layers
+
+### PSO precaching (pipeline warm-up)
+**Meaning:** Compiling pipeline state objects before they are needed, from a recorded cache or by predicting them from loaded assets, to avoid compile hitches in play.
+**Usage:** "The first explosion hitches for 60 ms; add its materials to PSO precaching during the loading screen."
+**Related:** PSO cache, shader compile hitch, shader cache

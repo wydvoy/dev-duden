@@ -127,3 +127,78 @@
 **Meaning:** A small blur repeated with growing gaps between samples, which covers a wide area cheaply while normals, depth and luminance stop it at edges.
 **Usage:** "Five a-trous passes cover a 125-pixel footprint with a 5 by 5 kernel."
 **Related:** SVGF, denoising, temporal accumulation
+
+### real-time GI (dynamic GI)
+**Meaning:** Global illumination computed every frame, or updated incrementally, so indirect light reacts to moving lights, time of day and changing geometry without a bake.
+**Usage:** "Real-time GI lets us drop the lightmap bake, but it costs about 3 ms on the base console."
+**Related:** baked lighting / lightmaps, DDGI, SSGI, radiance cache
+
+### irradiance volume (probe grid)
+**Meaning:** A regular 3D grid of irradiance probes over a level; shading points interpolate the nearest probes to get diffuse indirect light for any position.
+**Usage:** "Tighten the irradiance volume spacing in the corridor; the probes are straddling the wall and leaking."
+**Related:** irradiance probe, light probe leak, DDGI, spherical harmonics
+
+### hybrid GI (Lumen-style GI)
+**Meaning:** A GI system that combines several tracing methods, typically screen-space traces first, then distance-field or software traces, then hardware ray tracing, falling back to a surface or radiance cache.
+**Usage:** "Hybrid GI traces screen space first and only falls back to the distance fields when the ray leaves the screen."
+**Related:** SSGI, radiance cache, distance field shadows, hardware ray tracing
+
+### color bleeding (colour bleeding)
+**Meaning:** Indirect light picking up the colour of the surface it bounced from, so a red wall tints the floor next to it.
+**Usage:** "With GI on you get the green bleed from the grass onto the white walls, which sells the scene."
+**Related:** multi-bounce GI, albedo, global illumination
+
+### skylight occlusion (sky visibility)
+**Meaning:** How much of the sky a point can see; it darkens skylight under overhangs and indoors, where a plain skylight would over-light everything.
+**Usage:** "Interiors glow blue because the skylight has no occlusion; bake sky visibility or turn on distance field AO."
+**Related:** skylight, bent normal, distance field AO, ambient occlusion
+
+### HDRI (HDR environment map)
+**Meaning:** A panoramic image with high dynamic range, usually captured on location, used as both the background and the light source for image-based lighting.
+**Usage:** "Light the turntable with the overcast HDRI first, then check it under the noon one."
+**Related:** image-based lighting, reflection probe, look development, prefiltered environment map
+
+### light portal (sky portal)
+**Meaning:** An invisible area placed in a window or doorway that tells the renderer where sky light enters an interior, so samples aim through openings instead of at walls.
+**Usage:** "Add light portals to the windows; the interior bake is noisy because most rays never find the sky."
+**Related:** skylight, importance sampling, path tracing, next-event estimation
+
+### many-light sampling (many-lights problem)
+**Meaning:** Choosing which of hundreds or thousands of lights to sample per pixel, usually from a light BVH or a weighted list, because evaluating every light is too expensive.
+**Usage:** "The night market has 900 lights, so we sample a few per pixel from the light BVH instead of looping all of them."
+**Related:** ReSTIR, next-event estimation, tiled/clustered rendering, stochastic lighting
+
+### stochastic lighting (MegaLights-style direct lighting)
+**Meaning:** Direct lighting that traces a fixed small number of shadow rays per pixel to randomly chosen lights and denoises the result, so cost stays flat as the light count grows.
+**Usage:** "With stochastic lighting every lamp can cast a real area shadow; the cost no longer scales with the light count."
+**Related:** many-light sampling, ReSTIR, ray-traced shadows, real-time denoiser
+
+### RTGI (ray-traced global illumination)
+**Meaning:** Indirect diffuse lighting computed by tracing hardware rays from visible surfaces, usually at low sample counts with a cache and a denoiser.
+**Usage:** "RTGI fixes the light leaking under the doors that SSGI could never see."
+**Related:** DDGI, radiance cache, real-time denoiser, hardware ray tracing
+
+### RT translucency (ray-traced refraction)
+**Meaning:** Glass and other transparent surfaces rendered by tracing refracted and reflected rays, giving correct see-through distortion and multiple layers.
+**Usage:** "RT translucency shows the bottles behind the bar through the glass; the raster path only blurs the scene colour."
+**Related:** refraction, order-independent transparency, transmission, ray-traced reflections
+
+### hardware ray tracing (HWRT)
+**Meaning:** Ray tracing that uses dedicated GPU units for BVH traversal and triangle tests; software ray tracing does the same work in compute shaders against simpler proxies such as distance fields.
+**Usage:** "Hardware RT gives us exact shadows from skinned meshes; the software path only sees the distance-field proxy."
+**Related:** acceleration structure, ray-query / ray-tracing core, hybrid GI, RTGI
+
+### real-time denoiser (NRD-style denoising)
+**Meaning:** A spatiotemporal filter tuned for a specific ray-traced signal (diffuse, specular, shadow) that turns one or two noisy samples per pixel into a stable image using normals, depth, roughness and history.
+**Usage:** "Feed the specular denoiser hit distance as well; without it the reflections smear on rough metal."
+**Related:** SVGF, a-trous filter, DLSS Ray Reconstruction, temporal reprojection
+
+### Hi-Z SSR (hierarchical-Z ray marching)
+**Meaning:** Screen-space reflections that march rays through the depth pyramid, skipping large empty regions at coarse mips and refining near hits, which makes long rays cheap.
+**Usage:** "Switching to Hi-Z tracing cut SSR from 1.2 ms to 0.4 ms and fixed the missed thin-pole hits."
+**Related:** hierarchical-Z (HZB), post-process screen-space reflections, stochastic SSR
+
+### stochastic SSR
+**Meaning:** Screen-space reflections that sample ray directions from the surface BRDF, so roughness produces correctly blurred reflections after temporal and spatial filtering.
+**Usage:** "Stochastic SSR gives us proper glossy streaks on the wet asphalt instead of a mirror that we blur."
+**Related:** Hi-Z SSR, glossy reflections, importance sampling, real-time denoiser

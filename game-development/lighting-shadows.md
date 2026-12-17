@@ -415,3 +415,73 @@
 **Meaning:** Single scattering traces light bouncing once in a volume; multiple scattering accounts for light bouncing repeatedly, costing more but looking deeper.
 **Usage:** "Multiple scattering in the fog removed the flat grey; clouds finally have internal shading."
 **Related:** scattering phase function, volumetrics, transmittance, extinction
+
+### practical light
+**Meaning:** A light source that is visible in the scene as an object, such as a lamp, screen or torch, rather than a hidden fill light.
+**Usage:** "Every light in the bar should be a practical; put a fixture wherever the light is coming from."
+**Related:** motivated lighting, emissive, rect area light
+
+### motivated lighting
+**Meaning:** Lighting placed so each source has a believable origin in the world, such as a window, lamp or fire, even when its exact position or strength is cheated.
+**Usage:** "That rim on the boss has no motivation; hang a lantern behind him so the light makes sense."
+**Related:** practical light, three-point lighting, rim light
+
+### three-point lighting (key, fill, rim)
+**Meaning:** The classic setup of a strong key light, a softer fill light on the shadow side and a rim light from behind to separate the subject from the background.
+**Usage:** "Cutscene faces look flat; start from three-point lighting and then motivate each light."
+**Related:** fill light, rim light, motivated lighting
+
+### rim light (back light)
+**Meaning:** A light placed behind the subject that outlines its silhouette with a bright edge, separating it from the background.
+**Usage:** "Add a cool rim on the player in dark caves so the silhouette still reads."
+**Related:** three-point lighting, Fresnel rim effect, silhouette readability
+
+### fill light (bounce card)
+**Meaning:** A soft, low-intensity light that lifts the shadow side of a subject; in film it often comes from a white bounce card, in games from a shadowless local light.
+**Usage:** "Use a shadowless fill on the dialogue camera instead of raising the ambient for the whole level."
+**Related:** three-point lighting, rim light, ambient light
+
+### time-of-day lighting (day-night cycle)
+**Meaning:** Lighting driven by the in-game clock, moving the sun and moon and changing sky, fog, exposure and GI so the scene stays correct at every hour.
+**Usage:** "At 6 pm the time-of-day curve drops the sun intensity too fast; the exposure can't keep up."
+**Related:** physical sun and sky intensity, real-time GI, exposure adaptation, moonlight
+
+### cascade blending (cascade transition)
+**Meaning:** Fading between two shadow cascades over a band near their border, sampling both and blending, so the resolution change is not a visible line.
+**Usage:** "Widen the cascade blend band to 10%; the seam is visible on the road when you drive."
+**Related:** cascaded shadow maps, cascade seam, shadow popping
+
+### screen-space shadows
+**Meaning:** Short shadow rays marched through the depth buffer toward the light to add small-scale shadows that the shadow map is too coarse to capture.
+**Usage:** "Turn on screen-space shadows for the main light; the fingers don't shadow the cheek at all."
+**Related:** contact shadow, shadow map, hierarchical-Z (HZB)
+
+### distance field shadows (mesh distance fields)
+**Meaning:** Shadows traced by sphere-marching signed distance fields of the meshes, giving soft, wide shadows at long range far more cheaply than shadow maps.
+**Usage:** "Past the last cascade we switch to distance field shadows, so mountains still shadow the valley."
+**Related:** signed distance fields in shaders, cascaded shadow maps, distance field AO
+
+### distance field AO (DFAO)
+**Meaning:** Ambient occlusion computed by cone-tracing mesh distance fields, covering much larger distances than screen-space AO and not depending on what is on screen.
+**Usage:** "DFAO darkens under the bridge even when the bridge deck is off-screen; SSAO never could."
+**Related:** distance field shadows, skylight occlusion, screen-space ambient occlusion
+
+### cloud shadows
+**Meaning:** Moving shadows cast by clouds onto the landscape, usually from a projected cloud density texture or by tracing the volumetric clouds toward the sun.
+**Usage:** "Cloud shadows make the open plains feel alive; scroll them with the wind so they match the sky."
+**Related:** volumetric clouds, light cookie, wind system, directional light
+
+### micro-shadowing
+**Meaning:** Shadowing from surface detail too small for geometry, approximated by using the AO map or normal map to darken the direct light in crevices.
+**Usage:** "The brick normal map looks pasted on under the sun; apply micro-shadowing from the AO channel."
+**Related:** ambient occlusion, specular occlusion, normal mapping
+
+### specular highlight
+**Meaning:** The bright spot where a light reflects toward the viewer; its size and sharpness come from the surface roughness, its colour from the specular or metal colour.
+**Usage:** "The highlight on the helmet is too small for that roughness; check the roughness map isn't inverted."
+**Related:** GGX distribution, roughness map, specular aliasing, anisotropic highlight
+
+### exponential height fog
+**Meaning:** Analytic fog whose density falls off exponentially with height, evaluated per pixel from the camera ray without volumetric sampling; cheap and smooth for valleys and horizons.
+**Usage:** "Keep exponential height fog for the distance and only use volumetric fog near the camera."
+**Related:** volumetric fog, aerial perspective, atmospheric haze

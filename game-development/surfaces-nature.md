@@ -182,3 +182,128 @@
 **Meaning:** Deriving rivers, lakes and drainage from terrain so water always flows downhill, joins and ends somewhere plausible.
 **Usage:** "The hydrology network showed two rivers crossing, which cannot happen."
 **Related:** hydraulic erosion, biome rules, shoreline wetness
+
+### albedo (base color)
+**Meaning:** The surface's own colour with no lighting, shadow or highlight baked in; in the metal/roughness workflow it also holds the reflectance colour of metals.
+**Usage:** "The albedo has AO painted into it, so the crevices go black twice; strip the shading out."
+**Related:** metalness / roughness workflow, PBR, color bleeding
+
+### roughness map
+**Meaning:** A greyscale texture giving per-pixel microsurface roughness, from 0 for a mirror to 1 for fully matte; it is usually what makes a material read as real.
+**Usage:** "Most of the realism comes from the roughness map; break up the floor with smudges and wear."
+**Related:** metalness / roughness workflow, GGX distribution, specular highlight
+
+### height map
+**Meaning:** A greyscale texture storing surface height, used to drive parallax, displacement, height blending and normal map generation, and as the base data for terrain.
+**Usage:** "Export a height map with the bricks so the puddles can fill the mortar lines."
+**Related:** parallax occlusion mapping, displacement mapping, height-based blending, terrain sculpting
+
+### micro-displacement (adaptive displacement)
+**Meaning:** Displacement applied to geometry subdivided down to about one triangle per pixel, giving real silhouettes and self-shadowing from a height map instead of faked parallax.
+**Usage:** "With micro-displacement the cobbles actually stick out of the road edge, so we can drop the POM."
+**Related:** displacement mapping, tessellation control / evaluation, virtualized geometry
+
+### height-based blending (height blend)
+**Meaning:** Blending two materials using their height maps so the transition follows the surface, such as sand filling the gaps between stones before covering their tops.
+**Usage:** "Use a height blend on the path; a linear fade makes the dirt look like a transparent overlay."
+**Related:** material layering, vertex paint, terrain blending, height map
+
+### two-sided foliage shading
+**Meaning:** A shading model for thin leaves and grass that lets light pass through to the back face with a tint, so foliage glows when backlit.
+**Usage:** "Switch the leaves to two-sided foliage; with standard shading the canopy goes dark against the sun."
+**Related:** foliage translucency, translucent shading and thickness, wrap lighting
+
+### transmission (thin-surface transmission)
+**Meaning:** Light passing through a surface rather than reflecting, as in glass, thin fabric or paper; it can be refractive and clear or diffuse and blurry.
+**Usage:** "The curtain needs diffuse transmission so the window light shows through it."
+**Related:** refraction, RT translucency, two-sided foliage shading
+
+### deferred decals
+**Meaning:** Decals rendered as boxes that project into the G-buffer and overwrite selected channels, such as colour, normal or roughness, before lighting runs.
+**Usage:** "Make the blood a deferred decal that only writes albedo and roughness so the surface normals stay."
+**Related:** decals, mesh decals, deferred rendering
+
+### mesh decals
+**Meaning:** Decals modelled as thin geometry floating just off a surface, used for panel lines, trims and details that need to follow the shape exactly.
+**Usage:** "Use mesh decals for the hull panel lines; projected decals stretch on the curved nose."
+**Related:** deferred decals, trim sheet, z-fighting
+
+### grime mask (dirt mask)
+**Meaning:** A mask, usually generated from AO, cavity and a world-up direction, that places dirt where it naturally collects: in creases, corners and under ledges.
+**Usage:** "Drive the grime from the cavity map so the dirt collects in the seams, not across flat panels."
+**Related:** weathering mask, curvature map, ambient occlusion
+
+### moss and age layers
+**Meaning:** Material layers that add growth and age, such as moss, lichen or stains, placed by world-up direction, height or moisture so they land where nature would put them.
+**Usage:** "Moss on the north-facing tops only; it's on the undersides now because the mask uses the local normal."
+**Related:** material layering, weathering mask, height-based blending
+
+### sky dome (skybox)
+**Meaning:** A large sphere, dome or cube around the scene that shows the sky, either as a painted texture or as a physically computed sky.
+**Usage:** "The sky dome clips at the far plane on the mountain; scale it or render it at infinite depth."
+**Related:** atmospheric scattering, night sky, HDRI
+
+### night sky (star field)
+**Meaning:** Rendering of stars, moon and the Milky Way, sometimes from a star catalogue, with brightness that has to survive tone mapping and exposure at night.
+**Usage:** "Stars vanish when auto exposure adapts to the torch; give the star field a fixed exposure offset."
+**Related:** sky dome, moonlight, time-of-day lighting
+
+### moonlight (night lighting)
+**Meaning:** Night lighting from the moon as a dim, slightly blue directional light, usually exaggerated in brightness so the player can still see.
+**Usage:** "Real moonlight is far too dark to play in; we cheat it up and push it blue so it still reads as night."
+**Related:** directional light, time-of-day lighting, colour temperature
+
+### weather system
+**Meaning:** A system that drives rain, snow, wind, cloud cover, fog and wetness from shared weather states and blends between them over time.
+**Usage:** "When the weather system goes to storm it raises wetness, wind strength and cloud cover together."
+**Related:** wind system, rain effects, surface wetness, volumetric clouds
+
+### wind system (global wind field)
+**Meaning:** One shared wind direction, strength and gust pattern that foliage, cloth, particles, clouds and audio all read, so everything moves together.
+**Usage:** "The flags blow east and the trees west; both need to read the global wind field."
+**Related:** wind animation, weather system, cloud shadows
+
+### atmospheric haze (dust, mist)
+**Meaning:** Low, diffuse scattering from dust, smoke or moisture that softens distance and adds depth, often coloured warmer or dirtier than clean aerial perspective.
+**Usage:** "Add warm dust haze to the canyon; the clean blue fog makes it look like an alpine lake."
+**Related:** aerial perspective, exponential height fog, volumetric fog
+
+### heat shimmer (heat haze)
+**Meaning:** A screen-space distortion that wobbles the image above hot surfaces, fires and exhausts, faking the refraction of rising hot air.
+**Usage:** "Put heat shimmer over the engine exhaust, but fade it out with distance or the horizon swims."
+**Related:** refraction, post-process material overlay, screen-space effects
+
+### Gerstner waves (trochoidal waves)
+**Meaning:** Waves that move vertices in circles as well as up and down, giving sharp crests and flat troughs; a few summed together make a cheap, controllable ocean.
+**Usage:** "Four Gerstner waves are enough for the harbour; the FFT ocean is only for open sea."
+**Related:** FFT ocean, shoreline waves, whitecaps
+
+### flow map
+**Meaning:** A texture whose colour channels store 2D direction vectors, used to scroll water, lava or cloud textures along a painted flow, with two phases cross-faded to hide resets.
+**Usage:** "Paint a flow map around the rocks so the river bends past them instead of scrolling straight through."
+**Related:** refraction, whitecaps, hydrology network
+
+### shoreline waves (breaking waves)
+**Meaning:** Waves that steepen, break and wash up as they reach shallow water, driven by water depth or a distance field to the coast.
+**Usage:** "Drive the shoreline waves from the depth field so they break on the sandbar, not in the open sea."
+**Related:** Gerstner waves, shoreline wetness, whitecaps
+
+### ripples (dynamic water ripples)
+**Meaning:** Small rings and wakes on a water surface from rain, characters or objects, usually simulated in a local height texture that follows the camera.
+**Usage:** "Feed footsteps into the ripple sim so wading leaves rings behind the player."
+**Related:** flow map, rain effects, grass interaction
+
+### pivot painter (per-element pivot baking)
+**Meaning:** Baking each branch's or leaf's pivot point and direction into vertex data or textures so a shader can rotate parts of a tree on their own for wind.
+**Usage:** "Bake pivots for the branches; with vertex-colour wind alone the whole canopy bends like jelly."
+**Related:** wind animation, vertex paint, wind system
+
+### grass interaction (grass trampling)
+**Meaning:** Grass and foliage bending away from characters, vehicles or explosions, usually from a render target of nearby interactors that the foliage shader reads.
+**Usage:** "The grass ignores the horse; add it to the interaction render target."
+**Related:** grass blades, wind animation, ripples
+
+### dithered LOD transition (LOD crossfade)
+**Meaning:** Fading between two LODs over a few frames with a dither or screen-door pattern, drawing both briefly so the swap doesn't pop.
+**Usage:** "Use the dithered crossfade on trees; TAA smooths the dither and the pop is gone."
+**Related:** LOD popping, alpha testing, TAA

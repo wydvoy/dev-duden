@@ -314,3 +314,13 @@
 **Meaning:** Temporal flickering on subpixel geometry under temporal super-resolution, where history is too unstable to converge.
 **Usage:** "Power lines strobe under TSR; thin geometry needs wider samples or a different method."
 **Related:** TSR, thin geometry, temporal aliasing, specular sparkle
+
+### temporal reprojection
+**Meaning:** Using motion vectors to find where a pixel was in the previous frame and fetching its history there, the core step behind TAA, temporal upscalers and temporal denoisers.
+**Usage:** "The reprojection is off by a frame on the vehicle; its motion vectors use this frame's transform twice."
+**Related:** history buffer, velocity buffer, disocclusion, temporal accumulation
+
+### frame generation (frame interpolation)
+**Meaning:** Creating extra displayed frames between rendered ones from motion vectors and optical flow, raising the displayed frame rate without lowering input latency.
+**Usage:** "Frame generation takes us from 60 to 110 fps on screen, but input still feels like 60, so keep it off for competitive modes."
+**Related:** DLSS Frame Generation, FSR frame generation, input latency with temporal methods and frame generation, HUD ghosting with frame generation

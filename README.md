@@ -22,7 +22,7 @@ Update the counts in this README whenever entries are added.
 | Folder | Entries | Covers |
 | --- | ---: | --- |
 | global/ | 565 | debugging, testing, performance, incidents, CI/CD, architecture, interface design, correctness properties, work orchestration |
-| game-development/ | 888 | game feel, player motivation, rendering, ray tracing and GI, lighting and shadow bugs, AA and upscalers, animation, physics, netcode, optimization |
+| game-development/ | 999 | game feel, player motivation, rendering, ray tracing and GI, lighting and shadow bugs, AA and upscalers, animation, physics, VFX, world building, environment art, netcode, optimization |
 | kernel-driver/ | 452 | Windows and Linux kernel, IRQL, pool, bugchecks, verifier, signing, filtering, DMA |
 | security-exploitation/ | 470 | vulnerability classes, memory corruption, mitigations, exploitation techniques, web exploitation, post-exploitation |
 | reverse-engineering/ | 670 | disassembly, dynamic analysis, anti-analysis, hooking, patching, file formats, firmware RE |
@@ -45,4 +45,4 @@ Update the counts in this README whenever entries are added.
 | game-engine-architecture/ | 400 | engine layers, ECS, rendering backends, job systems, allocators, asset pipelines, plugins, editor tooling |
 | console-development/ | 578 | devkits, platform SDKs, console OS, certification, platform graphics, store packaging, platform services, hardware budgets |
 
-Total: 12,989 entries across 202 files in 23 categories.
+Total: 13,100 entries across 205 files in 23 categories.
