@@ -124,9 +124,9 @@
 **Related:** Label, query reduction, privacy, authoritative
 
 ### DNS Wildcard
-**Meaning:** Record that matches unmatched queries, redirecting them to a specific domain name.
-**Usage:** "The wildcard *.example.com catches all subdomains: the user hits the app."
-**Related:** Catch-all, subdomain, redirect, record type
+**Meaning:** A DNS record at a wildcard name can supply an answer for a missing name when the wildcard is immediately below the closest existing ancestor. This does not itself redirect a browser.
+**Usage:** "We added a wildcard A record so new demo names under example.org can resolve to the test server."
+**Related:** DNS zone, A record, name resolution, closest encloser
 
 ### DNS Security
 **Meaning:** Overall practice of protecting DNS infrastructure from attacks like cache poisoning, DDoS, and hijacking.

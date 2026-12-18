@@ -153,8 +153,8 @@ Terms for choosing and executing a port: wrapper, source port or rewrite, and th
 **Related:** frame pacing, main-thread bottleneck, performance regression
 
 ### frame pacing (present timing)
-**Meaning:** How frames are timed to the display: vsync, caps, and interpolation. Ports inherit judder when pacing differs from the original.
-**Usage:** "Frame pacing changed with the windowing mode, which forced a resync."
+**Meaning:** The timing and spacing of frames presented on a display. Uneven intervals can make motion look jerky even at a high average frame rate.
+**Usage:** "The port still averaged 60 frames per second, but uneven frame pacing made the camera stutter."
 **Related:** presentation path, frame budget, input latency
 
 ### memory budget (memory ceiling)

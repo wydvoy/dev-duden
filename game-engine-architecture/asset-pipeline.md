@@ -23,9 +23,9 @@
 **Usage:** "The asset database knows every mesh, its source hash and its dependents."
 **Related:** GUID, asset dependency tracking, cook cache, incremental cooking
 
-### GUID (content id, content hash)
-**Meaning:** A globally unique identifier per asset, stable across renames and moves, used for references and dependency tracking.
-**Usage:** "References store the GUID, not the path, so renaming files never breaks links."
+### GUID (globally unique identifier)
+**Meaning:** A unique identifier assigned to an asset so references can survive renames and moves. A GUID can remain stable when the asset's content changes, unlike a hash of the content.
+**Usage:** "The scene still finds the renamed texture because we kept its GUID."
 **Related:** asset database, redirectors, asset dependency tracking, manifest file
 
 ### asset dependency tracking

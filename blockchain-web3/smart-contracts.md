@@ -9,7 +9,7 @@
 **Related:** Bytecode, gas cost, assembly, stack operations
 
 ### Contract Deployment
-**Meaning:** The process of sending a transaction containing bytecode to a contract address, creating the contract instance on-chain for the first time and initializing its state.
+**Meaning:** Creating a new smart contract on a blockchain and initializing its state. A direct Ethereum creation transaction contains initialization code and omits the destination address.
 **Usage:** "Deploying the new token contract required 2.1 million gas and 0.03 ETH."
 **Related:** Bytecode, constructor, factory pattern, init code
 

@@ -18,8 +18,8 @@ Terms for converting guest machine code into host-executable code, whether offli
 **Related:** static binary translation, ahead-of-time translation, relocatable recompiled binary
 
 ### ahead-of-time translation (AOT translation)
-**Meaning:** Translation performed before execution, typically as a build or packaging step. All-or-nothing coverage is traded for predictable runtime performance.
-**Usage:** "Ahead-of-time translation is slower to produce but every hot path is already native at launch."
+**Meaning:** Converting code into a target representation before it runs, typically during a build or packaging step. A system can combine this with translation at runtime for other code paths.
+**Usage:** "We translated the main program ahead of time and left the optional modules for runtime translation."
 **Related:** static binary translation, just-in-time recompilation, eager translation
 
 ### just-in-time recompilation (JIT recompilation)

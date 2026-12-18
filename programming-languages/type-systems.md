@@ -124,9 +124,9 @@
 **Related:** polymorphic type, universal quantification, higher-rank, rank-2
 
 ### higher-rank type (higher-rank)
-**Meaning:** A function type that quantifies its type variables at or beyond the first level of arrow; enables impredicativity.
-**Usage:** "Iterating over a list with `forall a. (a -> a) -> List a -> List a` requires a higher-rank type."
-**Related:** rank-n type, impredicative, polymorphism, function type
+**Meaning:** A type with universal quantification nested inside a function type, such as a function accepting an argument that must work for every type. The caller can supply a polymorphic function that the recipient uses at multiple types.
+**Usage:** "Our Haskell function has type (forall a. a -> [a]) -> ([Int], [Bool]) so it can wrap a number and a Boolean separately."
+**Related:** rank-n type, polymorphism, universal quantification, function type
 
 ### impredicative (impredicative)
 **Meaning:** A type system that allows quantification over types that themselves are quantified; controversial for consistency.
