@@ -1,6 +1,6 @@
 ### Driver Signing
 **Meaning:** The process of cryptographically signing a driver binary to verify its authenticity and integrity.
-**Usage:** Signed drivers can load on 64-bit Windows without test signing enabled.
+**Usage:** The vendor submits a new kernel driver to the Hardware Dev Center, and Microsoft signs it so that it loads without test signing.
 **Related:** Code Signing, Certificate, WHQL
 
 ### WHQL Signature
@@ -38,9 +38,9 @@
 **Usage:** BYOVD leverages drivers with known vulnerabilities that are signed by trusted certificate authorities.
 **Related:** Vulnerable Driver, Kernel Execution, Attack Technique
 
-### Driver Attestation
-**Meaning:** The process of verifying a driver's integrity and authenticity before allowing it to load; often used in hypervisor scenarios.
-**Usage:** Attestation ensures the driver has not been tampered with since it was signed.
+### Attestation Signing
+**Meaning:** Signing of a driver by Microsoft without HLK tests. Microsoft offers it for test purposes, and the driver does not count as Windows certified.
+**Usage:** For attestation signing, the company uploads the driver as a CAB file to Partner Center, where its account needs an EV certificate.
 **Related:** Driver Signature, Secure Boot, Trust Chain
 
 ### Self-Signed Certificate
@@ -49,57 +49,42 @@
 **Related:** Code Signing, Test Signing, Internal Testing
 
 ### Code Signing Certificate
-**Meaning:** A certificate issued by a certificate authority (CA) that is used to sign driver binaries.
-**Usage:** Code signing certificates have extended properties for Microsoft kernel driver signing.
+**Meaning:** A certificate issued by a certificate authority (CA) that is used to sign programs and installers, and driver packages before they are submitted to Microsoft.
+**Usage:** A code signing certificate alone is not enough for a new kernel driver, because Microsoft must sign it as well.
 **Related:** Certificate, Signing, Microsoft Chain
 
 ### Microsoft Signing Chain
-**Meaning:** The chain of trust from the developer's code signing certificate to the Microsoft root for driver signing.
-**Usage:** Drivers must follow the Microsoft signing chain to be accepted by Windows.
+**Meaning:** The chain of trust from Microsoft's own signature on a driver to a Microsoft root certificate. The old way of cross-signing, with a chain from the developer's certificate, is no longer accepted.
+**Usage:** A new kernel driver that Microsoft signed through the Hardware Dev Center has a signature that chains to a Microsoft root.
 **Related:** Trust Chain, Root Certificate, Intermediate Certificate
 
-### Driver Package (.inf)
-**Meaning:** A text file that describes the driver package; includes references to the signed binary and metadata.
-**Usage:** The INF file is used by the SCM to install the driver during setup.
-**Related:** SCM, Driver Installation, Binary Reference
-
-### Driver Package Enforcement
-**Meaning:** Windows enforcement that only driver packages with valid signatures can be installed.
-**Usage:** Driver package enforcement prevents installation of unsigned or improperly signed drivers.
-**Related:** Signature Verification, Installation Block, Policy
+### Driver Package
+**Meaning:** All files that are needed to install a driver. It contains the INF file, the signed catalog file (.cat) and the driver files.
+**Usage:** The command pnputil /add-driver mydriver.inf /install adds the driver package to the driver store and installs it on matching devices.
+**Related:** INF, Driver Installation, Catalog File
 
 ### Signature Verification
 **Meaning:** The process by which Windows verifies the cryptographic signature of a driver during loading.
-**Usage:** Failure to verify the signature results in a block or a test signing requirement.
+**Usage:** If Windows cannot verify the signature of a driver, the device does not start and Device Manager shows Code 52.
 **Related:** Driver Loading, Signature Check, Trust
 
-### Anti-Virus Driver Signing
-**Meaning:** The signing requirements for anti-virus and endpoint protection drivers; often require extended validation.
-**Usage:** AV drivers must be signed with a certificate that includes the KV3 code signing policy.
-**Related:** AV Driver, KV3, Extended Validation
+### ELAM Driver Signing
+**Meaning:** The signing rules for Early Launch Antimalware (ELAM) drivers, which antivirus products use to check other drivers during boot. The vendor must be a member of the Microsoft Virus Initiative (MVI).
+**Usage:** An ELAM driver must be submitted with HLK test results and signed by Microsoft, because attestation signing is not enough for it.
+**Related:** Anti-Virus, WHQL, Attestation Signing
 
 ### Kernel Mode Code Signing (KMCS)
 **Meaning:** A Windows policy that requires all kernel-mode code to be signed; enforced via CI and HVCI.
-**Usage:** KMCS prevents loading of unsigned kernel drivers; applies to both static and dynamic drivers.
+**Usage:** KMCS prevents 64-bit Windows from loading unsigned kernel drivers. This applies to boot-start drivers and to drivers that are loaded later.
 **Related:** CI, HVCI, Unsigned Drivers
-
-### Mode Signing
-**Meaning:** The distinction between user-mode and kernel-mode signing requirements; kernel signing is stricter.
-**Usage:** User-mode drivers may only need a basic code signing certificate; kernel drivers require extended validation.
-**Related:** User-Mode, Kernel-Mode, Certificate Requirements
 
 ### SignTool
 **Meaning:** The Microsoft command-line tool used to sign binaries and verify signatures.
-**Usage:** SignTool sign /f <cert.pfx> /p <password> <driver.sys> signs a driver for distribution.
+**Usage:** The command signtool sign /fd SHA256 /f test.pfx /p password driver.sys signs a driver with a test certificate. For release, Microsoft must sign a new kernel driver.
 **Related:** Signing Tool, Binary Signing, Distribution
 
-### Sign Verification
-**Meaning:** The process of verifying a signed driver's signature after it has been loaded; used for debugging.
-**Usage:** Verify signs the driver and checks the signature against the trusted root.
-**Related:** Driver Loading, Trusted Root, Debugging
-
 ### Certificate Revocation
-**Meaning:** The process of invalidating a code signing certificate before its expiration; revoked certificates are rejected.
+**Meaning:** The process of invalidating a code signing certificate before its expiration. A time-stamped signature from before the revocation can stay valid, so Microsoft also blocks known bad drivers with its own Driver.STL revocation list.
 **Usage:** If a signing certificate is compromised, it should be revoked immediately.
 **Related:** Compromised Certificate, Revocation, Expired
 
@@ -110,12 +95,12 @@
 
 ### Intermediate Certificate
 **Meaning:** A certificate in the middle of the trust chain; signs the developer's code signing certificate.
-**Usage:** The intermediate certificate is issued by a trusted root and used to sign the driver.
+**Usage:** The root CA issues the intermediate certificate, and the intermediate CA issues the developer's certificate that signs the code.
 **Related:** Root Certificate, Signing, Trust Chain
 
 ### Extended Validation (EV) Certificate
 **Meaning:** A code signing certificate that provides the highest level of identity verification; used for public distribution.
-**Usage:** EV certificates display the company name in the signer verification UI.
+**Usage:** A company needs an EV certificate for its Hardware Dev Center account before it can submit drivers to Microsoft.
 **Related:** Code Signing, Identity, Public Distribution
 
 ### Organization Validation (OV) Certificate
@@ -124,19 +109,14 @@
 **Related:** Code Signing, Identity, Commercial Use
 
 ### Domain Validation (DV) Certificate
-**Meaning:** A code signing certificate that only verifies domain ownership; used for quick signing needs.
-**Usage:** DV certificates are the fastest to obtain but provide the least identity assurance.
-**Related:** Code Signing, Domain Ownership, Quick Signing
+**Meaning:** A TLS certificate for websites where the CA checks only the control over the domain. It does not exist for code signing, because there the CA must verify the identity of the applicant.
+**Usage:** A website can use a DV certificate for HTTPS, but a developer needs an OV or EV certificate to sign code.
+**Related:** TLS, Domain Ownership, Organization Validation (OV) Certificate
 
 ### Driver Signature Policy
 **Meaning:** A Windows policy that determines which drivers can load based on their signature status.
-**Usage:** The policy can be configured to allow test signing, signed drivers only, or block all drivers.
+**Usage:** By default the policy loads new kernel drivers only if Microsoft signed them. With test signing enabled, Windows also loads drivers with a test certificate.
 **Related:** Policy, Signature Status, Driver Loading
-
-### Signature Policy Override
-**Meaning:** A registry setting that can override the default driver signature policy; used for testing.
-**Usage:** Override settings should only be used in test environments.
-**Related:** Registry, Override, Test Environment
 
 ### Driver Blocklist
 **Meaning:** A list of drivers that are explicitly blocked from loading regardless of signature status.
@@ -144,11 +124,11 @@
 **Related:** Vulnerable Driver, Blocklist, Loading Block
 
 ### Smart Card Driver Signing
-**Meaning:** Special signing requirements for smart card and cryptographic drivers; often require FIPS 140-2 compliance.
-**Usage:** Smart card drivers must meet additional security standards beyond basic signing.
-**Related:** Smart Card, FIPS 140-2, Cryptographic Standards
+**Meaning:** The signing rule for smart card drivers, which Windows loads into the LSA process. With LSA protection enabled, they must have a Microsoft signature.
+**Usage:** With LSA protection enabled, a smart card driver without a Microsoft signature fails to load.
+**Related:** Smart Card, WHQL, LSA Protection
 
-### Virtual Smart Card Driver
-**Meaning:** A virtual smart card driver that emulates a physical smart card; requires specific signing and attestation.
-**Usage:** Virtual smart card drivers must be signed and attested by the platform's secure boot manager.
-**Related:** Smart Card, Secure Boot, Attestation
+### Virtual Smart Card
+**Meaning:** A Windows feature that emulates a physical smart card and keeps its keys in the TPM. Microsoft now recommends Windows Hello for Business or FIDO2 security keys instead.
+**Usage:** The command tpmvscmgr create /name MyCard /AdminKey RANDOM /PIN PROMPT /generate creates a virtual smart card.
+**Related:** Smart Card, TPM, Windows Hello for Business

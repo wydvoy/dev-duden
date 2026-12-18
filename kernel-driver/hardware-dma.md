@@ -25,7 +25,7 @@
 
 ### Configuration Space
 **Meaning:** The PCI configuration space that contains device information including BARs, interrupt lines, and capabilities.
-**Usage:** The configuration space is accessed via config cycles; 0x00-0x3F for standard PCI.
+**Usage:** The first 64 bytes (0x00 to 0x3F) are the standard header; PCI has 256 bytes in all and PCIe 4096.
 **Related:** Device Enumeration, BARs, Interrupt Lines
 
 ### Device Enumeration
@@ -39,8 +39,8 @@
 **Related:** APIC, PIC, Interrupt Routing
 
 ### IRQ (Interrupt Request)
-**Meaning:** A hardware signal that requests CPU attention; each device is assigned a unique IRQ line.
-**Usage:** The device drives the IRQ line to signal the CPU of events like completion or errors.
+**Meaning:** A hardware request for CPU attention, sent over an interrupt line or as a message (MSI).
+**Usage:** Legacy interrupt lines can be shared between devices, which is one reason MSI replaced them.
 **Related:** Hardware Signal, CPU Attention, Unique Line
 
 ### Interrupt Vector
@@ -65,7 +65,7 @@
 
 ### Soft IRQ Handler
 **Meaning:** The bottom-half interrupt handler; runs at a lower priority; processes the bulk of the interrupt work.
-**Usage:** Soft IRQ handlers can sleep and are not constrained by real-time constraints.
+**Usage:** Softirq handlers must not sleep; work that needs to sleep goes to a workqueue.
 **Related:** Bottom Half, Interrupt Context, Non-Real-Time
 
 ### DMA Channel
@@ -104,17 +104,17 @@
 **Related:** DMA Transfer, Data Consistency, Invalidate
 
 ### TLB (Translation Lookaside Buffer)
-**Meaning:** A hardware cache that stores virtual-to-physical address mappings; affected by DMA operations.
-**Usage:** TLB shootdowns are required when page tables are modified during DMA mappings.
+**Meaning:** A CPU cache of virtual-to-physical address translations; DMA does not use it, but an IOMMU has its own IOTLB.
+**Usage:** Unmapping a DMA buffer requires an IOTLB flush so the device loses access.
 **Related:** Page Tables, Mappings, Shootdown
 
 ### Page Table
-**Meaning:** The data structure that maps virtual addresses to physical addresses; modified during DMA mapping.
-**Usage:** The kernel updates the page table entries when mapping DMA buffers.
+**Meaning:** The data structure that maps virtual addresses to physical addresses.
+**Usage:** With an IOMMU, mapping a DMA buffer adds entries to the IOMMU's own page tables, not the CPU's.
 **Related:** Virtual-to-Physical, DMA Mapping, Page Entries
 
 ### DMA Address
-**Meaning:** The physical address that the device uses to perform DMA; provided by the DMA mapping API.
+**Meaning:** The address a device uses for DMA, returned by the DMA mapping API; with an IOMMU it is an I/O virtual address, not a physical address.
 **Usage:** The DMA address is often different from the CPU virtual address; used by the device.
 **Related:** Physical Address, CPU Virtual, Device Use
 
@@ -160,23 +160,13 @@
 
 ### Completion Event
 **Meaning:** A hardware or software event that signals the DMA transfer is complete; used for synchronization.
-**Usage:** Completion events can be register bits, interrupts, or doorbell registers.
+**Usage:** Completion is signaled by a status bit in the descriptor, a register or an interrupt.
 **Related:** Register Bits, Interrupt, Doorbell
 
 ### Bus Mastering
 **Meaning:** A DMA capability where the device itself controls the bus; modern PCIe devices support bus mastering.
 **Usage:** Bus mastering devices can initiate DMA transfers without CPU involvement.
 **Related:** Device Initiation, CPU Involvement, PCIe
-
-### Preamble
-**Meaning:** The initial bytes of a DMA transfer; often used for alignment and device handshaking.
-**Usage:** The preamble ensures the device is ready before the main data transfer.
-**Related:** Device Ready, Alignment, Handshaking
-
-### Postamble
-**Meaning:** The trailing bytes of a DMA transfer; used for completion signaling and cleanup.
-**Usage:** The postamble indicates the transfer is complete and the buffer is available.
-**Related:** Transfer Complete, Buffer Available, Signaling
 
 ### DMA Timeout
 **Meaning:** A time limit for a DMA transfer; if exceeded, the controller may abort the transfer and generate an error.
@@ -193,18 +183,18 @@
 **Usage:** DMA remapping ensures that a device can only access authorized memory regions.
 **Related:** IOMMU, Device Isolation, Authorized Regions
 
-### SVA (Shared Virtual Address)
-**Meaning:** A virtual address that is coherent across multiple devices; used for heterogeneous computing.
+### SVA (Shared Virtual Addressing)
+**Meaning:** A device uses a process's virtual addresses directly, translated by the IOMMU using a PASID.
 **Usage:** SVA simplifies DMA by providing a common virtual address space for CPU and device.
 **Related:** Heterogeneous Computing, Common VA, CPU/Device
 
-### VMD (Virtual Machine Device)
-**Meaning:** A PCIe capability that enables PCIe devices to be bifurcated or switched between PCIe domains.
-**Usage:** VMD is used in virtualized environments to present a single physical device as multiple virtual devices.
+### VMD (Volume Management Device)
+**Meaning:** An Intel function in the CPU's root complex that groups NVMe drives behind it, mainly for RAID and hot plug.
+**Usage:** With VMD enabled, the operating system needs a VMD driver such as Intel RST to see the NVMe drives.
 **Related:** Virtualization, Device Bifurcation, Multiple VMs
 
 ### ACS (Access Control Services)
-**Meaning:** A PCIe capability that controls which devices can access which root ports and downstream devices.
+**Meaning:** A PCIe capability that can force peer-to-peer traffic up to the root complex, so the IOMMU can check it.
 **Usage:** ACS provides isolation between virtual machines in a virtualized environment.
 **Related:** Virtualization, VM Isolation, Access Control
 
@@ -215,7 +205,7 @@
 
 ### VF (Virtual Function)
 **Meaning:** A lightweight PCIe function created by SR-IOV; shares the physical device's resources but has independent configuration.
-**Usage:** Each VF can have its own BAR, queue pairs, and DMA windows; used for virtio-net and similar devices.
+**Usage:** Each VF has its own BARs, queues and MSI-X vectors and is usually passed directly to a virtual machine.
 **Related:** Physical Function, Independent Config, virtio-net
 
 ### PF (Physical Function)
@@ -265,7 +255,7 @@
 
 ### L1ss (L1 Substates)
 **Meaning:** Refined power states within L1; L1ss provides deeper power savings with longer exit latencies.
-**Usage:** L1ss L1.1, L1.2, and L1.3 offer increasing power savings at the cost of longer resume times.
+**Usage:** L1.1 and L1.2 save more power than L1 at the cost of longer exit times.
 **Related:** L1, Power Save, Longer Resume
 
 ### D0 Device Power State

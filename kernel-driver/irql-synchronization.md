@@ -1,6 +1,6 @@
 ### IRQL (Interrupt Request Level)
 **Meaning:** A priority level that determines interrupt handling capability and synchronization scope.
-**Usage:** Raising IRQL to DISPATCH_LEVEL disables level-sensitive interrupts.
+**Usage:** Raising IRQL to DISPATCH_LEVEL stops thread switching on that processor but still allows device interrupts.
 **Related:** Spinlock, DISPATCH_LEVEL, IRQL Lowering
 
 ### PASSIVE_LEVEL
@@ -10,22 +10,22 @@
 
 ### APC_LEVEL
 **Meaning:** Asynchronous Procedure Call level; code at this level runs in the context of a thread.
-**Usage:** Deferred Procedure Calls at APC_LEVEL execute when the thread reaches a wait state.
+**Usage:** Code at APC_LEVEL, for example while holding a fast mutex, does not receive normal kernel APCs.
 **Related:** DISPATCH_LEVEL, Work Item, Thread Context
 
 ### DISPATCH_LEVEL
-**Meaning:** An IRQL at which code cannot page fault and kernel APCs are disabled.
+**Meaning:** An IRQL at which the thread scheduler does not run, so code must not wait or touch paged memory.
 **Usage:** Spinlocks are typically acquired at DISPATCH_LEVEL.
 **Related:** Spinlock, HIGH_LEVEL, IRQL Raising
 
 ### DEVICE_LEVEL
-**Meaning:** Device-specific IRQL; often equal to the device's interrupt vector level.
-**Usage:** The driver raises IRQL to the device's level to synchronize access to device registers.
+**Meaning:** The range of IRQLs (DIRQL) at which device interrupt service routines run.
+**Usage:** KeSynchronizeExecution runs a routine at the device's DIRQL to share registers safely with the ISR.
 **Related:** Interrupt Handler, Device Register Access, Chipset
 
 ### HIGH_LEVEL
-**Meaning:** The highest IRQL; typically reserved for hardware interrupt handling.
-**Usage:** At HIGH_LEVEL, no kernel code other than the interrupt handler should run.
+**Meaning:** The highest IRQL, used for machine checks and bug check processing; all interrupts are masked.
+**Usage:** Drivers practically never raise the IRQL to HIGH_LEVEL.
 **Related:** DISPATCH_LEVEL, Hard IRQ, ISR
 
 ### Spinlock
@@ -45,7 +45,7 @@
 
 ### Rundown Protection
 **Meaning:** A mechanism that ensures a caller cannot access an object after it has been torn down.
-**Usage:** The driver uses ExRundownProtectionAcquire to prevent use-after-free.
+**Usage:** The driver uses ExAcquireRundownProtection and ExReleaseRundownProtection to prevent use-after-free.
 **Related:** Use-After-Free, Reference Count, RCU
 
 ### DPC (Deferred Procedure Call)
@@ -69,8 +69,8 @@
 **Related:** DPC, Kernel Timer, Due Time
 
 ### Soft IRQ
-**Meaning:** A software interrupt that is deferred from the hardware handler; runs at a lower IRQL.
-**Usage:** The system schedules a soft IRQ to process protocol layers after the MAC layer interrupt.
+**Meaning:** The Linux mechanism for deferred interrupt work, such as network receive processing; Windows uses DPCs for this.
+**Usage:** The NET_RX softirq processes packets after the network card's hard IRQ.
 **Related:** Hard IRQ, Bottom Half, Tasklet
 
 ### IRQL Raising
@@ -90,7 +90,7 @@
 
 ### Critical Section
 **Meaning:** A code region that must be executed atomically; often protected by a spinlock at DISPATCH_LEVEL.
-**Usage:** The InterlockedEnterCriticalSection ensures only one thread executes the section.
+**Usage:** The driver holds a spinlock while it updates the shared list, which makes that update a critical section.
 **Related:** Spinlock, Interlocked, Thread Safety
 
 ### Lock-Free
@@ -110,7 +110,7 @@
 
 ### Priority Inversion
 **Meaning:** A situation where a lower-priority thread holds a lock needed by a higher-priority thread.
-**Usage:** The kernel uses priority inheritance to mitigate mutex priority inversion.
+**Usage:** A low-priority thread holding the lock blocks a high-priority one while medium-priority threads keep running.
 **Related:** Mutex, Thread Priority, Inheritance
 
 ### Spinlock Duration
@@ -155,12 +155,12 @@
 
 ### Page Table Isolation
 **Meaning:** A technique to isolate user-mode page tables from the kernel; reduces side-channel risks.
-**Usage:** PTI is enabled by default on systems with HVCI.
+**Usage:** Windows calls it KVA Shadow and turns it on only on processors vulnerable to Meltdown.
 **Related:** HVCI, Spectre, Kernel Address Space
 
 ### Retpoline
 **Meaning:** A compiler-generated indirect branch target that mitigates speculative execution side effects.
-**Usage:** Retpoline is used to protect against bounds-check bypass spectre variants.
+**Usage:** Retpoline protects indirect branches against Spectre variant 2 (branch target injection).
 **Related:** Speculative Execution, Spectre, Indirect Branch
 
 ### L1TF (L1 Terminal Fault)
@@ -169,8 +169,8 @@
 **Related:** Page Table, Speculative Execution, VM Escape
 
 ### Speculative Store Bypass
-**Meaning:** A speculative execution vulnerability that can bypass stores to cause data leakage.
-**Usage:** The kernel inserts speculation barriers to protect sensitive data.
+**Meaning:** A speculative execution vulnerability (Spectre variant 4) where a load runs before an older store to the same address and reads stale data.
+**Usage:** The mitigation disables this speculation for sensitive code, at a performance cost.
 **Related:** Speculative Execution, Store Forwarding, Microarchitectural
 
 ### Per-CPU Variable
@@ -179,18 +179,18 @@
 **Related:** SMP, Cache Line, Atomic Operation
 
 ### Synchronization Debugging
-**Meaning:** Techniques for detecting lock violations, deadlocks, and IRQL bugs; often uses _VERIFIER_ENABLED flags.
+**Meaning:** Techniques for detecting lock violations, deadlocks and IRQL bugs, such as Driver Verifier on Windows and lockdep on Linux.
 **Usage:** Driver Verifier tracks illegal lock acquisition across IRQL changes.
 **Related:** Driver Verifier, Lock Analysis, Bugcheck
 
 ### Cache Aliasing
-**Meaning:** A situation where multiple virtual addresses map to the same physical cache line; can cause coherence issues.
-**Usage:** Cache aliasing is relevant for SMP systems and DMA operations.
+**Meaning:** Two virtual addresses for the same physical memory landing in different lines of a virtually indexed cache, so one can hold stale data.
+**Usage:** Cache aliasing matters on some ARM and MIPS cores when memory is mapped twice.
 **Related:** Virtual Address, Physical Cache, Coherency
 
 ### L1 Data Cache
 **Meaning:** The level 1 data cache on a CPU core; affects performance of spinlock operations.
-**Usage:** Cache line size of 64 bytes is typical for x86_64 spinlocks.
+**Usage:** Its 64-byte line size on x86-64 is why a hot lock should get a cache line of its own.
 **Related:** Cache Coherency, MESI, Spinlock Performance
 
 ### Per-CPU Lock
@@ -199,18 +199,18 @@
 **Related:** SMP, Spinlock, Contention Reduction
 
 ### Lock Dependency
-**Meaning:** A compile-time checked dependency between lock acquisitions; prevents reverse lock ordering.
+**Meaning:** Linux lockdep's runtime record of which locks were taken while holding others, used to report possible deadlocks before they happen.
 **Usage:** The lockdep annotation tracks lock dependencies during kernel development.
 **Related:** Lockdep, Lock Ordering, Reverse Order
 
 ### Soft Lockup
-**Meaning:** A CPU stuck for too long in interrupt context; detected by the watchdog.
-**Usage:** Soft lockups often occur when a DPC runs too long at DISPATCH_LEVEL.
+**Meaning:** A Linux watchdog report that a CPU ran kernel code for over 20 seconds without letting other tasks run.
+**Usage:** A soft lockup often comes from a loop that never calls cond_resched().
 **Related:** Watchdog Timer, DPC, CPU Stuck
 
 ### Hard Lockup
-**Meaning:** A CPU stuck for too long; detected by the boot CPU watchdog.
-**Usage:** Hard lockups can be caused by infinite loops in the interrupt handler.
+**Meaning:** A Linux watchdog report that a CPU has not handled timer interrupts for over 10 seconds, detected through a non-maskable interrupt.
+**Usage:** Hard lockups are often caused by an endless loop with interrupts disabled.
 **Related:** Soft Lockup, Boot CPU, Watchdog Timer
 
 ### Watchdog Timer

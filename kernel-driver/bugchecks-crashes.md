@@ -1,21 +1,21 @@
 ### IRQL_NOT_LESS_OR_EQUAL
-**Meaning:** A bugcheck that occurs when a driver attempts to access memory at an IRQL that does not have permission to access it.
-**Usage:** The most common bugcheck; often caused by accessing paged pool at DISPATCH_LEVEL.
+**Meaning:** Bug check 0xA: kernel code accessed paged or invalid memory at DISPATCH_LEVEL or above.
+**Usage:** Often caused by a driver touching paged pool while holding a spinlock.
 **Related:** PAGE_FAULT_IN_NONPAGED_AREA, Driver Verifier, Spinlock
 
 ### PAGE_FAULT_IN_NONPAGED_AREA
-**Meaning:** A bugcheck that occurs when the system attempts to page fault while the current IRQL prevents paging.
-**Usage:** Commonly caused by dereferencing a null pointer or accessing paged pool at wrong IRQL.
+**Meaning:** Bug check 0x50: kernel code referenced invalid system memory, such as a freed or never-mapped address.
+**Usage:** Often caused by a driver using freed memory or a corrupted pointer.
 **Related:** IRQL_NOT_LESS_OR_EQUAL, KMODE_EXCEPTION_NOT_HANDLED, System Crash
 
 ### KMODE_EXCEPTION_NOT_HANDLED
 **Meaning:** A bugcheck that occurs when a kernel-mode routine raises an exception that is not handled.
-**Usage:** Often caused by a driver throwing C++ exceptions or dividing by zero.
+**Usage:** Often caused by an access violation, a breakpoint left in released code, or a division by zero.
 **Related:** SYSTEM_SERVICE_EXCEPTION, Access Violation, 0x11f
 
 ### SYSTEM_SERVICE_EXCEPTION
-**Meaning:** A bugcheck that occurs when a system service exception is not handled; includes driver calls to unsafe APIs.
-**Usage:** Usually caused by calling an incorrect function pointer or accessing invalid memory.
+**Meaning:** Bug check 0x3B: an exception happened while the kernel was handling a system call from user mode.
+**Usage:** Often caused by a driver that trusts a bad pointer passed in from user mode.
 **Related:** KMODE_EXCEPTION_NOT_HANDLED, Invalid Function Pointer, 0x3b
 
 ### DRIVER_VERIFIER_DETECTED_VIOLATION
@@ -24,7 +24,7 @@
 **Related:** Bugcheck Code 0x100, Pool Tracking, Resource Leak
 
 ### DPC_WATCHDOG_VIOLATION
-**Meaning:** A bugcheck that occurs when the watchdog timer detects that a DPC for a specific processor has been queued for too long.
+**Meaning:** Bug check 0x133: a single DPC ran too long, or a processor stayed at DISPATCH_LEVEL or above for too long in total.
 **Usage:** Often caused by DPCs that run too long or excessive interrupt latency.
 **Related:** Bugcheck Code 0x133, Interrupt Latency, DPC Timeout
 
@@ -34,33 +34,33 @@
 **Related:** Hardware Error, Corrected Error, Uncorrected Error, 0x124
 
 ### Bugcheck Code
-**Meaning:** The numeric code that identifies a specific bugcheck; e.g., 0x00000044 for IRQL_NOT_LESS_OR_EQUAL.
-**Usage:** The debugger displays the bugcheck code when the system crashes; e.g., KMODE_EXCEPTION_NOT_HANDLED has code 0x11f.
+**Meaning:** The numeric code that identifies a specific bugcheck; e.g., 0x0000000A for IRQL_NOT_LESS_OR_EQUAL.
+**Usage:** The debugger displays the bugcheck code when the system crashes; e.g., KMODE_EXCEPTION_NOT_HANDLED has code 0x1E.
 **Related:** Numeric Code, Crash Identification, Analysis Start
 
 ### Bugcheck Parameters
 **Meaning:** The set of up to four parameters that accompany a bugcheck code; provide context for the failure.
-**Usage:** IRQL_NOT_LESS_OR_EQUAL has parameters: 1=address, 2=IRQL, 3=referenced, 4=previous IRQL.
+**Usage:** For IRQL_NOT_LESS_OR_EQUAL: 1 = address referenced, 2 = IRQL, 3 = read, write or execute, 4 = address of the instruction.
 **Related:** Parameter Set, Context, Failure Details
 
 ### Kernel Dump
 **Meaning:** A copy of kernel memory saved at the time of a crash; can be analyzed in WinDbg to determine the cause.
-**Usage:** Small memory dump (256 KB) or full kernel dump can be configured in the boot parameters.
+**Usage:** A small memory dump (256 KB on 64-bit) or a kernel memory dump is chosen under Startup and Recovery.
 **Related:** Crash Analysis, WinDbg, Symbol Files
 
 ### Mini Dump
-**Meaning:** A small kernel dump file that contains the bugcheck code, parameters, and stack trace; useful for quick analysis.
-**Usage:** Mini dump files are the default; configured via the CrashControl registry key.
+**Meaning:** A small dump with the bugcheck code, parameters, the faulting thread's stack and the list of loaded drivers.
+**Usage:** Small dumps are written to %SystemRoot%\Minidump; the dump type is set under the CrashControl registry key.
 **Related:** Small Dump, Quick Analysis, CrashControl
 
 ### Full Kernel Dump
-**Meaning:** A complete copy of kernel memory at the time of the crash; includes all loaded driver images and data.
+**Meaning:** A dump of all kernel-mode memory at the time of the crash; a complete memory dump also includes user-mode memory.
 **Usage:** Full dumps are larger but provide the most information for crash analysis.
 **Related:** Complete Dump, Driver Images, Comprehensive Analysis
 
 ### Live Kernel Debugging
 **Meaning:** Debugging a running kernel using WinDbg or KD; allows real-time inspection of registers and memory.
-**Usage:** Livekd -k allows debugging a local kernel; KDNET enables network debugging.
+**Usage:** kd -kl or LiveKD inspect the running machine itself; KDNET debugs a second machine over the network.
 **Related:** Real-time Debug, KDNET, WinDbg
 
 ### WinDbg
@@ -74,8 +74,8 @@
 **Related:** PDB, SYM, .sympath, Symbol Resolution
 
 ### Symbol Path
-**Meaning:** The search path WinDbg uses to locate symbol files; often set to .sympath srve*sym*\\*path*.
-**Usage:** Microsoft symbol server: .sympath srv*symhttp://msdl.microsoft.com/download/symbols.
+**Meaning:** The search path WinDbg uses to locate symbol files.
+**Usage:** .sympath srv*C:\Symbols*https://msdl.microsoft.com/download/symbols uses the Microsoft symbol server with a local cache.
 **Related:** Symbol Files, Debugging, Address Resolution
 
 ### !analyze -v
@@ -110,7 +110,7 @@
 
 ### Exception Record
 **Meaning:** A kernel structure that describes the exception; includes exception code, address, and flags.
-**Usage:** The exception record is part of the trap frame saved during the bugcheck.
+**Usage:** The .exr command shows an exception record in WinDbg.
 **Related:** Trap Frame, Exception Code, Kernel Structure
 
 ### Trap Frame
@@ -119,12 +119,12 @@
 **Related:** Exception Handling, Processor State, Debugger
 
 ### Bugcheck 0x19
-**Meaning:** IRQL_NOT_LESS_OR_EQUAL; the most frequently seen bugcheck; often caused by driver memory errors.
-**Usage:** Parameter 1 is the memory address that was accessed illegally.
+**Meaning:** BAD_POOL_HEADER; a pool header is corrupt.
+**Usage:** Often caused by a driver writing past the end of its pool allocation.
 **Related:** Parameter 1, Memory Address, Illegal Access
 
 ### Bugcheck 0x50
-**Meaning:** PAGE_FAULT_IN_NONPAGED_AREA; indicates a memory access at an inappropriate IRQL or bad driver code.
+**Meaning:** PAGE_FAULT_IN_NONPAGED_AREA; kernel code referenced invalid system memory.
 **Usage:** Parameter 1 typically indicates the memory address that caused the fault.
 **Related:** Parameter 1, Memory Address, Faulting Address
 
@@ -133,7 +133,7 @@
 **Usage:** Often caused by integer division by zero or invalid function pointers.
 **Related:** Exception Type, Division By Zero, Function Pointer
 
-### Bugcheck 0x100
+### Bugcheck 0xC4
 **Meaning:** DRIVER_VERIFIER_DETECTED_VIOLATION; triggered when Driver Verifier detects a rule violation.
 **Usage:** The specific violation is identified in the bugcheck parameters.
 **Related:** Rule Violation, Driver Verifier, Specific Violation
@@ -145,48 +145,28 @@
 
 ### Bugcheck 0x124
 **Meaning:** WHEA_UNCORRECTABLE_ERROR; a hardware error that could not be corrected by the WHEA framework.
-**Usage:** Parameter 1 indicates the error type; parameter 2 indicates the CPU number.
+**Usage:** Parameter 2 points to the WHEA error record, which names the failing hardware component.
 **Related:** Error Type, CPU Number, 0x124
 
 ### Bugcheck 0xF4
-**Meaning:** CRITICAL_STRUCTURE_CORRUPTION; structural corruption in a critical system component.
-**Usage:** Often caused by driver writes to system structures.
+**Meaning:** CRITICAL_OBJECT_TERMINATION; a process or thread the system cannot run without has exited or been terminated.
+**Usage:** Seen when csrss.exe or wininit.exe is killed, or when a failing disk stops their code from being paged in.
 **Related:** System Structure, Driver Write, 0xF4
 
 ### Bugcheck 0xA
-**Meaning:** IRQL_LESS_OR_EQUAL; similar to 0x19 but with different parameter semantics.
-**Usage:** Less common; often related to driver IRQL manipulation.
+**Meaning:** IRQL_NOT_LESS_OR_EQUAL; kernel code accessed paged or invalid memory at too high an IRQL.
+**Usage:** Parameter 1 is the address referenced and parameter 2 the IRQL at that time.
 **Related:** Parameter Semantics, IRQL, 0xA
-
-### Bugcheck 0xD
-**Meaning:** INSTRUCTOR_MODE_EXCEPTION_NOT_HANDLED; a kernel-mode instruction exception not handled.
-**Usage:** Related to illegal instructions or corrupt code sections.
-**Related:** Illegal Instruction, Code Corruption, 0xD
 
 ### Bugcheck 0x1A
 **Meaning:** MEMORY_MANAGEMENT; the memory manager found corrupted or inconsistent memory structures.
 **Usage:** Read the first parameter to see which check failed, then suspect a driver that corrupts memory or faulty RAM.
 **Related:** Pool Corruption, Driver Verifier, PTE, 0x50
 
-### Bugcheck 0x12
-**Meaning:** BAD_POOL_CALLER; a driver called ExAllocatePool with an incorrect pool type or tag.
-**Usage:** Often caused by mixing paged and nonpaged pool allocations.
-**Related:** Pool Allocation, Pool Type, Mixing Error
-
 ### Bugcheck 0xC2
-**Meaning:** BAD_POOL_CALLER with parameter indicating pool corruption.
-**Usage:** Indicates that the pool heap metadata has been overwritten.
+**Meaning:** BAD_POOL_CALLER; a thread made an invalid pool request, such as freeing memory twice or at the wrong IRQL.
+**Usage:** Parameter 1 names the kind of misuse, for example 0x7 for freeing memory that was already freed.
 **Related:** Pool Metadata, Overwritten, 0xC2
-
-### Bugcheck 0xE
-**Meaning:** DEVICE_QUEUE_NOT_LOCKED; a driver attempted to access a device queue without holding the required lock.
-**Usage:** Often caused by missing a spinlock acquisition before queue operations.
-**Related:** Spinlock, Device Queue, Lock Missing
-
-### Bugcheck 0x1F
-**Meaning:** MULTI_PROCESSOR_SETTINGS_CHANGED; processor settings changed unexpectedly.
-**Usage:** Rare; often related to BIOS or ACPI updates.
-**Related:** BIOS, ACPI, 0x1F
 
 ### Bugcheck 0x24
 **Meaning:** NTFS_FILE_SYSTEM; a problem with the NTFS file system driver.
@@ -194,8 +174,8 @@
 **Related:** File System, Disk I/O, 0x24
 
 ### Bugcheck 0x27
-**Meaning:** INTERNAL_FILE_SYSTEM_ERROR; a general file system error.
-**Usage:** Related to file system driver operations.
+**Meaning:** RDR_FILE_SYSTEM; a problem in the SMB redirector file system.
+**Usage:** Often caused by running out of nonpaged pool.
 **Related:** File System, Driver Operations, 0x27
 
 ### Bugcheck 0x3B
@@ -203,37 +183,32 @@
 **Usage:** Often caused by calling a system service with invalid parameters.
 **Related:** System Service, Invalid Parameters, 0x3B
 
-### Bugcheck 0x77
+### Bugcheck 0x13A
 **Meaning:** KERNEL_MODE_HEAP_CORRUPTION; corruption in the kernel-mode heap.
 **Usage:** Indicates that the heap metadata has been overwritten.
 **Related:** Heap Metadata, Overwritten, 0x77
 
-### Bugcheck 0xC9
-**Meaning:** VIDEO_TDR_ERROR; a timeout occurred while waiting for the display driver to respond.
-**Usage:** Common in GPU driver crashes; TDR resets the display driver.
+### Bugcheck 0x116
+**Meaning:** VIDEO_TDR_FAILURE; the display driver stopped responding and could not be reset.
+**Usage:** Common in GPU driver crashes after timeout detection and recovery (TDR) fails.
 **Related:** GPU Driver, TDR, 0xC9
 
-### Bugcheck 0x116
-**Meaning:** VIDEO_TDR_TIMEOUT_DETECTED; the display driver took too long to reset.
-**Usage:** Similar to 0xC9 but with different timing parameters.
+### Bugcheck 0x117
+**Meaning:** VIDEO_TDR_TIMEOUT_DETECTED; the display driver did not respond in time.
+**Usage:** Windows usually recovers the display driver and writes a live dump instead of crashing.
 **Related:** GPU Driver, TDR, Different Timing, 0x116
 
-### Bugcheck 0x127
-**Meaning:** SECURITY_SYSTEM_ERROR; a security-related system error.
-**Usage:** Related to LSASS or security subsystem operations.
-**Related:** LSASS, Security Subsystem, 0x127
-
-### Bugcheck 0x131
+### Bugcheck 0xC
 **Meaning:** MAXIMUM_WAIT_OBJECTS_EXCEEDED; more wait objects than the system supports.
-**Usage:** Often caused by waiting on too many synchronization objects simultaneously.
+**Usage:** Caused by passing more objects to KeWaitForMultipleObjects than its wait blocks allow.
 **Related:** Wait Objects, Synchronization, 0x131
 
-### Bugcheck 0x150
-**Meaning:** THREAD_STUCK_IN_DEVICE_DRIVER; a device driver took too long to complete an operation.
-**Usage:** Common in GPU and storage drivers; the TDR or watchdog triggers this.
+### Bugcheck 0xEA
+**Meaning:** THREAD_STUCK_IN_DEVICE_DRIVER; a device driver is spinning in an endless loop, usually waiting for hardware to become idle.
+**Usage:** Most often a display driver waiting for a hung GPU.
 **Related:** GPU/Storage, TDR/Watchdog, 0x150
 
-### Bugcheck 0x19E
+### Bugcheck 0x4E
 **Meaning:** PFN_LIST_CORRUPT; the page frame list has been corrupted.
 **Usage:** Often caused by driver writes to page frame database.
 **Related:** Page Frame, Database, Driver Write, 0x19E

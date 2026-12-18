@@ -18,9 +18,9 @@
 **Usage:** The /sys/class/net/eth0/address file shows the MAC address of the network interface.
 **Related:** Device Attributes, /sys/class, MAC Address
 
-### Debugfs (/debugfs)
+### Debugfs (/sys/kernel/debug)
 **Meaning:** A simple pseudo-filesystem used for debugging; typically mounted by developers for ad-hoc debugging.
-**Usage:** The /debugfs directory can be used to read register values or trigger kernel functions.
+**Usage:** Drivers expose debug files under /sys/kernel/debug, for example to dump register values.
 **Related:** Debugging, Ad-Hoc, Developer Mount
 
 ### Netlink Socket
@@ -30,7 +30,7 @@
 
 ### Workqueue
 **Meaning:** A kernel mechanism for deferring work to a kernel thread; similar to work items in Windows.
-**Usage:** Workqueues are used to process network packets or filesystem operations outside of interrupt context.
+**Usage:** Workqueues run deferred work that may sleep, such as loading firmware after an interrupt.
 **Related:** Bottom Half, Interrupt Context, System Worker
 
 ### Kprobes (Kernel Probes)
@@ -39,8 +39,8 @@
 **Related:** Dynamic Debugging, Trap, Function Entry
 
 ### jprobe
-**Meaning:** A type of kprobe that specifically probes the entry point of a function; captures registers at entry.
-**Usage:** jprobe saves the caller's registers and executes a handler; restores state and returns.
+**Meaning:** A kprobe variant for function entry that was removed in Linux 4.15; use fprobe, ftrace or eBPF instead.
+**Usage:** Old tutorials use jprobes, but current kernels no longer have them.
 **Related:** Kprobes, Function Entry, Register Capture
 
 ### Kretprobe
@@ -55,7 +55,7 @@
 
 ### bpf_trace_printk
 **Meaning:** An eBPF helper that prints to the kernel log; used for debugging eBPF programs.
-**Usage:** bpf_trace_printk outputs formatted text to dmesg for analysis.
+**Usage:** bpf_trace_printk writes to /sys/kernel/debug/tracing/trace_pipe, not to dmesg.
 **Related:** eBPF, dmesg, Debug Output
 
 ### Oops
@@ -69,7 +69,7 @@
 **Related:** Fatal Error, Register Dump, Reboot Required
 
 ### KGDB (Kernel GNU Debugger)
-**Meaning:** A kernel debugging tool that allows debugging a running kernel via a serial connection or network.
+**Meaning:** A kernel debugging tool that lets gdb debug a running kernel, usually over a serial connection (kgdboc).
 **Usage:** KGDB can set breakpoints, single-step, and inspect memory in a live kernel.
 **Related:** Debugging, Live Kernel, Serial/Network
 
@@ -109,8 +109,8 @@
 **Related:** Read-Heavy, Write-Light, Data Structure
 
 ### Completion Wait
-**Meaning:** A mechanism that waits for a completion event; similar to I/O completion routines in Windows.
-**Usage:** Completion waits are used for async I/O operations; wait_queue_head and completion structures.
+**Meaning:** struct completion: a one-shot event that lets a thread wait until another context signals that work is done; similar to a KEVENT in Windows.
+**Usage:** wait_for_completion() sleeps until another context calls complete().
 **Related:** Async I/O, wait_queue_head, completion
 
 ### Wait Queue
@@ -119,7 +119,7 @@
 **Related:** Process, Wake Up, Interruptible
 
 ### Task Structure
-**Meaning:** The kernel data structure that represents a process; equivalent to EPROCESS in Windows.
+**Meaning:** task_struct: the kernel structure for a task, which is one thread; Windows splits this into ETHREAD and EPROCESS.
 **Usage:** The task structure includes process state, credentials, and file descriptors.
 **Related:** Process, EPROCESS, Credentials
 
@@ -140,7 +140,7 @@
 
 ### IOCTL in Linux
 **Meaning:** An interface for device-specific input/output control; similar to Windows IOCTL.
-**Usage:** The unprotected ioctl uses the file_operations.unlocked_ioctl handler.
+**Usage:** Drivers implement it in file_operations.unlocked_ioctl, plus compat_ioctl for 32-bit callers.
 **Related:** Windows IOCTL, unlocked_ioctl, Device Control
 
 ### Poll Select
@@ -149,7 +149,7 @@
 **Related:** File Descriptor, Readiness, poll/select
 
 ### Skb (Socket Buffer)
-**Meaning:** The kernel data structure that represents a network packet; similar to MDLs in Windows networking.
+**Meaning:** The kernel data structure that represents a network packet; similar to NET_BUFFER in Windows NDIS.
 **Usage:** Skb contains the packet data, metadata, and pointers to network headers.
 **Related:** Packet Data, Metadata, Network Headers
 
@@ -159,8 +159,8 @@
 **Related:** Device Name, Address, Driver Operations
 
 ### NDO (Net Device Operations)
-**Meaning:** A structure of function pointers for network device operations (open, stop, hard start xmit).
-**Usage:** The net_operations structure is registered with the net_device; called by the networking subsystem.
+**Meaning:** A structure of function pointers for network device operations such as ndo_open, ndo_stop and ndo_start_xmit.
+**Usage:** The driver sets net_device->netdev_ops to its net_device_ops structure.
 **Related:** net_device, Networking, Function Pointers
 
 ### Timer List
@@ -183,18 +183,13 @@
 **Usage:** Hard IRQ handlers typically defer work to softirqs or tasklets.
 **Related:** Interrupt Line, Device Level, Top Half
 
-### Work Queue
-**Meaning:** A kernel mechanism for deferring work to a kernel thread; similar to work items in Windows.
-**Usage:** Workqueues are used to process network packets or filesystem operations outside of interrupt context.
-**Related:** Bottom Half, Interrupt Context, System Worker
-
 ### RCU (Read-Copy-Update)
 **Meaning:** A synchronization pattern that allows readers to proceed without locks; writers copy data before replacing it. The old copy is freed only after a grace period, when no reader can still use it.
 **Usage:** RCU is used extensively in the Linux kernel for linked list traversal without locking.
 **Related:** Read Lock, Writer, Grace Period
 
 ### Kmemleak
-**Meaning:** A kernel memory leak detector; tracks allocations and reports leaks at boot or on demand.
+**Meaning:** A kernel memory leak detector; it scans memory every few minutes or on demand and reports suspected leaks in /sys/kernel/debug/kmemleak.
 **Usage:** Kmemleak helps identify memory leaks in LKMs and the kernel itself.
 **Related:** Memory Leak, Detection, Boot/On-Demand
 
@@ -205,15 +200,10 @@
 
 ### DMA Buffer
 **Meaning:** A buffer allocated for DMA operations; similar to MDLs in Windows.
-**Usage:** DMA buffers are allocated with dma_alloc_coherent or get_dma_buf.
+**Usage:** Drivers allocate them with dma_alloc_coherent or map existing memory with dma_map_single.
 **Related:** DMA, Memory Allocation, dma_alloc_coherent
 
 ### PCI Driver
-**Meaning:** A driver that manages PCI devices; similar to Windows PCI bus drivers.
-**Usage:** PCI drivers probe for devices, assign resources, and configure the device.
+**Meaning:** A driver for a PCI device, registered with pci_register_driver; similar to a Windows function driver for a PCI device.
+**Usage:** Its probe function enables the device, requests its BARs and sets up interrupts.
 **Related:** Device Enumeration, Resource Assignment, Configure
-
-### Module Initstate
-**Meaning:** The initial state of a loaded module; used to track whether the module is initialized.
-**Usage:** The module initstate is tracked in the module structure; prevents double init.
-**Related:** Module Structure, Initialization, Double Init Prevention**

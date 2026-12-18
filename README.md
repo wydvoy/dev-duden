@@ -23,7 +23,7 @@ Update the counts in this README whenever entries are added.
 | --- | ---: | --- |
 | global/ | 444 | debugging, testing, performance, incidents, CI/CD, architecture, interface design, correctness properties, work orchestration |
 | game-development/ | 995 | game feel, player motivation, rendering, ray tracing and GI, lighting and shadow bugs, AA and upscalers, animation, physics, VFX, world building, environment art, netcode, optimization |
-| kernel-driver/ | 420 | Windows and Linux kernel, IRQL, pool, bugchecks, verifier, signing, filtering, DMA |
+| kernel-driver/ | 390 | Windows and Linux kernel, IRQL, pool, bugchecks, verifier, signing, filtering, DMA |
 | security-exploitation/ | 450 | vulnerability classes, memory corruption, mitigations, exploitation techniques, web exploitation, post-exploitation |
 | reverse-engineering/ | 664 | disassembly, dynamic analysis, anti-analysis, hooking, patching, file formats, firmware RE |
 | networking/ | 450 | transport, DNS, TLS, routing, VPN, DDoS, packet analysis |
@@ -45,4 +45,4 @@ Update the counts in this README whenever entries are added.
 | game-engine-architecture/ | 399 | engine layers, ECS, rendering backends, job systems, allocators, asset pipelines, plugins, editor tooling |
 | console-development/ | 567 | devkits, platform SDKs, console OS, certification, platform graphics, store packaging, platform services, hardware budgets |
 
-Total: 12,776 entries across 205 files in 23 categories.
+Total: 12,746 entries across 205 files in 23 categories.

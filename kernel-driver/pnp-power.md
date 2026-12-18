@@ -19,12 +19,12 @@
 **Related:** D1, D3, Low-Power State
 
 ### Power State D3
-**Meaning:** The device power-off state; device consumes minimal power, but some context may be retained.
+**Meaning:** The device off state; in D3hot the device can still respond on the bus, in D3cold it has no power, and context is lost in both.
 **Usage:** The device can wake from D3 using a wake signal.
 **Related:** D0, D1, Power Off
 
 ### Power State S0
-**Meaning:** The working state in the ACPI power model; equivalent to D0 for most devices.
+**Meaning:** The working state in the ACPI power model; devices can still be in low-power D-states while the system is in S0.
 **Usage:** S0 is the global working power state; no power saving.
 **Related:** D0, Working State, No Power Saving
 
@@ -70,18 +70,13 @@
 
 ### Idle Detection
 **Meaning:** The process of determining that a device is idle; used to transition to a lower power state.
-**Usage:** The system queries the driver for idle timeout before entering S3.
+**Usage:** PoRegisterDeviceForIdleDetection or the idle settings in WDF move an idle device to D3 while the system stays in S0.
 **Related:** Power State, Device Idle, System Query
 
 ### Power Context
 **Meaning:** The device-specific power state context that must be saved and restored during power transitions.
 **Usage:** The driver saves the power context in the device extension during power waits.
 **Related:** Device Extension, Power Wait, Context Save
-
-### Power Relocation
-**Meaning:** The process of moving a device to a different power state; handled by the PnP manager and driver.
-**Usage:** The driver must not hold any locks during power state transitions.
-**Related:** Power State, PnP Manager, No Locks
 
 ### System Wake
 **Meaning:** The ability of the system to wake from a low-power state; enabled via the power policy.
@@ -98,24 +93,14 @@
 **Usage:** The power policy is configured in the OS power settings and registry.
 **Related:** OS Settings, Registry, Device Wake Capability
 
-### Device Status
-**Meaning:** The current power state and capability of a device; queried via IRP_MN_QUERY_POWER.
-**Usage:** The driver returns the current power state in the IRP stack location.
-**Related:** Power State, IRP_MN_QUERY_POWER, Capability
-
 ### Power Transition
-**Meaning:** The sequence of operations required to change a device's power state; includes save, save, and restore.
-**Usage:** The driver must complete the power transition before returning IRP_MN_SET_POWER.
+**Meaning:** The steps to change a device's power state: save context, change the state, and restore context when power returns.
+**Usage:** The driver must not complete IRP_MN_SET_POWER for D0 until the device is ready.
 **Related:** IRP_MN_SET_POWER, Power Wait, Complete Transition
-
-### Power State Context
-**Meaning:** The data structure that holds the device's power state information; saved during waits.
-**Usage:** The driver allocates power context from nonpaged pool in DriverEntry.
-**Related:** NonPaged Pool, DriverEntry, Power Data
 
 ### IRP_MJ_POWER
 **Meaning:** The major IRP function code for power management requests; dispatched to the driver's power routine.
-**Usage:** The driver's AddDevice must set the dispatch table to handle IRP_MJ_POWER.
+**Usage:** DriverEntry sets MajorFunction[IRP_MJ_POWER] to the driver's power dispatch routine.
 **Related:** Power Management, Dispatch Table, AddDevice
 
 ### IRP_MN_SET_POWER
@@ -124,24 +109,19 @@
 **Related:** Power State, Context Save, Set Power
 
 ### IRP_MN_QUERY_POWER
-**Meaning:** The minor function code for querying a device's current power state capability.
-**Usage:** The driver returns the current and default power states.
+**Meaning:** The minor function code that asks whether a device can change to a given system or device power state.
+**Usage:** The driver fails it if it cannot change state now, for example during a transfer that cannot be stopped.
 **Related:** Power State, Default State, Query Power
 
-### IRP_MN_WAIT_FOR_POWER
-**Meaning:** The minor function code for waiting until the device can transition to a new power state.
-**Usage:** The driver may complete this IRP immediately if the transition is already complete.
+### IRP_MN_WAIT_WAKE
+**Meaning:** The minor function code that arms a device to wake the system or itself; the IRP stays pending until the wake signal arrives.
+**Usage:** The power policy owner sends IRP_MN_WAIT_WAKE before the device enters D3.
 **Related:** Power State, Transition, Complete Immediately
 
 ### IRP_MN_POWER_SEQUENCE
-**Meaning:** The minor function code for performing a power sequence on a device; used for grouped devices.
-**Usage:** The driver processes the power sequence for devices that must transition together.
+**Meaning:** The minor function code that returns counters of how often a device entered D1, D2 and D3, so a driver can tell whether it lost context.
+**Usage:** A driver that gets unchanged counters can skip restoring the device's registers.
 **Related:** Power Sequence, Grouped Devices, Coordinated Transition
-
-### Power Sequence
-**Meaning:** A series of power state transitions for a group of devices; ensures coordinated power changes.
-**Usage:** The chipset and GPU must transition power states in a specific sequence.
-**Related:** Device Power, Coordinated Transition, Chipset GPU
 
 ### Global Power State
 **Meaning:** The system's current power state (S0-S5); determined by the power button and sleep settings.
@@ -160,7 +140,7 @@
 
 ### Power Management Callback
 **Meaning:** A callback routine that the driver registers to be notified of power state changes.
-**Usage:** The driver registers a callback using PoRegisterPowerSetting.
+**Usage:** The driver registers a callback using PoRegisterPowerSettingCallback.
 **Related:** PoRegisterPowerSetting, Notification, Power Change
 
 ### Power Setting
@@ -170,5 +150,5 @@
 
 ### Power Management Event
 **Meaning:** An event generated by the power manager; drivers can register to receive notifications.
-**Usage:** Power management events are sent via IRP_MJ_POWER to registered drivers.
+**Usage:** Drivers receive them as power IRPs or through power setting callbacks.
 **Related:** IRP_MJ_POWER, Registered Drivers, Notification

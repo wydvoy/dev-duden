@@ -1,5 +1,5 @@
 ### WDM (Windows Driver Model)
-**Meaning:** The original Windows driver architecture providing kernel-mode API for device communication.
+**Meaning:** An older model for Windows kernel drivers with support for Plug and Play and power management. For new drivers Microsoft recommends KMDF or UMDF instead.
 **Usage:** The driver used WDM to register its AddDevice callback with the PnP manager.
 **Related:** KMDF, UMDF, IRP, PDO, FDO
 
@@ -10,22 +10,22 @@
 
 ### UMDF (User-Mode Driver Framework)
 **Meaning:** A framework that allows drivers to run in user mode for improved stability and security.
-**Usage:** The audio driver was converted from WDM to UMDF to simplify interrupt handling.
+**Usage:** A driver for a simple USB device can be written with UMDF, so that it runs in a driver host process instead of in the kernel.
 **Related:** WDM, Driver Unload, IRP
 
 ### Driver Stack
-**Meaning:** A series of layered devices where each adds its own functionality, with the function device object (FDO) at the top.
+**Meaning:** The layered drivers that handle the requests for one device. The bus driver's PDO is at the bottom, the function driver's FDO is above it, and filter drivers can sit above or below the FDO.
 **Usage:** The filter driver attaches to the top of the storage device stack.
 **Related:** PDO, FDO, Filter Driver, PnP
 
 ### PDO (Physical Device Object)
-**Meaning:** Represents the physical device; the operating system creates this object for each hardware device.
+**Meaning:** The device object at the bottom of a device stack. The bus driver creates one for each device that it finds on its bus.
 **Usage:** The port driver queries the PDO to determine the device's capabilities.
 **Related:** FDO, Bus Driver, Device Tree
 
 ### FDO (Functional Device Object)
-**Meaning:** Represents a device instance; drivers create FDOs to manage logical devices.
-**Usage:** The function driver creates an FDO after parsing the device tree.
+**Meaning:** The device object that the function driver creates for a device. It sits above the PDO in the device stack and belongs to the main driver of the device.
+**Usage:** In its AddDevice routine, the function driver creates the FDO with IoCreateDevice and attaches it above the PDO.
 **Related:** PDO, Function Driver, Device Stack
 
 ### IRP (I/O Request Packet)
@@ -45,46 +45,46 @@
 
 ### Driver Entry
 **Meaning:** The initial function called when a driver is loaded; the entry point for initialization.
-**Usage:** DriverEntry registers the dispatch routines and creates the device object.
+**Usage:** DriverEntry registers the dispatch routines and the AddDevice routine, and AddDevice later creates the device object.
 **Related:** Driver Unload, Device Object, Registry
 
 ### Driver Unload
-**Meaning:** The function called when a driver is removed; must clean up all resources.
-**Usage:** DriverUnload removes the device object and frees allocated pools.
+**Meaning:** The function that is called before a driver is unloaded from memory. It must free the driver-wide resources that DriverEntry created.
+**Usage:** DriverUnload frees the memory that DriverEntry allocated. A PnP driver deletes its device objects earlier, when it handles IRP_MN_REMOVE_DEVICE.
 **Related:** Driver Entry, Device Object, Pool Tagging
 
 ### SCM (Service Control Manager)
 **Meaning:** The Windows component that manages installed services and drivers.
-**Usage:** SCM starts the driver service during boot based on the INF file.
+**Usage:** SCM starts all services and drivers with the start type SERVICE_AUTO_START during boot and reads their settings from the registry.
 **Related:** INF, Service Table, Start Type
 
 ### INF (Information File)
-**Meaning:** A text file that describes how to install a driver; contains driver signature and configuration.
+**Meaning:** A text file that describes how to install a driver package, with its files, hardware IDs and registry settings. The signature is not in the INF file but in the catalog file (.cat).
 **Usage:** The INF file specifies the service type, start type, and registry settings.
 **Related:** SCM, Driver Configuration, Hardware IDs
 
 ### Device Object
 **Meaning:** Kernel structure representing a device; dispatch routines operate on device objects.
-**Usage:** The driver creates a device object in DriverEntry using IoCreateDevice.
+**Usage:** A PnP driver creates its device object in the AddDevice routine using IoCreateDevice.
 **Related:** Driver Entry, Stack Location, Power IRP
 
 ### Stack Location
-**Meaning:** The part of an IRP that describes the caller and the operation to perform.
+**Meaning:** The part of an IRP that belongs to one driver in the device stack. It holds the major and minor function codes and the parameters of the operation.
 **Usage:** Each driver processes the stack location matching its position in the device stack.
 **Related:** IRP, Major Function, Minor Function
 
 ### Completion Routine
 **Meaning:** A function called when an IRP completes, allowing the driver to inspect the final status.
-**Usage:** The driver sets a completion routine to synchronize with the I/O system.
+**Usage:** A filter driver sets a completion routine with IoSetCompletionRoutine before it passes the IRP down, so that it can check the result of the lower drivers.
 **Related:** IRP, Stack Location, I/O Status Block
 
 ### PnP (Plug and Play)
 **Meaning:** The system for detecting, configuring, and managing hardware devices at runtime.
-**Usage:** The driver handles PnP IRPs in its AddDevice and dispatch routines.
+**Usage:** The driver creates its device object in AddDevice and handles the PnP requests in its dispatch routine for IRP_MJ_PNP.
 **Related:** Power IRP, Device Stack, Bus Driver
 
 ### Dispatch Routine
-**Meaning:** A driver function that handles IRPs for a specific device object and major function code.
+**Meaning:** A driver function that handles IRPs with a certain major function code. The driver registers it in its driver object, so it is used for all device objects of the driver.
 **Usage:** The driver's read dispatch routine processes IRP_MJ_READ major functions.
 **Related:** Major Function, IRP, Device Object
 
@@ -95,18 +95,8 @@
 
 ### Minor Function
 **Meaning:** The IRP minor code that further specifies the operation within a major function.
-**Usage:** IRP_MN_SET_DEFAULT is a minor function for power management.
+**Usage:** IRP_MN_SET_POWER is a minor function of IRP_MJ_POWER that sets the power state of a device or reports a new system power state.
 **Related:** Major Function, Stack Location, IRP
-
-### Device Stack Location
-**Meaning:** The I/O stack location specific to a device in the driver's device stack.
-**Usage:** The driver inspects the device stack location to determine the target device.
-**Related:** IRP, Stack Location, Target Device
-
-### Driver Controller
-**Meaning:** A component that manages driver loading, unloading, and configuration.
-**Usage:** The service controller communicates with the SCM to start drivers.
-**Related:** SCM, Service Table, Start Type
 
 ### Registry
 **Meaning:** The hierarchical storage used by Windows to store driver configuration and settings.
@@ -114,18 +104,18 @@
 **Related:** Driver Configuration, Device Registry Key, Start Type
 
 ### Service Table
-**Meaning:** A list of driver entry points and initializations registered with the system.
-**Usage:** The service table maps driver names to their entry points.
-**Related:** SCM, Driver Entry, Error Control
+**Meaning:** A list in a user-mode service program that assigns a ServiceMain function to each service name. It is an array of SERVICE_TABLE_ENTRY structures and does not contain drivers.
+**Usage:** At startup the service program passes its service table to StartServiceCtrlDispatcher.
+**Related:** SCM, Start Type
 
 ### Driver Configuration
 **Meaning:** Settings that control driver behavior at runtime, read from the registry.
-**Usage:** The driver reads its configuration values in DriverEntry using RtlRegistrySearch.
+**Usage:** The driver reads its configuration values in DriverEntry using RtlQueryRegistryValues.
 **Related:** Registry, Device Registry Key, Parameter Registry Value
 
 ### Device Tree
 **Meaning:** The hierarchical representation of all devices in the system; used by PnP.
-**Usage:** The driver traverses the device tree to find child devices.
+**Usage:** The PnP manager asks each bus driver for its child devices with IRP_MN_QUERY_DEVICE_RELATIONS and adds them to the device tree.
 **Related:** PnP, Hardware IDs, Compatible IDs
 
 ### Hardware IDs
@@ -135,7 +125,7 @@
 
 ### Compatible IDs
 **Meaning:** Alternative identifiers that a device may report; drivers can match on these.
-**Usage:** The driver checks compatible IDs when the primary hardware IDs don't match.
+**Usage:** Windows uses the compatible IDs to find a driver package when no package matches the hardware IDs of the device.
 **Related:** Hardware IDs, Device Tree, Driver Binding
 
 ### Bus Driver
@@ -150,7 +140,7 @@
 
 ### Filter Driver
 **Meaning:** A driver that observes and potentially modifies IRPs as they pass through the device stack.
-**Usage:** An antivirus filter driver inspects all IRPs for malicious content.
+**Usage:** An antivirus product uses a file system minifilter driver to scan files when programs open them.
 **Related:** Function Driver, Device Stack, Pdo Fdo Relationship
 
 ### Volume Device Object
@@ -161,21 +151,21 @@
 ### Symlink (Symbolic Link)
 **Meaning:** A kernel object that provides an alias from one device name to another.
 **Usage:** The driver creates a symlink to expose a device name to user mode.
-**Related:** Dos Device, Device Object, CreateSymbolicLink
+**Related:** Dos Device, Device Object, IoCreateSymbolicLink
 
 ### Dos Device
 **Meaning:** A namespace mapping from MS-DOS device names to Windows device names.
-**Usage:** COMMAND.COM uses DOS device names like C: to refer to volumes.
+**Usage:** The drive letter C: is a DOS device name, and in the kernel it is the symbolic link \DosDevices\C: to the device of the volume.
 **Related:** Symlink, Device Object, Volume Device Object
 
 ### Device Registry Key
-**Meaning:** A registry key under the service branch that stores per-driver configuration.
-**Usage:** The driver reads its device parameters from its registry key.
+**Meaning:** A registry key that stores settings for one device instance, also called the hardware key. It is separate from the service key, which holds settings for the whole driver.
+**Usage:** The driver opens the key with IoOpenDeviceRegistryKey and PLUGPLAY_REGKEY_DEVICE to read the settings of one device.
 **Related:** Registry, Start Type, Error Control
 
 ### Start Type
-**Meaning:** Specifies when a service is started (boot, system, manual, disabled).
-**Usage:** The INF file sets the start type to SERVICE_AUTO_START.
+**Meaning:** Specifies when a driver or service is started (boot, system, automatic, manual, disabled).
+**Usage:** The INF file of a PnP driver usually sets the start type to SERVICE_DEMAND_START, so that the driver is loaded when its device is found.
 **Related:** Service Table, Error Control, SCM
 
 ### Error Control
@@ -204,7 +194,7 @@
 **Related:** User Space, Kernel Space, MDL
 
 ### Special Pool
-**Meaning:** A Driver Verifier option that puts each pool allocation on its own page next to inaccessible pages, so that overflows, underflows and use after free crash at once.
+**Meaning:** A Driver Verifier option that puts each pool allocation of a driver on its own page next to inaccessible pages. By default an overflow or a use after free crashes at once, and an underflow is found when the memory is freed.
 **Usage:** Drivers experiencing use-after-free issues are often run with special pool enabled.
 **Related:** Pool Corruption, Use-After-Free, Driver Verifier
 
@@ -220,11 +210,11 @@
 
 ### DMA (Direct Memory Access)
 **Meaning:** A mechanism that allows hardware subsystems to access system memory independently of the CPU.
-**Usage:** The driver programs the DMA controller to transfer data to the network card.
+**Usage:** A network card with bus-master DMA reads the data to send directly from memory, and the driver only gives it the addresses.
 **Related:** IOMMU, MSI, Scatter-Gather List
 
 ### ACPI (Advanced Configuration and Power Interface)
-**Meaning:** A firmware-provided table that describes the system's hardware configuration and power topology.
+**Meaning:** An open standard for how the firmware describes the hardware and its power management to the operating system. The firmware provides this information in several tables.
 **Usage:** The OS uses ACPI to determine the device's power states and registers.
 **Related:** Firmware, Power Management, D-state mapping
 
@@ -234,8 +224,8 @@
 **Related:** BIOS, Firmware, Boot Services
 
 ### Driver Signature
-**Meaning:** A cryptographic signature that validates the driver's authenticity; required for test signing restrictions.
-**Usage:** Drivers must be signed with a valid certificate to load on 64-bit Windows.
+**Meaning:** A cryptographic signature that shows who signed a driver and that it was not changed afterwards.
+**Usage:** Since Windows 10 version 1607, a new kernel driver loads by default only if Microsoft signed it through the Hardware Dev Center.
 **Related:** Code Signing, Certificate, WHQL
 
 ### Test Signing
@@ -249,7 +239,7 @@
 **Related:** Driver Signature, Certification, HLK
 
 ### HVCI (Hypervisor-Protected Code Integrity)
-**Meaning:** A security feature that protects kernel memory from being modified by unsigned code.
+**Meaning:** A security feature, also called memory integrity, that checks kernel code in an environment isolated by the hypervisor. Kernel memory becomes executable only after this check, and executable pages are never writable.
 **Usage:** HVCI forces all kernel-mode code to be signed and validated at runtime.
 **Related:** Code Integrity, CET, Kernel Security
 
@@ -263,17 +253,12 @@
 **Usage:** Antivirus services and LSASS can run as PPL, so that even an administrator cannot inject code into them.
 **Related:** DRM, Kernel Protection, Anti-Tamper
 
-### Attestation
-**Meaning:** The process of verifying a driver's integrity and authenticity before allowing it to load.
-**Usage:** The hypervisor may attest the driver's signature before passing control to it.
-**Related:** Driver Signature, Secure Boot, Trust Chain
-
 ### Driver Stack Attachment
-**Meaning:** The process of adding a filter driver to the top of a device stack.
-**Usage:** The filter driver uses IoAttachDeviceToDeviceStack to attach to the volume device object.
+**Meaning:** The process of adding a driver's device object to the top of a device stack. Function drivers and filter drivers both do this.
+**Usage:** In its AddDevice routine, the filter driver uses IoAttachDeviceToDeviceStack to attach its device object to the stack of the device.
 **Related:** Filter Driver, Device Stack, Pdo Fdo Relationship
 
 ### Pdo Fdo Relationship
 **Meaning:** The relationship between a physical device object and its corresponding functional device object.
-**Usage:** The bus driver creates an FDO for each child device; the function driver binds to the FDO.
+**Usage:** The bus driver creates a PDO for each child device, and the function driver creates an FDO and attaches it above the PDO.
 **Related:** Function Driver, Bus Driver, Device Stack

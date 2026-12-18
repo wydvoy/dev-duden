@@ -5,22 +5,22 @@
 
 ### WFP Callout
 **Meaning:** A Windows Filtering Platform callout that registers to inspect and modify network packets.
-**Usage:** WFP callouts can be classified as classify, flow, or notify callouts.
+**Usage:** Each callout registers a classifyFn, a notifyFn and an optional flowDeleteFn.
 **Related:** NDIS Filter, ETW Provider, Callout ID
 
 ### NDIS Filter
 **Meaning:** A Network Driver Interface Specification filter that intercepts and modifies network traffic.
-**Usage:** NDIS filters operate at the NDIS intermediate driver level; can inspect packets in NDIS forwarding.
+**Usage:** NDIS filter drivers sit between a miniport and the protocol drivers above it and can inspect, drop or change packets.
 **Related:** WFP Callout, Network Traffic, Packet Inspection
 
 ### ETW Provider
-**Meaning:** A Windows Tracing for Events provider that emits tracing events; used for diagnostics and monitoring.
+**Meaning:** An Event Tracing for Windows provider that emits tracing events; used for diagnostics and monitoring.
 **Usage:** ETW providers emit events that can be consumed by tools like Windows Performance Analyzer.
 **Related:** WMI, Performance Analysis, Event Logging
 
 ### ObRegisterCallbacks
-**Meaning:** A kernel callback registration function; registers for object management events (process, thread, image load).
-**Usage:** ObRegisterCallbacks allows drivers to monitor process creation and image loading.
+**Meaning:** A kernel function that registers callbacks for handle operations on process, thread and desktop objects.
+**Usage:** Security drivers use it to strip access rights from handles to protected processes; process creation is watched with PsSetCreateProcessNotifyRoutineEx.
 **Related:** Process Creation, Image Load, Object Manager
 
 ### FLT_REGISTRATION
@@ -30,7 +30,7 @@
 
 ### FLT_OPERATION_REGISTRATION
 **Meaning:** A structure that specifies which I/O operations a minifilter wants to observe or filter.
-**Usage:** Operations include FLT_OPERATION_REGISTRATION_FLAGS for pre and post operation callbacks.
+**Usage:** Each entry names an IRP major function and its pre- and post-operation callbacks, with flags such as FLTFL_OPERATION_REGISTRATION_SKIP_PAGING_IO.
 **Related:** PreOperation Callback, PostOperation Callback, Operations
 
 ### FLT_CONTEXT_REGISTRATION
@@ -40,7 +40,7 @@
 
 ### PreOperation Callback
 **Meaning:** A minifilter callback called before the specified I/O operation is performed; can filter the operation.
-**Usage:** PreOperation callbacks can complete the IRP immediately or return FLT_PREOP_COMPLETE.
+**Usage:** A preoperation callback can block an operation by setting the status and returning FLT_PREOP_COMPLETE.
 **Related:** I/O Operation, Filter, IRP
 
 ### PostOperation Callback
@@ -49,33 +49,23 @@
 **Related:** Completion Status, IRP, Result Modification
 
 ### Instance Setup
-**Meaning:** The configuration of a minifilter instance; associated with a volume or file name pattern.
-**Usage:** Instance setup is performed in the FilterAttach or instance setup callback.
+**Meaning:** The callback that decides whether a minifilter attaches to a newly found volume.
+**Usage:** The InstanceSetupCallback returns STATUS_FLT_DO_NOT_ATTACH to skip network volumes.
 **Related:** FilterAttach, Volume, File Name Pattern
 
 ### File Object
 **Meaning:** A kernel object representing an open file; minifilters can intercept file create, read, write, and close.
-**Usage:** The minifilter can prevent file creation by returning FLT_PREOP_SUCCESS_WITH_CALLBACK.
+**Usage:** A minifilter can deny a file create by returning FLT_PREOP_COMPLETE with STATUS_ACCESS_DENIED.
 **Related:** Create, Read, Write, Close
-
-### Data Callback
-**Meaning:** A minifilter callback for data-related operations; can inspect and modify data buffers.
-**Usage:** Data callbacks are used for content inspection and filtering.
-**Related:** Content Inspection, Data Buffer, Filtering
-
-### Filter Database
-**Meaning:** A persistent store for filter configuration and state; maintained by the FltMgr.
-**Usage:** The filter database stores instance configurations and context data.
-**Related:** FltMgr, Instance Config, Context Data
 
 ### Filter Unloading
 **Meaning:** The process of removing a minifilter from the system; must clean up all instances and contexts.
-**Usage:** The driver must call FltUnregisterFilter and remove all instances before unloading.
+**Usage:** The FilterUnloadCallback calls FltUnregisterFilter, which tears down all instances and contexts.
 **Related:** FltUnregisterFilter, Instance Cleanup, Context Removal
 
 ### Registry Callback
-**Meaning:** A callback that registers for registry configuration changes; used by minifilters to respond to policy changes.
-**Usage:** ObRegisterCallbacks can register for registry callback notifications.
+**Meaning:** A callback registered with CmRegisterCallbackEx that sees registry operations before and after they happen.
+**Usage:** Security drivers use registry callbacks to block writes to protected keys.
 **Related:** Registry Changes, Policy, ObRegisterCallbacks
 
 ### Network Packet Filter
@@ -94,8 +84,8 @@
 **Related:** Protocol, Port, Address, Accept/Drop
 
 ### Filter Layer
-**Meaning:** A WFP concept that organizes callouts into layers; layers are processed in order.
-**Usage:** Callouts in lower layers see packets before those in higher layers.
+**Meaning:** A point in the network stack, such as FWPM_LAYER_ALE_AUTH_CONNECT_V4, where WFP evaluates the filters added to it.
+**Usage:** Each filter and callout belongs to one layer; sublayers and weights decide the order inside it.
 **Related:** Layer Order, Packet Processing, Lower Layers
 
 ### Callout ID
@@ -113,40 +103,35 @@
 **Usage:** Flow deletion frees resources associated with the flow state.
 **Related:** Flow State, Resource Free, No Longer Active
 
-### Static Filter
-**Meaning:** A WFP filter that is defined at system boot and does not change at runtime.
-**Usage:** Static filters are useful for permanent packet filtering rules.
+### Persistent Filter
+**Meaning:** A WFP filter added with FWPM_FILTER_FLAG_PERSISTENT, so it survives a restart.
+**Usage:** Persistent filters are useful for permanent packet filtering rules.
 **Related:** Boot Time, Permanent Rules, Static
 
 ### Dynamic Filter
-**Meaning:** A WFP filter that can be created, modified, or deleted at runtime.
-**Usage:** Dynamic filters allow adaptive filtering based on changing conditions.
+**Meaning:** A WFP filter added in a dynamic session, which deletes it automatically when the session ends.
+**Usage:** Dynamic sessions keep test filters from staying behind after a crash.
 **Related:** Runtime, Adaptive, Changing Conditions
 
 ### Filter Condition
 **Meaning:** A condition that a WFP filter evaluates; can match on protocol, port, IP address, and more.
-**Usage:** Filter conditions are combined using AND/OR logic.
+**Usage:** Conditions on different fields must all match; several conditions on the same field match if any of them does.
 **Related:** Protocol, Port, IP, AND/OR Logic
 
-### Weighted Filter
-**Meaning:** A WFP filter that assigns a weight to each condition; used for prioritization.
-**Usage:** Weighted filters allow some conditions to be more significant than others.
+### Filter Weight
+**Meaning:** A number that orders WFP filters within a sublayer; the filter with the higher weight is evaluated first.
+**Usage:** Give the block filter a higher weight than the broad permit filter.
 **Related:** Condition, Priority, Significance
 
 ### Filter Engine
-**Meaning:** The core WFP component that evaluates filters and callouts; runs in kernel mode.
+**Meaning:** The WFP component that evaluates filters and calls callouts, with a user-mode part in the Base Filtering Engine service and a kernel-mode part.
 **Usage:** The filter engine processes packets and applies registered filters and callouts.
 **Related:** Kernel Mode, Packet Processing, Evaluation
 
 ### Filter Statistics
 **Meaning:** Counters and statistics maintained by the filter engine; used for monitoring and debugging.
-**Usage:** Filter statistics can be retrieved via FwpsGetFilterStatistics.
+**Usage:** netsh wfp show state and netsh wfp show filters help to find out which filter matched.
 **Related:** Counters, Monitoring, Debugging
-
-### Callout Statistics
-**Meaning:** Counters and statistics maintained for a specific callout; used for monitoring.
-**Usage:** Callout statistics include the number of packets classified, accepted, and dropped.
-**Related:** Packets, Classified, Accepted, Dropped
 
 ### Filter Context
 **Meaning:** A driver-defined data structure associated with a filter; used to store state.
@@ -158,22 +143,22 @@
 **Usage:** Callout context persists for the callout's registration lifetime.
 **Related:** Registration, Lifetime, Per-Callout
 
-### Notify Callout
-**Meaning:** A WFP callout type that is notified of packet events; does not make accept/drop decisions.
-**Usage:** Notify callouts are useful for logging and telemetry.
+### Callout notifyFn
+**Meaning:** The WFP callout function that is called when a filter using the callout is added or deleted; it does not see packets.
+**Usage:** The notifyFn usually just tracks how many filters use the callout.
 **Related:** Logging, Telemetry, No Decision
 
-### Classify Callout
-**Meaning:** A WFP callout type that makes accept/drop decisions for packets; can modify the packet.
-**Usage:** Classify callouts are the most common; used for packet filtering.
+### Callout classifyFn
+**Meaning:** The WFP callout function that sees each packet or event at its layer and returns permit, block or continue.
+**Usage:** Inspection drivers do their work in classifyFn.
 **Related:** Packet Filtering, Accept/Drop, Modification
 
 ### Flow Setup
-**Meaning:** The configuration of a WFP flow; used for per-flow tracking and statistics.
-**Usage:** Flow setup defines the flow parameters and associated callouts.
+**Meaning:** Attaching a callout's own context to a network flow so that later packets of that flow can use it.
+**Usage:** The callout associates a context with the flow using FwpsFlowAssociateContext0.
 **Related:** Flow Parameters, Callouts, Per-Flow
 
 ### Filter Transform
 **Meaning:** A WFP operation that transforms a packet; can modify headers or redirect the packet.
-**Usage:** Filter transforms are used for packet redirection and redirection.
+**Usage:** Transforms are used for packet modification and connection redirection.
 **Related:** Packet, Header Modification, Redirection

@@ -1,6 +1,6 @@
 ### Paged Pool
-**Meaning:** Pool memory that can be paged out to disk when not in use; requires IRQL at PASSIVE_LEVEL to access.
-**Usage:** The driver allocates the Irp stack from paged pool to avoid raising IRQL.
+**Meaning:** Pool memory that can be paged out to disk; it may only be touched below DISPATCH_LEVEL.
+**Usage:** The driver keeps its configuration data in paged pool because it only reads it at PASSIVE_LEVEL.
 **Related:** NonPaged Pool, Lookaside List, MDL
 
 ### NonPaged Pool
@@ -20,22 +20,22 @@
 
 ### Pool Allocation
 **Meaning:** The act of requesting memory from the kernel pool; can be paged or nonpaged depending on the type.
-**Usage:** ExAllocatePoolWithTag allocates from paged pool with a four-character tag.
+**Usage:** ExAllocatePool2 allocates zeroed memory from the pool given in its flags; ExAllocatePoolWithTag is deprecated.
 **Related:** Pool Type, Pool Tag, ExFreePoolWithTag
 
 ### Pool Quota
-**Meaning:** The per-process limit on pool allocation; enforced by the executive to prevent exhaustion.
-**Usage:** Drivers that allocate excessively from nonpaged pool can exceed their quota.
+**Meaning:** The pool memory charged to a process when a driver allocates on its behalf, for example with ExAllocatePoolWithQuotaTag.
+**Usage:** A process that exceeds its quota gets an error instead of draining pool for everyone.
 **Related:** Pool Type, NonPaged Pool, System Stability
 
 ### Pool Tracker
-**Meaning:** A kernel component that tracks pool allocations and detects leaks; enabled via special pool or pool tracking.
-**Usage:** The pool tracker records the call stack of each allocation for later analysis.
+**Meaning:** The kernel's per-tag counters of pool allocations, shown by PoolMon and the !poolused debugger command.
+**Usage:** PoolMon shows which tag keeps growing, which points to the leaking driver.
 **Related:** Pool Tag Violation, Memory Leak, Kernel Debugging
 
 ### Double Free
 **Meaning:** A bug where the same pool allocation is freed twice; detected by special pool and pool tracking.
-**Usage:** The system bugchecks with POOL_VIOLATION when a double free is detected.
+**Usage:** The system stops with BAD_POOL_CALLER (0xC2) when it detects a double free.
 **Related:** Pool Tag Violation, Pool Tracking, Kernel Panic
 
 ### Buffer Overflow
@@ -55,7 +55,7 @@
 
 ### ExAllocatePoolWithTag
 **Meaning:** The kernel function to allocate pool memory with a tag; works for both paged and nonpaged pool.
-**Usage:** PVOID ExAllocatePoolWithTag(PPOOL_TYPE PoolType, SIZE_T NumberOfBytes, ULONG Tag).
+**Usage:** PVOID ExAllocatePoolWithTag(POOL_TYPE PoolType, SIZE_T NumberOfBytes, ULONG Tag); deprecated in favour of ExAllocatePool2.
 **Related:** Pool Allocation, Pool Type, Memory Management
 
 ### ExFreePoolWithTag
@@ -63,34 +63,14 @@
 **Usage:** The tag must match the original allocation tag exactly.
 **Related:** Pool Allocation, ExAllocatePoolWithTag, Memory Teardown
 
-### ExReAllocatePoolWithTag
-**Meaning:** The kernel function to resize a previous pool allocation; may move the memory.
-**Usage:** The reallocation preserves the original tag if the memory is moved.
-**Related:** Pool Allocation, Memory Resizing, Tag Preservation
-
 ### Pool Nx
 **Meaning:** A security feature that marks pool pages as non-executable; prevents code from running in pool memory.
 **Usage:** Pool Nx reduces the risk of shellcode execution in pooled allocations.
 **Related:** Pool Type Nx, HVCI, Kernel Security
 
-### Force Inline
-**Meaning:** A pool tagging convention where the tag indicates the allocation should be inlined; used for small objects.
-**Usage:** Force inline tags reduce the overhead of lookaside list lookups.
-**Related:** Lookaside List, Pool Tag, Allocation Overhead
-
-### NonPaged Pool Entry
-**Meaning:** The header structure for a nonpaged pool allocation; contains size and tag information.
-**Usage:** The pool header is not visible to the driver; accessed via ExQueryPoolBlock.
-**Related:** Pool Block, ExQueryPoolBlock, Memory Header
-
-### Paged Pool Header
-**Meaning:** The header structure for a paged pool allocation; may be freed and reallocated elsewhere.
-**Usage:** The paged pool header is freed when the allocation is released.
-**Related:** Pool Block, Pool Allocation, Memory Recycling
-
-### Pool Block
-**Meaning:** The internal data structure that describes a pool allocation; contains size, tag, and debug info.
-**Usage:** The pool block is used by the kernel to track allocation metadata.
+### Pool Header (POOL_HEADER)
+**Meaning:** The header in front of each small pool allocation, holding its size, pool type and tag.
+**Usage:** The !pool debugger command shows the header of the block that contains an address.
 **Related:** ExAllocatePoolWithTag, Pool Overflow, Pool Underflow
 
 ### Pool Overflow
@@ -104,8 +84,8 @@
 **Related:** Pool Block, Buffer Overflow, Memory Corruption
 
 ### Special Pool Mitigation
-**Meaning:** Techniques that special pool uses to detect bugs; including filling freed pages with fill bytes.
-**Usage:** Special pool fills freed pages with 0xFEEEFEEE and 0xAA to detect use-after-free.
+**Meaning:** How special pool finds bugs: each allocation gets its own page next to inaccessible pages, and the unused bytes of that page are checked when the block is freed.
+**Usage:** An overrun into the inaccessible page crashes at once; a small overrun inside the page is found when the block is freed.
 **Related:** Use-After-Free, Pool Tag, Debugging Aids
 
 ### Pool Tag Audit
@@ -130,16 +110,16 @@
 
 ### Pool Type Nx
 **Meaning:** NonPagedPool with execute-disable protection; combines nonpaged pool with Pool Nx.
-**Usage:** Drivers that need executable code allocations should use NonPagedPoolNx if available.
+**Usage:** Drivers should use NonPagedPoolNx for their data, because nothing in it needs to execute.
 **Related:** Pool Nx, Kernel Security, Executable Memory
 
 ### MmAllocateMappingAddress
-**Meaning:** A function that maps a range of bytes for DMA or device registers; returns a virtual address.
-**Usage:** The driver maps the device register range with MmAllocateMappingAddress.
+**Meaning:** Reserves a range of system virtual address space that MmMapLockedPagesWithReservedMapping can map pages into later.
+**Usage:** The driver reserves the range at start so that mapping cannot fail under memory pressure.
 **Related:** DMA, MMIO, Device Registers
 
 ### MmProbeAndLockPages
-**Meaning:** A function that locks a MDL into memory and maps it into the caller's address space.
+**Meaning:** Checks that the pages of an MDL's buffer are accessible, makes them resident and locks them in memory.
 **Usage:** The driver probes and locks the user buffer pages before transferring data.
 **Related:** User Buffer, Data Transfer, MDL
 
@@ -149,41 +129,36 @@
 **Related:** MmProbeAndLockPages, Reference Count, Page Out
 
 ### MmGetSystemAddressForMdlSafe
-**Meaning:** A function that returns the virtual address associated with an MDL; safe for use at any IRQL.
+**Meaning:** Returns a system-space virtual address for the pages an MDL describes, mapping them if needed; callable at DISPATCH_LEVEL or below.
 **Usage:** The driver uses this to get the kernel virtual address for the MDL.
 **Related:** MDL, Kernel Virtual Address, Safe Access
 
 ### Pool Tag String
-**Meaning:** The four-character ASCII tag stored in the pool block; must be a valid registry string.
+**Meaning:** The four ASCII characters of a pool tag, stored as a ULONG; in C they are written in reverse order so that the debugger shows them correctly.
 **Usage:** The tag is stored as four bytes; e.g., 'NETI' for the network interrupt handler.
 **Related:** Pool Tag, ExAllocatePoolWithTag, Registry
 
-### ExQueryPoolBlock
-**Meaning:** A function that returns a pointer to the pool block for a given allocation; used for debugging.
-**Usage:** ExQueryPoolBlock(pool allocation) returns the POOL_HEADER and pool block information.
-**Related:** Pool Block, Debugging, Memory Analysis
-
 ### Pool Tag Comparison
 **Meaning:** Comparing pool tags during debugging; helps identify which module allocated a given block.
-**Usage:** When two modules use the same tag, pool tracking can identify the source by call stack.
+**Usage:** When two modules use the same tag, the tag alone cannot tell them apart, so give each module its own.
 **Related:** Pool Tag, Pool Tracking, Source Identification
 
 ### Lookaside List Builder
 **Meaning:** The initialization routine that creates a lookaside list; called from DriverEntry.
-**Usage:** ExInitializeLookaside allocates the lookaside list from nonpaged pool.
+**Usage:** ExInitializeLookasideListEx sets up a list in storage the driver provides, usually in DriverEntry or AddDevice.
 **Related:** DriverEntry, Lookaside List, Pool Allocation
 
 ### Lookaside List Destructor
 **Meaning:** The cleanup routine that destroys a lookaside list; called from DriverUnload.
-**Usage:** ExDeleteLookaside frees the lookaside list and its cached allocations.
+**Usage:** ExDeleteLookasideListEx frees the cached blocks; the driver calls it before it unloads.
 **Related:** DriverUnload, Lookaside List, Memory Cleanup
 
 ### Lookaside List Allocation
 **Meaning:** The act of retrieving a cached object from a lookaside list; faster than ExAllocatePool.
-**Usage:** The driver retrieves the device extension from the lookaside list if available.
+**Usage:** ExAllocateFromLookasideListEx returns a cached block, or allocates a new one when the list is empty.
 **Related:** Device Extension, Lookaside List, Fast Allocation
 
 ### Lookaside List Free
 **Meaning:** The act of returning an object to a lookaside list; the object is cached for future reuse.
-**Usage:** The driver returns the device extension to the lookaside list in DriverUnload.
+**Usage:** ExFreeToLookasideListEx returns the block to the list, or frees it when the list is full.
 **Related:** DriverUnload, Lookaside List, Object Reuse
