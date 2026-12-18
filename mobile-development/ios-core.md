@@ -293,7 +293,7 @@
 ### Combine
 **Meaning:** Apple's reactive framework publishing values over time with cancellables and operators. Combine underpins @Published and many reactive pipelines.
 **Usage:** "Debounce the search publisher before hitting the network."
-**Related:** ReactiveCocoa, RxSwift, Publisher, Sink, @Published
+**Related:** ReactiveCocoa, Publisher, Sink, @Published
 
 ### Publisher / Subscriber Pipeline
 **Meaning:** Combine's producer-consumer model where publishers emit values subscribers process. Pipelines chain transforms, error handling, and scheduling.
@@ -478,7 +478,7 @@
 ### Fastlane (xcodebuild / gym / match)
 **Meaning:** The Ruby automation toolkit for building, signing, and delivering iOS apps. Match syncs signing assets in a git repo; gym builds archives.
 **Usage:** "Run fastlane beta to bump, archive, sign, and upload to TestFlight."
-**Related:** CI, Code Signing, Match, Deliver, Gym
+**Related:** CI, Code Signing, Match, Deliver
 
 ### xcodebuild
 **Meaning:** The command-line driver for building schemes without the Xcode GUI. CI systems invoke xcodebuild for archives and tests.

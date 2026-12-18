@@ -11,7 +11,7 @@
 ### frame graph (FG)
 **Meaning:** A dependency graph of render passes that the engine generates each frame; encodes resource usage and insertion points for custom render logic.
 **Usage:** "The frame graph schedules G-buffers, shadows, and post-process in the correct order."
-**Related:** render pass, resource barrier, render pass, pass dependency
+**Related:** render pass, resource barrier, pass dependency
 
 ### render pass (pass)
 **Meaning:** A unit of rendering work that reads/writes a set of resources; bounded by begin/end markers and can have associated load/store actions.
@@ -36,7 +36,7 @@
 ### swapchain management (swapchain)
 **Meaning:** The creation, presentation, and reconstruction of the chain of back buffers used for frame rendering vs. VSync/present interval control.
 **Usage:** "Recreate the swapchain on window resize; keep the old buffers until the new chain is ready."
-**Related:** RHI, back buffer, present, VSync, window resize
+**Related:** RHI, back buffer, present, VSync
 
 ### PC display/output handling (display output)
 **Meaning:** The handling of monitor enumeration, resolution modes, refresh rates, HDR signaling and color space conversion for PC output.

@@ -88,7 +88,7 @@
 ### containerd
 **Meaning:** The high-level daemon managing image pull, snapshotting, container lifecycle and shims, exposing a gRPC API. Kubernetes talks to it through the CRI plugin.
 **Usage:** "We debug image pulls from containerd's own namespace with ctr rather than the node's Docker."
-**Related:** CRI, runc, shim, ctr, snapshotter
+**Related:** CRI, runc, shim, ctr
 
 ### CRI-O
 **Meaning:** A lightweight Kubernetes-native container runtime implementing the Container Runtime Interface directly with OCI runtimes.

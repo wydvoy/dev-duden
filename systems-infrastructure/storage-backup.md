@@ -3,7 +3,7 @@
 ### RAID 0 (striping)
 **Meaning:** Data is split across multiple disks with no redundancy. Performance improves for reads and writes, but a single disk failure destroys all data.
 **Usage:** "RAID 0 gives the fastest stripe set but we do not use it for anything that cannot be rebuilt."
-**Related:** RAID 1, RAID 5, RAID 6, striping, data loss
+**Related:** RAID 1, RAID 5, RAID 6, striping
 
 ### RAID 1 (mirroring)
 **Meaning:** Data is duplicated across two or more disks. Any one disk can fail without data loss.
@@ -78,7 +78,7 @@
 ### Backup Strategies (3-2-1)
 **Meaning:** Keep 3 copies of data, on 2 different media, with 1 copy off-site. The baseline for resilient data protection.
 **Usage:** "Our backup policy follows 3-2-1: three copies, two media, one off-site."
-**Related:** 3-2-1, off-site, RPO, RTO, immutability
+**Related:** 3-2-1, RPO, RTO, immutability
 
 ### RPO (Recovery Point Objective)
 **Meaning:** The maximum acceptable amount of data loss, measured in time. An RPO of 1 hour means we can lose at most 1 hour of data.

@@ -46,12 +46,12 @@
 ### broadphase
 **Meaning:** The first stage of the collision detection system that quickly rejects pairs of objects that cannot possibly collide based on bounding volumes.
 **Usage:** "The broadphase uses AABBs to cull 90% of object pairs before the narrowphase runs."
-**Related:** bounding volume, AABB, SAP, grid, narrowphase
+**Related:** bounding volume, SAP, grid, narrowphase
 
 ### narrowphase
 **Meaning:** The second stage of collision detection that determines exact contact points between two colliders that passed the broadphase.
 **Usage:** "The narrowphase GJK-EPA algorithm finds the penetration depth and contact normal between two convex shapes."
-**Related:** GJK, EPA, contact manifold, penetration depth, convex hull
+**Related:** GJK, EPA, penetration depth, convex hull
 
 ### impulse / impulse resolution
 **Meaning:** A sudden change in momentum applied during a collision; computed from the collision impulse and body mass.
@@ -101,7 +101,7 @@
 ### dynamic body
 **Meaning:** A body that has mass and is affected by forces, gravity, and collision reactions; the main type for moving objects.
 **Usage:** "The rigid body is a dynamic sphere; gravity pulls it down and it bounces on collision."
-**Related:** mass, forces, gravity, rigid body, kinematic body
+**Related:** mass, forces, rigid body, kinematic body
 
 ### mass space / inverse mass
 **Meaning:** The mass of a body stored as either mass or inverse-mass (1/m) for computational efficiency in impulse calculations.
@@ -131,7 +131,7 @@
 ### collision callback
 **Meaning:** A user-provided function that is called when two colliders begin or end overlapping; used for gameplay events.
 **Usage:** "The OnCollisionEnter callback spawns particle effects at the contact point; the designer adds sound and VFX."
-**Related:** event system, begin overlap, end overlap, contact point, gameplay trigger
+**Related:** event system, begin overlap, end overlap, contact point
 
 ### trigger volume
 **Meaning:** A collider that detects overlaps but does not produce physical collision response; used for volumes like triggers, volumes, or zones.
@@ -161,12 +161,12 @@
 ### collision filter data
 **Meaning:** Data that determines whether two colliders should interact; includes mask bits and group indices.
 **Usage:** "The filter data mask=1 and group=0 ensures the player only collides with environment, not UI elements."
-**Related:** mask, group, category, collision matrix, broadphase rejection
+**Related:** mask, group, category, collision matrix
 
 ### convex hull
 **Meaning:** The simplest convex shape that encloses a set of points; used as collider geometry for complex objects.
 **Usage:** "We compute the convex hull of the enemy model; the narrowphase uses it for GJK collision tests."
-**Related:** convex shape, point set, GJK, EPA, collision geometry
+**Related:** convex shape, point set, GJK, EPA
 
 ### concav collision mesh
 **Meaning:** A concave collider constructed from multiple convex shapes (e.g., hierarchy of boxes or spheres).
@@ -181,42 +181,42 @@
 ### collision manifold
 **Meaning:** The data structure that stores all contact points, normals, and penetration depths for a collider pair.
 **Usage:** "The collision manifold contains 2 contact points; the solver applies impulses at both points to resolve the collision."
-**Related:** contact points, normals, penetration depths, contact generation, solver
+**Related:** contact points, normals, penetration depths, solver
 
 ### collision event
 **Meaning:** An event fired when two colliders begin or cease overlapping; can carry contact data such as point, normal, and depth.
 **Usage:** "The collision event provides the contact point and normal; the gameplay code applies damage or sound effects."
-**Related:** begin overlap, end overlap, contact data, gameplay trigger, audio cue
+**Related:** begin overlap, end overlap, contact data, gameplay trigger
 
 ### physics debug drawer
 **Meaning:** A visualizer that draws debug lines and shapes representing colliders, contacts, and forces in the scene view.
 **Usage:** "The debug drawer draws the collision shapes; we can see where the player is clipping through the floor."
-**Related:** debug drawing, contact points, forces, vectors, scene view
+**Related:** debug drawing, contact points, forces, scene view
 
 ### physics prediction
 **Meaning:** Extrapolating the future position of a moving collider based on its current velocity and acceleration; used for prediction and targeting.
 **Usage:** "Physics prediction estimates the player's position 0.5s ahead; the AI aims at the predicted position."
-**Related:** velocity extrapolation, acceleration, aim prediction, leading shot, gameplay AI
+**Related:** velocity extrapolation, acceleration, aim prediction, leading shot
 
 ### broadphase AABB
 **Meaning:** An axis-aligned bounding box used as the primitive for the broadphase culling stage.
 **Usage:** "Each dynamic body has an AABB that expands when the object rotates; the broadphase culls static geometry first."
-**Related:** AABB, bounding volume, broadphase culling, SAP, grid
+**Related:** AABB, bounding volume, SAP, grid
 
 ### SAP (Sweep and Prune)
 **Meaning:** A sweep-and-prune broadphase algorithm that sorts axes independently to efficiently detect overlapping AABBs.
 **Usage:** "SAP on the three sorted axes; we remove overlapping pairs before the narrowphase runs."
-**Related:** broadphase, AABB, sorted axes, pair removal, pair manager
+**Related:** broadphase, AABB, sorted axes, pair removal
 
 ### grid broadphase
 **Meaning:** A spatial partitioning broadphase that divides the world into cells; only objects in the same or adjacent cells are tested.
 **Usage:** "Grid broadphase with 10m cells; the scene has 500 objects and each cell has ~5 on average."
-**Related:** broadphase, spatial partitioning, cell size, adjacent cells, pair culling
+**Related:** broadphase, spatial partitioning, cell size, adjacent cells
 
 ### dbvt (DynamicBoundingVolumeTree)
 **Meaning:** A dynamic bounding volume tree that reorganizes as objects move; efficient for scenes with many moving objects.
 **Usage:** "DBVT rebalances when objects move more than 0.5m per frame; the broadphase remains efficient during animation."
-**Related:** broadphase, bounding volume tree, dynamic, rebalance, performance
+**Related:** broadphase, bounding volume tree, dynamic, rebalance
 
 ### velocity iteration
 **Meaning:** The number of iterations the velocity solver runs during each physics step; affects how quickly constraints settle.
@@ -241,12 +241,12 @@
 ### sleep threshold
 **Meaning:** A speed threshold below which a dynamic body is put to sleep (deactivated) to save CPU cycles.
 **Usage:** "Sleep threshold 0.1m/s; the object automatically sleeps when it comes to rest and wakes when touched."
-**Related:** energy, deactivation, activation, CPU savings, stability
+**Related:** energy, deactivation, activation, stability
 
 ### wake up / sleep
 **Meaning:** A dynamic body can be put to sleep (deactivated) when it's at rest, and woken up when disturbed.
 **Usage:** "The box sleeps when its speed falls below the threshold; the player pushing it wakes it up."
-**Related:** sleep threshold, energy, deactivation, activation, CPU optimization
+**Related:** sleep threshold, energy, deactivation, activation
 
 ### force accumulation
 **Meaning:** Forces (gravity, player input, etc.) are accumulated each frame and applied as impulses during the physics step.
@@ -261,7 +261,7 @@
 ### damping
 **Meaning:** A linear or angular damping factor that gradually reduces velocity; prevents infinite acceleration.
 **Usage:** "Linear damping 0.1; the player slows down gradually when no input is given, without sudden stops."
-**Related:** velocity reduction, friction, drag, settling, stability
+**Related:** velocity reduction, friction, drag, stability
 
 ### collision skin width
 **Meaning:** A small thickness added to colliders to resolve penetrations and avoid identical geometry intersections.
@@ -271,7 +271,7 @@
 ### collision culling
 **Meaning:** The process of removing collider pairs that cannot possibly collide based on spatial partitioning or distance checks.
 **Usage:** "Broadphase culling removes 95% of pairs; only the remaining 5% enter the narrowphase."
-**Related:** broadphase, narrowphase, spatial partitioning, distance check, performance
+**Related:** broadphase, narrowphase, spatial partitioning, distance check
 
 ### destruction (destructible objects)
 **Meaning:** Objects that break apart in response to damage, swapping an intact mesh for pieces that simulate as rigid bodies, with rules for what breaks, when and how far.

@@ -6,32 +6,32 @@
 ### Oracle Manipulation
 **Meaning:** An attack that feeds false or inflated price data into a protocol's oracle, allowing attackers to exploit pricing logic and drain funds from affected contracts.
 **Usage:** "The attacker manipulated the Chainlink price feed via a flash loan to liquidate undercollateralized positions."
-**Related:** Price feed, data feed, Chainlink, manipulator, validation
+**Related:** Price feed, Chainlink, manipulator, validation
 
 ### Price Manipulation
 **Meaning:** Artificially inflating or deflating an asset's market price through coordinated trading (e.g., whale swaps, wash trading) to trigger protocol actions like liquidations or liquidations.
 **Usage:** "The attacker used a series of large swaps to skew the oracle price and trigger forced collateral liquidations."
-**Related:** Oracle, price feed, market impact, whale, arbitrage
+**Related:** Oracle, price feed, whale, arbitrage
 
 ### Signature Replay
 **Meaning:** The reuse of a valid on-chain signature from a prior transaction, allowing an attacker to replay it and execute unintended actions if the protocol lacks nonce or replay protection.
 **Usage:** "The replay attack used an old signed message to authorize a token transfer to the attacker's address."
-**Related:** Nonce, replay protection, ECDSA, signature, authorization
+**Related:** Nonce, replay protection, ECDSA, signature
 
 ### Governance Attack
 **Meaning:** An exploit targeting on-chain voting or decision-making systems, such as quorum manipulation, vote buying, or proposal flooding, to alter protocol parameters or upgrade logic maliciously.
 **Usage:** "The governance attack passed a malicious proposal by bribing enough voters to meet the quorum threshold."
-**Related:** Vote, quorum, proposal, DAO, voting power
+**Related:** Vote, quorum, proposal, DAO
 
 ### Bridge Exploit
 **Meaning:** An attack on cross-chain asset transfer protocols that leverages bugs in lock/mint or burn/release mechanisms to drain assets from one chain to another.
 **Usage:** "The bridge exploit drained $100M by manipulating the proof verification logic on the destination chain."
-**Related:** Lock-mint, two-way peg, proof verification, liquidity, chain
+**Related:** Lock-mint, two-way peg, proof verification, chain
 
 ### Static Analysis for Contracts
 **Meaning:** Automated tools and techniques that examine Solidity/EVM bytecode without executing it, identifying vulnerabilities like reentrancy, overflow, and unauthorized access patterns before deployment.
 **Usage:** "The CI pipeline runs static analysis to catch reentrancy risks before the contract goes live."
-**Related:** Vulnerability detection, Solidity, bytecode, scanning, CI/CD
+**Related:** Vulnerability detection, Solidity, bytecode, scanning
 
 ### Access Control Vulnerability
 **Meaning:** A flaw where privileged functions lack proper authorization checks, allowing unauthorized users to execute admin actions like minting tokens or withdrawing funds.

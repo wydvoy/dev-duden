@@ -1,12 +1,12 @@
 ### Optimistic Rollup
 **Meaning:** A Layer-2 scaling solution that assumes transaction validity by default, publishes calldata on-chain, and uses fraud proofs to challenge invalid state changes during a dispute window.
 **Usage:** "Optimistic rollups achieve high throughput by executing transactions off-chain and only posting proofs on-chain."
-**Related:** Fraud proof, validity proof, rollup, bridge, withdrawal
+**Related:** Fraud proof, validity proof, rollup, bridge
 
 ### ZK-Rollup
 **Meaning:** A Layer-2 scaling solution that generates cryptographic validity proofs (zero-knowledge proofs) for batches of transactions, allowing immediate finality without a dispute window.
 **Usage:** "ZK-rollups provide immediate transaction finality via succinct validity proofs."
-**Related:** Validity proof, zk-SNARK, zk-STARK, rollup, bridge
+**Related:** Validity proof, zk-SNARK, rollup, bridge
 
 ### State Channel
 **Meaning:** A bi-directional off-chain payment channel where participants sign mutual updates and only settle the final state on-chain, enabling near-instant and feeless transactions.
@@ -36,17 +36,17 @@
 ### Bridging
 **Meaning:** The process of locking assets on one chain and minting representation tokens on another, enabling cross-chain transfer of value and state.
 **Usage:** "Users bridge ETH to the rollup by locking it on L1 and receiving rollup-native tokens."
-**Related:** Lock-mint, two-way peg, exit, liquidity, wrapped token
+**Related:** Lock-mint, two-way peg, exit, wrapped token
 
 ### Withdrawal Delay
 **Meaning:** The time required for assets to move from a rollup back to the main chain, often involving a challenge period (optimistic) or immediate exit (ZK) due to security guarantees.
 **Usage:** "Optimistic rollups typically enforce a 7-day withdrawal delay for security."
-**Related:** Exit, challenge period, bond, liquidity, bridge
+**Related:** Exit, challenge period, bond, bridge
 
 ### Rollup
 **Meaning:** A Layer-2 scaling solution that executes transactions off-chain and posts compressed data and proofs to the main chain (L1), inheriting L1 security and vastly increasing throughput.
 **Usage:** "Rollups batch thousands of transactions into a single L1 commitment to slash gas costs."
-**Related:** Optimistic rollup, ZK-rollup, L1, batch, state commitment
+**Related:** Optimistic rollup, ZK-rollup, L1, batch
 
 ### Batch / Batch Commitment
 **Meaning:** A bundle of multiple transactions grouped by the sequencer and submitted together to L1 as a single batch, with state root and data availability commitments.

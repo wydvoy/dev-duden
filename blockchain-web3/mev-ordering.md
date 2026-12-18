@@ -1,7 +1,7 @@
 ### MEV (Maximal Extractable Value)
 **Meaning:** The maximum value that can be extracted from block production by reordering, including, or censoring transactions within a block, beyond the base block rewards and gas fees.
 **Usage:** "MEV searchers compete in the mempool to maximize value through sophisticated ordering strategies."
-**Related:** Searcher, builder, relay, block, transaction
+**Related:** Searcher, builder, relay, transaction
 
 ### Front-running
 **Meaning:** The practice of inserting a transaction ahead of a known pending order to profit from price movements, typically by buying before a large trade drives up the price.
@@ -21,32 +21,32 @@
 ### Searcher
 **Meaning:** An actor (often automated) that scans the mempool for profitable opportunities, constructs specialized transactions, and submits them to builders for inclusion in blocks.
 **Usage:** "Searchers use algorithms to detect arbitrage, liquidation, and sandwich opportunities in the mempool."
-**Related:** MEV, builder, relay, transaction, mempool
+**Related:** MEV, builder, transaction, mempool
 
 ### Builder
 **Meaning:** An actor that assembles transactions into blocks, often purchasing bundles from searchers to maximize MEV, and submits the block to the relay for block proposal.
 **Usage:** "The builder constructs the winning block by combining base transactions with MEV bundles."
-**Related:** Block, searcher, relay, proposer, consensus
+**Related:** searcher, relay, proposer, consensus
 
 ### Relay
 **Meaning:** A service that forwards blocks between builders and proposers, enabling the separation of block construction and block proposal in the consensus layer.
 **Usage:** "The relay receives candidate blocks from builders and forwards them to the proposer."
-**Related:** Builder, proposer, block, consensus, MEV
+**Related:** Builder, proposer, consensus, MEV
 
 ### Transaction Ordering
 **Meaning:** The process by which transactions are sequenced within a block, determined by gas price, priority fee, or sophisticated MEV strategies that reorder for maximum value.
 **Usage:** "Transaction ordering in Ethereum follows gas price, but MEV can override this via private mempools."
-**Related:** Mempool, gas price, priority fee, block, ordering
+**Related:** Mempool, gas price, priority fee, block
 
 ### Private Mempool
 **Meaning:** A restricted mempool access model where only authorized participants (e.g., searchers, builders) can view pending transactions, reducing public front-running and sandwich attacks.
 **Usage:** "Flashbots' private mempool limits public visibility of pending transactions to mitigate sandwich attacks."
-**Related:** Mempool, searcher, builder, public, censorship
+**Related:** Mempool, searcher, builder, censorship
 
 ### Bundle (MEV Bundle)
 **Meaning:** A pre-ordered set of transactions submitted as an atomic unit to builders, guaranteeing execution in sequence and allowing searchers to execute multi-step MEV strategies atomically.
 **Usage:** "The searcher submitted a bundle containing a buy, the victim's trade, and a sell to sandwich the order."
-**Related:** Atomic, searcher, builder, Flashbots, ordering
+**Related:** Atomic, searcher, builder, Flashbots
 
 ### Flashbots
 **Meaning:** A MEV infrastructure ecosystem (Protect, Auction, Relay) that enables private transaction submission, bundle auctions, and MEV redistribution to mitigate harmful extraction.

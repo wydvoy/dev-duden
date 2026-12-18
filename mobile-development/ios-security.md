@@ -178,7 +178,7 @@
 ### Mach-O
 **Meaning:** The binary format for iOS/macOS executables, libraries, and object files. Mach-O headers describe segments, load commands, and symbols.
 **Usage:** "Inspect the Mach-O load commands with otool -l to find linked frameworks."
-**Related:** ELF, PE, Dyld, nm, otool
+**Related:** ELF, PE, Dyld, otool
 
 ### Dyld (Dynamic Linker)
 **Meaning:** The runtime loader mapping Mach-O images, resolving symbols, and running initializers. Dyld also enforces signature checks on load.

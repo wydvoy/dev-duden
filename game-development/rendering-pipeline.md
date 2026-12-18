@@ -126,12 +126,12 @@
 ### blending / alpha blending
 **Meaning:** Combining source and destination pixel colors using a factor; essential for transparency and compositing.
 **Usage:** "SrcAlpha, InvSrcAlpha blending makes the UI semi-transparent; the compositor respects the factor."
-**Related:** factor, source, destination, transparency, premultiplied
+**Related:** factor, source, destination, transparency
 
 ### stencil test / stencil buffer
 **Meaning:** A per-pixel integer test that can mask or modify rendering based on stencil values; used for portal rendering and shadows.
 **Usage:** "The stencil test prevents the stencil buffer from writing through portal walls; only the corridor renders."
-**Related:** mask, reference, compare, decal, shadow volumes
+**Related:** mask, reference, compare, decal
 
 ### depth buffer / depth attachment
 **Meaning:** A render target format that stores per-pixel depth values; used for occlusion and the depth test.
@@ -161,7 +161,7 @@
 ### descriptor heap / descriptor table
 **Meaning:** A GPU memory region that holds descriptor handles (SRV, UAV, RTV, DSV); bound before drawing.
 **Usage:** "The material's descriptor heap contains the SRV for the albedo texture and the CBV for constants."
-**Related:** SRV, UAV, RTV, DSV, root signature, binding slot
+**Related:** SRV, UAV, RTV, DSV
 
 ### root signature / pipeline layout
 **Meaning:** A DX12/Vulkan object that defines constant buffers, shader resource views, and sampler locations visible to shaders.
@@ -171,17 +171,17 @@
 ### sync object / fence
 **Meaning:** A GPU synchronization object that signals when a command queue reaches a point; used for CPU-GPU coordination.
 **Usage:** "We signal a fence after the render command list; the CPU waits on it before freeing resources."
-**Related:** wait, signal, GPU progress, resource barrier, double-buffering
+**Related:** wait, signal, GPU progress, resource barrier
 
 ### barrier / resource barrier
 **Meaning:** A transition command that changes resource states or layouts (e.g., from copy to shader read).
 **Usage:** "A barrier transitions the texture from copy destination to shader resource; the GPU waits for completion."
-**Related:** state transition, layout, aliasing, synchronization, GPU hang
+**Related:** state transition, layout, aliasing, synchronization
 
 ### renderdoc debug layer
 **Meaning:** A runtime validation layer that inserts debug markers, validates API usage, and inserts breakpoints in RenderDoc.
 **Usage:** "Enabling the debug layer inserts messages; we track the lost device error at initialization."
-**Related:** validation, markers, insert API, error logging, production filtering
+**Related:** validation, markers, insert API, error logging
 
 ### programmable rasterizer
 **Meaning:** A hypothetical or future pipeline stage where the rasterization algorithm can be customized via shader code.
@@ -191,7 +191,7 @@
 ### tile-based deferred rendering (TBDR)
 **Meaning:** A rendering architecture (used in mobile GPUs) that renders tiles independently; limits on render target attachments.
 **Usage:** "TBDR mobile GPUs require small render targets; we split the G-buffer across multiple passes."
-**Related:** mobile GPU, PowerVR, tile caching, attachment limits, split rendering
+**Related:** mobile GPU, PowerVR, tile caching, attachment limits
 
 ### immediate mode / immediate context (D3D11)
 **Meaning:** The D3D11 rendering path where commands are recorded and executed immediately; no explicit command lists.
@@ -201,7 +201,7 @@
 ### persistent command buffer
 **Meaning:** A command buffer that is reused across frames; only the changed state is updated, reducing allocation overhead.
 **Usage:** "Persistent command buffers avoid reallocating 4KB of state each frame; the GPU driver maps the memory once."
-**Related:** allocation, fences, state tracking, command pool, Vulkan
+**Related:** allocation, fences, state tracking, command pool
 
 ### async compute / command queue
 **Meaning:** GPU command queues that execute compute and graphics operations concurrently; improves utilization on multi-core GPUs.
@@ -221,12 +221,12 @@
 ### mesh shader / task shader
 **Meaning:** DX12 Ultimate / Vulkan 1.3 stages that replace the fixed-function vertex shader with programmable pipelines; enable scalable geometry.
 **Usage:** "Mesh shaders cull invisible geometry on the GPU; the vertex shader count drops 80%."
-**Related:** task shader, geometry shader, scalability, NVIDIA RTX, AMD RDNA
+**Related:** task shader, geometry shader, scalability, NVIDIA RTX
 
 ### ray-query / ray-tracing core
 **Meaning:** A dedicated hardware unit in modern GPUs that accelerates bounding-box intersection and ray-triangle hits.
 **Usage:** "The ray-tracing core accelerates BVH traversal; we sustain 60fps with diffuse global illumination."
-**Related:** RT cores, BVH, hardware acceleration, DXR, Vulkan Ray Tracing
+**Related:** RT cores, BVH, hardware acceleration, DXR
 
 ### variable rate shading (revisited)
 **Meaning:** Shading at non-uniform rates across the frame; common patterns include per-triangle, per-pixel, and per-sample rate control.
@@ -236,7 +236,7 @@
 ### sample counting / adaptive sample count
 **Meaning:** A temporal accumulator that increases sample count when motion is detected and decreases when static; reduces noise vs. cost.
 **Usage:** "Adaptive sample count starts at 4 per pixel; if motion vectors change, we ramp up to 16 for convergence."
-**Related:** temporal AA, convergence, noise, history buffer, motion magnitude
+**Related:** temporal AA, convergence, noise, history buffer
 
 ### skinning / vertex skinning
 **Meaning:** The process of transforming mesh vertices by a bone hierarchy; per-vertex bone weights and bone transform matrices.
@@ -251,17 +251,17 @@
 ### tessellation control / evaluation
 **Meaning:** Fixed-function or programmable stages that subdivide patch geometry; TCS patches and TEVS generate surface points.
 **Usage:** "Tessellation controls the patch size; the evaluation shader computes the vertex position inside the patch."
-**Related:** subdivison, patch, TCS, TEV, GPU displacement
+**Related:** subdivison, patch, TCS, TEV
 
 ### compute shader / GPU compute
 **Meaning:** A shader stage that performs arbitrary computation on the GPU; not tied to rasterization; used for physics, sim, data processing.
 **Usage:** "A compute shader raytraces shadows; the GPU drives the BVH traverse and shadow queries."
-**Related:** SIMD, work group, shared memory, API dispatch, general purpose GPU
+**Related:** SIMD, work group, shared memory, API dispatch
 
 ### pipeline statistics query
 **Meaning:** A GPU query that returns counters (primitives generated, fragments shaded, etc.); helps optimize rendering performance.
 **Usage:** "A statistics query tells us the fragment shader ran 2M times; we profile the light loop."
-**Related:** query object, counter, timestamp, GPU performance, optimization
+**Related:** query object, counter, timestamp, GPU performance
 
 ### occlusion query result available
 **Meaning:** A synchronization point that the CPU can poll to learn whether the GPU has finished an occlusion query result.
@@ -281,7 +281,7 @@
 ### post-process depth of field
 **Meaning:** A bokeh-like effect that blurs areas beyond a focal distance; simulates camera aperture and focus.
 **Usage:** "Depth of field uses the depth buffer; the circle of confusion size depends on aperture and focal length."
-**Related:** focal length, aperture, focus distance, bokeh, blur shader
+**Related:** focal length, aperture, focus distance, bokeh
 
 ### post-process motion blur
 **Meaning:** A temporal or spatial blur that simulates fast movement; often accumulates motion vectors over several frames.
@@ -291,17 +291,17 @@
 ### post-process color grading
 **Meaning:** A look-up table (LUT) or color space transform that adjusts the overall mood and consistency of the image.
 **Usage:** "Color grading applies a custom LUT; the scene gains a teal-orange cinematic tone."
-**Related:** LUT, ACEScg, ODT, input transform, output transform
+**Related:** LUT, ACEScg, ODT, input transform
 
 ### post-process screen-space reflections
 **Meaning:** Reflections computed solely from what's visible in the screen-space depth buffer; fast but limited to visible geometry.
 **Usage:** "Screen-space reflections reflect the environment; missing geometry causes black holes in the reflection."
-**Related:** depth buffer, mirror, roughness, Fresnel, ray-traced GI
+**Related:** depth buffer, mirror, roughness, Fresnel
 
 ### post-process SSAO / HBAO / HOOI
 **Meaning:** Screen-space or horizon-based approximations of ambient occlusion; simulates light blocked by surrounding geometry.
 **Usage:** "HBAO+ samples the depth buffer; the result adds contact hardening and indirect lighting cues."
-**Related:** depth buffer, radius, bias, screen-space, horizon-based
+**Related:** depth buffer, radius, screen-space, horizon-based
 
 ### post-process bloom composer
 **Meaning:** A full-screen post-process pass that combines multiple bloom levels (simple, intermediate, strong) into the final image.
@@ -311,7 +311,7 @@
 ### post-process tonemapper
 **Meaning:** An operator that maps HDR linear light values to SDR 0-1 range; includes Reinhard, ACES, and Filmic curves.
 **Usage:** "The ACES tonemapper gives filmic contrast; we avoid clipped highlights and crushed shadows."
-**Related:** HDR, SDR, Reinhard, exposure, color space
+**Related:** HDR, SDR, exposure, color space
 
 ### post-process lens flare
 **Meaning:** A graphical effect that simits light artifacts (streaks, rings) from bright light sources; often uses texture samples from the depth buffer.
@@ -321,7 +321,7 @@
 ### post-process vignette
 **Meaning:** A darkening of the image periphery that simulates lens characteristics; often used for cinematic framing.
 **Usage:** "Vignette darkens the edges; the falloff function creates a smooth transition to the center."
-**Related:** falloff, radius, intensity, camera simulation, artistic
+**Related:** falloff, radius, intensity, camera simulation
 
 ### post-process chromatic aberration
 **Meaning:** A color shift offset that simulates lens imperfections; separates red and blue channels laterally.
@@ -336,7 +336,7 @@
 ### post-process contrast adaptation
 **Meaning:** A automatic exposure system that adjusts the scene's brightness based on the average luminance; simulates the human eye's iris.
 **Usage:** "Luminance adaptation brightens the dark areas; the histogram bucket ensures consistent brightness."
-**Related:** auto-exposure, histogram, key value, display Nits, HDR/SDR
+**Related:** auto-exposure, histogram, key value, display Nits
 
 ### post-process uprezzing / upscaling
 **Meaning:** A super-resolution technique that renders at lower resolution and reconstructs higher detail; includes TAAU, FSR, DLSS, XeSS.
@@ -346,17 +346,17 @@
 ### post-process disocclusion handling
 **Meaning:** A technique to handle pixels that become newly visible after a camera move; temporal methods must reset or interpolate.
 **Usage:** "Disocclusion resets the TAA history; the newly visible area converges over 2 frames."
-**Related:** motion vectors, ghosting, history buffer, reset trigger, camera cut
+**Related:** motion vectors, ghosting, history buffer, reset trigger
 
 ### post-process ghosting reducer
 **Meaning:** A shader technique that minimizes temporal accumulation artifacts; uses a velocity-dependent weighting or bloom reset.
 **Usage:** "Ghosting reducer weights samples by velocity magnitude; fast motion gets lower weight to reduce trails."
-**Related:** TAA, motion sensitivity, accumulation, sharpening, stability
+**Related:** TAA, motion sensitivity, accumulation, stability
 
 ### post-process color jitter
 **Meaning:** A deliberate random shift in color channels used for dithering; reduces banding in gradients and skies.
 **Usage:** "Color jitter adds randomness to the sky gradient; the steps break up and look like noise."
-**Related:** dithering, banding reduction, noise, gradient, quantization
+**Related:** dithering, noise, gradient, quantization
 
 ### post-process depth of view / focus line
 **Meaning:** A gradient line that indicates the focal plane; helps artists visualize which areas are in focus and which are blurred.
@@ -381,17 +381,17 @@
 ### post-process film grain
 **Meaning:** A randomized noise pattern that simulates photographic film; adds organic texture to digital renders.
 **Usage:** "Film grain 0.3%; the noise texture is modulated by luminance; the image feels less digital."
-**Related:** noise texture, luminance modulation, organic, retro look, render quality
+**Related:** noise texture, luminance modulation, organic, retro look
 
 ### post-process anamorphic flare
 **Meaning:** A geometric light streak effect that simulates anamorphic lens optics; often combined with lens flare systems.
 **Usage:** "Anamorphic flare renders horizontal streaks; the brightness is proportional to the light intensity."
-**Related:** lens geometry, streak texture, brightness, artistic, compliment flare
+**Related:** lens geometry, streak texture, brightness, artistic
 
 ### post-process refractive caustics
 **Meaning:** A light-focusing effect that simulates light patterns at the bottom of a water glass or pool; computationally expensive.
 **Usage:** "Caustics are precomputed and projected; the light patterns dance at the pool bottom."
-**Related:** photon mapping, caustic texture, water surface, optics, expensive
+**Related:** photon mapping, caustic texture, water surface, expensive
 
 ### post-process sub-surface scattering edge
 **Meaning:** A rim lighting pass that simulates light penetrating and exiting subsurface materials (skin, wax).
@@ -401,24 +401,24 @@
 ### post-process outline / toon shading
 **Meaning:** A edge-detection pass that renders a stylized outline around geometry; commonly used for cel-shaded or UI highlighting.
 **Usage:** "Outline pass uses the depth buffer; the toon shader renders a solid-color rim around objects."
-**Related:** edge detection, sobel, sobel kernel, wireframe, silhouette
+**Related:** edge detection, sobel, sobel kernel, wireframe
 
 ### post-process cel-shading / toon pipeline
 **Meaning:** A rendering pipeline that quantizes light levels into discrete steps; produces flat shaded, cartoon-like results.
 **Usage:** "Cel-shading quantizes the N dot L into 4 levels; the toon look is achieved without smooth gradients."
-**Related:** quantize, N dot L, rim lighting, flat shading, outline
+**Related:** quantize, N dot L, rim lighting, flat shading
 
 ### post-process edge detect / sobel
 **Meaning:** A kernel that computes the gradient of the depth or color buffer; highlights geometric boundaries.
 **Usage:** "Sobel edge detect highlights object boundaries; the post-process pass renders a wireframe overlay."
-**Related:** kernel, gradient, Sobel operator, wireframe, silhouette
+**Related:** kernel, gradient, Sobel operator, wireframe
 
 ### post-process debug / G-buffer visualizer
 **Meaning:** A set of shader passes that visualize intermediate render targets (albedo, normal, depth) for debugging.
 **Usage:** "Debug visualizer renders the normal buffer as colors; we spot incorrect tangent space mapping."
-**Related:** render target, color mapping, debugging, artist tool, inspector
+**Related:** render target, color mapping, debugging, artist tool
 
 ### post-process motion vector pass
 **Meaning:** A shader that writes per-pixel motion vectors to a render target; used by TAA, motion blur, and upscaling.
 **Usage:** "Motion vectors encode the per-pixel movement; the velocity buffer drives TAA convergence."
-**Related:** velocity, camera move, history buffer, TAA, blur
+**Related:** velocity, history buffer, TAA, blur

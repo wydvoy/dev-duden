@@ -8,7 +8,7 @@
 ### React Native
 **Meaning:** Meta's framework rendering native UI from JavaScript/TypeScript using real platform components. React Native uses the bridge or, in the New Architecture, JSI/Fabric.
 **Usage:** "The list is React Native; gestures use the native stack underneath."
-**Related:** Bridge, Fabric, TurboModules, Hermes, Expo
+**Related:** Bridge, Fabric, TurboModules, Hermes
 
 ### Flutter
 **Meaning:** Google's UI toolkit drawing its own pixels via Skia/Impeller from Dart code, compiled ahead of time. Flutter ships identical UI on every platform.
@@ -503,7 +503,7 @@
 ### OTA Updates (EAS Update / CodePush)
 **Meaning:** Delivering JS/bundle updates over the air without store review, within policy limits (no native code changes). OTA is the fastest hotfix lane for RN/Flutter asset code.
 **Usage:** "Push the JS fix via OTA while the native hotfix waits in review."
-**Related:** Expo, EAS, CodePush, Store Policy, Dynamic Loading
+**Related:** Expo, EAS, CodePush, Dynamic Loading
 
 ### CodePush (Microsoft / App Center)
 **Meaning:** The pioneering OTA update service for React Native and Cordova bundles, now succeeded by EAS Update and similar. CodePush channels manage staged rollouts.

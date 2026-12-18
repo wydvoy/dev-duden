@@ -103,7 +103,7 @@
 ### etcd
 **Meaning:** The strongly consistent distributed key-value store holding all cluster state. Its latency and disk health set control plane write latency.
 **Usage:** "Disk fsync latency on etcd showed up as slow pod scheduling across the whole cluster."
-**Related:** raft, quorum, compaction, defrag, etcd backup
+**Related:** raft, quorum, compaction, defrag
 
 ### Raft / quorum
 **Meaning:** The consensus algorithm by which etcd replicas agree on writes, requiring a strict majority (quorum) to commit. Lose quorum and the control plane is read-only.

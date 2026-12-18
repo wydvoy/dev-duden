@@ -1,7 +1,7 @@
 ### A Record
 **Meaning:** Address record mapping a domain name to an IPv4 address, the most common DNS record type.
 **Usage:** "The A record points www.example.com to 192.0.2.1."
-**Related:** AAAA, CNAME, MX, NS, TXT
+**Related:** AAAA, CNAME, MX, NS
 
 ### AAAA Record
 **Meaning:** IPv6 address record mapping a domain name to a 128-bit IPv6 address.
@@ -51,7 +51,7 @@
 ### DNSSEC
 **Meaning:** DNS Security Extensions providing origin authentication and data integrity via digital signatures.
 **Usage:** "Enable DNSSEC to prevent cache poisoning and spoofing."
-**Related:** RRSIG, NSEC, NSEC3, validation, chain of trust
+**Related:** RRSIG, NSEC, validation, chain of trust
 
 ### DoH (DNS over HTTPS)
 **Meaning:** Transport of DNS queries over HTTPS to prevent eavesdropping and censorship.
@@ -71,7 +71,7 @@
 ### DNS Amplification
 **Meaning:** DDoS attack sending small queries with spoofed source IPs to generate large responses.
 **Usage:** "The attacker used DNS amplification with a 50x amplification factor."
-**Related:** NXDOMAIN, UDP, spoofing, botnet, reflection
+**Related:** NXDOMAIN, UDP, botnet, reflection
 
 ### DNS Tunneling
 **Meaning:** Exfiltrating data by encoding it within DNS queries or responses.
@@ -81,7 +81,7 @@
 ### DNS over QUIC (DoQ)
 **Meaning:** Transport of DNS queries over QUIC protocol, providing encrypted and transport-efficient resolution.
 **Usage:** "The latest DNS client config enables DoQ: reduced latency and UDP transport."
-**Related:** QUIC, encrypted DNS, transport, DoH, DoT
+**Related:** QUIC, transport, DoH, DoT
 
 ### DNS over DNS (DoD)
 **Meaning:** Less common abbreviation for DNS over DNS: sometimes used experimentally for DNS encapsulation within DNS queries.
@@ -131,7 +131,7 @@
 ### DNS Security
 **Meaning:** Overall practice of protecting DNS infrastructure from attacks like cache poisoning, DDoS, and hijacking.
 **Usage:** "Deploy DNSSEC and rate limiting to harden the DNS layer."
-**Related:** DNSSEC, DoH, DoT, amplification, mitigation
+**Related:** DNSSEC, DoH, DoT, amplification
 
 ### DNS-based Service Discovery
 **Meaning:** Using DNS records (particularly SRV) to locate services and endpoints dynamically.
@@ -146,7 +146,7 @@
 ### DNS Referral
 **Meaning:** Response from a nameserver directing the resolver to another nameserver closer to the queried name.
 **Usage:** "The .com TLD server sends a referral to the example.com authoritative NS."
-**Related:** Referral, resolution, TLD, NS, iterative
+**Related:** Referral, resolution, TLD, NS
 
 ### DNS Conditional Forwarding
 **Meaning:** Forwarding of DNS queries to a specific nameserver based on the domain name suffix.
@@ -156,7 +156,7 @@
 ### DNS Cache Poisoning
 **Meaning:** Attack injecting false DNS data into a resolver's cache, redirecting future queries to malicious hosts.
 **Usage:** "The attacker attempted cache poisoning: the resolver now returns bogus NS records."
-**Related:** Cache, spoofing, resolver, integrity, validation
+**Related:** Cache, spoofing, resolver, validation
 
 ### DNS Response Rate Limiting
 **Meaning:** Limiting the rate of DNS responses to mitigate amplification and flood attacks.

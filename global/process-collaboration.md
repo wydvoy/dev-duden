@@ -30,7 +30,7 @@ Terms for how engineers plan, review and work together across teams.
 ### RFC process (RFC workflow, proposal process)
 **Meaning:** The defined steps for submitting, reviewing and approving an RFC, typically including drafting, comment period, decision and ADR publication. A formal process ensures decisions are documented and visible.
 **Usage:** "The RFC process requires a two-week comment period and a champion to sponsor the change."
-**Related:** RFC, review, ADR, decision, governance
+**Related:** RFC, review, ADR, governance
 
 ### code review (pull-request review, PR review)
 **Meaning:** A structured examination of a change by one or more peers before merge. Code reviews catch bugs, enforce style and spread knowledge across the team.

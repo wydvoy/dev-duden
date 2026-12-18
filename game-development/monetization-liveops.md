@@ -16,7 +16,7 @@
 ### UA (User Acquisition)
 **Meaning:** Marketing campaigns and spend aimed at acquiring new players; often measured by CPI, ROAS, and install quality.
 **Usage:** "UA campaigns target Twitch streamers; we track installs and Day-1 retention to optimize spend."
-**Related:** CPI, ROAS, installs, creative assets, funnel metrics
+**Related:** CPI, ROAS, installs, creative assets
 
 ### retention metrics
 **Meaning:** Key performance indicators that measure how long players stay engaged; typically Day-1, Day-7, Day-30 retention rates.
@@ -26,7 +26,7 @@
 ### telemetry
 **Meaning:** The collection and transmission of gameplay data (events, metrics, interactions) to analyze player behavior and system performance.
 **Usage:** "Telemetry shows a spike in fall damage deaths; we review the level design for unintended exploits."
-**Related:** events, metrics, data pipeline, privacy, GDPR compliance
+**Related:** events, metrics, data pipeline, privacy
 
 ### telemetry privacy / opt-in
 **Meaning:** Systems that let players choose whether their gameplay data is collected; complies with regulations like GDPR and CCPA.
@@ -36,7 +36,7 @@
 ### economy balance
 **Meaning:** The design of in-game currency, prices, and reward rates to ensure the player economy remains healthy and non-pay-to-win.
 **Usage:** "We adjust the weekly gold reward to sink excess currency; the auction house stabilizes."
-**Related:** sink, faucet, currency inflation, pricing, value proposition
+**Related:** sink, faucet, currency inflation, pricing
 
 ### paywall / soft lock
 **Meaning:** A point in progression where players are blocked or strongly encouraged to spend money or time to continue.
@@ -46,12 +46,12 @@
 ### conversion rate
 **Meaning:** The percentage of players who perform a desired action (install, purchase, sign-up) out of total exposed players.
 **Usage:** "The conversion rate from free to paying users is 4.2% this quarter; we test new price points."
-**Related:** funnel, metric, ARPDAU, paying users, CRO
+**Related:** funnel, metric, ARPDAU, paying users
 
 ### churn rate
 **Meaning:** The percentage of players who stop playing over a given period; a key indicator of game health and retention.
 **Usage:** "Churn spikes after the weekly reset; we add a streak bonus to encourage return play."
-**Related:** retention, cohort, Day-N, activation, re-engagement
+**Related:** retention, cohort, Day-N, activation
 
 ### whales / dolphins / minnows
 **Meaning:** Player segmentation based on spending volume: whales spend heavily, dolphins spend moderately, minnows spend lightly.
@@ -61,12 +61,12 @@
 ### DAU / MAU (Daily/Monthly Active Users)
 **Meaning:** Counts of unique players active in a day or month; core live-ops KPIs for measuring game scale and engagement.
 **Usage:** "DAU/MAU ratio is 22%; we aim to increase stickiness with daily quests and events."
-**Related:** stickiness, retention, cohort, weekly active, player base
+**Related:** stickiness, retention, cohort, weekly active
 
 ### season / act
 **Meaning:** A themed content period (typically 8-12 weeks) that introduces new story, rewards, and gameplay changes; often tied to a battle pass.
 **Usage:** "Season 3 adds the Ocean biome, new weapons, and a prestige track for the battle pass."
-**Related:** battle pass, content roadmap, event, narrative arc, reward track
+**Related:** battle pass, content roadmap, event, narrative arc
 
 ### FOMO (Fear Of Missing Out)
 **Meaning:** Design techniques that create urgency through limited-time availability; often used for events and cosmetics.
@@ -76,7 +76,7 @@
 ### cosmetics / skin / outfit
 **Meaning:** Non-gameplay-affecting visual items (costumes, weapon skins, emotes) that players purchase or earn; core monetizable content.
 **Usage:** "The legendary skin sells for 1,200 gems; the artist spent two weeks on the particle effects."
-**Related:** microtransaction, vanity, appearance, outfit, emote
+**Related:** microtransaction, vanity, outfit, emote
 
 ### microtransaction (MTX)
 **Meaning:** A small, repeatable purchase of digital content; typically cosmetics, currency, or convenience items.
@@ -91,12 +91,12 @@
 ### gacha pity / soft pity
 **Meaning:** A guarantee system after a certain number of failed pulls; soft pity increases odds gradually near the hard pity threshold.
 **Usage:** "Soft pity begins at 70 pulls; the chance to feature SSR increases progressively toward the 90-pity hard guarantee."
-**Related:** random reward, odds, guarantee, pull counter, RNG transparency
+**Related:** random reward, odds, guarantee, pull counter
 
 ### DLC (Downloadable Content)
 **Meaning:** Additional game content released after launch, often sold as expansions, story packs, or map packs.
 **Usage:** "The DLC adds three new missions, a weapons skin pack, and a new survival mode; purchased separately or in a bundle."
-**Related:** expansion, content pack, pre-order, season pass, add-on
+**Related:** expansion, content pack, pre-order, season pass
 
 ### season pass / battle pass (revisited)
 **Meaning:** A season pass unlocks all DLC or content for an act immediately; a battle pass rewards playtime with tiered unlocks.
@@ -106,37 +106,37 @@
 ### retention loop
 **Meaning:** A curated sequence of daily/weekly tasks, rewards, and progression that encourages players to return repeatedly.
 **Usage:** "The retention loop starts with a daily login streak, adds a weekend event, and ends with a milestone reward."
-**Related:** engagement, progression, daily quests, milestone, stickiness
+**Related:** engagement, progression, daily quests, milestone
 
 ### engagement KPIs
 **Meaning:** Key performance indicators that measure player engagement beyond simple retention; includes session length, frequency, and feature usage.
 **Usage:** "Session length KPI shows an average of 18 minutes; we add a new game mode to increase depth."
-**Related:** DAU/MAU, churn, session frequency, feature adoption, health metrics
+**Related:** DAU/MAU, churn, session frequency, feature adoption
 
 ### live event / limited-time mode
 **Meaning:** A special game mode or map available for a short window; often ties into a theme, holiday, or content update.
 **Usage:** "The limited-time mode drops the building phase; players compete in a 10-minute free-for-all."
-**Related:** event, theme, rotation, player population, hype
+**Related:** event, theme, rotation, player population
 
 ### soft currency / hard currency
 **Meaning:** Soft currency is earned in-game (coins, gems from play); hard currency is purchased with real money or earned via premium means.
 **Usage:** "Soft gold drops from enemies; hard gems are bought in the store or earned via the battle pass."
-**Related:** economy, faucet, sink, conversion, premium vs. free
+**Related:** economy, faucet, sink, conversion
 
 ### pay-to-win (P2W)
 **Meaning:** A critique of monetization where spending money directly grants gameplay advantage; generally avoided in competitive multiplayer.
 **Usage:** "We ensure cosmetics are visual-only; the community flagged any P2W mechanic immediately."
-**Related:** balance, advantage, progression, ethical design, community backlash
+**Related:** balance, advantage, progression, ethical design
 
 ### seasonal content roadmap
 **Meaning:** A published schedule of upcoming live-ops events, updates, and releases; sets player expectations and hype.
 **Usage:** "The roadmap shows Act 4 in 6 weeks, a winter event in 8 weeks, and a new battle pass in 10 weeks."
-**Related:** content pipeline, communication, player expectations, hype cycle, Q4/Q1 planning
+**Related:** content pipeline, communication, player expectations, hype cycle
 
 ### post-launch / post-launch support
 **Meaning:** The period and resources dedicated to supporting a game after its initial release; includes patches, events, and monetization tuning.
 **Usage:** "Post-launch support is budgeted for 18 months; the team cycles through bug fixes, balance, and content drops."
-**Related:** maintenance, updates, roadmap, live-ops, studio workflow
+**Related:** maintenance, updates, roadmap, live-ops
 
 ---
 ### ARPU (average revenue per user)

@@ -21,7 +21,7 @@
 ### system (sys)
 **Meaning:** Code that operates on component groups; reads/writes components via the world without owning entities directly.
 **Usage:** "The position system queries world for all entities with Position and Velocity."
-**Related:** entity, component, archetype, world, scheduler
+**Related:** entity, component, archetype, scheduler
 
 ### system scheduler (sched)
 **Meaning:** Determines the order in which systems run each frame; respects archetype overlaps and read/write dependencies.
@@ -36,7 +36,7 @@
 ### transform hierarchy (hierarchy)
 **Meaning:** A parent-child transform graph where child local transforms are resolved against parent world transforms; often stored as a scene graph.
 **Usage:** "Playback the skeleton hierarchy from root to leaf each animation frame."
-**Related:** component, entity, world, matrix, bone
+**Related:** component, entity, world, matrix
 
 ### object lifetime (lifetime)
 **Meaning:** The model by which entities are created, marked for removal, and actually destroyed (e.g., deferred deletion, garbage collection).

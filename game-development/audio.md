@@ -16,7 +16,7 @@
 ### mixing (audio mixing)
 **Meaning:** The process of combining multiple audio tracks into a final output; volume, panning, and spatialization are balanced per source.
 **Usage:** "Mixing the music, SFX, and UI cues at 80% overall level keeps the mix balanced across headphones and speakers."
-**Related:** volume, panning, bus routing, loudness, gain staging
+**Related:** volume, panning, bus routing, loudness
 
 ### voice budgeting
 **Meaning:** The allocation of a limited number of simultaneous audio voices/instances; exceeding the budget drops or streames voices.

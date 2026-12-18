@@ -1,7 +1,7 @@
 ### WDM (Windows Driver Model)
 **Meaning:** An older model for Windows kernel drivers with support for Plug and Play and power management. For new drivers Microsoft recommends KMDF or UMDF instead.
 **Usage:** The driver used WDM to register its AddDevice callback with the PnP manager.
-**Related:** KMDF, UMDF, IRP, PDO, FDO
+**Related:** KMDF, UMDF, IRP, PDO
 
 ### KMDF (Kernel-Mode Driver Framework)
 **Meaning:** A higher-level framework built on WDM that simplifies driver development with predefined callback interfaces.

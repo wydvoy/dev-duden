@@ -266,4 +266,4 @@
 ### D3 Device Power State
 **Meaning:** The device power-off state; equivalent to D3 in the D-state system.
 **Usage:** The device consumes minimal power; some context may be retained.
-**Related:** D0, Power Off, Minimal Power**
+**Related:** D0, Power Off, Minimal Power

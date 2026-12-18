@@ -21,12 +21,12 @@
 ### OSPF (Open Shortest Path First)
 **Meaning:** Interior gateway protocol using link-state advertising to calculate shortest-path tree within an autonomous system.
 **Usage:** "OSPF area 0 is the backbone: all other areas connect to it."
-**Related:** Dijkstra, SPF, area, link-state, router ID
+**Related:** Dijkstra, SPF, area, link-state
 
 ### IS-IS (Integrated Intermediate System-to-Intermediate System)
 **Meaning:** Link-state interior gateway protocol originally designed for IP, widely used in large ISP and enterprise networks.
 **Usage:** "IS-IS floods LSPs across the backbone: it scales to service provider networks."
-**Related:** CLNS, LSP, area, level 1/level 2, metric
+**Related:** CLNS, LSP, area, level 1/level 2
 
 ### VLAN (Virtual LAN)
 **Meaning:** Logical grouping of devices on the same switch as if they were on separate physical networks, isolated at Layer 2.
@@ -36,7 +36,7 @@
 ### STP (Spanning Tree Protocol)
 **Meaning:** Layer 2 protocol that prevents bridge loops by blocking redundant paths and creating a spanning tree.
 **Usage:** "STP reconverged in 30 seconds after the link failure."
-**Related:** Root bridge, port cost, blocking, forwarding, BPDU
+**Related:** Root bridge, port cost, blocking, forwarding
 
 ### Route Table
 **Meaning:** Data structure on a router or host listing the next-hop or exit interface for each destination network.
@@ -56,27 +56,27 @@
 ### MPLS (Multiprotocol Label Switching)
 **Meaning:** Packet-forwarding technique using short labels instead of long network addresses to speed up transit.
 **Usage:** "MPLS TE tunnels route traffic around congestion: fast reroute in under 50ms."
-**Related:** Label, LSP, tag swap, RSVP-TE, forwarding equivalence class
+**Related:** Label, LSP, tag swap, RSVP-TE
 
 ### SDN (Software-Defined Networking)
 **Meaning:** Network control plane separated from the data plane, programmatically configuring forwarding behavior.
 **Usage:** "The SDN controller pushes flow rules to the switches: policy-based routing."
-**Related:** Controller, southbound API, OpenFlow, northbound, orchestration
+**Related:** Controller, southbound API, OpenFlow, orchestration
 
 ### LSP (Label-Switched Path)
 **Meaning:** Virtual path through an MPLS network, labeled packets forwarded based on the label swapping operation.
 **Usage:** "The LSP carries the customer's traffic through the MPLS core: hop-by-hop forwarding."
-**Related:** MPLS, label, swap, hop, core
+**Related:** MPLS, label, swap, core
 
 ### Tag Swap
 **Meaning:** MPLS operation where the incoming label is replaced with an outgoing label at each LSR.
 **Usage:** "The LSR performs a tag swap: the outgoing label directs the packet to the next hop."
-**Related:** LSR, label, incoming, outgoing, forwarding
+**Related:** LSR, label, incoming, forwarding
 
 ### FEC (Forwarding Equivalence Class)
 **Meaning:** Group of packets that are forwarded similarly through the MPLS network, often based on destination.
 **Usage:** "The FEC determines the label: packets with the same destination share the FEC."
-**Related:** Label, grouping, MPLS, destination, classification
+**Related:** Label, MPLS, destination, classification
 
 ### Pseudo-wire
 **Meaning:** Emulation of a wired connection (Ethernet, TDM) over a packet-switched network using MPLS.
@@ -96,7 +96,7 @@
 ### BGP Route Reflector
 **Meaning:** Router that reduces the number of BGP peerings in a large AS by reflecting routes to client routers.
 **Usage:** "The route reflector eliminates full mesh: clients learn routes from the reflector."
-**Related:** AS, iBGP, mesh, client, scoping
+**Related:** AS, mesh, client, scoping
 
 ### Confederations
 **Meaning:** BGP scalability technique dividing a large AS into smaller sub-ASs, reducing iBGP mesh complexity.
@@ -131,7 +131,7 @@
 ### BGP Attribute
 **Meaning:** Path parameter carried in BGP UPDATE messages, influencing route selection and policy.
 **Usage:** "The attributes include NEXT_HOP, MED, LOCAL_PREF, and AS PATH."
-**Related:** UPDATE, path, selection, policy, influence
+**Related:** UPDATE, path, selection, policy
 
 ### BGP Decision Process
 **Meaning:** Ordered steps BGP uses to select the best route from multiple candidates, based on attributes.
@@ -141,7 +141,7 @@
 ### BGP Route Server
 **Meaning:** Scalable iBGP design where routers communicate with a route server, avoiding full mesh requirements.
 **Usage:** "The route server collects all routes: spokes connect to the reflector, not each other."
-**Related:** iBGP, mesh, reflector, scalable, design
+**Related:** iBGP, mesh, reflector, scalable
 
 ### BGP Default Free Zone
 **Meaning:** Conceptual area of the internet where BGP routing is fully consistent and no default-free routing exists.
@@ -151,7 +151,7 @@
 ### IRDP (Internet Router Discovery Protocol)
 **Meaning:** ICMP-based protocol allowing routers to discover each other on a local network, obsolete replaced by ND in IPv6.
 **Usage:** "IRDP was used for router discovery: superseded by NDP in IPv6."
-**Related:** ICMP, router, discovery, obsolete, IPv6
+**Related:** ICMP, router, discovery, obsolete
 
 ### RD (Route Distinguisher)
 **Meaning:** MPLS-VPN identifier prepending to a route to distinguish overlapping VPNv4 addresses.
@@ -161,7 +161,7 @@
 ### RT (Route Target)
 **Meaning:** BGP extended community used to import and export routes between VRFs in MPLS VPNs.
 **Usage:** "The RT 65000:1 imports the route: the VRF accepts the prefix."
-**Related:** VRF, import, export, extended community, routing
+**Related:** VRF, import, export, extended community
 
 ### BGP Large Community
 **Meaning:** 32-bit BGP extended community used for wide-scale policy routing, often across multiple ASes.
@@ -176,12 +176,12 @@
 ### BGP PIC (Prefix Independent Convergence)
 **Meaning:** Fast reroute technique that pre-computes a backup path independent of the primary prefix, enabling sub-50ms convergence.
 **Usage:** "PIC enables sub-50ms failover: the backup path is pre-computed."
-**Related:** Reroute, backup, convergence, sub-50ms, LFA
+**Related:** Reroute, backup, convergence, LFA
 
 ### LFA (Loop-Free Alternate)
 **Meaning:** Fast reroute technique computing a backup next-hop that avoids loops, used when the primary link fails.
 **Usage:** "LFA provides a backup next-hop: traffic switches without recomputing the full route."
-**Related:** Reroute, backup, convergence, loop-free, protection
+**Related:** Reroute, backup, convergence, loop-free
 
 ### BGP SIP (Stateful Inter-Port)
 **Meaning:** NOT a standard BGP term: appears to be a confusion with SIP (Session Initiation Protocol) in VoIP contexts.

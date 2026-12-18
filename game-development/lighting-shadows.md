@@ -283,7 +283,7 @@
 ### reflection probe
 **Meaning:** A capture point that records the surrounding scene into a cubemap or irradiance volume for specular and ambient lighting nearby.
 **Usage:** "Add a reflection probe in the tunnel; the old one still shows daylight."
-**Related:** light probe, IBL, cubemap, probe blending, irradiance volume
+**Related:** light probe, cubemap, probe blending, irradiance volume
 
 ### irradiance probe
 **Meaning:** A probe storing diffuse ambient light (often as spherical harmonics) sampled by surfaces instead of a full environment reflection.

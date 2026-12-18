@@ -28,7 +28,7 @@
 ### glare (signalling glare)
 **Meaning:** The collision when both peers send offers simultaneously, invalidating both negotiation rounds.
 **Usage:** "Glare burned an afternoon until we added polite-peer logic."
-**Related:** perfect negotiation
+**Related:** perfect negotiation, offer/answer
 
 ### ICE (Interactive Connectivity Establishment)
 **Meaning:** The framework gathering candidate addresses and checking reachability so peers can connect through NATs and firewalls.
@@ -298,7 +298,7 @@
 ### SCTP (stream control transmission protocol, in WebRTC)
 **Meaning:** The transport under WebRTC data channels providing message framing and reliability options.
 **Usage:** "SCTP gives data channels their ordered/reliable flavours."
-**Related:** data channel
+**Related:** data channel, WebRTC
 
 ### partial reliability (data channel)
 **Meaning:** Data-channel modes (ordered/unordered, reliable or time/attempt bounded) trading delivery guarantees for latency.
@@ -343,7 +343,7 @@
 ### constraints (capture constraints)
 **Meaning:** Ideal/exact requirements for resolution, frame rate and devices passed to capture APIs.
 **Usage:** "Exact constraints reject; ideal constraints negotiate."
-**Related:** getUserMedia
+**Related:** getUserMedia, media track
 
 ### device enumeration (media devices)
 **Meaning:** Listing cameras/microphones/speakers with labels revealed after permission.
@@ -353,7 +353,7 @@
 ### devicechange event
 **Meaning:** Notification that audio/video devices appeared or vanished, e.g. headset unplugged.
 **Usage:** "Handle devicechange or unplugged headsets leave silent calls."
-**Related:** device enumeration
+**Related:** device enumeration, MediaDevices
 
 ### stats API (getStats)
 **Meaning:** WebRTC telemetry exposing per-track/pair/candidate metrics: loss, jitter, RTT, bytes, frames.

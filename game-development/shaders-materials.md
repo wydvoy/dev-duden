@@ -21,7 +21,7 @@
 ### texture compression (BC / ASTC)
 **Meaning:** Block-compressed texture formats: BC (S3TC) for DirectX, ASTC for modern GPUs; each offers different bit-rate/quality trade-offs.
 **Usage:** "BC7 gives us high-quality HDR normal maps at 8bpp; ASTC is our go-to for mobile VR."
-**Related:** BC1-BC7, ASTC, bit-rate, quality, VRAM budget
+**Related:** BC1-BC7, ASTC, bit-rate, quality
 
 ### mip maps
 **Meaning:** Precomputed down-sampled texture levels; the GPU selects the appropriate level based on distance to avoid aliasing and reduce memory bandwidth.

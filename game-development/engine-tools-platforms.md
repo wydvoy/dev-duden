@@ -6,12 +6,12 @@
 ### blueprints / visual scripting
 **Meaning:** A node-based scripting system that represents logic as connected graphs; artists and designers can prototype gameplay without C++.
 **Usage:** "Blueprints handle the door unlock sequence; the designer wired the keycard check and the animation notifier."
-**Related:** visual scripting, nodes, graphs, C++ interop, gameplay prototyping
+**Related:** visual scripting, nodes, graphs, C++ interop
 
 ### middleware
 **Meaning:** Third-party software integrated into the engine for audio, physics, networking, or compression; reduces implementation time.
 **Usage:** "We integrated FMOD for audio middleware; the sound designer can trigger events without code changes."
-**Related:** third-party, integration, licensing, SDK, runtime
+**Related:** third-party, integration, SDK, runtime
 
 ### certification / TRC / XR requirements
 **Meaning:** Platform holder quality and compliance processes ( Sony TRC, Microsoft XDK, XR SDK certifications) that games must pass before release.
@@ -21,12 +21,12 @@
 ### platform holders
 **Meaning:** The console/PC platform owners (Sony, Microsoft, Nintendo, Valve) that approve and distribute games on their systems.
 **Usage:** "Each platform holder has a different certification checklist; we run the build through all three before submission."
-**Related:** certification, licensing, SDK, submission timeline, TRC
+**Related:** certification, licensing, SDK, submission timeline
 
 ### save systems
 **Meaning:** The architecture that persists player progress, inventory, and world state; often uses checksums and incremental updates.
 **Usage:** "The save system snapshots the world state; incremental diffs reduce file size for cloud saves."
-**Related:** serialization, checksums, cloud sync, autosave, slot management
+**Related:** serialization, checksums, cloud sync, autosave
 
 ### input remapping / accessibility
 **Meaning:** Systems that allow players to reassign controls and accommodate different input devices; supports gamepads, KB+M, and accessibility modes.
@@ -36,7 +36,7 @@
 ### localization
 **Meaning:** The process of adapting text, audio, and UI for different languages and regions; often uses CSV/ spreadsheet pipelines.
 **Usage:** "Localization extracts all UI strings; translators fill the CSV and the build swaps the localization at runtime."
-**Related:** localization pipeline, CSV, Internationalization (i18n), text lookup, culture
+**Related:** localization pipeline, CSV, Internationalization (i18n), text lookup
 
 ---
 ### game engine (engine framework vs custom engine)

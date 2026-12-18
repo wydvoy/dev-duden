@@ -16,7 +16,7 @@
 ### ACL (Access Control List)
 **Meaning:** Ordered set of permit/deny rules filtering traffic based on source, destination, protocol, or port.
 **Usage:** "The ACL denies outbound SSH from the guest Wi-Fi subnet."
-**Related:** Permit, deny, standard/extended, numbered, stateless
+**Related:** Permit, deny, standard/extended, numbered
 
 ### WAF (Web Application Firewall)
 **Meaning:** Specialized firewall inspecting HTTP/80 traffic for application-layer attacks like SQL injection or XSS.
@@ -31,7 +31,7 @@
 ### IPS (Intrusion Prevention System)
 **Meaning:** Active security device that detects and blocks suspicious traffic in real time.
 **Usage:** "The IPS dropped the exploit attempt: signature match in the packet payload."
-**Related:** IDS, prevention, reactive, signature, inline
+**Related:** IDS, prevention, reactive, signature
 
 ### Stateful Inspection
 **Meaning:** Firekeeping track of connection state to determine if a packet is part of an established conversation.
@@ -86,7 +86,7 @@
 ### Management Plane Protection
 **Meaning:** Hierarchical set of features (CoPP, PACL, DAI) securing the management plane of a device.
 **Usage:** "MPP separates management traffic: the CLI is isolated from data plane floods."
-**Related:** Management, CoPP, PACL, DAI, isolation
+**Related:** Management, CoPP, PACL, isolation
 
 ### Egress Filtering
 **Meaning:** Outbound traffic controls limiting what internal hosts can send to external destinations.
@@ -116,27 +116,27 @@
 ### Port Security
 **Meaning:** Switch feature restricting which MAC addresses can learn on a given port, preventing MAC flooding.
 **Usage:** "Port security allows only the authorized MAC: the port shuts down on violation."
-**Related:** MAC, learning, violation, shutdown, sticky
+**Related:** MAC, learning, violation, shutdown
 
 ### Storm Control
 **Meaning:** Feature suppressing traffic bursts (broadcast, multicast, unknown unicast) that would flood the network.
 **Usage:** "Storm control suppresses the broadcast storm: the threshold is 20% of link bandwidth."
-**Related:** Broadcast, multicast, threshold, link, suppression
+**Related:** Broadcast, threshold, link, suppression
 
 ### Multicast Filtering
 **Meaning:** Controlling multicast traffic distribution, preventing unnecessary flooding of multicast streams.
 **Usage:** "IGMP snooping forwards multicast only to interested receivers: efficient distribution."
-**Related:** IGMP, multicast, receivers, distribution, snooping
+**Related:** IGMP, multicast, receivers, distribution
 
 ### GVRP (GARP VLAN Registration Protocol)
 **Meaning:** Protocol allowing switches to dynamically learn and propagate VLAN information, automating VLAN propagation.
 **Usage:** "GVRP dynamically propagates the VLAN: the switch learns without manual config."
-**Related:** VLAN, dynamic, propagation, GARP, automation
+**Related:** VLAN, dynamic, propagation, automation
 
 ### MSTP (Multiple Spanning Tree Protocol)
 **Meaning:** IEEE 802.1s extending STP to multiple VLANs, reducing convergence time and supporting load balancing.
 **Usage:** "MSTP maps VLANs to instances: multiple spanning trees run concurrently."
-**Related:** STP, VLAN, instance, convergence, load balancing
+**Related:** STP, VLAN, instance, load balancing
 
 ### RSTP (Rapid Spanning Tree Protocol)
 **Meaning:** IEEE 802.1w improving STP convergence time, rapidly transitioning ports to forwarding state.
@@ -146,7 +146,7 @@
 ### BPDU Guard
 **Meaning:** Feature disabling a port receiving BPDU frames, preventing accidental participation in STP.
 **Usage:** "BPDU guard shuts down the port: the connected device should use edge ports."
-**Related:** STP, port, disable, edge, protection
+**Related:** STP, port, disable, edge
 
 ### PortFast
 **Meaning:** Feature bringing a port immediately to forwarding state, bypassing STP listening/learning states.
@@ -216,27 +216,27 @@
 ### Label Distribution Protocol
 **Meaning:** Protocol that distributes labels between LSRs in an MPLS network, establishing the LSPs.
 **Usage:** "LDP discovers neighbors and distributes labels: the LSPs are established."
-**Related:** LSR, label, LSP, establishment, neighbors
+**Related:** LSR, label, LSP, neighbors
 
 ### LDP (Label Distribution Protocol)
 **Meaning:** Protocol standard for distributing labels in MPLS networks, often used for traffic engineering.
 **Usage:** "LDP is enabled on the link: the labels are distributed dynamically."
-**Related:** MPLS, label, LSP, dynamic, distribution
+**Related:** MPLS, label, LSP, dynamic
 
 ### RSVP-TE (Resource Reservation Protocol - Traffic Engineering)
 **Meaning:** Protocol signaling resource reservations across the network, used to establish MPLS TE LSPs.
 **Usage:** "RSVP-TE reserves the bandwidth: the TE LSP is established with guaranteed resources."
-**Related:** RSVP, bandwidth, LSP, traffic engineering, signaling
+**Related:** RSVP, bandwidth, LSP, traffic engineering
 
 ### CR-LDP (Constrained-Routes LDP)
 **Meaning:** LDP extension constraining labels based on routing policies, often used in carrier networks.
 **Usage:** "CR-LDP constrains the label: the path is restricted by policy."
-**Related:** LDP, constraint, policy, label, routing
+**Related:** LDP, constraint, policy, label
 
 ### Segment Routing
 **Meaning:** MPLS data plane optimization where the packet header contains the segment list, eliminating path state.
 **Usage:** "Segment routing eliminates LSP state: the segment list guides the packet."
-**Related:** MPLS, data plane, segment list, path state, elimination
+**Related:** MPLS, data plane, segment list, path state
 
 ### SR-MPLS (Segment Routing MPLS)
 **Meaning:** Segment routing over MPLS, using the MPLS label stack to encode the segment list.
@@ -246,7 +246,7 @@
 ### Segment Routing IPv6
 **Meaning:** Segment routing over the IPv6 data plane, using the IPv6 header to encode the segment list.
 **Usage:** "SRv6 uses the IPv6 header: the segment list is in the routing extension headers."
-**Related:** Segment routing, IPv6, header, segment list, routing extension
+**Related:** Segment routing, IPv6, header, segment list
 
 ---
 (continues on next page)

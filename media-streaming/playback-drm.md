@@ -163,7 +163,7 @@
 ### robust watermark vs fragile watermark
 **Meaning:** Robust marks survive re-encoding and capture; fragile marks vanish if content is altered.
 **Usage:** "Robust watermarks survive a camcorder in a cinema; fragile ones would not."
-**Related:** forensic watermarking
+**Related:** forensic watermarking, tamper detection
 
 ### visible watermark / overlay
 **Meaning:** A persistent on-screen logo or identifier, deterrent rather than forensic.
@@ -253,7 +253,7 @@
 ### protected content / premium content
 **Meaning:** Content whose owners require DRM, HDCP or watermarking before distribution.
 **Usage:** "Premium content triggers the full studio security checklist."
-**Related:** studio DRM requirements
+**Related:** studio DRM requirements, content encryption
 
 ### DRM-free content
 **Meaning:** Content intentionally served without encryption or licensing, common for previews and public media.

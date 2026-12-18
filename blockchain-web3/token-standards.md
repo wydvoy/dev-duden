@@ -1,12 +1,12 @@
 ### ERC-20 (Fungible Token)
 **Meaning:** The standard interface for fungible tokens on Ethereum, defining total supply, balanceOf, transfer, allowance, and approve functions for interchangeable token economics.
 **Usage:** "Most DeFi tokens follow ERC-20 so they can be traded on any decentralized exchange."
-**Related:** Token standard, transfer, approval, allowance, mint
+**Related:** Token standard, transfer, approval, allowance
 
 ### ERC-721 (Non-Fungible Token)
 **Meaning:** The standard interface for unique, non-fungible tokens on Ethereum, each with a tokenId identifying a distinct digital asset and supporting metadata, ownership, and transfer.
 **Usage:** "The collectible game uses ERC-721 to represent each unique sword as a non-fungible token."
-**Related:** Token standard, tokenId, metadata, ownership, transfer
+**Related:** tokenId, metadata, ownership, transfer
 
 ### ERC-1155 (Semi-Fungible/Multi-Token)
 **Meaning:** A hybrid token standard that supports both fungible and non-fungible tokens within a single contract, enabling efficient batch transfers and reduced gas costs for mixed asset types.
@@ -16,27 +16,27 @@
 ### Tokenomics
 **Meaning:** The economic model of a cryptocurrency or token, covering supply schedule, distribution, inflation/deflation mechanisms, incentives, and utility within its ecosystem.
 **Usage:** "The tokenomics allocate 30% to community rewards, 20% to investors, and 50% to development and treasury."
-**Related:** Supply, distribution, emissions, utility, incentive
+**Related:** Supply, distribution, emissions, utility
 
 ### Vesting
 **Meaning:** A schedule that gradually releases tokens to investors, team, or advisors from a locked smart contract over a defined period, preventing immediate dumping.
 **Usage:** "Team tokens vest over 4 years with a 1-year cliff, aligning long-term commitment."
-**Related:** Unlock, cliff, linear, cliff period, release schedule
+**Related:** Unlock, cliff, linear, release schedule
 
 ### Emissions
 **Meaning:** The programmed release of new tokens over time, typically used to reward participants (liquidity providers, stakers, miners) and fund protocol development.
 **Usage:** "The protocol's emissions decrease 15% each quarter, gradually reducing inflation."
-**Related:** Inflation, reward, distribution, supply increase, treasury
+**Related:** Inflation, reward, distribution, supply increase
 
 ### Governance Token
 **Meaning:** A token granting on-chain voting rights, proposal rights, or parameter-changing power in a decentralized organization, often alongside economic incentives.
 **Usage:** "UNI token holders vote on proposal changes to the treasury and fee parameters."
-**Related:** Voting, DAO, proposal, quorum, voting power
+**Related:** Voting, DAO, proposal, quorum
 
 ### NFT Metadata
 **Meaning:** On-chain or off-chain data describing an NFT's attributes (name, description, image, traits), typically stored via IPFS with a URI pointer in the token contract.
 **Usage:** "The NFT contract points to IPFS metadata containing the artwork URL and trait definitions."
-**Related:** IPFS, URI, traits, rarity, tokenURI
+**Related:** IPFS, URI, traits, tokenURI
 
 ### ERC-4626 (Tokenized Vault)
 **Meaning:** A standard interface for yield-bearing vaults with deposit, mint, withdraw, redeem, and share accounting, enabling consistent composability across DeFi.

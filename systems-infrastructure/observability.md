@@ -108,7 +108,7 @@
 ### Disaster Recovery Drills
 **Meaning:** Planned exercises that test the organization's ability to recover services after a catastrophic event (region outage, data center loss).
 **Usage:** "The quarterly DR drill forced a regional failover and verified the RPO RTO targets."
-**Related:** disaster recovery DR drill RTO RPO failover
+**Related:** disaster recovery, RTO, RPO, failover
 
 ### Alert
 **Meaning:** A notification generated when a metric or condition crosses a threshold, often routed through Alertmanager to on-call engineers.
@@ -118,14 +118,14 @@
 ### Log Rotation
 **Meaning:** The process of archiving or deleting old log files to prevent disk fill, often based on size or age, and sometimes compressing them.
 **Usage:** "Log rotation keeps the container log directory under 10 GB old logs are gzipped and removed."
-**Related:** log management disk space compression rsyslog
+**Related:** log management, disk space, compression, rsyslog
 
 ### Structured Log
 **Meaning:** A log line formatted so machines can parse key-value pairs (JSON key=value) enabling efficient search and aggregation.
 **Usage:** "We emit structured JSON logs so Loki can index the service and level fields."
-**Related:** log aggregation Loki index unstructured log
+**Related:** log aggregation, Loki, unstructured log
 
 ### Dashboards as Code
 **Meaning:** Defining Grafana or Prometheus dashboards in YAML or JSON so they can be version-controlled and deployed with CI.
 **Usage:** "We keep dashboard definitions in the same repo as the service code so a new release updates the visuals."
-**Related:** CI YAML version control reproducibility
+**Related:** CI, YAML, version control, reproducibility

@@ -1,17 +1,17 @@
 ### TCP (Transmission Control Protocol)
 **Meaning:** Connection-oriented transport protocol providing reliable, in-order delivery of byte streams with flow control, sequencing, and congestion control.
 **Usage:** "Let's use TCP for the session state sync: we can't afford packet loss."
-**Related:** UDP, QUIC, SCTP, ports/sockets, MTU, MSS, window scaling
+**Related:** UDP, QUIC, SCTP, MTU
 
 ### TCP Handshake
 **Meaning:** Three-way handshake (SYN, SYN-ACK, ACK) that establishes a reliable connection before data transfer.
 **Usage:** "The firewall logs show the TCP handshake completed in 24ms."
-**Related:** SYN flood, SYN-ACK, ACK, connection state, three-way handshake
+**Related:** SYN flood, SYN-ACK, ACK, three-way handshake
 
 ### SYN Flag
 **Meaning:** Synchronize flag sent at the start of a TCP connection to initiate communication and negotiate parameters.
 **Usage:** "Watch for half-open connections when SYN packets flood the interface."
-**Related:** ACK flag, SYN-ACK, flags, handshake, sequence numbers
+**Related:** ACK flag, SYN-ACK, flags, handshake
 
 ### SYN-ACK Flag
 **Meaning:** Synchronize-Acknowledge flag sent from server to client in response to a SYN, confirming receipt and completing the second handshake step.
@@ -41,17 +41,17 @@
 ### UDP (User Datagram Protocol)
 **Meaning:** Connectionless transport protocol offering minimal overhead with no reliability, ordering, or flow control guarantees.
 **Usage:** "Stream video over UDP: loss is acceptable but latency matters."
-**Related:** TCP, QUIC, ports/sockets, checksum, loss
+**Related:** TCP, QUIC, checksum, loss
 
 ### QUIC
 **Meaning:** UDP-based transport protocol providing reliable, ordered delivery with TLS built-in and multiplexed streams.
 **Usage:** "QUIC reduces connection establishment latency compared to TCP+TLS."
-**Related:** UDP, TLS, multiplexing, 0-RTT, loss recovery
+**Related:** UDP, TLS, multiplexing, 0-RTT
 
 ### SCTP (Stream Control Transmission Protocol)
 **Meaning:** Transport protocol combining features of TCP and UDP with message orientation, multi-homing, and multi-streaming.
 **Usage:** "Use SCTP for signaling: multi-homing prevents single points of failure."
-**Related:** TCP, UDP, multi-homing, streams, checksum
+**Related:** TCP, UDP, multi-homing, checksum
 
 ### Port/Socket
 **Meaning:** 16-bit port number combined with IP address uniquely identifies a transport endpoint for network communication.
@@ -71,7 +71,7 @@
 ### Latency
 **Meaning:** Round-trip time or one-way delay experienced by a packet traveling from source to destination.
 **Usage:** "The cross-continent link has 120ms latency: expect sluggish UI."
-**Related:** Jitter, loss, RTT, ping, round-trip time
+**Related:** Jitter, loss, RTT, round-trip time
 
 ### Jitter
 **Meaning:** Variation in packet arrival timing, caused by queuing, routing changes, or load fluctuations.
@@ -96,7 +96,7 @@
 ### Path MTU Discovery
 **Meaning:** Mechanism that discovers the maximum transmission unit size along the path to avoid fragmentation.
 **Usage:** "PMTUD blackhole occurs when the DF bit is set but intermediate routers fragment."
-**Related:** MTU, DF bit, fragmentation, blackhole, ICMP
+**Related:** MTU, DF bit, fragmentation, blackhole
 
 ### Silly Window
 **Meaning:** Receiver-side condition where the application reads small amounts of data, causing the TCP window to shrink rapidly.
@@ -111,7 +111,7 @@
 ### Exponential Backoff
 **Meaning:** Retransmission timeout doubling after each loss, preventing repeated congestion collision.
 **Usage:** "The client waits 100ms, then 200ms, then 400ms: exponential backoff."
-**Related:** RTO, timeout, congestion, loss, randomized
+**Related:** RTO, timeout, congestion, loss
 
 ### Congestion Window (cwnd)
 **Meaning:** Sender-side state variable limiting the amount of unacknowledged data in flight to avoid network congestion.
@@ -126,7 +126,7 @@
 ### Tail Drop
 **Meaning:** Drop policy that discards packets when the output queue exceeds a configured depth, avoiding memory exhaustion.
 **Usage:** "The router's output queue fills: tail drop begins deleting packets."
-**Related:** Queue, drop, RED, WRED, buffer
+**Related:** Queue, drop, RED, WRED
 
 ### RED (Random Early Detection)
 **Meaning:** Drop policy that randomly discards packets before the queue fills, signaling congestion early.

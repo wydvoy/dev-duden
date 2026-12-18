@@ -136,7 +136,7 @@
 ### File Operations
 **Meaning:** A structure of function pointers that implement file operations (open, read, write, release).
 **Usage:** The file_operations structure is registered with the file system; called when a user opens the file.
-**Related:** open, read, write, release, Registration
+**Related:** open, read, release, Registration
 
 ### IOCTL in Linux
 **Meaning:** An interface for device-specific input/output control; similar to Windows IOCTL.

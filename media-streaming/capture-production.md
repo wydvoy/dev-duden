@@ -63,12 +63,12 @@
 ### white balance
 **Meaning:** Neutralising the colour cast of the illuminant so whites render white.
 **Usage:** "Mixed lighting makes white balance a compromise, not a setting."
-**Related:** colour temperature
+**Related:** colour temperature, colour grading
 
 ### colour temperature (Kelvin)
 **Meaning:** The warmth/coolness measure of light in Kelvin, e.g. 3200K tungsten vs 5600K daylight.
 **Usage:** "Set colour temperature per light source or skin tones drift."
-**Related:** white balance
+**Related:** white balance, lighting
 
 ### exposure (aperture/shutter/ISO triangle)
 **Meaning:** Image brightness governed jointly by aperture, shutter speed and sensor gain (ISO).
@@ -198,7 +198,7 @@
 ### spill suppression
 **Meaning:** Removing green/blue colour spill cast onto subjects during keying.
 **Usage:** "Spill suppression rescues hair edges the keyer would eat."
-**Related:** chroma keying
+**Related:** chroma keying, green screen
 
 ### frame sync / genlock
 **Meaning:** Locking sources to a common reference so switching is glitch-free.
@@ -208,7 +208,7 @@
 ### house sync / blackburst / tri-level sync
 **Meaning:** Facility reference signals aligning all equipment timing.
 **Usage:** "House sync failures show as rolling bars across every source."
-**Related:** genlock
+**Related:** genlock, frame synchronization
 
 ### timecode
 **Meaning:** Frame-accurate time addressing (HH:MM:SS:FF) identifying each frame in production.
@@ -318,7 +318,7 @@
 ### overscan
 **Meaning:** Displays showing slightly less than the full frame, cropping edges.
 **Usage:** "Overscan is why logos never sit at the very edge."
-**Related:** safe area
+**Related:** safe area, cropping
 
 ### letterbox / pillarbox
 **Meaning:** Black bars fitting one aspect ratio inside another display frame.
@@ -338,7 +338,7 @@
 ### desqueeze
 **Meaning:** Horizontally expanding anamorphic images by the squeeze factor for correct proportions.
 **Usage:** "Forget the desqueeze and actors turn into pool noodles."
-**Related:** anamorphic capture
+**Related:** anamorphic capture, pixel aspect ratio
 
 ### tally (camera tally light)
 **Meaning:** The on-air indicator showing which camera feeds the switched output.
@@ -358,7 +358,7 @@
 ### switcher transition (cut/mix/wipe)
 **Meaning:** How the output moves between sources: hard cut, dissolve mix, or wipe effect.
 **Usage:** "A clean cut beats a fancy wipe on news; pace decides."
-**Related:** vision mixing
+**Related:** vision mixing, crossfade
 
 ### lower third (graphic)
 **Meaning:** On-screen text banners in the lower frame identifying people/topics.
@@ -408,7 +408,7 @@
 ### production switcher / vision mixer (hardware)
 **Meaning:** The console and processing selecting/mixing sources into the programme feed.
 **Usage:** "The vision mixer hardware sets transition quality ceilings."
-**Related:** vision mixing
+**Related:** vision mixing, live production
 
 ### router (broadcast routing)
 **Meaning:** Matrix systems routing any source to any destination in the facility.
@@ -443,7 +443,7 @@
 ### global shutter
 **Meaning:** Sensors exposing the whole frame simultaneously, avoiding rolling artefacts.
 **Usage:** "Global shutter costs money; sports pays it gladly."
-**Related:** rolling shutter
+**Related:** rolling shutter, exposure time
 
 ### frame grab / still capture (production)
 **Meaning:** Extracting a single high-quality frame for publicity, thumbnails or analysis.

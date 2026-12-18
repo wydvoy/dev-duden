@@ -130,7 +130,7 @@
 
 ### .eh_frame
 **Meaning:** The ELF section holding DWARF-style call frame information used for runtime unwinding.
-**Usage** "the exception unwinder reads .eh_frame for every frame."
+**Usage:** "the exception unwinder reads .eh_frame for every frame."
 **Related:** unwind table, CFI, exception handling
 
 ### CFI (call frame information)

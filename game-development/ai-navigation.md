@@ -1,7 +1,7 @@
 ### behavior tree (BT)
 **Meaning:** A hierarchical tree of nodes (selector, sequence, decorator, leaf) that AI agents traverse to decide actions; evaluative and reactive.
 **Usage:** "The BT selector tries combat nodes first; if none are valid, it falls back to patrol behavior."
-**Related:** selector, sequence, decorator, leaf node, AI state
+**Related:** selector, sequence, decorator, leaf node
 
 ### utility AI
 **Meaning:** An AI planning approach that assigns utility scores to available actions; the highest-scoring action is executed each cycle.
@@ -21,7 +21,7 @@
 ### A* (A-star)
 **Meaning:** A graph search algorithm that finds the lowest-cost path using a heuristic; combines actual cost from start and estimated cost to goal.
 **Usage:** "A* on the navmesh generates a path waypoints; the coroutine follows them with obstacle avoidance."
-**Related:** heuristic, cost function, open set, closed set, path smoothing
+**Related:** heuristic, cost function, open set, path smoothing
 
 ### steering (steering behaviors)
 **Meaning:** Local movement logic (seek, flee, arrive, wander) that produces gradual velocity changes for autonomous agents.
@@ -41,22 +41,22 @@
 ### blackboard
 **Meaning:** A key-value data store shared between AI agents; used for communication and state sharing across the decision-making system.
 **Usage:** "The blackboard stores the player's last known position; all AI agents read from it when deciding to chase."
-**Related:** key-value, state sharing, perception, decision making, AI communication
+**Related:** key-value, state sharing, perception, decision making
 
 ### flocking / boids
 **Meaning:** A simulation of coordinated group movement using simple local rules (separation, alignment, cohesion) for each agent.
 **Usage:** "Boids flock around the player; separation prevents crowding while cohesion keeps the group together."
-**Related:** separation, alignment, cohesion, local rules, group behavior
+**Related:** separation, alignment, cohesion, local rules
 
 ### behavior tree services
 **Meaning:** Nodes that tick every frame regardless of the BT traversal; used for continuous checks (e.g., health, distance).
 **Usage:** "The health service node ticks every BT frame; if HP < 20%, the selector transitions to flee."
-**Related:** BT traversal, selector, sequence, continuous check, frame tick
+**Related:** BT traversal, selector, sequence, continuous check
 
 ### inverted behavior tree
 **Meaning:** A behavior tree that evaluates from leaves to root; commonly used for AI that reacts to stimuli rather than plans ahead.
 **Usage:** "The inverted BT reacts to gunfire; the leaf node detects sound and triggers the selector."
-**Related:** BT traversal, selector, stimulus response, reactive AI, stimulus
+**Related:** BT traversal, selector, stimulus response, reactive AI
 
 ### decision making / choice architecture
 **Meaning:** The systematic approach AI uses to choose between multiple available actions; can combine BT, utility, and GOAP.
@@ -66,22 +66,22 @@
 ### AI constraint
 **Meaning:** A limitation or rule that restricts an AI's available actions or decisions (e.g., range, cooldown, resource cost).
 **Usage:** "The AI constraint limits shooting to within 50 units and when the weapon cooldown has expired."
-**Related:** range check, cooldown, resource cost, action restriction, AI behavior
+**Related:** range check, cooldown, resource cost, action restriction
 
 ### fear / panic behavior
 **Meaning:** AI state where the agent prioritizes escape or self-preservation over aggressive actions.
 **Usage:** "When fear state triggers, the enemy drops its weapon and flees toward the nearest exit."
-**Related:** emotional state, panic, flee, survival behavior, morale
+**Related:** emotional state, panic, flee, survival behavior
 
 ### path following
 **Meaning:** The process of following a computed path waypoint list with smoothing and obstacle avoidance.
 **Usage:** "Path following uses steering to stay on the navmesh corridor; the agent corrects deviation each frame."
-**Related:** waypoint list, corridor, steering, obstacle avoidance, smoothing
+**Related:** waypoint list, corridor, steering, obstacle avoidance
 
 ### off-mesh link
 **Meaning:** A special navigation link that allows agents to transition between navmesh areas via actions like jumping, climbing, or crawling.
 **Usage:** "The off-mesh link lets the player jump across the gap; the agent initiates the jump animation automatically."
-**Related:** navmesh, jump, climb, crawl, transition
+**Related:** navmesh, jump, climb, transition
 
 ### navigation mesh baking
 **Meaning:** The process of generating a navmesh from the level geometry; typically done at build time or when geometry changes.

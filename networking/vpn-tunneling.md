@@ -1,17 +1,17 @@
 ### IPsec
 **Meaning:** Suite of protocols securing IP communications by authenticating and encrypting each IP packet in a data stream.
 **Usage:** "Site-to-site VPN uses IPsec with ESP and AH: AH provides integrity, ESP provides encryption."
-**Related:** AH, ESP, IKE, SA, transform set
+**Related:** AH, ESP, IKE, SA
 
 ### AH (Authentication Header)
 **Meaning:** IPsec protocol providing connectionless integrity and authentication of IP packets, but no confidentiality.
 **Usage:** "AH ensures the packet wasn't tampered with: but the payload is still plaintext."
-**Related:** IPsec, ESP, integrity, authentication, no encryption
+**Related:** IPsec, ESP, integrity, authentication
 
 ### ESP (Encapsulating Security Payload)
 **Meaning:** IPsec protocol providing confidentiality (encryption), authentication, and optional connectionless integrity.
 **Usage:** "ESP encrypts the payload: the packet provides confidentiality and authentication."
-**Related:** IPsec, AH, confidentiality, encryption, SA
+**Related:** IPsec, confidentiality, encryption, SA
 
 ### IKE (Internet Key Exchange)
 **Meaning:** Protocol automatically establishing Security Associations (SAs) for IPsec, using Diffie-Hellman or ECDH.
@@ -21,12 +21,12 @@
 ### SA (Security Association)
 **Meaning:** Defined set of security parameters (protocol, SPI, keys, SA direction) for securing traffic with IPsec.
 **Usage:** "The outbound SA uses ESP with AES-GCM: the packet is encrypted and authenticated."
-**Related:** IPsec, ESP, AH, keys, parameters
+**Related:** IPsec, ESP, AH, keys
 
 ### Transform Set
 **Meaning:** Combination of IPsec security protocols and algorithms (e.g., ESP-AES256-SHA256) applied to a data stream.
 **Usage:** "The transform set defines ESP-AES256-SHA256: the packet is encrypted and authenticated."
-**Related:** IPsec, algorithm, ESP, AH, combination
+**Related:** IPsec, algorithm, ESP, AH
 
 ### Phase 1
 **Meaning:** First IKE phase creating a bidirectional authenticated channel (ISAKMP SA) between peers.
@@ -36,7 +36,7 @@
 ### Phase 2
 **Meaning:** Second IKE phase negotiating IPsec SAs (transform sets, SPIs, keys) for protecting data traffic.
 **Usage:** "Phase 2 negotiates the IPsec SAs: the data traffic is protected."
-**Related:** IKE, IPsec, SAs, transform set, data protection
+**Related:** IKE, IPsec, SAs, transform set
 
 ### IKEv1
 **Meaning:** First version of the Internet Key Exchange protocol, widely deployed but with known limitations.
@@ -46,12 +46,12 @@
 ### IKEv2
 **Meaning:** Second version of IKE, more secure, with NAT-Detection, MORE, and improved key exchange.
 **Usage:** "IKEv2 supports MORE and NAT-Detection: the connection is more robust."
-**Related:** IKE, version, MORE, NAT-D, robust
+**Related:** IKE, version, MORE, NAT-D
 
 ### NAT-D (NAT Discovery)
 **Meaning:** IKE mechanism detecting and traversing NAT devices, using keepalive messages to maintain the tunnel.
 **Usage:** "NAT-D keeps the tunnel alive: the keepalive packets traverse the NAT."
-**Related:** IKE, NAT, keepalive, traversal, maintain
+**Related:** IKE, NAT, keepalive, traversal
 
 ### MORE (Mode Negotiation)
 **Meaning:** IKEv2 extension allowing negotiation of additional payload types beyond the basic exchange.
@@ -61,7 +61,7 @@
 ### Quick Mode
 **Meaning:** IKE Phase 2 exchange negotiating IPsec SAs, following Main Mode or Aggressive Mode Phase 1.
 **Usage:** "Quick Mode negotiates the IPsec SA: the SPI is chosen and keys are derived."
-**Related:** IKE, Phase 2, SA, SPI, key derivation
+**Related:** IKE, Phase 2, SA, SPI
 
 ### Main Mode
 **Meaning:** IKE Phase 1 exchange using three messages to authenticate both peers and establish the ISAKMP SA.
@@ -71,12 +71,12 @@
 ### Aggressive Mode
 **Meaning:** IKE Phase 1 exchange using fewer messages (one instead of three), trading security for speed.
 **Usage:** "Aggressive Mode completes Phase 1 in one round-trip: less secure but faster."
-**Related:** IKE, Phase 1, one round-trip, faster, less secure
+**Related:** IKE, Phase 1, one round-trip, faster
 
 ### IKED (IKE Daemon)
 **Meaning:** Background process implementing the IKE protocol, typically on routers and firewalls.
 **Usage:** "The iked daemon handles IKE: the IPsec SAs are established automatically."
-**Related:** IKE, daemon, router, firewall, automation
+**Related:** IKE, daemon, router, automation
 
 ### IPsec Tunnel Mode
 **Meaning:** IPsec mode where the entire original IP packet is encapsulated within a new IP packet, keeping the original header hidden.
@@ -91,12 +91,12 @@
 ### IPsec Gateway
 **Meaning:** Device at the boundary of a security domain that terminates or initiates IPsec tunnels.
 **Usage:** "The IPsec gateway terminates the site-to-site tunnel: the traffic is decrypted."
-**Related:** Device, boundary, terminate, initiate, tunnel
+**Related:** Device, boundary, terminate, initiate
 
 ### IPsec Headend
 **Meaning:** Central device terminating multiple IPsec tunnels, often in a hub-and-spoke or full-mesh topology.
 **Usage:** "The headend manages 50 spoke tunnels: the traffic is decrypted and forwarded."
-**Related:** Gateway, central, tunnels, hub-and-spoke, full-mesh
+**Related:** Gateway, central, tunnels, hub-and-spoke
 
 ### Crypto ACL
 **Meaning:** Access control list defining which traffic should be protected by IPsec, often used to select interesting traffic.
@@ -121,7 +121,7 @@
 ### Dead Peer Detection
 **Meaning:** Mechanism detecting when an IPsec peer becomes unresponsive, tearing down the tunnel and triggering re-key.
 **Usage:** "DPD detects the dead peer: the tunnel is torn down and re-keyed."
-**Related:** Peer, unresponsive, tunnel, tear down, re-key
+**Related:** Peer, unresponsive, tunnel, re-key
 
 ### Manual SA
 **Meaning:** IPsec Security Association configured manually (keys and SPIs), not negotiated via IKE.
@@ -131,7 +131,7 @@
 ### IPsec Proposal
 **Meaning:** List of security parameters (encryption, authentication, protocol) proposed during IKE Phase 2 Quick Mode.
 **Usage:** "The proposal includes ESP-AES256-SHA256: the peer accepts or rejects."
-**Related:** IKE, Phase 2, parameters, encryption, authentication
+**Related:** IKE, Phase 2, encryption, authentication
 
 ### IPsec Policy
 **Meaning:** Administrative configuration defining which traffic is protected, by which IPsec parameters, and on which interfaces.
@@ -141,12 +141,12 @@
 ### GRE over IPsec
 **Meaning:** GRE tunnel encapsulated within IPsec, providing the flexibility of GRE with the security of IPsec.
 **Usage:** "GRE over IPsec carries the routing traffic: IPsec provides the security on top."
-**Related:** GRE, IPsec, tunneling, security, routing
+**Related:** GRE, IPsec, tunneling, security
 
 ### L2TP over IPsec
 **Meaning:** L2TP tunnel secured by IPsec, providing the PPP emulation of L2TP with IPsec encryption and authentication.
 **Usage:** "L2TP over IPsec: the PPP session is encrypted and authenticated."
-**Related:** L2TP, PPP, encryption, authentication, security
+**Related:** L2TP, encryption, authentication, security
 
 ### SSL-VPN
 **Meaning:** VPN solution using SSL/TLS to provide secure remote access, typically via a web browser without native client software.
@@ -156,12 +156,12 @@
 ### IPsec-NAT Traversal
 **Meaning:** Technique allowing IPsec packets to traverse NAT devices, often using UDP encapsulation of ESP.
 **Usage:** "NAT traversal encapsulates ESP in UDP: the NAT device allows the passage."
-**Related:** NAT, ESP, UDP, encapsulation, traversal
+**Related:** NAT, ESP, UDP, traversal
 
 ### XAUTH (Extended Authentication)
 **Meaning:** IKE extension prompting for additional user credentials (e.g., password, OTP) after the initial IKE authentication.
 **Usage:** "XAUTH prompts for the password: the user enters credentials after IKE Main Mode."
-**Related:** IKE, authentication, credentials, OTP, password
+**Related:** IKE, authentication, credentials, OTP
 
 ### EAP-TLS
 **Meaning:** EAP method using certificates for authentication, often used in wireless and VPN contexts.
@@ -176,7 +176,7 @@
 ### IKE PROPOSAL
 **Meaning:** Specific combination of cryptographic algorithms and parameters offered during IKE negotiation.
 **Usage:** "The IKE proposal includes AES-128, SHA1, and 1536-bit MODP: the peer selects."
-**Related:** Algorithm, encryption, hash, DH group, negotiation
+**Related:** Algorithm, encryption, hash, negotiation
 
 ### IKE AUTH
 **Meaning:** IKE authentication phase verifying the identities of both peers, using pre-shared keys or certificates.
@@ -201,22 +201,22 @@
 ### IKE Keepalive
 **Meaning:** Short payload sent periodically on the IKE SA to detect peer liveness, preventing stale SAs.
 **Usage:** "The IKE keepalive detects the dead peer: the tunnel is torn down."
-**Related:** Peer, liveness, detection, tunnel, stale
+**Related:** Peer, liveness, tunnel, stale
 
 ### IKE NAT Traversal
 **Meaning:** UDP encapsulation of IKE messages allowing IKE to traverse NAT devices, similar to IPsec NAT-D.
 **Usage:** "IKE NAT traversal uses UDP encapsulation: the NAT device forwards the packets."
-**Related:** NAT, UDP, encapsulation, traversal, IKE
+**Related:** NAT, UDP, traversal, IKE
 
 ### IPsec SPI (Security Parameter Index)
 **Meaning:** 32-bit value in the IPsec header identifying which SA should be used to process the packet.
 **Usage:** "The SPI is chosen during IKE: the receiver uses it to look up the SA."
-**Related:** IPsec, SA, 32-bit, identifier, receiver
+**Related:** IPsec, SA, 32-bit, receiver
 
 ### IPsec Sequence Number
 **Meaning:** 32-bit field in ESP providing anti-replay protection, ensuring packets are processed in order.
 **Usage:** "The sequence number prevents replay: the receiver tracks the highest number seen."
-**Related:** ESP, anti-replay, order, protection, receiver
+**Related:** ESP, anti-replay, order, protection
 
 ### IPsec Anti-Replay
 **Meaning:** Mechanism rejecting out-of-order or duplicate ESP packets, using the sequence number field.
@@ -231,22 +231,22 @@
 ### IPsec DH Group
 **Meaning:** Diffie-Hellman group identifier used for key exchange in IKE, determining the strength of the exchanged secret.
 **Usage:** "The DH group is 14 (2048-bit MODP): a balance of security and performance."
-**Related:** Key exchange, group, strength, performance, MODP
+**Related:** Key exchange, group, strength, performance
 
 ### IPsec Cipher
 **Meaning:** Symmetric encryption algorithm used within ESP, such as AES-128, AES-256, ChaCha20.
 **Usage:** "The cipher is AES-256-GCM: the payload is encrypted with authenticated encryption."
-**Related:** Encryption, algorithm, ESP, AES, GCM
+**Related:** Encryption, algorithm, ESP, AES
 
 ### IPsec Auth
 **Meaning:** Authentication algorithm used within ESP or AH, such as SHA-256, SHA-384, SHA-512, or HMAC-MD5.
 **Usage:** "The auth is HMAC-SHA256: the packet integrity is verified."
-**Related:** Authentication, algorithm, ESP, AH, integrity
+**Related:** Authentication, algorithm, ESP, AH
 
 ### IPsec Key
 **Meaning:** Secret value used by the IPsec cipher and auth algorithms, negotiated via IKE or configured manually.
 **Usage:** "The key is derived during IKE: the encryption and auth use the same key material."
-**Related:** Derived, IKE, encryption, auth, material
+**Related:** Derived, IKE, encryption, auth
 
 ### IPsec SA Direction
 **Meaning:** Distinguishing inbound from outbound SAs, as IPsec applies differently to each direction.
@@ -266,7 +266,7 @@
 ### IPsec SA Replay Window
 **Meaning:** Size of the anti-replay window, typically 32 or 64 entries, tracking recent sequence numbers.
 **Usage:** "The replay window is 64 entries: sequence numbers outside are rejected."
-**Related:** Anti-replay, window, entries, sequence numbers, rejected
+**Related:** Anti-replay, window, entries, sequence numbers
 
 ### IPsec SA Replay Protection
 **Meaning:** Ensuring each packet is processed only once, using the sequence number and replay window.

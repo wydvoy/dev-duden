@@ -231,7 +231,7 @@
 ### PBFT (Practical Byzantine Fault Tolerance)
 **Meaning:** A classical BFT consensus protocol where nodes engage in pre-prepare, prepare, and commit phases to agree on a block, requiring 2/3 honest responses.
 **Usage:** "PBFT requires three-phase voting to reach consensus under Byzantine conditions."
-**Related:** BFT, pre-prepare, prepare, commit, voting
+**Related:** BFT, pre-prepare, commit, voting
 
 ### Tendermint
 **Meaning:** A BFT consensus engine that provides instant finality through two-round voting (pre-vote and pre-commit), used by Cosmos chains and others.
@@ -256,7 +256,7 @@
 ### Proof of History (PoH)
 **Meaning:** A verifiable delay function (VDF) used by Solana to timestamp events, providing a shared clock for ordering without relying solely on network message propagation time.
 **Usage:** "PoH creates a cryptographic clock that timestamps each transaction as it enters the validator."
-**Related:** Solana, VDF, timestamps, ordering, leader rotation
+**Related:** Solana, VDF, timestamps, ordering
 
 ### Proof of Elapsed Time (PoET)
 **Meaning:** A consensus lottery mechanism using trusted execution environments (TEEs) to generate random wait times, ensuring fair leader election with minimal energy use.
@@ -271,7 +271,7 @@
 ### Liquid Staking
 **Meaning:** A staking mechanism that issues a liquid token representing staked assets, allowing users to earn staking rewards while retaining liquidity for DeFi use.
 **Usage:** "Liquid staking tokens like stETH let users stake ETH while using the receipt token in DeFi."
-**Related:** Staking, LST, derivative, DeFi, yield
+**Related:** Staking, LST, DeFi, yield
 
 ### Restaking
 **Meaning:** The practice of reusing staked assets (or their liquid staking derivatives) to secure additional networks or services for extra yield, amplifying both rewards and slashing risk.
@@ -281,7 +281,7 @@
 ### MEV-Boost
 **Meaning:** Middleware that separates block building from block proposing in Ethereum PoS, allowing validators to outsource block construction to maximize MEV revenue.
 **Usage:** "Validators using MEV-Boost auction block space to the highest-bidding builder."
-**Related:** Builder, relay, proposer, PBS, MEV
+**Related:** Builder, relay, proposer, MEV
 
 ### Proposer-Builder Separation (PBS)
 **Meaning:** An architectural pattern splitting block proposal from block building, where builders optimize block contents for MEV while proposers simply sign and broadcast.

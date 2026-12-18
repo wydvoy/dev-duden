@@ -28,7 +28,7 @@
 ### Terraform Module
 **Meaning:** A container of resources that can be reused across configurations. A module encapsulates a set of resources with input and output variables.
 **Usage:** "We use a VPC module in every environment so the CIDR blocks stay consistent."
-**Related:** source, input output, reusable, abstraction
+**Related:** module source, input variable, output value, reuse
 
 ### Terraform Provider
 **Meaning:** A plugin that translates Terraform's generic resource types into API calls for a specific cloud platform.
@@ -42,12 +42,13 @@
 
 ### Terraform Cloud
 **Meaning:** A hosted service by HashiCorp that provides remote runs, state storage, run triggers and Sentinel policy as a service.
-**Usage:** "Terraform Cloud stores the state and runs the runs on our CI pipeline so no local installation is needed."
+**Usage:** "Our CI pipeline starts a remote run in HCP Terraform."
 **Related:** remote backend, Sentinel, private registry, VCS
 
-### Terraform Cloud Run Trigger
-**Usage:** "We set a run trigger so a webhook from GitHub Actions starts a Terraform Cloud plan automatically."
-**Related:** VCS, webhook, run, pipeline
+### HCP Terraform run trigger
+**Meaning:** A link between workspaces that queues a run in a downstream workspace after a successful apply in the source workspace.
+**Usage:** "A network change triggers a new plan in the application workspace."
+**Related:** Terraform workspace, Terraform plan, Terraform apply
 
 ### Terraform Sentinel
 **Meaning:** Policy-as-a-code framework embedded in Terraform Cloud/Enterprise that enforces governance, required tags and approvals before apply.
@@ -62,12 +63,12 @@
 ### Pulumi Stack
 **Meaning:** A named isolation of state within a Pulumi project, similar to Terraform workspaces but backed by the chosen cloud backend.
 **Usage:** "The dev stack uses the local backend; the prod stack uses the remote S3 backend."
-**Related:** state isolation backend environment
+**Related:** state isolation, backend, environment
 
 ### Pulumi Component
 **Meaning:** A reusable package of Pulumi resources that can be shared across projects much like a Terraform module.
 **Usage:** "We extracted the RDS component into a Pulumi library so multiple services share the same schema."
-**Related:** module resource, reusable, package, abstraction
+**Related:** component resource, package, abstraction
 
 ### Pulumi Output
 **Meaning:** Exported values from a Pulumi stack that other stacks or CI steps can consume, such as endpoints or IDs.
@@ -87,12 +88,12 @@
 ### Configuration Drift
 **Meaning:** The gap between what the IaC configuration says should exist and what actually exists in the cloud. Drift accumulates when resources are changed manually.
 **Usage:** "Drift was detected on the security group rules that were updated by the firewall team."
-**Related:** detect reconcile, manual change, state
+**Related:** drift detection, reconciliation, Terraform state
 
 ### Terraform import
 **Meaning:** Bringing an existing external resource into Terraform state so it can be managed going forward.
 **Usage:** "We imported the legacy ALB so future changes are tracked by Terraform instead of ad-hoc."
-**Related:** resource existing state, management
+**Related:** existing resource, Terraform state, resource address
 
 ### Terraform Console
 **Meaning:** An interactive REPL for evaluating Terraform expressions without applying any changes. Useful for testing functions and lookups.
@@ -102,7 +103,7 @@
 ### Terraform validate
 **Meaning:** A static check that the configuration files are syntactically correct and internally consistent before any planning or apply.
 **Usage:** "We run validate in the CI pipeline before plan so obviously broken configs never reach review."
-**Related:** lint syntax check, CI pre-commit
+**Related:** syntax check, CI, pre-commit hook
 
 ### Terraform fmt
 **Meaning:** Reformatting Terraform configuration files to the canonical style. Often auto-fixed in CI.
@@ -112,7 +113,7 @@
 ### Terraform taint
 **Meaning:** Marking a specific resource as tainted so the next apply destroys and recreates it. Used for forced recreation.
 **Usage:** "We tainted the launch template so the next apply replaces the EC2 instance with the new image."
-**Related:** destroy recreate force, resource lifecycle
+**Related:** resource replacement, resource lifecycle, terraform apply
 
 ### Terraform destroy
 **Meaning:** The command that removes all resources tracked in the state file. Useful for cleanup in temporary environments.
@@ -126,13 +127,13 @@
 
 ### Terraform Backend
 **Meaning:** Configuration that tells Terraform where to store state and how to lock it. Supported backends include S3 GCS Azure and Terraform Cloud.
-**Usage:** "The backend config points at the S3 bucket with DynamoDB locking for remote state."
+**Usage:** "The backend configuration specifies the S3 bucket and key for our state file."
 **Related:** remote state, locking, consistency, configuration
 
-### Terraform Remote backend
-**Meaning:** A backend that stores state remotely and supports locking so multiple team members can run Terraform safely.
-**Usage:** "We use an S3 remote backend with a lock table so the CI and local runs do not conflict."
-**Related:** backend state locking consistency
+### Terraform remote state storage
+**Meaning:** Storage of Terraform state in a shared backend outside the local working directory. Locking support depends on the backend.
+**Usage:** "Our team stores state in S3 and enables lock files to prevent concurrent writes."
+**Related:** Terraform backend, Terraform state, state locking
 
 ### Terraform Cloud Private Registry
 **Meaning:** A curated catalog of Terraform modules and providers that an organization hosts internally for reuse across teams.
@@ -140,122 +141,131 @@
 **Related:** module registry, internal, reusable, organization
 
 ### Pulumi CLI
-**Meaning:** The command-line tool for creating managing and pulumi programs. It handles project initialization stack selection and state operations.
-**Usage:** "The Pulumi CLI login authenticates the local session with the backend so stack commands work."
-**Related:** command-line stack state operation
+**Meaning:** The command-line interface for creating projects, selecting stacks and managing infrastructure with Pulumi.
+**Usage:** "I used the Pulumi CLI to preview changes to our staging stack."
+**Related:** Pulumi stack, Pulumi preview, pulumi up
 
-### Pulumi Up Down
-**Usage:** "Pulumi up performs the deployment Pulumi down removes the resources."
-**Related:** stack apply destroy program
+### pulumi up
+**Meaning:** A CLI command that creates or updates resources in the selected stack to match the Pulumi program.
+**Usage:** "We ran pulumi up to deploy the new queue to the staging stack."
+**Related:** Pulumi preview, Pulumi stack, pulumi destroy
 
 ### Terraform Versions
 **Meaning:** Compatibility between the Terraform CLI version the provider version and the backend features. Upgrading one may require upgrading the others.
 **Usage:** "We upgraded Terraform 1.2.0 and the AWS provider from 3.70 to 4.00 together."
-**Related:** upgrade compatibility backward
+**Related:** CLI version, provider version, backward compatibility
 
 ### Terraform Cloud Sentinel Policy
 **Meaning:** Policy-as-a-code framework that enforces guardrails such as required tags cost-center budgets and approved regions before a run can apply.
 **Usage:** "The Sentinel policy blocks the apply because the resource would exceed the monthly budget tag."
-**Related:** governance policy compliance deny
+**Related:** governance, policy as code, compliance
 
 ### IaC GitOps
 **Meaning:** Storing IaC configuration in a Git repository and applying changes via a CI/CD system or an operator that watches the repo and applies plan/apply automatically.
 **Usage:** "We moved to IaC GitOps so every PR triggers a Terraform plan in the preview environment."
-**Related:** GitOps CI CD operator apply
+**Related:** GitOps, continuous deployment, reconciliation
 
 ### Terraform Override
 **Meaning:** Passing variable values from the command line or environment to override defaults in the configuration.
 **Usage:** "We override the instance count via -var instance_count=3 so the same config runs in different sizes."
-**Related:** variable command-line environment default
+**Related:** input variable, command line, environment variable
 
 ### Terraform Data Source
 **Meaning:** A read-only resource that fetches data from an external system (DNS IP zone ID) so the configuration can use it without managing it.
 **Usage:** "The data source reads the existing VPC ID so the module can reference it without importing."
-**Related:** read-only external system lookup
+**Related:** read-only lookup, provider, resource
 
 ### Pulumi Preview
 **Meaning:** A read-only preview of the changes Pulumi will make before apply similar to Terraform plan but in a general-purpose language.
 **Usage:** "We run preview before every deploy to confirm the diff matches expectations."
-**Related:** plan dry-run dry-run show-change
+**Related:** plan, dry run, resource changes
 
-### Terraform Workspace Switching
-**Usage:** "We switch workspaces with terraform workspace select prod before running plan on production."
-**Related:** state isolation environment naming
+### terraform workspace select
+**Meaning:** A Terraform CLI command that changes which workspace and state subsequent commands use in the current working directory.
+**Usage:** "I ran terraform workspace select staging before checking the plan."
+**Related:** Terraform workspace, Terraform state, Terraform plan
 
-### Terraform Destroy Plan
-**Usage:** "We always review the destroy plan in a separate workspace before confirming."
-**Related:** plan destroy confirmation cost saving
+### Terraform destroy plan
+**Meaning:** A preview of the changes needed to remove managed resources in the current state. Running terraform plan -destroy alone makes no changes.
+**Usage:** "The destroy plan listed a shared database, so we stopped to check the selected workspace."
+**Related:** Terraform plan, Terraform destroy, Terraform state
 
 ### IaC Testing
 **Meaning:** Validating IaC configurations with unit tests property-based tests or snapshot tests before merging.
 **Usage:** "We use Terratest to spin up real resources and assert the expected endpoints are reachable."
-**Related:** test framework Terratest integration CI
+**Related:** Terratest, integration testing, CI
 
 ### Terraform Enterprise
-**Meaning:** The commercial version of Terraform Cloud with additional features Sentinel advanced notifications and audit logs.
-**Usage:** "Terraform Enterprise gives us single sign-on Sentinel policies and private module registry."
-**Related:** Terraform Cloud enterprise features
+**Meaning:** The self-hosted distribution of Terraform for teams that need to manage their own infrastructure for shared runs and state.
+**Usage:** "We host Terraform Enterprise inside our network so runs can reach private services."
+**Related:** HCP Terraform, remote execution, private registry
 
 ### Pulumi SDK
 **Meaning:** The software development kit for writing Pulumi programs in the chosen language. It handles state management resource updates and deployment.
 **Usage:** "The TypeScript SDK lets us use native language features like loops and conditionals in infra code."
-**Related:** program state resource update deployment
+**Related:** Pulumi program, resource, deployment
 
-### Terraform Providers Compatibility Matrix
-**Meaning:** A documented set of provider version requirements that work together with the Terraform CLI version and backend features.
-**Usage:** "The compatibility matrix tells us we can use the AWS provider 4.40 with Terraform 1.1.0."
-**Related:** version constraints upgrade
+### Terraform provider version constraints
+**Meaning:** Rules in required_providers that specify which releases of a provider a configuration can use.
+**Usage:** "We set a version constraint to exclude the next major release until we finish testing."
+**Related:** Terraform provider, dependency lock file, terraform init
 
 ### Terraform Configuration Language HCL
 **Meaning:** The declarative syntax used to write Terraform configurations. HCL2 is the current version with support for functions and modules.
 **Usage:** "The configuration uses HCL2 interpolation to dynamically set the CIDR block."
-**Related:** syntax HCL2 HCL1 module
+**Related:** HCL, expression, module
 
 ### Pulumi Config
 **Meaning:** Key-value settings for a Pulumi stack that can be set via CLI flags environment variables or a config file. They are separate from the program code.
-**Usage:** "We set the database password via the Pulumi config so it is not checked into source."
-**Related:** stack secret environment variable config file
+**Usage:** "We used pulumi config set --secret to keep the database password encrypted in the stack configuration."
+**Related:** stack, secret, configuration file
 
 ### Terraform module registry
-**Meaning:** The public repository of community-maintained Terraform modules that can be consumed with module vpc { source = terraform-aws-modules/vpc/aws }.
+**Meaning:** A catalog of reusable modules that Terraform can download by source address and version.
 **Usage:** "We use the community VPC module so we do not reinvent the wheel for every project."
-**Related:** module source version community
+**Related:** module source, version, public registry
 
-### Terraform Graph DOT Output
-**Usage:** "We generate the DOT file and run dot -Tpng graph.png to produce a visual dependency diagram."
-**Related:** dependency visualization graph
+### Terraform graph DOT output
+**Meaning:** The text representation of dependencies emitted by terraform graph. Graphviz can turn this DOT data into a diagram.
+**Usage:** "We saved the graph as graph.dot and ran dot -Tpng graph.dot -o graph.png."
+**Related:** Graphviz, dependency graph, Terraform graph
 
-### Pulumi Async Up
-**Usage:** "Async up returns immediately and streams the operation log so the CLI does not block."
-**Related:** operation non-blocking streams
+### Pulumi Automation API
+**Meaning:** A library that lets an application run Pulumi operations such as previews and stack updates from code.
+**Usage:** "Our test service uses the Automation API to create a temporary stack for each test run."
+**Related:** Pulumi SDK, Pulumi stack, Pulumi preview
 
-### Terraform Expand
-**Usage:** "Terraform expand is a experimental feature that modules can use to iterate over complex structures."
-**Related:** module iteration experimental
+### Terraform for_each
+**Meaning:** A Terraform argument that creates a separate resource or module instance for each key in a map or member of a set of strings.
+**Usage:** "We used for_each to create one queue per region, keyed by region name."
+**Related:** Terraform module, resource instance, map, set
 
 ### IaC Linting
 **Meaning:** Static analysis of IaC configuration to catch bugs style issues and policy violations before they reach the pipeline.
 **Usage:** "We run tflint in the CI pipeline to detect unused variables and bad practice."
-**Related:** analysis CI pre-commit quality
+**Related:** static analysis, CI, pre-commit hook
 
 ### Pulumi Program
 **Meaning:** A script written in a general-purpose language that defines and deploys infrastructure. The program runs once to create or update the stack.
 **Usage:** "The Pulumi program reads the config and calls the SDK to create resources."
-**Related:** script deployment stack operation
+**Related:** Pulumi SDK, deployment, stack
 
-### Terraform Post-Action
-**Usage:** "The post-action hook runs after apply to notify the team chat of the changes made."
-**Related:** automation notification
+### HCP Terraform workspace notifications
+**Meaning:** A workspace setting that sends messages to configured destinations when selected run events occur.
+**Usage:** "Our team receives a notification when a production run fails."
+**Related:** webhook, HCP Terraform, run status
 
 ### IaC Version Control
 **Meaning:** Storing IaC configuration in a version control system so changes are tracked reviewed and reversible.
 **Usage:** "All Terraform configuration lives in the Git repository so pull requests review every change."
-**Related:** Git history review change reversible
+**Related:** Git, commit history, code review, rollback
 
-### Terraform Run Triggers
-**Usage:** "We set a run trigger so a webhook from the merge request starts a Terraform plan in the cloud."
-**Related:** CI VCS webhook run
+### HCP Terraform VCS workflow
+**Meaning:** A workflow that connects a workspace to a version control repository so relevant code changes can start runs.
+**Usage:** "Opening a pull request prompted a speculative plan for the connected workspace."
+**Related:** version control, speculative plan, Terraform workspace
 
-### Pulumi Stack Reference
-**Usage:** "We reference the output values from the core stack in the app stack using a stack reference."
-**Related:** cross-stack export value reference
+### Pulumi StackReference
+**Meaning:** A way for a Pulumi program to read outputs exported by another stack without managing its resources.
+**Usage:** "Our application reads the network stack’s subnet IDs through a StackReference."
+**Related:** Pulumi stack, stack output, dependency

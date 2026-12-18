@@ -1,7 +1,7 @@
 ### WPA2 (Wi-Fi Protected Access 2)
 **Meaning:** Wi-Fi security standard using AES-CCMP encryption and 802.1X authentication, replacing WPA and WEP.
 **Usage:** "The corporate WPA2-Enterprise network uses RADIUS for per-user credentials."
-**Related:** AES, 802.1X, CCMP, PSK, EAP
+**Related:** AES, 802.1X, CCMP, PSK
 
 ### WPA3 (Wi-Fi Protected Access 3)
 **Meaning:** Successor to WPA2 using SAE key exchange for stronger password protection and individualized data encryption.
@@ -36,27 +36,27 @@
 ### 4G Core Concepts
 **Meaning:** Long-Term Evolution (LTE) core network architecture using EPC ( Evolved Packet Core) with MME, S-GW, P-GW, and HSS for subscriber management.
 **Usage:** "The 4G core routes S1 and Sgi interfaces: the SGW forwards data, the PGW handles policy."
-**Related:** EPC, LTE, MME, S-GW, P-GW, HSS
+**Related:** EPC, LTE, MME, S-GW
 
 ### 5G Core Concepts
 **Meaning:** Next-generation network architecture (5GC/AMF, SMF, UPF, NRF) built on cloud-native principles and Service-Based Architecture.
 **Usage:** "The 5G core uses Network Slicing: each slice gets dedicated AMF and SMF instances."
-**Related:** Service-Based Architecture, AMF, SMF, UPF, NRF, network slicing
+**Related:** Service-Based Architecture, AMF, SMF, UPF
 
 ### Bluetooth / BLE
 **Meaning:** Short-range wireless technology for personal area networks, with BLE offering low-energy periodic advertising and connectionless data broadcasting.
 **Usage:** "BLE beacons transmit advertisement packets: phones pick up the UUID for proximity triggers."
-**Related:** Classic Bluetooth, Gatt, ATT, advertising, connection
+**Related:** Classic Bluetooth, Gatt, advertising, connection
 
 ### RF (Radio Frequency)
 **Meaning:** Oscillating electromagnetic frequency range from approximately 3 kHz to 300 GHz, used for wireless transmission.
 **Usage:** "The 2.4 GHz ISM band is crowded: consider 5 GHz or 6 GHz for less interference."
-**Related:** ISM band, EIRP, path loss, noise floor, SNR
+**Related:** ISM band, EIRP, path loss, noise floor
 
 ### ISM Band (Industrial, Scientific, and Medical Band)
 **Meaning:** Portion of the radio spectrum reserved for ISM use, including Wi-Fi, Bluetooth, and other ISM devices.
 **Usage:** "The 2.4 GHz and 5 GHz ISM bands are shared by Wi-Fi and Bluetooth: coexistence is essential."
-**Related:** Wi-Fi, Bluetooth, spectrum, unlicensed, shared
+**Related:** Wi-Fi, Bluetooth, spectrum, shared
 
 ### Channel Width
 **Meaning:** Bandwidth of the radio channel in MHz, determining data rate and interference susceptibility.
@@ -111,17 +111,17 @@
 ### Roaming
 **Meaning:** Seamless transition of a client device from one AP to another within the same ESS, maintaining connectivity.
 **Usage:** "The client roams from AP1 to AP2: the handoff is transparent to the user."
-**Related:** ESS, BSS, handoff, seamless, connectivity
+**Related:** ESS, BSS, handoff, seamless
 
 ### PMKID (Pairwise Master Key Identifier)
 **Meaning:** Identifier used in WPA3-SAE and WPA2-PSK handshakes to speed up the 4-way handshake.
 **Usage:** "The PMKID allows the 4-way handshake to skip the: expensive exponentiation step."
-**Related:** WPA3, WPA2, handshake, exponentiation, speed
+**Related:** WPA3, WPA2, handshake, exponentiation
 
 ### FT (Fast BSS Transition)
 **Meaning:** 802.11r feature enabling faster roaming by completing the handshake while still associated with the current AP.
 **Usage:** "FT reduces roaming latency: the handshake starts before the client leaves the AP."
-**Related:** 802.11r, roaming, latency, handoff, pre-authentication
+**Related:** 802.11r, roaming, latency, handoff
 
 ### 802.11w (PMF)
 **Meaning:** Protected Management Frames, securing management frames from spoofing and disassociation attacks.
@@ -141,17 +141,17 @@
 ### 802.11ac (Wi-Fi 5)
 **Meaning:** Wireless standard operating in the 5 GHz band, delivering throughput up to 6.936 Gbps with MU-MIMO.
 **Usage:** "802.11ac Wave 2 delivers MU-MIMO: multiple users receive data simultaneously."
-**Related:** 5 GHz, MU-MIMO, throughput, Wave 2, standard
+**Related:** 5 GHz, MU-MIMO, throughput, Wave 2
 
 ### 802.11ax (Wi-Fi 6)
 **Meaning:** Wireless standard operating in 2.4 GHz and 5 GHz bands, improving efficiency with OFDMA and Target Wake Time.
 **Usage:** "802.11ax in the office improves capacity: OFDMA serves multiple clients per AP."
-**Related:** 2.4/5 GHz, OFDMA, Target Wake Time, efficiency, Wi-Fi 6
+**Related:** OFDMA, Target Wake Time, efficiency, Wi-Fi 6
 
 ### 802.11be (Wi-Fi 7)
 **Meaning:** Upcoming wireless standard operating in 2.4, 5, and 6 GHz bands, delivering extreme throughput with Preamble Puncturing.
 **Usage:** "802.11be delivers multi-link operation: the device can transmit on multiple bands simultaneously."
-**Related:** 2.4/5/6 GHz, Preamble Puncturing, multi-link, Wi-Fi 7, throughput
+**Related:** Preamble Puncturing, multi-link, Wi-Fi 7, throughput
 
 ### OFDMA (Orthogonal Frequency-Division Multiple Access)
 **Meaning:** Resource unit allocation technique in Wi-Fi 6/7, allowing multiple clients to transmit simultaneously on the same channel.
@@ -176,7 +176,7 @@
 ### Preamble Puncturing
 **Meaning:** 802.11be technique removing corrupted portions of the Preamble, allowing transmission on partially occupied channels.
 **Usage:** "Preamble Puncturing enables operation on a channel with narrowband interference."
-**Related:** 802.11be, interference, channel, removal, transmission
+**Related:** 802.11be, interference, channel, transmission
 
 ### 802.11ay (60 GHz Wi-Fi)
 **Meaning:** Extremely high-throughput wireless standard operating at 60 GHz, with multi-gigabit rates.
@@ -201,7 +201,7 @@
 ### Spectral Mask
 **Meaning:** Regulatory limit on out-of-band emissions, ensuring the signal does not spill into adjacent channels.
 **Usage:** "The spectral mask limits the out-of-band emissions: the filter meets the mask."
-**Related:** Out-of-band, emissions, filter, mask, compliance
+**Related:** emissions, filter, mask, compliance
 
 ### DFS (Dynamic Frequency Selection)
 **Meaning:** Mechanism detecting radar signals on DFS channels, temporarily switching to avoid interference.

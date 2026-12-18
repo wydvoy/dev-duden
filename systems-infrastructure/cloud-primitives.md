@@ -283,7 +283,7 @@
 ### Reserved instances / savings plans
 **Meaning:** Commitments to a term or hourly spend in exchange for lower rates. A financial commitment, not a capacity reservation.
 **Usage:** "We bought compute savings plans for the steady baseline and kept burst on on-demand."
-**Related:** commitment, discount, coverage, utilisation, terms
+**Related:** commitment, discount, coverage, utilisation
 
 ### Capacity reservation
 **Meaning:** A guarantee that instances of a type can be launched in a zone, distinct from a pricing discount. Often confused with reserved instances.
@@ -302,7 +302,9 @@
 
 ### On-demand pricing
 **Meaning:** Pay-as-you-go capacity with no commitment, the most flexible and most expensive rate. The baseline other pricing models are compared against.
+**Usage:** "We chose on-demand pricing because the test servers only run for a few hours each month."
 **Related:** spot, reserved instances, savings plans, unit economics
+
 ### Cost allocation tags
 **Meaning:** Metadata labels on resources enabling cost reporting by team, product or environment. Untagged resources show up as unallocated spend.
 **Usage:** "Half the spend was unallocated because tags were optional in the provisioning templates."

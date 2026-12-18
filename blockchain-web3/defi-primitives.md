@@ -26,22 +26,22 @@
 ### Stablecoin
 **Meaning:** A cryptocurrency pegged to a stable asset (typically USD) via collateralization, algorithmic mechanisms, or reserve backing, providing price stability for trading, lending, and payments.
 **Usage:** "The USDC stablecoin maintains its $1 peg through reserve assets and audited attestations."
-**Related:** Peg, collateralization, redemption, depeg, fiat-backed
+**Related:** Peg, collateralization, redemption, depeg
 
 ### Oracle
 **Meaning:** A third-party service or on-chain mechanism that provides external data (prices, events, results) to smart contracts, enabling DeFi protocols to react to real-world information.
 **Usage:** "The price oracle reports ETH/USD at $1,850, influencing lending rates and trade execution."
-**Related:** Price feed, data feed, Chainlink, manipulator, validator
+**Related:** Price feed, data feed, manipulator, validator
 
 ### Yield Strategy
 **Meaning:** A compounding or rebalancing approach that automatically moves deposited assets across protocols (e.g., AMM LPs, lending markets) to maximize APY, often using vault contracts.
 **Usage:** "The yield farm strategy auto-compounds harvested rewards every 8 hours to boost APY."
-**Related:** APY, compounding, vault, strategy, reward
+**Related:** APY, compounding, vault, strategy
 
 ### Flash Loan
 **Meaning:** An uncollateralized loan that must be borrowed and repaid within a single transaction block, enabling capital-efficient strategies like arbitrage, liquidation, and self-repaying swaps.
 **Usage:** "The flash loan arbitrage bot borrowed 1 million DGE, swapped across exchanges, and repaid the loan plus fee, all in one block."
-**Related:** Uncollateralized, single transaction, interest, liquidation, arbitrage
+**Related:** Uncollateralized, single transaction, liquidation, arbitrage
 
 ### Constant Product (x*y=k)
 **Meaning:** The AMM pricing formula where the product of reserve quantities remains constant, determining swap prices and slippage based on trade size relative to pool depth.

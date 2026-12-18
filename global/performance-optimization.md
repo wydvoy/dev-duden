@@ -94,6 +94,7 @@ Terms for measuring, hunting and fixing cost. Every claim here should be backed 
 
 ### flame graph (flame chart)
 **Meaning:** A visualization where width represents cost in sampled stacks, letting you spot a wide plateau of self time or a deep chain of overheads. Shows shape, not just a ranked list.
+**Usage:** "The widest block in the CPU flame graph is our image decoder."
 **Related:** sampling profiler, self time, inclusive time
 
 ### self time (exclusive time)
@@ -123,6 +124,7 @@ Terms for measuring, hunting and fixing cost. Every claim here should be backed 
 
 ### heap profile (allocation profile)
 **Meaning:** A snapshot of live allocations and where they came from, the first place to look when memory grows. It separates remembered caches from real leaks.
+**Usage:** "The heap profile shows that thumbnails still occupy memory after the gallery closes."
 **Related:** live set, allocation rate, memory leak
 
 ### overhead (per-call overhead)
@@ -322,6 +324,7 @@ Terms for measuring, hunting and fixing cost. Every claim here should be backed 
 
 ### compute-bound (CPU-bound)
 **Meaning:** Limited by arithmetic and execution resources, not by memory or I/O. Adding parallelism or vectorizing helps only if the work really is compute-bound.
+**Usage:** "The video encoder is compute-bound, so a faster disk barely changed the export time."
 **Related:** memory bandwidth, I/O bound, saturation
 
 ### I/O bound

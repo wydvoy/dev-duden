@@ -135,7 +135,7 @@ Terms for SLO/SLI management, incident response and reliability engineering.
 ### reliability engineering (SRE)
 **Meaning:** The discipline of applying software engineering principles to reliability problems, including automation, toil reduction and SLO-driven risk-taking.
 **Usage:** "We've been investing in reliability engineering headcount and the error budget is more meaningful."
-**Related:** SRE, toil, automation, SLO, incident
+**Related:** toil, automation, SLO, incident
 
 ### SLO compliance
 **Meaning:** A service is SLO-compliant when its measured SLI stays within the SLO target over the evaluation window. Non-compliance triggers alerts or process review.

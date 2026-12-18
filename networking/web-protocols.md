@@ -6,12 +6,12 @@
 ### HTTP/2
 **Meaning:** Binary protocol multiplexing multiple request/response streams over a single connection, with header compression and server push.
 **Usage:** "The CDN automatically negotiates HTTP/2 when the client supports it."
-**Related:** HTTP/1.1, multiplexing, header compression, server push, streams
+**Related:** HTTP/1.1, multiplexing, header compression, server push
 
 ### HTTP/3
 **Meaning:** HTTP protocol running over QUIC instead of TCP, providing lossless transport and improved connection establishment.
 **Usage:** "Modern browsers default to HTTP/3: it avoids TCP head-of-line blocking."
-**Related:** HTTP/2, QUIC, UDP, multiplexing, 0-RTT
+**Related:** HTTP/2, QUIC, UDP, multiplexing
 
 ### Method: GET
 **Meaning:** Safe method that retrieves a representation of the resource at the specified URI without side effects.

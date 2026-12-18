@@ -56,7 +56,7 @@
 ### engine layering (layered architecture)
 **Meaning:** The practice of splitting the engine into horizontal layers (platform, core, systems, gameplay) where each layer may only depend on the ones below it.
 **Usage:** "Keep gameplay out of core; engine layering means the core never includes game headers."
-**Related:** platform, core, systems, gameplay, dependency graph
+**Related:** platform, core, systems, dependency graph
 
 ### platform abstraction layer (PAL)
 **Meaning:** A thin layer that hides OS-specific calls (threads, files, time, windows) behind one API so the engine core compiles on every target OS.

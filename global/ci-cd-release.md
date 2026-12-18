@@ -5,7 +5,7 @@ Terms for build pipelines, delivery patterns and release management.
 ### build pipeline (CI pipeline, continuous integration)
 **Meaning:** An automated sequence that compiles, tests and packages code on every change. A pipeline typically has stages: fetch, build, test, package and upload artifacts.
 **Usage:** "The pipeline failed at the unit-test stage; the commit was blocked."
-**Related:** CI, CD, stage, artifact, test matrix
+**Related:** CI, CD, stage, artifact
 
 ### continuous delivery (CD, continuous delivery)
 **Meaning:** The practice of keeping code in a deployable state at all times, with automated release to a staging or production-like environment on demand.
@@ -85,7 +85,7 @@ Terms for build pipelines, delivery patterns and release management.
 ### semantic versioning (semver)
 **Meaning:** A versioning scheme where MAJOR.increments breaking changes, MINOR adds backward-compatible features, and PATCH fixes bugs without changing the API. Widely adopted for public libraries.
 **Usage:** "We follow semver; the 3.0 release has breaking API changes."
-**Related:** version, major, minor, patch, changelog
+**Related:** version, major, minor, patch
 
 ### hotfix (bugfix release, emergency patch)
 **Meaning:** A targeted release that fixes a critical bug in production, built and deployed outside the normal release cycle. Must be low risk and well tested.

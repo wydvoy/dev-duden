@@ -30,7 +30,7 @@ Terms for understanding a binary without running it: disassembly, decompilation,
 ### decompiler
 **Meaning:** A tool that lifts machine code into readable pseudo-source, usually with inferred types and variable names.
 **Usage:** "The decompiler output was clean enough to copy the algorithm straight into a script."
-**Related:** decompilation, pseudocode, Hex-Rays, lifting, IR
+**Related:** decompilation, pseudocode, Hex-Rays, lifting
 
 ### cross-reference (xref)
 **Meaning:** A recorded link from one location in a binary to another: typically from a reference to the code or data it touches.
