@@ -1,0 +1,36 @@
+name: Suggest a term
+description: Propose a term that is missing from the dictionary.
+title: "Term: "
+labels: ["term suggestion"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: The term, with aliases or abbreviations if any.
+      placeholder: "idempotency (idempotent operation)"
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: Which folder it fits best, if you know.
+      placeholder: "global"
+  - type: textarea
+    id: meaning
+    attributes:
+      label: Meaning
+      description: What it means, in one or two sentences. A rough draft is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: Usage
+      description: How a developer would say it in a sentence (optional).
+  - type: input
+    id: related
+    attributes:
+      label: Related terms
+      placeholder: "retry, side effect"

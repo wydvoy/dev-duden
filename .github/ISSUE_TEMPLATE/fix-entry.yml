@@ -1,0 +1,24 @@
+name: Report a wrong entry
+description: Point out an entry that is wrong, outdated, unclear or duplicated.
+title: "Fix: "
+labels: ["entry fix"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: The entry's heading, and its file if you know it.
+      placeholder: "CAP theorem (global/architecture-design.md)"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: The corrected text, or a source that backs it up (optional).

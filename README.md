@@ -1,6 +1,6 @@
 # Dev Duden - developer vocabulary dictionary
 
-Dev Duden is a shareable vocabulary reference for developers. Each category folder holds themed Markdown files, and every entry uses the same format.
+Dev Duden is a shareable vocabulary reference for developers. Each category folder holds themed Markdown files, and every entry uses the same format. It powers [dict.dev](https://dict.dev).
 
 ## Entry format
 
@@ -9,13 +9,19 @@ Dev Duden is a shareable vocabulary reference for developers. Each category fold
 **Usage:** one short realistic sentence in quotes, the way an engineer says it.
 **Related:** two to four related terms.
 
-## Adding entries
+## Contributing
 
-Add an entry to the matching themed file in the right category folder, or create a new themed file for a new subtopic inside the right category.
-Keep the entry format exactly as shown above.
-Keep content generic: no personal paths, accounts, machines or project details.
-There are no per-category README files; this root README is the only index.
-Update the counts in this README whenever entries are added.
+Contributions are welcome. I'm happy to take pull requests that:
+
+- add missing terms or whole new themed files
+- fix wrong, outdated or unclear meanings and usage examples
+- improve related terms, aliases or abbreviations
+- fill gaps in a category you know well
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the entry format and the checklist, then fork the repo and open a pull request.
+Not sure where a term belongs, or don't want to write the entry yourself? [Open an issue](https://github.com/wydvoy/dev-duden/issues/new/choose) and suggest it.
+
+Every entry appears on [dict.dev](https://dict.dev), so a merged pull request shows up on the site within a few hours.
 
 ## Categories
 
