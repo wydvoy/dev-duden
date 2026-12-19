@@ -52,3 +52,7 @@ Every entry appears on [dict.dev](https://dict.dev), so a merged pull request sh
 | console-development/ | 567 | devkits, platform SDKs, console OS, certification, platform graphics, store packaging, platform services, hardware budgets |
 
 Total: 12,746 entries across 205 files in 23 categories.
+
+## License
+
+Dev Duden is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may reuse and adapt the entries, including commercially, as long as you credit Dev Duden and link to the license. See [LICENSE](LICENSE).

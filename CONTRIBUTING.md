@@ -59,4 +59,4 @@ Small focused pull requests are easiest to review. One topic per pull request is
 
 ## License of contributions
 
-By opening a pull request you agree that your contribution is published under the same terms as the rest of this repository.
+Dev Duden is licensed under [CC BY 4.0](LICENSE). By opening a pull request you agree that your contribution is published under that license.
