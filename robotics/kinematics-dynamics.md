@@ -6,41 +6,57 @@
 **Meaning:** Computing the end-effector pose from joint positions using the kinematic chain model.
 **Usage:** "Forward kinematics gives the gripper pose from the six joint angles."
 **Related:** Inverse Kinematics, Joint, Pose, Chain
+**Plain:** Working out where the robot's tool ends up, and which way it points, from the angle or position of every joint.
+**Simple:** Knowing how bent your shoulder, elbow and wrist are, you can say where your fingertip is.
 
 ### Inverse Kinematics
 **Meaning:** Computing joint angles that achieve a desired end-effector pose.
 **Usage:** "Inverse kinematics may have multiple solutions; we pick the one closest to current pose."
 **Related:** Forward Kinematics, Jacobian, Solution, Iteration
+**Plain:** Working out what joint angles a robot needs so its tool reaches a desired position and direction.
+**Simple:** To touch your nose, your brain figures out how far to bend your shoulder, elbow and wrist.
 
 ### Kinematic Chain
 **Meaning:** A sequence of links connected by joints forming a serial manipulator structure.
 **Usage:** "The 6-DOF arm is a single kinematic chain from base to tool."
 **Related:** Link, Joint, Serial, Manipulator
+**Plain:** A series of solid pieces connected one after another by joints, from a robot's base to its tool.
+**Simple:** Your arm: shoulder to upper arm, elbow to forearm, wrist to hand, each piece moving the next.
 
 ### End Effector
 **Meaning:** The tool or gripper at the tip of a manipulator chain.
 **Usage:** "The end effector pose is controlled relative to the base frame."
 **Related:** Tool, Gripper, TCP, Pose
+**Plain:** The tool or gripper at the tip of a robot arm that touches and works on things.
+**Simple:** The claw at the end of an arcade crane machine.
 
 ### TCP (Tool Center Point)
 **Meaning:** The reference point at the tip of the end effector where work is performed.
 **Usage:** "Calibrate the TCP offset so the tool point matches the physical tip."
 **Related:** End Effector, Tool, Calibration, Frame
+**Plain:** The exact point at the tip of a robot's tool where the work happens, used as the reference for its movements.
+**Simple:** With a pen, the ballpoint tip, not the whole pen, is where the writing happens.
 
 ### Joint Space
 **Meaning:** The space of all joint configurations, where each dimension is a joint angle or displacement.
 **Usage:** "Path planning in joint space avoids self-collision singularities."
 **Related:** Configuration Space, Joint, Cartesian Space
+**Plain:** A way to describe a robot's pose as a list of every joint's angle or slide position.
+**Simple:** Describing a dance pose by saying how bent each elbow and knee is.
 
 ### Cartesian Space
 **Meaning:** The space of end-effector poses (position and orientation in world coordinates).
 **Usage:** "Linear interpolation in Cartesian space yields a straight-line tool path."
 **Related:** Task Space, Pose, Workspace, Path
+**Plain:** A way to describe where the robot's tool is and which way it points, using ordinary room coordinates like left-right, forward-back and up-down.
+**Simple:** Telling a robot "put the cup 30 centimeters forward and 10 up" instead of naming each joint's angle.
 
 ### Task Space
 **Meaning:** The operational space defined by task variables, usually end-effector pose.
 **Usage:** "Velocity control in task space maps to joint velocities via the Jacobian pseudoinverse."
 **Related:** Cartesian Space, Jacobian, Operational
+**Plain:** A way to describe robot motion using the values the job cares about, usually where the tool is and how it is turned.
+**Simple:** For painting a wall, you only care where the brush tip goes, not how each joint bends.
 
 ## Degrees of Freedom and Mobility
 
@@ -48,21 +64,29 @@
 **Meaning:** The number of independent motions a system can make.
 **Usage:** "The arm has six degrees of freedom: three translation, three rotation."
 **Related:** DOF, Joint, Mobility, Configuration
+**Plain:** The number of separate ways a machine or object can move independently.
+**Simple:** A drawer slides only in and out: one way. A computer mouse slides left-right and forward-back: two.
 
 ### Redundancy
 **Meaning:** Having more DOFs than required for the task, allowing null-space motion.
 **Usage:** "Redundancy lets the elbow move without moving the hand."
 **Related:** DOF, Null Space, Jacobian, Optimization
+**Plain:** When a robot has more joints than a task needs, so it can reach the same tool position in several ways.
+**Simple:** Keep your hand flat on a table and you can still move your elbow around.
 
 ### Null Space
 **Meaning:** The set of joint motions that produce zero end-effector motion.
 **Usage:** "Use null-space motion to avoid joint limits while keeping the TCP fixed."
 **Related:** Jacobian, Redundancy, Secondary Objective
+**Plain:** All the joint motions that leave the robot's tool exactly where it is.
+**Simple:** Holding a door handle still, you can swing your elbow up and down without your hand moving.
 
 ### Mobility
 **Meaning:** The number of independent movements a mechanism allows, related to DOF.
 **Usage:** "The parallel platform has six mobility DOFs like a serial arm."
 **Related:** DOF, Grübler, Mechanism
+**Plain:** The number of independent movements a mechanism allows, closely related to its degrees of freedom.
+**Simple:** An office chair seat can spin around and move up or down: two separate movements, while its base stays put.
 
 ## Denavit-Hartenberg Parameters
 
@@ -70,31 +94,43 @@
 **Meaning:** Standard Denavit-Hartenberg parameters (a, alpha, d, theta) describing link transforms in a kinematic chain.
 **Usage:** "The DH table defines each link's geometry for forward kinematics."
 **Related:** Link Transform, Joint, Kinematic Chain
+**Plain:** A standard set of four numbers per link describing how each robot part is placed and turned relative to the previous one.
+**Simple:** Assembly instructions saying for each piece: how long, how twisted, how far offset and how rotated from the last.
 
 ### Link
 **Meaning:** A rigid body segment connecting two joints in a kinematic chain.
 **Usage:** "Link two connects the shoulder joint to the elbow joint."
 **Related:** Joint, Kinematic Chain, Rigid Body
+**Plain:** A solid, rigid piece of a robot arm connecting one joint to the next.
+**Simple:** Your forearm is the solid piece between your elbow and wrist.
 
 ### Joint Angle
 **Meaning:** The displacement of a revolute or prismatic joint, measured in radians or meters.
 **Usage:** "Joint angles are read from encoders and published as JointState."
 **Related:** Joint, Encoder, Position, State
+**Plain:** How far a joint has turned, or for a sliding joint how far it has moved.
+**Simple:** How far your elbow is bent right now as you hold your phone.
 
 ### Joint Limit
 **Meaning:** The minimum and maximum allowed displacement of a joint.
 **Usage:** "The planner respects joint limits so the shoulder never over-rotates."
 **Related:** Limit, Constraint, Range, Safety
+**Plain:** The smallest and largest position a joint is allowed to reach.
+**Simple:** Your knee bends backward only so far, and never bends forward at all.
 
 ### Joint Velocity
 **Meaning:** The rate of change of a joint's displacement over time.
 **Usage:** "Joint velocity limits protect the gearbox from overspeed."
 **Related:** Joint, Velocity, Limit, Dynamics
+**Plain:** How fast a joint's angle or position is changing.
+**Simple:** How quickly your elbow straightens when you throw a ball.
 
 ### Joint Torque
 **Meaning:** The torque applied at a joint to produce acceleration against inertia and gravity.
 **Usage:** "Gravity compensation feedforward supplies joint torque to hold pose."
 **Related:** Torque, Dynamics, Gravity, Control
+**Plain:** The twisting force a joint applies to speed up its motion or hold it against gravity.
+**Simple:** Holding a heavy bag with your arm straight out, your shoulder strains to keep it from dropping.
 
 ## Jacobians
 
@@ -102,31 +138,43 @@
 **Meaning:** A matrix mapping joint velocities to Cartesian velocities, or joint torques to Cartesian forces.
 **Usage:** "The Jacobian pseudoinverse converts desired TCP velocity to joint velocities."
 **Related:** Velocity, Kinematics, Pseudoinverse, Singularity
+**Plain:** A table of numbers that converts joint speeds into how fast the tool moves in space, and can also relate joint twisting forces to forces at the tool.
+**Simple:** A chart telling you: turn this joint a bit faster and the gripper moves this much left and up.
 
 ### Jacobian Transpose
 **Meaning:** The transpose mapping Cartesian forces to joint torques.
 **Usage:** "Force control uses the Jacobian transpose to map tool force to joint torques."
 **Related:** Jacobian, Force, Torque, Control
+**Plain:** A flipped version of the Jacobian table that converts a force wanted at the tool into the twisting forces each joint must apply.
+**Simple:** To push a door with your hand, you work out how hard your shoulder and elbow must each push.
 
 ### Jacobian Pseudoinverse
 **Meaning:** The generalized inverse that solves velocity kinematics for redundant or singular cases.
 **Usage:** "The damped pseudoinverse avoids large joint velocities near singularities."
 **Related:** Jacobian, Inverse, Damping, Solution
+**Plain:** A general inverse of the Jacobian that finds joint speeds for a wanted tool motion, even when the robot has extra joints or is at an awkward pose.
+**Simple:** You want your finger to move right; this picks a sensible mix of shoulder, elbow and wrist motion to do it.
 
 ### Manipulability
 **Meaning:** A measure of how easily the end effector can move in different directions, derived from the Jacobian.
 **Usage:** "Manipulability drops near singularities, making motion stiff in one direction."
 **Related:** Jacobian, Singularity, Dexterity, Conditioning
+**Plain:** A score, computed from the Jacobian, showing how easily the robot's tool can move in different directions from its current pose.
+**Simple:** With your arm fully stretched out, pushing farther away is hard, but sideways is easy.
 
 ### Singularity
 **Meaning:** A configuration where the Jacobian loses rank and the robot cannot move in some Cartesian directions.
 **Usage:** "The wrist singularity occurs when axes two and four align."
 **Related:** Jacobian, Rank, Manipulability, Degenerate
+**Plain:** A pose where the robot loses the ability to move its tool in some direction, because certain joints line up.
+**Simple:** Arm straight out: no matter how you bend joints, your hand can't move farther straight out.
 
 ### Condition Number
 **Meaning:** The ratio of largest to smallest singular values, indicating Jacobian conditioning.
 **Usage:** "A high condition number means small joint errors cause large Cartesian errors."
 **Related:** Jacobian, Singularity, Conditioning
+**Plain:** A ratio from the Jacobian showing how lopsided a pose is; a high value means small joint errors can cause big tool errors.
+**Simple:** A slightly shaky elbow barely moves your hand when bent, but stretched almost straight, tiny shakes swing it wildly.
 
 ## Dynamics
 
@@ -134,46 +182,64 @@
 **Meaning:** The study of forces and torques causing motion, relating joint accelerations to applied torques.
 **Usage:** "Inverse dynamics computes the torque needed for a desired trajectory."
 **Related:** Forward Dynamics, Inverse Dynamics, Torque, Inertia
+**Plain:** The study of how forces and twisting forces cause motion, linking the force on each joint to how fast it speeds up.
+**Simple:** Pushing an empty cart versus a full one: the same shove gets very different speed-ups.
 
 ### Forward Dynamics
 **Meaning:** Computing accelerations given applied joint torques and current state.
 **Usage:** "Forward dynamics in the simulator predicts motion from motor commands."
 **Related:** Dynamics, Acceleration, Torque, Simulation
+**Plain:** Calculating how a robot will speed up or slow down, given the twisting force on each joint and how it is moving now.
+**Simple:** In a game, you set how hard each leg kicks, and the engine shows how the character moves.
 
 ### Inverse Dynamics
 **Meaning:** Computing required joint torques for a desired motion trajectory.
 **Usage:** "Inverse dynamics feeds the torque controller with gravity and inertia compensation."
 **Related:** Dynamics, Torque, Trajectory, Feedforward
+**Plain:** Starting from a motion you want a robot arm to make, inverse dynamics works out how much twisting force each joint's motor must apply to produce exactly that motion.
+**Simple:** You want the arm to lift a cup smoothly, so you calculate how hard each shoulder and elbow motor must push.
 
 ### Inertia Matrix
 **Meaning:** The mass matrix M(q) relating joint accelerations to torques, varying with configuration.
 **Usage:** "The inertia matrix couples joints, so accelerating one joint affects others."
 **Related:** Mass Matrix, Dynamics, Coupling
+**Plain:** A table of numbers linking how hard each joint pushes to how quickly the joints speed up. The numbers change as the arm changes shape, and one joint's push can affect the others.
+**Simple:** Swinging your arm out straight feels heavier than swinging it folded, even though the arm weighs the same.
 
 ### Coriolis Forces
 **Meaning:** Velocity-dependent forces arising from rotating frames and joint motion coupling.
 **Usage:** "Coriolis terms become significant at high joint speeds."
 **Related:** Dynamics, Velocity, Coupling, Centrifugal
+**Plain:** Extra pushes that appear when parts of a robot spin or move at the same time. They grow with speed, so a fast-moving joint can tug sideways on the others.
+**Simple:** On a spinning playground carousel, you roll a ball straight across, and it curves away from where you aimed.
 
 ### Gravity Vector
 **Meaning:** The joint torques due to gravity acting on link masses.
 **Usage:** "Gravity compensation holds the arm steady without feedback error."
 **Related:** Dynamics, Torque, Feedforward, Compensation
+**Plain:** The twisting force gravity puts on each joint because of the weight of the arm parts it holds up. Knowing it lets motors push back just enough to hold the arm still.
+**Simple:** Hold a heavy book at arm's length: your shoulder works hard just to keep it from dropping.
 
 ### Friction
 **Meaning:** Resistive forces opposing motion at joints, including static and viscous components.
 **Usage:** "Friction compensation improves low-speed tracking accuracy."
 **Related:** Dynamics, Damping, Viscous, Coulomb
+**Plain:** Forces at a robot's joints that resist movement. They include a sticking force that must be overcome to start moving and a drag that grows as the joint moves faster.
+**Simple:** A rusty door hinge needs a firm shove to start, then keeps resisting as you swing it.
 
 ### Viscous Friction
 **Meaning:** Friction proportional to joint velocity.
 **Usage:** "Viscous friction coefficient is identified from velocity response tests."
 **Related:** Friction, Damping, Velocity
+**Plain:** A drag at a joint that grows in step with how fast the joint moves: twice the speed means twice the drag.
+**Simple:** Stirring honey slowly is easy, but stirring it fast takes much more effort.
 
 ### Coulomb Friction
 **Meaning:** Constant-magnitude friction opposing motion direction, independent of speed magnitude.
 **Usage:** "Coulomb friction causes stick-slip behavior at low velocities."
 **Related:** Friction, Stiction, Stick-Slip
+**Plain:** A resisting force of fixed size that always pushes against the direction of movement, no matter how fast the joint moves. At very low speeds it can make motion stick, then jump.
+**Simple:** Sliding a heavy box across the floor takes the same steady push whether you go slowly or quickly.
 
 ## Workspace and Limits
 
@@ -181,31 +247,43 @@
 **Meaning:** The set of reachable end-effector positions for a manipulator.
 **Usage:** "The workspace is a spherical shell limited by link lengths."
 **Related:** Reachable, Limit, Volume, Envelope
+**Plain:** All the positions a robot arm's tip (end effector, the gripper or tool at the end) can reach.
+**Simple:** Standing still, you sweep your hand everywhere it can touch around you; that whole bubble is your reach.
 
 ### Reachable Workspace
 **Meaning:** All poses the end effector can attain given joint limits.
 **Usage:** "Ensure the target is inside the reachable workspace before planning."
 **Related:** Workspace, Joint Limits, Pose
+**Plain:** Every position and facing direction the arm's tip can actually get to, once the limits on how far each joint can bend or turn are taken into account.
+**Simple:** Your elbow can't bend backward, so some spots behind your shoulder stay out of your hand's reach.
 
 ### Dexterous Workspace
 **Meaning:** The subset of workspace where the end effector can achieve any orientation.
 **Usage:** "Targets in the dexterous workspace allow full orientation control."
 **Related:** Workspace, Orientation, Reachable
+**Plain:** The smaller part of an arm's reach where its tip can not only arrive but also point in any direction it likes.
+**Simple:** Close to your chest you can turn a screwdriver any way; at full stretch you can only point it forward.
 
 ### Envelope
 **Meaning:** The boundary surface limiting the reachable volume.
 **Usage:** "The envelope collapses when a joint hits its limit."
 **Related:** Workspace, Limit, Boundary
+**Plain:** The outer boundary surface around everything a robot can reach. Anything beyond that surface is out of range.
+**Simple:** Painting a line on the floor around a crane marks the farthest spots its hook can ever touch.
 
 ### Self-Collision
 **Meaning:** Collision between links of the same robot.
 **Usage:** "The planner checks self-collision for every configuration along the path."
 **Related:** Collision, Planning, Link, Constraint
+**Plain:** When one part of a robot bumps into another part of the same robot, such as its arm hitting its own body.
+**Simple:** A toy robot swings its arm too far inward and whacks its own chest.
 
 ### Singularity Avoidance
 **Meaning:** Techniques to keep the manipulator away from singular configurations.
 **Usage:** "Null-space optimization provides singularity avoidance during Cartesian tracking."
 **Related:** Singularity, Jacobian, Manipulability
+**Plain:** Methods that keep a robot arm away from awkward poses (singularities, where some joint combinations lose the ability to move the tip in certain directions).
+**Simple:** You keep your elbow slightly bent while reaching, because a locked-straight arm can't push farther outward.
 
 ## Transform Representations
 
@@ -213,41 +291,57 @@
 **Meaning:** A 4x4 homogeneous matrix encoding rotation and translation between frames.
 **Usage:** "Multiply transformation matrices along the chain to get TCP pose."
 **Related:** Homogeneous, Rotation, Translation, Pose
+**Plain:** A 4x4 grid of numbers that stores both a turn and a shift between two viewpoints, so a position seen from one can be converted into the other.
+**Simple:** A map note says: from the front door, turn right and walk ten steps to reach the kitchen.
 
 ### Rotation Matrix
 **Meaning:** A 3x3 orthonormal matrix representing orientation.
 **Usage:** "Apply the rotation matrix to convert vectors between frames."
 **Related:** Orientation, Transform, Orthonormal
+**Plain:** A 3x3 grid of numbers that describes which way something is facing. Multiplying a direction by it turns that direction the same way.
+**Simple:** To turn a drawn arrow a quarter turn, a game multiplies its direction by a fixed grid of numbers, and the arrow points the new way.
 
 ### Quaternion
 **Meaning:** A four-component unit representation of 3D rotation, avoiding gimbal lock.
 **Usage:** "The pose publishes orientation as a quaternion (x, y, z, w)."
 **Related:** Orientation, Rotation, Euler, Gimbal Lock
+**Plain:** A set of four numbers that stores any 3D rotation. Unlike three-angle descriptions, it never hits the stuck position where two rotation axes line up and one turning direction is lost.
+**Simple:** A game camera spins freely in every direction without suddenly jamming when it looks straight up.
 
 ### Euler Angles
 **Meaning:** Three angles (roll, pitch, yaw) representing orientation relative to fixed axes.
 **Usage:** "Euler angles suffer gimbal lock at pitch of ninety degrees."
 **Related:** Orientation, Roll Pitch Yaw, Gimbal Lock
+**Plain:** Three angles, roll, pitch and yaw, that describe which way something faces relative to fixed axes. At certain angles two of them line up and one turning direction is lost (gimbal lock).
+**Simple:** A plane's nose tips up, its wings tilt, and it turns left; three numbers record its facing.
 
 ### Roll Pitch Yaw (RPY)
 **Meaning:** Intrinsic rotations about X, Y, Z axes respectively, an Euler angle convention.
 **Usage:** "Roll pitch yaw are intuitive for operators but singular at vertical pitch."
 **Related:** Euler Angles, Orientation, RPY
+**Plain:** A way to describe facing with three turns done in order: roll around the forward axis, then pitch, then yaw, each turn applied relative to the already-turned object.
+**Simple:** A drone tilts its wings, then tips its nose up, then swings left, each turn starting from its new pose.
 
 ### Axis-Angle
 **Meaning:** A rotation represented by a unit axis vector and angle of rotation about it.
 **Usage:** "Convert axis-angle to quaternion for interpolation in SLERP."
 **Related:** Rotation, Quaternion, SLERP
+**Plain:** A rotation described by one line to spin around and how far to spin around it.
+**Simple:** Push a pencil through an orange and twist it a quarter turn; the pencil is the line, the quarter is the amount.
 
 ### SLERP
 **Meaning:** Spherical linear interpolation between orientations along the shortest arc.
 **Usage:** "SLERP interpolates orientations smoothly without gimbal lock."
 **Related:** Interpolation, Quaternion, Rotation, Path
+**Plain:** A way to blend smoothly between two facing directions by turning along the shortest arc, at an even rate.
+**Simple:** A game camera swings from looking at a door to looking at a window in one smooth, steady turn.
 
 ### Homogeneous Coordinates
 **Meaning:** Extended coordinates using a fourth component to represent translations in matrix form.
 **Usage:** "Homogeneous coordinates unify rotation and translation into one matrix."
 **Related:** Transformation Matrix, 4x4, Affine
+**Plain:** Positions written with one extra fourth number, so that a shift and a turn can both be done in a single grid-of-numbers multiplication.
+**Simple:** A game stores each point with one hidden extra number, so a single calculation can both spin a sprite and slide it across the screen.
 
 ## Discrete Concepts
 
@@ -255,51 +349,71 @@
 **Meaning:** A chain of links in series from base to end effector.
 **Usage:** "A serial 6-DOF arm uses DH parameters for kinematics."
 **Related:** Parallel Manipulator, Chain, Link
+**Plain:** A robot arm made of parts linked one after another in a single chain, from the base to the tool at the end.
+**Simple:** A desk lamp with shoulder, elbow and wrist hinges, each part hanging from the one before.
 
 ### Parallel Manipulator
 **Meaning:** A mechanism with multiple kinematic chains connecting base to end effector.
 **Usage:** "The parallel platform offers high stiffness but limited workspace."
 **Related:** Serial Manipulator, Stewart Platform, Closed Loop
+**Plain:** A robot where several separate chains of links all connect the base to the same tool platform, sharing the work of holding and moving it.
+**Simple:** Three people each hold a rope tied to one tray and move it together by pulling their ropes.
 
 ### Stewart Platform
 **Meaning:** A parallel manipulator with six prismatic actuators connecting base and platform.
 **Usage:** "The Stewart platform simulates aircraft motion with six DOFs."
 **Related:** Parallel Manipulator, 6-DOF, Actuator
+**Plain:** A parallel robot where six legs that stretch and shrink in length connect a base to a moving platform, letting the platform tilt and shift in every direction.
+**Simple:** A flight-simulator seat rides on six stretchy legs that lengthen and shorten to tip and sway the rider.
 
 ### SCARA
 **Meaning:** Selective Compliance Assembly Robot Arm, a 4-DOF arm with vertical prismatic axis.
 **Usage:** "The SCARA robot excels at fast pick-and-place in planar motion."
 **Related:** Manipulator, DOF, Assembly, Cartesian
+**Plain:** SCARA (Selective Compliance Assembly Robot Arm) is a four-joint arm that swings sideways in a flat plane and has one joint that slides straight up and down.
+**Simple:** A robot swings its arm across a table like a door, then drops straight down to pick up a chip.
 
 ### Cartesian Robot
 **Meaning:** A robot with prismatic joints along orthogonal axes (gantry style).
 **Usage:** "The Cartesian robot moves the tool on linear rails in X, Y, Z."
 **Related:** Gantry, Prismatic, Linear, Workspace
+**Plain:** A robot whose joints slide in straight lines along three directions at right angles to each other, like a frame of rails holding the tool.
+**Simple:** A claw machine slides its claw left-right, forward-back, then straight down to grab a toy.
 
 ### Differential Drive Kinematics
 **Meaning:** Kinematic equations mapping wheel speeds to robot linear and angular velocity.
 **Usage:** "Differential drive kinematics integrate wheel encoder counts to odometry."
 **Related:** Mobile Robot, Wheel, Nonholonomic, Odometry
+**Plain:** Equations that turn the speeds of a robot's left and right wheels into how fast it moves forward and how fast it turns.
+**Simple:** A vacuum robot spins its left wheel faster than its right, so it curves gently to the right.
 
 ### Ackermann Steering
 **Meaning:** Car-like steering with angled front wheels for turning without slip.
 **Usage:** "Bicycle model approximates Ackermann steering for path tracking."
 **Related:** Bicycle Model, Mobile Robot, Steering
+**Plain:** Car-style steering where the front wheels tilt at slightly different angles so each follows its own curve and neither skids while turning.
+**Simple:** In a turn, a car's inner front wheel angles more sharply than the outer one, so both roll without scraping.
 
 ### Holonomic Drive
 **Meaning:** A drive allowing motion in any direction independent of orientation (e.g., mecanum wheels).
 **Usage:** "Holonomic drive decouples translation from heading."
 **Related:** Mecanum, Omnidirectional, Nonholonomic
+**Plain:** A drive system that can move a robot in any direction, including sideways, without first turning to face that way. Special wheels like mecanum wheels make this possible.
+**Simple:** A shopping-cart robot slides straight sideways into a parking spot while still facing forward.
 
 ### Nonholonomic Constraint
 **Meaning:** A motion constraint that cannot be integrated into a configuration constraint (e.g., rolling without slipping).
 **Usage:** "The unicycle nonholonomic constraint prevents sideways wheel slip."
 **Related:** Unicycle, Differential Drive, Constraint
+**Plain:** A rule limiting which directions a robot can move at each instant, without limiting where it can eventually end up. A rolling wheel, for example, cannot slide sideways.
+**Simple:** A car can't slide sideways into a parking space, but it still gets there by driving forward and back.
 
 ### Unicycle Model
 **Meaning:** A simplified kinematic model of a differential-drive robot with forward and angular velocity.
 **Usage:** "The unicycle model assumes no lateral slip for odometry integration."
 **Related:** Differential Drive, Kinematic Model, Pose
+**Plain:** A simplified description of a two-wheeled robot using only two numbers: how fast it drives forward and how fast it turns.
+**Simple:** A toy robot gets just two commands, go this fast and turn this fast, and nothing else.
 
 ## Calibration and Identification
 
@@ -307,31 +421,43 @@
 **Meaning:** Estimating DH or geometric parameters from measured end-effector poses.
 **Usage:** "Kinematic calibration reduces absolute positioning error from millimeters to tenths."
 **Related:** Calibration, DH Parameters, Identification
+**Plain:** Measuring where a robot's tool really ends up, then adjusting the robot's stored link lengths and angles so its own position estimates match reality.
+**Simple:** A robot taps a ruler mark, misses slightly, and corrects its stored arm length until taps land exactly.
 
 ### Dynamic Identification
 **Meaning:** Estimating inertial parameters (mass, inertia) from motion and torque data.
 **Usage:** "Dynamic identification provides the mass matrix for the controller."
 **Related:** Inertia, Mass, Identification, Torque
+**Plain:** Working out a robot's masses and how its weight is spread out by recording how it moves and how hard its motors push.
+**Simple:** You push a mystery box and watch how fast it speeds up to guess how heavy it is.
 
 ### Base Frame
 **Meaning:** The fixed world frame attached to the robot base.
 **Usage:** "All poses are expressed in the base frame for manipulation."
 **Related:** Coordinate Frame, World, Reference
+**Plain:** The fixed set of directions and starting point attached to the robot's base. Other positions are measured from it.
+**Simple:** Every spot on a chessboard is named from the same corner, no matter where the pieces move.
 
 ### Tool Frame
 **Meaning:** A frame attached to the end effector, often at the TCP.
 **Usage:** "The tool frame offset defines where the gripper fingers grasp."
 **Related:** TCP, End Effector, Frame
+**Plain:** A set of directions and starting point attached to the robot's tool, often at its working tip, so positions can be described from the tool's point of view.
+**Simple:** A flashlight's beam is described as straight ahead from its bulb, wherever your hand points it.
 
 ### Zero Position
 **Meaning:** The reference configuration where all joint values are zero.
 **Usage:** "Homing moves each joint to its zero position to establish encoder counts."
 **Related:** Home, Reference, Encoder, Calibration
+**Plain:** The reference pose of a robot where every joint's reading is zero. Other joint positions are counted from it.
+**Simple:** A combination lock's dial is set to zero before you start turning to the numbers.
 
 ### Homing
 **Meaning:** Moving joints to reference switches or index marks to establish absolute position.
 **Usage:** "Homing sequence runs at startup to zero all axes."
 **Related:** Zero Position, Encoder, Reference
+**Plain:** At startup, a robot moves each joint until it touches a switch or mark at a known spot, so it learns exactly where each joint is.
+**Simple:** A 3D printer slides its nozzle to the corner until it clicks a switch, then knows its exact position.
 
 ## Advanced Kinematics
 
@@ -339,23 +465,33 @@
 **Meaning:** Kinematic equations for mechanisms with loops, requiring constraint solving.
 **Usage:** "Closed-loop kinematics for the five-bar linkage solve via algebraic equations."
 **Related:** Parallel, Loop, Constraint, Solution
+**Plain:** Equations for machines whose links form a closed loop, where the parts must stay connected, so the positions have to be solved together rather than one by one.
+**Simple:** Bending a bike chain loop: moving one link forces every other link to shift so the loop stays closed.
 
 ### Velocity Kinematics
 **Meaning:** The relationship between joint velocities and Cartesian velocities via the Jacobian.
 **Usage:** "Velocity kinematics converts joint speed commands to TCP speed."
 **Related:** Jacobian, Velocity, Differential
+**Plain:** The link between how fast each joint turns and how fast, and in which direction, the arm's tip moves through space.
+**Simple:** Turning your shoulder faster makes your hand sweep through the air faster.
 
 ### Acceleration Kinematics
 **Meaning:** The relationship between joint accelerations and Cartesian accelerations including Jacobian derivative terms.
 **Usage:** "Acceleration kinematics account for centripetal terms in trajectory tracking."
 **Related:** Jacobian, Acceleration, Dynamics
+**Plain:** The link between how quickly each joint speeds up and how the arm's tip speeds up in space, including extra effects caused by the arm changing shape while moving.
+**Simple:** As a spinning arm stretches out, its hand speeds up even though the shoulder keeps turning at the same rate.
 
 ### Screw Theory
 **Meaning:** A mathematical framework using screws to model motion and forces.
 **Usage:** "Screw theory unifies rotation and translation for spatial kinematics."
 **Related:** Plücker, Jacobian, Spatial
+**Plain:** A mathematical approach that describes any movement or push as a turn around a line combined with a slide along that same line, like a screw.
+**Simple:** Twisting a bottle cap turns it and moves it up at the same time, along one line.
 
 ### Product of Exponentials
 **Meaning:** A kinematics formulation using exponentials of joint screws to compose transforms.
 **Usage:** "Product of Exponentials computes forward kinematics without DH frames."
 **Related:** Exponential, Screw, Transform, Formulation
+**Plain:** A way to work out where a robot arm's tip ends up by combining each joint's screw-like turn-and-slide motion, one after another, from base to tip.
+**Simple:** You apply a shoulder twist, then an elbow twist, then a wrist twist, and your hand lands exactly where expected.

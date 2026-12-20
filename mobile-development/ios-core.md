@@ -4,513 +4,719 @@
 **Meaning:** Apple's integrated development environment for building iOS, macOS, watchOS, and tvOS apps. Xcode manages projects, simulators, signing, and App Store submissions.
 **Usage:** "Archive the build in Xcode and validate it before uploading."
 **Related:** Project, Workspace, Simulator, Codesigning
+**Plain:** Xcode is a tool that helps developers create apps for Apple devices. It handles tasks like managing app projects, testing on simulated devices, and preparing apps for the App Store.
+**Simple:** Xcode is like a toolbox for making iPhone apps. It helps you test your app on a fake phone screen and send it to the App Store.
 
 ### Xcode Project (.xcodeproj)
 **Meaning:** The project file describing targets, sources, settings, and build phases. The .pbxproj inside it is a text plist edited by hand at your own risk.
 **Usage:** "The new files are in the folder but not yet in the Xcode project."
 **Related:** Target, Workspace, Build Settings, Scheme
+**Plain:** The file that describes an Apple app project: which code files belong to it, what it builds, its settings and its build steps. Editing its inner file by hand is risky.
+**Simple:** A developer drops new photos into the folder, but the app ignores them until they are added to the project's master list.
 
 ### Workspace (.xcworkspace, CocoaPods / SPM)
 **Meaning:** A container grouping multiple projects and dependencies, notably CocoaPods workspaces. Modern projects increasingly use Swift Package Manager embedded in the project.
 **Usage:** "Open the .xcworkspace, not the project, or Pods won't link."
 **Related:** CocoaPods, Swift Package Manager, Project, Dependencies
+**Plain:** A container that groups several Xcode projects and their outside code libraries so they build together. Many newer projects skip it and add libraries directly inside one project.
+**Simple:** A binder holds the app project plus three borrowed code packs. Open the binder, not the single project, or the borrowed parts are missing.
 
 ### Target
 **Meaning:** A single build product definition (app, extension, framework, or tests) with its own settings and sources. One project holds many targets.
 **Usage:** "Add the file to both the app target and the test target."
 **Related:** Scheme, Build Settings, Entitlements, Bundle
+**Plain:** One thing an Xcode project can build, such as the app, a widget, or a set of tests, each with its own settings and files. A single project often holds several.
+**Simple:** One project makes the main app and also its home-screen widget, like one kitchen baking both a cake and cookies.
 
 ### Scheme
 **Meaning:** A named run/test/archive configuration selecting target, arguments, and environment. Schemes define what builds and runs for a given workflow.
 **Usage:** "Use the Staging scheme with its environment variables for QA builds."
 **Related:** Target, Configuration, xcconfig, Arguments
+**Plain:** A named recipe in Xcode that picks what to build and how to run, test or package it, including settings passed in. Different schemes suit different jobs.
+**Simple:** Choosing "Testing" makes the app talk to a practice server; choosing "Real" makes the same app talk to the live one.
 
 ### Bundle (App Bundle)
 **Meaning:** A structured directory containing the executable, resources, Info.plist, and metadata. iOS treats the bundle as a single signable unit.
 **Usage:** "The image is in the bundle but missing from Copy Bundle Resources."
 **Related:** Bundle ID, Info.plist, Resources, Code Signing
+**Plain:** A folder with a fixed layout holding an app's program, images and description file. Apple's phones treat this whole folder as one item that gets signed and checked together.
+**Simple:** An app looks like one icon, but inside it's a tidy folder of the program, pictures and a label file, sealed together.
 
 ### Bundle ID
 **Meaning:** The unique reverse-DNS identifier for an app, such as com.example.app. Bundle IDs tie provisioning, App Store Connect records, and entitlements together.
 **Usage:** "Register the new Bundle ID before Xcode can sign the build."
 **Related:** App ID, Provisioning Profile, Entitlements, Team ID
+**Plain:** A unique name for an app written like a reversed web address, such as com.example.app. Apple uses it to link the app to its signing, store listing and special permissions.
+**Simple:** Two apps are both called "Notes", but one is com.alice.notes and the other com.bob.notes, so the store never mixes them up.
 
 ### Info.plist
 **Meaning:** The property list declaring app metadata, permissions usage descriptions, background modes, and versioning. Many App Store policies key off Info.plist entries.
 **Usage:** "Add the camera usage description to Info.plist or review rejects it."
 **Related:** Privacy Manifest, Entitlements, Usage Description, Capabilities
+**Plain:** A settings file inside every Apple app that lists its name, version, the reasons it asks for permissions, and what it may do in the background. Store reviews check many of these entries.
+**Simple:** An app wants the camera, so its settings file says "to scan receipts". That sentence appears in the popup asking you to allow it.
 
 ### Swift
 **Meaning:** Apple's primary programming language for iOS, with strong typing, optionals, protocols, and value types. Swift has largely replaced Objective-C for new code.
 **Usage:** "Write the new screen in SwiftUI and bridge the legacy module."
 **Related:** Objective-C, SwiftUI, Protocol, Optional
+**Plain:** Apple's main programming language for building iPhone apps. It is strict about what kind of value each piece of data holds and marks "no value" clearly, and it has mostly replaced the older Objective-C for new code.
+**Simple:** A developer starts a new weather screen using Swift, Apple's newer language, while the app's older screens stay in the older language.
 
 ### Objective-C (Obj-C)
 **Meaning:** Apple's older C-based object-oriented language underlying Cocoa frameworks. Much of UIKit and legacy code remains Objective-C.
 **Usage:** "The legacy analytics code is Objective-C; leave it bridged, don't rewrite."
 **Related:** Swift, Runtime, Bridging Header, NSObject
+**Plain:** Apple's older programming language, built on top of the C language. Much of Apple's own app-building code and many older apps are still written in it.
+**Simple:** An old banking app still runs code written years ago in Objective-C; new screens get added in Swift beside it.
 
 ### Bridging Header
 **Meaning:** The header exposing Objective-C and C code to Swift within the same module. Bridging headers import legacy APIs into Swift.
 **Usage:** "Declare the C function in the bridging header so Swift can call it."
 **Related:** Objective-C, Swift, Mixed-Language Target, Module Map
+**Plain:** A special file that lets Swift code use Objective-C or C code within the same app. It lists the older code that Swift should be able to see and call.
+**Simple:** A list on the fridge tells the new cook which of grandma's old recipes they can use. Swift reads that list.
 
 ### SwiftUI
 **Meaning:** Apple's declarative UI framework building interfaces from views describing state. SwiftUI uses observation and composition instead of imperative view-controller wiring.
 **Usage:** "Rebuild the settings list in SwiftUI with a simple state struct."
 **Related:** UIKit, View, State, Observable
+**Plain:** Apple's way of building app screens by describing what they should look like for the current data. When the data changes, the screen updates itself instead of being changed step by step.
+**Simple:** You write "show a heart, filled if liked". Tap like, and the heart fills in on its own.
 
 ### UIKit
 **Meaning:** Apple's imperative UI framework for iOS touch interfaces, built on UIViewController. UIKit still underpins most production apps and SwiftUI interop.
 **Usage:** "Host the SwiftUI view inside a UIKit controller for the navigation bar."
 **Related:** SwiftUI, UIViewController, Storyboard, Hosting Controller
+**Plain:** Apple's older toolkit for building iPhone screens, where code directly creates and changes each piece. Most apps still rely on it, and it can host SwiftUI screens inside.
+**Simple:** A developer adds a button, then writes code that moves it, colors it and changes its label when tapped, one instruction at a time.
 
 ### UIViewController (View Controller)
 **Meaning:** The UIKit object managing a screen's view hierarchy and lifecycle. View controllers coordinate child controllers, presentation, and state restoration.
 **Usage:** "Move the loading logic out of the view controller into the view model."
 **Related:** UIKit, Lifecycle, Child View Controller, Navigation Controller
+**Plain:** The UIKit object that runs one screen: it sets up what's shown, reacts as the screen appears or leaves, and manages screens nested inside it.
+**Simple:** In a mail app, the inbox screen has one manager that loads emails when it appears and stops when you leave.
 
 ### App Lifecycle (UIApplicationDelegate / SceneDelegate)
 **Meaning:** The sequence of states (not running, inactive, active, background, suspended) the system drives. SceneDelegate manages per-window scene lifecycles since iOS 13.
 **Usage:** "Save state in scenePhase background; the delegate callback is legacy now."
 **Related:** Scene, Foreground, Background Execution, State Restoration
+**Plain:** The series of states an iPhone app moves through, such as not running, active, in the background, or paused. The system moves the app between them and tells its code at each step.
+**Simple:** You switch from a game to a text message. The game gets told "you're in the background" and saves your progress.
 
 ### Scene (UIScene)
 **Meaning:** An instance of a user interface on screen, allowing multiple windows on iPad. Each scene has its own lifecycle and state restoration.
 **Usage:** "Restore each scene's state separately so iPad windows don't clobber each other."
 **Related:** App Lifecycle, SceneDelegate, State Restoration, Multi-Window
+**Plain:** One copy of an app's interface on screen. On an iPad, an app can have several side by side, each with its own state and memory of where you were.
+**Simple:** On an iPad, two Notes windows sit side by side, one showing a shopping list, the other a recipe.
 
 ### UIApplication
 **Meaning:** The central app object coordinating events, lifecycle, and shared services. UIApplication owns the main run loop and background task assertions.
 **Usage:** "Begin a background task on UIApplication before the upload finishes."
 **Related:** App Lifecycle, Delegate, Background Modes, RunLoop
+**Plain:** The single central object of an iPhone app that receives events, follows the app's state, and offers shared services such as asking for extra time to finish work in the background.
+**Simple:** You leave a photo app mid-upload. The app asks its central object for a little extra time so the upload can finish.
 
 ### RunLoop
 **Meaning:** The event loop per thread processing timers, sources, and observer callbacks. The main run loop drives UI events and rendering.
 **Usage:** "A retain cycle in the timer keeps the run loop firing after dismissal."
 **Related:** Main Thread, Timer, GCD, CFRunLoop
+**Plain:** A loop that runs on each thread and keeps checking for work: timers, incoming events and callbacks. The main loop handles taps and redraws the screen.
+**Simple:** A waiter keeps circling the room, checking each table for orders, refills or bills, over and over until closing.
 
 ### GCD (Grand Central Dispatch)
 **Meaning:** Apple's low-level concurrency API scheduling blocks on dispatch queues. Serial and concurrent queues replace manual threading.
 **Usage:** "Hop to the main queue with GCD after the image finishes decoding."
 **Related:** DispatchQueue, OperationQueue, Concurrency, Actor
+**Plain:** Apple's lower-level tool for running work at the same time. Code hands small blocks of work to queues, which run them one at a time or side by side, instead of managing threads by hand.
+**Simple:** A photo app hands "shrink this picture" to a back-room queue, then hands "show it" back to the front queue.
 
 ### Swift Concurrency (async/await, Actors)
 **Meaning:** Swift's structured concurrency model with async functions, Tasks, and actors. Actors isolate mutable state, replacing locks and serial queues.
 **Usage:** "Rewrite the callback chain as async/await with a Task per screen."
 **Related:** Actor, Task, MainActor, Sendable
+**Plain:** Swift's built-in way of writing code that waits without blocking, using async functions, tasks and actors. Actors guard changeable data so only one piece of work touches it at a time.
+**Simple:** A banking app waits for the balance to load while you keep scrolling, and two updates never scribble on the balance at once.
 
 ### MainActor
 **Meaning:** A global actor confining work to the main thread for UI updates. @MainActor types and functions guarantee main-thread execution.
 **Usage:** "Mark the view model @MainActor so published state updates on the UI thread."
 **Related:** Swift Concurrency, Actor, UI Thread, @Published
+**Plain:** A marker in Swift that makes code run on the main thread, the one that updates the screen. Code marked this way is guaranteed to run there.
+**Simple:** Only the stage manager may move the scenery. Any helper with a change hands it to the stage manager first.
 
 ### ARC (Automatic Reference Counting)
 **Meaning:** Swift and Objective-C memory management counting strong references and releasing at zero. ARC inserts retain/release automatically; cycles leak memory.
 **Usage:** "The closure captures self strongly, so ARC never releases the controller."
 **Related:** Retain Cycle, Weak Reference, Deinit, Ownership
+**Plain:** Apple's automatic memory cleanup: it counts how many things hold on to each object and frees the object when the count reaches zero. Two objects holding each other are never freed.
+**Simple:** A shared photo file stays stored while anyone still has it open. When the last person closes it, the file is deleted automatically.
 
 ### Retain Cycle
 **Meaning:** A loop of strong references preventing ARC from freeing objects. Common cycles involve delegates, closures, and child controllers.
 **Usage:** "Break the retain cycle with a weak delegate and [weak self]."
 **Related:** ARC, Weak Reference, Closure Capture, Memory Leak
+**Plain:** A loop of objects that hold on to each other firmly, so the automatic cleanup never frees any of them. The memory stays used even after nobody needs them.
+**Simple:** Two friends each refuse to leave the party until the other leaves first, so neither ever goes home.
 
 ### Weak Reference
 **Meaning:** A reference not incrementing the retain count, becoming nil when the target dies. Weak references break cycles and model transient ownership.
 **Usage:** "Declare the delegate weak so the presenter doesn't own the screen."
 **Related:** ARC, Retain Cycle, Unowned Reference, Optional Binding
+**Plain:** A link to an object that does not keep it alive. When the object is freed, the link turns empty, which helps break loops of objects holding each other.
+**Simple:** You keep a friend's phone number but don't hold their hand. If they move away, the number simply stops working.
 
 ### Optional
 **Meaning:** Swift's type-level encoding of absence, forcing explicit unwrapping or chaining. Optionals replace nil-pointer ambiguity.
 **Usage:** "Chain the optionals instead of force-unwrapping the user object."
 **Related:** Nil-Coalescing, Optional Chaining, Force Unwrap, Implicitly Unwrapped Optional
+**Plain:** A Swift type that may hold a value or hold nothing. The code must check which before using it, instead of accidentally using a missing value.
+**Simple:** A mailbox might have a letter or might be empty. You open and look before reading anything.
 
 ### Protocol
 **Meaning:** A Swift contract defining required methods, properties, and associated types. Protocols enable polymorphism, test doubles, and dependency inversion.
 **Usage:** "Depend on the Analytics protocol so tests can use a fake."
 **Related:** Protocol-Oriented Programming, Existential, Dependency Injection, Mock
+**Plain:** A Swift agreement listing the functions and properties a type must provide. Any type that follows it can be used in its place, which makes swapping in test stand-ins easy.
+**Simple:** Any device with a standard plug works in the socket, whether it's a lamp or a fan. Code works the same way.
 
 ### Extension
 **Meaning:** Swift's mechanism adding methods and conformances to existing types without subclassing. Extensions organize code and add protocol conformance.
 **Usage:** "Put the Codable conformance in an extension at the bottom of the file."
 **Related:** Protocol, Retroactive Conformity, Convenience, Type Extension
+**Plain:** A Swift feature that adds new functions or abilities to an existing type without creating a new subtype. It's also used to group related code neatly.
+**Simple:** You can't rebuild your phone, but a snap-on case adds a stand and a card holder to it.
 
 ### Codable (Encodable / Decodable)
 **Meaning:** Swift protocols for converting types to and from external representations such as JSON. Codable synthesis handles most model mapping automatically.
 **Usage:** "Make the API model Codable and let JSONDecoder do the mapping."
 **Related:** JSONDecoder, Marshal, DTO, Serialization
+**Plain:** Swift's built-in rules for turning a type into a format like JSON and back again. For most data types, Swift writes this conversion automatically.
+**Simple:** A weather app receives text saying "temp: 21" and Swift fills in a Weather object with temperature 21, without extra code.
 
 ### Sandbox (iOS App Sandbox)
 **Meaning:** iOS isolation limiting each app to its container directory and entitled APIs. The sandbox plus code signing forms the core iOS security model.
 **Usage:** "The sandbox blocks writing outside the container, even with a path guess."
 **Related:** Container, Entitlements, Seatbelt, Code Signing
+**Plain:** An iPhone rule that keeps each app inside its own private folder and lets it use only the features it was granted. Together with signing, this is the core of iPhone security.
+**Simple:** A notes app tries to peek at your banking app's files and simply finds a locked wall.
 
 ### App Container
 **Meaning:** The per-app directory holding documents, caches, and preferences, randomized in path. Containers are wiped on uninstall and backed up selectively.
 **Usage:** "Find the simulator container path in the DerivedData logs."
 **Related:** Sandbox, Documents Directory, Temporary Directory, FileManager
+**Plain:** Each app's own private folder on the phone, holding its documents, temporary files and settings, at a hidden location. It is deleted when the app is removed and backed up only partly.
+**Simple:** You delete a drawing app, and every saved sketch inside it vanishes with it.
 
 ### FileManager
 **Meaning:** Foundation API for file operations in the app container and shared locations. FileManager resolves standard directories and handles coordination.
 **Usage:** "Resolve the documents directory through FileManager, never hard-code it."
 **Related:** App Container, Ubiquity, Coordinated Reading, URL
+**Plain:** Apple's standard tool for working with files: creating, moving, deleting and finding the app's standard folders. Code asks it for locations instead of typing paths by hand.
+**Simple:** An app asks, "where do I keep documents?" and gets the right folder, instead of guessing an address.
 
 ### Entitlements
 **Meaning:** Key-value permissions embedded in the signed binary granting special capabilities, such as push notifications or keychain access groups. The system enforces entitlements at launch. get-task-allow lets a debugger attach and must not be in a release build.
 **Usage:** "Add the push entitlement before the registration call can succeed."
 **Related:** Capabilities, Provisioning Profile, Code Signing, Sandbox
+**Plain:** Special permissions built into a signed app that unlock features like push notifications or shared password storage. The system checks them when the app starts; a debugging-only one must not ship in public builds.
+**Simple:** An app without the notification permission tries to send alerts, and the phone just never shows them.
 
 ### Provisioning Profile
 **Meaning:** A signed document binding a Bundle ID, team, devices or store channel, and entitled capabilities. Profiles expire and gate development, ad-hoc, and enterprise distribution.
 **Usage:** "The expired provisioning profile stopped the internal TestFlight build."
 **Related:** Code Signing, Certificate, App ID, Distribution
+**Plain:** A signed file from Apple linking an app's identity, a developer team, allowed devices or store, and permitted features. It expires, and controls who can install test or company builds.
+**Simple:** A tester's phone won't open the test app because the permission slip that listed it has expired.
 
 ### Code Signing
 **Meaning:** Cryptographically signing an app binary with a certificate chained to Apple's root. iOS refuses to run unsigned or incorrectly signed code.
 **Usage:** "Automatic signing fixed the team mismatch in the profile."
 **Related:** Provisioning Profile, Certificate, Entitlements, Signing Identity
+**Plain:** Attaching a digital seal to an app, traced back to Apple, that proves who made it and that it wasn't changed. iPhones refuse to run apps without a valid seal.
+**Simple:** An app's file is altered after release, the seal no longer matches, and the iPhone refuses to open it.
 
 ### Signing Identity / Certificate (Developer Certificate)
 **Meaning:** The private key and certificate pair proving a developer or team identity. Apple issues development, distribution, and installer certificates through the portal.
 **Usage:** "Renew the distribution certificate before it expires mid-release."
 **Related:** Code Signing, Provisioning, Team ID, Keychain (macOS)
+**Plain:** A pair of a secret key and a matching certificate that proves which developer or team built an app. Apple issues separate ones for testing, store release and installers.
+**Simple:** Like a wax seal ring kept in a drawer: only its owner can press it, and everyone can recognize the stamp.
 
 ### Team ID
 **Meaning:** The ten-character identifier for a developer account or organization. Team ID prefixes App IDs and keychain access groups.
 **Usage:** "The keychain access group must start with our Team ID."
 **Related:** Bundle ID, App ID Prefix, Provisioning, Keychain
+**Plain:** A ten-character code naming one Apple developer account or company. It's placed at the start of app identifiers and shared password storage groups.
+**Simple:** Every app from the same studio carries the same short code at the front, like a family surname.
 
 ### App ID (Explicit / Wildcard)
 **Meaning:** The registered identifier tying a Bundle ID pattern to capabilities in the developer portal. Wildcard IDs suit development; explicit IDs are required for most features.
 **Usage:** "Wildcard IDs can't use push, so register an explicit App ID."
 **Related:** Bundle ID, Entitlements, Capabilities, Provisioning Profile
+**Plain:** An identifier registered with Apple that ties an app name pattern to the features it may use. A wildcard one covers many apps for testing; most features need an exact one.
+**Simple:** A pass saying "any of Bob's apps" lets you test, but push alerts need a pass naming exactly one app.
 
 ### App Store Connect
 **Meaning:** Apple's web portal for managing apps, builds, pricing, metadata, analytics, and submissions. TestFlight and review live inside App Store Connect.
 **Usage:** "Upload the build from Xcode and pick it in App Store Connect."
 **Related:** TestFlight, App Review, Metadata, IPA
+**Plain:** Apple's website where developers manage their apps, builds, prices, store descriptions, statistics and submissions. Test releases and store review also run there.
+**Simple:** A developer uploads a new version, writes "Bug fixes", sets the price and presses Submit for Review on the website.
 
 ### IPA (iOS App Store Package)
 **Meaning:** The archive format for an installed iOS app bundle, essentially a zipped Payload directory. IPAs are decrypted only from jailbroken devices, not from the store.
 **Usage:** "The IPA from the device is encrypted; you can't just unzip the binary."
 **Related:** App Bundle, Archive, FairPlay, Decryption
+**Plain:** The file format for an iPhone app ready to install, which is basically a zipped folder holding the app. Copies taken from a phone are still locked by encryption.
+**Simple:** Rename the app file to end in .zip, open it, and you find the app folder tucked inside.
 
 ### Archive (Xcode Archive)
 **Meaning:** The packaged build product Xcode produces for distribution, containing the app and dSYMs. Archives feed Organizer validation and upload.
 **Usage:** "Archive for 'Any iOS Device' so the simulator slice isn't included."
 **Related:** IPA, dSYM, Organizer, Upload
+**Plain:** The packaged build Xcode makes when an app is ready to share, holding the app plus files for reading crash reports. It gets checked and uploaded from there.
+**Simple:** Like boxing up a finished cake with its recipe card taped inside, ready to deliver.
 
 ### dSYM (Debug Symbols)
 **Meaning:** The separate symbol file mapping addresses back to source lines for crash reports. dSYMs are uploaded to symbol servers and kept per build.
 **Usage:** "Upload the dSYM with the build or crash stacks stay unreadable."
 **Related:** Symbolication, Crash Report, Archive, Breakpad
+**Plain:** A separate file that translates memory addresses in a crash report back into readable code file names and lines. One is kept for each build.
+**Simple:** A crash report says "failed at 0x4F2A". With the matching file, it reads "failed in Checkout, line 42".
 
 ### Simulator
 **Meaning:** A Mac-hosted simulated iOS device running an x86/ARM build of the app. The Simulator differs from real devices in hardware APIs, performance, and sandboxing.
 **Usage:** "The Simulator can't reproduce the camera bug: test on hardware."
 **Related:** Device, DerivedData, Simulator Runtime, Architecture Slice
+**Plain:** A pretend iPhone that runs on a Mac so developers can try their app. It differs from a real phone in hardware features, speed and some security limits.
+**Simple:** A developer clicks Run and a fake iPhone appears in a Mac window, but its camera button shows nothing.
 
 ### Device (Physical Device)
 **Meaning:** Real iPhone or iPad hardware running the native ARM build. Many bugs (thermals, camera, push) only reproduce on devices.
 **Usage:** "Profile performance on a physical device; the Simulator lies."
 **Related:** Simulator, Instruments, Provisioning, UDID
+**Plain:** A real iPhone or iPad running the app. Many problems, like overheating, camera issues or notifications, only appear on real hardware.
+**Simple:** On the pretend phone the game runs smoothly; on a real iPhone in the sun, it gets hot and slows down.
 
 ### UDID (Unique Device Identifier)
 **Meaning:** The per-device hardware identifier used to register development devices in provisioning profiles. UDIDs gate development distribution to known hardware.
 **Usage:** "Register the QA phones' UDIDs so the dev profile includes them."
 **Related:** Provisioning Profile, Device Registration, Development Devices
+**Plain:** A unique code for each physical Apple device, used to register phones allowed to install test builds. Only listed devices can run those builds.
+**Simple:** Only the phones written on the guest list can open the test app. A new tester's phone gets added first.
 
 ### Instruments
 **Meaning:** Apple's performance profiling suite: Time Profiler, Allocations, Leaks, Energy Log. Instruments traces run on devices from Xcode.
 **Usage:** "Find the retain cycle with the Leaks instrument on a real device."
 **Related:** Time Profiler, Allocations, Signposts, os_signpost
+**Plain:** Apple's set of tools for measuring app performance, such as where time goes, how memory is used, memory leaks and battery drain. It records runs on a device from Xcode.
+**Simple:** A developer records a scroll through a photo feed and sees a graph showing which step made it stutter.
 
 ### Signposts (os_signpost)
 **Meaning:** Custom markers emitted into the Instruments timeline for measuring subsystems. Signposts reveal where time goes inside complex operations.
 **Usage:** "Add signposts around decoding and rendering to split the frame budget."
 **Related:** Instruments, os_log, Performance, Points of Interest
+**Plain:** Custom markers that code places on the performance timeline in Instruments. They show exactly how long each section of a complex task takes.
+**Simple:** Like pressing a stopwatch at the start and end of each relay leg, so you see which runner was slow.
 
 ### OSLog (os_log, Logger)
 **Meaning:** Apple's unified logging system with categories, privacy levels, and Console.app filtering. Logger replaces NSLog in modern code.
 **Usage:** "Log at .error with private interpolation so tokens never leak."
 **Related:** Console, Privacy Redaction, Signposts, NSLog
+**Plain:** Apple's shared logging system, where messages are tagged by category and privacy level and can be filtered in the Console app. Its Logger replaces the older way of printing messages.
+**Simple:** An app writes "login failed for [hidden]". The developer filters the log to see only login messages.
 
 ### Storyboard
 **Meaning:** A visual XML document laying out view controllers and segues graphically. Storyboards suit UIKit flows and are increasingly replaced by programmatic UI.
 **Usage:** "The segue identifier in the storyboard must match the performSegue call."
 **Related:** Segue, Nib/XIB, UIKit, Auto Layout
+**Plain:** A visual file where developers lay out app screens and the moves between them by dragging, instead of writing code. Many teams now build screens in code instead.
+**Simple:** A developer drags boxes onto a canvas for Login and Home, then draws an arrow from one to the other.
 
 ### Segue
 **Meaning:** A storyboard-defined transition between view controllers. Segues pass data in prepare(for:) before the destination loads.
 **Usage:** "Pass the model in prepare(for:) during the segue, not after."
 **Related:** Storyboard, Navigation Controller, Presentation, Unwind Segue
+**Plain:** A move from one screen to another, drawn in a storyboard. Just before the next screen appears, the code can hand it the data it needs.
+**Simple:** Tap a contact in a list, and the move to the details screen carries that contact's name and number along.
 
 ### Auto Layout
 **Meaning:** UIKit's constraint-based layout system positioning views by relations. Auto Layout powers adaptive interfaces across sizes and orientations.
 **Usage:** "The missing trailing constraint is why the button overlaps on SE."
 **Related:** Constraints, Safe Area, Size Classes, Stack View
+**Plain:** UIKit's system that positions screen pieces by rules relating them to each other, like "10 points from the right edge". The rules let screens adapt to different sizes and rotations.
+**Simple:** A rule says "button stays below the photo, centered". On a small or large phone, it lands in the right spot.
 
 ### Safe Area
 **Meaning:** The inset region avoiding notches, home indicators, and bars. Views lay out within safe area unless edges are intentionally extended.
 **Usage:** "Pin content to the safe area so the notch doesn't clip the header."
 **Related:** Auto Layout, AdditionalSafeAreaInsets, Window Insets, Notch
+**Plain:** The part of the screen not covered by the notch, the home bar or system bars. Content is placed inside it unless it is meant to stretch to the edges.
+**Simple:** A game's score sits just below the notch, so the camera cutout never hides it.
 
 ### Size Classes
 **Meaning:** Compact/regular classifications for width and height used to adapt layouts. Size classes drive iPhone-versus-iPad and split-view adaptations.
 **Usage:** "Use the regular width size class to show the two-pane layout."
 **Related:** Auto Layout, Traits, Adaptive Layout, Split View
+**Plain:** Labels describing whether the available width and height are compact or regular. Apps use them to choose layouts, such as one column on iPhone and two panes on iPad.
+**Simple:** A mail app shows just the inbox on a phone, but inbox and message side by side on an iPad.
 
 ### Trait Collection
 **Meaning:** The set of environmental traits (size class, appearance, display scale) available to a view. Traits update when the environment changes.
 **Usage:** "Respond to traitCollectionDidChange when dark mode toggles."
 **Related:** Size Classes, Dark Mode, Interface Style, Dynamic Type
+**Plain:** The bundle of current display details a screen piece can read, such as size labels, light or dark mode, and screen sharpness. It updates whenever those conditions change.
+**Simple:** You switch your phone to dark mode, and the app's white background turns black right away.
 
 ### Dynamic Type
 **Meaning:** Apple's system for scaling text with the user's preferred font size. Labels opting into Dynamic Type grow with accessibility settings.
 **Usage:** "Support Dynamic Type up to AX5 or accessibility review fails us."
 **Related:** Font Scaling, Accessibility, Content Size Category, ScaledMetrics
+**Plain:** Apple's system that resizes app text to match the font size a person chose in settings. Text that supports it grows or shrinks with that setting.
+**Simple:** Someone sets large text in settings, and the news app's headlines and articles all grow bigger.
 
 ### Navigation Controller
 **Meaning:** A container managing a stack of pushed view controllers with a navigation bar. It handles back navigation and large-title behavior.
 **Usage:** "Push the detail controller onto the navigation stack, don't present it modally."
 **Related:** View Controller, Presentation, Back Stack, Coordinator
+**Plain:** A container that keeps a stack of screens with a bar at the top. Opening a screen adds it on top, and the back button returns to the one below.
+**Simple:** Settings, then Wi-Fi, then your home network: each tap stacks a page, and Back peels them off.
 
 ### Tab Bar Controller
 **Meaning:** A container switching between top-level sections via a bottom tab bar. Tab bar apps keep controllers alive once created.
 **Usage:** "Keep the tab controllers alive so badges and state persist."
 **Related:** Navigation Controller, Root Controller, Badging, Scene
+**Plain:** A container that switches between an app's main sections using a row of tabs at the bottom. Each section stays loaded once opened.
+**Simple:** In a music app, you tap Search, then Library, then Search again, and your search is still there.
 
 ### Coordinator Pattern
 **Meaning:** An architecture pattern extracting navigation and flow orchestration from view controllers into coordinator objects. Coordinators own child flows and dismissal.
 **Usage:** "The onboarding coordinator presents and dismisses the whole flow."
 **Related:** MVVM, Navigation, Flow Controller, Dependency Injection
+**Plain:** A design approach that moves the job of deciding which screen comes next out of the screens and into separate coordinator objects that run whole flows.
+**Simple:** A tour guide decides where the group walks next; the museum rooms just show their exhibits.
 
 ### MVVM (Model-View-ViewModel)
 **Meaning:** The dominant iOS architecture separating models, views/view controllers, and view-model state logic. SwiftUI apps fold view and controller into views.
 **Usage:** "Bind the view model outputs to the view and keep the controller thin."
 **Related:** Coordinator, Combine, Observable, Binding
+**Plain:** A common way to organize app code into data, screens, and a middle layer that prepares the data for the screen. In SwiftUI, the screen and its controller merge into one view.
+**Simple:** A cafe's kitchen cooks, the waiter arranges plates nicely, and the table just shows what arrives.
 
 ### Combine
 **Meaning:** Apple's reactive framework publishing values over time with cancellables and operators. Combine underpins @Published and many reactive pipelines.
 **Usage:** "Debounce the search publisher before hitting the network."
 **Related:** ReactiveCocoa, Publisher, Sink, @Published
+**Plain:** Apple's framework for handling values that arrive over time as streams. Code reacts to each new value, transforming and combining the streams along the way.
+**Simple:** As you type in a search box, the app waits until you pause, then searches using your latest words.
 
 ### Publisher / Subscriber Pipeline
 **Meaning:** Combine's producer-consumer model where publishers emit values subscribers process. Pipelines chain transforms, error handling, and scheduling.
 **Usage:** "Receive on the main scheduler at the end of the pipeline."
 **Related:** Combine, Operator, Scheduler, Cancellation
+**Plain:** Combine's model where producers send out values and subscribers receive and handle them. Steps in between can change values, catch errors and choose where work runs.
+**Simple:** A radio station broadcasts songs; listeners tune in. A filter between them skips the ads before you hear anything.
 
 ### App Extension
 **Meaning:** A separate executable bundled in the app providing system-visible features: widgets, share sheets, keyboards, notifications, VPN. Extensions run with restricted memory and process lifecycle.
 **Usage:** "The widget extension can't import the whole app target: share the model module."
 **Related:** WidgetKit, Share Extension, Notification Service Extension, NSExtension
+**Plain:** A separate small program bundled inside an app that adds features the system shows elsewhere, such as widgets, share options or keyboards. It runs with tighter memory and lifetime limits.
+**Simple:** A weather app adds a tiny forecast box to your home screen, even while the app itself is closed.
 
 ### Widget (WidgetKit)
 **Meaning:** A home-screen or lock-screen glanceable UI provided by a widget extension. Widgets render timelines and update on budgets, not continuously.
 **Usage:** "Refresh the widget timeline hourly; the system throttles aggressive updates."
 **Related:** App Extension, Timeline, Reload, Mini Widget
+**Plain:** A small glanceable display on the home or lock screen, provided by an app. It shows a planned series of snapshots and refreshes when the system allows, not constantly.
+**Simple:** Your home screen shows a calendar box with "Dentist, 3 PM", which changes when the next event comes up.
 
 ### Today Extension / Notification Center Widget
 **Meaning:** The legacy widget shown in Notification Center, superseded by WidgetKit. Today extensions appear in the old widgets list.
 **Usage:** "Migrate the Today widget to WidgetKit; it's deprecated for new apps."
 **Related:** WidgetKit, App Extension, Deprecated API
+**Plain:** The older kind of widget shown in the Notification Center's widget list, now replaced by WidgetKit widgets.
+**Simple:** Swiping to an old phone's widget page shows a stocks box that newer phones show on the home screen instead.
 
 ### Share Extension
 **Meaning:** An app extension appearing in the iOS share sheet to receive shared content. Share extensions process incoming items inside their own container.
 **Usage:** "Copy shared images into the shared app-group container for the main app."
 **Related:** App Extension, App Groups, NSExtensionItem, Activation Rule
+**Plain:** A small program inside an app that appears in the share menu and receives what you share, working in its own separate space.
+**Simple:** In the photo gallery, you tap Share and pick a notes app, which saves the picture into a new note.
 
 ### App Groups
 **Meaning:** Shared containers letting an app and its extensions share files and keychain items. App Groups require the entitlement on every member.
 **Usage:** "Write tokens to the app-group container so the widget can read them."
 **Related:** Entitlements, Shared Container, Keychain Access Group, Suite Defaults
+**Plain:** A shared folder that lets an app and its add-ons, like widgets, read the same files and saved passwords. Each member needs permission to join.
+**Simple:** A fitness app saves your step count in a shared drawer, so its home-screen widget can show it.
 
 ### Notification Service Extension (NSE)
 **Meaning:** An extension intercepting remote notifications before display to modify content or download attachments. NSEs run under tight time and memory limits.
 **Usage:** "Download the image attachment inside the notification service extension."
 **Related:** APNs, Push Notification, Mutable Content, App Extension
+**Plain:** A small add-on that catches incoming push notifications before they're shown, so it can change the text or download a picture. It has very little time and memory to work.
+**Simple:** A message alert arrives, and the add-on quickly fetches the sender's photo so it appears in the notice.
 
 ### Background Modes
 **Meaning:** Info.plist declarations allowing specific background execution: fetch, remote notification, audio, location, Bluetooth. iOS sharply limits each mode.
 **Usage:** "Declare remote-notification background mode or silent pushes never wake us."
 **Related:** Background Fetch, BGTaskScheduler, Silent Push, Wakeup
+**Plain:** Entries in an app's settings file that ask permission to keep running certain jobs in the background, like playing audio or tracking location. iOS strictly limits each one.
+**Simple:** A music app keeps playing after you lock the phone because it declared that it plays audio in the background.
 
 ### BGTaskScheduler (BackgroundTasks)
 **Meaning:** The framework scheduling background app refresh and processing tasks with earliest-begin dates. It replaced unreliable background fetch timers.
 **Usage:** "Submit a BGProcessingTask for the nightly sync instead of fetch."
 **Related:** Background Modes, Background Fetch, Task Request, Expiration Handler
+**Plain:** Apple's tool for asking the system to run background jobs, giving the earliest time they may start. The system picks the actual moment.
+**Simple:** A notes app asks, "sync sometime after midnight", and the phone runs it later while charging overnight.
 
 ### Push Notification (APNs)
 **Meaning:** Messages delivered through Apple Push Notification service to registered devices. APNs requires certificates/tokens, entitlements, and user authorization.
 **Usage:** "Register for APNs after authorization; the token changes per environment."
 **Related:** APNs Token, Entitlements, Notification Service Extension, Silent Push
+**Plain:** Messages that Apple's notification service delivers to registered devices. Sending them requires credentials, the right app permission, and the person's agreement to receive them.
+**Simple:** Your friend sends a message, and a banner pops up on your locked phone saying "New message from Sam".
 
 ### Silent Push (Background Remote Notification)
 **Meaning:** A push with content-available flag waking the app briefly to fetch data without alerting the user. iOS throttles silent pushes aggressively.
 **Usage:** "Silent pushes are best-effort: never rely on them for critical sync."
 **Related:** APNs, Background Modes, BGTaskScheduler, Throttling
+**Plain:** A push message that briefly wakes an app in the background to fetch new data, without showing anything to the person. iOS limits how often these get through.
+**Simple:** Overnight a news app gets a quiet nudge and downloads headlines, so they're ready when you open it.
 
 ### Deep Link / Universal Link
 **Meaning:** HTTPS links associated with an app via AASA (apple-app-site-association) files that open app content directly. Universal Links replace custom schemes for web traffic.
 **Usage:** "Host the AASA file so our product links open in-app, not Safari."
 **Related:** Entitlement, Associated Domains, Custom URL Scheme, Continuation
+**Plain:** A regular web link that, when tapped, opens the matching page inside an app instead of the browser. The website hosts a small file proving which app the link belongs to.
+**Simple:** You tap a shop link in a text message, and the shop's app opens straight to that jacket.
 
 ### Associated Domains (applinks)
 **Meaning:** The entitlement listing domains whose links the app claims, verified by the AASA file. Mismatched domains silently fall back to the browser.
 **Usage:** "Add the applinks domain entitlement or universal links won't trigger."
 **Related:** Universal Link, AASA, Entitlements, Verification
+**Plain:** A permission listing the websites whose links an app wants to open. Each site must confirm with a file; if they don't match, links quietly open in the browser instead.
+**Simple:** The app claims shop.com, but the site's file doesn't list the app, so links keep opening in the browser.
 
 ### Custom URL Scheme
 **Meaning:** A non-HTTP scheme, like myapp://, that opens an app from other apps and Safari. Custom schemes are claimable by any app and less secure than universal links.
 **Usage:** "Support the custom scheme for OAuth callbacks from the provider app."
 **Related:** Universal Link, URL Types, Info.plist, OpenURL
+**Plain:** A made-up link prefix, like myapp://, that opens a specific app from other apps or the browser. Any app can claim the same prefix, so it's less safe than web-based app links.
+**Simple:** Tapping "notesapp://new" in a browser opens the notes app on a blank note.
 
 ### URL Types
 **Meaning:** The Info.plist declaration registering custom schemes and roles an app handles. URL Types define which schemes the app claims.
 **Usage:** "Declare the OAuth callback scheme under URL Types in Info.plist."
 **Related:** Custom URL Scheme, Info.plist, LSApplicationQueriesSchemes
+**Plain:** The entry in an app's settings file that registers which made-up link prefixes the app handles.
+**Simple:** The app's settings list says "I answer links starting with mygame://", so those links open the game.
 
 ### LSApplicationQueriesSchemes
 **Meaning:** The Info.plist whitelist of schemes an app may query with canOpenURL. iOS returns false for unlisted schemes to protect privacy.
 **Usage:** "Whitelist the maps scheme or canOpenURL lies and says unavailable."
 **Related:** canOpenURL, Info.plist, Privacy, Scheme Probing
+**Plain:** A list in an app's settings file naming other apps' link prefixes it may check for. For any prefix not listed, iOS always answers "not available" to protect privacy.
+**Simple:** An app asks whether a maps app is installed. Without the name on its list, the phone just says no.
 
 ### UserDefaults
 **Meaning:** Apple's key-value plist store for small preferences, per container or app-group suite. UserDefaults is unencrypted and unsuitable for secrets.
 **Usage:** "Store the onboarding flag in UserDefaults; tokens go to the Keychain."
 **Related:** Keychain, App Groups Suite, Preferences, plist
+**Plain:** Apple's simple store for small settings, saved as key and value pairs. It is not encrypted, so it suits preferences but not passwords or secrets.
+**Simple:** A game remembers you turned the music off by saving "music: off" in a small settings note.
 
 ### Core Data
 **Meaning:** Apple's persistence framework modeling object graphs over SQLite or binary stores. NSPersistentContainer manages the stack.
 **Usage:** "Migrate the Core Data model version before opening the store."
 **Related:** SQLite, SwiftData, Migration, Managed Object Context
+**Plain:** Apple's framework for saving and loading groups of connected data objects, usually stored in a database file on the device.
+**Simple:** A to-do app saves lists and their tasks, linked together, and reloads them exactly the same after a restart.
 
 ### SwiftData
 **Meaning:** Apple's newer declarative persistence framework integrated with SwiftUI. SwiftData models are plain Swift classes with @Model.
 **Usage:** "Replace hand-written Core Data boilerplate with SwiftData models."
 **Related:** Core Data, ModelContainer, @Query, @Model
+**Plain:** Apple's newer way to save app data, built to work with SwiftUI. Data types are ordinary Swift classes marked with @Model.
+**Simple:** A developer marks a Recipe type as savable, and the cooking app keeps recipes after the phone restarts.
 
 ### Codable Storage / File Storage
 **Meaning:** Persisting small Codable models as JSON/plist files in the container. Simple file storage suits caches and drafts without a database.
 **Usage:** "Cache the draft Codable struct as JSON in the documents directory."
 **Related:** Codable, FileManager, Container, Atomic Write
+**Plain:** Saving small pieces of app data as simple files, like JSON, in the app's own folder. It works well for drafts and caches that don't need a database.
+**Simple:** A writing app saves your unfinished post as a small file, so it's still there tomorrow.
 
 ### Keychain Services (iOS)
 **Meaning:** Apple's secure credential store for passwords, keys, and tokens, protected by device encryption. See ios-security for access control details.
 **Usage:** "Store the refresh token in the Keychain with first-unlock accessibility."
 **Related:** Keychain, Access Control, SecItem, Entitlements
+**Plain:** Apple's secure storage for passwords, keys and login tokens, protected by the device's encryption.
+**Simple:** An email app keeps your password in the phone's locked vault instead of a plain notes file.
 
 ### Secure Enclave
 **Meaning:** A dedicated coprocessor isolated from the main CPU storing keys and performing biometric matching. The Secure Enclave never exposes raw keys to iOS.
 **Usage:** "Generate the signing key inside the Secure Enclave so apps can't extract it."
 **Related:** TEE, Biometrics, Key Generation, DeviceUnlocked
+**Plain:** A separate chip kept apart from the main processor that stores secret keys and checks fingerprints or faces. It never hands out the raw keys.
+**Simple:** A safe-deposit box that signs letters for you but never lets anyone, even the bank, take the stamp out.
 
 ### Biometrics (Face ID / Touch ID)
 **Meaning:** Apple's biometric authentication using Face ID or Touch ID hardware verification in the Secure Enclave. Apps gate secrets behind LAContext evaluation.
 **Usage:** "Require Face ID before releasing the Keychain item to the UI."
 **Related:** LocalAuthentication, LAContext, Secure Enclave, Device Owner Authentication
+**Plain:** Apple's way of confirming identity with a face scan or fingerprint, checked inside the Secure Enclave. Apps can lock secrets until this check succeeds.
+**Simple:** A banking app shows your balance only after your phone recognizes your face.
 
 ### LocalAuthentication (LAContext)
 **Meaning:** The framework evaluating device-owner authentication (biometrics or passcode) for an app. LAContext policies bind secrets to user presence.
 **Usage:** "Evaluate the biometrics policy with fallback to passcode for unlock."
 **Related:** Biometrics, LAContext, Device Owner Auth, Error Codes
+**Plain:** Apple's framework that asks the phone to confirm the owner is present, using a face, fingerprint or passcode, before an app unlocks something.
+**Simple:** A diary app asks for your fingerprint; if that fails, you can type your phone passcode instead.
 
 ### entitlements.plist / Capabilities
 **Meaning:** The file listing an app's entitlements and capabilities toggled in Xcode's Signing & Capabilities editor. Xcode regenerates entitlements from capabilities.
 **Usage:** "Enable Push Notifications capability and Xcode updates the entitlements."
 **Related:** Entitlements, Provisioning Profile, Signing & Capabilities
+**Plain:** The file listing an app's special permissions, which Xcode updates when developers turn features on or off in its settings screen.
+**Simple:** A developer flips the "Push Notifications" switch in Xcode, and the permission list gains a matching line.
 
 ### Privacy Manifest (Required Reason APIs)
 **Meaning:** A manifest declaring why an app uses certain APIs (such as UserDefaults timestamps) and which tracking domains it contacts. Apple requires privacy manifests since 2024.
 **Usage:** "Add the required-reason API declaration to the privacy manifest."
 **Related:** Info.plist, Privacy Nutrition Label, Tracking Domains, Reason Codes
+**Plain:** A file inside an app explaining why it uses certain sensitive Apple features and which tracking web addresses it contacts. Apple requires it.
+**Simple:** An app reads when a file was last changed, so its privacy file states the reason: "to show save time".
 
 ### Privacy Nutrition Label
 **Meaning:** The App Store Connect data-collection summary shown on the product page. Labels must match the app's actual data practices. They also show which data is linked to the user's identity.
 **Usage:** "Declare every SDK-collected identifier in the privacy nutrition label."
 **Related:** Privacy Manifest, App Tracking Transparency, Data Collection, App Store Connect
+**Plain:** The summary on an app's store page of what data it collects, including which data is tied to your identity. It must match what the app really does.
+**Simple:** Before downloading a game, you see its store page listing "Location" and "Contact info" under data collected.
 
 ### App Tracking Transparency (ATT)
 **Meaning:** Apple's prompt asking users before tracking across other companies' apps and websites. ATT replaced silent IDFA access.
 **Usage:** "Request ATT authorization before initializing the ads SDK."
 **Related:** IDFA, Tracking Authorization, Privacy, Consent Prompt
+**Plain:** Apple's popup that asks a person's permission before an app tracks them across other companies' apps and websites. Before it, apps could read the ad ID without asking.
+**Simple:** A game opens and asks "Allow this app to track your activity?" You tap Ask App Not to Track.
 
 ### IDFA (Identifier for Advertisers)
 **Meaning:** Apple's advertising identifier, zeroed unless the user grants tracking permission. IDFA access is gated by ATT.
 **Usage:** "Without ATT consent the IDFA is all zeros: design attribution accordingly."
 **Related:** ATT, Advertising Identifier, SKAdNetwork, Attribution
+**Plain:** Apple's advertising identifier for a device, which reads as all zeros unless the person allows tracking.
+**Simple:** You tap "Don't track", and every app asking for your ad number just gets a row of zeros.
 
 ### SKAdNetwork
 **Meaning:** Apple's privacy-preserving ad attribution framework reporting campaign conversions without device identifiers. SKAdNetwork handles post-install attribution.
 **Usage:** "Configure SKAdNetwork conversion values for install attribution."
 **Related:** IDFA, Attribution, AdCampain, Privacy
+**Plain:** Apple's system for telling advertisers that an ad led to an app install, without revealing which device or person it was.
+**Simple:** A game maker learns which installs came from their puzzle ad, but not who installed it.
 
 ### Simulator Runtime
 **Meaning:** The downloaded iOS version image the Simulator boots. Multiple runtimes can be installed per Xcode version.
 **Usage:** "Download the iOS 17 simulator runtime before testing on 17."
 **Related:** Simulator, Xcode Components, Downloads
+**Plain:** A downloadable iOS version that the Simulator runs. Several versions can be installed side by side.
+**Simple:** A developer downloads an older iPhone system version so the pretend phone can test how the app behaved there.
 
 ### DerivedData
 **Meaning:** Xcode's build-products and intermediates folder for a project. DerivedData caches build artifacts and can balloon to gigabytes.
 **Usage:** "Delete DerivedData when objects go stale and builds get weird."
 **Related:** Build Products, Index Store, Xcode, Clean Build Folder
+**Plain:** Xcode's folder for build results and in-between files. It caches build pieces, can grow very large, and deleting it forces a fresh build.
+**Simple:** A build acts strangely, so the developer clears Xcode's scratch folder, and the next build starts clean and works.
 
 ### XCFramework
 **Meaning:** A distributable binary framework packaging slices for multiple platforms and architectures. XCFrameworks replaced fat frameworks for Apple distribution.
 **Usage:** "Vendor the SDK as an XCFramework so it works for device and simulator."
 **Related:** Framework, Fat Binary, Slice, Swift Package
+**Plain:** A packaged, ready-built code library that holds versions for different Apple devices and chip types in one bundle. It replaced older combined formats.
+**Simple:** One download of a map library works in the pretend phone on the Mac and on a real iPhone.
 
 ### Swift Package Manager (SPM)
 **Meaning:** Apple's build tool and dependency manager integrated with Xcode and the command line. SPM packages define targets and dependencies in Package.swift.
 **Usage:** "Add the dependency as a Swift package instead of a CocoaPod."
 **Related:** Package.swift, CocoaPods, Carthage, Target
+**Plain:** Apple's tool for building Swift code and fetching outside libraries, built into Xcode. Each package lists its parts and what it depends on in a file called Package.swift.
+**Simple:** A developer pastes a library's web address into Xcode, and it downloads and adds that library to the app.
 
 ### CocoaPods
 **Meaning:** The Ruby-based third-party dependency manager generating workspaces and Podfiles. CocoaPods predates SPM and still hosts many legacy libraries.
 **Usage:** "Run pod install after editing the Podfile to update the workspace."
 **Related:** Podfile, Workspace, SPM, Dependency Management
+**Plain:** An older tool, written in Ruby, that downloads outside libraries for Apple apps listed in a file called a Podfile and builds a workspace around them.
+**Simple:** A developer adds a chart library's name to a shopping list file, runs one command, and the library appears in the project.
 
 ### Carthage
 **Meaning:** A decentralized dependency framework building binary frameworks from GitHub repos. Carthage predates SPM and is now rarely chosen for new projects.
 **Usage:** "Carthage still builds that legacy SDK that hasn't migrated to SPM."
 **Related:** SPM, CocoaPods, Binary Framework, Cartfile
+**Plain:** An older tool that fetches outside libraries from online code collections and builds them into ready-made packages, without changing the project itself. It's rarely chosen for new projects.
+**Simple:** A developer lists three libraries; the tool builds each into a ready box, and the developer drags the boxes into the app.
 
 ### Fastlane (xcodebuild / gym / match)
 **Meaning:** The Ruby automation toolkit for building, signing, and delivering iOS apps. Match syncs signing assets in a git repo; gym builds archives.
 **Usage:** "Run fastlane beta to bump, archive, sign, and upload to TestFlight."
 **Related:** CI, Code Signing, Match, Deliver
+**Plain:** A toolkit that automates the steps of releasing an iPhone app: building it, signing it, and sending it to the store. One part keeps signing files shared in a repository; another builds the app package.
+**Simple:** One button press makes a fresh copy of your app, stamps it with your seal, and mails it to testers.
 
 ### xcodebuild
 **Meaning:** The command-line driver for building schemes without the Xcode GUI. CI systems invoke xcodebuild for archives and tests.
 **Usage:** "xcodebuild archive in CI with explicit destination and configuration."
 **Related:** Fastlane, CI, Scheme, Archive
+**Plain:** A command-line tool that builds and tests Xcode projects without opening the Xcode window. Automated build servers run it to produce release packages and run tests.
+**Simple:** Instead of clicking Build in the app, you type one line and the same app gets built on its own.
 
 ### Test (XCTest / Unit & UI Tests)
 **Meaning:** Apple's test frameworks: XCTest for unit and UI tests, with performance measures. UI tests drive the app through accessibility elements.
 **Usage:** "Cover the view model with unit tests; keep UI tests to critical flows."
 **Related:** XCTestCase, UI Test, Test Plan, Snapshot Test
+**Plain:** Apple's testing tools for checking code. Unit tests check small pieces directly, and UI tests tap through the running app using the labels screen readers use.
+**Simple:** A robot finger taps Log In, types a name, and checks that the welcome screen appears, every time you change the app.
 
 ### Snapshot Testing
 **Meaning:** Tests comparing rendered views against stored reference images. Snapshot tests catch visual regressions across sizes and modes.
 **Usage:** "Update the snapshot baselines after the dark-mode padding change."
 **Related:** Preview, Trait Collection, Visual Regression, Reference Image
+**Plain:** A test that draws a screen and compares the picture with a saved reference image. If anything looks different, the test fails, catching unwanted visual changes.
+**Simple:** You save a photo of the sign-up screen. Tomorrow a button shifts two pixels, and the side-by-side comparison flags it.
 
 ### Previews (SwiftUI Previews)
 **Meaning:** Canvas renderings of SwiftUI views inside Xcode without running the app. Previews support multiple traits and devices side by side.
 **Usage:** "Add previews for light, dark, and AX5 sizes to the component."
 **Related:** SwiftUI, Canvas, Trait Collection, Dynamic Type
+**Plain:** Live drawings of SwiftUI screens shown inside Xcode without launching the app. Several versions, such as dark mode or different phone sizes, can appear side by side.
+**Simple:** While you change a button's color, a small picture beside your code shows the new look instantly, in light and dark.
 
 ### Instruments Signpost / MetricKit
 **Meaning:** MetricKit delivers aggregated performance and crash diagnostics from devices to the developer. MetricKit complements on-device Instruments traces.
 **Usage:** "Enable MetricKit payloads to catch hang diagnostics in the field."
 **Related:** Instruments, MXHangDiagnostic, Diagnostics, Field Data
+**Plain:** MetricKit collects performance and crash reports from users' devices, combines them, and delivers them to the developer. It adds real-world data to the detailed timing recordings developers make on their own devices.
+**Simple:** Each morning you get a summary: on players' phones, the shop screen froze a few times yesterday.
 
 ### Crash Reporting (MetricKit / Symbolication)
 **Meaning:** Turning memory addresses in crash logs into source lines using dSYMs. Symbolication makes production crashes actionable.
 **Usage:** "Symbolicate the report with the matching dSYM before triaging."
 **Related:** dSYM, MetricKit, Breakpad, Stack Trace
+**Plain:** Symbolication turns the raw memory addresses in a crash report into readable file names and line numbers, using matching debug files saved from the build. This shows developers where the crash happened.
+**Simple:** A crash note says only "spot 0x4f2a". A lookup list turns it into "Checkout screen, line 88".
 
 ### Memory Graph / Leaks
 **Meaning:** Xcode debugging views visualizing object graphs and leaked allocations. Memory graphs expose retain cycles directly.
 **Usage:** "Open the memory graph after dismissing the screen to see what's retained."
 **Related:** ARC, Retain Cycle, Leaks Instrument, Debugger
+**Plain:** Xcode views that draw a map of objects in memory and which ones hold on to each other. They reveal leftover objects, including pairs that keep each other alive forever.
+**Simple:** You close a photo screen, yet the map still shows it held by its own timer, which nobody can switch off.

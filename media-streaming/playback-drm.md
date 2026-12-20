@@ -4,284 +4,398 @@
 **Meaning:** Technologies combining encryption, licences and device rules to control who can play content and how.
 **Usage:** "DRM decides whether the 4K rung is even offered to this device."
 **Related:** Widevine, FairPlay, PlayReady, license server
+**Plain:** Digital rights management (DRM) combines scrambling, licences and device rules to control who can play a video and how.
+**Simple:** Your rented movie plays on your TV, but the app won't show it on an unapproved device or after the rental ends.
 
 ### license server (licence server)
 **Meaning:** The service issuing decryption keys and usage rules to authorised players after entitlement checks.
 **Usage:** "Playback died because the license server rejected the device certificate."
 **Related:** DRM, entitlement, key delivery
+**Plain:** A licence server hands out the keys that unscramble a video, plus usage rules, to players that pass a check on whether they are allowed.
+**Simple:** You press play, the app asks a gatekeeper for permission, and only after a yes does the movie start.
 
 ### entitlement (rights check)
 **Meaning:** Verifying a user or device is allowed to play a title, tier, or resolution before keys are issued.
 **Usage:** "Entitlement says free tier, so the license server only unlocks SD."
 **Related:** license server, subscription tier
+**Plain:** Entitlement is checking whether a user or device may play a certain title, plan tier or picture quality before unlock keys are handed out.
+**Simple:** A free-plan user can watch the show, but only in standard quality; the sharp version stays locked.
 
 ### content key
 **Meaning:** The symmetric key that actually scrambles media segments, delivered wrapped inside a licence.
 **Usage:** "Rotate the content key per title and the whole catalogue stays safe."
 **Related:** key rotation, CENC, encryption
+**Plain:** A secret code protects video pieces. The app gets this code inside a license to unscramble the pieces and show the video.
+**Simple:** A music app plays a song. It needs a hidden code from the store to unlock each part of the song.
 
 ### encryption key (track key)
 **Meaning:** A per-track key used with CENC to encrypt samples in packaged media.
 **Usage:** "Audio and video tracks each get their own encryption key."
 **Related:** content key, CENC
+**Plain:** A track key is the secret value used to scramble the audio or video samples of one track in a packaged video file.
+**Simple:** The video and the soundtrack are each locked in their own box, each with a different key.
 
 ### key ID (KID)
 **Meaning:** An identifier naming which content key decrypts a track, carried in packaging metadata.
 **Usage:** "The KID in the manifest tells the license server which key to send."
 **Related:** content key, PSSH
+**Plain:** A key ID is a label naming which unlock key opens a track. It travels with the video's details so the player knows which key to ask for.
+**Simple:** A locked box has a tag saying "key #7", so you ask the key keeper for exactly that one.
 
 ### PSSH box (protection system specific header)
 **Meaning:** MP4 metadata identifying the DRM system and the data needed to request a licence.
 **Usage:** "Players scan PSSH boxes to discover which DRM systems a package supports."
 **Related:** CENC, Widevine, FairPlay
+**Plain:** A PSSH box is a piece of info inside an MP4 video file naming which protection system is used and what's needed to request a licence.
+**Simple:** A note taped to a locked case says which locksmith to call and what to tell them to get the key.
 
 ### Widevine
 **Meaning:** Google's DRM system dominant on Android, Chrome and many TVs, with security levels L1-L3.
 **Usage:** "Widevine L1 is required before we unlock HD on Android TV."
 **Related:** DRM, L1/L3, PlayReady
+**Plain:** Widevine is Google's video protection system, widely used on Android, Chrome and many TVs. It has security levels L1 to L3.
+**Simple:** Your Android phone plays a paid movie only after quietly proving to the service it can keep the movie protected.
 
 ### Widevine L1 / L2 / L3
 **Meaning:** Widevine security levels: L1 hardware-backed, L3 software-only, with L2 in between, gating resolution.
 **Usage:** "L3 devices get SD only; that is the Widevine level doing its job."
 **Related:** Widevine, security level, resolution gating
+**Plain:** Widevine security levels: L1 protects content using the device's hardware, L3 uses only software, and L2 is in between. Higher levels can unlock sharper video.
+**Simple:** On one phone a show streams in crisp quality; on an older phone the same app only offers a blurrier version.
 
 ### FairPlay Streaming
 **Meaning:** Apple's DRM system for HLS playback on Apple platforms, using FPS certificates and key requests.
 **Usage:** "FairPlay needs an application certificate swapped at the key server."
 **Related:** DRM, HLS, FPS
+**Plain:** FairPlay Streaming is Apple's video protection system for streaming on Apple devices, using certificates and key requests.
+**Simple:** Your iPad plays a rented film only after checking in with the store's key service, behind the scenes.
 
 ### FPS (FairPlay Streaming, legacy name)
 **Meaning:** The older name for Apple's FairPlay DRM stack used in native and Safari players.
 **Usage:** "Legacy FPS apps still need the certificate renewal path tested."
 **Related:** FairPlay Streaming, certificate
+**Plain:** FPS is short for FairPlay Streaming, Apple's system for locking paid video so only approved apps and the Safari browser can unlock and play it.
+**Simple:** A rented film on an iPhone plays only after the app fetches its unlock key; copied elsewhere, the file won't play.
 
 ### PlayReady
 **Meaning:** Microsoft's DRM system used on Windows, Xbox and many smart TV platforms.
 **Usage:** "PlayReady covers the Windows boxes in the fleet."
 **Related:** DRM, Widevine, FairPlay
+**Plain:** PlayReady is Microsoft's video protection system, used on Windows, Xbox and many smart TVs.
+**Simple:** You rent a movie on your Xbox, and it plays there while copies elsewhere won't open.
 
 ### multi-DRM
 **Meaning:** Supporting several DRM systems so one catalogue plays on every platform family.
 **Usage:** "Multi-DRM is table stakes for a global consumer service."
 **Related:** CENC, Widevine, FairPlay, PlayReady
+**Plain:** Multi-DRM means supporting several video protection systems at once, so one library of videos plays on every kind of device.
+**Simple:** The same paid show plays on an iPhone, an Android tablet and a Windows laptop, each using its own lock.
 
 ### CENC (common encryption)
 **Meaning:** The ISO common scrambling scheme allowing one encrypted package to be licensed by multiple DRMs.
 **Usage:** "CENC plus multi-DRM means encrypt once, license anywhere."
 **Related:** multi-DRM packaging, content key
+**Plain:** Common encryption (CENC) is a standard way to scramble a video once so that several different protection systems can each unlock it.
+**Simple:** One lockbox that opens with keys from three different locksmiths, so you don't need three boxes.
 
 ### CBCS (cipher-based content protection scheme)
 **Meaning:** A newer CENC mode encrypting in blocks, required for FairPlay with modern codecs such as AV1.
 **Usage:** "AV1 FairPlay needs CBCS mode in the packager."
 **Related:** CENC, FairPlay, AV1
+**Plain:** CBCS is a mode of common encryption that scrambles the video in blocks. It's needed for Apple's FairPlay with newer video formats like AV1.
+**Simple:** A newer movie format plays on an iPhone only if it was locked using the particular style Apple's player understands.
 
 ### EME (Encrypted Media Extensions)
 **Meaning:** The W3C browser API letting web players load DRM modules, request licences and attach media keys.
 **Usage:** "EME is how a browser page becomes a secure player."
 **Related:** MSE, CDM, MediaKeySession
+**Plain:** Encrypted Media Extensions (EME) is a browser feature letting web video players load protection modules, request licences and attach unlock keys to videos.
+**Simple:** You watch a paid series in a browser tab, and the page quietly proves you're allowed before the episode starts.
 
 ### MSE (Media Source Extensions)
 **Meaning:** The browser API appending streaming segments to a media element, usually paired with EME.
 **Usage:** "MSE feeds the segments; EME makes sure only licensed ones play."
 **Related:** EME, source buffer
+**Plain:** Media Source Extensions (MSE) is a browser feature letting a web player feed video pieces into the page's video player one by one. It's usually paired with EME.
+**Simple:** A web player keeps adding short video chunks to the queue as you watch, like adding train cars while it rolls.
 
 ### CDM (content decryption module)
 **Meaning:** The browser- or OS-provided DRM component that handles licences and decryption under EME.
 **Usage:** "If the CDM is missing, EME throws before a single frame plays."
 **Related:** EME, Widevine, codec support
+**Plain:** A content decryption module (CDM) is the part built into a browser or operating system that handles licences and unscrambles protected video.
+**Simple:** A browser without its built-in unlocker shows an error the moment you press play on a paid movie.
 
 ### MediaKeySession
 **Meaning:** An EME session object managing a licence exchange and the keys for a presentation.
 **Usage:** "Expired MediaKeySessions are a classic cause of mid-title stops."
 **Related:** EME, licence persistence
+**Plain:** A MediaKeySession is a browser object that manages one licence exchange and the unlock keys for a video being played.
+**Simple:** Halfway through a film, the permission pass expires and the picture stops until a new pass is fetched.
 
 ### persistent licence
 **Meaning:** A DRM licence stored on device for offline playback within its rules window.
 **Usage:** "Persistent licences expire after 30 days offline; warn travellers."
 **Related:** offline playback, licence expiry
+**Plain:** A persistent licence is a protection licence saved on the device, allowing offline playback for as long as its rules allow.
+**Simple:** You download episodes before a flight and watch them offline, until the saved permission runs out.
 
 ### licence duration / rental window
 **Meaning:** Time-bound permission (e.g. 48 hours after first play) enforced by the licence and device clock.
 **Usage:** "The rental window is enforced by the licence, not the manifest."
 **Related:** persistent licence, entitlement
+**Plain:** Licence duration or rental window is time-limited permission to play, enforced by the licence and the device's clock.
+**Simple:** You rent a movie, start it Friday night, and after the rental period ends it won't play anymore.
 
 ### offline playback (download to go)
 **Meaning:** Playing downloaded, DRM-protected segments without a network connection under licence rules.
 **Usage:** "Offline playback downloads encrypted segments plus a persistent licence."
 **Related:** persistent licence, DRM
+**Plain:** A streaming app saves locked pieces of a video on your device so you can watch without internet. The pieces only unlock and play within the rules that came with the download.
+**Simple:** You download a movie before a flight. In airplane mode it still plays, because the permission to watch was saved along with it.
 
 ### secure video path / protected media path
 **Meaning:** A hardware route from decryption to display that keeps plaintext frames out of general-purpose memory.
 **Usage:** "HD requires the secure video path; simulators silently downgrade."
 **Related:** L1, HDCP, hardware DRM
+**Plain:** Unlocked video frames travel through a sealed hardware route straight from unlocking to the screen. They never sit in the device's ordinary memory, where other programs could copy them.
+**Simple:** A sealed pipe carries a movie from the locked box straight to the TV screen, so nobody can reach in halfway and grab pictures.
 
 ### HDCP (high-bandwidth digital content protection)
 **Meaning:** Link encryption between source and display preventing perfect digital copies over HDMI/DisplayPort.
 **Usage:** "An HDCP handshake failure turns 4K into a black screen."
 **Related:** secure video path, HDMI, display output
+**Plain:** A device sending video, like a streaming box, scrambles the picture on the cable to the screen. Only an approved screen can unscramble it, which blocks perfect digital copies along the way.
+**Simple:** A game console sends movies to the TV in secret code. If someone plugs a recorder in between, it only catches scrambled noise.
 
 ### HDCP 2.x
 **Meaning:** Modern HDCP versions required for premium 4K/HDR outputs on external displays.
 **Usage:** "Chromecast-class dongles negotiate HDCP 2.2 for 4K casting."
 **Related:** HDCP, output protection
+**Plain:** The newer versions of the cable-scrambling standard between a video source and an external screen. Premium 4K and HDR video (very sharp, high-contrast picture) only plays when both ends support them.
+**Simple:** An old monitor plays a show in normal quality, but the sharpest version refuses to appear until you plug in a newer TV.
 
 ### output protection (desired restrictions)
 **Meaning:** Licence rules constraining outputs such as analogue ports, HDCP level, or mirroring.
 **Usage:** "Output protection in the licence caps the TV output to HDCP 1.4."
 **Related:** HDCP, licence rules
+**Plain:** The permission to play a video includes rules about where the picture may go next. They can block old-style video sockets, demand a certain level of cable scrambling, or forbid mirroring the screen.
+**Simple:** A movie plays on your laptop, but when you connect the projector through an old cable, the picture goes black.
 
 ### analogue hole / analogue output restriction
 **Meaning:** Limits on analogue audio/video outputs that could be captured without copy protection.
 **Usage:** "Analogue video out is disabled by output protection on premium titles."
 **Related:** output protection, HDCP
+**Plain:** Old-style analog video and audio sockets send an unprotected signal that a recorder could capture. Limits switch off or restrict these sockets while protected content is playing.
+**Simple:** A player's old yellow video socket stays dark during a new film, so a tape recorder plugged into it captures nothing.
 
 ### screen capture protection (secure surface)
 **Meaning:** OS mechanisms preventing screenshots or screen recording of protected video surfaces.
 **Usage:** "Android FLAG_SECURE keeps DRM video out of screenshots."
 **Related:** secure video path, Widevine
+**Plain:** The operating system (the device's core software) blocks screenshots and screen recordings of the area showing protected video, so the captured image shows that area blank.
+**Simple:** You screenshot a movie scene to send a friend. The picture comes out completely black.
 
 ### AirPlay / casting restrictions
 **Meaning:** DRM and platform rules limiting wireless mirroring of protected content to external displays.
 **Usage:** "Casting restrictions block mirroring premium content to uncertified targets."
 **Related:** HDCP, output protection
+**Plain:** Copy-protection and platform rules can stop protected videos from being sent wirelessly to another screen. Mirroring to a TV or stick that isn't approved may be blocked.
+**Simple:** You try to beam a paid movie from your phone to a friend's cheap TV stick. The TV just shows an error.
 
 ### watermarking (forensic watermarking)
 **Meaning:** Embedding a per-session or per-user identifier into media so leaks can be traced to a viewer.
 **Usage:** "Forensic watermarking puts a viewer ID in every frame invisibly."
 **Related:** session watermark, leak tracing
+**Plain:** A hidden code unique to a viewer or viewing session is woven into the video. If a copy leaks, the code inside it points back to the viewer who watched it.
+**Simple:** Every guest's copy of a secret recipe has one tiny, different misspelling. When a copy shows up online, the misspelling reveals who shared it.
 
 ### session-based watermark
 **Meaning:** A watermark unique to one playback session, applied at encode or edge for leak attribution.
 **Usage:** "Session-based watermarking makes every pirated copy traceable."
 **Related:** forensic watermarking, A/B watermarking
+**Plain:** A hidden mark unique to one single playback session is added, either when the video is prepared or at the server delivering it. A leaked copy can then be traced to that session.
+**Simple:** Each time anyone presses play, the film gets a fresh invisible stamp, like a ticket number, so a leaked copy points to that exact viewing.
 
 ### A/B segment watermarking
 **Meaning:** Two differently watermarked variants of each segment swapped per session at the edge.
 **Usage:** "A/B segment watermarking personalises video at CDN scale cheaply."
 **Related:** session watermark, edge personalisation
+**Plain:** Each short piece of a video is prepared in two versions with different hidden marks. The delivery server picks A or B for each piece per viewer, so the sequence of picks forms a unique pattern.
+**Simple:** A puzzle has two slightly different versions of every piece. Each buyer gets a unique mix, so a copied puzzle reveals whose box it came from.
 
 ### robust watermark vs fragile watermark
 **Meaning:** Robust marks survive re-encoding and capture; fragile marks vanish if content is altered.
 **Usage:** "Robust watermarks survive a camcorder in a cinema; fragile ones would not."
 **Related:** forensic watermarking, tamper detection
+**Plain:** A robust hidden mark survives the video being re-compressed or filmed off a screen. A fragile mark disappears as soon as the content is changed at all.
+**Simple:** Someone films a movie off a cinema screen. One hidden stamp still shows in the shaky copy; a delicate second stamp has vanished.
 
 ### visible watermark / overlay
 **Meaning:** A persistent on-screen logo or identifier, deterrent rather than forensic.
 **Usage:** "A visible watermark deters casual sharing but annoys paying viewers."
 **Related:** forensic watermarking, letterboxing concerns
+**Plain:** A logo or name stays on screen the whole time a video plays. Its job is to discourage sharing, not to secretly trace who leaked a copy.
+**Simple:** A preview video has a big logo across the corner the whole time, so few people bother passing it around.
 
 ### DRM certificate (device / app certificate)
 **Meaning:** A credential proving a player or app instance is genuine, presented to the licence server.
 **Usage:** "An expired DRM certificate blocks FairPlay playback service-wide."
 **Related:** FairPlay, provisioning
+**Plain:** A digital ID card that proves a player or app copy is genuine. The app shows it to the server that grants viewing permission before protected video can play.
+**Simple:** A movie app shows its ID card at the ticket desk. A fake app with no card gets turned away, and nothing plays.
 
 ### provisioning (DRM provisioning)
 **Meaning:** Initial registration of a device or CDM with a DRM system, exchanging certificates.
 **Usage:** "First playback is slow because CDM provisioning happens then."
 **Related:** certificate, CDM
+**Plain:** The first-time registration of a device, or its video-unlocking software, with a copy-protection service. They exchange digital ID cards so later requests to watch protected video are trusted.
+**Simple:** The first time a new phone plays a paid movie, it signs up and gets its membership card, so that first start takes a bit longer.
 
 ### device binding
 **Meaning:** Tying licences or downloads to a specific device so they cannot be freely copied.
 **Usage:** "Device binding is why downloads need the same handset to play."
 **Related:** persistent licence, entitlement
+**Plain:** Viewing rights or downloads are tied to one specific device. Copying the file to another device doesn't help, because the permission only unlocks it on the original.
+**Simple:** You download a show on your tablet, then copy the file to your laptop. The laptop refuses to play it.
 
 ### concurrent stream limits
 **Meaning:** DRM or account rules capping simultaneous plays per subscription.
 **Usage:** "Concurrent stream limits are enforced at licence issuance."
 **Related:** entitlement, licence server
+**Plain:** Account or copy-protection rules cap how many videos one subscription can play at the same moment. Once the cap is reached, a new play is refused.
+**Simple:** Four family members watch on one account. When a fifth presses play, the app says too many screens are in use.
 
 ### geo-restriction / geo-blocking (DRM context)
 **Meaning:** Licence rules denying playback outside licensed territories, checked via IP and account signals.
 **Usage:** "Geo-restriction is enforced before the licence server issues keys."
 **Related:** entitlement, territory rights
+**Plain:** Viewing rules refuse playback outside the countries where a video is licensed. The service checks where you seem to be, using your internet address and account details, before granting permission.
+**Simple:** On holiday abroad, you open your streaming app and a favorite show says it isn't available in this country.
 
 ### territory rights
 **Meaning:** Geographic licensing boundaries for content that the platform must honour technically.
 **Usage:** "Territory rights decide which catalogue a viewer even sees."
 **Related:** geo-restriction, entitlement
+**Plain:** Content is licensed separately for different regions. The platform must enforce those boundaries in its software, so each region only gets the titles it has rights to.
+**Simple:** Two friends in different countries open the same app, and each sees a different list of movies.
 
 ### studio DRM requirements (MPAA / studio security)
 **Meaning:** The content-owner security mandates (DRM levels, domain limits, watermarking) for premium releases.
 **Usage:** "Studio DRM requirements dictate the 4K gating matrix."
 **Related:** Widevine L1, HDCP, watermarking
+**Plain:** Film and TV owners set security conditions before releasing premium titles, such as required protection levels, limits on linked devices, and hidden tracing marks. Platforms must meet them to offer those titles.
+**Simple:** A studio hands over its newest film only after the app proves it has every required lock: approved devices, a device limit, hidden stamps.
 
 ### domain (DRM domain)
 **Meaning:** A group of devices sharing rights under one account on some DRM systems, e.g. PlayReady domains.
 **Usage:** "Register the TV in the domain so downloads play in the living room."
 **Related:** PlayReady, device binding
+**Plain:** On some copy-protection systems, several devices are grouped under one account and share the same viewing rights. Content allowed for the group plays on any device in it.
+**Simple:** You add your living room TV to the family group, and the movie downloaded on your phone now plays there too.
 
 ### revocation
 **Meaning:** Invalidating compromised device certificates or keys so they can no longer obtain licences.
 **Usage:** "Revocation lists are how a leaked CDM key gets killed."
 **Related:** certificate, robust key rotation
+**Plain:** When a device's digital ID or keys are stolen or broken, the service cancels them. After that, that device can no longer get permission to play protected content.
+**Simple:** A hotel cancels a key card that was copied. The copy still looks the same but no longer opens any door.
 
 ### robust key rotation
 **Meaning:** Changing content keys and certificates on a schedule or after compromise to limit exposure.
 **Usage:** "Rotate keys per release window, not per title, to balance cost."
 **Related:** revocation, content key
+**Plain:** The secret keys that lock videos, and the digital IDs around them, are replaced on a schedule or after a leak. A stolen key then only unlocks a limited amount of content.
+**Simple:** An office changes its door code regularly. Someone who learned an old code finds it no longer opens the door.
 
 ### licence proxy / key server concepts
 **Meaning:** Intermediary services translating player requests into DRM-vendor licence exchanges.
 **Usage:** "The licence proxy hides vendor quirks behind one endpoint."
 **Related:** license server, multi-DRM
+**Plain:** A middle service sits between the video player and a copy-protection company's permission server. It translates the player's requests into each company's own format and passes the answers back.
+**Simple:** A hotel concierge takes your request in plain words and calls the right ticket office in each country's own language for you.
 
 ### DRM error codes (player handling)
 **Meaning:** Normalised errors from CDM/licence failures that players map to user messages and telemetry.
 **Usage:** "Map DRM error codes carefully or users see hex gibberish."
 **Related:** EME, telemetry
+**Plain:** When unlocking protected video fails, the different failures are turned into a standard set of codes. The player maps each to a clear message for the viewer and records it for developers.
+**Simple:** Instead of showing 'Error 0x8004', a movie app says 'This device can't play this title' and quietly notes the problem for its makers.
 
 ### freewheel / clear-key
 **Meaning:** ClearKey is a simple open DRM-labelling scheme using raw keys, for tests and demos only.
 **Usage:** "ClearKey is perfect for CI tests and useless for protecting content."
 **Related:** DRM, test streams
+**Plain:** ClearKey is a simple open copy-protection method where the raw unlocking key is handed straight to the player. Since it hides nothing, it is meant only for tests and demos.
+**Simple:** A practice safe has its combination taped on the front. Great for learning how safes open, useless for guarding valuables.
 
 ### test stream / DRM test vectors
 **Meaning:** Public or internal reference streams exercising each DRM path end-to-end.
 **Usage:** "Run DRM test vectors in CI before every player release."
 **Related:** ClearKey, QA
+**Plain:** Reference videos, public or in-house, built to go through every copy-protection path from start to finish. Developers play them to check each unlocking route still works.
+**Simple:** Before releasing a new player, a team plays a set of sample locked videos, one for each lock type, and checks each one opens.
 
 ### secure player / SDK player
 **Meaning:** A hardened player component integrating EME/native DRM, ads and analytics under one API.
 **Usage:** "The secure player SDK handles licences so apps do not each reinvent EME."
 **Related:** EME, CDM
+**Plain:** A ready-made, hardened video player component that apps can build in. It handles copy-protection unlocking, ads and viewing statistics behind one shared set of commands.
+**Simple:** Instead of each app building its own movie player with locks and ads, they all plug in one sturdy ready-made player.
 
 ### native player DRM (AVPlayer/ExoPlayer class)
 **Meaning:** Platform media frameworks (Apple AVFoundation, Android ExoPlayer/Media3 class) with built-in DRM.
 **Usage:** "Native player DRM integration differs per platform; budget for it."
 **Related:** FairPlay, Widevine, EME
+**Plain:** The video-playing tools built into phone and computer platforms, such as Apple's and Android's, come with their own copy-protection support, so apps don't write the unlocking themselves.
+**Simple:** An iPhone app and an Android app both play the same paid show, each using the phone's own built-in movie player.
 
 ### protected content / premium content
 **Meaning:** Content whose owners require DRM, HDCP or watermarking before distribution.
 **Usage:** "Premium content triggers the full studio security checklist."
 **Related:** studio DRM requirements, content encryption
+**Plain:** Videos whose owners demand copy protection, scrambled screen connections or hidden tracing marks before they may be distributed. Without those protections in place, a platform can't offer them.
+**Simple:** A brand-new blockbuster arrives with a list of required locks, while a free cooking clip can go out as is.
 
 ### DRM-free content
 **Meaning:** Content intentionally served without encryption or licensing, common for previews and public media.
 **Usage:** "Trailers are DRM-free so they embed anywhere."
 **Related:** ClearKey, preview streams
+**Plain:** Content deliberately sent out without locking or viewing permissions. Anyone with the file can play it, which suits previews and public videos.
+**Simple:** A movie trailer can be dropped onto any website and plays right away, with no sign-in or unlocking needed.
 
 ### licence acquisition latency
 **Meaning:** Delay spent exchanging messages with the license server before playback can start.
 **Usage:** "Pre-fetching licences during buffering hides acquisition latency."
 **Related:** start-up latency, license server
+**Plain:** The waiting time spent exchanging messages with the server that grants viewing permission. Protected video can't start playing until this exchange finishes.
+**Simple:** You press play and watch a spinner while the app asks the movie service for permission; only then does the film begin.
 
 ### key ladder / key hierarchy
 **Meaning:** Layered keys where device keys unwrap licence keys that unwrap content keys.
 **Usage:** "The key ladder keeps plaintext keys in hardware at every rung."
 **Related:** content key, CDM
+**Plain:** Keys are stacked in layers. A key built into the device unlocks the permission's key, which in turn unlocks the key that opens the actual video.
+**Simple:** A key on your keyring opens a lockbox holding a second key, which opens a drawer holding the key to the movie safe.
 
 ### content protection in manifests
 **Meaning:** Manifest signalling (PSSH, SAMPLE-AES,FairPlay SKD URIs) telling players how content is protected.
 **Usage:** "If content protection signalling mismatches the files, playback never starts."
 **Related:** PSSH, manifest
+**Plain:** The playlist file that tells a player where the video pieces are also states how they are locked and where to fetch keys. The player reads this to know how to unlock playback.
+**Simple:** A video's table of contents includes a note: 'Chapters are locked; get the key at this desk.' The player follows it before starting.
 
 ### SAMPLE-AES / fairplay SKD URI
 **Meaning:** Legacy per-sample AES signalling used by FairPlay HLS key delivery.
 **Usage:** "Old HLS packages used SAMPLE-AES with SKD URIs for keys."
 **Related:** FairPlay, CENC historical path
+**Plain:** An older method in Apple's FairPlay streaming where each small chunk of audio or video is locked separately, and the playlist gives a special address for fetching the key.
+**Simple:** In an old photo album, every single picture has its own little lock, and a note in the front says where to pick up keys.
 
 ### encryption in transit for licences
 **Meaning:** TLS and certificate pinning protecting licence exchanges between player and server.
 **Usage:** "Licence traffic must be TLS-pinned; keys are the crown jewels."
 **Related:** license server, TLS
+**Plain:** Messages between the player and the permission server travel over an encrypted connection. The player also checks it's talking to the exact expected server, so keys can't be intercepted or faked.
+**Simple:** The app passes the movie key through a sealed tube, but only after checking the other end carries the exact expected stamp.
 

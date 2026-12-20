@@ -2,133 +2,187 @@
 **Meaning:** The process of cryptographically signing a driver binary to verify its authenticity and integrity.
 **Usage:** The vendor submits a new kernel driver to the Hardware Dev Center, and Microsoft signs it so that it loads without test signing.
 **Related:** Code Signing, Certificate, WHQL
+**Plain:** Driver signing attaches a cryptographic signature (a tamper-evident digital seal) to a driver file, proving who made it and that it hasn't been changed.
+**Simple:** A medicine bottle has an unbroken factory seal; if the seal is broken or fake, you don't trust what's inside.
 
 ### WHQL Signature
 **Meaning:** A driver signature obtained through the Windows Hardware Quality Labs certification program.
 **Usage:** WHQL-signed drivers are verified by Windows during installation.
 **Related:** Driver Signing, Certification, HLK
+**Plain:** A WHQL signature is a driver signature earned by passing Microsoft's Windows Hardware Quality Labs certification program.
+**Simple:** A toy gets an official safety-tested sticker only after passing a lab's checks, and shops check that sticker.
 
 ### HLK (Hardware Lab Kit)
 **Meaning:** A set of tools and tests used to validate hardware driver compatibility before submitting to WHQL.
 **Usage:** The HLK runs automated tests across power management, PnP, and functionality.
 **Related:** WHQL, Driver Compatibility, Test Lab
+**Plain:** The Hardware Lab Kit (HLK) is a set of tools and tests that check a driver works correctly with Windows before it is submitted for certification.
+**Simple:** Before a car goes to the official inspection, the maker runs its own checks on brakes, lights and engine.
 
 ### Secure Boot
 **Meaning:** A UEFI firmware feature that starts only boot software signed with a trusted key.
 **Usage:** The bootloader must be signed with a key from the firmware's Secure Boot database, or the firmware refuses to start it.
 **Related:** Firmware, Boot Chain, PKI
+**Plain:** When a computer starts, its built-in startup software checks a digital signature on the next program to run. Only programs signed with a trusted key are allowed to start.
+**Simple:** A bouncer at a club checks each wristband stamp. A band with the club's real stamp gets in; a homemade stamp gets turned away.
 
 ### Code Integrity (CI)
 **Meaning:** The Windows security subsystem that enforces driver and binary signature requirements.
 **Usage:** CI policy can be configured to block vulnerable drivers and enforce signature requirements.
 **Related:** HVCI, Driver Signature, Kernel Security
+**Plain:** Code Integrity is the part of Windows that checks digital signatures on drivers (programs that control hardware) and other programs. It blocks any that do not meet the signature rules.
+**Simple:** A pharmacy only hands out medicine with a sealed, labeled package. A box with a missing or fake label stays on the counter.
 
 ### Kernel Patch Protection (KPP, PatchGuard)
 **Meaning:** A Windows feature that checks the kernel's code and core data structures and stops the system when they were changed.
 **Usage:** KPP detects unauthorized kernel changes such as SSDT hooks and crashes the system with CRITICAL_STRUCTURE_CORRUPTION (0x109).
 **Related:** PatchGuard, Kernel Stability, SSDT Hook
+**Plain:** Windows regularly checks that the core of the system and its key records have not been altered. If it finds a change, it stops the whole computer instead of continuing.
+**Simple:** A museum guard counts the paintings every hour. If one has been swapped or moved, the guard closes the whole museum at once.
 
 ### Vulnerable Driver Blocklist
 **Meaning:** A Windows-maintained list of known vulnerable drivers that are blocked from loading.
 **Usage:** BYOVD attacks exploit drivers on this blocklist; Microsoft regularly updates the list.
 **Related:** BYOVD, Blocklist, Microsoft Updates
+**Plain:** Windows keeps a list of hardware-control programs (drivers) known to have security flaws. Drivers on that list are refused when they try to load, even if they look otherwise valid.
+**Simple:** A toy store keeps a recall list. When a recalled toy is scanned at checkout, the register refuses to sell it.
 
 ### BYOVD (Bring Your Own Vulnerable Driver)
 **Meaning:** An attack technique where an adversary loads a vulnerable, signed driver to execute code in kernel mode.
 **Usage:** BYOVD leverages drivers with known vulnerabilities that are signed by trusted certificate authorities.
 **Related:** Vulnerable Driver, Kernel Execution, Attack Technique
+**Plain:** An attacker brings along a real, properly signed driver (a program that controls hardware) that has a known flaw. Windows loads it because it is signed, and the attacker uses the flaw to gain deep control.
+**Simple:** A thief uses a genuine but faulty staff badge. The door accepts it because it's real, and the fault lets the thief reach every room.
 
 ### Attestation Signing
 **Meaning:** Signing of a driver by Microsoft without HLK tests. Microsoft offers it for test purposes, and the driver does not count as Windows certified.
 **Usage:** For attestation signing, the company uploads the driver as a CAB file to Partner Center, where its account needs an EV certificate.
 **Related:** Driver Signature, Secure Boot, Trust Chain
+**Plain:** Microsoft signs a driver (a program that controls hardware) without running its full test suite first. This is meant for testing, and the driver is not counted as Windows certified.
+**Simple:** A teacher stamps your project as handed in without grading it. It's accepted into the folder, but it never gets a gold star.
 
 ### Self-Signed Certificate
 **Meaning:** A certificate signed by the same entity that created it; used for internal driver testing.
 **Usage:** Self-signed drivers must be installed with elevated privileges and test signing enabled.
 **Related:** Code Signing, Test Signing, Internal Testing
+**Plain:** A certificate is a digital ID card, and a self-signed one is vouched for only by whoever made it. Developers use these to test drivers internally, not for public release.
+**Simple:** You write your own hall pass and sign it yourself. Your friends accept it in the clubhouse, but the school office would not.
 
 ### Code Signing Certificate
 **Meaning:** A certificate issued by a certificate authority (CA) that is used to sign programs and installers, and driver packages before they are submitted to Microsoft.
 **Usage:** A code signing certificate alone is not enough for a new kernel driver, because Microsoft must sign it as well.
 **Related:** Certificate, Signing, Microsoft Chain
+**Plain:** A digital ID issued by a trusted company that checks who you are. Developers use it to sign programs, installers and driver packages before sending drivers to Microsoft.
+**Simple:** A notary checks your passport, then stamps your letter. Anyone reading it later knows the letter really came from you.
 
 ### Microsoft Signing Chain
 **Meaning:** The chain of trust from Microsoft's own signature on a driver to a Microsoft root certificate. The old way of cross-signing, with a chain from the developer's certificate, is no longer accepted.
 **Usage:** A new kernel driver that Microsoft signed through the Hardware Dev Center has a signature that chains to a Microsoft root.
 **Related:** Trust Chain, Root Certificate, Intermediate Certificate
+**Plain:** A driver's signature from Microsoft links up, step by step, to a top-level Microsoft certificate that computers trust. Older chains starting from the developer's own certificate are no longer accepted.
+**Simple:** A store gift card is trusted because the store issued it, and the store's main office backs the store. A card made elsewhere is refused.
 
 ### Driver Package
 **Meaning:** All files that are needed to install a driver. It contains the INF file, the signed catalog file (.cat) and the driver files.
 **Usage:** The command pnputil /add-driver mydriver.inf /install adds the driver package to the driver store and installs it on matching devices.
 **Related:** INF, Driver Installation, Catalog File
+**Plain:** All the files needed to install a driver (a program that controls hardware): a setup instructions file, a signed list of the files, and the driver files themselves.
+**Simple:** A flat-pack bookshelf box holds the instruction sheet, a sealed parts checklist, and the actual boards and screws. Missing any piece, assembly fails.
 
 ### Signature Verification
 **Meaning:** The process by which Windows verifies the cryptographic signature of a driver during loading.
 **Usage:** If Windows cannot verify the signature of a driver, the device does not start and Device Manager shows Code 52.
 **Related:** Driver Loading, Signature Check, Trust
+**Plain:** When Windows loads a driver (a program that controls hardware), it checks the driver's digital signature. If the check fails, the driver does not run and its device stays off.
+**Simple:** A bank teller compares your signature with the one on file. If they don't match, no cash comes out.
 
 ### ELAM Driver Signing
 **Meaning:** The signing rules for Early Launch Antimalware (ELAM) drivers, which antivirus products use to check other drivers during boot. The vendor must be a member of the Microsoft Virus Initiative (MVI).
 **Usage:** An ELAM driver must be submitted with HLK test results and signed by Microsoft, because attestation signing is not enough for it.
 **Related:** Anti-Virus, WHQL, Attestation Signing
+**Plain:** Special signing rules for the early-starting part of antivirus software, which checks other drivers while the computer boots. Only vendors in Microsoft's antivirus partner program can get them signed.
+**Simple:** Only certified lifeguards get the key to the pool before opening time. A regular swimmer cannot get that key, however nicely they ask.
 
 ### Kernel Mode Code Signing (KMCS)
 **Meaning:** A Windows policy that requires all kernel-mode code to be signed; enforced via CI and HVCI.
 **Usage:** KMCS prevents 64-bit Windows from loading unsigned kernel drivers. This applies to boot-start drivers and to drivers that are loaded later.
 **Related:** CI, HVCI, Unsigned Drivers
+**Plain:** A Windows rule that every program running at the deepest level of the system must be digitally signed. Unsigned ones are refused, whether they start at boot or later.
+**Simple:** A hospital operating room admits only staff with a valid ID badge. Someone without a badge is stopped at the door, morning or night.
 
 ### SignTool
 **Meaning:** The Microsoft command-line tool used to sign binaries and verify signatures.
 **Usage:** The command signtool sign /fd SHA256 /f test.pfx /p password driver.sys signs a driver with a test certificate. For release, Microsoft must sign a new kernel driver.
 **Related:** Signing Tool, Binary Signing, Distribution
+**Plain:** Microsoft’s SignTool lets developers add digital signatures to files and check them. A valid signature helps identify the signer and detect changes to signed content.
+**Simple:** You sign an installer, then someone changes the program inside. SignTool reports that the signature no longer matches.
 
 ### Certificate Revocation
 **Meaning:** The process of invalidating a code signing certificate before its expiration. A time-stamped signature from before the revocation can stay valid, so Microsoft also blocks known bad drivers with its own Driver.STL revocation list.
 **Usage:** If a signing certificate is compromised, it should be revoked immediately.
 **Related:** Compromised Certificate, Revocation, Expired
+**Plain:** A signing certificate (a digital ID) can be cancelled before it expires, for example if it was stolen. Old signatures with a time stamp may still count, so Microsoft also keeps its own list of blocked drivers.
+**Simple:** A stolen gym key card is cancelled, but past entries stay in the log, so the gym also posts a separate banned-member list.
 
 ### Trusted Root Certificate
 **Meaning:** The top-level certificate in the trust chain; used to verify the authenticity of intermediate certificates.
 **Usage:** Windows includes a set of trusted root certificates for code signing verification.
 **Related:** Root Certificate, Intermediate Certificate, Trust Chain
+**Plain:** The top certificate in a chain of digital IDs. Computers trust it from the start and use it to check the certificates below it.
+**Simple:** Your school principal's signature is trusted by everyone. Teachers' permission slips count because the principal approved each teacher.
 
 ### Intermediate Certificate
 **Meaning:** A certificate in the middle of the trust chain; signs the developer's code signing certificate.
 **Usage:** The root CA issues the intermediate certificate, and the intermediate CA issues the developer's certificate that signs the code.
 **Related:** Root Certificate, Signing, Trust Chain
+**Plain:** A digital ID in the middle of a chain of trust. The top-level certificate vouches for it, and it in turn signs the developer's own signing certificate.
+**Simple:** The head office approves a store manager, and that manager signs your employee badge. The manager is the link in between.
 
 ### Extended Validation (EV) Certificate
 **Meaning:** A code signing certificate that provides the highest level of identity verification; used for public distribution.
 **Usage:** A company needs an EV certificate for its Hardware Dev Center account before it can submit drivers to Microsoft.
 **Related:** Code Signing, Identity, Public Distribution
+**Plain:** A signing certificate (a digital ID) given only after the strictest checks of a company's identity. It is used for software meant for the public, including drivers sent to Microsoft.
+**Simple:** Getting a passport needs your birth certificate, photo and an in-person interview. A library card just needs an address.
 
 ### Organization Validation (OV) Certificate
 **Meaning:** A code signing certificate that verifies the organization's identity; used for internal and commercial distribution.
 **Usage:** OV certificates verify the organization but not to the extent of EV.
 **Related:** Code Signing, Identity, Commercial Use
+**Plain:** A signing certificate (a digital ID) issued after the provider confirms the organization really exists. Its checks are less thorough than those for the extended validation kind.
+**Simple:** A shop checks that a business is registered before giving it an account, but doesn't send anyone to visit its office.
 
 ### Domain Validation (DV) Certificate
 **Meaning:** A TLS certificate for websites where the CA checks only the control over the domain. It does not exist for code signing, because there the CA must verify the identity of the applicant.
 **Usage:** A website can use a DV certificate for HTTPS, but a developer needs an OV or EV certificate to sign code.
 **Related:** TLS, Domain Ownership, Organization Validation (OV) Certificate
+**Plain:** A website security certificate where the provider only checks that the applicant controls the web address. It cannot be used to sign code, because signing code requires checking who the applicant is.
+**Simple:** Proving you hold a house key gets you mail delivered there, but it doesn't prove who you are for opening a bank account.
 
 ### Driver Signature Policy
 **Meaning:** A Windows policy that determines which drivers can load based on their signature status.
 **Usage:** By default the policy loads new kernel drivers only if Microsoft signed them. With test signing enabled, Windows also loads drivers with a test certificate.
 **Related:** Policy, Signature Status, Driver Loading
+**Plain:** A Windows rule that decides which drivers (programs that control hardware) may load, based on whether and how they are signed.
+**Simple:** A concert venue lets in fans with official tickets. On rehearsal days, crew passes also work, but blank paper never does.
 
 ### Driver Blocklist
 **Meaning:** A list of drivers that are explicitly blocked from loading regardless of signature status.
 **Usage:** The blocklist includes drivers with known vulnerabilities or compatibility issues.
 **Related:** Vulnerable Driver, Blocklist, Loading Block
+**Plain:** A list of drivers (programs that control hardware) that Windows refuses to load, even when their signatures are valid.
+**Simple:** A restaurant has a banned list. Even with a valid reservation, a name on that list doesn't get seated.
 
 ### Smart Card Driver Signing
 **Meaning:** The signing rule for smart card drivers, which Windows loads into the LSA process. With LSA protection enabled, they must have a Microsoft signature.
 **Usage:** With LSA protection enabled, a smart card driver without a Microsoft signature fails to load.
 **Related:** Smart Card, WHQL, LSA Protection
+**Plain:** Smart card drivers run inside the Windows part that handles logins. When that part is under extra protection, these drivers must carry Microsoft's signature to load.
+**Simple:** The vault room accepts only tools stamped by the bank. On high-alert days, a tool without that stamp stays outside.
 
 ### Virtual Smart Card
 **Meaning:** A Windows feature that emulates a physical smart card and keeps its keys in the TPM. Microsoft now recommends Windows Hello for Business or FIDO2 security keys instead.
 **Usage:** The command tpmvscmgr create /name MyCard /AdminKey RANDOM /PIN PROMPT /generate creates a virtual smart card.
 **Related:** Smart Card, TPM, Windows Hello for Business
+**Plain:** Windows pretends to have a physical smart card, keeping its secret keys in a security chip built into the computer. Microsoft now recommends newer login methods instead.
+**Simple:** Instead of carrying a key card to the office door, your phone holds a copy locked inside it and opens the door the same way.

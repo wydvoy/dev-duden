@@ -6,36 +6,50 @@
 **Meaning:** A process that performs computation, subscribes to topics, publishes messages, or provides services.
 **Usage:** "The navigation node publishes odometry on the /odom topic."
 **Related:** Publisher, Subscriber, Topic, Service
+**Plain:** A running program in a robot system that does one job, such as reading a sensor, and exchanges data with other programs by sending messages or answering requests.
+**Simple:** In a robot, one helper reads the camera, another decides where to drive, and they pass notes to each other.
 
 ### Publisher
 **Meaning:** A node that sends messages to a topic, fanning out to zero or more subscribers.
 **Usage:** "The laser scanner publisher sends a PointCloud2 message at 10 Hz."
 **Related:** Topic, Subscriber, Message, Node
+**Plain:** A program part that sends messages to a named channel. Any number of listeners, including none, can receive them.
+**Simple:** A radio station broadcasts the weather; whoever tunes in hears it, and it keeps broadcasting even with no listeners.
 
 ### Subscriber
 **Meaning:** A node that receives messages published to a topic and processes them.
 **Usage:** "The obstacle detector subscribes to /scan and publishes collision warnings."
 **Related:** Publisher, Topic, Message, Node
+**Plain:** A program part that listens to a named channel and handles each message that arrives on it.
+**Simple:** You follow a channel in a chat app, and every new post pops up on your phone for you to read.
 
 ### Topic
 **Meaning:** A named bus over which nodes exchange messages of a single type.
 **Usage:** "Tf2 transforms are broadcast on the /tf topic."
 **Related:** Publisher, Subscriber, Message, QoS
+**Plain:** A named channel that programs use to share messages, where every message on that channel has the same kind of content.
+**Simple:** A walkie-talkie channel called Weather, where people only ever say temperature readings.
 
 ### Service
 **Meaning:** A synchronous request/response mechanism between nodes, defined by a request and response message type.
 **Usage:** "The move_base client calls the /move_base service with a NavigationGoal."
 **Related:** Topic, Action, Request, Response
+**Plain:** One program sends a request to another and waits for a single answer, with set formats for both the question and the reply.
+**Simple:** You ask a librarian if a book is in, and wait at the desk until they tell you yes or no.
 
 ### Action
 **Meaning:** An asynchronous goal/cancel/feedback protocol for long-running tasks, with a result at completion.
 **Usage:** "The client sends a FollowPath goal and receives periodic feedback."
 **Related:** Goal, Feedback, Result, Service
+**Plain:** A way to hand a long job to another program without waiting. The sender gets progress updates along the way, can cancel, and gets a final result.
+**Simple:** You order a pizza in an app, see updates like baking and out for delivery, and could cancel before it ships.
 
 ### Message
 **Meaning:** A typed data structure exchanged over a topic, service, or action.
 **Usage:** "The Odometry message contains pose, twist, and covariance fields."
 **Related:** Topic, Service, Action, Header
+**Plain:** A piece of data with a fixed layout of named fields, passed between programs over a channel or in a request and reply.
+**Simple:** A pizza order slip always has the same boxes: size, toppings, address, filled in each time.
 
 ## Middleware and Transport
 
@@ -43,26 +57,36 @@
 **Meaning:** Data Distribution Service, the underlying middleware protocol that ROS 2 uses for inter-process communication.
 **Usage:** "The QoS reliability policy is set to Reliable for the /tf topic."
 **Related:** QoS, Domain, RTPS, Discovery
+**Plain:** The underlying communication standard that ROS 2 (a robot software toolkit) uses to pass messages between its programs.
+**Simple:** Behind the scenes, a postal service moves all the letters between houses so neighbors just drop them in a box.
 
 ### QoS
 **Meaning:** Quality-of-Service settings that control reliability, durability, history and resource limits for topics and services.
 **Usage:** "The sensor data publisher uses BestEffort QoS to drop old frames."
 **Related:** Reliability, Durability, History, Latency
+**Plain:** Settings for a message channel that decide things like whether lost messages are resent, whether newcomers get old messages, and how many to keep.
+**Simple:** Choosing between registered mail that must arrive and a postcard that might get lost but goes faster.
 
 ### Domain ID
 **Meaning:** An integer that isolates ROS 2 graphs on the same network, preventing cross-talk.
 **Usage:** "Two robots on the same bench use different domain IDs to avoid topic collisions."
 **Related:** DDS, Discovery, Namespace, Graph
+**Plain:** A number that separates groups of robot programs on the same network, so programs only talk to others sharing that number.
+**Simple:** Two walkie-talkie groups in one park use different channel numbers so they don't hear each other.
 
 ### RTPS
 **Meaning:** Real-Time Publish-Subscribe protocol, the wire protocol implementing DDS discovery and data exchange.
 **Usage:** "The RTPS discovery traffic appears as multicast UDP packets on the network."
 **Related:** DDS, Transport, Discovery, Multicast
+**Plain:** The low-level network rules that carry out how DDS programs find each other and exchange data on the wire.
+**Simple:** The exact format of envelopes and stamps the post office requires so every letter can be sorted and delivered.
 
 ### Discovery
 **Meaning:** The mechanism by which ROS 2 nodes find each other on the network without a central master.
 **Usage:** "Discovery failed because the subnet blocked multicast packets."
 **Related:** DDS, RTPS, Domain ID, Graph
+**Plain:** How ROS 2 programs find each other on a network by announcing themselves, with no central program keeping a list.
+**Simple:** At a party with no host, guests walk in and call out their names so everyone learns who's there.
 
 ## Configuration and Launch
 
@@ -70,26 +94,36 @@
 **Meaning:** A file that starts multiple nodes, sets parameters, and launches dependencies with one command.
 **Usage:** "The launch file starts robot_state_publisher, joystick, and rviz simultaneously."
 **Related:** Node, Parameter, Include, Remap
+**Plain:** A file that starts many robot programs at once, sets their settings, and brings up anything they depend on, all from one command.
+**Simple:** One remote button turns on the TV, sound bar and game console together, each set to the right input.
 
 ### Package
 **Meaning:** A ROS file hierarchy containing nodes, launch files, config, messages, services and plugins.
 **Usage:** "The nav2 package provides the navigation stack for mobile robots."
 **Related:** CMake, Manifest, Dependencies, Colcon
+**Plain:** A folder of related ROS files, such as programs, startup files, settings and message formats, bundled together as one unit.
+**Simple:** A board game box holding the board, pieces, rule book and cards together in one place.
 
 ### Parameter
 **Meaning:** A named value that configures a node's behavior at startup or runtime.
 **Usage:** "I set the scan_frequency parameter to 20.0 before running the driver."
 **Related:** Server, Value, Namespace, Configuration
+**Plain:** A named setting that changes how a robot program behaves, set when it starts or while it runs.
+**Simple:** A game's difficulty slider set to Hard before you play, changing how the enemies act.
 
 ### Namespace
 **Meaning:** A hierarchical naming scope that groups related nodes and topics under a common prefix.
 **Usage:** "All teleop nodes live under the /teleop namespace to avoid name collisions."
 **Related:** Node, Topic, Parameter, Prefix
+**Plain:** A name prefix that groups related programs and channels together, so identical names in different groups don't clash.
+**Simple:** Two classrooms each have a student named Sam, called Room 4 Sam and Room 7 Sam.
 
 ### Remap
 **Meaning:** A launch-file directive that redirects a node's published or subscribed name to a different topic.
 **Usage:** "I remap /camera/image to /front_camera/image in the launch file."
 **Related:** Launch, Topic, Node, Alias
+**Plain:** A launch-file instruction that makes a program use a different channel name than it was written with, without changing the program.
+**Simple:** A sticky note on a mail slot says Letters for Box A go to Box B now.
 
 ## Transforms and Time
 
@@ -97,31 +131,43 @@
 **Meaning:** The transform library that tracks coordinate-frame relationships over time.
 **Usage:** "Before localizing, I wait for the odom to base_link transform to become available."
 **Related:** Transform, Coordinate Frame, Odometry, Stamp
+**Plain:** A ROS library that keeps track of how the robot's parts and reference points are positioned relative to each other, and how that changes over time.
+**Simple:** A robot always knows where its arm is compared to its body, and where its body is in the room, moment by moment.
 
 ### Transform
 **Meaning:** A rigid-body relationship between two coordinate frames, represented by translation and rotation.
 **Usage:** "The robot_state_publisher broadcasts transforms from joint states."
 **Related:** tf2, Coordinate Frame, Quaternion, Matrix
+**Plain:** The position and turn that take you from one reference point's view to another's, describing how two fixed frames sit relative to each other.
+**Simple:** A shelf is 2 steps forward and a quarter-turn left from the door; knowing that, you can find it from anywhere.
 
 ### Coordinate Frame
 **Meaning:** A reference frame with origin and axes for expressing positions and orientations.
 **Usage:** "The map frame is the fixed reference for all navigation poses."
 **Related:** Transform, tf2, Base Link, Odometry
+**Plain:** A reference point with its own directions (forward, left, up) used to describe where things are and which way they face.
+**Simple:** Telling a friend the cup is to the left from where you're sitting, versus from where they're sitting.
 
 ### Base Link
 **Meaning:** The canonical root frame of the robot, typically at the base center.
 **Usage:** "All sensor frames are children of base_link in the tf tree."
 **Related:** Coordinate Frame, tf2, Robot State
+**Plain:** The main reference point on a robot, usually at the center of its base, that the positions of all its other parts are measured from.
+**Simple:** On a toy car, everything—wheels, lights, camera—is described from the middle of its body.
 
 ### Clock
 **Meaning:** A ROS topic that provides a simulated or real time source for synchronized timestamps.
 **Usage:** "The /clock topic drives the simulation clock in Gazebo."
 **Related:** Time, Stamp, Simulation, Synchronization
+**Plain:** A ROS channel that sends out the current time, which can be real or simulated, so all programs stamp data with the same clock.
+**Simple:** In a video game replay, every player's timer follows the replay's clock, even when it's paused or slowed.
 
 ### Stamp
 **Meaning:** A timestamp attached to a message header indicating acquisition time.
 **Usage:** "I compare the header stamp against the current clock to detect latency."
 **Related:** Header, Time, Clock, Synchronization
+**Plain:** A time label attached to a message's info section, saying when the data was captured.
+**Simple:** A photo's date and time tag shows when it was taken, not when you looked at it.
 
 ## Recording and Visualization
 
@@ -129,31 +175,43 @@
 **Meaning:** A format for recording and replaying ROS message data, storing topic, timestamp and message payload.
 **Usage:** "I recorded the 30-minute test drive into a rosbag for later analysis."
 **Related:** Topic, Recording, Playback, Compression
+**Plain:** A file format for recording robot messages so they can be replayed later, saving each message with its channel and time.
+**Simple:** A DVR records every channel's shows with times, so you can rewatch exactly what aired later.
 
 ### Record
 **Meaning:** The act of capturing published messages into a rosbag file for offline replay.
 **Usage:** "We record all sensor topics on field tests to reproduce failures."
 **Related:** rosbag, Playback, Topic, Storage
+**Plain:** Capturing messages sent on channels into a recording file so they can be replayed later without the robot.
+**Simple:** Pressing record on a voice memo during a meeting so you can listen again tomorrow.
 
 ### Playback
 **Meaning:** Replaying recorded messages from a rosbag to simulate live sensor data.
 **Usage:** "Playback the bag at 0.5x speed to debug the planner's edge case."
 **Related:** rosbag, Record, Replay, Simulation
+**Plain:** Replaying recorded messages from a recording file so programs receive them as if a live sensor were sending them.
+**Simple:** Playing a recorded soccer match so the commentators can react as if it were live.
 
 ### rviz
 **Meaning:** A 3D visualization tool for ROS data: displays robots, sensors, maps, and tf2 transforms.
 **Usage:** "I opened rviz and set the Fixed Frame to map to see the robot's path."
 **Related:** Display, LaserScan, Odometry, Map
+**Plain:** Rviz shows a 3D view of a robot and its environment using data from ROS. It helps users see robot movements, sensor data, and maps in real time.
+**Simple:** You open rviz to watch a robot move around a room, seeing its path and sensors on the screen.
 
 ### Gazebo
 **Meaning:** A physics-based robotics simulator that publishes ROS topics from simulated sensors and actors.
 **Usage:** "The Gazebo world publishes model states so the controller can read simulated joint values."
 **Related:** Simulation, Physics, Plugin, Model
+**Plain:** A physics-based robot simulator whose pretend sensors and objects send out data on ROS channels, just like real ones would.
+**Simple:** A driving video game where the virtual car's speedometer feeds a real dashboard app.
 
 ### Simulation
 **Meaning:** A virtual environment that models robot physics and sensors for safe testing without hardware.
 **Usage:** "We run the full autonomy stack in simulation before touching the real robot."
 **Related:** Gazebo, Physics, Digital Twin, Model
+**Plain:** A virtual world that copies how a robot moves and senses, so you can test it safely without real hardware.
+**Simple:** A flight game lets a student pilot crash a hundred times without harming a real plane.
 
 ## Node Graph and Communication
 
@@ -161,31 +219,43 @@
 **Meaning:** The ROS 1 graph tracker that maintains the registry of nodes, topics, services and their connections.
 **Usage:** "If the Master crashes, all nodes lose their registry and must restart."
 **Related:** Node, Registry, ROS 1, Graph
+**Plain:** In ROS 1, the central program that keeps a list of all running programs, channels and services, so they can find each other.
+**Simple:** A school receptionist keeps the list of which teacher is in which room; visitors ask there first.
 
 ### Graph
 **Meaning:** The collective network of nodes, topics, services and actions in a running system.
 **Usage:** "The rqt_graph shows the planner subscribing to /scan and publishing /cmd_vel."
 **Related:** Node, Topic, Master, Discovery
+**Plain:** The whole network of running programs, channels, requests and long jobs in a robot system, and how they connect.
+**Simple:** A subway map showing all the stations and which lines link them.
 
 ### rqt_graph
 **Meaning:** A GUI tool that visualizes the node-topic-service relationship graph.
 **Usage:** "I opened rqt_graph to verify the camera driver is publishing to the expected topic."
 **Related:** Graph, Node, Topic, Visualization
+**Plain:** A tool with a window that draws a picture of which programs are connected to which channels and services.
+**Simple:** A family tree poster showing at a glance who is connected to whom.
 
 ### Topic Statistics
 **Meaning:** Runtime measurement of message rate, bandwidth, and latency for each topic.
 **Usage:** "Topic statistics show the camera topic consuming 80 Mbps."
 **Related:** Topic, Bandwidth, Rate, Latency
+**Plain:** Measurements taken while the system runs showing, for each channel, how often messages arrive, how much data flows, and how delayed they are.
+**Simple:** A water meter on each pipe showing how much flows through and how fast.
 
 ### Throttle
 **Meaning:** Limiting a publisher's rate to reduce bandwidth or CPU load.
 **Usage:** "The image publisher throttles to 5 Hz to save network bandwidth."
 **Related:** Publisher, Bandwidth, Rate, QoS
+**Plain:** Slowing down how often a program sends messages, to save network capacity or processing power.
+**Simple:** A security camera saves one photo every few seconds instead of nonstop video, so the memory card fills slower.
 
 ### Latch
 **Meaning:** A publisher QoS setting that retains the last message for new subscribers joining later.
 **Usage:** "The map publisher latches so late-joining planners still receive the map."
 **Related:** QoS, Durability, Publisher, Topic
+**Plain:** A sender setting that keeps the last message sent, so programs that start listening later still receive it right away.
+**Simple:** A notice pinned on the fridge: anyone who walks in later still reads the latest message.
 
 ## Message Types
 
@@ -193,46 +263,64 @@
 **Meaning:** Standard message fields containing sequence number, timestamp, and frame ID.
 **Usage:** "All sensor messages carry a Header with the capture timestamp."
 **Related:** Message, Stamp, Frame ID, Sequence
+**Plain:** Standard fields at the start of a message, holding a count, a time label and the name of the reference point the data is measured from.
+**Simple:** Every letter's top corner shows the date and the sender's address before the actual letter starts.
 
 ### LaserScan
 **Meaning:** A message type containing 2D laser range measurements with angle increment and range limits.
 **Usage:** "The LaserScan message arrives at 10 Hz from the lidar driver."
 **Related:** Sensor, Range, Angle, Message
+**Plain:** A message type holding one sweep of distance readings from a flat laser scanner, with the angle between readings and the shortest and longest distances it can measure.
+**Simple:** A lighthouse beam sweeps around, noting how far each rock is at each angle.
 
 ### PointCloud2
 **Meaning:** A message type for organized or unorganized 3D point clouds from depth sensors or lidar.
 **Usage:** "The PointCloud2 includes xyz, rgb, and intensity fields."
 **Related:** Message, LiDAR, Depth, Sensor
+**Plain:** A message type holding a collection of 3D points measured by depth cameras or laser scanners, either arranged in a grid or just a list.
+**Simple:** A swarm of tiny glowing dots in the air outlining the shape of a chair.
 
 ### Odometry Message
 **Meaning:** A message containing pose, twist, and covariance of a frame relative to its parent.
 **Usage:** "The wheel odometry publishes pose with growing covariance over time."
 **Related:** Pose, Twist, Covariance, tf2
+**Plain:** A message describing where something is and which way it faces, how fast it moves and turns, and how unsure those numbers are, relative to a parent reference point.
+**Simple:** A car's dashboard says how far you've driven and how fast you're going, with growing doubt the longer you drive.
 
 ### JointState
 **Meaning:** A message containing positions, velocities, and efforts for all joints in a robot.
 **Usage:** "robot_state_publisher subscribes to JointState to compute forward kinematics."
 **Related:** Joint, Kinematics, tf2, Robot State
+**Plain:** A message listing every joint of a robot with how far it's turned, how fast it's moving and how hard it's pushing.
+**Simple:** A puppet report: left elbow bent halfway, moving slowly; right wrist straight, holding still.
 
 ### Twist
 **Meaning:** A message representing linear and angular velocity in 3D.
 **Usage:** "The controller subscribes to cmd_vel Twist messages to drive the wheels."
 **Related:** Velocity, Motion, Command, Control
+**Plain:** A message giving how fast something should move in a straight line and how fast it should spin, in three dimensions.
+**Simple:** A remote-control car told: go forward at walking speed while turning gently left.
 
 ### PoseStamped
 **Meaning:** A message containing a pose with a header (timestamp and frame ID).
 **Usage:** "The planner publishes the goal as a PoseStamped in the map frame."
 **Related:** Pose, Header, Frame, Goal
+**Plain:** A message holding a position and facing direction, plus a time label and the name of the reference point it's measured from.
+**Simple:** A sticky note: at noon, stand by the front door, facing the street.
 
 ### OccupancyGrid
 **Meaning:** A 2D grid of cells each storing occupancy probability, used for navigation maps.
 **Usage:** "The OccupancyGrid map marks walls as occupied cells."
 **Related:** Map, Grid, Probability, Navigation
+**Plain:** A message holding a flat map split into squares, each saying how likely it is to be blocked, used for robot navigation.
+**Simple:** Graph paper of your house where walls are shaded black, open floor is white, and unexplored spots are gray.
 
 ### Image
 **Meaning:** A raw image message containing pixel data, encoding, step, and dimensions.
 **Usage:** "The camera publishes Image messages on /camera/image_raw."
 **Related:** Camera, Sensor, Pixel, Encoding
+**Plain:** A message holding a raw camera picture: the pixel data, how the colors are stored, the size of each row, and the width and height.
+**Simple:** A camera sends each snapshot as a grid of colored dots, labeled with its width and height.
 
 ## ROS 2 Specific
 
@@ -240,41 +328,57 @@
 **Meaning:** The second generation of the Robot Operating System, built on DDS with real-time and security features.
 **Usage:** "We migrated the fleet from ROS 1 Noetic to ROS 2 Humble."
 **Related:** ROS 1, DDS, Node, QoS
+**Plain:** The second version of the Robot Operating System, a robot software toolkit built on the DDS messaging standard with real-time and security features.
+**Simple:** A robot company upgrades all its robots' shared software to a newer version that talks more reliably and safely.
 
 ### Component
 **Meaning:** A node packaged as a shared library that can be loaded into a single process for zero-copy communication.
 **Usage:** "The camera and detector run as components in one container."
 **Related:** Node, Process, Composition, Zero-copy
+**Plain:** A robot program packaged so it can be loaded alongside others inside one running program, letting them share data directly without copying.
+**Simple:** Two roommates share one fridge instead of mailing food to each other's houses.
 
 ### Lifecycle Node
 **Meaning:** A managed node with explicit states: unconfigured, inactive, active, finalized, error.
 **Usage:** "The lifecycle manager transitions the driver to active after calibration."
 **Related:** Component, State, Management, Configuration
+**Plain:** A robot program with clear stages, such as unconfigured, inactive, active, finished and error, that a manager moves it through in order.
+**Simple:** A washing machine goes from off, to loaded, to running, to done, and shows an error light if something fails.
 
 ### Middleware
 **Meaning:** The communication layer (e.g., Fast DDS, Cyclone DDS) abstracting transport for ROS 2.
 **Usage:** "Cyclone DDS is configured as the middleware for low-latency operation."
 **Related:** DDS, Transport, ROS 2, RMW
+**Plain:** The communication layer underneath ROS 2, such as a DDS product, that handles how messages are actually carried so programs don't have to.
+**Simple:** A delivery company moves your packages; you just write the address and drop them off.
 
 ### RMW
 **Meaning:** ROS Middleware Interface, the abstraction layer between ROS 2 client library and DDS implementation.
 **Usage:** "The rmw_fastrtps_cpp implementation provides the DDS binding."
 **Related:** Middleware, DDS, Implementation, Interface
+**Plain:** The ROS Middleware Interface, a layer that lets ROS 2 programs work with different DDS products without changing the program code.
+**Simple:** A universal travel adapter lets one phone charger plug into many countries' wall sockets.
 
 ### Executor
 **Meaning:** The event loop that dispatches callbacks for subscriptions, services, actions and timers.
 **Usage:** "The SingleThreadedExecutor processes callbacks sequentially in the main thread."
 **Related:** Callback, Thread, Node, Scheduling
+**Plain:** The loop that waits for events, like new messages, requests or timers going off, and runs the matching piece of code for each.
+**Simple:** A restaurant host calls out each ready order number and the right waiter picks it up.
 
 ### Callback Group
 **Meaning:** A grouping of callbacks that controls whether they can run concurrently or sequentially.
 **Usage:** "The perception callbacks are in a MutuallyExclusive callback group."
 **Related:** Executor, Callback, Concurrency, Thread
+**Plain:** A grouping of a program's event handlers that decides whether they may run at the same time or must take turns.
+**Simple:** Kitchen rule: the two cooks sharing one stove take turns, while the salad maker works anytime.
 
 ### ROS Domain ID
 **Meaning:** See Domain ID.
 **Usage:** "Set ROS_DOMAIN_ID=42 to isolate this robot from others on the network."
 **Related:** Domain ID, DDS, Network
+**Plain:** Another name for Domain ID: a number that separates groups of ROS 2 programs on the same network so they don't talk to each other.
+**Simple:** Two robot teams in one lab set different channel numbers on their walkie-talkies so they never mix up messages.
 
 ## Build and Package Management
 
@@ -282,26 +386,36 @@
 **Meaning:** The ROS 2 build tool that builds packages in parallel and respects dependencies.
 **Usage:** "colcon build --symlink-install speeds up development iterations."
 **Related:** Package, Build, CMake, Dependencies
+**Plain:** The ROS 2 build tool, which builds many packages at the same time while making sure each is built after the ones it depends on.
+**Simple:** A kitchen crew cooks several dishes at once but always makes the sauce before the pasta that needs it.
 
 ### CMake
 **Meaning:** The build system configuration language used by ROS packages to declare targets and dependencies.
 **Usage:** "The CMakeLists.txt defines the executable and links against rclcpp."
 **Related:** Build, Package, Dependencies, Configure
+**Plain:** A build tool whose settings files tell how to compile a project, listing what to build and what other code it needs.
+**Simple:** A recipe card lists what dish to make and which ingredients to buy first.
 
 ### Manifest
 **Meaning:** The package.xml file declaring name, version, dependencies, and export information.
 **Usage:** "package.xml lists rclcpp and sensor_msgs as dependencies."
 **Related:** Package, Dependencies, Version, Export
+**Plain:** The package.xml file of a ROS package, stating its name, version, what other packages it needs, and what it offers to others.
+**Simple:** A product label listing the name, model number, required batteries and what it works with.
 
 ### ament
 **Meaning:** The ROS 2 build system macros and conventions layered on CMake.
 **Usage:** "ament_cmake provides the find_package macros for ROS 2 packages."
 **Related:** CMake, Build, Macros, Conventions
+**Plain:** The ROS 2 set of build helpers and conventions built on top of CMake, making ROS packages build in a standard way.
+**Simple:** A recipe book adds standard shortcuts to basic cooking steps, so every dish in it is made the same way.
 
 ### Extension
 **Meaning:** A plugin loaded at runtime via pluginlib, extending a generic interface.
 **Usage:** "The navigation server loads the Nav2 controller plugin by name."
 **Related:** Plugin, pluginlib, Interface, Runtime
+**Plain:** A plugin loaded while the program runs, by name, that fills in a general slot the program offers.
+**Simple:** A drill accepts any bit you snap in, swapping a screwdriver bit for a sanding pad.
 
 ## Distributions
 
@@ -309,31 +423,43 @@
 **Meaning:** The first generation of ROS, using a central master for discovery.
 **Usage:** "Legacy hardware still runs ROS 1 Noetic until drivers are ported."
 **Related:** Master, ROS 2, Distribution
+**Plain:** The first generation of the Robot Operating System, which relied on one central program to help other programs find each other.
+**Simple:** An older office where every phone call goes through one switchboard operator first.
 
 ### Noetic
 **Meaning:** The last ROS 1 distribution, released in 2020.
 **Usage:** "The warehouse fleet still runs on Noetic for hardware compatibility."
 **Related:** ROS 1, Distribution, LTS
+**Plain:** The final version of ROS 1, released in 2020.
+**Simple:** The last model of a phone line before the company switched to an all-new design.
 
 ### Humble
 **Meaning:** A long-term support ROS 2 distribution released in 2022.
 **Usage:** "Production robots are pinned to Humble LTS."
 **Related:** ROS 2, Distribution, Iron, Rolling
+**Plain:** A ROS 2 version released in 2022 that receives long-term support, meaning fixes keep coming for several years.
+**Simple:** A phone model the maker promises to keep updating for years, so businesses keep buying it.
 
 ### Iron
 **Meaning:** A ROS 2 long-term support distribution released in 2023.
 **Usage:** "We deploy Iron for new customers needing longer support."
 **Related:** ROS 2, Distribution, Humble, Jazzy
+**Plain:** A ROS 2 version released in 2023.
+**Simple:** A newer phone model that came out the year after the previous one.
 
 ### Jazzy
 **Meaning:** A ROS 2 long-term support distribution released in 2024.
 **Usage:** "Jazzy is the target LTS for the 2025 platform refresh."
 **Related:** ROS 2, Distribution, Iron, Rolling
+**Plain:** A ROS 2 version released in 2024 that receives long-term support, meaning fixes keep coming for several years.
+**Simple:** A new phone model released this year with a promise of updates for years to come.
 
 ### Rolling
 **Meaning:** The continuously updated development distribution of ROS 2 between LTS releases.
 **Usage:** "CI tests against Rolling to catch regressions early."
 **Related:** ROS 2, Distribution, LTS, Testing
+**Plain:** The ROS 2 version that is updated continuously with the newest changes, between the stable long-term releases.
+**Simple:** A game's test server that gets every new change first, before players get the stable update.
 
 ## Tools and Debugging
 
@@ -341,31 +467,43 @@
 **Meaning:** A command-line tool listing all active topics and their message types.
 **Usage:** "ros2 topic list shows /scan is missing, so the driver failed to start."
 **Related:** Topic, CLI, Debugging, Discovery
+**Plain:** A ROS 2 command that lists every active message channel and the kind of message each one carries.
+**Simple:** Opening a TV guide to see every channel currently airing and what kind of show is on each.
 
 ### ros2 node list
 **Meaning:** A command-line tool listing all running nodes.
 **Usage:** "ros2 node list confirms the camera node is alive."
 **Related:** Node, CLI, Debugging, Graph
+**Plain:** A ROS 2 command that lists every robot program currently running.
+**Simple:** Checking a team roster to see who's on the field right now.
 
 ### ros2 bag
 **Meaning:** A command-line tool for recording, playing, and inspecting rosbag2 files.
 **Usage:** "ros2 bag record -a captures all topics for a field test."
 **Related:** rosbag, Record, Playback, CLI
+**Plain:** A ROS 2 command for recording message traffic into files, playing those files back, and looking inside them.
+**Simple:** A camcorder that can record a game, replay it, and show how long the tape is.
 
 ### ros2 doctor
 **Meaning:** A command-line tool that checks the system for ROS 2 installation and configuration issues.
 **Usage:** "ros2 doctor reported a missing Fast DDS configuration file."
 **Related:** CLI, Diagnostics, Configuration, Health
+**Plain:** A ROS 2 command that checks your setup for installation or configuration problems and reports what it finds.
+**Simple:** A car's warning lights check itself when you start it and flag a low tire.
 
 ### rqt
 **Meaning:** A Qt-based GUI plugin framework for ROS tools like plot, graph, and image view.
 **Usage:** "I use rqt_plot to graph the angular velocity over time."
 **Related:** GUI, Visualization, Plugin, Tools
+**Plain:** A tool with windows built from plugins for viewing ROS data, such as live charts, connection maps and camera pictures.
+**Simple:** A dashboard where you add widgets: one shows a speed chart, one a map, one a camera feed.
 
 ### launch_testing
 **Meaning:** A framework for integration-testing launch files and node interactions.
 **Usage:** "launch_testing verifies the navigation stack starts and publishes odometry."
 **Related:** Testing, Launch, Integration, CI
+**Plain:** A testing tool that starts a group of robot programs together and checks they start correctly and work with each other.
+**Simple:** Before a concert, the crew turns everything on together and checks the lights, mic and speakers all work in sync.
 
 ## Security and Real-Time
 
@@ -373,26 +511,36 @@
 **Meaning:** Secure ROS 2, adding DDS-Security authentication and encryption.
 **Usage:** "SROS2 enforces certificate-based authentication between nodes."
 **Related:** Security, DDS, Authentication, Encryption
+**Plain:** Secure ROS 2, which adds DDS's security features so robot programs must prove who they are and their messages are scrambled against eavesdroppers.
+**Simple:** Only club members with a valid ID card get through the door, and they speak in a code outsiders can't follow.
 
 ### DDS Security
 **Meaning:** Extensions to DDS providing authentication, access control, and cryptographic protection.
 **Usage:** "DDS Security plugin rejects nodes without a valid certificate."
 **Related:** SROS2, Authentication, Encryption, Certificates
+**Plain:** Add-ons to DDS that check who each program is, control what each may do, and protect messages with encryption (scrambling only allowed readers can undo).
+**Simple:** A building where badges are checked at the door, each badge opens only certain rooms, and notes are sealed in locked envelopes.
 
 ### Real-Time
 **Meaning:** Execution with bounded latency guarantees, critical for control loops.
 **Usage:** "The motor controller runs at 1 kHz real-time to meet stability requirements."
 **Related:** Latency, Determinism, Control, Scheduling
+**Plain:** Real-time work is guaranteed to finish within a fixed time limit on every cycle. Control loops (repeated check-and-correct steps) rely on this to keep machines steady.
+**Simple:** A balancing robot checks its tilt and adjusts its wheels on schedule every single time, never running late, so it stays upright.
 
 ### Latency
 **Meaning:** The delay between message publication and subscriber processing.
 **Usage:** "End-to-end latency from camera to planner is 45 milliseconds."
 **Related:** Timing, QoS, Performance, Delay
+**Plain:** Latency is the delay between one part of a program sending a message and another part actually handling it.
+**Simple:** A camera spots a ball, but the robot's brain reacts a moment later. That gap is the wait.
 
 ### Shared Memory
 **Meaning:** A transport mechanism where publisher and subscriber share memory regions for zero-copy delivery.
 **Usage:** "Shared memory transport drops camera latency from 20 ms to 2 ms."
 **Related:** Transport, Zero-copy, Performance, DDS
+**Plain:** The sender and receiver of messages use the same area of memory, so data is handed over without being copied.
+**Simple:** Instead of photocopying a notebook for a friend, you both read the same notebook lying on the table.
 
 ## Advanced Concepts
 
@@ -400,48 +548,68 @@
 **Meaning:** A library for loading plugin classes at runtime by name from a plugin description file.
 **Usage:** "pluginlib loads the BT Navigator plugin based on the XML configuration."
 **Related:** Plugin, Extension, Runtime, Factory
+**Plain:** Pluginlib is a library that loads add-on pieces of code while a program is running, picking each one by name from a description file.
+**Simple:** A game reads a list saying "use the fast map tool," then loads that add-on by its name without being rebuilt.
 
 ### Nav2
 **Meaning:** Navigation2, the ROS 2 navigation stack providing path planning, control, and recovery behaviors.
 **Usage:** "Nav2's DWB controller generates velocity commands from the costmap."
 **Related:** Navigation, Planning, Control, ROS 2
+**Plain:** Nav2 is the navigation toolkit for ROS 2 (a popular robot software framework). It plans paths, steers the robot along them and tries recovery moves when it gets stuck.
+**Simple:** A vacuum robot plans a route to the kitchen, follows it, and backs up and turns when it bumps into a chair.
 
 ### Inflation Layer
 **Meaning:** A costmap layer that expands obstacle costs outward by a configurable radius.
 **Usage:** "The inflation layer sets lethal cost near walls and fading cost beyond."
 **Related:** Costmap, Obstacle, Safety, Margin
+**Plain:** In a cost map (a grid scoring how risky each spot is to drive through), this layer spreads each obstacle's cost outward by a set distance.
+**Simple:** On a floor map, each wall gets a shaded border around it, so the robot keeps its distance instead of scraping past.
 
 ### Static Layer
 **Meaning:** A costmap layer that loads a static occupancy grid map.
 **Usage:** "The static layer provides the base map from the SLAM output."
 **Related:** Costmap, Map, OccupancyGrid, Layer
+**Plain:** A layer of the cost map that loads a fixed, saved map showing which spots are blocked and which are free.
+**Simple:** The robot starts with a saved floor plan of the house showing walls and doorways that never move.
 
 ### Obstacle Layer
 **Meaning:** A costmap layer that marks obstacles from live sensor data.
 **Usage:** "The obstacle layer subscribes to /scan and updates dynamic obstacles."
 **Related:** Costmap, Sensor, LaserScan, Dynamic
+**Plain:** A layer of the cost map that marks obstacles using live sensor readings, so new objects appear as the robot detects them.
+**Simple:** Someone drops a backpack in the hallway. As soon as the robot sees it, its map shows a blocked spot there.
 
 ### Voxel Layer
 **Meaning:** A costmap layer storing a 3D voxel grid for tall obstacles like shelves.
 **Usage:** "The voxel layer prevents the robot from driving under low shelves."
 **Related:** Costmap, Voxel, 3D, Obstacle
+**Plain:** A cost map layer that keeps a 3D grid of small cubes, so it can track tall or raised obstacles like shelves, not only things on the floor.
+**Simple:** A robot notices a tabletop at head height and avoids driving under it, even though the floor beneath looks clear.
 
 ### Recovery Behavior
 **Meaning:** Actions a robot takes when navigation fails, like clearing costmaps or rotating in place.
 **Usage:** "The recovery behavior spins the robot to re-scan after a planner failure."
 **Related:** Nav2, Costmap, Failure, Behavior Tree
+**Plain:** Actions a robot takes when navigation fails, such as clearing its obstacle maps or spinning in place to look around again.
+**Simple:** A delivery robot gets stuck facing a corner, so it turns slowly in a circle to look around and find a new way.
 
 ### TF Tree
 **Meaning:** The tree structure of coordinate frames connected by transforms.
 **Usage:** "The tf tree shows map -> odom -> base_link -> laser."
 **Related:** tf2, Coordinate Frame, Transform, Hierarchy
+**Plain:** A tree linking a robot's coordinate frames (reference points like the map, the body or a sensor), each connected to its parent by a known shift and rotation.
+**Simple:** A camera sits on an arm, the arm on a body, the body in a room; each knows where it sits on the one before.
 
 ### Frame ID
 **Meaning:** The string identifier of a coordinate frame associated with a message.
 **Usage:** "Every sensor message carries a frame_id matching its tf2 frame."
 **Related:** Header, Coordinate Frame, tf2, Message
+**Plain:** A text name attached to a message saying which coordinate frame (reference point) its positions are measured from.
+**Simple:** A note says "the cup is one step ahead" and is labeled "from the camera's view," so everyone knows which way ahead is.
 
 ### Sequence Number
 **Meaning:** A monotonically increasing integer in the message header for ordering and loss detection.
 **Usage:** "The sequence number jumps from 1024 to 1027, indicating dropped frames."
 **Related:** Header, Message, Ordering, Loss
+**Plain:** A counter in each message's header that only goes up. Receivers use it to put messages in order and to notice when some went missing.
+**Simple:** Pages arrive numbered 4, 5, 8. You instantly know pages 6 and 7 got lost.

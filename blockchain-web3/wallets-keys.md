@@ -2,183 +2,257 @@
 **Meaning:** A wallet architecture derived from a single master seed (mnemonic phrase), allowing unlimited child key generation through deterministic derivation paths while supporting account recovery from the seed alone.
 **Usage:** "The HD wallet generates a new address for each transaction using the BIP-32 derivation path m/44'/60'/0'/0/0."
 **Related:** Mnemonic phrase, derivation path, account abstraction, seed phrase
+**Plain:** An HD wallet makes many keys from one secret seed, using fixed rules. Because the same seed always gives the same keys, keeping the seed lets you restore them all.
+**Simple:** You write down one phrase. Your wallet turns it into the same keys every time, so a new phone gets them all back.
 
 ### Seed Phrase
 **Meaning:** A human-readable list of 12-24 words that encodes the master seed for HD wallet key derivation, serving as the single point of recovery for all associated accounts and funds.
 **Usage:** "Write down the seed phrase on metal backup; losing it means permanent loss of all derived accounts."
 **Related:** Mnemonic phrase, HD wallet, BIP-39, recovery
+**Plain:** A seed phrase is a list of 12 to 24 words that can rebuild a wallet's keys. Losing it can mean losing access to the funds, and anyone who has it can control them.
+**Simple:** Your wallet app breaks. You type your seed words into a new app, and all your accounts reappear. Without the words, they stay gone.
 
 ### Multisig (Multi-signature)
 **Meaning:** A transaction requiring approval from a predefined subset of specified owners before execution, enabling collective control and reducing single-point-of-failure risk for shared funds.
 **Usage:** "The DAO uses a 3-of-5 multisig wallet so no single member can unilaterally move funds."
 **Related:** Threshold signature, Gnosis Safe, owner, approval
+**Plain:** A multisig wallet needs several people to agree before money can be moved. This makes it safer because no one person can control the funds alone.
+**Simple:** Five friends share a piggy bank. To take money out, at least three must agree and sign the request.
 
 ### Account Abstraction
 **Meaning:** A contract wallet design that makes smart contract functionality indistinguishable from EOA (externally owned account) behavior, enabling features like social recovery, session keys, and gas payment in any token.
 **Usage:** "Account abstraction allows the wallet to sponsor gas via ERC-20 payment without changing the user's EOA."
 **Related:** ERC-4337, smart contract wallet, session key, social recovery
+**Plain:** Account abstraction lets a wallet run by blockchain code act like an ordinary account but follow custom rules. These can allow recovery through trusted contacts, temporary keys, and paying network fees in other tokens.
+**Simple:** Your wallet is set up so trusted friends can approve a reset. You lose your phone, they approve, and you regain access.
 
 ### Session Key
 **Meaning:** A time-limited or capability-derived key that grants restricted on-chain actions without exposing the user's primary private key, often used in gaming and DeFi for short-duration permissions.
 **Usage:** "The session key enables the game to sign moves for 30 minutes without revealing the wallet's master seed."
 **Related:** Account abstraction, capability, limited permission, signing flow
+**Plain:** A session key is a temporary key that allows limited actions on a blockchain without sharing the main private key, used for short-term access in games and DeFi.
+**Simple:** You play a game that needs to make moves on your blockchain account. Instead of giving it your main secret code, it gets a short-term pass that expires after 30 minutes.
 
 ### Hardware Wallet
 **Meaning:** A physical device that generates and stores private keys offline, signing transactions when physically confirmed by the user, providing strong protection against remote key theft.
 **Usage:** "The hardware wallet signs the Ethereum transaction on-device and displays the recipient address for verification."
 **Related:** Cold storage, private key, seed phrase, signing flow
+**Plain:** A hardware wallet is a physical device that creates and stores private keys offline. It signs a transaction only after you confirm it on the device, which greatly reduces the risk of remote theft.
+**Simple:** You plug in your hardware wallet to send crypto. Its screen shows the recipient address, and it signs (approves) only after you press its button.
 
 ### BIP-32
 **Meaning:** The standard defining hierarchical deterministic wallet key derivation, allowing a master key to generate child keys in a deterministic tree structure using chaincode and index paths.
 **Usage:** "BIP-32 enables the wallet to derive child keys from the mnemonic using m/44'/60'/0'/0/0."
 **Related:** HD wallet, mnemonic, derivation path, chaincode
+**Plain:** BIP-32 is a standard for making many keys from one master key. Each child key comes from its parent plus an index number, so the same path always gives the same key.
+**Simple:** Your wallet starts from one master key. Following the path "branch 2, then branch 5" always ends at the same child key.
 
 ### BIP-39
 **Meaning:** The standard specifying a mnemonic code word list and master seed generation, mapping 12-24 words to a deterministic seed used by BIP-32 and BIP-44.
 **Usage:** "The wallet uses BIP-39 to convert the 24-word seed phrase into a binary master seed."
 **Related:** Mnemonic phrase, seed, HD wallet, entropy
+**Plain:** BIP-39 is a standard that turns a list of 12 to 24 words into a seed number. The same words always give the same seed, which wallets use to generate keys.
+**Simple:** A wallet shows you 12 words. Later, you type the same words into a new wallet, and it rebuilds the same keys.
 
 ### Ed25519
 **Meaning:** A modern public-key signature system using the Edwards-curve Digital Signature Algorithm, offering 256-bit security with smaller key sizes and faster verification than secp256k1.
 **Usage:** "Many modern wallets now support Ed25519 for more efficient signature validation."
 **Related:** secp256k1, signature, key pair, cryptography
+**Plain:** Ed25519 is a digital signature method built on a specific elliptic curve, a type of math formula. A private key signs a message, and anyone with the public key can check it.
+**Simple:** You sign a note with your private key. A friend checks it with your public key, and the check fails if anyone changed the note.
 
 ### Schnorr
 **Meaning:** A signature scheme that enables aggregation (multiple signatures into one) and threshold signatures, improving multi-sig efficiency and script flexibility on-chain.
 **Usage:** "Schnorr signature aggregation reduces multisig transaction size and gas costs."
 **Related:** Multi-signature, aggregation, ECDSA, Ed25519
+**Plain:** Schnorr is a signature scheme that lets several signers combine their signatures into one. This can make multi-signer transactions smaller, which can lower fees on blockchains.
+**Simple:** Five friends approve one payment. Instead of attaching five signatures, they attach one combined signature, so the payment takes less space.
 
 ### secp256k1
 **Meaning:** The elliptic curve used by Bitcoin and Ethereum for key pairs and ECDSA signatures, offering 256-bit security with 64-byte signatures and public keys.
 **Usage:** "Ethereum addresses derive from secp256k1 public keys via Keccak-256 hashing."
 **Related:** ECDSA, Ed25519, key pair, signature
+**Plain:** secp256k1 is the elliptic curve, a type of math formula, that Bitcoin and Ethereum use for key pairs and digital signatures. A private key signs, and the public key checks.
+**Simple:** You sign a payment with your private key. Anyone can check it with your public key, and the check fails if the payment was changed.
 
 ### ECDSA (Elliptic Curve Digital Signature Algorithm)
 **Meaning:** A digital signature algorithm using elliptic curve cryptography to authenticate transactions, where anyone can verify but only the private key holder can sign.
 **Usage:** "ECDSA signatures authenticate Ethereum transactions from the sender's private key."
 **Related:** secp256k1, Ed25519, signature, verification
+**Plain:** ECDSA is a method to prove ownership of a digital key without sharing it. A sender signs a message with their private key, and anyone can check the signature to confirm it came from them.
+**Simple:** You send a message with a secret code. Anyone can check the code to see it came from you, but only you can create the code.
 
 ### Private Key
 **Meaning:** A secret cryptographic key that proves ownership and authorizes transactions, stored securely and never meant to be shared, as possession equals control of funds.
 **Usage:** "The private key signs transactions offline, never leaving the hardware wallet."
 **Related:** Public key, seed phrase, signing
+**Plain:** A private key is a secret number that proves you control crypto funds. Anyone who has it can approve spending from your account, so it must never be shared.
+**Simple:** Your private key is like a house key. Lose it and you're locked out. If someone copies it, they can walk in and take everything.
 
 ### Public Key
 **Meaning:** A publicly shareable cryptographic key derived from a private key, used by others to verify signatures and send assets to the corresponding address.
 **Usage:** "The public key lets anyone verify that a signature came from the private key holder."
 **Related:** Private key, address derivation, verification
+**Plain:** A public key is a code made from your private key that is safe to share. Others use it to check your signatures, and your address is made from it.
+**Simple:** You post a signed note and share your public key. Your friend uses it to check the note came from you unchanged.
 
 ### Address Derivation
 **Meaning:** The process of generating a blockchain address from a public key (e.g., last 20 bytes of Keccak-256 hash for Ethereum), creating the destination for funds.
 **Usage:** "Address derivation hashes the secp256k1 public key to produce the Ethereum address."
 **Related:** Public key, hash, checksum
+**Plain:** Address derivation turns a public key into a shorter blockchain address using a fixed scrambling step called hashing. In Ethereum, the address is the last 20 bytes of the hash.
+**Simple:** You run your long public key through the same scrambling steps each time and get the same short code. People send money to that code.
 
 ### BIP-44
 **Meaning:** A derivation path standard for HD wallets (m/purpose'/coin_type'/account'/change/index) ensuring consistent account structures across different cryptocurrencies.
 **Usage:** "BIP-44 path m/44'/60'/0'/0/0 derives the first Ethereum account from the seed."
 **Related:** BIP-32, derivation path, HD wallet
+**Plain:** BIP-44 is a standard path, like folder directions, for creating wallet accounts from one seed. The path includes the coin type, account and address numbers, so compatible wallets rebuild the same addresses.
+**Simple:** A seed works like a master key. Give two compatible wallets the same seed and the same path, and both find the same Ethereum address.
 
 ### Passphrase (BIP-39 Optional)
 **Meaning:** An optional extra word/password appended to the mnemonic seed, creating a distinct wallet (a "25th word") for plausible deniability or additional security.
 **Usage:** "Adding a passphrase creates a separate wallet from the same seed phrase for hidden funds."
 **Related:** Seed phrase, BIP-39, hidden wallet
+**Plain:** A passphrase is an extra word or password added to a seed phrase, creating a different wallet for extra security or to hide funds.
+**Simple:** You use the same seed phrase but add a secret word, making a new wallet that others can't find.
 
 ### Social Recovery Wallet
 **Meaning:** A smart contract wallet allowing designated guardians to help recover access if the user loses their key, without any single guardian having unilateral control.
 **Usage:** "Social recovery lets three trusted contacts approve a key rotation if the primary key is lost."
 **Related:** Account abstraction, guardians, recovery, smart wallet
+**Plain:** A social recovery wallet lets trusted contacts, called guardians, approve a new key if you lose yours. No single guardian can take over the wallet alone.
+**Simple:** You lose your phone. Three friends you chose each approve a new key, so you regain your wallet and no one friend can take it.
 
 ### Smart Contract Wallet
 **Meaning:** A wallet implemented as a smart contract (account abstraction) supporting programmable logic like multisig, recovery, spending limits, and gas sponsorship.
 **Usage:** "Smart contract wallets enable batched transactions and programmable spending rules."
 **Related:** Account abstraction, ERC-4337, multisig
+**Plain:** A smart contract wallet is an account run by a program on the blockchain, so it can follow rules you set, such as needing several approvals or a spending limit.
+**Simple:** Your wallet is like a bank account with built-in rules: it won't pay out until enough people approve, and it stops at your limit.
 
 ### EOA (Externally Owned Account)
 **Meaning:** A standard Ethereum account controlled by a private key (not a contract), capable of initiating transactions but lacking programmable logic.
 **Usage:** "EOAs pay gas in ETH and cannot batch multiple operations atomically like contract wallets."
 **Related:** Smart contract wallet, account abstraction
+**Plain:** An EOA is an Ethereum account controlled by a private key. It can start transactions but has no built-in program logic, unlike a contract wallet.
+**Simple:** You sign each payment yourself with your private key. The account can't follow rules on its own, like paying a bill automatically each month.
 
 ### ERC-4337 (Account Abstraction Standard)
 **Meaning:** The Ethereum standard for account abstraction using EntryPoint contracts and UserOperations, enabling gasless transactions, batching, and custom authentication.
 **Usage:** "The ERC-4337 wallet uses a bundler to submit UserOperations to the EntryPoint contract."
 **Related:** Account abstraction, UserOperation, EntryPoint, bundler
+**Plain:** An Ethereum standard that lets wallets be small programs with their own rules. It allows someone else to pay the fees, several actions bundled into one, and custom ways to approve actions.
+**Simple:** Your wallet app lets a friend cover the fee and sends three payments with one tap, approved by your fingerprint.
 
 ### UserOperation (UserOp)
 **Meaning:** The pseudotransaction format in ERC-4337 that encodes intent for account abstraction wallets, containing sender, nonce, callData, gas limits, and signature.
 **Usage:** "The bundler collects UserOperations from the mempool and submits them to the EntryPoint."
 **Related:** ERC-4337, EntryPoint, bundler, mempool
+**Plain:** A UserOperation is a signed request that tells a smart wallet what to do. It lists the sender, a counter that stops repeats, the action, fee limits, and the signature.
+**Simple:** You write a request: what to do and how much fee to allow. You sign it, so the wallet knows it really came from you.
 
 ### EntryPoint (ERC-4337)
 **Meaning:** The singleton contract every ERC-4337 wallet interacts with, handling UserOperation verification, execution, and nonce management.
 **Usage:** "All UserOperations flow through the EntryPoint contract for validation and execution."
 **Related:** ERC-4337, UserOperation, bundler
+**Plain:** A single contract handles all actions for ERC-4337 wallets, checking if operations are allowed, running them, and keeping track of used commands.
+**Simple:** A special box checks every action from a wallet, makes sure it's okay, does it, and keeps a list of what's already been done.
 
 ### Bundler (ERC-4337)
 **Meaning:** An actor that collects UserOperations from the mempool, bundles them into a single transaction, and submits to the EntryPoint while earning compensation.
 **Usage:** "Bundlers compete to include UserOperations efficiently and earn the paymaster fees."
 **Related:** ERC-4337, UserOperation, mempool
+**Plain:** A bundler gathers multiple user actions, combines them into one transaction, and sends it to the blockchain, getting paid for doing so.
+**Simple:** A bundler collects several user requests, packs them into one message, and sends it to the blockchain, then gets a reward.
 
 ### Paymaster (ERC-4337)
 **Meaning:** A contract/entity that sponsors gas for UserOperations, allowing users to pay fees in ERC-20 tokens or have fees covered entirely by a dApp.
 **Usage:** "The paymaster sponsors gas for new users, enabling gasless onboarding."
 **Related:** ERC-4337, gas sponsorship, UserOperation
+**Plain:** A paymaster is a contract that pays the gas fee for a user's transaction. The user can pay in another token instead, or the app can cover it completely.
+**Simple:** A game app pays the network fee for your move, so you can start playing without owning any coins for fees.
 
 ### WebAuthn / Passkey Wallet
 **Meaning:** A wallet authenticated via WebAuthn (passkeys) using device biometrics and secure enclaves, replacing seed phrases with fingerprint/face authentication.
 **Usage:** "Passkey wallets let users sign in with Face ID instead of managing a seed phrase."
 **Related:** Biometric, WebAuthn, account abstraction
+**Plain:** A wallet uses your device's fingerprint or face scan to log in, instead of a secret phrase. It keeps your keys safe in a secure part of the device.
+**Simple:** You open your wallet with Face ID, not a password. Your phone holds your keys safely, like a vault.
 
 ### MPC Wallet (Multi-Party Computation)
 **Meaning:** A wallet where key shares are distributed among multiple parties and signing occurs via cryptographic collaboration without any single party holding the full key.
 **Usage:** "MPC wallets split key shares between the user, the app, and a recovery partner."
 **Related:** Threshold signature, key shares, custody
+**Plain:** An MPC wallet splits control of a key into shares held by different parties. They sign together using cryptographic math, so no single party ever holds the full key.
+**Simple:** Three friends each hold a secret piece. To approve a payment, they run a joint calculation, so no friend ever sees the whole key.
 
 ### Threshold Signature Scheme (TSS)
 **Meaning:** A cryptographic protocol where a threshold of participants collaboratively create a signature without revealing individual key shares, enabling distributed custody.
 **Usage:** "The 2-of-3 threshold signature requires any two parties to co-sign a withdrawal."
 **Related:** MPC, multisig, Schnorr
+**Plain:** In a threshold signature scheme, several people each hold a key share. A set minimum, such as two of three, must cooperate to make one valid signature without revealing their shares.
+**Simple:** Three friends hold key shares. Any two can approve a withdrawal together, but one friend alone can't, and nobody reveals their share.
 
 ### Shamir's Secret Sharing
 **Meaning:** A secret sharing scheme splitting a seed into N shares where any K shares can reconstruct the secret, used for backup and recovery distributed storage.
 **Usage:** "Shamir sharing splits the seed into 5 shares requiring any 3 to reconstruct."
 **Related:** Threshold, backup, recovery
+**Plain:** A secret is divided into parts and stored in different places. To recover it, you need a certain number of those parts, not all of them.
+**Simple:** You split a treasure map into 5 pieces and hide them. To find the treasure, you need at least 3 pieces, not all 5.
 
 ### Cold Wallet / Cold Storage
 **Meaning:** Storage of private keys entirely offline (hardware wallet, paper) disconnected from any network, minimizing attack surface for long-term holdings.
 **Usage:** "Cold storage keeps the treasury keys on an air-gapped hardware device."
 **Related:** Hardware wallet, hot wallet, offline signing
+**Plain:** A cold wallet keeps private keys completely offline, such as on a hardware device or paper. This makes them much harder for online attackers to reach, so people use it for long-term holdings.
+**Simple:** You keep your wallet's private key on paper in a drawer, not on your phone, so online hackers have no network path to it.
 
 ### Hot Wallet
 **Meaning:** A wallet connected to the internet with keys accessible for signing, convenient for frequent use but exposed to online attacks.
 **Usage:** "Hot wallets hold small operating balances for instant payments."
 **Related:** Cold wallet, online wallet
+**Plain:** A hot wallet is a digital wallet connected to the internet, allowing quick access to funds for frequent transactions, but it's more vulnerable to online threats.
+**Simple:** You keep a little cash in your pocket for quick spending, but it's easier for thieves to steal than money in a safe.
 
 ### Air-Gapped Signing
 **Meaning:** Signing transactions on an offline device and transmitting only the signature via QR/USB to an online broadcaster, never exposing the private key.
 **Usage:** "Air-gapped signing uses QR codes to transfer unsigned transactions to the cold wallet."
 **Related:** Hardware wallet, offline, cold storage
+**Plain:** Air-gapped signing means an offline device signs a transaction. Only the signature leaves it, by QR code or USB, and an online device broadcasts it, so the private key never touches the internet.
+**Simple:** An offline device scans a payment's QR code and signs it. You scan the result with your online phone, which sends it.
 
 ### Watch-Only Wallet
 **Meaning:** A wallet that can view balances and addresses but cannot sign transactions, providing monitoring without key exposure.
 **Usage:** "The watch-only wallet on accounting software tracks treasury balances without signing ability."
 **Related:** Public key, monitoring, read-only
+**Plain:** A watch-only wallet shows a wallet's balances and addresses but holds no private keys, so it can't sign or send transactions. People can monitor funds without exposing the keys.
+**Simple:** An accountant opens a watch-only wallet to read balances. She tries to send coins, but it refuses because it lacks the secret key that approves payments.
 
 ### Key Rotation
 **Meaning:** The process of replacing a wallet's signing key with a new one, typically possible in smart contract wallets but requiring asset migration in EOAs.
 **Usage:** "Smart wallets support key rotation by updating the owner key without moving funds."
 **Related:** Smart contract wallet, recovery, security hygiene
+**Plain:** A smart wallet can change its secret code to a new one, keeping the same money safe. Regular wallets need to move funds when changing codes.
+**Simple:** Your smart wallet gets a new secret code, like a new house key, but your money stays in the same safe.
 
 ### Signing Flow (Transaction Signing)
 **Meaning:** The sequence from constructing a transaction, hashing it, signing with private key, and broadcasting the signed payload to the network.
 **Usage:** "The signing flow displays decoded data on the hardware screen for user confirmation."
 **Related:** Hardware wallet, ECDSA, broadcast
+**Plain:** Signing flow is the sequence for approving a payment: build the transaction, shrink it to a short fingerprint, create a signature with your secret key, then send the signed transaction to the network.
+**Simple:** After you approve the amount, your wallet stamps the payment with your secret key, which proves it's yours. It sends the stamped payment to the network.
 
 ### Blind Signing (Blind Sign)
 **Meaning:** Signing a transaction hash without displaying or understanding its contents, a dangerous practice in hardware wallets that can hide malicious operations.
 **Usage:** "Blind signing opaque calldata risks authorizing unintended token approvals."
 **Related:** Clear signing, hardware wallet, security
+**Plain:** Blind signing means approving a transaction without being able to read what it does. A hidden harmful action, like giving someone permission to spend your tokens, could be inside.
+**Simple:** Your wallet screen shows only random characters. You tap approve anyway, not knowing it might give a stranger permission to spend your tokens.
 
 ### Clear Signing
 **Meaning:** Displaying human-readable transaction details (recipient, amount, function) on the signing device before approval, preventing blind signing attacks.
 **Usage:** "Clear signing shows the exact token transfer details on the hardware wallet screen."
 **Related:** Blind signing, hardware wallet, verification
+**Plain:** Clear signing means the signing device shows readable details, like the recipient and amount, before you approve. This helps you spot a wrong or unexpected transaction.
+**Simple:** Your phone shows a message: 'Send 5 tokens to Alice.' You check it's correct, then tap approve.

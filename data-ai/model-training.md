@@ -4,338 +4,474 @@
 **Meaning:** The large-scale initial training of a model on a broad corpus, usually with a self-supervised objective like next-token prediction. It produces a base model that later gets adapted to specific tasks.
 **Usage:** "Pretraining is the expensive part; everything after it is table stakes."
 **Related:** Next-token prediction, Pretraining corpus, Fine-tuning
+**Plain:** The first, huge round of training where a model learns from a vast pile of text, usually by guessing the next word. The result is a general base model that is later adjusted for specific jobs.
+**Simple:** A child reads thousands of books of every kind before ever studying to become a nurse.
 
 ### Pretraining corpus
 **Meaning:** The raw dataset a model is pretrained on, typically web crawl, code, books and curated reference text. Its composition and quality shape what the base model knows and how it talks.
 **Usage:** "Our corpus is 60% web, 25% code and 15% curated text."
 **Related:** Data curation, Data mixture, Deduplication
+**Plain:** The giant collection of raw text a model first learns from, such as web pages, code and books. What goes into it shapes what the model knows and how it writes.
+**Simple:** A child raised on comics talks differently from one raised on encyclopedias.
 
 ### Next-token prediction (causal language modeling)
 **Meaning:** The objective of predicting the next token given all previous tokens, applied across a text sequence. It is what teaches a decoder transformer to generate text.
 **Usage:** "Causal language modeling loss drops as the model learns to complete common sequences."
 **Related:** Pretraining, Token, Cross-entropy loss
+**Plain:** Training a model to guess the next piece of text from everything before it, over and over across whole documents. This is how a language model learns to write text.
+**Simple:** Your phone keyboard sees "see you" and offers "tomorrow". Training repeats that guess across billions of sentences.
 
 ### Masked language modeling (MLM)
 **Meaning:** A pretraining objective that hides random tokens and asks the model to recover them from context on both sides. Characteristic of encoder models such as BERT.
 **Usage:** "The encoder was pretrained with MLM, so it sees both directions."
 **Related:** Next-token prediction, Pretraining, Tokenizer
+**Plain:** Training a model by hiding random words in a sentence and having it fill them in using the words on both sides. Models trained this way are good at understanding text rather than writing it.
+**Simple:** A fill-in-the-blank worksheet: "The ___ barked at the mail carrier." You use words before and after to guess "dog".
 
 ### Tokenizer
 **Meaning:** The component that splits text into tokens and maps them to IDs the model can embed. It defines the vocabulary and how much text a given context length can hold.
 **Usage:** "Check the tokenizer's vocabulary before estimating the context budget."
 **Related:** Token, Byte-pair encoding, Vocabulary size
+**Plain:** The part that chops text into small pieces and turns each piece into a number the model can use. It sets which pieces exist and so how much text fits in the model's limit.
+**Simple:** A label maker cuts "unbelievable" into "un", "believ", "able" and stamps a number on each strip.
 
 ### Token
 **Meaning:** An atomic unit of text a model reads and generates, usually a word fragment of a few characters. Costs, context limits and throughput are all measured in tokens.
 **Usage:** "That prompt is 1,800 tokens, so the answer will be billed separately."
 **Related:** Tokenizer, Context window, Throughput
+**Plain:** The small piece of text a model reads and writes, often part of a word. Prices, length limits and speed for language models are all counted in these pieces.
+**Simple:** "Sunflower" might be read as "sun" and "flower", two pieces, like two tiles in a word game.
 
 ### Byte-pair encoding (BPE)
 **Meaning:** A tokenizer algorithm that starts from characters and repeatedly merges the most frequent adjacent pair until it reaches the target vocabulary size. It is the dominant scheme for language models.
 **Usage:** "BPE splits rare words into readable fragments instead of unknown tokens."
 **Related:** Tokenizer, SentencePiece, Vocabulary size
+**Plain:** A way to build a text-chopping vocabulary: start with single letters, then keep joining the pair that appears together most often, until the vocabulary reaches the wanted size.
+**Simple:** Kids notice "t" and "h" always appear together, so they make one "th" tile, then a "the" tile.
 
 ### SentencePiece
 **Meaning:** A tokenizer library that treats text as a raw character stream, avoiding language-specific pre-tokenization. It supports both unigram and BPE models and is common in multilingual models.
 **Usage:** "The model ships a SentencePiece tokenizer, so pass raw text without splitting on spaces."
 **Related:** Byte-pair encoding, Tokenizer, Vocabulary size
+**Plain:** A tool that chops text into pieces by treating it as one long stream of characters, spaces included. Because it needs no language-specific word splitting first, it suits models that handle many languages.
+**Simple:** A chopping tool slices Japanese text, which has no spaces, the same way as English, like cutting one long ribbon.
 
 ### Vocabulary size
 **Meaning:** The number of distinct tokens a tokenizer can produce. Larger vocabularies shorten sequences but grow the embedding matrix.
 **Usage:** "At 32k vocabulary the average word is about 1.3 tokens."
 **Related:** Tokenizer, Embedding, Token
+**Plain:** How many different text pieces a chopping tool can produce. More pieces means text breaks into fewer chunks, but the model needs a bigger lookup table to store them.
+**Simple:** A big stamp set has a stamp for "hello"; a small one must stamp "hel" and "lo" separately.
 
 ### Special tokens
 **Meaning:** Reserved token IDs with structural meaning rather than text, such as start/end of sequence and role markers. They tell the model where a turn or document begins and ends.
 **Usage:** "We added a special token per tool schema so the model can reference each tool by ID."
 **Related:** Tokenizer, Chat template, Attention mask
+**Plain:** Reserved markers that carry structure instead of words, such as "start", "end" or "the user is speaking now". They show the model where a message or document begins and ends.
+**Simple:** In a play script, "ENTER" and "EXIT" are not lines anyone says; they show who is on stage.
 
 ### Chat template
 **Meaning:** The exact formatting convention that turns a list of system, user and assistant messages into a token sequence. Mismatching it at inference silently degrades quality.
 **Usage:** "Use the tokenizer's built-in chat template instead of hand-formatting messages."
 **Related:** Instruction tuning, Special tokens, Prompt formatting
+**Plain:** The exact layout that turns a list of chat messages, from the system, the user and the assistant, into one text a model reads. Using a different layout than it learned quietly makes answers worse.
+**Simple:** A form expects "last name, first name". Writing them backwards still fits, but the mail arrives addressed oddly.
 
 ### Context length (sequence length)
 **Meaning:** The maximum number of tokens the model can attend to at once. It bounds prompt plus completion size and drives attention memory cost.
 **Usage:** "We extended the context length from 8k to 32k with a few short training runs."
 **Related:** Context window, Attention, Token
+**Plain:** The most text pieces a model can consider at once, counting both your question and its answer. Longer limits cost much more memory.
+**Simple:** A whiteboard holds only so much writing, and your question and the answer must both fit on it.
 
 ### Sequence packing
 **Meaning:** Concatenating multiple short training examples into one fixed-length sequence so the batch has no wasted padding. Attention masks keep examples from attending across boundaries.
 **Usage:** "Packing cut our training steps by 30% because the average example was 300 tokens."
 **Related:** Padding, Attention mask, Token budget
+**Plain:** Fitting several short training examples into one fixed-length slot so no space is wasted on filler. Hidden markings stop each example from reading the ones beside it.
+**Simple:** You pack three short songs onto one mixtape side instead of leaving blank tape after each.
 
 ### Padding
 **Meaning:** Filling shorter sequences in a batch up to a common length, usually with a pad token. Padding is masked out of the loss and attention.
 **Usage:** "Left-pad inputs for generation-heavy batched inference."
 **Related:** Attention mask, Sequence packing, Token
+**Plain:** Adding filler pieces to shorter texts so a whole group lines up at the same length. The model is told to ignore the filler when reading and learning.
+**Simple:** Short shelves in a row get empty boxes added so every shelf is the same length.
 
 ### Attention mask
 **Meaning:** A binary mask telling the model which positions are real tokens and which are padding or otherwise hidden. Incorrect masks are a common cause of silent quality bugs.
 **Usage:** "Make sure the attention mask excludes padding, or the model attends to zeros."
 **Related:** Padding, Attention, Causal mask
+**Plain:** A list of yes-or-no marks telling the model which positions are real text and which are filler or should be hidden. A wrong mask can quietly hurt results without any error.
+**Simple:** Sticky notes cover the blank lines of a form so the reader skips them and reads only the filled ones.
 
 ### Fine-tuning
 **Meaning:** Continuing to train a pretrained model on a narrower dataset so it adapts to a task, style or domain. It usually takes far fewer data and compute than pretraining.
 **Usage:** "Fine-tune on our support tickets for three epochs at a low learning rate."
 **Related:** Pretraining, Full fine-tuning, LoRA
+**Plain:** Training an already-trained model a bit more on a smaller, focused set of examples so it fits a task, style or topic. It needs far less data and computing power than the first training.
+**Simple:** A trained chef spends a week learning one restaurant's menu instead of going back to cooking school.
 
 ### Full fine-tuning
 **Meaning:** Updating every parameter of the model during adaptation, as opposed to only a subset or adapters. It is more powerful but needs the memory to hold optimizer states for all weights.
 **Usage:** "Full fine-tuning a 70B model needs multi-node training; LoRA fits on one node."
 **Related:** Fine-tuning, LoRA, PEFT
+**Plain:** Adjusting every one of a model's numbers when adapting it, instead of only some or small add-ons. It is the most flexible way but needs a lot of memory for all the training bookkeeping.
+**Simple:** Repainting every room in a house rather than just adding a few posters.
 
 ### Frozen layers
 **Meaning:** Parameters held at their pretrained values during training, so gradients do not update them. Freezing the lower blocks is a cheap way to keep training memory low.
 **Usage:** "Freeze the first 24 layers and train the top 8 plus the head."
 **Related:** Fine-tuning, LoRA, Backpropagation
+**Plain:** Parts of a model that are locked at their learned values while the rest keeps training. Locking the lower parts saves memory and keeps their earlier skills.
+**Simple:** You renovate the top floor of a house while the foundation stays untouched.
 
 ### LoRA (low-rank adaptation)
 **Meaning:** A fine-tuning method that freezes the base weights and learns small low-rank matrices added to them. It cuts trainable parameters by orders of magnitude and produces tiny adapter files.
 **Usage:** "Ship each customer as a separate LoRA on the same base model."
 **Related:** QLoRA, PEFT, Adapter
+**Plain:** A way to adapt a model by keeping its original numbers locked and learning small extra tables that are added on top. Far fewer numbers are trained, and the result is a tiny file.
+**Simple:** Instead of reprinting a textbook, you stick small correction notes onto its pages. The notes fit in an envelope.
 
 ### LoRA rank (r)
 **Meaning:** The inner dimension of LoRA's low-rank matrices, controlling adapter capacity. Typical values are 4 to 64; higher rank learns more but uses more memory.
 **Usage:** "Rank 16 was enough for style; rank 64 helped on a new domain."
 **Related:** LoRA, LoRA alpha, Hyperparameter
+**Plain:** A setting that decides how big LoRA's small extra tables are, and so how much they can learn. A higher value learns more but uses more memory.
+**Simple:** A sticky-note pad with more lines lets you write longer corrections, but the pad gets bulkier.
 
 ### LoRA alpha (scaling)
 **Meaning:** A scaling constant multiplying the LoRA update, usually set as a multiple of the rank. The effective learning strength is alpha divided by rank.
 **Usage:** "We set alpha to twice the rank, which kept the same effective scaling across sizes."
 **Related:** LoRA, LoRA rank, Learning rate
+**Plain:** A number that multiplies how strongly LoRA's learned changes affect the model, usually set relative to the rank. The real strength is alpha divided by the rank.
+**Simple:** A volume knob on the correction notes decides how loudly they override the original book.
 
 ### QLoRA
 **Meaning:** LoRA applied on top of a quantized base model, typically 4-bit NormalFloat weights, so large models can be fine-tuned on a single GPU. Only the adapters are trained in higher precision.
 **Usage:** "QLoRA let us tune the 70B on one 48 GB card."
 **Related:** LoRA, Quantization, Memory footprint
+**Plain:** LoRA used on a model whose original numbers are stored in a squeezed, low-detail form to save memory. This lets a large model be adapted on one graphics card, while the small add-ons train at full detail.
+**Simple:** You keep the big textbook as a compact photocopy but write your correction notes in clear, full-size handwriting.
 
 ### PEFT (parameter-efficient fine-tuning)
 **Meaning:** The family of methods that train a small fraction of parameters (adapters, LoRA, prefix tuning) and leave the rest fixed. They make fine-tuning cheap to store and to serve.
 **Usage:** "With PEFT we can keep 200 customer adapters on one disk."
 **Related:** LoRA, Adapter, Fine-tuning
+**Plain:** A family of methods that adapt a model by training only a small part of it and leaving the rest locked. The trained parts are small, so they are cheap to store and switch.
+**Simple:** One phone with many swappable cases: each case changes the look, but you never buy a new phone.
 
 ### Adapter
 **Meaning:** A small set of added layers, trained while the base model stays frozen, that adapts the model's behavior. Adapters are portable and can be attached or switched at inference.
 **Usage:** "Attach the legal adapter only for the legal use case and keep the base shared."
 **Related:** LoRA, PEFT, Adapter merging
+**Plain:** A small set of added layers trained while the main model stays locked, changing how it behaves. Adapters can be attached, removed or swapped when the model is used.
+**Simple:** A camera keeps its body but clicks on a macro lens for close-ups, then a wide lens for landscapes.
 
 ### Adapter merging (LoRA merge)
 **Meaning:** Folding trained adapter weights back into the base weights so inference needs no extra computation. Merging is exact but makes per-request adapter switching impossible unless you reload.
 **Usage:** "Merge the LoRA into the base for production, or keep it separate to hot-swap."
 **Related:** LoRA, Adapter, Model merging
+**Plain:** Folding a trained add-on's changes permanently into the main model's numbers, so using it costs nothing extra. Afterward you can no longer swap add-ons per request without reloading the model.
+**Simple:** You glue the macro lens onto the camera. Close-ups are quicker, but switching to another lens now means a new camera.
 
 ### Prompt tuning (soft prompts)
 **Meaning:** Learning a small set of continuous embedding vectors, prepended to the input, instead of changing model weights. It is extremely compact but usually less accurate than LoRA.
 **Usage:** "Prompt tuning needs one vector per task but lags LoRA on quality."
 **Related:** Prefix tuning, PEFT, LoRA
+**Plain:** Instead of changing the model, training a few learned number lists that are placed in front of every input. It is extremely small but usually less accurate than LoRA.
+**Simple:** Before every order, you whisper the same secret code phrase to the chef, and the food comes out spicier.
 
 ### Prefix tuning
 **Meaning:** A PEFT method that learns per-layer key/value prefixes prepended to the attention computation. It steers the model without touching its weights.
 **Usage:** "Prefix tuning consumed the first slots of the KV cache, so budget for it."
 **Related:** Prompt tuning, PEFT, KV cache
+**Plain:** A light adaptation method that learns extra hidden inputs added at the start of each layer's word-weighing step. It steers the model's answers without changing the model's own numbers.
+**Simple:** Every floor of an office gets a fixed memo at the top of its inbox, quietly steering every decision made there.
 
 ### Catastrophic forgetting
 **Meaning:** The tendency of a model to lose previously learned abilities when trained hard on a narrow new dataset. It is the main risk of aggressive fine-tuning.
 **Usage:** "After the narrow fine-tune the model forgot how to follow general instructions."
 **Related:** Continual pretraining, Fine-tuning, Model merging
+**Plain:** When a model trained hard on a narrow new set of examples loses skills it had before. It is the main danger of pushing adaptation too far.
+**Simple:** After a month drilling only chess openings, a player forgets how to finish a game.
 
 ### Continual pretraining (continued pretraining)
 **Meaning:** Further pretraining of a base model on a new corpus or domain without resetting what it already knows. It sits between pretraining and fine-tuning in cost.
 **Usage:** "We did a short continual pretraining pass on clinical notes before the task fine-tune."
 **Related:** Pretraining, Fine-tuning, Catastrophic forgetting
+**Plain:** Training a base model further on a big pile of new text, such as one field's documents, while keeping what it already knows. It costs less than first training but more than ordinary adapting.
+**Simple:** A general doctor reads a year of heart journals before specializing, without forgetting basic medicine.
 
 ### SFT (supervised fine-tuning)
 **Meaning:** Fine-tuning a base model on examples of desired input-output behavior, usually instruction-response pairs. It teaches the model to follow instructions and adopt a chat format.
 **Usage:** "SFT on 20k curated instruction pairs made the base model usable in chat."
 **Related:** Instruction tuning, Fine-tuning, Preference data
+**Plain:** Training a base model on examples of the exact answers wanted for given requests, usually instruction and reply pairs. This teaches it to follow instructions and use a chat format.
+**Simple:** A new waiter studies cards: "Guest asks for water" on one side, the ideal reply on the other.
 
 ### Instruction tuning
 **Meaning:** The step that teaches a model to respond to instructions, using datasets of prompts with high-quality target answers. It is what turns a text completer into an assistant.
 **Usage:** "Instruction tuning is mostly about data quality, not data volume."
 **Related:** SFT, Instruction dataset, Chat template
+**Plain:** Training a model on requests paired with high-quality answers so it learns to respond to instructions. This turns a model that just continues text into a helpful assistant.
+**Simple:** Before: you type "Write a poem" and it adds "about spring, she said." After: it writes the poem.
 
 ### Instruction dataset
 **Meaning:** A collection of instruction-response pairs used for instruction tuning, ideally diverse in task type, length and difficulty. Its coverage determines what the model can do reliably.
 **Usage:** "The instruction dataset had no math tasks, so the model failed them."
 **Related:** Instruction tuning, Data curation, Synthetic data
+**Plain:** A collection of requests paired with good answers, used to teach a model to follow instructions. It should vary in task type, length and difficulty, since gaps in it become gaps in the model.
+**Simple:** A cooking class practices soups and salads but never baking. Graduates struggle when asked for a cake.
 
 ### Base model
 **Meaning:** The raw pretrained model before instruction tuning or alignment. It completes text and has no built-in assistant behavior or safety training.
 **Usage:** "The base model will happily continue the prompt; it is the chat model you want to talk to."
 **Related:** Chat model, Pretraining, Foundation model
+**Plain:** The model right after its first big training, before it is taught to follow instructions or behave safely. It only continues whatever text it is given.
+**Simple:** You type "Dear Sam," and it keeps writing a letter instead of answering your question.
 
 ### Chat model (instruct model)
 **Meaning:** A model that has been fine-tuned and aligned to hold conversations and follow instructions. It expects the chat template of its training format.
 **Usage:** "Use the chat model with the system prompt slot, not raw text completion."
 **Related:** Base model, Instruction tuning, Chat template
+**Plain:** A model that was further trained to hold conversations and follow instructions. It expects messages laid out in the same format it was trained on.
+**Simple:** You ask "What is the capital of France?" and it replies "Paris" instead of continuing your sentence.
 
 ### Preference data
 **Meaning:** Pairs or rankings of outputs where a preferred answer is marked, used to train reward models or do preference optimization. It encodes taste, safety and style rather than exact targets.
 **Usage:** "Collect 10k preference pairs from reviewers before running DPO."
 **Related:** RLHF, DPO, Reward model
+**Plain:** Sets of answers where people mark which one is better, used to teach a model what is preferred. It captures taste, safety and style rather than one exact right answer.
+**Simple:** A taster tries two soups and points at the better one, again and again, without writing any recipe.
 
 ### RLHF (reinforcement learning from human feedback)
 **Meaning:** An alignment pipeline that trains a reward model on human preferences and then optimizes the model's policy against it with reinforcement learning. It shapes style and safety beyond imitation of demonstration data.
 **Usage:** "RLHF is the stage that taught the model to be helpful and polite, not SFT."
 **Related:** Reward model, PPO, Preference data
+**Plain:** A training process with two stages: first a scoring model learns from people's choices between answers, then the main model practices and is nudged toward answers that score higher.
+**Simple:** A comedian learns what an audience laughs at, then rehearses jokes in front of a friend who predicts the laughs.
 
 ### Reward model
 **Meaning:** A model trained to score how much humans would prefer a given output, used as the reward signal in RLHF. It is a proxy for human judgment and can be gamed.
 **Usage:** "The reward model scores each rollout and the policy is nudged toward higher scores."
 **Related:** RLHF, Reward hacking, Preference data
+**Plain:** A model trained to guess how much people would like a given answer, used as the score during RLHF training. It only stands in for real judgment, so it can be fooled.
+**Simple:** A robot judge learned that people like long essays, so it rewards a padded essay full of nonsense.
 
 ### PPO (proximal policy optimization)
 **Meaning:** The reinforcement learning algorithm most used in RLHF to update a model against a reward score, clipped to avoid large policy steps. It is complex and needs several models in memory.
 **Usage:** "PPO needs a policy, reference, reward and value model: that is a lot of GPUs."
 **Related:** RLHF, KL divergence, Reward model
+**Plain:** The step-by-step learning method most often used in RLHF to push a model toward higher-scoring answers, while limiting how much it changes at each step. It is complex and needs several models loaded at once.
+**Simple:** A coach improves a runner's form with small tweaks each week, never overhauling it all at once.
 
 ### DPO (direct preference optimization)
 **Meaning:** A preference optimization method that trains directly on preferred vs rejected answers without a separate reward model or RL loop. It is much simpler to run than PPO and widely used for alignment tuning.
 **Usage:** "We swapped PPO for DPO and got most of the alignment win with a fraction of the infrastructure."
 **Related:** RLHF, Preference data, Reward model
+**Plain:** A way to teach a model people's preferences by training it directly on pairs of better and worse answers. It skips the separate scoring model and practice loop, so it is much simpler.
+**Simple:** Instead of hiring a judge, you show the student pairs of essays marked "better" and "worse" and let them study.
 
 ### RLAIF (reinforcement learning from AI feedback)
 **Meaning:** Using an AI model rather than humans to generate preference labels or critiques for alignment training. It scales feedback collection but risks inheriting the judge model's biases.
 **Usage:** "RLAIF gave us preference labels overnight instead of a two-week labeling project."
 **Related:** RLHF, LLM judge, Synthetic data
+**Plain:** An AI model, instead of people, judges which answers are better or writes critiques for training. This collects feedback faster and at larger scale, but the judge's own biases can be copied.
+**Simple:** A robot judge grades thousands of essays overnight, but it always favors essays that sound like its own writing.
 
 ### GRPO (group relative policy optimization)
 **Meaning:** A policy optimization variant that scores a group of sampled answers against each other, removing the need for a learned value model. It is popular for reasoning-focused fine-tuning.
 **Usage:** "GRPO gave us strong math gains with just the verifiable reward."
 **Related:** RLHF, PPO, Reward model
+**Plain:** A training method that has the model produce several answers to the same question, then scores each against the group's average. It needs no extra model to predict scores, and is popular for training step-by-step reasoning.
+**Simple:** Five students solve one puzzle. Those who beat the class average are praised; those below it are corrected.
 
 ### Rejection sampling
 **Meaning:** Generating many candidate answers and keeping only those that pass a verifier, then training on the survivors. A cheap way to improve a model without RL.
 **Usage:** "Rejection sampling with a verifier produced 30k high-quality traces for SFT."
 **Related:** Best-of-N, Verifier, Synthetic data
+**Plain:** Having a model write many possible answers, keeping only those that pass a checker, and then training on the kept ones. It improves the model without a full practice-and-reward loop.
+**Simple:** A baker bakes twenty loaves, throws out any that fail the squeeze test, and copies the recipe of the keepers.
 
 ### Best-of-N (BoN)
 **Meaning:** Sampling N candidate responses at inference and selecting the best by a scorer or verifier. It trades latency and cost for quality.
 **Usage:** "Best-of-N with N=4 lifted the pass rate four points at four times the latency."
 **Related:** Rejection sampling, Sampling, LLM judge
+**Plain:** When answering, the model writes several answers and a scoring check picks the best one to return. Quality goes up, but the answer takes longer and costs more.
+**Simple:** You take five photos of the same pose and post only the one where nobody blinked.
 
 ### Verifier (reward scorer)
 **Meaning:** A mechanism that checks whether an answer is correct, from unit tests to a learned scorer, and is used to filter or rank candidates. Verifiable rewards are the backbone of reasoning training.
 **Usage:** "The verifier runs the tests against each candidate solution."
 **Related:** Rejection sampling, Reward model, Evaluation
+**Plain:** Something that checks whether an answer is correct, from running test programs to a trained scoring model. It is used to filter or rank candidate answers, especially when training reasoning.
+**Simple:** A calculator checks each student's math answer and marks it right or wrong.
 
 ### Distillation
 **Meaning:** Training a smaller student model to reproduce the behavior of a larger teacher, using the teacher's outputs or probability distributions. It compresses capability into a cheaper model.
 **Usage:** "Distill the big model's answers on 500k prompts so the small one can serve production."
 **Related:** Teacher-student, Logit distillation, Synthetic data
+**Plain:** Training a smaller model to copy how a larger model behaves, using the larger one's answers or its likelihoods for each answer. The result keeps much of the skill but is cheaper to run.
+**Simple:** An apprentice watches a master chef cook thousands of dishes and learns to make them in a smaller kitchen.
 
 ### Teacher-student
 **Meaning:** The setup where a stronger teacher produces targets and a smaller student learns from them. The student can exceed what it would learn from raw data or labels alone.
 **Usage:** "Use the teacher on the hardest 10% of prompts and the student on the rest."
 **Related:** Distillation, Logit distillation, Model cascading
+**Plain:** A setup where a stronger model creates the answers and a smaller model learns from them. The smaller model can end up better than if it had learned from raw data or labels alone.
+**Simple:** A tutor explains why each answer is right, so the pupil learns more than from an answer key.
 
 ### Logit distillation (soft labels)
 **Meaning:** Distillation that transfers the teacher's full probability distribution over classes, not just its top answer, by matching logits with a temperature. It carries richer signal about confusable alternatives.
 **Usage:** "Logit distillation with T=2 worked better than matching only the argmax labels."
 **Related:** Distillation, Softmax temperature, Teacher-student
+**Plain:** Distillation where the small model copies the big model's full spread of likelihoods over every answer, not just its top pick. This shows which wrong answers were close calls.
+**Simple:** The teacher says "mostly a wolf, a bit husky, surely not a cat" instead of just "wolf".
 
 ### Model cascading
 **Meaning:** Routing requests through a cheap model first and escalating to a larger model when confidence or quality checks fail. It lowers average cost while preserving quality on hard cases.
 **Usage:** "Cascade: the small model answers, and the big one only takes the escalations."
 **Related:** Teacher-student, Confidence threshold, Model routing
+**Plain:** Requests go to a cheap model first and move to a bigger model only when the first one is unsure or fails a quality check. This lowers average cost while keeping hard cases handled well.
+**Simple:** A store clerk answers easy questions and calls the manager only for tricky refunds.
 
 ### Synthetic data
 **Meaning:** Training examples generated by a model rather than collected from people or the world. It scales data collection but can amplify a model's errors and narrow its diversity.
 **Usage:** "The synthetic data made the model too similar to its teacher, with that same formal tone."
 **Related:** Teacher-student, Data curation, Rejection sampling
+**Plain:** Training examples made by a model instead of collected from people or the real world. It can produce lots of data quickly, but can multiply the model's mistakes and make the data less varied.
+**Simple:** A photocopy of a photocopy: quick to make many, but smudges spread and every copy looks alike.
 
 ### Curriculum learning
 **Meaning:** Ordering training examples from easy to hard so the model builds capability gradually. It can speed convergence and improve final performance on hard tasks.
 **Usage:** "Start curriculum learning with short contexts, then move to long documents."
 **Related:** Training schedule, Fine-tuning, Data mixture
+**Plain:** Ordering training examples from easy to hard so the model builds skill step by step. This can help it learn faster and end up better at hard tasks.
+**Simple:** A piano student plays scales first, then simple songs, and only later tries a full concerto.
 
 ### Checkpoint
 **Meaning:** A saved snapshot of model weights and optimizer state at some step of training. Checkpoints allow resuming, rollback and selecting the best model instead of the last one.
 **Usage:** "Always evaluate checkpoints on the held-out set and pick the best by validation."
 **Related:** Early stopping, Activation checkpointing, Training reproducibility
+**Plain:** A saved copy of a model's learned numbers and training progress at some point during training. It lets you resume after a crash, go back, or pick the best version instead of the last.
+**Simple:** A game saves at each level, so after a bad boss fight you reload the save instead of starting over.
 
 ### Activation checkpointing (gradient checkpointing)
 **Meaning:** Trading compute for memory by not storing intermediate activations and recomputing them during backward pass. It lets much larger batches or models fit on the same GPU.
 **Usage:** "Enable activation checkpointing and you can double the sequence length."
 **Related:** Memory footprint, Batch, Backpropagation
+**Plain:** Saving memory during training by throwing away in-between results and recalculating them when they are needed again. It costs extra computing time but lets bigger models or batches fit on the same graphics card.
+**Simple:** Instead of writing down every step of a long sum, you jot a few totals and redo the middle steps when checking.
 
 ### Mixed precision
 **Meaning:** Running most training ops in 16-bit while keeping critical accumulations in 32-bit, so memory and time drop with little quality loss. Modern setups use bfloat16 where available.
 **Usage:** "Mixed precision cut step time by 40% with no loss difference."
 **Related:** bf16, fp16, Memory footprint
+**Plain:** Doing most training math with shorter, less exact numbers while keeping the most sensitive running totals in longer, exact ones. This saves memory and time with little loss in quality.
+**Simple:** A shopper rounds each price to the nearest coin for speed but keeps the running total exact.
 
 ### bfloat16 (bf16)
 **Meaning:** A 16-bit floating point format with 8 exponent bits and reduced mantissa, preferred for training because it keeps the dynamic range of fp32. It rarely needs loss scaling.
 **Usage:** "Turn on bf16 in the trainer config if the GPU supports it."
 **Related:** fp16, Mixed precision, Memory footprint
+**Plain:** A short number format that keeps the same range of very big and very small values as the standard longer format, but with fewer digits of detail. That makes training with it stable without extra tricks.
+**Simple:** A ruler that reaches from a millimeter to a kilometer but only shows marks every so often.
 
 ### fp16 (half precision)
 **Meaning:** A 16-bit float with a smaller exponent range that needs loss scaling to avoid underflow during training. It halves memory relative to fp32.
 **Usage:** "Switch to fp16 with dynamic loss scaling on older hardware that lacks bf16."
 **Related:** bf16, Mixed precision, Gradient
+**Plain:** A short number format that uses half the memory of the standard format but covers a narrower range. Very tiny values can round to zero during training, so the numbers are usually scaled up first.
+**Simple:** A bathroom scale that reads half as precisely and shows nothing when a feather lands on it.
 
 ### Gradient accumulation
 **Meaning:** Summing gradients over several micro-batches before one optimizer step, simulating a larger batch than fits in memory. It lets you hit a target effective batch size on a small GPU.
 **Usage:** "Batch 1 per GPU with gradient accumulation 16 gave the same result as batch 16."
 **Related:** Batch, Micro-batch, Memory footprint
+**Plain:** Adding up the training corrections from several small groups of examples before making one update. This acts like training on one big group that would not fit in memory.
+**Simple:** You can only carry four grocery bags, so you make three trips and unpack everything at once.
 
 ### Loss spike
 **Meaning:** An abrupt increase in the loss during training, often from a bad batch, too high a learning rate or an unstable layer. Clipping or skipping the step usually recovers it.
 **Usage:** "There is a spike at step 4,000: roll back to the previous checkpoint and decay faster."
 **Related:** Exploding gradients, Gradient clipping, Learning rate
+**Plain:** A sudden jump in the model's error during training, often from a bad group of examples, too fast a learning setting, or an unsteady part of the model. Capping or skipping that step usually lets training recover.
+**Simple:** A runner's pace chart is smooth, then one lap is wildly slow after tripping on a stone.
 
 ### Learning-rate schedule for fine-tuning
 **Meaning:** The deliberate low peak learning rate and short decay used when adapting a pretrained model. Fine-tuning at pretraining rates destroys what the model already knows.
 **Usage:** "Use 2e-5 with linear decay and two epochs: do not go higher."
 **Related:** Learning rate, Fine-tuning, Catastrophic forgetting
+**Plain:** When adapting a trained model, the step size for each update is kept low and then lowered further over a short time. Large steps like those used in first training can wipe out what the model knew.
+**Simple:** Touching up a finished painting with a fine brush, not repainting it with a roller.
 
 ### Tokens seen (token budget)
 **Meaning:** The total number of training tokens processed, often many times the model's parameter count. Scaling laws tie quality to this quantity and to data diversity.
 **Usage:** "We trained on 2T tokens seen across the full mixture."
 **Related:** Pretraining, Epoch, Data mixture
+**Plain:** The total number of text pieces a model has processed during training, often many times larger than its number of adjustable values. Model quality grows with this amount and with how varied the text is.
+**Simple:** A reader who has gone through a thousand books knows more than one who has reread ten.
 
 ### Data curation
 **Meaning:** Selecting, cleaning and organizing training data so that quality and coverage are deliberate rather than accidental. In modern LLM work it is often the largest lever.
 **Usage:** "Manually curated 5% of the corpus and saw a larger gain than doubling the data."
 **Related:** Deduplication, Quality filtering, Data mixture
+**Plain:** Choosing, cleaning and organizing training data on purpose, so its quality and coverage are planned rather than left to chance. For large language models, it is often what changes results the most.
+**Simple:** A librarian picks which books go on the shelves, removes torn ones and makes sure every subject is covered.
 
 ### Deduplication (dedup)
 **Meaning:** Removing duplicate or near-duplicate examples from a training corpus, using hashes or similarity measures like MinHash. It reduces memorization and wasted compute.
 **Usage:** "After dedup the corpus halved but the loss did not get worse."
 **Related:** Data curation, MinHash, Memorization
+**Plain:** Removing repeated or nearly repeated examples from training data, by comparing short fingerprints or how similar the texts are. This stops the model memorizing repeats and wasting training time.
+**Simple:** Your photo app finds twelve shots of the same sunset and keeps just one.
 
 ### MinHash (SimHash)
 **Meaning:** A locality-sensitive hashing technique that estimates Jaccard similarity between documents quickly, used for near-duplicate detection at corpus scale. It finds paraphrased or lightly edited copies, not just exact matches.
 **Usage:** "Run MinHash over shards and drop anything above 0.8 similarity."
 **Related:** Deduplication, Data curation, Feature
+**Plain:** A quick way to estimate how much two documents overlap by comparing short fingerprints instead of the full texts. It spots lightly edited or reworded copies in huge collections, not just exact matches.
+**Simple:** A teacher spots two essays sharing most of their phrases, even though one swapped a few words around.
 
 ### Data mixture
 **Meaning:** The proportions of different data sources in the training set, such as code, web and math. Small changes in the mixture can shift model strengths significantly.
 **Usage:** "Tune the data mixture toward code and the reasoning benchmarks improve."
 **Related:** Pretraining corpus, Curriculum learning, Data curation
+**Plain:** The share each kind of source gets in the training data, such as code, web pages and math. Small changes in these shares can noticeably shift what the model is good at.
+**Simple:** A smoothie with more banana tastes different from one with more berries, even with the same fruits.
 
 ### Quality filtering
 **Meaning:** Automated or manual rules that remove low-quality documents, such as boilerplate, spam or garbage token sequences. It improves the efficiency of every token spent training.
 **Usage:** "The quality filter drops pages that are mostly navigation text."
 **Related:** Data curation, Deduplication, Data quality
+**Plain:** Rules, automatic or by hand, that remove poor documents like spam, repeated page clutter or gibberish before training. Each piece of text used for training then teaches more.
+**Simple:** A gold panner shakes the pan so mud and pebbles wash out and only the shiny bits stay.
 
 ### Training reproducibility
 **Meaning:** Making training runs repeatable by fixing seeds, deterministic kernels and recorded configs. Full bit-exact determinism is often not achievable, so runs are usually compared approximately.
 **Usage:** "Set the seed but do not expect bit-exact reruns on a different GPU count."
 **Related:** Seed, Checkpoint, Data lineage
+**Plain:** Making training runs repeatable by fixing random starting values, using predictable calculations and recording all settings. Exact identical results are often impossible, so runs are usually compared roughly.
+**Simple:** Two bakers follow the same written recipe; the cakes come out nearly the same, though not crumb for crumb.
 
 ### Seed
 **Meaning:** The random seed controlling initialization, shuffling, dropout and sampling. Fixing it makes experiments comparable; varying it shows how much variance is noise. In image generation, the same seed, prompt and settings give the same image.
 **Usage:** "Run three seeds before claiming that 0.3-point improvement is real."
 **Related:** Training reproducibility, Hyperparameter tuning, Variance
+**Plain:** A starting number that controls all the random choices in training or generation, like shuffling. Using the same one repeats the same choices; changing it shows how much results vary by chance.
+**Simple:** Typing the same world code in a building game creates the exact same map every time.
 
 ### Model merging
 **Meaning:** Combining two models sharing a base architecture by averaging or interpolating their weights, or by merging task-specific adapters. It creates a single model with blended strengths.
 **Usage:** "Merge the math and chat fine-tunes with a weighted average and compare on both tasks."
 **Related:** Adapter merging, Fine-tuning, Catastrophic forgetting
+**Plain:** Combining two models built on the same design by averaging or blending their learned numbers, or by merging their add-ons. The result is one model with a mix of both strengths.
+**Simple:** You blend a recipe for fluffy pancakes with one for crispy pancakes and get pancakes with some of each.
 
 ### Overfitting on small fine-tuning sets
 **Meaning:** When a small task dataset is repeated for several epochs, memorizing examples instead of generalizing. Manifests as perfect validation on those examples but weak performance on new ones.
 **Usage:** "With 800 examples we saw overfitting by epoch 3, so drop to one epoch."
 **Related:** Overfitting, Epoch, Early stopping
+**Plain:** When a model trains many times on a small set of examples, it memorizes them instead of learning the general skill. It then does perfectly on those examples but poorly on new ones.
+**Simple:** A student memorizes ten practice tests word for word, then fails the real exam with new questions.

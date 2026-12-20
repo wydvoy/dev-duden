@@ -2,338 +2,474 @@
 **Meaning:** A compiler-instrumented runtime checker that detects memory, type, threading, and undefined-behavior errors during execution.
 **Usage:** "enable the sanitizer build in CI to catch memory bugs."
 **Related:** ASan, UBSan, TSan
+**Plain:** A sanitizer checks a program's memory and other operations while it runs, finding errors like leaks or invalid access.
+**Simple:** You run a game, and it crashes when you touch a hidden wall. The sanitizer shows you tried to use memory that wasn't allowed.
 
 ### AddressSanitizer (ASan)
 **Meaning:** A fast memory error detector that catches out-of-bounds accesses, use-after-free, and leak bugs using shadow memory and redzones.
 **Usage:** "ASan caught the heap buffer overflow in the parser."
 **Related:** shadow memory, redzone, MSan
+**Plain:** AddressSanitizer checks for memory problems like accessing invalid areas or using freed memory. It uses extra memory to track these issues as your program runs.
+**Simple:** You write a game where characters move on a grid. ASan spots when a character steps off the grid or tries to move after being removed.
 
 ### UndefinedBehaviorSanitizer (UBSan)
 **Meaning:** A checker for undefined behavior such as signed overflow, invalid shifts, null dereferences, and out-of-bounds array indexing.
 **Usage:** "UBSan flagged the signed overflow in the loop counter."
 **Related:** undefined behavior, sanitizer, integer overflow
+**Plain:** UBSan watches a running program for actions the language leaves undefined, such as signed-number overflow or invalid shifts. It reports each one, because the results are unpredictable.
+**Simple:** A game adds points to a signed whole-number score until it exceeds its largest value. UBSan prints a report naming that exact line.
 
 ### MemorySanitizer (MSan)
 **Meaning:** A detector for reads of uninitialized memory, tracking initializedness byte by byte through the program.
 **Usage:** "MSan reported the uninitialized read before the branch."
 **Related:** uninitialized memory, shadow memory, sanitizer
+**Plain:** MemorySanitizer checks if a program reads data that hasn't been set yet. It tracks each byte of memory to find where this happens.
+**Simple:** You read a number from a box that was never filled. MemorySanitizer points out that the box was empty when you tried to use it.
 
 ### ThreadSanitizer (TSan)
 **Meaning:** A data race detector that instruments memory accesses and synchronization to find conflicting accesses without ordering.
 **Usage:** "TSan reported the race between the worker thread and the cleanup thread."
 **Related:** data race, happens-before, sanitizer
+**Plain:** ThreadSanitizer adds checks to a program. It flags cases where separate parts of the program use the same memory without an agreed order and at least one writes to it.
+**Simple:** One task reads your score while another can change it. ThreadSanitizer points to both lines because nothing sets their order.
 
 ### LeakSanitizer (LSan)
 **Meaning:** A leak detector that identifies heap blocks unreachable at program exit.
 **Usage:** "LSan listed the allocations that leaked after shutdown."
 **Related:** leak, ASan, heap
+**Plain:** LeakSanitizer checks, when a program ends, for memory blocks that were never freed and that the program can no longer reach. It lists where each was allocated.
+**Simple:** You borrow a locker, lose its key, and never return it. At closing, the checker finds the locker nobody can open and lists it.
 
 ### HWASan (hardware-assisted ASan)
 **Meaning:** A memory error detector using hardware tag bits on pointers rather than shadow memory, lowering overhead on supporting architectures.
 **Usage:** "HWASan is cheap enough to run on device builds."
 **Related:** ASan, tagged pointers, shadow memory
+**Plain:** HWASan finds memory errors by putting a small tag in each pointer and matching it to a tag on the memory it points to. A mismatch means a bad access, with lower overhead than ASan.
+**Simple:** Each hotel key card has a color, and each room has a color. If you try a room with a different color, the door flags it.
 
 ### Scudo (allocator sanitizer)
 **Meaning:** A hardened allocator used with sanitizers that detects overflow, use-after-free, and double-free with quarantine and guard pages.
 **Usage:** "Scudo stopped the double free at the second delete."
 **Related:** allocator, ASan, heap
+**Plain:** Scudo is a memory manager that finds errors like using freed memory or freeing it twice. It uses special memory areas and checks to catch these issues early.
+**Simple:** You delete a block of memory, then try to delete it again. Scudo stops you and shows the mistake.
 
 ### shadow memory
 **Meaning:** A parallel region mapping application memory to metadata about its state, the core mechanism behind ASan and MSan.
 **Usage:** "the shadow memory marks the freed bytes as poisoned."
 **Related:** ASan, poisoning, metadata
+**Plain:** Shadow memory is a second block of memory that holds a note about each piece of the program's real memory, such as whether it is usable. Tools check these notes before each access.
+**Simple:** Each journal page has a matching sticky note saying 'erased' or 'usable'. Before reading a page, you check its note and see it's erased.
 
 ### redzone (guard area)
 **Meaning:** Padding placed around allocations so out-of-bounds accesses land in marked regions and are detected.
 **Usage:** "the access fell into the redzone after the array."
 **Related:** ASan, padding, out-of-bounds
+**Plain:** Redzones are extra padding placed around memory blocks and marked as off-limits. If a program reads or writes just past a block, it lands in the padding, and the access is detected.
+**Simple:** A shelf has a taped-off gap beside each box. If you reach past a box, your hand lands in the gap and an alarm sounds.
 
 ### poisoning (shadow poisoning)
 **Meaning:** Marking memory or a register as unaddressable or uninitialized in the shadow map to catch invalid use.
 **Usage:** "ASan poisons the freed region during quarantine."
 **Related:** shadow memory, ASan, free
+**Plain:** Poisoning marks memory as off-limits in a tool's side records, such as freed or uninitialized bytes. If the program later touches marked memory, the tool reports the error.
+**Simple:** A clerk marks a returned book's card 'do not use'. Later someone grabs that book anyway, the scanner reads the card, and it warns.
 
 ### quarantine (ASan)
 **Meaning:** A delay before reusing freed memory so use-after-free accesses are more reliably caught.
 **Usage:** "the quarantine kept the freed block addressable for a while."
 **Related:** ASan, use-after-free, memory reuse
+**Plain:** When memory is freed, the system waits a short time before reusing it. This makes it easier to find errors where the memory is used after being freed.
+**Simple:** After you delete a note, the app waits a moment before clearing its space. This helps catch if you try to read it again by mistake.
 
 ### use-after-free
 **Meaning:** Accessing memory after it was released, the classic memory bug ASan is designed to detect.
 **Usage:** "ASan pinpointed the use-after-free read in the cache."
 **Related:** dangling pointer, ASan, heap
+**Plain:** A program tries to use memory that was already freed, which can cause crashes or data leaks. This is a common bug that tools like ASan help find.
+**Simple:** You take a photo, then delete it. If you try to view it again, the app might crash or show old, broken data.
 
 ### heap buffer overflow
 **Meaning:** Writing beyond the end of a heap allocation, caught by ASan as an out-of-bounds access.
 **Usage:** "the heap buffer overflow corrupted the next object's header."
 **Related:** ASan, redzone, bounds
+**Plain:** A program writes data past the end of a memory block, damaging nearby data. ASan detects this by checking memory access limits.
+**Simple:** You fill a bucket with sand, but spill some over the edge. The sand covers the ground next to the bucket.
 
 ### stack buffer overflow
 **Meaning:** Writing past the end of a stack array, caught by ASan stack instrumentation.
 **Usage:** "the stack buffer overflow was one byte past the local array."
 **Related:** ASan, stack, bounds
+**Plain:** A program writes data beyond the end of a temporary memory area. This can cause unpredictable behavior or crashes, but tools like ASan can detect it.
+**Simple:** You fill a cup to the brim, then try to pour more water in. The extra water spills over, making a mess.
 
 ### use-after-scope
 **Meaning:** Accessing a variable after its lexical scope ended, caught by ASan with scope-lifecycle instrumentation.
 **Usage:** "ASan's use-after-scope check caught the stale pointer."
 **Related:** ASan, scope, lifetime
+**Plain:** A program tries to use a variable after it should no longer exist. A tool called ASan detects this mistake by tracking when variables are no longer needed.
+**Simple:** You pick up a toy after it's been put away. A helper notices and says, 'That toy isn't yours anymore.'
 
 ### double free
 **Meaning:** Freeing the same allocation twice, a heap corruption bug caught by allocators and sanitizers.
 **Usage:** "the double free crashed before main even returned."
 **Related:** allocator, ASan, heap
+**Plain:** A program frees the same memory block twice. This can corrupt the memory manager's records, causing unpredictable behavior and crashes.
+**Simple:** A clerk puts a returned locker on the 'available' list twice. Two customers are then given the same locker and overwrite each other's things.
 
 ### runtime check (instrumented)
 **Meaning:** A check inserted by the compiler that validates an operation's precondition at execution time.
 **Usage:** "the runtime check verifies the index is in bounds."
 **Related:** instrumentation, bounds check, sanitizer
+**Plain:** The compiler adds checks to ensure conditions are met when a program runs. These checks stop the program if something is wrong, like using an invalid list index.
+**Simple:** You try to pick the fifth item from a list of three. The program stops you before it crashes.
 
 ### bounds check
 **Meaning:** A runtime verification that an index or pointer lies within a valid allocation's extent.
 **Usage:** "the bounds check fired on the last iteration."
 **Related:** runtime check, array, buffer
+**Plain:** A bounds check tests whether an index or pointer lies inside the memory block it is allowed to use. If it doesn't, the program reports the error instead of continuing.
+**Simple:** A row of five lockers is numbered one to five. You ask for locker six, and the attendant sees it's past the last one and refuses.
 
 ### integer overflow check
 **Meaning:** A sanitizer check for arithmetic overflow, with options for unsigned or signed overflow detection.
 **Usage:** "UBSan's integer overflow check found the wrap in the sizing math."
 **Related:** UBSan, overflow, arithmetic
+**Plain:** An integer overflow check reports when math produces a whole number too large to fit its fixed size. It can watch signed numbers, unsigned numbers, or both.
+**Simple:** An odometer reads 999999 and adds one mile, rolling to 000000. The check reports that rollover the moment it happens.
 
 ### null pointer check (sanitizer)
 **Meaning:** A check for dereferencing null or misaligned pointers during execution.
 **Usage:** "the null check sanitizer caught the dereference before the crash."
 **Related:** UBSan, null dereference, memory
+**Plain:** A null pointer check reports when a program follows a pointer that points to nothing. It runs just before the access, so the bug is named instead of a vague crash.
+**Simple:** A sticky note should name a locker, but the number is blank. Before you walk to the locker, a check flags the blank.
 
 ### alignment check (sanitizer)
 **Meaning:** A check verifying that pointers and references meet the target's alignment requirements.
 **Usage:** "the misaligned access check flagged the packed struct access."
 **Related:** UBSan, alignment, ABI
+**Plain:** An alignment check confirms a piece of data starts at a memory address that fits its size. If not, the tool reports it, since misaligned access can crash or slow some processors.
+**Simple:** Boxes must start at a tick mark on a shelf ruler. You start one between marks, and the check flags it as misaligned.
 
 ### object-size check (sanitizer)
 **Meaning:** A check that an access does not exceed the known size of the object being accessed.
 **Usage:** "the object-size check caught the memcpy past the buffer end."
 **Related:** UBSan, object, bounds
+**Plain:** An object-size check compares how much data an operation touches with the known size of the memory object. If the access is larger, it reports the overflow.
+**Simple:** A box holds 10 pencils. You try to copy 12 in, and the check notices 12 won't fit and reports it.
 
 ### return check (function return)
 **Meaning:** A check inspecting function return values for flow-sensitive or value-property violations such as uninitialized returns.
 **Usage:** "the return check found a path that returned an uninitialized value."
 **Related:** MSan, return, uninitialized
+**Plain:** A return check looks at what a function sends back to make sure it's properly set up. It finds problems like using a value before it's ready.
+**Simple:** You write a function to get a score. If you forget to set the score before returning, the check catches it.
 
 ### uninitialized memory
 **Meaning:** Memory whose bytes were never written but are read by the program, a classic source of nondeterminism.
 **Usage:** "the bug came from uninitialized memory in the header struct."
 **Related:** MSan, shadow memory, initialization
+**Plain:** Memory a program reads before anything has been written to it. It can hold leftover bytes from earlier use, so results may change from run to run.
+**Simple:** You read a reused whiteboard without wiping it. Old scribbles from someone else may show up, so your answer can change each time.
 
 ### calibration (MSan origin tracking)
 **Meaning:** Tracking which store wrote each uninitialized byte so a report can name the origin of the bad value.
 **Usage:** "MSan's origin tracking points at the allocation that left the field unset."
 **Related:** MSan, origin, uninitialized
+**Plain:** A memory checking tool records which write left each value unset. When the program later uses that unset value, the report points to where the problem started.
+**Simple:** A muddy footprint shows up on the carpet, and a note beside it says which boots made it and in which room.
 
 ### data race
 **Meaning:** Two threads accessing the same memory with at least one write and no synchronization between them.
 **Usage:** "the data race only appeared under high contention."
 **Related:** TSan, happens-before, concurrency
+**Plain:** A data race happens when two threads use the same memory at once, at least one is changing it, and nothing makes them take turns. The result can vary from run to run.
+**Simple:** Two cashiers read the till total 10, each add 5, and write 15. One sale is lost because neither waited.
 
 ### happens-before
 **Meaning:** The partial order of events established by synchronization such that one event is guaranteed to occur before another.
 **Usage:** "the lock establishes happens-before between the two writes."
 **Related:** TSan, synchronization, memory model
+**Plain:** Synchronization ensures certain events happen in a specific order. One event is guaranteed to occur before another, even if they are in different parts of a program.
+**Simple:** Two people writing on separate boards. When one finishes, they signal the other to start, ensuring their work is in order.
 
 ### lock-order inversion
 **Meaning:** A TSan check for lock acquisition order conflicts that can deadlock, reported as a lock-order warning.
 **Usage:** "TSan reported the lock-order inversion between the two mutexes."
 **Related:** TSan, deadlock, mutex
+**Plain:** Lock-order inversion is when one thread takes lock A then B while another takes B then A. A checker such as TSan flags it because each could end up waiting forever for the other.
+**Simple:** Ana holds the fork and waits for the knife. Ben holds the knife and waits for the fork. Neither can eat, so both wait forever.
 
 ### sanitizer runtime library
 **Meaning:** The support library linked with instrumented code that maintains shadow state, reports errors, and intercepts allocators.
 **Usage:** "the sanitizer runtime library handles the report and shadow map setup."
 **Related:** sanitizer, shadow memory, interceptors
+**Plain:** A helper library linked into a program built with sanitizer checks. It keeps hidden notes about each memory byte, wraps memory-giving functions, and prints a report when a check fails.
+**Simple:** The shop keeps a ledger of which shelf slots hold goods. When a customer grabs from an empty slot, the clerk writes it in a report.
 
 ### interceptor (sanitizer)
 **Meaning:** A function wrapper that replaces a library function such as memcpy or malloc to add checks before and after the call.
 **Usage:** "the memcpy interceptor checks that the ranges are valid."
 **Related:** sanitizer, runtime library, malloc
+**Plain:** An interceptor replaces a library function, such as the one that copies memory, with a wrapper. The wrapper checks the call before and after it runs, for example that the copy stays in bounds.
+**Simple:** A mail clerk stands in for the usual courier. Before sending your box, the clerk checks the address exists and reports a problem if not.
 
 ### sanitizer suppression file
 **Meaning:** A file listing known false positives by function or source pattern so the sanitizer stays quiet.
 **Usage:** "add the known benign warning to the suppression file."
 **Related:** sanitizer, false positive, report
+**Plain:** A suppression file is a list of functions or source patterns whose sanitizer reports are known false alarms. The sanitizer stays quiet about reports that match the list.
+**Simple:** Your smoke alarm beeps whenever you toast bread. You add toast to its ignore list, so it stays quiet for that harmless case.
 
 ### sanitizer_common
 **Meaning:** The shared runtime layer used by multiple sanitizers to implement reporting, symbolization, and options parsing.
 **Usage:** "the option is parsed by the shared sanitizer_common layer."
 **Related:** sanitizer runtime, options, reporting
+**Plain:** sanitizer_common is a shared code layer used by several sanitizers. It reads their settings, prints error reports, and turns raw memory addresses into readable function names.
+**Simple:** Three shops share one front desk. Each shop's rules go to the desk, which writes every complaint in one readable format.
 
 ### sanitizer options (options file)
 **Meaning:** Runtime settings controlling sanitizer behavior, passed via environment variables or an options file.
 **Usage:** "enable tracking in the sanitizer options."
 **Related:** sanitizer, runtime library, configuration
+**Plain:** Sanitizer options are settings that change how a sanitizer behaves when a program runs. You give them through an environment variable (a named setting outside the program) or an options file.
+**Simple:** You tick 'show where bad values came from' in a settings file. Next run, the checker adds that detail to every error it prints.
 
 ### error report (sanitizer)
 **Meaning:** The diagnostic output describing the fault type, bytes involved, addresses, and call stack.
 **Usage:** "the error report includes the shadow bytes around the fault."
 **Related:** sanitizer, report, stack trace
+**Plain:** A sanitizer finds a mistake in code and explains where it happened, what data was involved, and which steps led to it.
+**Simple:** You run a program and it crashes. The report shows which line of code caused the crash and what data was wrong there.
 
 ### error deduplication (sanitizer)
 **Meaning:** Collapsing repeated identical sanitizer reports so one bug produces one diagnostic.
 **Usage:** "error deduplication kept the test log readable."
 **Related:** sanitizer, reporting, CI
+**Plain:** When the same bug triggers the same error report many times, the sanitizer shows it only once. One bug then gives one message, which keeps the log short and readable.
+**Simple:** A loop hits the same bad line again and again. The tool prints one warning, so you read one message and fix one bug.
 
 ### error exit code (sanitizer)
 **Meaning:** The process exit code set when a sanitizer finds an error, used to fail automated tests.
 **Usage:** "the sanitizer exit code failed the test job."
 **Related:** sanitizer, CI, testing
+**Plain:** When a sanitizer finds an error, the program ends with an error number instead of the usual success number. Automated tests read that number and mark the run as failed.
+**Simple:** After the sanitizer spots a bug, your test program ends with a nonzero number, not zero. The test server sees it and marks the job failed.
 
 ### runtime hardening (stack protector)
 **Meaning:** Compiler-inserted checks that protect sensitive runtime state, such as stack canaries and safe stack.
 **Usage:** "the build enables the stack protector runtime hardening options."
 **Related:** runtime check, security, canary
+**Plain:** The compiler adds extra checks that run while a program executes. They guard sensitive data; for example, a stack canary is a hidden marker that reveals when an overflow overwrote nearby memory.
+**Simple:** A clerk seals a box before storing it. Before handing it out, the clerk checks the seal; if torn, the box is flagged.
 
 ### stack canary
 **Meaning:** A random value on the stack checked before return to detect stack buffer overflow overwrite.
 **Usage:** "the stack canary tripped and aborted the process."
 **Related:** stack protector, runtime check, security
+**Plain:** A stack canary is a random value placed in a function's stack memory (the area for running functions). Before returning, the program checks it; if changed, an overflow likely overwrote it and the program aborts.
+**Simple:** A clerk writes a secret code on a note beside the till. If the code changed by closing time, something overwrote it, so the clerk halts.
 
 ### garbage collection (GC)
 **Meaning:** Automatic reclamation of unreachable heap objects instead of explicit frees.
 **Usage:** "the runtime's garbage collection pauses briefly during the collection cycle."
 **Related:** tracing, reference counting, heap
+**Plain:** Garbage collection automatically frees heap memory used by objects the program can no longer reach, so programmers don't have to free it by hand.
+**Simple:** Nothing links to an old draft anymore, so the app frees its space by itself. You never press a clean-up button.
 
 ### reference counting
 **Meaning:** A GC scheme maintaining a count of references per object and freeing when the count reaches zero.
 **Usage:** "reference counting frees the object as soon as the last handle drops."
 **Related:** GC, cycle, object lifetime
+**Plain:** Each object keeps a count of how many references point to it. When the count drops to zero, nothing uses it, so the system frees it immediately.
+**Simple:** A shared document shows how many people have it open. When the last person closes it, the count hits zero and the server frees the space.
 
 ### tracing collector
 **Meaning:** A GC approach that starts from roots and marks reachable objects then sweeps the rest.
 **Usage:** "the tracing collector walks the stack for roots."
 **Related:** mark-and-sweep, roots, GC
+**Plain:** A tracing collector starts from known starting points, called roots, and follows references to mark every reachable object. It then reclaims the objects left unmarked.
+**Simple:** Starting at the front door, you chalk-mark every room you can walk to. Rooms with no chalk can't be reached, so you clear them out.
 
 ### mark-and-sweep
 **Meaning:** A GC algorithm that marks reachable objects and reclaims the unmarked ones.
 **Usage:** "mark-and-sweep reclaimed the garbage after the pause."
 **Related:** tracing collector, roots, sweep
+**Plain:** Mark-and-sweep first marks every object the program can still reach. It then sweeps through memory and reclaims every object left unmarked.
+**Simple:** You tag every file your project still opens, then delete each untagged file. Tagging comes first, so nothing in use is lost.
 
 ### copying collector
 **Meaning:** A GC algorithm that copies live objects into a fresh space and discards the old space, making allocation bump-pointer fast.
 **Usage:** "the copying collector moved the survivors to the new space."
 **Related:** semispace, GC, compaction
+**Plain:** A copying collector copies the objects still in use into a fresh memory area, then discards the whole old area. New objects can then be placed one after another quickly.
+**Simple:** You move only the books you still read to a new shelf, then clear the old shelf. New books go in the next free spot.
 
 ### generational GC
 **Meaning:** A collector strategy exploiting young-object death rates by collecting young generations more often.
 **Usage:** "generational GC scans only the nursery most of the time."
 **Related:** nursery, minor collection, GC
+**Plain:** A garbage collector focuses on areas with short-lived objects, cleaning them more frequently to reduce work.
+**Simple:** The app deletes temporary drawings often, but keeps the main picture until it's done.
 
 ### write barrier (GC)
 **Meaning:** A small check inserted on reference stores so the collector notices cross-generation pointers.
 **Usage:** "the write barrier records the old-to-new reference."
 **Related:** generational GC, card table, barrier
+**Plain:** A write barrier is a small check run whenever a program stores a reference in an object. It records references from older objects to newer ones, so the collector can find them.
+**Simple:** An old notebook gets a sticky note pointing to a new page. The clerk logs that note, so the cleaner won't throw the page away.
 
 ### safepoint
 **Meaning:** A point where the runtime can pause threads and inspect their stacks to find object references. JIT compilers insert the checks for it, for example on loop backedges.
 **Usage:** "threads park at a safepoint before the collection."
 **Related:** GC, stack map, pause
+**Plain:** A safepoint is a spot in running code where the runtime can safely pause its threads (parallel tasks) to see which objects they reference. Compilers insert checks for it, such as at loop ends.
+**Simple:** Runners on a track check for a flag at each lap end. When the referee raises it, they stop there, so the referee can count them.
 
 ### stop-the-world pause
 **Meaning:** A pause of all mutator threads while the collector performs a phase of work.
 **Usage:** "the stop-the-world pause lasted a few milliseconds."
 **Related:** GC, latency, safepoint
+**Plain:** A stop-the-world pause halts all the program's own threads while the garbage collector does a phase of its work. The program resumes when that phase ends.
+**Simple:** Your game freezes while the memory cleaner works. Nothing on screen moves until that work ends, then play continues.
 
 ### concurrent collector
 **Meaning:** A collector that does most of its work concurrently with the program, trading barriers for shorter pauses.
 **Usage:** "the concurrent collector keeps pause times low."
 **Related:** GC, write barrier, latency
+**Plain:** A garbage collector frees memory a program no longer uses. A concurrent one does most of that work while the program keeps running, so pauses are short, at the cost of extra bookkeeping.
+**Simple:** A cook clears used plates while guests keep eating, so nobody waits for one big cleanup, but the cook must note every plate moved.
 
 ### low-pause GC (ZGC style)
 **Meaning:** Collectors designed to keep maximum pause time very low even at large heap sizes.
 **Usage:** "the low-pause collector handles multi-terabyte heaps."
 **Related:** GC, pause, latency
+**Plain:** A low-pause collector frees memory a program no longer uses, and is built to keep every stop in the program very short, even when the program holds a very large amount of memory.
+**Simple:** A huge warehouse is tidied while shoppers browse. Cleaners work in small steps, so shoppers wait only briefly, even though the warehouse is enormous.
 
 ### exceptional control flow
 **Meaning:** The transfer of control caused by exceptions, signals, or unwinding, modeled as edges in the CFG.
 **Usage:** "the CFG models exceptional control flow to the landing pads."
 **Related:** exception handling, CFG, unwinding
+**Plain:** When an error happens, the program jumps to a special place to handle it, changing the usual path of steps.
+**Simple:** You drop a glass. It breaks, and you jump to clean up instead of finishing your meal.
 
 ### exception handling runtime
 **Meaning:** The runtime component implementing throw, catch, finally, and cleanup semantics.
 **Usage:** "the exception handling runtime finds the nearest landing pad."
 **Related:** unwind, personality routine, exception
+**Plain:** The runtime part that carries out throw and catch. When an error is thrown, it searches for the nearest handler, runs cleanup code on the way, and then passes control to that handler.
+**Simple:** A cook drops a glass and shouts. The shout passes station by station to the nearest spill handler, and each station tidies up as it passes.
 
 ### zero-cost exception handling
 **Meaning:** A table-driven exception scheme with no runtime cost when no exception is thrown, used by itanium and SEH ABIs.
 **Usage:** "zero-cost exception handling means try blocks cost nothing on the happy path."
 **Related:** table-driven, unwind tables, exceptions
+**Plain:** An error-handling design where try blocks add no work while nothing goes wrong. Instead, the compiler builds tables in advance, and the runtime reads them only when an exception is thrown.
+**Simple:** A shop keeps a printed map of fire exits but nobody checks it on normal days. Only when an alarm rings does someone read the map.
 
 ### setjmp/longjmp unwinding
 **Meaning:** An older exception mechanism that saves and restores the machine context to jump back to a point.
 **Usage:** "the C code used setjmp/longjmp unwinding for its error path."
 **Related:** exception, context, unwinding
+**Plain:** An older error-handling technique. Code first saves its place (setjmp), and when an error occurs, a later call (longjmp) restores that saved place and continues from there.
+**Simple:** A player reaches a checkpoint, and the game saves it. Later the player falls, so the game restores the checkpoint and play resumes there.
 
 ### SjLj exception model
 **Meaning:** A setjmp/longjmp-based exception implementation where every function maintains an exception frame.
 **Usage:** "the sysligh exception model adds overhead to every call."
 **Related:** setjmp, exceptions, unwinding
+**Plain:** An exception design built on setjmp/longjmp. Each function records a frame saying where to jump if an exception occurs, so every call does extra bookkeeping even when nothing goes wrong.
+**Simple:** Before entering each room, a guard writes on a card where to run if an alarm sounds. This adds work to every room entry, even quiet ones.
 
 ### unwind info table (Win64 SEH)
 **Meaning:** The Windows x64 table describing how each function unwinds its stack and handles exceptions.
 **Usage:** "the unwinder read the unwind info table for the exception."
 **Related:** SEH, unwinding, table-driven
+**Plain:** On 64-bit Windows, a table recording how to undo each function's stack changes and which handlers it has. When an exception occurs, the system reads it to step back out of calls one by one.
+**Simple:** Each room has a card saying how to retrace your steps out of it. In an emergency, a guard reads each card to walk back out.
 
 ### structured exception handling (SEH)
 **Meaning:** Windows' table-driven exception mechanism for hardware faults and software exceptions.
 **Usage:** "the SEH handler caught the access violation."
 **Related:** exceptions, unwinding, Windows
+**Plain:** Windows' way of handling faults such as a bad memory access, or exceptions raised by software. When one happens, Windows looks up in a table which code, if any, should handle it.
+**Simple:** A shop worker opens a locked door. The alarm system checks its list for who handles that alarm and calls that person.
 
 ### exception object
 **Meaning:** The heap-allocated object carrying the thrown value and type during exception propagation.
 **Usage:** "the exception object was rethrown by reference."
 **Related:** exception, unwinding, runtime
+**Plain:** When code signals an error by throwing, a value is created in memory that carries what went wrong and its type. It travels up through the calling functions until something catches it.
+**Simple:** A note saying kitchen fire is passed from room to room until it reaches someone who knows what to do.
 
 ### cleanup landing pad
 **Meaning:** The code region that runs destructors and cleanup while an exception propagates.
 **Usage:** "the cleanup landing pad closes the resources before rethrow."
 **Related:** landing pad, unwinding, destructor
+**Plain:** A spot in compiled code where control lands while an exception is passing through a function. It runs cleanup, like closing open files, and then lets the exception continue.
+**Simple:** A cook hears a fire alarm mid-recipe. Before running out, the cook turns off the stove, then keeps going outside.
 
 ### rethrow
 **Meaning:** Propagating an exception from a handler onward to the next outer handler.
 **Usage:** "the catch block rethrows after logging."
 **Related:** exception, propagation, unwinding
+**Plain:** When an error is caught, it can be passed along to the next level of handling. This lets higher levels decide how to handle it.
+**Simple:** You catch a mistake in a game, write it down, then let the next level know about it so they can fix it too.
 
 ### exception table (Java/.NET)
 **Meaning:** The per-method table of try ranges and handler targets used by managed runtimes.
 **Usage:** "the runtime looks up the exception table for the handler."
 **Related:** runtime, exception, table-driven
+**Plain:** Each method has a table listing which stretches of code are guarded and which handler covers each. When an exception occurs, the runtime finds the entry covering the current position and jumps to that handler.
+**Simple:** A recipe lists which helper covers each step. When the cake burns at step four, the chef finds the helper listed for step four.
 
 ### foreign exception
 **Meaning:** An exception propagating across language boundaries and needing conversion between runtime representations.
 **Usage:** "the foreign exception conversion failed on the C++ side."
 **Related:** unwinding, ABI, exception
+**Plain:** An exception that crosses from code in one language into code in another. The two runtimes represent exceptions differently, so it must be converted before the other side can handle it.
+**Simple:** A message written in French reaches an English-only office. A translator must rewrite it first, or nobody there can act on it.
 
 ### panic (runtime)
 **Meaning:** A language runtime abort or longjmp triggered by an unrecoverable error, distinct from recovered exceptions.
 **Usage:** "the panic aborted the thread instead of unwinding."
 **Related:** abort, exception, runtime
+**Plain:** A runtime panic stops a program immediately when it can't fix a serious error, unlike exceptions that can be handled and recovered from.
+**Simple:** Your game crashes when it can't find a needed file, instead of showing an error message and letting you try again.
 
 ### runtime library (libgcc/libc)
 **Meaning:** The support library linked into programs for operations the compiler emits, such as division helpers and unwinding.
 **Usage:** "the compiler emitted a call to the runtime library helper for 128-bit division."
 **Related:** compiler-rt, lowering, exception runtime
+**Plain:** A library linked into a program that holds helper routines the compiler's code calls, such as for dividing very large numbers or handling exceptions.
+**Simple:** A recipe needs a rare technique, so it says "see the shared cookbook" instead of repeating the steps, and the baker follows that page.
 
 ### compiler-rt
 **Meaning:** The LLVM runtime library set providing helper functions and sanitizer runtimes for generated code.
 **Usage:** "compiler-rt provides the 128-bit division helpers."
 **Related:** runtime library, sanitizer, lowering
+**Plain:** LLVM's bundle of runtime code that programs compiled with it can call. It supplies helper routines, such as for dividing very large numbers, and the runtime parts of sanitizers, which are bug-detecting tools.
+**Simple:** Your program divides two huge numbers the chip can't handle alone, so it calls a ready-made compiler-rt helper to finish the job.
 
 ### libunwind
 **Meaning:** A portable library implementing stack unwinding from unwind tables for exceptions and profilers.
 **Usage:** "libunwind walked the stack for the profiler."
 **Related:** unwinding, unwind tables, profiler
+**Plain:** A library that walks backward through the chain of function calls a program is in. It reads unwind tables, saved data describing each function, for exceptions and for profilers, tools that show where time is spent.
+**Simple:** To see how you reached a room, you follow the sticky notes each room has, back through every earlier room to the entrance.
 
 ### backtrace library
 **Meaning:** A runtime facility that captures the current call stack as addresses for logging and crash handling.
 **Usage:** "the crash handler used the backtrace library to record the stack."
 **Related:** stack walking, unwinding, crash report
+**Plain:** A backtrace library records the sequence of function calls leading up to a problem. It helps identify where the issue happened.
+**Simple:** When a game freezes, the library writes down the order of actions that led to the freeze, like a list of steps before a crash.
 
 ### runtime assert
 **Meaning:** A runtime check that aborts or logs when a programmer condition fails, compiled in or out by build mode.
 **Usage:** "the assert caught the impossible branch in debug builds."
 **Related:** runtime check, assert, debug
+**Plain:** A runtime assert checks if a condition is true during program execution. If it fails, the program stops or logs an error, depending on the build mode.
+**Simple:** You write a game where a character can't have negative health. In debug mode, if health drops below zero, the game crashes to show the mistake.

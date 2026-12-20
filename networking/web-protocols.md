@@ -2,246 +2,344 @@
 **Meaning:** Version of the Hypertext Transfer Protocol using persistent connections, request/response model, and textual headers, standardized in RFC 7230-7235.
 **Usage:** "Most legacy web services still run on HTTP/1.1 with keep-alive connections."
 **Related:** HTTP/2, HTTP/3, persistent connection, pipelining
+**Plain:** An older version of the rules browsers and web servers use to talk. Messages are readable text, one request gets one reply, and a connection can be reused for several requests.
+**Simple:** At a shop counter, you ask for one item, wait for it, then ask for the next, without leaving the line in between.
 
 ### HTTP/2
 **Meaning:** Binary protocol multiplexing multiple request/response streams over a single connection, with header compression and server push.
 **Usage:** "The CDN automatically negotiates HTTP/2 when the client supports it."
 **Related:** HTTP/1.1, multiplexing, header compression, server push
+**Plain:** A newer version of the web's request rules that sends compact computer-coded messages and lets many requests and replies share one connection at the same time, with shorter repeated headers.
+**Simple:** One delivery truck carries many people's parcels at once, instead of each parcel needing its own separate trip.
 
 ### HTTP/3
 **Meaning:** HTTP protocol running over QUIC instead of TCP, providing lossless transport and improved connection establishment.
 **Usage:** "Modern browsers default to HTTP/3: it avoids TCP head-of-line blocking."
 **Related:** HTTP/2, QUIC, UDP, multiplexing
+**Plain:** A version of the web's request rules that runs on QUIC, a newer way to move data across the internet, instead of the older method. It sets up connections faster than earlier versions.
+**Simple:** A courier who skips the long sign-in desk and starts delivering after a quick hello, so your page starts arriving sooner.
 
 ### Method: GET
 **Meaning:** Safe method that retrieves a representation of the resource at the specified URI without side effects.
 **Usage:** "The API uses GET to fetch user data: idempotent and cacheable."
 **Related:** Idempotent, safe, cacheable, request
+**Plain:** A request asking a server to send back a copy of something, like a page or data, without changing anything on the server.
+**Simple:** You ask a librarian to show you a book. You read it, and nothing on the shelf changes.
 
 ### Method: POST
 **Meaning:** Non-safe method that submits data to be processed to the specified resource, often creating a new subordinate resource.
 **Usage:** "Submit the form via POST: the server creates a new resource."
 **Related:** Non-idempotent, not safe, data submission, resource creation
+**Plain:** A request that sends data to a server for it to handle, often creating something new, like a comment or account. Sending it twice can create two copies.
+**Simple:** You drop a filled-in form into a box. The office files it as a new application; drop two and they file two.
 
 ### Method: PUT
 **Meaning:** Non-safe, idempotent method that replaces all current representations of the target with the requested content.
 **Usage:** "Upload the file with PUT: the state is completely replaced."
 **Related:** Idempotent, overwrite, complete replacement
+**Plain:** A request that sends a full new version of something to the server, completely replacing what was there. Repeating the same request leaves the same final result.
+**Simple:** You swap a framed photo for a new one. Doing the swap again with the same photo still leaves that photo.
 
 ### Method: DELETE
 **Meaning:** Non-safe method that requests the origin server to delete the resource identified by the Request-URI.
 **Usage:** "The API endpoint DELETE /users/42 removes the account."
 **Related:** Idempotent, resource removal, status code
+**Plain:** A request asking a server to remove the thing at a given web address, such as an account or a file.
+**Simple:** In a notes app, you tap the trash icon on one note, and the app tells the server to remove it.
 
 ### Status: 200 OK
 **Meaning:** Standard success response indicating the request succeeded and the resource follows.
 **Usage:** "The server returns 200 OK with the JSON payload."
 **Related:** Success, response, body
+**Plain:** The reply code a server sends when a request worked, with the requested content included in the reply.
+**Simple:** You ask a vending machine for chips, a green light shows, and the chips drop out.
 
 ### Status: 201 Created
 **Meaning:** Response indicating the request succeeded and a new resource was created, typically in response to POST or PUT.
 **Usage:** "The server returns 201 Created: the resource was just provisioned."
 **Related:** Created, 2xx, response, location
+**Plain:** The reply code a server sends when a request worked and something new was made because of it, like a new account or a new post.
+**Simple:** You sign up for a library card and the desk hands you a brand-new card with your name.
 
 ### Status: 202 Accepted
 **Meaning:** Response indicating the request has been accepted for processing, but the processing has not been completed.
 **Usage:** "The request is accepted: the async task will process later."
 **Related:** Accepted, 2xx, async, processing
+**Plain:** The reply code meaning the server has received the request and will handle it later, but the work is not done yet.
+**Simple:** You drop film at a photo shop. The clerk says "got it" and you pick up prints later.
 
 ### Status: 301 Moved Permanently
 **Meaning:** Response indicating the resource has permanently moved to a new URI, and future requests should use the new URL.
 **Usage:** "The 301 redirect sends the client to the new: canonical domain."
 **Related:** Redirect, 3xx, permanent, location
+**Plain:** A website sends a 301 response to tell browsers a page has moved permanently. It gives the new address to use for this visit and future ones.
+**Simple:** Your old bookmark opens the new help page. The 301 tells you the move is permanent, so you update the bookmark.
 
 ### Status: 302 Found
 **Meaning:** Response indicating the resource resides temporarily under a different URI.
 **Usage:** "The 302 redirect is for temporary navigation: the original URI is still valid."
 **Related:** Redirect, 3xx, temporary, location
+**Plain:** The reply code saying the thing you asked for is temporarily at a different address. The browser goes there, but the original address still counts as the real one.
+**Simple:** A sign on the café door says "today we're serving next door." You walk over; tomorrow the café is back.
 
 ### Status: 304 Not Modified
 **Meaning:** Response indicating the resource has not been modified since the specified If-Modified-Since or If-None-Match, enabling conditional retrieval.
 **Usage:** "The 304 response allows the client to use its cached copy: save bandwidth."
 **Related:** Conditional, caching, ETag, not modified
+**Plain:** The reply code saying the thing has not changed since the copy you already have, so the server sends no content and you reuse your saved copy.
+**Simple:** You ask a friend if there's news. They say "nothing new," so you keep reading yesterday's paper.
 
 ### Status: 400 Bad Request
 **Meaning:** Request syntax is invalid or cannot be fulfilled; malformed request.
 **Usage:** "The 400 error means the payload is malformed: fix the request."
 **Related:** Client error, 4xx, bad syntax
+**Plain:** The reply code meaning the server could not understand or accept the request because it was badly formed, for example missing parts or written in the wrong layout.
+**Simple:** You hand a cashier a crumpled order with half the words smudged. They hand it back and ask you to fix it.
 
 ### Status: 401 Unauthorized
 **Meaning:** Missing or invalid authentication credentials, so the server cannot verify the client's identity.
 **Usage:** "The 401 response prompts the client to authenticate with credentials."
 **Related:** Unauthenticated, 4xx, credentials, WWW-Authenticate
+**Plain:** The reply code meaning the server does not know who you are, because login details are missing or wrong. Logging in correctly may let the request through.
+**Simple:** A members-only gym asks for your card. You forgot it, so you can't enter until you show it.
 
 ### Status: 403 Forbidden
 **Meaning:** Server understands the request but refuses to authorize it, even if the identity is known.
 **Usage:** "The 403 Forbidden means you don't have permission: access denied."
 **Related:** Authorization, 4xx, permission, access denied
+**Plain:** The reply code meaning the server knows what you are asking, and may know who you are, but refuses because you are not allowed to do it.
+**Simple:** Your hotel key works for your room, but swiping it on someone else's door shows a red light.
 
 ### Status: 404 Not Found
 **Meaning:** Origin server did not find a current representation for the target resource or is not willing to disclose that one exists.
 **Usage:** "The client hit 404: the route doesn't exist in the router."
 **Related:** Client error, not found, 4xx, missing
+**Plain:** The reply code meaning the server found nothing at that address, or does not want to reveal whether something exists there.
+**Simple:** You go to apartment 9B but the building only has floors up to 8. There's nothing to knock on.
 
 ### Status: 405 Method Not Allowed
 **Meaning:** Request method is known by the server but not supported by the target resource.
 **Usage:** "The 405 error: POST is not allowed on this resource, only GET."
 **Related:** Allowed, 4xx, header, Allow
+**Plain:** The reply code meaning the server knows the kind of request you made, but that particular address does not allow that kind of request.
+**Simple:** A museum lets you look at a painting but stops you when you try to take it home.
 
 ### Status: 409 Conflict
 **Meaning:** Request could not be completed due to a conflict with the current state of the resource.
 **Usage:** "The 409 Conflict: the resource version mismatch prevents the update."
 **Related:** Conflict, 4xx, version, state
+**Plain:** The reply code meaning the request clashes with the current state of the thing, so it cannot be completed as sent.
+**Simple:** Two friends edit the same shared list at once. The second save is refused because the list changed first.
 
 ### Status: 415 Unsupported Media Type
 **Meaning:** Server refuses the request because the payload format is not supported by the target resource.
 **Usage:** "The 415 error: the Content-Type is not application/json."
 **Related:** Media type, 4xx, unsupported, content-type
+**Plain:** The reply code meaning the server refuses the request because the data was sent in a format that address does not accept.
+**Simple:** You try to pay at a parking meter with a gift card. It only takes coins, so it spits the card out.
 
 ### Status: 500 Internal Server Error
 **Meaning:** Server encountered an unexpected condition that prevented it from fulfilling the request.
 **Usage:** "Check the logs: the 500 means an unhandled exception crashed the handler."
 **Related:** Server error, 5xx, unexpected condition
+**Plain:** The reply code meaning something unexpected went wrong inside the server itself while handling the request, so it could not finish.
+**Simple:** You order a coffee and the machine breaks mid-brew. Your order was fine; the café's machine wasn't.
 
 ### Status: 502 Bad Gateway
 **Meaning:** Server, while acting as a gateway or proxy, received an invalid response from the upstream server.
 **Usage:** "The 502 Bad Gateway: the upstream app is down."
 **Related:** Gateway, 5xx, upstream, proxy
+**Plain:** The reply code from a middle server that passes requests along, meaning the server behind it sent back an invalid or broken reply.
+**Simple:** A receptionist calls the kitchen for your order and hears only static, so they tell you something's wrong back there.
 
 ### Status: 503 Service Unavailable
 **Meaning:** Server is temporarily unable to handle the request due to maintenance or overload.
 **Usage:** "The 503 Service Unavailable: the site is down for deployment."
 **Related:** Overload, maintenance, 5xx, temporary
+**Plain:** The reply code meaning the server cannot handle requests right now, for example because of maintenance or too much traffic. The problem is expected to be temporary.
+**Simple:** A shop has a "closed for restocking, back soon" sign on the door. The shop exists; it just can't serve you now.
 
 ### Status: 504 Gateway Timeout
 **Meaning:** Gateway did not receive a timely response from the upstream server.
 **Usage:** "The 504 Gateway Timeout: the upstream took too long to respond."
 **Related:** Gateway, 5xx, timeout, upstream
+**Plain:** The reply code from a middle server that passes requests along, meaning the server behind it did not answer in time.
+**Simple:** A receptionist calls the kitchen about your order, but nobody picks up for ages, so they give up and tell you.
 
 ### Header: Host
 **Meaning:** Host header specifying the original host and port of the request, required for virtual hosting in HTTP/1.1.
 **Usage:** "The Host header must match the certificate's CN or SNI."
 **Related:** Virtual hosting, port, SNI, request
+**Plain:** A line in each web request naming which website and port the request is meant for. One server can host many sites, so it reads this to pick the right one.
+**Simple:** Several shops share one front door. You tell the doorman "the bakery, please" and he sends you to the right counter.
 
 ### Header: Content-Type
 **Meaning:** MIME type of the request body or response, telling the receiver how to interpret the data.
 **Usage:** "Set Content-Type: application/json for the API response."
 **Related:** MIME type, charset, body format
+**Plain:** A line in a request or reply that labels what kind of data the body holds, such as a web page or structured data, so the receiver knows how to read it.
+**Simple:** A package label says "photos inside", so the receiver opens it with a photo viewer instead of a music player.
 
 ### Header: Content-Length
 **Meaning:** Exact size of the request body in bytes, used by the server to determine when the body is complete.
 **Usage:** "The Content-Length header tells the server the body is 2048 bytes."
 **Related:** Body size, transfer, completeness
+**Plain:** A line in a request or reply that gives the exact size of the body in bytes, so the receiver knows when it has received all of it.
+**Simple:** A note says "this box holds 12 eggs." You keep unpacking until you count 12, then you know you're done.
 
 ### Header: Accept
 **Meaning:** Indicates the media types the client is willing to accept in the response.
 **Usage:** "The Accept header requests application/json: the server returns JSON."
 **Related:** Media type, client preference, response format
+**Plain:** A line in a request listing which data formats the client is willing to receive, so the server can reply in one of them.
+**Simple:** At a restaurant you say "I'll take tea or juice." The waiter brings one of those, not coffee.
 
 ### Header: Accept-Encoding
 **Meaning:** Compress algorithms the client can accept, enabling content negotiation for compression.
 **Usage:** "The Accept-Encoding: gzip, deflate tells the server we support compression."
 **Related:** Compression, content encoding, gzip, brotli
+**Plain:** A line in a request listing which compression methods the client can unpack, so the server may send a squeezed-down reply that downloads faster.
+**Simple:** You tell a friend "you can send me zipped files." They zip a big folder before sending it, and you unzip it.
 
 ### Header: Authorization
 **Meaning:** Credentials to authenticate the client with the server, often a token or credentials.
 **Usage:** "The Authorization: Bearer token includes the access token for the API."
 **Related:** Auth, token, credentials, scheme
+**Plain:** A line in a request that carries login proof, such as a token (a digital pass), so the server can check who is making the request.
+**Simple:** At each ride, you flash your theme-park wristband, and staff let you on without asking your name again.
 
 ### Header: Cookie
 **Meaning:** Small data fragment sent by the server and stored by the browser, returned in subsequent requests.
 **Usage:** "The session cookie retains the auth token across page loads."
 **Related:** Session state, same-site, secure, HttpOnly
+**Plain:** A small piece of data a server asks the browser to save. The browser sends it back with later requests to that site, so the site can remember things like being logged in.
+**Simple:** A coat check gives you a numbered ticket. Each time you return, you show it and they know which coat is yours.
 
 ### Header: ETag
 **Meaning:** Identifier for a specific version of a resource, enabling conditional requests and caching.
 **Usage:** "The ETag value allows the client to make a If-None-Match request."
 **Related:** Version, caching, conditional, resource state
+**Plain:** A tag a server attaches to one specific version of a file or page. A client can later send it back to ask whether that version has changed.
+**Simple:** A poster has a version number in the corner. You ask the shop "still version 3?" before buying a new copy.
 
 ### Header: Last-Modified
 **Meaning:** Timestamp indicating when the resource was last modified, used for conditional requests.
 **Usage:** "The Last-Modified header supports the If-Modified-Since check."
 **Related:** Timestamp, caching, conditional, resource
+**Plain:** A line in a reply that gives the date and time the file or page was last changed, so a client can later ask whether anything changed since then.
+**Simple:** A notice board shows "last updated Monday." On Thursday you ask if it changed since Monday before rereading it.
 
 ### Header: If-Modified-Since
 **Meaning:** Request header that returns the resource only if it has been modified after the specified date.
 **Usage:** "If-Modified-Since returns 304 Not Modified if the resource hasn't changed."
 **Related:** Conditional, caching, date, 304
+**Plain:** A line in a request that asks the server to send the content only if it changed after a given date. Otherwise the server replies that nothing changed.
+**Simple:** You tell a newsagent "only give me the paper if there's a newer edition than Monday's." No newer edition, nothing handed over.
 
 ### Header: If-None-Match
 **Meaning:** Request header that returns the resource only if the ETag does not match the specified value.
 **Usage:** "If-None-Match with the ETag returns 304 if the resource is unchanged."
 **Related:** Conditional, caching, ETag, 304
+**Plain:** A line in a request carrying the version tag the client already has. The server sends content only if the current version tag is different.
+**Simple:** You show a shop the version tag on your poster. They hand over a new copy only if their tag differs from yours.
 
 ### WebSocket
 **Meaning:** Full-duplex communication channel over a single TCP connection, starting with an HTTP upgrade handshake.
 **Usage:** "Use WebSocket for real-time updates: the connection stays open."
 **Related:** HTTP upgrade, bi-directional, persistent, low-latency
+**Plain:** A connection that starts as a normal web request, then switches into an always-open line where both the browser and server can send messages at any time.
+**Simple:** In a chat app, a friend's message pops up instantly, without you refreshing, because the line between you stays open.
 
 ### gRPC
 **Meaning:** High-performance RPC framework using HTTP/2 as the transport with Protocol Buffers for IDL.
 **Usage:** "The inter-service communication uses gRPC: low latency, strong typing."
 **Related:** HTTP/2, ProtoBuf, stub, bi-directional streaming
+**Plain:** A tool that lets one program call a function in another program over the network, using the web's newer request rules to move data and a shared, strict description of every message's shape.
+**Simple:** Two kitchens share one order form with fixed boxes. One kitchen fills it in, the other cooks exactly what the boxes say.
 
 ### Stream
 **Meaning:** Independent bidirectional byte stream within an HTTP/2 connection, identified by a stream ID.
 **Usage:** "Each visual element gets its own stream: they don't block each other."
 **Related:** Multiplexing, stream ID, priority, half-closing
+**Plain:** One separate back-and-forth flow of data inside a single HTTP/2 (newer web rules) connection, tagged with its own number so many flows can share the connection without mixing up.
+**Simple:** One highway carries several numbered buses. Each bus has its own passengers and route, and a slow bus doesn't stop the others.
 
 ### Forward Proxy
 **Meaning:** Client-side proxy that forwards requests from the client to the internet, often for caching or anonymity.
 **Usage:** "Configure the browser to use the forward proxy at 10.0.0.1:8080."
 **Related:** Client proxy, NAT, internet access, gateway
+**Plain:** A middle server on the user's side that sends the user's requests out to the internet on their behalf, often to save copies of pages or hide who is asking.
+**Simple:** A school library computer fetches websites for students. Sites see the library asking, not each student.
 
 ### Reverse Proxy
 **Meaning:** Server-side proxy that accepts requests from clients and forwards them to backend servers, often for load balancing.
 **Usage:** "NGINX acts as a reverse proxy to the application servers."
 **Related:** Load balancer, backend, caching, TLS termination
+**Plain:** A middle server on the website's side that receives visitors' requests and passes them to one of several servers behind it, often to spread the work.
+**Simple:** A restaurant host greets every guest and seats them at different waiters' tables, so no single waiter gets swamped.
 
 ### CONNECT Tunneling
 **Meaning:** HTTP CONNECT method used to establish a tunnel through a proxy, commonly for HTTPS or WebSocket traffic.
 **Usage:** "The proxy's CONNECT tunnel upgrades to HTTPS for the secure session."
 **Related:** Proxy tunnel, SSL, HTTPS via proxy, WebSocket upgrade
+**Plain:** A request asking a middle server to open a straight-through line to another server. After that, the middle server just passes data along without reading it, as with locked web traffic.
+**Simple:** You ask a doorman to open a private hallway to another building. He opens it and stays out of the conversation.
 
 ### Upgrade
 **Meaning:** HTTP/1.1 mechanism signaling the client wants to switch protocols, commonly used for WebSocket upgrade.
 **Usage:** "The client sends Upgrade: websocket and Connection: upgrade: the server switches protocols."
 **Related:** Protocol switch, websocket, connection, handshake
+**Plain:** A way for a client to ask the server, partway into a web connection, to switch to a different set of rules, most often to turn it into an always-open two-way line.
+**Simple:** On a phone call, you ask "can we switch to video?" The other side agrees, and the same call continues as video.
 
 ### Pipelining
 **Meaning:** Sending multiple HTTP requests on a single TCP connection without waiting for responses, improving throughput in HTTP/1.1.
 **Usage:** "HTTP/1.1 pipelining reduces latency: multiple requests in flight."
 **Related:** Connection, latency, overhead, HTTP/2 multiplexing
+**Plain:** Sending several web requests one after another over one connection without waiting for each reply first. Replies still come back in the order the requests were sent.
+**Simple:** At a deli, you hand over three order slips at once. The clerk fills them in order instead of waiting after each slip.
 
 ### Chunked Transfer Encoding
 **Meaning:** HTTP/1.1 mechanism sending the response in a series of chunks, allowing dynamic content length without knowing size upfront.
 **Usage:** "The server uses chunked encoding: the client reads until zero-length chunk."
 **Related:** Transfer-Encoding, body, streaming, final zero chunk
+**Plain:** A way for a server to send a reply in a series of pieces, each with its own size, so it can start before knowing the total size. An empty piece marks the end.
+**Simple:** A friend reads you a story over the phone one page at a time, then says "the end" when finished.
 
 ### Media Type
 **Meaning:** Standard label for the format of the request/response body (e.g., application/json, text/html).
 **Usage:** "The API serves application/json: the client parses the JSON."
 **Related:** Content-Type, Accept, format, mime-type
+**Plain:** A standard label naming the format of data in a request or reply, such as a web page or structured data, so programs know how to read it.
+**Simple:** A mail label says "photo", so your phone opens the attachment as a picture instead of showing it as text.
 
 ### Content Negotiation
 **Meaning:** Mechanism where the server selects the best representation of a resource based on client preferences (Accept, Accept-Language).
 **Usage:** "Content negotiation serves the French version: the Accept-Language header requests fr."
 **Related:** Accept, representation, locale, variant
+**Plain:** The server picking which version of a page to send, such as which language or format, based on preferences the client lists in its request.
+**Simple:** Your phone is set to French, so a travel site shows its French page without you choosing it.
 
 ### API Versioning
 **Meaning:** Versioning strategy for APIs, often via URL path, header, or query parameter, to maintain backward compatibility.
 **Usage:** "The API uses URL versioning: /v1/users vs /v2/users."
 **Related:** Version, backward compatibility, endpoint, strategy
+**Plain:** Giving an API (a way for programs to ask a service for things) numbered versions, often in the address or a request line, so older apps keep working when it changes.
+**Simple:** A game keeps a version 1 and a version 2 server, so players who haven't updated still connect to version 1 and nothing breaks.
 
 ### Rate Limiting
 **Meaning:** Controlling the number of requests a client can make in a time window, preventing abuse.
 **Usage:** "The API enforces rate limiting: 100 requests per minute per key."
 **Related:** Throttling, requests per window, 429, abuse prevention
+**Plain:** Limiting how many requests one client may send within a set period of time, so nobody can overload or abuse a service.
+**Simple:** A sample stand lets each shopper take only one cookie every few minutes, so nobody grabs the whole tray.
 
 ### 429 Too Many Requests
 **Meaning:** Response indicating the user has sent too many requests in a given time window, governed by rate limiting.
 **Usage:** "The 429 response: back off and retry after the Retry-After header."
 **Related:** Rate limit, throttle, 4xx, retry
+**Plain:** The reply code meaning the client sent more requests in a period than the server allows. The client should wait before trying again.
+**Simple:** You keep pressing a crosswalk button nonstop. It ignores you and the light just says "wait."
 
 ---
 (continues on next page)

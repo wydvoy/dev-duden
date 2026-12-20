@@ -6,343 +6,481 @@ WCAG, ARIA, assistive technology, keyboard and focus patterns, and localisation 
 **Meaning:** Making interfaces usable by people with disabilities (visual, auditory, motor, cognitive) through semantics, keyboard support, contrast, and assistive-tech compatibility. `a11y` is the shorthand.
 **Usage:** "a11y is a release gate now, axe runs in CI on every PR."
 **Related:** WCAG, ARIA, screen reader
+**Plain:** Making apps and websites usable by people with disabilities: seeing, hearing, movement or thinking. This means clear structure, keyboard use, readable colors and working with helper tools.
+**Simple:** A blind shopper hears each button read aloud, and a shopper who can't hold a mouse finishes checkout using only the keyboard.
 
 ### WCAG (Web Content Accessibility Guidelines)
 **Meaning:** The W3C standard defining levels A, AA, AAA and principles (perceivable, operable, understandable, robust) for web accessibility. AA is the common legal and procurement bar.
 **Usage:** "The contract requires WCAG 2.2 AA, audit against it before launch."
 **Related:** WCAG level, conformance, POUR principles
+**Plain:** The main international guidelines for making websites accessible. They set three levels of strictness; the middle level is the usual bar in contracts and laws.
+**Simple:** Before launch, a team walks through a checklist making sure every button, picture and form can be used by people with disabilities.
 
 ### WCAG level A / AA / AAA
 **Meaning:** Conformance tiers: A is the floor (keyboard operable, labels), AA widens it (contrast 4.5:1, resize), AAA is the enhanced tier rarely required wholesale. Conformance means meeting a level and all below it.
 **Usage:** "We ship AA, AAA contrast and reading level stay out of scope."
 **Related:** WCAG, conformance
+**Plain:** Three levels of accessibility rules: A covers the basics, AA adds more, such as stronger color contrast, and AAA is the strictest. Meeting a level means meeting every level below it too.
+**Simple:** Like belt colors in karate: earning the middle belt means you've passed every test for the first belt as well.
 
 ### Conformance (accessibility conformance)
 **Meaning:** Satisfying every success criterion of a WCAG level across full pages and processes, not spot pages. Partial conformance claims are a known legal trap.
 **Usage:** "A conformance claim covers the whole checkout flow, not the homepage."
 **Related:** WCAG, accessibility statement
+**Plain:** Meeting every rule of an accessibility level across whole pages and full tasks, not just a few pages. Claiming only partial success can cause legal trouble.
+**Simple:** A shop says it's wheelchair friendly. That only counts if the entrance, aisles and checkout all work, not just the front door.
 
 ### Accessibility statement (VPAT/ACR)
 **Meaning:** The public declaration of a product's WCAG conformance, known gaps, and feedback route; enterprise buyers ask for the VPAT/ACR form. It is a dated snapshot, not a guarantee.
 **Usage:** "Procurement wants the ACR, schedule the audit before the renewal."
 **Related:** conformance, WCAG, procurement
+**Plain:** A public document saying how well a product meets accessibility rules, what gaps remain and how to report problems. Business buyers often require a form of it, and it reflects one date only.
+**Simple:** A company hands a buyer a dated report card: these parts work with screen readers, these two forms don't yet, email us problems.
 
 ### ARIA (Accessible Rich Internet Applications)
 **Meaning:** The W3C attributes (`role`, `aria-label`, `aria-expanded`, `aria-live`) that expose custom-widget semantics to assistive tech. Native HTML semantics beat ARIA where they exist.
 **Usage:** "No ARIA is better than bad ARIA, use a real button first."
 **Related:** ARIA role, accessibility tree, native semantics
+**Plain:** Extra labels added to web page code that tell helper tools, like screen readers, what custom controls are and what state they're in. Built-in page elements are preferred when they exist.
+**Simple:** A homemade dropdown gets a hidden note saying it's a menu and is open, so a screen reader can tell a blind user.
 
 ### ARIA role
 **Meaning:** An explicit widget or structure role (`button`, `tab`, `dialog`, `listbox`) overriding an element's implicit semantics in the accessibility tree. Wrong roles mislead screen readers worse than none.
 **Usage:** "That div with `role=button` still needs keyboard handling and focus."
 **Related:** ARIA, implicit role, widget pattern
+**Plain:** A label that states what a page element is, such as button, tab or dialog, replacing what helper tools would assume. A wrong label misleads screen readers worse than none.
+**Simple:** A plain box on a page gets labeled as a button, so a screen reader announces it as something you can press.
 
 ### Implicit role
 **Meaning:** The accessibility role an element carries natively: `<button>` is a button, `<nav>` a navigation landmark. Prefer elements whose implicit role suffices.
 **Usage:** "`<button>` already is a button, the role attribute adds nothing."
 **Related:** ARIA role, semantic HTML
+**Plain:** The role a page element has automatically, without extra labels, such as a real button already being known as a button. Using such elements is preferred.
+**Simple:** Using a real button means screen readers already say “button”. No extra label needed, like a door everyone recognizes as a door.
 
 ### Accessibility tree
 **Meaning:** The browser-computed tree of roles, names, and states exposed to assistive technologies, derived from the DOM and ARIA. It is what screen readers actually navigate.
 **Usage:** "Inspect the accessibility tree in devtools, sighted testing misses it."
 **Related:** DOM, ARIA, computed name
+**Plain:** The browser builds a simplified map of a page listing each element's role, name and state. Screen readers and other helper tools read this map, not the visual page.
+**Simple:** A screen reader lists the page as “heading, link, button: Buy”. That list is what the blind user actually moves through.
 
 ### Accessible name
 **Meaning:** The label assistive tech announces for a control, computed from its text content, `aria-label`, `aria-labelledby`, or `<label>`. Unnamed controls are unusable by screen-region navigation.
 **Usage:** "The icon button has no accessible name, screen readers just say 'button'."
 **Related:** accessible description, aria-label, label element
+**Plain:** The label a helper tool reads out for a control, taken from its text or an attached label. A control with no name is nearly unusable.
+**Simple:** A magnifying-glass icon button with no label: the screen reader just says “button”. Name it “Search” and it says that.
 
 ### Accessible description
 **Meaning:** The longer explanation announced after the name, from `aria-describedby`, `title`, or similar. It carries instructions and error hints.
 **Usage:** "Put the format hint in the accessible description, not only in placeholder text."
 **Related:** accessible name, aria-describedby
+**Plain:** A longer explanation a screen reader reads after a control's name, such as instructions or what went wrong.
+**Simple:** A screen reader says “Phone number, edit text”, then adds “Include area code” so the user knows the format.
 
 ### Screen reader
 **Meaning:** Assistive software (JAWS, NVDA, VoiceOver, TalkBack) speaking or brailling the accessibility tree. Testing in one does not generalise perfectly to others.
 **Usage:** "Test the flow in NVDA and VoiceOver, their verbosity differs."
 **Related:** accessibility tree, assistive technology, browse mode
+**Plain:** Software that reads a screen's content aloud or shows it on a braille display, so blind or low-vision users can use apps. Different screen readers behave differently.
+**Simple:** A blind user swipes across a phone screen and a voice reads each app name and button out loud.
 
 ### Assistive technology (AT)
 **Meaning:** The umbrella for screen readers, magnifiers, switch controls, voice control, and alternative keyboards. Compatibility is tested per pairing, not assumed.
 **Usage:** "Full AT testing needs the matrix, screen reader alone is not coverage."
 **Related:** screen reader, voice control, switch access
+**Plain:** The umbrella name for tools that help people with disabilities use computers: screen readers, magnifiers, switches, voice control and special keyboards. Each must be tested with the product.
+**Simple:** One person zooms the screen huge, another controls the phone by voice, a third uses a single big button to pick items.
 
 ### Browse mode / virtual cursor
 **Meaning:** The screen-reader mode reading the page as linear text you navigate by headings and links, versus focus mode interacting with controls. Mode confusion breaks form support.
 **Usage:** "In browse mode arrows read text, press Space to enter focus on the field."
 **Related:** screen reader, focus mode, heading navigation
+**Plain:** A screen reader mode that reads the page like a document, letting you jump between headings and links. A separate mode is used to type into fields and work controls.
+**Simple:** A blind user arrows through an article line by line, then presses a key to switch modes and type into the search box.
 
 ### Heading navigation (headings outline)
 **Meaning:** Jumping through a page by its `h1`-`h6` structure, the primary screen-reader skim technique. Skipped levels and styled divs wreck the outline.
 **Usage:** "One `h1`, then descend without skipping, the headings outline is the table of contents."
 **Related:** landmark, semantic HTML, screen reader
+**Plain:** Screen reader users skim a page by jumping from heading to heading. Skipped heading levels or fake headings break this outline.
+**Simple:** Like flipping a cookbook by chapter titles: a blind user jumps from “Starters” to “Desserts” without hearing every recipe.
 
 ### Landmark
 **Meaning:** A region role (`header`, `nav`, `main`, `aside`, `footer` and their ARIA equivalents) letting AT users jump between page sections. Each landmark type should appear once, labelled if repeated.
 **Usage:** "Two navs need labels or the landmark list is ambiguous."
 **Related:** heading navigation, ARIA role, main element
+**Plain:** A labeled region of a page, such as header, navigation, main content or footer, that helper-tool users can jump between. Repeated types need distinct labels.
+**Simple:** A blind user presses a key and jumps straight from the top menu to the main article, skipping everything between.
 
 ### Keyboard navigation
 **Meaning:** Operating the entire interface with keyboard alone: Tab order, arrow keys in composite widgets, visible focus, and shortcuts. It is a WCAG A requirement, not an enhancement.
 **Usage:** "Keyboard navigation dead-ends at the modal, focus never gets trapped or freed."
 **Related:** focus management, tab order, roving tabindex
+**Plain:** Using the whole interface with only a keyboard: Tab moves between controls, arrows move inside some, and the current spot is visible. It's a basic accessibility requirement.
+**Simple:** Without touching a mouse, someone tabs through a sign-up form, fills each box, and presses Enter on Submit.
 
 ### Tab order (tabindex)
 **Meaning:** The sequence Tab visits focusable elements, in document order by default, scrambled by positive `tabindex` values. Positive values are almost always a bug.
 **Usage:** "Remove the positive `tabindex`, the tab order now follows reading order."
 **Related:** focus management, tabindex, keyboard navigation
+**Plain:** The order the Tab key visits clickable items, normally the order they appear in the page. Setting manual numbers to change it almost always causes confusion.
+**Simple:** Pressing Tab on a form jumps from Name to Submit to Email, because someone shuffled the order by hand.
 
 ### tabindex (tab index management)
 **Meaning:** The attribute controlling focusability: `0` adds to tab order, `-1` allows programmatic focus only, positives reorder (avoid). Composite widgets use roving tabindex.
 **Usage:** "`tabindex=-1` on the panel so the dialog can focus it programmatically."
 **Related:** tab order, roving tabindex, focus management
+**Plain:** A setting on page elements that controls whether Tab can reach them: 0 adds to the normal order, -1 allows focus only from code, higher numbers reorder (best avoided).
+**Simple:** A popup panel can't be tabbed to, but when the popup opens, the page moves the cursor onto it automatically.
 
 ### Roving tabindex
 **Meaning:** The composite-widget pattern storing one tab stop in a widget and moving it with arrow keys, as in tabs, toolbars, and listboxes. Only the active item is in the tab order.
 **Usage:** "Tabs use roving tabindex, arrows move within, Tab leaves the widget."
 **Related:** tabindex, keyboard navigation, APG pattern
+**Plain:** A group of controls, like tabs or a toolbar, keeps only one stop in the Tab order. Arrow keys move between items inside; Tab leaves the group.
+**Simple:** In a row of tabs, arrow keys hop between Photos, Videos and Music. One Tab press jumps past the whole row.
 
 ### Focus management
 **Meaning:** Deliberately moving, trapping, and restoring focus: into dialogs on open, back to the trigger on close, to error summaries on failed submit. It is where SPA routing commonly breaks a11y.
 **Usage:** "Focus management on route change: move focus to the new `h1`."
 **Related:** focus trap, focus visible, SPA routing
+**Plain:** Deliberately deciding where the keyboard cursor goes: into a popup when it opens, back to the button when it closes, or to errors after a failed submit.
+**Simple:** You close a settings popup and the keyboard cursor lands back on the gear button you pressed, not at page top.
 
 ### Focus trap (modal focus trap)
 **Meaning:** Keeping Tab cycling inside an open modal so focus cannot wander to the inert page behind. Closing must restore focus to the opener.
 **Usage:** "The focus trap missed the Shift-Tab escape hatch, fix both directions."
 **Related:** focus management, dialog, inert
+**Plain:** While a popup window is open, Tab keeps cycling through its controls only, never reaching the page behind. Closing it returns the cursor to what opened it.
+**Simple:** In a “Delete file?” popup, Tab loops between Cancel and Delete. It never wanders to the page behind until you close it.
 
 ### Inert (inert attribute)
 **Meaning:** The attribute making a subtree unfocusable, unclickable, and removed from the accessibility tree while a modal is open. It is the platform's modal-background switch.
 **Usage:** "Mark the background `inert` while the dialog is open."
 **Related:** focus trap, dialog, accessibility tree
+**Plain:** A setting that makes a part of the page unclickable, unreachable by keyboard and hidden from helper tools, usually while a popup is open.
+**Simple:** A popup opens, and the page behind it goes still: clicks, Tab presses and screen readers all ignore it.
 
 ### Focus visible (`:focus-visible`)
 **Meaning:** The pseudo-class styling the focus ring only for keyboard modality, not mouse clicks. Browsers approximate keyboard use; author styles should not fight it.
 **Usage:** "Style `:focus-visible` with a real outline, `outline: none` is a WCAG fail."
 **Related:** focus indicator, keyboard navigation
+**Plain:** A styling rule that shows the outline around the selected control when someone uses the keyboard, but not after a mouse click.
+**Simple:** Clicking a button with the mouse shows no ring, but pressing Tab to reach it draws a clear outline around it.
 
 ### Focus indicator (visible focus)
 **Meaning:** The visible outline showing the current focus position, required by WCAG 2.4.7 (AA). Thin, clipped, or transparent indicators fail low-vision users.
 **Usage:** "The custom button removed the outline, the focus indicator vanished."
 **Related:** :focus-visible, WCAG, contrast
+**Plain:** The visible outline showing which control the keyboard is on. Accessibility rules require it; thin, cut-off or invisible outlines fail people with low vision.
+**Simple:** Pressing Tab moves a bright box from link to link, so you always see where Enter will act.
 
 ### Skip link (skip to content)
 **Meaning:** A visually-hidden-until-focused link jumping keyboard users past repeated navigation to the main content. It is the classic bypass-block pattern.
 **Usage:** "The skip link is the first focusable element, it must stay first."
 **Related:** landmark, keyboard navigation, bypass blocks
+**Plain:** A link hidden until the keyboard reaches it, which jumps past the repeated menu straight to the main content.
+**Simple:** On the first Tab press, “Skip to content” appears. Press Enter and you leap past the whole menu straight to the article.
 
 ### Bypass blocks
 **Meaning:** The requirement to let users skip repeated blocks (menus, headers) present on many pages. Landmarks, skip links, and heading structure are the mechanisms.
 **Usage:** "Bypass blocks failed because the nav rebuild reset focus to the top."
 **Related:** skip link, landmark, WCAG
+**Plain:** A rule that users must be able to skip blocks repeated on many pages, like menus. Skip links, landmarks and headings make this possible.
+**Simple:** On every page of a site, a keyboard user jumps over the same long menu instead of tabbing through it again.
 
 ### Native semantics first (first rule of ARIA)
 **Meaning:** The guidance to use built-in HTML elements and their implicit roles before reaching for ARIA. A `<button>` already works with keyboard, focus, and AT.
 **Usage:** "First rule of ARIA: if a button element exists, use it."
 **Related:** ARIA, implicit role, semantic HTML
+**Plain:** Use the built-in page elements, which already have their roles, before adding extra accessibility labels. A real button already works with keyboard and helper tools.
+**Simple:** Instead of painting a box to look like a button and wiring it up, you just use a real button that already works.
 
 ### ARIA attributes (selected, expanded, pressed, live)
 **Meaning:** State and property attributes: `aria-expanded`, `aria-pressed`, `aria-selected`, `aria-checked`, `aria-disabled`, `aria-live`, `aria-hidden`. Each must mirror the visual state it describes.
 **Usage:** "`aria-expanded` is stale after the toggle, the screen reader announces the old state."
 **Related:** ARIA role, live region, state reflection
+**Plain:** Labels that tell helper tools a control's current state, such as open, pressed, selected, checked, disabled or hidden. Each must match what's shown on screen.
+**Simple:** A menu opens on screen, but its label still says “closed”, so the screen reader tells a blind user the wrong thing.
 
 ### Live region (`aria-live`)
 **Meaning:** A page region assistive tech announces when its content changes without moving focus, in `polite` or `assertive` urgency. Toasts and async results belong here.
 **Usage:** "Put the saved confirmation in a polite live region, assertive interrupts typing."
 **Related:** ARIA attributes, toast, async feedback
+**Plain:** An area of the page whose changes a screen reader announces automatically, without moving the cursor there. It can wait politely or interrupt right away.
+**Simple:** You click Save, and a screen reader says “Saved” while you stay right where you were typing.
 
 ### Assertive / polite announcement
 **Meaning:** `aria-live=assertive` interrupts current speech for urgent alerts; `polite` queues after. Default to polite; assertive is for errors and safety.
 **Usage:** "Assertive on every toast shouted over the form, switch to polite."
 **Related:** live region, announcement
+**Plain:** Two urgency settings for automatic announcements: assertive interrupts whatever is being read, for urgent errors; polite waits its turn. Polite is the default.
+**Simple:** A screen reader finishes reading your sentence before saying “Draft saved”, but cuts in immediately with “Payment failed”.
 
 ### Alertdialog / alert role
 **Meaning:** The ARIA roles for interruptive messages (`alert`) and modal confirmations (`alertdialog`) that must grab attention and often focus. Overuse trains users to ignore them.
 **Usage:** "Reserve `role=alert` for failures, successes go to the polite region."
 **Related:** live region, dialog, focus management
+**Plain:** Roles for urgent messages: alert for a message that must be noticed, alertdialog for a popup that needs a response. Using them too often teaches people to ignore them.
+**Simple:** A screen reader breaks in with “Card declined”. A popup then asks “Retry payment?” and waits for an answer.
 
 ### Dialog pattern (modal dialog)
 **Meaning:** The APG pattern for modal windows: labelled dialog, focus trap or inert background, Esc to close, focus restore. Native `<dialog>` implements most of it.
 **Usage:** "Use the native dialog element, the hand-rolled focus trap keeps leaking."
 **Related:** focus trap, inert, APG pattern
+**Plain:** The standard recipe for a popup window: it has a label, keeps keyboard focus inside, closes with Escape, then returns focus. The built-in dialog element provides most of this.
+**Simple:** A “Rename file” popup opens with the cursor inside, Escape closes it, and you're back on the Rename button.
 
 ### APG (ARIA Authoring Practices Guide)
 **Meaning:** WAI-ARIA's pattern library for widgets (tabs, menus, comboboxes, sliders) with keyboard contracts per widget. 'Follow the APG' is the complete keyboard spec.
 **Usage:** "The combobox keyboard contract is in the APG, implement aria-expanded arrows."
 **Related:** ARIA role, keyboard navigation, widget pattern
+**Plain:** A guide of recommended designs for interactive controls like tabs, menus and sliders, each with the exact keys that should work.
+**Simple:** Building a dropdown, a developer checks a recipe book that says which keys should open it, move through it and close it.
 
 ### Widget pattern (composite widget)
 **Meaning:** A multi-part control (tablist, menubar, listbox) with internal keyboard behaviour and one external tab stop. Its parts follow specific roles and key maps.
 **Usage:** "The widget pattern is why arrows move inside the tablist."
 **Related:** APG, roving tabindex, ARIA role
+**Plain:** A control made of several parts, like a row of tabs or a list, with its own arrow-key behavior inside and only one Tab stop from outside.
+**Simple:** In a list of songs, arrow keys move between tracks, and one Tab press leaves the whole list.
 
 ### Disclosure (disclosure widget)
 **Meaning:** A button controlling a section's visibility with `aria-expanded` and `aria-controls`, as in FAQs and navs. It is not a link and must not navigate.
 **Usage:** "That FAQ toggle is a disclosure, it needs `aria-expanded`, not a hash link."
 **Related:** ARIA attributes, button, APG pattern
+**Plain:** A button that shows or hides a section and reports whether it's open. It changes the current page, so it is not a link.
+**Simple:** In an FAQ, tapping “How do refunds work?” unfolds the answer below; tapping again folds it away.
 
 ### Combobox pattern
 **Meaning:** The APG pattern for text-input-with-suggestions: input, listbox popup, arrow navigation, `aria-activedescendant`. Autocomplete failures here strand keyboard and SR users.
 **Usage:** "The combobox ignores `aria-activedescendant`, SR users never hear options."
 **Related:** APG, listbox, autocomplete
+**Plain:** The standard recipe for a text box that shows suggestions: type, a list pops up, arrow keys move through choices. If done wrong, keyboard and screen reader users get stuck.
+**Simple:** Typing “Par” in a travel app shows Paris and Parma; arrow keys move between them, and a screen reader reads each one.
 
 ### Label element (`<label>`)
 **Meaning:** The native form label associated by `for`/id or wrapping, giving the control its accessible name and a larger click target. Placeholder text is not a label.
 **Usage:** "Placeholder is not a label, associate a `<label>` with the input."
 **Related:** accessible name, form accessibility
+**Plain:** A form label tied to its input box. It gives the box a name helper tools read, and clicking the label also selects the box, unlike gray hint text inside it.
+**Simple:** Clicking the word “Remember me” ticks its checkbox, and a screen reader says “Remember me, checkbox” when you reach it.
 
 ### Fieldset / legend
 **Meaning:** Grouping related controls (radio sets, checkbox groups) with `<fieldset>` and a `<legend>` caption AT announces as context. Group names belong to the group, not repeated per item.
 **Usage:** "Wrap the radios in a fieldset, the group question was otherwise unspoken."
 **Related:** label element, form accessibility, grouping
+**Plain:** Related form choices, like a set of radio buttons, are wrapped in a group with a caption. Helper tools announce that caption as the question the choices answer.
+**Simple:** A screen reader says “Shipping speed” before reading “Standard”, “Express”, “Overnight”, so the user knows what's being asked.
 
 ### Error identification (accessible errors)
 **Meaning:** Describing form errors in text tied to fields (`aria-describedby`, `aria-invalid`), summarised with focus moved to them, not colour alone. WCAG 3.3.1/3.3.3 territory.
 **Usage:** "Errors are red-only today, add text and link the summary to each field."
 **Related:** aria-invalid, aria-describedby, focus management
+**Plain:** Form errors are explained in words, attached to the right field, and gathered in a summary the cursor moves to. Color alone is not enough.
+**Simple:** After a failed sign-up, a message says “Email is missing”, and clicking it jumps you to the empty email box.
 
 ### aria-invalid / aria-describedby (error wiring)
 **Meaning:** The attributes marking a field invalid and pointing at its error/hint ids so AT announces them with the control. Both must update when validity changes.
 **Usage:** "Set `aria-invalid=true` and describeby the error id on failed submit."
 **Related:** error identification, accessible name
+**Plain:** Two attributes: one marks a field as invalid, the other points to its error or hint text, so helper tools read them with the field. Both must update as the field changes.
+**Simple:** After a wrong entry, a screen reader reaching the box says “Email, invalid, must include an @ sign”.
 
 ### Contrast ratio (WCAG text contrast)
 **Meaning:** The luminance ratio between text and background: 4.5:1 for normal text at AA, 3:1 for large text and UI components. Placeholder and disabled-text grey routinely fails.
 **Usage:** "That grey is 2.8:1, bump the text colour to pass the contrast ratio."
 **Related:** WCAG AA, colour alone, non-text contrast
+**Plain:** How much lighter or darker text is than its background, as a ratio. Accessibility rules set minimums, stricter for normal text than large text; pale gray often fails.
+**Simple:** Light gray words on a white page are hard to read in sunlight. Darker words make them pop out clearly.
 
 ### Colour alone (use of colour)
 **Meaning:** Conveying meaning by colour only (red errors, green success) which fails colour-blind and low-vision users. Pair colour with icons or text (WCAG 1.4.1).
 **Usage:** "Colour alone fails: add the icon and the words to the status."
 **Related:** contrast ratio, error identification
+**Plain:** Showing meaning only through color, like red for errors, which fails color-blind and low-vision users. Add an icon or words alongside the color.
+**Simple:** A form marks mistakes only in red. A color-blind user sees no difference until a warning icon and “Required” are added.
 
 ### Reduced motion (`prefers-reduced-motion`)
 **Meaning:** The media query and OS setting signalling vestibular sensitivity, disabling non-essential animation, parallax, and autoplay movement. Honouring it is WCAG 2.3.3-adjacent practice.
 **Usage:** "Gate the parallax behind `prefers-reduced-motion: no-preference`."
 **Related:** animation, vestibular disorders, media query
+**Plain:** A device setting that people sensitive to motion can turn on. Websites can detect it and switch off decorative animation, scrolling effects and moving autoplay.
+**Simple:** Someone who gets dizzy turns on “Reduce motion” on their phone, and a website's swooping backgrounds stay still.
 
 ### Target size (pointer targets)
 **Meaning:** The minimum clickable area: 24×24 CSS px at WCAG 2.2 AA (44 px recommended AAA/platform guidance). Dense icon rows are the usual failure.
 **Usage:** "Those 16 px icons fail target size, pad the hit area."
 **Related:** WCAG 2.2, motor accessibility, touch targets
+**Plain:** The minimum size of a clickable area. Accessibility rules set a small minimum and design guides recommend larger, and rows of tiny icons are the usual failure.
+**Simple:** A row of tiny icons makes you tap the wrong one with your thumb. Bigger tap areas fix it.
 
 ### Touch target
 **Meaning:** The effective tappable region, including padding, independent of the visible glyph. Small glyphs with big padding pass; big glyphs mislead the audit.
 **Usage:** "The glyph is 16 px but the touch target is 44 with padding, we're fine."
 **Related:** target size, motor accessibility
+**Plain:** The area you can actually tap, including the invisible padding around an icon, not just the icon's drawn shape. A small icon with generous padding can still be easy to tap.
+**Simple:** A tiny X icon is easy to hit because tapping anywhere in the space around it still closes the window.
 
 ### Resize text / reflow (400% zoom)
 **Meaning:** Content surviving 200% text resize and 320 CSS px-wide reflow without two-dimensional scrolling. Fixed-height cards and `100vh` layouts break here.
 **Usage:** "At 400% zoom the card clips, reflow needs min-heights and wrapping."
 **Related:** WCAG, responsive design, zoom
+**Plain:** Content must stay usable when text is enlarged or the page is zoomed far in, rearranging to fit without scrolling sideways. Fixed-height boxes often cut off text.
+**Simple:** Someone zooms a news site very large, and the columns stack into one so they only scroll down, never sideways.
 
 ### Internationalisation (i18n)
 **Meaning:** Designing software so it can be localised: externalised strings, locale-aware dates/numbers/plurals, no hardcoded copy or concatenation. It is engineering, not translation.
 **Usage:** "i18n first: pull every string into a message catalogue before translation."
 **Related:** localisation, locale, message format
+**Plain:** Building software so it can later be adapted to other languages and regions: text kept outside the code, and dates, numbers and plurals formatted by region.
+**Simple:** An app's button words sit in one list file, so adding Spanish means writing a new list, not rewriting the app.
 
 ### Localisation (l10n)
 **Meaning:** Adapting a product to a locale: translation, formats, imagery,ce direction. l10n consumes i18n; it cannot rescue hardcoded strings.
 **Usage:** "l10n vendor ships de/fr/ja from the same string catalogue."
 **Related:** i18n, translation, locale
+**Plain:** Adapting a product for a specific language and region: translating, using local date and number formats, images and text direction. It depends on software being built for it.
+**Simple:** A game launches in Japan with Japanese menus, prices in yen and dates written year first.
 
 ### Locale
 **Meaning:** The xx-YY/Unicode tag (e.g. `de-DE`, `pt-BR`) selecting language, region, and format conventions. A bare language is not a locale for numbers and dates.
 **Usage:** "Format amounts with the user's locale, not the server's default."
 **Related:** i18n, Intl API, language tag
+**Plain:** A short code naming a language and region together, like de-DE or pt-BR. It decides how text, dates and numbers are shown, since a language alone isn't enough for formats.
+**Simple:** The same price shows as 1,234.50 for a US user and 1.234,50 for a German user.
 
 ### Language tag (BCP 47)
 **Meaning:** The standard identifier `lang`/`xml:lang` uses, e.g. `en-GB` or `zh-Hant`. Setting it on `<html>` and on inline language switches lets AT pronounce correctly.
 **Usage:** "Set `lang` on the html element, and on the Welsh quote inside the English page."
 **Related:** locale, screen reader, html lang
+**Plain:** A standard code naming a language, like en-GB or zh-Hant. Setting it on the page, and on passages in other languages, helps screen readers pronounce words correctly.
+**Simple:** An English page quotes a Welsh poem. Marking the poem as Welsh lets the screen reader switch to Welsh pronunciation.
 
 ### `lang` attribute
 **Meaning:** Declaring the natural language of content for browsers, translators, and screen readers. Missing or wrong values make AT mispronounce whole pages.
 **Usage:** "The missing `lang` made the French names read as English gibberish."
 **Related:** language tag, screen reader
+**Plain:** A page setting declaring what language the content is in, for browsers, translators and screen readers. A missing or wrong value makes screen readers mispronounce everything.
+**Simple:** A French page wrongly marked English: the screen reader reads “Bonjour” with an English accent, garbling the whole page.
 
 ### Intl API (ECMAScript internationalisation)
 **Meaning:** The platform APIs (`Intl.NumberFormat`, `DateTimeFormat`, `PluralRules`, `ListFormat`) formatting per locale correctly. Hand-rolled formats break on the second locale.
 **Usage:** "Use `Intl.DateTimeFormat`, our manual formatter reversed Arabic dates."
 **Related:** locale, i18n, pluralisation
+**Plain:** Built-in JavaScript tools that format numbers, dates, plurals and lists correctly for each language and region, instead of hand-written formatting.
+**Simple:** A shopping app shows “3 March 2026” in Britain and “March 3, 2026” in the US without any custom code.
 
 ### Pluralisation
 **Meaning:** Locale-specific plural categories (one/other, Arabic's six forms) handled by ICU message formats, not `if (n > 1) "s"`. English rules exported globally produce wrong grammar.
 **Usage:** "Pluralisation via ICU, the naive suffix broke Russian and Arabic."
 **Related:** ICU MessageFormat, i18n, locale
+**Plain:** Languages have different rules for plural forms; some have one or two, others many. These need language-aware message formats, not just adding an “s”.
+**Simple:** A message says “1 files” in English and shows nonsense in Russian, because the app just added an “s”.
 
 ### ICU MessageFormat
 **Meaning:** The message syntax for localised strings with plurals, selects, and typed placeholders (`{count, plural, ...}`). It is what message catalogues compile to in most frameworks.
 **Usage:** "Write the sentence as one ICU message, concatenating parts scrambles word order."
 **Related:** pluralisation, i18n, string catalogue
+**Plain:** A way of writing app messages with built-in slots and rules for plurals and choices, so each language can phrase the whole sentence its own way.
+**Simple:** One message template turns into “You have 1 message” or “You have 5 messages” depending on the number.
 
 ### String concatenation (i18n anti-pattern)
 **Meaning:** Building sentences from translated fragments in code, which breaks word order, gender, and plural rules in other languages. Whole sentences belong in the catalogue.
 **Usage:** "String concatenation killed the German word order, catalogue full sentences."
 **Related:** ICU MessageFormat, i18n
+**Plain:** Building sentences by gluing translated pieces together in code. Other languages need different word order, gender and plurals, so the result reads wrong; translate whole sentences instead.
+**Simple:** Gluing “Delete” + “3” + “files” works in English, but in German the words land in the wrong order.
 
 ### RTL (right-to-left) / bidi
 **Meaning:** Layout and text direction for Arabic, Hebrew, Persian and others, driven by `dir=rtl`, logical CSS properties, and the bidi algorithm. Mirroring must be intentional, not automatic everywhere.
 **Usage:** "Switch to logical properties so `dir=rtl` flips layout without mirrored icons breaking."
 **Related:** logical properties, locale, i18n
+**Plain:** Layout and text that run right to left, for languages like Arabic, Hebrew and Persian. Pages switch direction with settings; flipping things should be done on purpose.
+**Simple:** An Arabic version of a shopping app puts the menu on the right and text reads from right to left.
 
 ### Logical properties (CSS)
 **Meaning:** Direction-aware CSS (`margin-inline-start`, `inset-inline-end`, `text-align: start`) replacing physical left/right so RTL layouts follow `dir`. Physical properties need manual mirroring.
 **Usage:** "Logical properties made the RTL stylesheet free."
 **Related:** RTL, CSS, i18n
+**Plain:** Styling rules written as “start” and “end” instead of left and right, so a layout flips automatically when the page switches to a right-to-left language.
+**Simple:** A profile photo sits at the start of the line: on the left in English, on the right in Hebrew, with no extra work.
 
 ### Pseudolocalisation
 **Meaning:** A fake-locale build that accents, expands, and brackets strings to expose hardcoded text, truncation, and concatenation before real translations arrive. Expansion teaches layout the worst case.
 **Usage:** "Pseudolocalisation found six hardcoded strings and three overflowing buttons."
 **Related:** i18n, localisation QA, string catalogue
+**Plain:** A test build that replaces every bit of text with stretched, accented, bracketed versions. It exposes words not set up for translation, cut-off text and glued sentences before real translations arrive.
+**Simple:** Every button reads “[Śàvé ţĥîš]”. One button still says plain “Save”, and another's longer label spills out of its box.
 
 ### String catalogue / message bundle
 **Meaning:** The keyed store of localised strings per locale (JSON, ICU, `.po`), loaded by the app. Keys name meaning, not English text.
 **Usage:** "Key strings by meaning like `checkout.payCta`, not by their English words."
 **Related:** i18n, ICU MessageFormat, extraction
+**Plain:** A store of all the app's text for each language, each line filed under a key. The app loads the right set; keys should describe meaning, not the English wording.
+**Simple:** The app looks up “checkout.pay” and shows “Pay now” in English or “Jetzt bezahlen” in German.
 
 ### Extraction (string extraction)
 **Meaning:** The build step collecting marked strings from source into the catalogue for translators. Unmarked strings never reach translation.
 **Usage:** "Run extraction in CI so a new hardcoded string fails the build."
 **Related:** string catalogue, i18n
+**Plain:** A build step scans the code and gathers every piece of text marked for translation into one list for translators. Text that was never marked is skipped and never gets translated.
+**Simple:** Before a school play gets translated, someone collects every line with a sticky note. Lines without a note stay in English.
 
 ### Pseudo-locale expansion (layout stress)
 **Meaning:** The critical use of pseudolocalisation: 30-40% longer strings reveal truncation in buttons, nav, and tables early. German is the classic stress test.
 **Usage:** "German expansion is our layout stress test, if it fits, French will."
 **Related:** pseudolocalisation, responsive design
+**Plain:** Test text is made roughly a third longer than the real wording, to show where labels get cut off or spill over in buttons, menus and tables before real translations arrive.
+**Simple:** You make every button label a third longer than normal. The word on the Pay button spills past its edge, so you fix it early.
 
 ### Voice control (voice access)
 **Meaning:** Operating the UI by spoken commands ("click Save"), which needs visible labels to match accessible names ("label in name", WCAG 2.5.3). Hidden icon labels defeat it.
 **Usage:** "Voice control needs the visible text inside the accessible name."
 **Related:** accessible name, WCAG, speech input
+**Plain:** People run an app by speaking commands like "click Save". This only works when the words shown on screen match the hidden name the app gives each button.
+**Simple:** You say "tap Send" to your phone, and the message goes. If the button secretly had another name, nothing would happen.
 
 ### Label in name (WCAG 2.5.3)
 **Meaning:** The rule that a control's visible label must appear in its accessible name, so voice-control users saying the label activate it. Icon-only buttons need the words somewhere visible or in the name verbatim.
 **Usage:** "Label-in-name failed: the visible 'Save draft' isn't in the aria-label."
 **Related:** voice control, accessible name
+**Plain:** An accessibility rule: the words you see on a button must also be part of the name read out to helper tools, so someone saying those words can trigger it.
+**Simple:** A button shows "Save draft". You say "Save draft" aloud and it works, because the button answers to the same words you see.
 
 ### Switch access / scanning
 **Meaning:** Single- or two-switch operation where the UI auto-highlights items and the user selects, used with severe motor disabilities. Predictable focus order is the whole game.
 **Usage:** "Switch access scanning follows visual order, our DOM order must match."
 **Related:** assistive technology, keyboard navigation, focus order
+**Plain:** People who can press only one or two buttons use the screen as it highlights items one by one, then press to pick. The highlight must move in a predictable order.
+**Simple:** A light hops across the screen: Home, Search, Music. You press your one big button when it reaches Music, and Music opens.
 
 ### Cognitive accessibility
 **Meaning:** Designing for memory, attention, and comprehension differences: plain language, consistent patterns, error forgiveness, no time-pressured traps. WCAG covers pieces, not the whole.
 **Usage:** "Cognitive accessibility: one action per screen, undo everywhere, plain words."
 **Related:** WCAG, plain language, error identification
+**Plain:** Designing so people with memory, attention or understanding difficulties can use an app: simple words, steady layouts, easy ways to fix mistakes, and no rushed time limits.
+**Simple:** An app shows one clear step per screen, keeps buttons in the same spot, and lets you undo a wrong tap.
 
 ### Plain language
 **Meaning:** Clear, short, everyday wording of instructions and errors, recommended across accessibility and localisation. Jargon defeats both screen-reader and translated users.
 **Usage:** "Rewrite the error in plain language, then translate it."
 **Related:** cognitive accessibility, localisation
+**Plain:** Writing instructions and error messages in short, everyday words. This helps people using screen readers and people reading a translation, because jargon confuses both.
+**Simple:** Instead of "Authentication failure", the screen says "Wrong password. Try again." Everyone gets it right away.
 
 ### Accessibility audit (manual + automated)
 **Meaning:** Evaluating against WCAG with automated scans (axe, Lighthouse) plus manual keyboard, zoom, and screen-reader testing. Automation finds roughly a third of issues; the rest needs hands.
 **Usage:** "The automated audit passed, manual NVDA testing found the dialog bug."
 **Related:** axe, WCAG, conformance
+**Plain:** Checking a website against accessibility rules with automatic scanning tools plus people testing by keyboard, zoom and screen reader. The scanners catch only part of the problems; people find the rest.
+**Simple:** A spell checker finds typos, but a friend reading aloud notices a sentence that makes no sense. You need both.
 
 ### axe (accessibility checker)
 **Meaning:** The dominant automated a11y rule engine embeddable in CI and devtools. Green axe is necessary, never sufficient.
 **Usage:** "axe in CI catches the missing labels, the SR pass catches the rest."
 **Related:** accessibility audit, Lighthouse, CI
+**Plain:** A widely used tool that automatically checks web pages for accessibility problems, during builds or in the browser. Passing it is required but does not prove a page is fully accessible.
+**Simple:** A robot inspector checks every door has a handle. It cannot tell whether the door is too heavy to open.

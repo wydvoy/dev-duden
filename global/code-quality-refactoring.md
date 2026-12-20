@@ -6,133 +6,187 @@ Terms for technical debt, quality metrics and safe improvement.
 **Meaning:** The implied cost of additional rework created by choosing an easy now solution over a better approach that would take longer. Debt accrues interest in the form of slower development and higher bug rates.
 **Usage:** "The fast path we cut last quarter is accumulating tech debt; we need to refactor it before adding the new feature."
 **Related:** refactoring, smell, complexity, paydown
+**Plain:** The future extra work created by choosing a quick fix now instead of a better approach that takes longer. Like interest, it slows later work and causes more bugs.
+**Simple:** You stuff everything into a closet to tidy fast. Next week, finding your shoes takes ten minutes.
 
 ### technical debt registry (debt ledger, interest log)
 **Meaning:** A catalog of known tech debt items, their estimated paydown cost, owner and priority. Used to make debt visible and track paydown progress.
 **Usage:** "We added the monolithic logger to the debt registry; it's high interest and blocks onboarding."
 **Related:** tech debt, paydown, ownership, catalog
+**Plain:** A list of known shortcuts in the code that need fixing, with each one's estimated cost to fix, owner and priority. It makes the hidden problems visible and tracks progress.
+**Simple:** A family fridge note lists home repairs: leaky tap (Dad, urgent), squeaky door (Sam, someday).
 
 ### debt paydown (refactor, cleanup)
 **Meaning:** Intentional work to reduce tech debt, such as simplifying code, removing dead branches or restructuring modules. Paydown should be scheduled like feature work.
 **Usage:** "Allocate 20 percent of the sprint to debt paydown; the team agreed on the top three items."
 **Related:** tech debt, refactoring, sprint, improvement
+**Plain:** Planned work to clean up past shortcuts, such as simplifying code, removing unused parts or reorganizing. It should be scheduled like any other work.
+**Simple:** Every Sunday you spend an hour clearing one messy drawer, so the kitchen gets easier to use.
 
 ### code smell (smell, code rot)
 **Meaning:** A surface indication that usually corresponds to a deeper design problem. Smells are not bugs but suggest a refactor may be needed.
 **Usage:** "The long method flag is raised; let's split it into smaller functions."
 **Related:** refactoring, complexity, maintainability, bug predictor
+**Plain:** A visible sign in code that usually points to a deeper design problem. It is not a bug itself but suggests the code should be reorganized.
+**Simple:** A recipe step runs three pages long. Nothing's wrong yet, but cooks keep losing their place.
 
 ### cyclomatic complexity (CC, complexity)
 **Meaning:** A quantitative measure of the number of linearly independent paths through a function's control flow. Higher CC means more testing effort and higher risk.
 **Usage:** "The function's CC is 42; we should break it down to lower the risk."
 **Related:** maintainability, test effort, refactoring, complexity metric
+**Plain:** A count of how many separate paths a piece of code can take through its decisions. A higher count means more testing is needed and more can go wrong.
+**Simple:** A choose-your-own-adventure page with five choices, each branching again, needs many read-throughs to try every ending.
 
 ### maintainability (maintain, clean code)
 **Meaning:** The ease with which a codebase can be modified to fix bugs, add features or improve design. Maintainability depends on style, structure and documentation.
 **Usage:** "The module's maintainability score is 72 percent; the team has been improving it."
 **Related:** cyclomatic complexity, technical debt, refactoring, quality
+**Plain:** How easily code can be changed to fix bugs, add features or improve its design. It depends on writing style, organization and explanations.
+**Simple:** A toolbox with labeled drawers lets anyone find the right screwdriver; a jumbled bucket slows every repair.
 
 ### refactoring (cleanup, improvement)
 **Meaning:** Restructuring existing code without changing its external behaviour. Refactoring improves design, readability and maintainability.
 **Usage:** "We're refactoring the payment handler to reduce cyclomatic complexity and add tests."
 **Related:** tech debt, smell, CC reduction, improvement
+**Plain:** Reorganizing existing code without changing what it does from the outside. The goal is a clearer design that is easier to read and change.
+**Simple:** You rearrange your kitchen so plates sit near the dishwasher. Every meal tastes the same, but cleanup is faster.
 
 ### deprecation (deprecate, retire)
 **Meaning:** The deliberate act of marking a feature, API or library as obsolete and planning its removal. Deprecation gives consumers time to migrate.
 **Usage:** "The API endpoint is deprecated; clients have six months before it is removed."
 **Related:** migration, retire, sunset, version
+**Plain:** Officially marking a feature or tool as outdated and planning to remove it later. This gives the people who rely on it time to switch.
+**Simple:** A bus stop gets a sign: "Closing in March, use the stop on Elm Street."
 
 ### migration (upgrade, move)
 **Meaning:** The process of moving from one version, platform or implementation to another. Migration should preserve behaviour and ideally be backward-compatible.
 **Usage:** "The migration from v1 to v2 required updating the data schema and client code."
 **Related:** deprecation, version, backward-compatible, upgrade
+**Plain:** Moving from one version, platform or way of doing things to another. It should keep behavior the same and ideally keep old things working during the move.
+**Simple:** You move photos from an old phone to a new one, and every album opens exactly as before.
 
 ### smell detector (lint, static analyzer)
 **Meaning:** A tool that flags potential code smells, style violations or bugs without running the program. Lints are the most common form.
 **Usage:** "Run the linter before commit; it catches the unused-import smell."
 **Related:** tool, static analysis, style, CI
+**Plain:** A tool that reads code without running it and points out likely design problems, style breaks or bugs. Linters are the most common kind.
+**Simple:** A spell-checker underlines a word you typed twice, before you ever send the email.
 
 ### lint (linting, static analysis)
 **Meaning:** A program that analyses code for programmatic and stylistic errors. Lint rules can be configured, enabled or disabled per project.
 **Usage:** "The CI step runs the linter; any new violation blocks the merge."
 **Related:** smell detector, CI, style, violation
+**Plain:** A program that reads code and flags mistakes and messy style. Each project can switch its rules on or off.
+**Simple:** A grammar app marks your missing commas and run-on sentences; you can tell it to ignore British spellings.
 
 ### quality gate (gate, quality threshold)
 **Meaning:** A CI check that must pass for a change to be merged, often based on coverage, complexity or lint rules. Quality gates prevent known bad patterns from entering the codebase.
 **Usage:** "The quality gate fails because the new function has CC of 50."
 **Related:** CI, gate, threshold, coverage
+**Plain:** An automatic check that must pass before a change is added to the main code, often based on test amount, complexity or style rules. It keeps known bad patterns out.
+**Simple:** A gym door won't open until your card scans green; an expired card simply stays outside.
 
 ### test coverage (coverage percentage)
 **Meaning:** The proportion of code executed by the test suite, usually expressed as a percent. Coverage alone does not guarantee quality but is a leading indicator.
 **Usage:** "Coverage dropped two percent after the refactor; we need to add tests for the new paths."
 **Related:** coverage threshold, quality gate, assertion, test suite health
+**Plain:** The share of the code that actually runs while the tests run, usually given as a percent. High coverage alone doesn't prove the code is good, but it is an early sign.
+**Simple:** A fire drill walks through most hallways of a school, but one staircase was never used during the drill.
 
 ### legacy code (legacy, brownfield)
 **Meaning:** Code that is still in production but no longer actively developed, often without tests or with poor documentation. Legacy code is a common source of tech debt.
 **Usage:** "The legacy order parser has no tests; any change is risky."
 **Related:** tech debt, test, refactoring, brownfield
+**Plain:** Code still running for real users but no longer being actively worked on, often lacking tests or explanations. It is a common source of costly shortcuts.
+**Simple:** An old office printer still runs payroll, but nobody remembers how its settings work, so everyone's afraid to touch it.
 
 ### brownfield (brownfield site, existing codebase)
 **Meaning:** An existing codebase or system that is being extended or modified. Brownfield work contrasts with greenfield (new) projects.
 **Usage:** "We're adding the new feature to the brownfield service; the existing architecture constrains the design."
 **Related:** legacy, greenfield, greenfield project, system
+**Plain:** Work on an existing codebase or system that is being extended or changed, as opposed to starting fresh. The existing parts limit the choices.
+**Simple:** Adding a bathroom to an old house means working around the pipes and walls already there.
 
 ### greenfield (greenfield project, new codebase)
 **Meaning:** A new project with no existing code or constraints. Greenfield work can choose the best stack and architecture from scratch.
 **Usage:** "The new analytics service is a greenfield project; we can use the latest stack."
 **Related:** brownfield, greenfield project, architecture, choice
+**Plain:** A brand new project with no existing code or limits. The team can pick the tools and overall design from scratch.
+**Simple:** Building a house on an empty field: you choose where every wall, window and pipe goes.
 
 ### pair programming (pair, mob programming)
 **Meaning:** Two or more developers working together at one workstation, sharing ideas and reviewing code in real time. Often improves quality and knowledge spread.
 **Usage:** "Pair programming on the bug hunt caught the race condition before it reached main."
 **Related:** code review, knowledge sharing, quality, mob programming
+**Plain:** Two or more developers work together at one computer, sharing ideas and checking the code as it is written. It often improves quality and spreads know-how.
+**Simple:** One person drives while the other reads the map and spots the missed turn before it happens.
 
 ### semantic merge (intelligent merge)
 **Meaning:** A merge that understands code structure (AST) rather than just text, reducing false conflicts and preserving intent.
 **Usage:** "The semantic merge resolved the function rename without a conflict."
 **Related:** merge, conflict, AST, three-way merge
+**Plain:** Combining two sets of code changes by understanding the code's structure, not just its lines of text. This avoids fake clashes and keeps what each change meant.
+**Simple:** Two people edit a recipe: one renames "sugar" to "honey", the other moves the step. The combined card has both, correctly.
 
 ### technical decision (TD, architectural decision)
 **Meaning:** A documented choice about the design or implementation of a system, made to explain why a particular approach was taken. Decisions are often recorded in ADRs.
 **Usage:** "The technical decision to use event sourcing was recorded in the ADR file."
 **Related:** ADR, decision log, rationale, design
+**Plain:** A written-down choice about how a system is designed or built, recorded to explain why that approach was taken. Such decisions are often kept in decision records.
+**Simple:** A family notes in a binder: "Chose the gas oven because the electric one kept tripping the fuse."
 
 ### design decision (design choice, trade-off)
 **Meaning:** A choice between two or more design approaches, usually involving trade-offs among cost, complexity, performance and maintainability.
 **Usage:** "The design decision was to favor latency over strong consistency for this read path."
 **Related:** trade-off, rationale, ADR, architectural decision
+**Plain:** A choice between two or more ways of designing something, usually balancing cost, complexity, speed and how easy it is to change later.
+**Simple:** Picking a bike: the light racer is faster, but the sturdy one is easier to fix. You pick sturdy.
 
 ### trade-off (compromise, design trade-off)
 **Meaning:** A deliberate sacrifice of one quality attribute (e.g., performance) to gain another (e.g., simplicity or cost). Trade-offs should be explicit and documented.
 **Usage:** "We accepted higher latency to keep the implementation simple; the trade-off is documented in the ADR."
 **Related:** design decision, rationale, cost, complexity
+**Plain:** Deliberately giving up some of one quality, such as speed, to gain another, such as simplicity or lower cost. Good teams state and write down these choices.
+**Simple:** You take the slower bus instead of a taxi to save money, and note why in your trip plan.
 
 ### maintainability index (MI)
 **Meaning:** A computed score that combines cyclomatic complexity, Halstead volume and lines of code to quantify overall maintainability. Higher is better.
 **Usage:** "The maintainability index for the service is 65; we're trending upward with the refactor."
 **Related:** cyclomatic complexity, Halstead, lines of code, score
+**Plain:** A calculated score from how many paths code can take, how much it contains and how many lines it has. A higher score means the code is easier to change.
+**Simple:** A report card blends several grades into one mark. A higher mark means the student is doing better overall.
 
 ### technical debt ratio (TDR)
 **Meaning:** The ratio of the effort required to fix all tech debt to the total effort of the codebase. Used to prioritize paydown across the organization.
 **Usage:** "The tech debt ratio is 15 percent; that's the amount of future sprint capacity allocated to paydown."
 **Related:** tech debt, paydown, effort, ratio
+**Plain:** The effort needed to fix all known shortcuts in the code, compared with the total effort that went into building it. It helps decide where cleanup matters most.
+**Simple:** Your car needs 2 hours of repairs for every 10 hours you spent building it. That share says how worn it is.
 
 ### refactoring safe (safe refactor)
 **Meaning:** A refactor that preserves external behaviour and is backed by a test suite that verifies the change. Safe refactoring minimizes regression risk.
 **Usage:** "The refactoring is safe because the existing test suite passes on the new code."
 **Related:** refactoring, test suite, regression, behaviour preservation
+**Plain:** A code reorganization that keeps outside behavior the same and is backed by tests that confirm nothing changed. This lowers the chance of bringing back old bugs.
+**Simple:** You rewire a lamp, then check every switch position still works exactly as before you started.
 
 ### test-driven refactoring
 **Meaning:** Refactoring motivated and verified by a failing test written before the code, ensuring the behaviour is preserved after the change.
 **Usage:** "We wrote the test first; the refactoring makes it pass, so the behaviour is unchanged."
 **Related:** TDD, refactoring, test, behaviour preservation
+**Plain:** Code is reorganized after writing a test first that the code should satisfy; the test then confirms the behavior is kept after the change.
+**Simple:** Before rearranging the furniture, you write "door must open fully" on a note, then check it after every move.
 
 ### code rot (bit rot, software entropy)
 **Meaning:** The gradual degradation of code quality over time as changes are made without corresponding refactoring. Code rot increases complexity and bug risk.
 **Usage:** "The module has suffered from code rot; the last two contributors avoided it."
 **Related:** tech debt, rot, entropy, degradation
+**Plain:** Code slowly gets worse over time as changes pile up without anyone tidying it. This makes it more complicated and more likely to have bugs.
+**Simple:** A garden left unweeded for months still grows tomatoes, but each week finding them gets harder.
 
 ### maintainability technical debt (MTD)
 **Meaning:** Tech debt that specifically affects the ability to modify code safely and quickly, such as poor modularity, high coupling and low cohesion.
 **Usage:** "The maintainability technical debt is why adding the new feature takes two weeks instead of two days."
 **Related:** tech debt, modularity, coupling, cohesion
+**Plain:** Shortcuts in code that specifically make it hard to change safely and quickly, such as tangled parts that depend too much on each other or pieces that mix unrelated jobs.
+**Simple:** A necklace drawer where every chain is knotted to others: pulling out one drags three more.

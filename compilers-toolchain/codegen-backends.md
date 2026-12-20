@@ -2,603 +2,845 @@
 **Meaning:** The backend phase that maps IR operations onto target machine instructions, usually by pattern matching against instruction templates.
 **Usage:** "instruction selection turned the compare-and-branch into a single fused instruction."
 **Related:** instruction matching, DAG isel, target description
+**Plain:** The compiler step that maps each operation in its internal code onto the target processor's instructions, usually by matching patterns against instruction templates.
+**Simple:** The compiler sees 'compare two numbers, then jump'. The processor has one instruction doing both, so the compiler picks it instead of two.
 
 ### instruction selection DAG (ISel DAG)
 **Meaning:** A DAG of IR-derived nodes that instruction selection covers with target instruction patterns.
 **Usage:** "the ISel DAG already folded the load into the addressing mode."
 **Related:** pattern matching, legalization, instruction selection
+**Plain:** A graph of operations built from the compiler's internal code. The compiler covers its nodes with target instruction patterns, so groups of nodes become machine instructions.
+**Simple:** Steps 'fetch a number' and 'add it' are drawn as linked boxes. One instruction can cover both boxes, so the compiler uses it.
 
 ### selection DAG legalization
 **Meaning:** Rewriting DAG nodes whose types or operations the target does not support into supported forms before selection.
 **Usage:** "legalization split the 128-bit add into two 64-bit adds."
 **Related:** instruction selection, type legalization, lowering
+**Plain:** Before choosing instructions, the compiler rewrites operations or types the processor doesn't support into supported ones. For example, a 128-bit add becomes two 64-bit adds.
+**Simple:** A calculator shows only 8 digits, but you must add two 16-digit numbers. You add the halves separately, so each step fits.
 
 ### pattern matching (instruction patterns)
 **Meaning:** Matching DAG fragments or IR trees against declarative templates that describe applicable instructions.
 **Usage:** "add the pattern for the multiply-with-wrap form."
 **Related:** DAG isel, tablegen, instruction selection
+**Plain:** The compiler compares small pieces of its internal code with templates that describe available instructions. When a piece fits a template, it is replaced by that instruction.
+**Simple:** A stamp shaped like 'multiply then add' fits one piece of your formula. When it matches, the compiler swaps that piece for one instruction.
 
 ### instruction encoding
 **Meaning:** Turning a selected machine instruction into its bit-level representation for the target ISA.
 **Usage:** "the encoder packed the immediate into the low bits."
 **Related:** machine code emission, assembler, ISA
+**Plain:** A compiler changes a machine instruction into a specific bit pattern that the computer's processor can understand and execute.
+**Simple:** The compiler turns a command like 'add 5' into a unique number that the computer's brain reads as adding five.
 
 ### addressing mode
 **Meaning:** A target-supported way of forming a memory operand, such as base plus scaled index plus displacement.
 **Usage:** "fold the constant offset into the addressing mode."
 **Related:** instruction selection, load/store, immediates
+**Plain:** A method a computer uses to find data in memory by combining a starting point with other values. It helps locate data in different ways depending on the program's needs.
+**Simple:** You look for a book on a shelf by starting at the first book and counting forward or backward to find the right one.
 
 ### load/store architecture
 **Meaning:** An ISA style where memory operands appear only in explicit load and store instructions.
 **Usage:** "RISC targets use a load/store architecture, so arithmetic stays in registers."
 **Related:** RISC, addressing mode, register
+**Plain:** A processor design where data must be moved to and from memory using specific load and store commands, keeping calculations in temporary storage.
+**Simple:** You move blocks from a box to a table to add them, then put the result back in the box.
 
 ### register allocation
 **Meaning:** Assigning program values to physical CPU registers for their live ranges, spilling to memory where necessary.
 **Usage:** "register allocation ran out of registers and spilled the accumulator."
 **Related:** register pressure, spilling, live range
+**Plain:** A compiler decides which program variables to keep in fast CPU storage and which to move to slower memory when there are not enough registers.
+**Simple:** The compiler tries to keep the most-used numbers in the calculator's memory, but if there are too many, it writes some to paper instead.
 
 ### graph coloring allocation
 **Meaning:** A register allocator that models interference between values as a graph and colors it with available registers.
 **Usage:** "the graph coloring allocator found a color for every virtual register."
 **Related:** interference graph, coloring, spill cost
+**Plain:** A compiler uses a graph to track which values can't share the same register. It then assigns registers to each value, making sure no conflicting values use the same one.
+**Simple:** Three friends need desks. Two who work at the same time can't share a desk, so you draw a line between them and give them different desks.
 
 ### linear scan allocation
 **Meaning:** A faster register allocation method that walks live intervals in order, favored by JIT compilers.
 **Usage:** "the JIT uses linear scan for its compile-time budget."
 **Related:** live interval, JIT, register allocation
+**Plain:** A fast way to assign registers: the compiler scans values once in order, giving each a register for the span it is in use. JIT compilers, which compile as a program runs, favor it.
+**Simple:** You walk down a task list once, in order, handing each task a free desk as it starts. Passing the list only once keeps it quick.
 
 ### virtual register
 **Meaning:** A compiler-internal register identifier before allocation, not tied to a physical register.
 **Usage:** "the virtual register got assigned to r8 after allocation."
 **Related:** physical register, register allocation, SSA
+**Plain:** A compiler uses a temporary placeholder for a value before deciding which real register to use. It helps organize data during processing.
+**Simple:** You pack boxes in a warehouse, labeling each with a temporary tag. Later, you assign each tag to a specific shelf.
 
 ### physical register
 **Meaning:** A real machine register from the target's register file.
 **Usage:** "only sixteen physical registers are available in this mode."
 **Related:** register file, ABI, register allocation
+**Plain:** A physical register is a small storage unit inside a computer's processor that holds data during operations. It is part of the processor's limited set of registers.
+**Simple:** A chef keeps a few ingredients on a small tray beside the stove. The stove can only work with what is on the tray.
 
 ### register class
 **Meaning:** A subset of registers the target allows for particular operand kinds, such as general, vector, or predicate registers.
 **Usage:** "the float value belongs to the vector register class."
 **Related:** register allocation, instruction encoding, target description
+**Plain:** A register class is a group of registers the processor allows for a certain kind of value, such as whole numbers, vectors, or true/false flags. A value must use a register from its class.
+**Simple:** A mailroom has letter slots and parcel slots. A parcel only fits a parcel slot, so each kind of item must go in its matching group.
 
 ### live range
 **Meaning:** The span of program points across which a value must be kept available.
 **Usage:** "the live range crosses the loop backedge."
 **Related:** liveness, register allocation, interference
+**Plain:** A value needs to stay available from when it's created until it's no longer needed. This period is its live range.
+**Simple:** You write a number into a box. Until you use it again later, you can't erase what's inside.
 
 ### live interval
 **Meaning:** A representation of a live range, often used by linear scan allocators for ordering and splitting.
 **Usage:** "the allocator splits the live interval at the call."
 **Related:** linear scan, live range, splitting
+**Plain:** A live interval records the span from when a value is first set to its last use, as a start and end point. Linear scan allocators sort and split these spans when assigning registers.
+**Simple:** You mark a pencil's use as steps 2 to 5 on a timeline. Sorting these marks shows which tools overlap and need separate drawers.
 
 ### spill (spilling)
 **Meaning:** Storing a value from a register to a stack slot and reloading it when registers are insufficient.
 **Usage:** "the loop spilled four temporaries to the stack."
 **Related:** spill slot, reload, register pressure
+**Plain:** When a computer runs out of fast storage (registers), it moves some data to a slower area (stack) and gets it back when needed.
+**Simple:** Your fast desk is full, so you put a notebook in a slow drawer. When you need it again, you fetch it.
 
 ### spill slot
 **Meaning:** A stack location reserved to hold a spilled value.
 **Usage:** "the allocator gave each spilled value its own spill slot."
 **Related:** stack frame, spilling, frame layout
+**Plain:** When a processor can't store a value in a register, it moves it to a special spot on the stack called a spill slot. This keeps the value safe until it's needed again.
+**Simple:** Imagine a kitchen counter with no space. You put a dish in the sink (spill slot) to keep it safe while you clear the counter.
 
 ### reload
 **Meaning:** Re-fetching a spilled value from its stack slot into a register before use.
 **Usage:** "the reload sits right before the add."
 **Related:** spilling, spill slot, register allocation
+**Plain:** A computer moves a value from temporary storage back to a faster location before using it again.
+**Simple:** The game needs a player's score. It gets it from a slow shelf, moves it to a fast drawer, then uses it.
 
 ### rematerialization
 **Meaning:** Recomputing a value instead of spilling and reloading it, cheaper when the computation is simple.
 **Usage:** "the allocator rematerialized the constant instead of spilling it."
 **Related:** spilling, constant, register allocation
+**Plain:** A compiler recalculates a value when it's easier than storing and retrieving it from memory, especially if the calculation is simple.
+**Simple:** Instead of saving a number to a drawer and getting it back, the compiler just calculates it again quickly.
 
 ### register coalescing
 **Meaning:** Merging two virtual registers connected by a copy so the copy can be eliminated.
 **Usage:** "coalescing merged the source with the destination register."
 **Related:** copy elimination, register allocation, phi
+**Plain:** When one value is copied into another, the compiler can give both the same register. Then the copy instruction is no longer needed.
+**Simple:** A game moves a ball from one box to another. The compiler uses the same box both times, so no move is needed.
 
 ### live range splitting
 **Meaning:** Breaking a long live range into pieces around calls or cold regions to reduce register pressure.
 **Usage:** "splitting the live range around the call lowered the pressure."
 **Related:** live range, register pressure, register allocation
+**Plain:** The compiler breaks a value's long live range, the stretch where it must be kept, into smaller pieces, for example around a function call. The value then holds a register only where it is used.
+**Simple:** A tool sits unused during a long job. You put it in a drawer meanwhile, freeing desk space, and take it out afterward.
 
 ### interference graph
 **Meaning:** A graph whose nodes are values and whose edges mean two values cannot share a register.
 **Usage:** "the two temporaries interfere, so they cannot share a register."
 **Related:** graph coloring allocation, liveness, register allocation
+**Plain:** A compiler creates a graph to track which values need separate registers. If two values are connected, they can't use the same register at the same time.
+**Simple:** Imagine coloring a map where connected regions can't share the same color. Each color is a register, and connected areas are values that need different registers.
 
 ### register pressure
 **Meaning:** The number of live values simultaneously needing registers at a program point.
 **Usage:** "register pressure peaks inside the inner loop."
 **Related:** spilling, live range, register file
+**Plain:** Register pressure is how many values a program needs to keep in the processor's fast storage slots (registers) at the same moment. When there are more values than slots, some must be moved to slower memory.
+**Simple:** Your desk fits four papers. You're working on six at once, so you must put two in a far drawer and fetch them later.
 
 ### calling convention
 **Meaning:** The agreed rule for passing arguments, returning values, and preserving registers across calls.
 **Usage:** "the calling convention passes the first two arguments in registers."
 **Related:** ABI, caller-saved, callee-saved
+**Plain:** A calling convention is the agreed rule for how one function hands arguments to another, where the answer comes back, and which registers (the processor's tiny storage slots) must keep their values across the call.
+**Simple:** You hand a coworker a form; the agreed rule says answers go in the left tray. So you find yours without asking.
 
 ### ABI (application binary interface)
 **Meaning:** The full binary contract between compiled modules: calling convention, data layout, symbol naming, and stack rules.
 **Usage:** "the library breaks ABI compatibility if it changes the struct layout."
 **Related:** calling convention, data layout, symbol mangling
+**Plain:** ABI defines how compiled code interacts with other compiled code. It includes rules for how functions are called, how data is arranged, and how symbols are named.
+**Simple:** You build a puzzle piece that fits with others. If you change how the tabs and slots work, the whole puzzle breaks.
 
 ### caller-saved register
 **Meaning:** A register a called function may freely clobber, so the caller saves it if the value is needed.
 **Usage:** "the caller saved the loop counter around the call."
 **Related:** callee-saved, calling convention, prologue
+**Plain:** A caller-saved register is one a called function is free to overwrite. So if the calling function still needs that value afterward, it must save a copy first and restore it after the call.
+**Simple:** You share a whiteboard with a roommate who may erase it. Before they use it, you copy your number onto paper, then read it back later.
 
 ### callee-saved register
 **Meaning:** A register the called function must restore before returning, so the caller can keep values across calls.
 **Usage:** "the prologue pushes the callee-saved registers it uses."
 **Related:** caller-saved, prologue, calling convention
+**Plain:** A callee-saved register is one a called function must leave unchanged for its caller. If the function wants to use it, it saves the old value first and restores it before returning.
+**Simple:** You borrow your roommate's desk to work. You first note where their papers sit, then put them back, so they find everything unchanged.
 
 ### prologue
 **Meaning:** The instructions at function entry that set up the stack frame and save registers.
 **Usage:** "the prologue allocates the frame and spills the link register."
 **Related:** epilogue, stack frame, callee-saved
+**Plain:** A prologue is the code at the start of a function. It reserves space on the stack for the function's local data and saves registers the function must restore later.
+**Simple:** Before cooking in a friend's kitchen, you clear counter space and box up their items, so you can work and later put things back.
 
 ### epilogue
 **Meaning:** The instructions at function exit that restore registers, tear down the frame, and return.
 **Usage:** "the epilogue restores the stack pointer and returns."
 **Related:** prologue, return, stack frame
+**Plain:** An epilogue is the code at the end of a function. It restores saved registers, removes the function's stack space, and then returns control to the caller.
+**Simple:** Leaving a borrowed kitchen, you put the owner's items back and clear your counter space, then hand back the key so they can continue.
 
 ### stack frame
 **Meaning:** The per-call area of the stack holding saved registers, spills, locals, and outgoing arguments.
 **Usage:** "the stack frame is 96 bytes after alignment."
 **Related:** prologue, spill slot, stack pointer
+**Plain:** A stack frame is the block of stack memory a function gets for one call. It holds that call's local values, saved registers, and arguments for other calls, and is released when the call ends.
+**Simple:** You start a worksheet and lay it on a pile. Finishing it, you lift it off, so the earlier worksheet is on top again.
 
 ### frame pointer
 **Meaning:** A register that holds the base of the current stack frame, enabling stable addressing of locals. It makes stack unwinding simple, but optimized builds often omit it.
 **Usage:** "with the frame pointer omitted, the debugger needs unwind tables to walk the stack."
 **Related:** stack pointer, debug info, unwinding
+**Plain:** A frame pointer is a register holding a fixed reference point for the current stack frame, so local variables are easy to find. Optimized code often leaves it out, so debuggers need extra tables to trace calls.
+**Simple:** You tie a flag at camp and locate each item by distance from it. Without the flag, you need a separate map.
 
 ### red zone
 **Meaning:** A small stack area below the stack pointer that leaf functions may use without adjusting the pointer.
 **Usage:** "the leaf function stores its temporaries in the red zone."
 **Related:** stack frame, stack pointer, leaf function
+**Plain:** A small scratch area just past the end of the stack (the memory a function uses for temporary values). A function that calls no others may use it without first reserving the space.
+**Simple:** A cook making one quick sandwich uses the empty edge of the counter without clearing a proper workspace first.
 
 ### leaf function
 **Meaning:** A function that makes no calls, enabling special stack and register handling.
 **Usage:** "the leaf function skips the frame entirely."
 **Related:** stack frame, red zone, calling convention
+**Plain:** A leaf function is a function that calls no other functions. Because of that, the compiler can often skip building a full stack frame for it or handle registers more simply.
+**Simple:** A recipe step says "chop the onion" and never sends you to another recipe, so you don't need to bookmark your place.
 
 ### tail call
 **Meaning:** A call in tail position where the caller's frame can be reused, turning recursion into a loop.
 **Usage:** "the compiler optimized the recursive function into a tail call."
 **Related:** tail call optimization, stack, recursion
+**Plain:** A tail call is a call that is the last thing a function does. Since nothing remains to do afterward, the compiler can reuse the caller's stack space, so repeated recursion can run like a loop.
+**Simple:** Your last chore is passing a bag to Sam. Nothing else is left for you, so Sam takes your chair; no new chair is added.
 
 ### tail call optimization (TCO)
 **Meaning:** Eliminating a caller's frame when returning directly from a call, avoiding stack growth.
 **Usage:** "TCO turns the tail-recursive function into a loop."
 **Related:** tail call, stack depth, recursion
+**Plain:** Tail call optimization removes a function's stack frame when its last action is to call another function and return that result. This stops the stack from growing with each repeated call.
+**Simple:** A relay runner hands over the baton and leaves the track. With one runner on the track at a time, the track never gets crowded.
 
 ### indirect call
 **Meaning:** A call through a register or memory operand rather than a direct target address.
 **Usage:** "virtual dispatch compiles to an indirect call through the vtable."
 **Related:** branch, vtable, calling convention
+**Plain:** An indirect call jumps to a function whose address is held in a register or memory location, not written into the instruction. This lets the target be chosen while the program runs.
+**Simple:** You dial whatever number is on the card in your hand. Swap the card, and a different place answers the same call.
 
 ### return instruction
 **Meaning:** The machine instruction that returns control to the caller, often restoring the return address from the stack.
 **Usage:** "the epilogue emits a return after restoring the frame."
 **Related:** epilogue, call, control flow
+**Plain:** A return instruction sends control back to where a function was called from, usually by reading the saved return address from the stack.
+**Simple:** You put a bookmark in your book before answering the door. Afterward, you read the bookmark and resume at that page.
 
 ### branch delay slot
 **Meaning:** The instruction slot after a branch that executes before the branch takes effect, typical of some RISC architectures.
 **Usage:** "the scheduler fills the branch delay slot with an independent instruction."
 **Related:** scheduling, branch, pipeline
+**Plain:** A branch delay slot is an instruction that runs right after a branch instruction but before the branch changes the program's path. It helps use the processor's time more efficiently.
+**Simple:** You tell the computer to jump to a new step. Before it does, it quickly does a simple task that doesn't depend on the jump.
 
 ### instruction scheduling
 **Meaning:** Ordering instructions to hide latencies, avoid stalls, and maximize issue width while preserving dependencies.
 **Usage:** "the scheduler moved the load earlier to cover its latency."
 **Related:** latency, pipeline, dependence
+**Plain:** Instruction scheduling is a compiler reordering instructions so slow ones start early and the processor isn't left waiting, while any instruction that needs another's result still runs after it.
+**Simple:** You start the slow laundry first, then wash dishes while it runs. Starting the slow job earlier means you aren't left waiting.
 
 ### list scheduling
 **Meaning:** A greedy scheduler that picks the next ready instruction from a priority list each cycle.
 **Usage:** "the backend uses list scheduling on the final DAG."
 **Related:** instruction scheduling, DAG, priority
+**Plain:** List scheduling is a greedy method where, each cycle, the compiler picks the highest-priority instruction that is ready, meaning its inputs are available. It repeats this until all instructions are placed.
+**Simple:** You rank chores by importance, but you can't iron a shirt until it's washed. Each time, you pick the top-ranked chore you can start now.
 
 ### critical path
 **Meaning:** The longest dependency chain through a block, which bounds the shortest achievable schedule.
 **Usage:** "the multiply-add forms the critical path of the loop."
 **Related:** latency, scheduling, dependency chain
+**Plain:** The critical path is the sequence of steps that takes the longest time in a process. It determines the minimum time needed to complete the whole task.
+**Simple:** Baking a cake needs mixing, baking, and decorating. If the oven is slow, that step delays the whole cake, making it the critical path.
 
 ### VLIW (very long instruction word)
 **Meaning:** An architecture that exposes instruction-level parallelism by issuing many operations in one fixed-width bundle.
 **Usage:** "the VLIW backend packs the bundle with independent ops."
 **Related:** instruction scheduling, bundle, Itanium-style
+**Plain:** A VLIW processor groups multiple simple tasks into one command, letting them run at the same time if they don't depend on each other.
+**Simple:** You tell a robot to move its arms and legs at the same time. It does both without waiting for one to finish.
 
 ### bundle (instruction packet)
 **Meaning:** A group of operations issued together in a VLIW or packet-based ISA.
 **Usage:** "the compiler could only fill three slots of the bundle."
 **Related:** VLIW, instruction scheduling, slot
+**Plain:** A compiler groups several operations into a single packet for a processor that handles them together. This helps the processor work more efficiently.
+**Simple:** You pack a lunch with a sandwich, fruit, and a drink. The whole lunch is eaten together, not one item at a time.
 
 ### superblock scheduling
 **Meaning:** Scheduling across a region larger than a basic block by following the hot path and compensating on side exits.
 **Usage:** "superblock scheduling hoisted the load above the branch."
 **Related:** scheduling, trace, compensation code
+**Plain:** Superblock scheduling lets a compiler reorder instructions across several blocks along the most common path, even moving some above a branch. It adds fix-up code for points where the program leaves that path early.
+**Simple:** You plan errands along your usual route and do the slow one first. If you leave the route early, you add a stop for skipped items.
 
 ### software pipelining (modulo scheduling)
 **Meaning:** Rescheduling a loop so different iterations overlap in the pipeline, described by an initiation interval.
 **Usage:** "modulo scheduling achieved an initiation interval of two."
 **Related:** loop, scheduling, initiation interval
+**Plain:** Software pipelining reschedules a loop so parts of different iterations run at the same time, with a new iteration starting at regular intervals. This keeps the processor's units busy.
+**Simple:** You bake cookies in batches. While batch one bakes, you shape batch two, so the oven never sits idle and the trays finish sooner.
 
 ### initiation interval (II)
 **Meaning:** The number of cycles between successive iterations of a software-pipelined loop.
 **Usage:** "the recurrence limits the II to three cycles."
 **Related:** software pipelining, latency, recurrence
+**Plain:** The initiation interval is the number of cycles between starting one iteration of a software-pipelined loop and starting the next. A smaller interval means iterations start more often.
+**Simple:** A bakery slides in a new tray every few minutes. That fixed gap sets how often trays come out, however long each one bakes.
 
 ### machine code emission
 **Meaning:** Writing selected, allocated, and scheduled instructions out as target machine code or an object file.
 **Usage:** "machine code emission produced the .text section."
 **Related:** assembler, object file, relocations
+**Plain:** Machine code emission is the final backend step, where chosen, register-assigned, ordered instructions are written out as the processor's binary instructions, usually in an object file.
+**Simple:** After you finish planning a recipe's steps, you copy them onto a printed card in the kitchen's exact format. The cook can then follow it directly.
 
 ### object file emission
 **Meaning:** Producing relocatable object files with code, data, symbols, and relocation entries for the linker.
 **Usage:** "the backend emits an object file with unresolved relocations."
 **Related:** linker, relocations, sections
+**Plain:** A compiler creates a file with code and data that the linker can use later. It includes symbols and notes about where to adjust addresses.
+**Simple:** You write a program. The compiler makes a file with your code and marks where it needs to connect to other parts later.
 
 ### assembler
 **Meaning:** The tool that converts textual assembly into machine code and object files.
 **Usage:** "the assembler turned the .s file into an object for the linker."
 **Related:** assembly, object file, mnemonics
+**Plain:** An assembler is a tool that translates assembly text, with short instruction names like add, into machine code stored in an object file for the linker.
+**Simple:** You type 'add' in a text file. The assembler converts each line into numeric machine code, so the processor can run that step.
 
 ### assembly (source)
 **Meaning:** Human-readable textual form of machine instructions using mnemonics and symbolic operands.
 **Usage:** "dump the assembly and check the loop body."
 **Related:** assembler, disassembly, mnemonics
+**Plain:** Assembly code is a human-readable version of machine instructions, using short codes and symbols to represent operations and data.
+**Simple:** You see a list of simple commands like 'add' and 'jump' that tell a computer exactly what to do, like a recipe written in shorthand.
 
 ### disassembly
 **Meaning:** Turning machine code back into an assembly listing, used for inspection and debugging.
 **Usage:** "the disassembly shows an extra load in the hot path."
 **Related:** assembler, objdump, machine code
+**Plain:** Disassembly turns machine code back into readable assembly lines, so people can inspect what a compiled program does and debug it.
+**Simple:** A program runs slowly. You turn its machine code back into readable add and load lines, then spot one extra load step.
 
 ### constant pool
 **Meaning:** A read-only data area holding constants, literals, and jump tables referenced by machine code.
 **Usage:** "the float constant lives in the constant pool."
 **Related:** literals, jump table, data section
+**Plain:** A constant pool is a read-only area of memory holding fixed values, such as number literals and jump tables, that the machine code refers to by address.
+**Simple:** A program needs the number 3.14. The compiler stores it once in a read-only block, and the code loads it from there when needed.
 
 ### jump table
 **Meaning:** An array of code addresses used to implement dense switch statements without a branch chain.
 **Usage:** "the switch compiled to an indexed jump table."
 **Related:** switch lowering, branch, constant pool
+**Plain:** A jump table is a list of memory locations that lets a program quickly jump to the right code section, avoiding long chains of conditional checks.
+**Simple:** A game menu uses a list of shortcuts to jump directly to each option, instead of checking each choice one by one.
 
 ### switch lowering
 **Meaning:** Choosing how to compile a switch, such as a jump table, binary search tree, or branch chain.
 **Usage:** "switch lowering picked a binary search over branches."
 **Related:** jump table, branches, heuristics
+**Plain:** Switch lowering is the compiler's choice of how to turn a switch statement into machine code, such as a jump table, a binary search, or a chain of comparisons.
+**Simple:** A mail clerk with boxes numbered 1 to 10 grabs the right box directly. With scattered numbers, they halve the list each time instead.
 
 ### target description
 **Meaning:** The machine-readable model of an ISA's registers, instructions, and constraints used by the backend.
 **Usage:** "add the new instruction to the target description."
 **Related:** instruction selection, tablegen, register class
+**Plain:** A target description tells a compiler what a processor can do. It lists registers, instructions, and limits so the compiler can generate correct code.
+**Simple:** You tell the compiler what a processor can do, like which buttons it has and what it can do with them.
 
 ### tablegen (TableGen)
 **Meaning:** A declarative language and generator used to describe instruction sets and generate selector/encoder code.
 **Usage:** "the instruction pattern is written in tablegen."
 **Related:** target description, code generation, pattern
+**Plain:** A tool that lets you describe computer instructions in a simple format, then automatically creates the code needed to handle those instructions.
+**Simple:** You write down what each button on a toy does. A robot reads your notes and builds the instructions for the toy to follow.
 
 ### intrinsic
 **Meaning:** A compiler-known operation, such as a vector shuffle or prefetch, that maps to specific target semantics. JIT compilers have them too, for example for math methods.
 **Usage:** "the source calls a prefetch intrinsic directly."
 **Related:** builtin, lowering, SIMD
+**Plain:** An intrinsic is a special operation the compiler recognizes by name, such as prefetch or vector shuffle, and maps to specific processor behavior.
+**Simple:** You write a prefetch call in your code. The compiler recognizes the name and emits the processor's matching instruction to load data early.
 
 ### builtin function
 **Meaning:** A compiler-provided function the compiler recognizes and often expands inline.
 **Usage:** "the builtin maps to a single popcount instruction."
 **Related:** intrinsic, lowering, recognition
+**Plain:** A builtin function is a function the compiler itself recognizes, and it often replaces the call with instructions placed directly in the code.
+**Simple:** You call a bit-counting builtin. On a processor with a popcount instruction, the compiler puts that one instruction in place of a call.
 
 ### peephole pass (post-RA)
 **Meaning:** A final local cleanup pass after register allocation that folds or removes redundant instructions.
 **Usage:** "the post-RA peephole removed the redundant move."
 **Related:** peephole optimization, register allocation, emission
+**Plain:** After the compiler assigns processor storage slots (registers) to variables, it scans nearby instructions and removes or merges ones that add nothing.
+**Simple:** The compiler spots a step copying a value from a storage slot into the same slot. It deletes the step because nothing changes.
 
 ### register allocation spill cost
 **Meaning:** A heuristic estimate of how expensive spilling a given value would be, guiding the allocator's choice.
 **Usage:** "the allocator spilled the cold value because its spill cost was low."
 **Related:** spilling, heuristics, linear scan
+**Plain:** Spill cost is the compiler's estimate of how expensive it would be to move a value from a register to memory. The allocator tends to spill low-cost values.
+**Simple:** A desk fits three papers. You shelve the one you rarely need, because fetching it later costs little.
 
 ### remat costing
 **Meaning:** Comparing the cost of recomputing a value against spilling it, used by the allocator.
 **Usage:** "remat costing favored recomputing the address instead of a spill."
 **Related:** rematerialization, cost model, spilling
+**Plain:** Remat costing compares the cost of recomputing a value when needed against saving it to memory and reloading it. The register allocator picks the cheaper choice.
+**Simple:** A shop needs a total again. Adding two prices in your head is quicker than fetching the saved note, so you recompute it.
 
 ### position-independent code (PIC)
 **Meaning:** Code that can execute at any address without text relocations, enabling shared libraries and PIE.
 **Usage:** "compile the shared library with position-independent code."
 **Related:** GOT, PLT, PIE
+**Plain:** Position-independent code works correctly wherever it is loaded in memory, without being edited for a fixed address. This lets shared libraries load at different addresses.
+**Simple:** A library loads at different addresses in two programs. Its code finds its own parts by distance from itself, so no edits are needed.
 
 ### PIE (position-independent executable)
 **Meaning:** An executable built as position-independent so it can be loaded at a randomized base address.
 **Usage:** "the default build produces PIE binaries."
 **Related:** PIC, ASLR, loader
+**Plain:** A position-independent executable is a program built to run at any address, so the system can load it at a random starting address. This makes exploitation harder.
+**Simple:** Each time you launch the program, the system may place it at a different starting address, so an attacker can't rely on a fixed location.
 
 ### ASLR (address space layout randomization)
 **Meaning:** Randomizing the base addresses of code, stack, and libraries to make exploitation harder.
 **Usage:** "ASLR is why shared libraries load at different addresses each run."
 **Related:** PIE, loader, security
+**Plain:** ASLR is a security feature that randomizes where a program's code, stack, and libraries sit in memory each run. This makes it harder for attackers to predict addresses.
+**Simple:** You restart a program and its libraries land at new addresses. An attacker who memorized last run's addresses now points at the wrong spot.
 
 ### stack alignment
 **Meaning:** Guaranteeing the stack pointer satisfies the ABI's alignment rule at call boundaries.
 **Usage:** "the prologue realigns the stack so vector spills stay aligned."
 **Related:** ABI, stack frame, alignment
+**Plain:** When one function calls another, the stack's position in memory must land on a required multiple set by the system's calling rules. Some instructions fail or slow down otherwise.
+**Simple:** Boxes on a warehouse shelf must start at marked lines. Place one off the line and the forklift can't grab it.
 
 ### data alignment
 **Meaning:** Placing data at addresses that are multiples of its required alignment for correct and fast access.
 **Usage:** "the struct's alignment forces four bytes of padding."
 **Related:** struct layout, padding, ABI
+**Plain:** Data alignment places each value at a memory address that is a multiple of its required alignment, so the processor can access it correctly and quickly.
+**Simple:** A four-space item must start at a multiple-of-four mark on a shelf, so after a one-space item you leave three spaces empty.
 
 ### struct layout
 **Meaning:** The fixed ordering, padding, and offsets of fields within a structure per the ABI.
 **Usage:** "changing the field order changes the struct layout and breaks the ABI."
 **Related:** ABI, padding, alignment
+**Plain:** A struct layout is the fixed order, padding, and offsets of a structure's fields in memory. Changing the field order changes these offsets and can break compatibility with code built the old way.
+**Simple:** Two programs store a name then an age in a record. If one swaps the order, the other reads the wrong bytes.
 
 ### padding (struct padding)
 **Meaning:** Unused bytes inserted to satisfy alignment constraints within aggregates.
 **Usage:** "reordering the fields removed the tail padding."
 **Related:** struct layout, alignment, ABI
+**Plain:** Padding is unused bytes the compiler inserts inside or at the end of a structure so each field meets its alignment requirement.
+**Simple:** A record has a one-byte flag then a four-byte number. Three empty bytes after the flag let the number start on a multiple of four.
 
 ### bit field layout
 **Meaning:** How the ABI packs bit-field members into storage units, including bit order and alignment.
 **Usage:** "the bit field layout differs between the two compilers."
 **Related:** ABI, struct layout, endianness
+**Plain:** Bit field layout is how the ABI (the platform's rules) packs small bit-sized members into storage units, including bit order and alignment. Different rules can lay them out differently.
+**Simple:** Two compilers pack a 3-bit and 5-bit field into one byte in opposite bit orders, so each reads the other's data wrong.
 
 ### endianness
 **Meaning:** The byte order used to store multi-byte values, big-endian or little-endian, which affects codegen and data layout.
 **Usage:** "the backend emits byte-swap instructions on the big-endian target."
 **Related:** data layout, ABI, byte swap
+**Plain:** Endianness is the order a computer stores the bytes of a multi-byte number: big-endian puts the biggest byte first, little-endian puts the smallest byte first.
+**Simple:** Bytes 12 and 34 are saved in one order on one machine, the reverse on another. Reading them in the wrong order gives a different number.
 
 ### symbol visibility
 **Meaning:** Controlling whether an object's symbols are exported from a shared library.
 **Usage:** "mark the helper hidden so it does not leak into the ABI."
 **Related:** shared library, ABI, loader
+**Plain:** A shared library can hide some of its internal functions from other programs. This prevents outside code from using them directly.
+**Simple:** A library has a secret tool that only it can use. It hides the tool so other apps can't find or use it.
 
 ### hidden visibility
 **Meaning:** A symbol binding that prevents export from a shared library and enables local optimizations.
 **Usage:** "hidden visibility lets the compiler bind the call directly."
 **Related:** symbol visibility, PLT, shared library
+**Plain:** Hidden visibility keeps a symbol from being exported from a shared library, so outside programs cannot use it. The compiler can then call it directly, allowing local optimizations.
+**Simple:** A library marks a helper hidden. Since no outside program can replace it, the compiler jumps straight to it instead of looking it up.
 
 ### instruction fusion (macro-op fusion)
 **Meaning:** Combining adjacent instructions into a single hardware operation, like compare-and-branch.
 **Usage:** "the encoder fuses the compare and branch pair."
 **Related:** microarchitecture, instruction selection, branch
+**Plain:** A processor can combine two neighboring instructions, such as a comparison and the jump that depends on it, into one internal operation. The pair is then handled as a single step.
+**Simple:** A cashier checks your ticket, then points you left or right. With fusion, one glance does both, so two steps become one.
 
 ### micro-op (uop)
 **Meaning:** The internal operation an out-of-order CPU actually executes after decoding a machine instruction.
 **Usage:** "the complex instruction decodes to several micro-ops."
 **Related:** microarchitecture, decode, pipeline
+**Plain:** A micro-op is a small internal operation a CPU creates when it decodes a machine instruction. One complex instruction may become several micro-ops, which the CPU actually runs.
+**Simple:** You order a toasted sandwich. The kitchen splits it into small step cards: slice bread, toast it, add filling. Cooks then work from those cards.
 
 ### out-of-order execution
 **Meaning:** Hardware executing instructions as their operands become ready rather than in program order.
 **Usage:** "the backend relies on out-of-order execution to hide the latency."
 **Related:** scheduling, pipeline, microarchitecture
+**Plain:** A processor runs instructions as soon as the data they need is ready, even if that differs from the order the program lists them. The final results still match the written order.
+**Simple:** Your noodles need more time to boil, so you chop vegetables meanwhile. Ready work goes ahead instead of waiting in written order.
 
 ### latency hiding
 **Meaning:** Restructuring code or scheduling so memory and arithmetic latencies overlap with other work.
 **Usage:** "the vector loop hides load latency with independent chains."
 **Related:** scheduling, prefetching, pipelining
+**Plain:** A program is organized so that while waiting for data to load, it performs other tasks. This keeps the processor busy and reduces delays.
+**Simple:** While waiting for a photo to load, you sort your playlist. The phone doesn't sit idle; it works on other tasks.
 
 ### branch layout
 **Meaning:** Arranging code so the common branch direction falls through rather than taken.
 **Usage:** "branch layout moved the cold path out of line."
 **Related:** code layout, branch, fallthrough
+**Plain:** Code is organized so the most common path runs straight through without extra steps. Less common paths are placed separately to avoid delays.
+**Simple:** A road has a main lane for most cars and a side lane for trucks. Most cars keep moving without stopping, while trucks take the side lane.
 
 ### fallthrough
 **Meaning:** Control flowing from one basic block directly into the next without a branch.
 **Usage:** "put the hot case in the fallthrough block."
 **Related:** block placement, branch, layout
+**Plain:** Fallthrough is when a program finishes one block of code and continues straight into the next block, with no jump or branch instruction between them.
+**Simple:** You finish page 3 of a recipe and simply read page 4, because no note says 'skip to page 9'.
 
 ### machine code emission order
 **Meaning:** The layout order of functions and blocks in the output, tuned for locality and branch prediction.
 **Usage:** "emission order groups the init code together."
 **Related:** code layout, linker sections, fallthrough
+**Plain:** A compiler arranges functions and code blocks in the output so related parts sit close together. This can improve memory locality and help the processor predict branches.
+**Simple:** The compiler places start-up code side by side, like keeping kitchen tools in one drawer, so the computer reaches them together.
 
 ### ELF (Executable and Linkable Format)
 **Meaning:** The standard binary format for object files, executables, and shared libraries on most Unix-like systems.
 **Usage:** "readelf shows the ELF sections and symbols."
 **Related:** object file, linker, sections
+**Plain:** ELF is a standard format for storing compiled programs and libraries on Unix-like systems. It organizes code and data into sections for the system to use.
+**Simple:** A moving box has labeled sections for dishes and books. The system opens an ELF file and finds code and data by their labels.
 
 ### COFF (Common Object File Format)
 **Meaning:** The object file family used on Windows, including the PE executable format.
 **Usage:** "the Windows build emits COFF objects and a PE executable."
 **Related:** PE, object file, linker
+**Plain:** COFF is a family of file formats for compiled code on Windows. Compilers write COFF object files, and the linker joins them into a PE file, the program Windows runs.
+**Simple:** You build a Windows game. The compiler saves parts as object files, then the linker joins them into one program file Windows can open.
 
 ### Mach-O
 **Meaning:** The binary format for executables and libraries on macOS and iOS, with load commands and segments.
 **Usage:** "the Mach-O load commands list the dylibs to load."
 **Related:** object file, dyld, sections
+**Plain:** Mach-O is the file format for programs and libraries on macOS and iOS. It is organized into segments and includes load commands that tell the system what to load.
+**Simple:** You tap an app. Its file lists the code libraries it needs, so the system loads those first, then starts the app.
 
 ### section (.text)
 **Meaning:** A named area of an object file holding a particular kind of content, such as code in .text or data in .data.
 **Usage:** "the function landed in the .text section."
 **Related:** object file, .data, linker
+**Plain:** A section in a compiled program organizes different types of data and code. The .text section holds the program's executable instructions.
+**Simple:** Imagine a filing cabinet where each drawer is labeled. The .text drawer holds all the instructions the computer follows to run the program.
 
 ### relocation entry
 **Meaning:** A record telling the linker or loader which code or data field to patch for a symbol or address.
 **Usage:** "the relocation entry says to add the symbol's address at offset 12."
 **Related:** linker, symbol, fixup
+**Plain:** A relocation entry is a note in an object file telling the linker or loader which spot in code or data to patch with a symbol's final address.
+**Simple:** A letter has a blank saying 'write Sam's street here.' Once the street is known, the mail clerk fills in the blank.
 
 ### assembler directive
 **Meaning:** A line in assembly source that instructs the assembler rather than emitting an instruction, such as .align or .globl.
 **Usage:** "the .align directive pads to a cache line boundary."
 **Related:** assembler, section, alignment
+**Plain:** An assembler directive tells the assembler how to handle the code, not what to run. It changes how the code is organized or named.
+**Simple:** You write a note to the assembler saying, 'Make sure this line starts at a special memory spot.'
 
 ### instruction set architecture (ISA)
 **Meaning:** The documented contract of instructions, registers, addressing modes, and semantics a processor implements.
 **Usage:** "the backend targets the base ISA plus vector extensions."
 **Related:** target description, ABI, machine code
+**Plain:** An instruction set architecture is the documented list of instructions, registers, and rules a processor supports. Programs built for it can rely on those rules to run.
+**Simple:** A board game's rulebook lists every legal move. Players who follow it can play with any copy of the game.
 
 ### JIT versus AOT
 **Meaning:** The tradeoff between compiling at runtime with profiling knowledge and compiling ahead of time for startup speed and determinism.
 **Usage:** "JIT versus AOT came down to startup latency versus peak throughput."
 **Related:** JIT, AOT, profile-guided optimization
+**Plain:** JIT compiles code while the program runs, so it can use observed behavior to reach higher peak speed. AOT compiles beforehand, so startup is quicker and behavior more predictable, but it lacks runtime observations.
+**Simple:** A cook who preps everything beforehand serves the first plate quickly. One who adjusts to diners' orders while cooking starts slower but serves favorites faster.
 
 ### tiered codegen
 **Meaning:** Emitting quick unoptimized code first and replacing it with optimized code for hot functions later.
 **Usage:** "tiered codegen keeps startup fast and warms up to optimized code."
 **Related:** JIT, deoptimization, tier
+**Plain:** A compiler first produces simple code quickly so the program starts fast. Later, it replaces frequently run parts with more optimized versions.
+**Simple:** A program starts at once on rough code. After one button is used again and again, the system rebuilds that part more carefully.
 
 ### code generation cache
 **Meaning:** Reusing previously generated machine code for identical IR or inputs to cut compile time.
 **Usage:** "the codegen cache served the same template instantiation."
 **Related:** incremental compilation, caching, IR
+**Plain:** A compiler stores machine code it has already created. When the same code is needed again, it uses the stored version to save time.
+**Simple:** The compiler builds a car part. If it needs the same part again, it uses the saved one instead of rebuilding it.
 
 ### assembly output
 **Meaning:** The compiler's option to emit textual assembly instead of an object file for inspection or manual assembly.
 **Usage:** "compile with the assembly output flag to inspect the loop."
 **Related:** assembly, compiler driver, disassembly
+**Plain:** The compiler writes assembly code as text instead of a binary file. This lets you see or edit the low-level instructions it generates.
+**Simple:** You write a loop in code. The compiler shows you the matching assembly lines instead of the usual machine code.
 
 ### compiler driver
 **Meaning:** The top-level program that invokes the front end, optimizer, backend, assembler, and linker in order.
 **Usage:** "the compiler driver runs the assembler and linker for you."
 **Related:** toolchain, linker, invocation
+**Plain:** A compiler driver is the main program that starts and manages other tools in order to turn code into an executable.
+**Simple:** You write code. The driver runs tools to turn it into a working app.
 
 ### target triple
 **Meaning:** The conventional string naming an architecture, vendor, and operating system, used to pick the target configuration.
 **Usage:** "pass the target triple for the cross build."
 **Related:** cross-compilation, toolchain, ABI
+**Plain:** A compiler uses a code string to know which system it's building for. The string includes details like the processor type and operating system.
+**Simple:** You tell the compiler you're making an app for phones, not your computer. It changes how it prepares the code for the phone's system.
 
 ### cross-compilation backend
 **Meaning:** A backend configured to emit code for an architecture or OS other than the host.
 **Usage:** "the cross-compilation backend targets the embedded ABI."
 **Related:** cross-compilation, target triple, ABI
+**Plain:** A compiler part that creates code for a different computer type than the one it's running on. It translates programs into a format the target system can use.
+**Simple:** You write code on your laptop. The compiler turns it into a version that runs on a tiny robot's brain.
 
 ### machine model
 **Meaning:** The backend's description of a specific processor's instruction set, registers, and scheduling resources.
 **Usage:** "select the machine model for the target CPU."
 **Related:** target description, scheduling, -mcpu
+**Plain:** A machine model is the compiler's description of a particular processor: its instructions, registers, and timing resources. The compiler uses it to choose instructions that processor supports.
+**Simple:** A translator reads a robot's spec sheet of tools. Since the sheet lists no ladder, the translator writes steps using only listed tools.
 
 ### scheduling model
 **Meaning:** The target's table of instruction latencies, ports, and resources used by the scheduler.
 **Usage:** "the scheduling model says the divide occupies the divider for ten cycles."
 **Related:** instruction scheduling, latency, target description
+**Plain:** A scheduling model lists how long each instruction takes and which parts of the processor it uses. This helps the scheduler plan when to run instructions.
+**Simple:** The model shows how long each step takes and which parts of the computer it needs. The scheduler uses this to decide when to run each step.
 
 ### microarchitectural tuning
 **Meaning:** Biasing codegen choices toward a specific processor generation's pipeline characteristics.
 **Usage:** "tuning for the newer core changes the branch thresholds."
 **Related:** scheduling model, machine model, prefetching
+**Plain:** A compiler adjusts its code choices to fit how one processor generation's pipeline works. This can make the code run faster on that processor.
+**Simple:** A coach sees the new track has tight curves, so she shortens the runners' strides. They now lose less time on every turn.
 
 ### prefetch instruction
 **Meaning:** A target instruction hinting that a memory address will be accessed soon, bringing it toward cache.
 **Usage:** "the backend inserted a prefetch instruction for the next row."
 **Related:** prefetching, cache, latency
+**Plain:** A prefetch instruction tells the computer to get data from memory before it's needed, so it's ready in the cache when the program uses it.
+**Simple:** The game loads the next level's map in the background while you're still playing the current level.
 
 ### prefetch distance
 **Meaning:** How many iterations ahead a software prefetch targets to cover memory latency without evicting useful data.
 **Usage:** "the prefetch distance is tuned to the latency and cache size."
 **Related:** prefetching, loop, latency
+**Plain:** Prefetch distance is how many loop iterations ahead a program requests data early. Too short, and the data still arrives late; too far, and it may push out data still needed.
+**Simple:** A cook starts boiling pasta water a few steps early. Start too late and she waits; too early and the pot blocks the stove.
 
 ### write-combining store
 **Meaning:** A non-temporal or write-combining store that bypasses cache for streaming writes.
 **Usage:** "streaming stores use non-temporal writes to avoid polluting cache."
 **Related:** memory, cache, store
+**Plain:** A write-combining store writes data straight to main memory instead of through the cache. This keeps one-time streaming data from pushing out data the program will reuse.
+**Simple:** You file a huge stack of papers you'll never reread straight into the archive, so your small desk keeps the papers you use daily.
 
 ### atomic operation emission
 **Meaning:** Lowering atomic reads, writes, and read-modify-write operations to target atomic instructions or library calls.
 **Usage:** "the atomic store lowered to a release store."
 **Related:** memory model, atomics, barriers
+**Plain:** Atomic operation emission is the compiler step that turns atomic reads, writes, and updates into the processor's atomic instructions or library calls. These make each action happen as one indivisible step.
+**Simple:** Two cashiers add to one tally. The compiler picks a one-step 'add' instruction, so the tally never loses a count when they act together.
 
 ### memory barrier instruction
 **Meaning:** A target instruction that constrains reordering of memory operations to enforce a memory order.
 **Usage:** "the acquire barrier compiles to a fence instruction on this target."
 **Related:** memory model, atomics, ordering
+**Plain:** A memory barrier instruction stops the computer from rearranging memory operations in a way that could cause errors. It ensures operations happen in the expected order.
+**Simple:** When building a tower of blocks, you place a special block that stops the blocks above from moving before the ones below are set.
 
 ### fence (barrier)
 **Meaning:** The machine-level instruction that orders memory accesses relative to a memory model.
 **Usage:** "the fence separates the data store from the flag store."
 **Related:** memory ordering, atomic, release/acquire
+**Plain:** A fence instruction tells the computer to complete all memory changes before moving on. It ensures data is stored in the correct order for other parts of the program to use.
+**Simple:** You save a game's score, then set a flag. A fence makes sure the score is saved first, so the flag doesn't trigger until the score is ready.
 
 ### cache-line padding
 **Meaning:** Inserting padding so hot fields from different threads do not share a cache line and cause false sharing.
 **Usage:** "cache-line padding removed the false sharing on the counter."
 **Related:** false sharing, cache line, alignment
+**Plain:** Cache-line padding adds unused space between variables so each thread's frequently changed variable sits on its own cache line, a small block of memory the processor copies as one unit. This prevents false sharing.
+**Simple:** Two cooks' salt jars sit on one tray, so they keep waiting for it. Giving each cook a separate tray ends the waiting.
 
 ### false sharing
 **Meaning:** Performance loss when threads write different variables that happen to share a cache line.
 **Usage:** "false sharing showed up as cache-line ping-pong."
 **Related:** cache line, concurrency, padding
+**Plain:** False sharing happens when threads write different variables stored on the same cache line, a block the processor moves as one unit. The line bounces between cores, slowing the program.
+**Simple:** Two cooks keep separate salt jars on one tray. Each time one lifts the tray, the other must wait, though their jars are different.
 
 ### code size vs speed tradeoff
 **Meaning:** The backend's balance between compact encodings and faster but larger code sequences.
 **Usage:** "the size vs speed tradeoff favors shorter branches in this build."
 **Related:** inlining budget, optimization level, code size
+**Plain:** A compiler chooses between making code smaller or faster. Smaller code uses less memory but might run slower, while larger code can execute more quickly.
+**Simple:** Your game runs slowly on a phone. The compiler makes the code bigger so it runs faster, but uses more of the phone's memory.
 
 ### branch range
 **Meaning:** The maximum distance a relative branch instruction can reach, affecting layout and trampoline needs.
 **Usage:** "the hot function was too far away for the short branch range."
 **Related:** branch, relocation, trampoline
+**Plain:** A branch range limits how far a program can jump to another part. If the jump is too far, the program needs extra code to handle it.
+**Simple:** You jump from one page of a book to another. If the pages are too far apart, you need a special bookmark to find the right spot.
 
 ### trampoline
 **Meaning:** A small jump sequence inserted when a call or branch target is out of direct range.
 **Usage:** "the linker added a trampoline for the far-away function."
 **Related:** branch range, linker, PLT
+**Plain:** A trampoline is a tiny stepping-stone jump added when a call's target is too far to reach directly. The program jumps to it, and it then jumps on to the distant target.
+**Simple:** Your jump can't cross the wide creek, so you land on a middle stone first, then jump again to the far bank.
 
 ### thunk (codegen)
 **Meaning:** A small wrapper routine that adjusts arguments or the this pointer before forwarding a call.
 **Usage:** "the thunk fixes up the this pointer for the base class call."
 **Related:** multiple inheritance, vtable, calling convention
+**Plain:** A thunk is a tiny wrapper function that adjusts an argument, often the pointer to the current object, before passing the call on. It lets the real function receive what it expects.
+**Simple:** A package is addressed to a building's front desk. A clerk rewrites the label to the correct office, then forwards it, so it arrives properly.
 
 ### vtable (virtual method table)
 **Meaning:** The per-class table of function pointers that implements dynamic dispatch in many language ABIs.
 **Usage:** "the virtual call loads the function pointer from the vtable."
 **Related:** virtual dispatch, ABI, indirect call
+**Plain:** Each class has a table of addresses of its methods. When code calls a virtual method, the program looks up the address in this table and jumps to the version that fits the object.
+**Simple:** You tell an animal to 'speak'. It checks its own card: a dog's card says bark, a cat's says meow.
 
 ### devirtualization
 **Meaning:** Converting an indirect virtual call into a direct call when the compiler can prove the dynamic type.
 **Usage:** "devirtualization turned the virtual call into a direct call."
 **Related:** vtable, inlining, optimization
+**Plain:** Devirtualization replaces a virtual call, normally looked up at run time, with a direct call when the compiler can prove the object's exact type. This skips the lookup.
+**Simple:** The compiler sees the animal here is always a dog, so it calls the dog's bark directly instead of checking which animal it is.
 
 ### ABI stability
 **Meaning:** The property that new versions of a binary interface can be used without rebuilding dependent code.
 **Usage:** "adding a field to this struct breaks ABI stability."
 **Related:** ABI, shared library, compatibility
+**Plain:** When a program's binary interface changes, old programs using it might break. ABI stability means these changes don't require rebuilding the old programs.
+**Simple:** You build a puzzle with pieces from a box. If the box adds a new piece shape, your puzzle still fits without changing your existing pieces.
 
 ### ABI break
 **Meaning:** A change to binary interface details that requires dependents to be recompiled.
 **Usage:** "the ABI break forced every plugin to rebuild."
 **Related:** ABI stability, struct layout, versioning
+**Plain:** An ABI break is a change to how compiled code connects, such as a struct's layout, so programs built against the old version no longer work until recompiled.
+**Simple:** A shelf's slots are renumbered after a new slot is added. Notes saying 'item in slot 3' now point to the wrong item until rewritten.
 
 ### target features
 **Meaning:** ISA extensions enabled for the target, such as vector widths, atomics, or crypto instructions.
 **Usage:** "enable the modern target features for the app build."
 **Related:** ISA, baseline, multiversioning
+**Plain:** Target features are optional processor instruction sets, such as wider vector math or encryption instructions, that the compiler may use. Code built with them runs only on processors that support them.
+**Simple:** You build an app using a new chip's special math instruction. Phones with that chip run it; older phones without the instruction can't.
 
 ### baseline target
 **Meaning:** The minimum ISA level the generated binary assumes, keeping it runnable on older processors.
 **Usage:** "the baseline target avoids instructions newer than the base extension."
 **Related:** target features, compatibility, dispatch
+**Plain:** A compiler sets the lowest processor standard for a program. This ensures the program works on older devices that don't support newer features.
+**Simple:** You build a game for phones. The compiler makes sure it runs on older phones by avoiding new processor features.
 
 ### function multiversioning
 **Meaning:** Compiling multiple variants of a function for different target features and dispatching at runtime.
 **Usage:** "function multiversioning picks the vector variant when the CPU supports it."
 **Related:** target features, dispatch, IFUNC
+**Plain:** A program contains several compiled versions of one function, each for different processor features. At run time it picks the best version the current processor supports.
+**Simple:** A bakery has a hand-mixing recipe and a mixer recipe. If the kitchen has a mixer, the baker uses that recipe; otherwise hand-mixing.
 
 ### codegen testing (QEMU)
 **Meaning:** Validating backend output by running generated code on an emulator or cross-target harness.
 **Usage:** "codegen tests run the new instructions under an emulator."
 **Related:** cross-compilation, testing, emulation
+**Plain:** Testing code that runs on a different system by using an emulator to check if it works correctly.
+**Simple:** You write code for a robot. Instead of the robot, you test it on a computer that acts like the robot.
 
 ### superoptimizer
 **Meaning:** A tool that searches for the optimal instruction sequence for a small code fragment.
 **Usage:** "the superoptimizer found a shorter sequence for the hash step."
 **Related:** peephole, instruction selection, optimization
+**Plain:** A superoptimizer finds the shortest and fastest way to make a small part of code work. It tries many options to find the best one.
+**Simple:** You want to make a cake quickly. The superoptimizer finds the fastest way to mix the ingredients, cutting steps without missing anything.
 
 ### code generator testing (differential)
 **Meaning:** Comparing generated code against a reference implementation across random inputs to catch backend bugs.
 **Usage:** "differential testing exposed the bad immediate encoding."
 **Related:** testing, correctness, fuzzing
+**Plain:** Differential testing runs the same random inputs through generated code and a trusted reference version, then compares results. Any difference points to a bug in the code generator.
+**Simple:** A teacher gives two calculators the same random sums, one trusted. When the new calculator's answer differs, she knows it has a bug.
 
 ### emission of relocations
 **Meaning:** Recording relocations the linker must resolve in each emitted section.
 **Usage:** "emission of relocations marked every call target as PLT-relative."
 **Related:** relocation entry, linker, object file
+**Plain:** A compiler marks where the linker needs to fix addresses in each section of the program. This helps the linker know which parts to adjust later.
+**Simple:** The compiler adds notes in the code where the linker needs to change addresses to connect different parts of the program.
 
 ### thread-local storage (TLS)
 **Meaning:** Per-thread variable storage, lowered to specific access models and relocations by the backend.
 **Usage:** "the backend lowers TLS access to the local-exec model."
 **Related:** relocation, ELF, ABI
+**Plain:** Each thread in a program has its own private storage area. The compiler changes how this storage is accessed to match the system's requirements.
+**Simple:** Each player in a game has their own score. The game uses a special way to keep each score separate so players don't mix them up.
 
 ### TLS access model
 **Meaning:** The chosen encoding for accessing thread-local variables, balancing generality and speed.
 **Usage:** "choose the initial-exec TLS access model for the shared library."
 **Related:** TLS, relocation, ELF
+**Plain:** A compiler chooses how to store and retrieve thread-local variables, balancing flexibility and performance.
+**Simple:** A program stores a setting for each thread in a separate box, so each thread finds its own without mixing up.

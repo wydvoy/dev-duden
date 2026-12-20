@@ -8,253 +8,355 @@ How storage layout, indexes, plans, statistics and connection behaviour decide h
 **Meaning:** An auxiliary data structure that maps column values to the location of matching rows, trading write cost and space for faster lookups.
 **Usage:** "The filter on customer_id needs an index or it scans the whole table."
 **Related:** B-tree index, index scan, index selectivity
+**Plain:** A database uses an index to find data quickly by checking a list of values and their locations instead of searching the whole table.
+**Simple:** Looking for a name in a phone book, you check the alphabet list first instead of flipping through every page.
 
 ### B-tree index
 **Meaning:** A balanced search tree index that orders keys so equality, range and sorted-order queries all stay logarithmic in depth.
 **Usage:** "A B-tree index on created_at serves the range filter and the sort."
 **Related:** hash index, composite index, index scan
+**Plain:** A B-tree index keeps keys in sorted order in a balanced tree, so finding an exact value, a range or sorted results takes only a few steps even in huge tables.
+**Simple:** A dictionary's thumb tabs: jump to "M", then the right page, then the word, in a few steps however thick the book.
 
 ### hash index
 **Meaning:** An index hashing keys to buckets, offering very fast equality lookups but no range or sort support.
 **Usage:** "Hash index is fine for the session token lookup, we never range over it."
 **Related:** B-tree index, index, index scan
+**Plain:** A hash index turns each key into a bucket number, making exact-match lookups very fast. It can't find ranges or return results in order.
+**Simple:** A coat check by ticket number finds coat 42 instantly, but can't hand you "all coats from 40 to 50" in order.
 
 ### composite index (multi-column index)
 **Meaning:** An index ordered by several columns at once; usable only when the query constrains a leading prefix of those columns.
 **Usage:** "Our composite index is (tenant_id, created_at) because tenant_id comes first."
 **Related:** index, covering index, index selectivity
+**Plain:** An index sorted by several columns at once, such as last name then first name. It only helps when the search includes the first column or columns in that order.
+**Simple:** A phone book sorted by surname then first name finds "Lee, Anna" fast, but can't help find everyone named Anna.
 
 ### covering index
 **Meaning:** An index that contains every column a query needs, so the engine answers it from the index without visiting the table.
 **Usage:** "Add the status column to make it a covering index for this list query."
 **Related:** index-only scan, composite index, index
+**Plain:** An index that already holds every column a query needs, so the database answers from the index without opening the table itself.
+**Simple:** A class list with names and phone numbers: you can ring a parent without fetching each student's full file.
 
 ### index-only scan
 **Meaning:** A plan that answers a query entirely from index entries, never reading the heap or table rows.
 **Usage:** "The planner picked an index-only scan, so no heap fetches at all."
 **Related:** covering index, index scan, visibility map
+**Plain:** A way of running a query where every answer comes straight from the index entries, so the table's own rows are never read.
+**Simple:** Answering "which pages mention apples?" using only the back-of-book index, without turning to a single page.
 
 ### unique index
 **Meaning:** An index that additionally rejects duplicate key values, backing primary-key and unique constraints.
 **Usage:** "A unique index on email caught the duplicate signup."
 **Related:** unique constraint, index, index selectivity
+**Plain:** A lookup list for a table that also refuses any value already present. The database uses it to stop two rows from sharing the same key, such as the same email.
+**Simple:** Two people try signing up with the same email. The second signup is turned away because that email is already on the list.
 
 ### partial index (filtered index)
 **Meaning:** An index built only over the rows matching a predicate, such as active rows or non-null values.
 **Usage:** "A partial index on status = 'open' is tiny and covers every open-ticket query."
 **Related:** expression index, index, index selectivity
+**Plain:** A lookup list built only for the rows that meet a chosen rule, such as tickets still open. It stays small and speeds up searches that ask for exactly those rows.
+**Simple:** A library keeps a card box only for books currently checked out, so finding a borrowed book is quick.
 
 ### expression index (functional index)
 **Meaning:** An index on the result of an expression, such as lower(email), so queries using that expression can use it.
 **Usage:** "Case-insensitive logins use an expression index on lower(email)."
 **Related:** partial index, stored function, index
+**Plain:** A lookup list built on a computed version of a value, such as an email turned all lowercase. Searches that use the same computation can then find rows quickly.
+**Simple:** Someone logs in as "Ana@Mail.com". The app lowercases it and finds ana@mail.com in a list where every email was saved lowercase.
 
 ### clustered index
 **Meaning:** An index whose leaf level is the table itself, defining physical row order; a table has at most one.
 **Usage:** "In this engine the primary key is the clustered index, so random keys scatter inserts."
 **Related:** secondary index, heap file, index
+**Plain:** A lookup order that is the table itself: rows are physically stored sorted by its key. Because rows can only sit in one order, a table gets at most one.
+**Simple:** A dictionary's words are printed alphabetically, so the alphabet is both the search guide and the page order.
 
 ### secondary index (non-clustered index)
 **Meaning:** An index storing key values plus pointers to the rows, separate from the table's physical order.
 **Usage:** "The secondary index on order_date points back into the heap."
 **Related:** clustered index, index-only scan, covering index
+**Plain:** A separate lookup list holding key values plus pointers to where each row lives. The table keeps its own storage order, and a table can have several of these.
+**Simple:** A cookbook's back index lists "chocolate" with page numbers, while the recipes themselves stay in chapter order.
 
 ### index selectivity
 **Meaning:** How many rows a given key value distinguishes: high selectivity means few rows per value, which makes an index attractive.
 **Usage:** "A boolean column has terrible selectivity, the planner ignores its index."
 **Related:** index cardinality, cardinality estimation, index
+**Plain:** How few rows each value in a lookup list points to. When each value matches only a few rows, the list is worth using; when values repeat across many rows, it helps little.
+**Simple:** Searching a class by student name finds one person. Searching by "wears glasses: yes" still leaves half the class.
 
 ### index cardinality
 **Meaning:** The number of distinct key values in an index, used by the planner to estimate how many rows a lookup returns.
 **Usage:** "Cardinality dropped after the bulk import, so the statistics need refreshing."
 **Related:** index selectivity, statistics, cardinality estimation
+**Plain:** The number of different values stored in a lookup list. The database uses this count to guess how many rows a search will return before running it.
+**Simple:** A shoe shop has sizes 36 to 46. Knowing there are eleven sizes, the clerk guesses roughly how many boxes each size request brings.
 
 ### index scan
 **Meaning:** A plan node that walks an index, either for a key lookup or an ordered range, then fetches matching rows.
 **Usage:** "The join produces an index scan on the outer table."
 **Related:** index seek, sequential scan, index-only scan
+**Plain:** A step in running a query where the database walks through a lookup list, either to one key or across a sorted range, then fetches each matching row.
+**Simple:** A librarian runs a finger along the card catalog from "Ma" to "Me", pulling each listed book from the shelves.
 
 ### index seek
 **Meaning:** A direct descent to one or a small range of index entries rather than scanning the whole index.
 **Usage:** "With the equality predicate the engine does a seek instead of a scan."
 **Related:** index scan, B-tree index, index
+**Plain:** Jumping straight to one entry, or a short stretch of entries, in a lookup list instead of reading the whole list from the start.
+**Simple:** You open a phone contact list and tap the letter S on the side, landing right on Sam.
 
 ### sequential scan (full table scan, seq scan)
 **Meaning:** Reading every row of a relation in storage order, cheapest when the query needs most of the table.
 **Usage:** "For a 10 percent filter a sequential scan beats random index reads."
 **Related:** index scan, bitmap index scan, index selectivity
+**Plain:** Reading every row of a table in the order it is stored. It is the cheapest way when a query needs most of the table anyway.
+**Simple:** To count every red sock in the drawer, you simply pull out all the socks one by one.
 
 ### bitmap index scan
 **Meaning:** A plan that builds a bitmap of matching row positions from one or more indexes, then reads the pages in order.
 **Usage:** "Two predicates were combined with a bitmap index scan before the heap fetch."
 **Related:** index scan, sequential scan, query plan
+**Plain:** The database first marks which row positions match, using one or more lookup lists, then reads those storage pages in order instead of jumping around randomly.
+**Simple:** You tick every recipe page that is vegetarian and quick, then flip through the book front to back, stopping only at ticked pages.
 
 ### index bloat
 **Meaning:** The growth of index size from dead tuples, stale entries or over-wide keys, which wastes cache and slows scans.
 **Usage:** "Rebuild the index to remove the bloat after the bulk delete."
 **Related:** vacuum, index, page cache
+**Plain:** A lookup list growing larger than needed because it still holds entries for deleted or outdated rows. The extra size wastes memory and slows searches through it.
+**Simple:** A phone contact list still holds hundreds of old numbers nobody uses, so scrolling to a real friend takes longer.
 
 ### query planner (optimizer)
 **Meaning:** The component that enumerates access paths and join orders and picks the cheapest plan using statistics and cost constants.
 **Usage:** "The planner chose a hash join because the estimate said 200 rows."
 **Related:** query plan, cost estimate, statistics
+**Plain:** The part of a database that considers different ways to run a query, such as which lists to use and which tables to combine first, and picks the cheapest using stored facts about the data.
+**Simple:** A map app compares the highway, back roads and a ferry, then suggests the route it expects to be quickest.
 
 ### query plan
 **Meaning:** The tree of operations the planner selected to execute a query, with access methods, joins and estimated costs.
 **Usage:** "Read the query plan bottom-up to find where the row estimate is off."
 **Related:** EXPLAIN, query planner, cost estimate
+**Plain:** The step-by-step recipe the database picked for running a query: how each table is read, how tables are combined, and how much work each step is expected to cost.
+**Simple:** Before a trip, the map app shows: drive to the station, take the train, then walk two blocks.
 
 ### EXPLAIN
 **Meaning:** The statement that prints the planner's chosen plan for a query without running it.
 **Usage:** "Run EXPLAIN and check whether the index is actually used."
 **Related:** EXPLAIN ANALYZE, query plan, cost estimate
+**Plain:** A command that shows the plan the database would use for a query, without actually running the query.
+**Simple:** You ask the map app for directions and read the route, but you never leave the house.
 
 ### EXPLAIN ANALYZE
 **Meaning:** The variant that executes the query and reports actual row counts and timings next to the estimates.
 **Usage:** "EXPLAIN ANALYZE showed the estimate of 1 row against 40 thousand actual."
 **Related:** EXPLAIN, cardinality estimation, query plan
+**Plain:** A version of EXPLAIN that actually runs the query and shows the real number of rows and time for each step beside the database's earlier guesses.
+**Simple:** You follow the map app's route and note each leg's real travel time next to the app's prediction.
 
 ### cost estimate
 **Meaning:** The planner's numeric guess at the work a plan node will do, expressed in internal units such as page reads and CPU operations.
 **Usage:** "The cost estimate of the index path is lower only inside a transaction."
 **Related:** query planner, cardinality estimation, query plan
+**Plain:** The database's number-based guess of how much work a step in a plan will take, measured in its own units such as storage pages read and calculations done.
+**Simple:** Before cooking, you guess one recipe needs three pots and ten minutes of chopping, another just one pot.
 
 ### cardinality estimation
 **Meaning:** The planner's prediction of how many rows each step produces, the single strongest influence on plan choice.
 **Usage:** "Bad cardinality estimation made the planner pick a nested loop for a huge join."
 **Related:** statistics, histogram, cost estimate
+**Plain:** The database's prediction of how many rows each step of a query will produce. This guess shapes which plan it chooses more than anything else.
+**Simple:** A party host guesses ten guests and buys one pizza. Fifty show up, and the whole plan falls apart.
 
 ### statistics (table statistics)
 **Meaning:** Samples and summaries of column value distributions, null fractions and distinct counts that the planner reads.
 **Usage:** "The stale statistics claimed the table was empty."
 **Related:** ANALYZE, histogram, cardinality estimation
+**Plain:** Summaries the database keeps about each column, such as how values are spread out, how many are empty and how many are different. The planner reads them to make its guesses.
+**Simple:** A shop owner keeps a note: "mostly small shirts sell, few large ones," and orders stock based on it.
 
 ### histogram
 **Meaning:** A distribution summary of values in a column, often bucketed, that lets the planner estimate selectivity for ranges.
 **Usage:** "The planner read the histogram and saw the upper half of the dates was empty."
 **Related:** statistics, cardinality estimation, index selectivity
+**Plain:** A summary that sorts a column's values into ranges and counts how many fall in each. The planner uses it to guess how many rows a range search will match.
+**Simple:** A teacher groups test scores into 0–50, 51–80 and 81–100, then sees at a glance how many students scored high.
 
 ### ANALYZE
 **Meaning:** The operation that recomputes statistics and histograms for a table or the whole database.
 **Usage:** "Run ANALYZE after the bulk load or the plans stay wrong for hours."
 **Related:** statistics, histogram, vacuum
+**Plain:** A command that makes the database recount and refresh its summaries about a table's data, or the whole database's, so later plans use up-to-date guesses.
+**Simple:** After a big delivery, the shop owner recounts every shelf and updates the stock notebook.
 
 ### join order
 **Meaning:** The sequence in which relations are joined, deciding which table is the driving input and which are probed.
 **Usage:** "The join order matters: the planner aimed to drive from the narrowest table."
 **Related:** join, nested loop join, query planner
+**Plain:** The order in which the database combines tables in a query. It decides which table is read first and which ones are then searched for matches.
+**Simple:** Pairing socks, you could start with the small pile of blue ones and hunt matches in the big pile, or the reverse.
 
 ### nested loop join
 **Meaning:** A join algorithm that loops over the outer relation and looks up matches in the inner one; excellent for small outer sets with an index.
 **Usage:** "A nested loop join is fast here because the outer side is one row."
 **Related:** hash join, join order, index seek
+**Plain:** A way to combine two tables: for each row of the first, the database looks up matching rows in the second. It works best when the first side is small and the second has a lookup list.
+**Simple:** For each of three names on your guest list, you flip to that name in the phone book.
 
 ### hash join
 **Meaning:** A join algorithm that hashes the smaller input into memory and probes it with the larger one; fast for large unsorted equality joins.
 **Usage:** "The hash join spilled the build side to disk."
 **Related:** nested loop join, sort-merge join, spill to disk
+**Plain:** A way to combine two tables: the database loads the smaller one into memory, sorted into quick-lookup buckets, then checks each row of the larger one against those buckets.
+**Simple:** You sort party name tags into boxes by first letter, then each arriving guest grabs theirs from the right box.
 
 ### sort-merge join (merge join)
 **Meaning:** A join that sorts both inputs on the join key and merges them; suited to pre-sorted data and range conditions.
 **Usage:** "Both inputs were already ordered, so the sort-merge join needed no sort."
 **Related:** hash join, nested loop join, join order
+**Plain:** A way to combine two tables: both are sorted by the matching value, then walked side by side to pair matches. It suits data that is already sorted and range comparisons.
+**Simple:** Two alphabetized class lists are read together, top to bottom, ticking off each name that appears on both.
 
 ### predicate pushdown
 **Meaning:** Pushing filter conditions as close to the data source as possible, into the scan or across a network boundary, so fewer rows flow upward.
 **Usage:** "Filter by date inside the view so predicate pushdown applies before the join."
 **Related:** query plan, index condition pushdown, query planner
+**Plain:** Applying a filter as early as possible, right where the data is read or before it is sent over a network, so fewer rows travel through the later steps.
+**Simple:** Instead of shipping every apple and then throwing out bruised ones, the farm sorts them first and ships only good apples.
 
 ### index condition pushdown
 **Meaning:** Evaluating index-level filters during the index scan instead of after fetching the row, cutting random reads.
 **Usage:** "With index condition pushdown the second predicate was checked before the heap fetch."
 **Related:** predicate pushdown, index scan, query plan
+**Plain:** Checking extra filter conditions while reading the lookup list itself, before fetching the full row, so fewer rows have to be fetched from storage.
+**Simple:** A librarian reads the catalog card and skips books published before 2000 without walking to their shelves.
 
 ### N+1 query problem
 **Meaning:** An access pattern that issues one query for a list and then one more per item, turning one round trip into hundreds.
 **Usage:** "The order list triggered an N+1 query problem on the customer relation."
 **Related:** eager loading, lazy loading, connection pool
+**Plain:** A program asks the database for a list, then sends one more request for each item in it. One trip becomes many, and the page slows down.
+**Simple:** A waiter brings a menu, then walks to the kitchen separately for each of twenty dishes' prices.
 
 ### eager loading
 **Meaning:** Fetching related rows together with the parent, through a join or a batched IN query, avoiding extra per-row queries.
 **Usage:** "Eager loading the line items cut the request from 200 queries to 2."
 **Related:** N+1 query problem, lazy loading, join
+**Plain:** Fetching related data together with the main data in one combined request or a single batch, instead of asking again for each row later.
+**Simple:** A waiter brings the whole table's drinks on one tray instead of making a trip for each glass.
 
 ### lazy loading
 **Meaning:** Fetching related data only when it is accessed, convenient for single objects but a common source of N+1 queries in loops.
 **Usage:** "Lazy loading is fine on the detail page and bad on the list page."
 **Related:** eager loading, N+1 query problem
+**Plain:** Fetching related data only at the moment the program first uses it. Handy for a single item, but in a loop it often causes one extra request per item.
+**Simple:** A shopping app shows a product's reviews only when you tap "Reviews", not when the page first opens.
 
 ### prepared statement
 **Meaning:** A query parsed and planned once on the server and executed many times with different parameters.
 **Usage:** "We use a prepared statement per batch instead of rebuilding the SQL string."
 **Related:** bind parameter, plan cache, query timeout
+**Plain:** A query the database reads and plans once, then runs many times with different values filled in, skipping the preparation work on each later run.
+**Simple:** A coffee shop keeps a printed order form; each customer just fills in size and flavor instead of writing a new note.
 
 ### bind parameter
 **Meaning:** A placeholder value supplied at execution time, separating query text from data and letting plans be reused.
 **Usage:** "Pass the ids as bind parameters, do not concatenate them."
 **Related:** prepared statement, plan cache
+**Plain:** A placeholder in a query that receives its value when the query runs. It keeps the query text separate from the data and lets the database reuse the same plan.
+**Simple:** A form letter says "Dear ___"; each copy gets a different name written into the blank, while the letter itself stays the same.
 
 ### connection pool
 **Meaning:** A managed set of reusable open connections shared by the application, bounded to protect the database.
 **Usage:** "Each worker keeps a pool of ten connections."
 **Related:** connection pool exhaustion, prepared statement, query timeout
+**Plain:** A shared set of open connections to the database that the app reuses instead of opening new ones each time. Its size is capped so the database is not overwhelmed.
+**Simple:** A bike-share station holds ten bikes; riders take one, return it, and the next rider reuses it.
 
 ### connection pool exhaustion
 **Meaning:** A condition where every pooled connection is busy and new requests wait or fail, usually from leaks or long transactions.
 **Usage:** "The slow report caused connection pool exhaustion across the API."
 **Related:** connection pool, long-running transaction, query timeout
+**Plain:** Every connection in the app's shared set is in use, so new requests must wait or fail. It usually comes from connections never handed back or tasks holding them too long.
+**Simple:** All ten station bikes are out, one rider never returns theirs, and the next people in line wait or walk away.
 
 ### lock contention
 **Meaning:** Concurrent transactions competing for the same lock, so one waits while others hold it.
 **Usage:** "The bulk update created lock contention on the hot account row."
 **Related:** lock wait, row lock, concurrent write
+**Plain:** Several tasks running at once need the same lock on a piece of data, so one must wait while another holds it.
+**Simple:** Five roommates need the single bathroom at 8 a.m.; whoever is inside makes everyone else wait at the door.
 
 ### lock wait
 **Meaning:** The time a statement spends blocked waiting for a lock it needs before it can proceed.
 **Usage:** "Lock waits spiked when the migration held an exclusive lock on the table."
 **Related:** lock contention, deadlock, query timeout
+**Plain:** The time a database command spends stuck, waiting for a lock that another task holds, before it can continue.
+**Simple:** You stand outside the locked fitting room, holding your clothes, until the person inside comes out.
 
 ### slow query log
 **Meaning:** A database-maintained list of statements that exceed a configured duration, used to find regressions.
 **Usage:** "The slow query log pointed straight at the missing index."
 **Related:** query plan, EXPLAIN ANALYZE, index
+**Plain:** A list the database keeps of commands that took longer than a set time limit. Developers check it to spot what became slow.
+**Simple:** A delivery app records every order that arrived later than promised, so the manager can see which routes keep lagging.
 
 ### keyset pagination (seek pagination)
 **Meaning:** Fetching the next page by filtering after the last seen sort key rather than using an offset, so page cost stays constant.
 **Usage:** "Switch to keyset pagination: OFFSET 500000 scans half the table."
 **Related:** index, index seek, query plan
+**Plain:** Getting the next page of results by asking for items after the last one already shown, instead of skipping a count of items. Each page costs about the same, however deep you go.
+**Simple:** Reading a long book, you open right at your bookmark instead of counting pages from the start each time.
 
 ### correlated subquery
 **Meaning:** A subquery that references a column of the outer query, typically evaluated once per outer row.
 **Usage:** "The correlated subquery ran once per customer and dominated the runtime."
 **Related:** semi-join, EXISTS subquery, query plan
+**Plain:** A small query inside a bigger one that uses a value from the outer query's current row, so it usually runs again for every outer row.
+**Simple:** For each customer on a list, a clerk walks back to the files to count that one customer's orders.
 
 ### EXISTS subquery (EXISTS predicate)
 **Meaning:** A subquery predicate that tests only whether at least one matching row exists, usually rewriting to a semi-join.
 **Usage:** "Replace IN with EXISTS on the large child table."
 **Related:** semi-join, anti-join, correlated subquery
+**Plain:** A check inside a query that only asks whether at least one matching row exists, without collecting them. The database can stop at the first match.
+**Simple:** Asking "Is anyone home?" you stop at the first person who answers, not counting the whole family.
 
 ### spill to disk (disk spill, temp sort)
 **Meaning:** The engine writing intermediate sort or hash data to temporary files when it exceeds its memory grant.
 **Usage:** "The sort spilled to disk and doubled the query time."
 **Related:** hash join, query plan, memory grant
+**Plain:** When sorting or grouping data needs more memory than the database allowed it, the extra data is written to temporary files on disk, which is slower.
+**Simple:** Your desk is too small for all the papers you are sorting, so some piles go on the floor and you keep bending down.
 
 ### plan cache
 **Meaning:** Storage of prepared statement plans keyed by query text and parameters, reused across executions until invalidated.
 **Usage:** "Parameterized queries share a plan cache entry, ad hoc SQL does not."
 **Related:** prepared statement, bind parameter, query planner
+**Plain:** A store of query plans the database already worked out, matched by query text, and reused on later runs until something makes them out of date.
+**Simple:** A delivery driver keeps yesterday's route for the same addresses and reuses it until a road closes.
 
 ### query timeout
 **Meaning:** A limit that cancels a statement after a set duration, freeing the connection but leaving the cause unexamined.
 **Usage:** "The dashboard query hit its query timeout at thirty seconds."
 **Related:** connection pool, lock wait, query plan
+**Plain:** A time limit that cancels a database command if it runs too long. The connection is freed, but the reason for the slowness is not fixed.
+**Simple:** An oven timer shuts the oven off after an hour, even though the cake still is not baked through.
 
 ### memory grant (work memory)
 **Meaning:** The per-operation memory the planner allocates for sorts, hashes and bitmaps before it must spill.
 **Usage:** "Raise the memory grant for the reporting role only."
 **Related:** spill to disk, hash join, query planner
+**Plain:** The amount of memory the database sets aside for one step such as sorting or grouping. If the step needs more, it must move data to slower disk storage.
+**Simple:** A kid gets one tray for sorting beads; when beads overflow the tray, the extras go into a box under the table.
 
 ### visibility map
 **Meaning:** Per-page flags marking pages whose tuples are all visible to every transaction, enabling index-only scans and cheaper vacuum.
 **Usage:** "After the vacuum the visibility map let the query skip heap fetches."
 **Related:** index-only scan, vacuum, MVCC
+**Plain:** Flags kept for each storage page saying whether every row on it is visible to everyone. Queries and cleanup can then skip checking those pages row by row.
+**Simple:** A hotel board marks floors where every room is already cleaned, so housekeeping skips them entirely.

@@ -4,443 +4,621 @@
 **Meaning:** Delivering several renditions and letting the player switch between them as network conditions change.
 **Usage:** "Adaptive streaming is why playback survives a congested mobile network."
 **Related:** ABR heuristics, rendition, manifest
+**Plain:** A video service prepares several quality versions of the same video, and the player switches between them as the connection gets faster or slower.
+**Simple:** Your show turns blurry on weak café Wi-Fi but keeps playing, then sharpens again at home.
 
 ### HLS (HTTP Live Streaming)
 **Meaning:** Apple's HTTP-based streaming protocol using playlists of short segments over ordinary web infrastructure.
 **Usage:** "HLS is mandatory on Apple devices and the default everywhere else."
 **Related:** DASH, m3u8, segment
+**Plain:** A streaming method from Apple that splits video into short pieces and lists them in playlist files, all delivered by ordinary web servers.
+**Simple:** A long movie is cut into small clips with a numbered list; your phone downloads and plays them in order.
 
 ### DASH (Dynamic Adaptive Streaming over HTTP)
 **Meaning:** The ISO standard adaptive streaming protocol driven by an MPD manifest, codec-agnostic and widely used on Android and smart TVs.
 **Usage:** "DASH gives us codec freedom that HLS historically constrained."
 **Related:** HLS, MPD, CMAF
+**Plain:** An international standard for adaptive streaming that works with any video compression format, common on Android and smart TVs. A description file lists the available pieces and quality versions for the player.
+**Simple:** A smart TV reads a menu of video pieces at different qualities and grabs whichever fits the current connection.
 
 ### MPD (media presentation description)
 **Meaning:** The XML manifest in MPEG-DASH describing periods, adaptation sets, representations and segment availability.
 **Usage:** "The MPD must publish segment timelines that match the actual files."
 **Related:** DASH, master playlist, manifest
+**Plain:** The structured text file in DASH streaming that tells the player how a video is organized: its sections, the available quality and language options, and when each piece can be downloaded.
+**Simple:** Like a TV guide for one show: which parts exist, which languages and sizes, and when each part is ready.
 
 ### master playlist (HLS)
 **Meaning:** The top-level HLS playlist listing variant streams, audio renditions, subtitles and DRM options.
 **Usage:** "Players read the master playlist first, then pick a variant."
 **Related:** media playlist, variant, HLS
+**Plain:** The top-level file in HLS streaming listing all versions of a stream, such as qualities, audio languages, subtitles and copy-protection options. The player reads it first, then picks one.
+**Simple:** A restaurant's main menu lists pizza sizes and drinks; you pick one before the kitchen starts sending food.
 
 ### media playlist
 **Meaning:** An HLS playlist listing the segments of one rendition in order, with durations and discontinuity tags.
 **Usage:** "The media playlist is where segment timing bugs actually live."
 **Related:** master playlist, segment, playlist
+**Plain:** An HLS file listing, in order, the short video pieces for one quality version, with each piece's length and markers where the timing breaks.
+**Simple:** A numbered list of clips, each with its length, for the high-quality version only.
 
 ### m3u8
 **Meaning:** The text playlist format used by HLS, identified by its file extension and #EXTM3U header.
 **Usage:** "If the m3u8 is cached stale, live viewers see a frozen tail."
 **Related:** HLS, master playlist
+**Plain:** The plain-text playlist file type used by HLS streaming. Its name ends in .m3u8 and it begins with a fixed header line.
+**Simple:** You open a small text file and see video clip names, one per line, for your player to fetch.
 
 ### segment (media segment)
 **Meaning:** A short, independently decodable chunk of a rendition, typically 2-10 seconds, fetched over HTTP.
 **Usage:** "Shorter segments switch faster but cost more requests."
 **Related:** GOP, chunk, CMAF chunk
+**Plain:** A short piece of one quality version of a video, usually a few seconds long, that a player downloads separately and can play without earlier pieces.
+**Simple:** A movie arrives as a stack of short clips; each one plays fine on its own, one after another.
 
 ### segment duration
 **Meaning:** The nominal length of each media segment, trading start-up and switching agility against overhead.
 **Usage:** "Six-second live segments were too long for sports interaction; we went to two."
 **Related:** segment, latency, GOP alignment
+**Plain:** How long each video piece is meant to be. Shorter pieces let playback start and change quality faster, but mean more downloads to handle.
+**Simple:** Cutting a cake into small slices lets you serve faster, but you wash many more plates.
 
 ### CMAF (common media application format)
 **Meaning:** A specification unifying HLS and DASH packaging around fragmented MP4 chunks and segments, enabling one encode for both.
 **Usage:** "CMAF packaging lets us serve HLS and DASH from the same files."
 **Related:** fragmented MP4, HLS, DASH
+**Plain:** A shared packaging format that stores video in pieces both HLS and DASH streaming can use, so one prepared set of files serves both.
+**Simple:** One box of puzzle pieces fits two different puzzle boards, so you don't buy two boxes.
 
 ### CMAF chunk
 **Meaning:** A small CMAF fragment, often sub-second, transferred incrementally within a segment for low latency.
 **Usage:** "Chunked CMAF made low-latency live viable over plain HTTP."
 **Related:** CMAF, chunked transfer, segment
+**Plain:** A very small part of a video piece, often under a second, sent as soon as it's ready instead of waiting for the whole piece, which lowers delay.
+**Simple:** A baker hands out cookies as each tray finishes instead of waiting to fill the whole box.
 
 ### fragmented MP4 (fMP4)
 **Meaning:** An MP4 variant structured into media fragments (moof/mdat) suitable for streaming and incremental delivery.
 **Usage:** "Fragmented MP4 is the shared substrate of CMAF, HLS and DASH."
 **Related:** CMAF, MP4, moof box
+**Plain:** A version of the common MP4 video file split into small fragments, each with its own header and media, so it can be streamed and played piece by piece.
+**Simple:** A book printed as separate booklets, each with its own contents page, so you can read before the rest arrives.
 
 ### moof box (movie fragment box)
 **Meaning:** The MP4 fragment header describing the samples in the following media data box.
 **Usage:** "Players parse moof boxes to play fragments before they fully download."
 **Related:** fragmented MP4, mdat box
+**Plain:** The header inside each MP4 fragment that describes the audio and video pieces in the media data that follows it.
+**Simple:** A packing slip on top of each box lists what's inside, so you can unpack before the next box arrives.
 
 ### init segment (initialisation segment)
 **Meaning:** The first CMAF segment carrying codec configuration and track structure needed to decode media segments.
 **Usage:** "No init segment, no playback: the player needs it before media."
 **Related:** media segment, CMAF, moov box
+**Plain:** The first piece of a stream, holding setup details like which compression format is used and how tracks are arranged. The player needs it before decoding any media pieces.
+**Simple:** Before building furniture, you read the instruction sheet; without it the boxes of parts make no sense.
 
 ### media segment (CMAF)
 **Meaning:** A CMAF segment containing one or more chunks of media data following the init segment.
 **Usage:** "Media segments are the files the CDN actually caches and serves."
 **Related:** init segment, segment duration
+**Plain:** A piece of a CMAF stream holding the actual audio or video, in one or more small chunks, that comes after the setup piece.
+**Simple:** After the instruction sheet, the boxes of actual furniture parts arrive one by one.
 
 ### RTMP (real-time messaging protocol)
 **Meaning:** Adobe's original live ingest and streaming protocol over TCP ports 1935, still common for pushing feeds to encoders.
 **Usage:** "RTMP ingest is simple, but it adds latency and has no standard encryption."
 **Related:** RTMPS, ingest, SRT
+**Plain:** An older live streaming method from Adobe that runs over a reliable internet connection type (TCP). It is still common for pushing live feeds to the servers that prepare video.
+**Simple:** A gamer's streaming app pushes live gameplay to the streaming site's server so it can be prepared for viewers.
 
 ### RTMPS
 **Meaning:** RTMP wrapped in TLS, encrypting the traditional ingest path.
 **Usage:** "Use RTMPS anywhere the feed crosses an untrusted network."
 **Related:** RTMP, TLS, contribution feed
+**Plain:** RTMP with encryption added, so a live feed being sent to a server can't be read along the way.
+**Simple:** Same delivery truck, but now the cargo is in a locked box only the receiver can open.
 
 ### SRT (Secure Reliable Transport)
 **Meaning:** An open low-latency transport over UDP with encryption and packet-loss recovery, popular for contribution links.
 **Usage:** "SRT over the public internet replaced our expensive satellite backup."
 **Related:** RIST, RTP, contribution feed
+**Plain:** An open method for sending live video quickly over the internet. It encrypts the feed and recovers lost data, and is popular for sending feeds from venues to production.
+**Simple:** A reporter's feed from a stadium crosses a shaky connection, yet missing bits get resent and the studio sees clean video.
 
 ### RIST (Reliable Internet Stream Transport)
 **Meaning:** A UDP-based reliable transport standard for contribution and distribution over unmanaged networks.
 **Usage:** "RIST gives SRT-like resilience with a multi-vendor ecosystem."
 **Related:** SRT, RTP
+**Plain:** A standard way to send live video reliably over the open internet, recovering lost data, used both to bring feeds in for production and to send them out to distributors.
+**Simple:** Video gear from three brands follows the same rules, so feeds arrive whole across a messy connection.
 
 ### RTP (real-time transport protocol)
 **Meaning:** The IETF packet format for real-time audio and video over UDP, carrying timestamps and sequence numbers.
 **Usage:** "RTP timestamps drive lip sync independently of arrival time."
 **Related:** RTCP, SRTP, packetisation
+**Plain:** A standard packet format for sending live audio and video quickly. Each packet carries a sequence number and a timestamp, so the receiver can order them and play each at the right moment.
+**Simple:** Numbered, time-stamped postcards arrive jumbled; you sort them by number and read each at its stamped time.
 
 ### RTCP (RTP control protocol)
 **Meaning:** Companion feedback protocol reporting loss, jitter and timing for RTP streams.
 **Usage:** "RTCP receiver reports tell the sender exactly how bad the loss is."
 **Related:** RTP, jitter, packet loss
+**Plain:** A companion to RTP where receivers report back to senders about lost data, uneven arrival and timing for a live audio or video stream.
+**Simple:** A listener on a call keeps texting the speaker: "Missed a few words, your voice keeps lagging."
 
 ### SRTP (secure RTP)
 **Meaning:** RTP with encryption and authentication, mandatory in WebRTC media paths.
 **Usage:** "WebRTC media is SRTP whether the app cares or not."
 **Related:** RTP, DTLS-SRTP, encryption
+**Plain:** RTP with encryption plus a check that packets weren't tampered with. Browser video calls always use it for audio and video.
+**Simple:** Every postcard in a call is sealed in an envelope with a tamper sticker before it's mailed.
 
 ### WHIP (WebRTC-HTTP ingestion protocol)
 **Meaning:** A standard HTTP signalling method for publishing a WebRTC stream to a server.
 **Usage:** "WHIP replaced our proprietary publish endpoint with a standard."
 **Related:** WHEP, WebRTC, ingest
+**Plain:** A standard way to start sending a live browser video stream to a server using ordinary web requests, instead of a custom setup.
+**Simple:** A streamer pastes one web link into their app, presses Go Live, and the video flows to the server.
 
 ### WHEP (WebRTC-HTTP egress protocol)
 **Meaning:** HTTP signalling for subscribing to a WebRTC stream published elsewhere.
 **Usage:** "WHEP makes WebRTC playback as simple as an HLS URL."
 **Related:** WHIP, WebRTC
+**Plain:** A standard way to start watching a live browser video stream, published by someone else, using ordinary web requests.
+**Simple:** A viewer opens a single web link and the live stream starts playing.
 
 ### chunked transfer encoding
 **Meaning:** HTTP transfer where data is sent in chunks as produced, enabling progressive low-latency delivery.
 **Usage:** "Chunked transfer is the trick that makes CMAF chunks arrive sub-segment."
 **Related:** CMAF chunk, HTTP/1.1, low-latency streaming
+**Plain:** A way for a web server to send a response in pieces as each one is produced, so the receiver can start using data before everything is finished.
+**Simple:** A friend reads you a story over the phone as they write it, sentence by sentence.
 
 ### chunked CMAF / LL-HLS
 **Meaning:** Apple and DASH low-latency modes delivering partial segments and blocking playlist reloads.
 **Usage:** "LL-HLS shaved our live latency from thirty seconds to under five."
 **Related:** CMAF chunk, blocking reload, part playlist
+**Plain:** Low-latency modes of HLS and DASH that send partial video pieces as they're made, and let a player's playlist request wait until something new is ready instead of asking repeatedly.
+**Simple:** You wait at the mailbox and get each page of a letter the moment it's written, not the whole letter later.
 
 ### blocking playlist reload (LL-HLS)
 **Meaning:** A playlist request that waits server-side until new segments are available, avoiding polling waste.
 **Usage:** "Blocking reloads keep low-latency players tight without hammering the CDN."
 **Related:** LL-HLS, media playlist
+**Plain:** A live video player asks for a playlist containing a specific upcoming clip. The server holds the request open until it can list that clip or the wait times out.
+**Simple:** You watch a live goal. Your player asks once for the next clip, and the server replies when the clip is ready.
 
 ### part (LL-HLS part)
 **Meaning:** A sub-segment CMAF chunk in low-latency HLS, published via preload hints.
 **Usage:** "Parts are how LL-HLS gets below segment-duration latency."
 **Related:** CMAF chunk, segment
+**Plain:** In low-latency HLS, a part is a tiny piece of a video segment, announced early with a hint so players can fetch it before the full segment exists.
+**Simple:** A live show reaches viewers in tiny slices, so they're only a moment behind instead of several seconds.
 
 ### preload hint
 **Meaning:** An HLS tag pointing players to a part that is still being written.
 **Usage:** "Preload hints let players fetch early parts speculatively."
 **Related:** LL-HLS, part
+**Plain:** A line in an HLS playlist telling players where the next part will be while it is still being written, so they can request it ahead of time.
+**Simple:** A sign says "next fries: tray 3" while they're still frying, so you stand ready at tray 3.
 
 ### server-side parts / part playlist
 **Meaning:** The low-latency playlist view exposing partial segments without waiting for completion.
 **Usage:** "The part playlist is the low-latency player's source of truth."
 **Related:** media playlist, LL-HLS
+**Plain:** The low-latency playlist that lists partial video pieces as soon as they exist, without waiting for whole segments to finish.
+**Simple:** A live scoreboard updates after every point, not only at the end of each set.
 
 ### live vs VOD packaging
 **Meaning:** The difference between packaging a sliding live window of segments versus a complete immutable file set.
 **Usage:** "Live packaging needs DVR windows and sliding playlists; VOD does not."
 **Related:** sliding window, DVR window, manifest
+**Plain:** Live packaging keeps a moving set of recent video pieces that changes as the event goes on. On-demand packaging creates a complete, fixed set of files that never changes.
+**Simple:** A live sports stream keeps adding new clips and dropping old ones; a movie's clips are all ready and never change.
 
 ### sliding window (live window)
 **Meaning:** The manifest-visible tail of a live event, dropping expired segments as new ones arrive.
 **Usage:** "A too-short sliding window breaks long pause-and-resume viewing."
 **Related:** DVR window, live playlist
+**Plain:** The most recent stretch of a live event that the playlist currently lists. As new pieces are added, the oldest ones drop off.
+**Simple:** A live stream lets you rewind only the last few minutes; older moments have already scrolled away.
 
 ### DVR window
 **Meaning:** The portion of a live stream available for catch-up playback behind the live edge.
 **Usage:** "Broadcasters promise a six-hour DVR window in the manifest."
 **Related:** sliding window, live edge
+**Plain:** The part of a live stream behind the newest moment that viewers can still rewind into and watch.
+**Simple:** Joining a live match late, you rewind to kickoff and watch from there.
 
 ### live edge
 **Meaning:** The newest available point of a live stream, where the encoder has most recently written.
 **Usage:** "Stay a few segments behind the live edge or you will stall constantly."
 **Related:** latency budget, segment duration
+**Plain:** The newest point of a live stream, where the most recent video piece has just been produced.
+**Simple:** The "LIVE" button on a stream jumps you to the very latest moment being broadcast.
 
 ### start-up latency (player start-up)
 **Meaning:** Time from request to first frame, driven by manifest, init segment and first media segment fetches.
 **Usage:** "Start-up latency is mostly manifest and first-segment sizing."
 **Related:** time to first frame, QoE
+**Plain:** The time from pressing play to the first frame, mostly spent fetching the stream's description file, its setup piece and the first video piece.
+**Simple:** You press play and wait while the app fetches the menu, the instructions, and the first clip.
 
 ### time to first frame (TTFF)
 **Meaning:** The viewer-perceived delay until video actually appears.
 **Usage:** "TTFF under two seconds is the metric users actually feel."
 **Related:** start-up latency, QoE
+**Plain:** How long a viewer waits after starting a video until a picture actually appears on screen.
+**Simple:** You tap a video and count the moments of black screen before anything shows.
 
 ### low-latency streaming
 **Meaning:** Streaming engineered for one-to-five-second glass-to-glass delay while retaining adaptive HTTP delivery.
 **Usage:** "Low-latency streaming needs chunked CMAF, not just short segments."
 **Related:** LL-HLS, CMAF chunk, latency
+**Plain:** Streaming built to keep the delay from camera to screen within roughly one to five seconds, while still using ordinary web delivery that adjusts quality to the connection.
+**Simple:** Watching a live match online, you see the goal just seconds after the stadium crowd cheers.
 
 ### ultra-low latency (ULL)
 **Meaning:** Sub-second to ~2s delivery, typically WebRTC-based, for interactive experiences.
 **Usage:** "Auctions and gaming need ultra-low latency; WebRTC territory."
 **Related:** WebRTC, latency
+**Plain:** Delivery with a delay of about two seconds or less, often under one, usually using browser real-time call technology, for experiences where viewers interact live.
+**Simple:** In a live online auction, your bid shows up while the auctioneer is still talking about the item.
 
 ### glass-to-glass latency
 **Meaning:** Total delay from camera lens to viewer screen across capture, encode, transport and decode.
 **Usage:** "Quote glass-to-glass latency, not just player buffer delay."
 **Related:** latency budget, end-to-end latency
+**Plain:** The full delay from light hitting the camera lens to the picture showing on the viewer's screen, counting capture, compression, sending and unpacking.
+**Simple:** You wave at a camera and count how long until your wave appears on a phone across the room.
 
 ### end-to-end latency
 **Meaning:** The full pipeline delay from source event to rendered frame.
 **Usage:** "Every encoder setting is a latency budget negotiation."
 **Related:** glass-to-glass latency, buffer
+**Plain:** The full delay through every step, from something happening at the source to its frame appearing on screen.
+**Simple:** A ball is kicked at the stadium; you see it on your TV a few moments later.
 
 ### playback buffer (player buffer)
 **Meaning:** Media downloaded ahead of playhead to absorb network variation.
 **Usage:** "A healthy playback buffer is insurance against throughput dips."
 **Related:** buffer health, rebuffering
+**Plain:** Video a player downloads ahead of what you're currently watching, so short slowdowns in the connection don't interrupt playback.
+**Simple:** The gray bar ahead of the play dot shows what's already loaded, so a weak signal doesn't stop the video.
 
 ### manifest (streaming manifest)
 **Meaning:** The document describing presentations, renditions and segment locations for a title or live event.
 **Usage:** "A stale manifest is the number-one cause of phantom live bugs."
 **Related:** MPD, master playlist
+**Plain:** A file describing what a video or live event contains: its quality versions and where each piece can be downloaded.
+**Simple:** A treasure map lists every chest and where it's buried, so you know where to dig next.
 
 ### playlist (generic)
 **Meaning:** Any manifest listing media in presentation order for a client to fetch sequentially.
 **Usage:** "Refresh the playlist before every segment decision."
 **Related:** media playlist, master playlist
+**Plain:** Any list that tells a player which media pieces to fetch and in what order to play them.
+**Simple:** A music app's queue tells it which song comes next, one after another.
 
 ### discontinuity (HLS discontinuity)
 **Meaning:** A marker that segment timing or encoding parameters change, requiring player state reset.
 **Usage:** "Miss the discontinuity tag and audio drifts after the ad break."
 **Related:** HLS, timeline discontinuity
+**Plain:** A marker in an HLS playlist saying timing or encoding settings change at this point, so the player must reset before continuing.
+**Simple:** Before an ad break, a note warns the player the next clips use different settings, so it resets before playing them.
 
 ### period (DASH period)
 **Meaning:** A DASH timeline section with a consistent presentation configuration, e.g. main content versus ads.
 **Usage:** "Insert a new period at the ad break so switching stays clean."
 **Related:** MPD, adaptation set
+**Plain:** A section of a DASH stream's timeline where the setup stays the same, such as the main show versus an ad break.
+**Simple:** A broadcast runs the show, switches to ads, then back, each part with its own settings.
 
 ### timeline discontinuity (in manifests)
 **Meaning:** A break in timestamp continuity the player must handle by re-syncing decoders.
 **Usage:** "Timeline discontinuities are normal at splices; players must expect them."
 **Related:** discontinuity, PTS
+**Plain:** A break where timestamps in a stream jump instead of continuing smoothly, so the player must re-sync its decoders (the parts that unpack video and audio).
+**Simple:** A clock suddenly jumps from 10:05 to 3:00 at an ad break, and the player resets its own clock to match.
 
 ### multi-period presentation
 **Meaning:** A DASH presentation composed of several periods with different content or configurations.
 **Usage:** "Multi-period presentations carry the match and the ads in one event."
 **Related:** period, SSAI
+**Plain:** A DASH stream made of several sections, each with different content or settings, played as one presentation.
+**Simple:** One stream carries the match, then an ad, then the match again, joined into one viewing.
 
 ### HTTP progressive download
 **Meaning:** Playing a normal MP4 file over HTTP while it downloads, using faststart metadata.
 **Usage:** "Progressive download still appears in simple embeds and previews."
 **Related:** faststart, MP4
+**Plain:** Playing a regular MP4 video file over the web while it is still downloading, which works when the file's description data comes first.
+**Simple:** You click a video link and it starts playing while the loading bar is still filling.
 
 ### faststart (moov at front)
 **Meaning:** An MP4 with the moov metadata box placed before media data so playback can begin early.
 **Usage:** "Without faststart the player waits for the whole file before starting."
 **Related:** progressive download, moov box
+**Plain:** An MP4 file arranged with its description data (the moov box) before the video data, so a player can begin playing before the whole file arrives.
+**Simple:** A recipe book with its table of contents at the front lets you start cooking without flipping to the last page.
 
 ### moov box
 **Meaning:** The MP4 metadata box describing tracks, samples and timing; must precede media for streaming.
 **Usage:** "A trailing moov box is the classic 'video will not play' bug."
 **Related:** faststart, fragmented MP4
+**Plain:** The part of an MP4 file holding its description data: its tracks, individual frames and timing. For streaming, it must come before the video data.
+**Simple:** A furniture box with the instructions at the bottom: you dig through everything before you can start building.
 
 ### MPEG-TS (transport stream)
 **Meaning:** The broadcast packetised transport carrying audio, video and tables in 188-byte packets.
 **Usage:** "MPEG-TS survives messy networks because every packet resyncs."
 **Related:** container, broadcast, PAT/PMT
+**Plain:** A broadcast format that carries audio, video and program information together in many small packets of the same fixed size.
+**Simple:** A TV signal arrives as a stream of identical small envelopes, each holding bits of picture, sound or channel info.
 
 ### PAT / PMT (program tables)
 **Meaning:** MPEG-TS tables mapping programs to their elementary streams and types.
 **Usage:** "If the PMT lies, the decoder never finds the video stream."
 **Related:** MPEG-TS, PSI/SI
+**Plain:** Tables inside an MPEG-TS stream. The first lists the programs (channels); each program's table lists its audio, video and other streams and their types.
+**Simple:** A TV signal's index says: "Channel 5 has this picture stream and these two sound streams."
 
 ### PSI/SI (program-specific information)
 **Meaning:** Broadcast metadata tables describing services, events and stream composition.
 **Usage:** "PSI/SI is how a TV knows what channels and events exist."
 **Related:** PAT/PMT, EPG
+**Plain:** Information tables sent inside a broadcast signal that describe the available channels, scheduled shows and which streams make up each channel.
+**Simple:** Your TV's on-screen guide knows every channel and tonight's shows because the signal carries that list.
 
 ### PES (packetized elementary stream)
 **Meaning:** The layer wrapping elementary streams into TS packets with presentation timestamps.
 **Usage:** "PES headers carry the PTS that keeps audio and video aligned."
 **Related:** MPEG-TS, PTS
+**Plain:** The layer that wraps raw audio or video data into broadcast packets, adding timestamps that say when each piece should be shown or played.
+**Simple:** Each film reel gets a label saying exactly when to play it, so sound and picture stay together.
 
 ### MPEG-DASH segment timeline
 **Meaning:** Explicit listing of segment start times in the MPD for precise live alignment.
 **Usage:** "Segment timelines end most live-edge guessing games."
 **Related:** MPD, segment timing
+**Plain:** A list in a DASH description file giving the exact start time of every video piece, so players know precisely which pieces exist in a live stream.
+**Simple:** A train timetable lists each departure, so you don't guess when the next train comes.
 
 ### segment availability window
 **Meaning:** The time range of segments a live DASH presentation currently offers.
 **Usage:** "Outside the availability window, the client must move to the live edge."
 **Related:** MPD, live edge
+**Plain:** The range of time during which a live DASH stream currently offers video pieces for download.
+**Simple:** A bakery shelf holds only the last hour's bread; older loaves are gone and later ones aren't baked yet.
 
 ### UTCTiming (DASH)
 **Meaning:** Clock synchronisation in the MPD so clients can compute segment availability in wall-clock time.
 **Usage:** "UTCTiming errors make clients request segments that do not exist yet."
 **Related:** MPD, wall-clock sync
+**Plain:** Clock information in a DASH description file that lets players match their clocks to the server, so they can work out which video pieces exist right now.
+**Simple:** A phone with a fast clock asks for the 3:05 clip at 3:00, before it exists; syncing clocks fixes that.
 
 ### publish point / availability start time
 **Meaning:** The wall-clock moment a live presentation became available for segment addressing.
 **Usage:** "AST drift breaks every segment URL calculation downstream."
 **Related:** MPD, UTCTiming
+**Plain:** The real-world moment when a live stream became available. Players count from it to work out the address of each video piece.
+**Simple:** A stream started at noon with a new clip each minute, so at 12:30 your player asks for clip 30.
 
 ### HTTP/2 and HTTP/3 for streaming
 **Meaning:** Modern HTTP versions improving multiplexing and loss recovery for segment delivery.
 **Usage:** "HTTP/3 helps on lossy mobile links by avoiding head-of-line blocking."
 **Related:** chunked transfer, CDN delivery
+**Plain:** Newer versions of the web's request system that carry many downloads over one connection at once and recover better from lost data, helping deliver video pieces.
+**Simple:** On shaky phone signal, one lost piece no longer holds up every download behind it, so the video keeps flowing.
 
 ### range requests (HTTP byte range)
 **Meaning:** Partial-content requests letting servers deliver chosen byte ranges of files or segments.
 **Usage:** "Range requests power seeking in progressive MP4 playback."
 **Related:** progressive download, seeking
+**Plain:** A web request asking for only a chosen part of a file, by byte position, instead of the whole thing.
+**Simple:** You drag a video's slider to the middle, and the app downloads only that part of the file.
 
 ### byte-range segments (DASH/HLS)
 **Meaning:** Segments addressed as byte ranges within one large media file instead of separate files.
 **Usage:** "Byte-range segments reduce file counts on huge catalogues."
 **Related:** segment, single-file packaging
+**Plain:** Video pieces identified as byte positions inside one big file, instead of being stored as separate small files.
+**Simple:** Instead of a hundred chapter booklets, one book where each chapter is found as "pages 40 to 52".
 
 ### single-file packaging
 **Meaning:** Storing one media file per rendition and addressing segments by byte range.
 **Usage:** "Single-file packaging simplifies storage but complicates CDN rules."
 **Related:** byte-range segments, multi-file packaging
+**Plain:** Storing each quality version as one media file and fetching pieces from it by byte position.
+**Simple:** One long scroll per language; readers ask for "inches 10 to 20" instead of separate pages.
 
 ### multi-file packaging
 **Meaning:** Storing each segment as its own object, the common CMAF/HLS layout.
 **Usage:** "Multi-file packaging maps naturally onto object storage and CDNs."
 **Related:** single-file packaging, segment
+**Plain:** Storing every video piece as its own separate file, the usual layout for CMAF and HLS.
+**Simple:** A photo album where every picture is its own loose print in a numbered sleeve.
 
 ### ingest protocol (RTMP/SRT/WebRTC)
 **Meaning:** The transport by which live sources hand feeds to encoders.
 **Usage:** "Choose the ingest protocol by latency and loss tolerance, not habit."
 **Related:** RTMP, SRT, WHIP
+**Plain:** The method a live source, like a camera or streaming app, uses to hand its feed to the servers that compress it for viewers.
+**Simple:** A gamer's app sends live gameplay to the streaming site, whose servers then prepare it for viewers.
 
 ### contribution encoding
 **Meaning:** High-quality encoding of a venue feed for transport to the encoding head-end.
 **Usage:** "Contribution encoding quality caps everything downstream."
 **Related:** contribution feed, mezzanine codec
+**Plain:** Compressing a live feed from a venue at high quality to send it to the central facility where the final versions are made.
+**Simple:** A stadium camera sends a crisp, detailed feed to the TV studio, which later makes smaller copies for viewers.
 
 ### distribution encoding
 **Meaning:** The final per-viewer renditions produced for CDN delivery after contribution.
 **Usage:** "Contribution is intermediate; distribution encoding is what viewers see."
 **Related:** encoding ladder, transcode
+**Plain:** Making the final quality versions of a video that viewers receive through content delivery networks (servers spread around the world), after the high-quality feed arrives.
+**Simple:** The studio turns one crisp feed into phone-size, laptop-size and TV-size versions for viewers.
 
 ### origin server (streaming origin)
 **Meaning:** The system generating and storing segments that CDNs pull from.
 **Usage:** "Origin shield rules decide how many CDN edges hit the origin."
 **Related:** CDN, origin shield, segment
+**Plain:** The main server that creates and stores video pieces, which content delivery networks (servers spread around the world) then fetch and pass to viewers.
+**Simple:** A central bakery bakes all the bread; neighborhood shops pick up loaves from it to sell.
 
 ### shield / midgress (origin concepts)
 **Meaning:** Intermediate caching or pull layers reducing origin load from many edge caches.
 **Usage:** "Origin shields keep a premiere spike from melting the origin."
 **Related:** origin server, CDN tier
+**Plain:** A middle layer of caches (stored copies) between many edge servers and the main server, so the edges fetch from it instead of all hitting the main server.
+**Simple:** Shops get bread from a regional warehouse instead of every shop calling the central bakery at once.
 
 ### pull vs push packaging
 **Meaning:** Whether edges pull segments from origin on demand or the origin pushes them out.
 **Usage:** "Pull packaging scales better for long-tail catalogues."
 **Related:** origin server, JIT packaging
+**Plain:** Whether nearby servers fetch video pieces from the main server only when viewers ask, or the main server sends pieces out to them ahead of time.
+**Simple:** A shop orders a book only when a customer asks for it, or the publisher ships every new book to all shops.
 
 ### live origin / packager
 **Meaning:** The live system segmenting, packaging and publishing manifests for an event.
 **Usage:** "The live packager is where CMAF chunks get their timings."
 **Related:** packaging, CMAF
+**Plain:** The live system that slices an event's incoming video into short pieces, packages them, and keeps publishing the updated list of pieces that players read.
+**Simple:** During a live match, a machine slices the game into short clips and keeps updating the menu so every phone grabs the newest clip.
 
 ### packager (streaming packager)
 **Meaning:** Software converting encoded streams into HLS/DASH/CMAF packages with manifests and DRM.
 **Usage:** "The packager, not the encoder, owns segment boundary correctness."
 **Related:** packaging, transmuxing
+**Plain:** Software that takes already-compressed video and turns it into ready-to-stream formats, adding the list of pieces (a manifest) and the copy protection that players need.
+**Simple:** A finished movie goes in; out come neat numbered clips plus a menu card telling any phone which clip to play next.
 
 ### packaging (streaming sense)
 **Meaning:** Segmenting and wrapping encoded renditions into a deliverable streaming format.
 **Usage:** "Packaging bugs look like encoder bugs to everyone downstream."
 **Related:** packager, CMAF, segment
+**Plain:** The step that cuts already-compressed video versions into pieces and wraps them in a format players can stream. It comes after compression, not before.
+**Simple:** Like cutting a baked cake into labeled slices and boxing them, so each guest's plate gets the right slice.
 
 ### multi-DRM packaging
 **Meaning:** Packaging one set of segments so multiple DRM systems can protect them, via common encryption.
 **Usage:** "Multi-DRM packaging avoids storing three encrypted copies of everything."
 **Related:** CENC, Widevine, FairPlay
+**Plain:** Video pieces are packaged and locked once using a shared encryption scheme, so several different copy-protection systems can each unlock the same files instead of needing separate copies.
+**Simple:** One locked box of movie clips opens with an Apple key, a Google key or a Microsoft key, so the store keeps just one box.
 
 ### common encryption (CENC)
 **Meaning:** The shared scrambling scheme letting one packaged asset be licensed by several DRM systems.
 **Usage:** "CENC is why a single CMAF package serves every DRM vendor."
 **Related:** DRM, multi-DRM packaging, encryption key
+**Plain:** A shared way of scrambling video so one packaged copy can be unlocked by several different copy-protection systems, each issuing its own permission to play.
+**Simple:** One locked mailbox with a slot that fits keys from three different landlords, so each tenant opens the same box.
 
 ### LL-DASH (low-latency DASH)
 **Meaning:** DASH low-latency mode using chunked transfer, availability windows and stricter timing.
 **Usage:** "LL-DASH brings HLS-style latency to the DASH ecosystem."
 **Related:** DASH, CMAF chunk, chunked transfer
+**Plain:** A faster mode of the DASH streaming format. Video is sent in small chunks while still being made, with stricter timing about when each piece is ready.
+**Simple:** A live match is sent to your phone in tiny bits while it's still being filmed, so the goal shows up seconds after it happens.
 
 ### WebSocket signalling for streaming
 **Meaning:** Persistent bidirectional signalling channels used to negotiate WebRTC streaming sessions.
 **Usage:** "WebSocket signalling carries the SDP exchange for each viewer session."
 **Related:** WebRTC, SDP, signalling
+**Plain:** An always-open, two-way connection between viewer and server used to agree on how a live video call or stream will be set up, before any video flows.
+**Simple:** Before a video call starts, two phones keep a phone line open, trading notes on which video format and route each can use.
 
 ### SDP (session description protocol, streaming use)
 **Meaning:** The text format describing media lines, codecs and transport candidates in session setup.
 **Usage:** "A malformed SDP offer is the classic failed WebRTC join."
 **Related:** signalling, ICE, codec negotiation
+**Plain:** A text format listing what a media session will use: which audio and video streams, which compression formats, and which network addresses each side can be reached at.
+**Simple:** Before a video chat, each phone sends a short note: 'I can send video and sound, in these formats, reachable at these addresses.'
 
 ### session setup / join flow
 **Meaning:** The exchange by which a client authenticates, negotiates media and begins receiving a stream.
 **Usage:** "Most start-up latency for WebRTC is the join flow, not the media."
 **Related:** signalling, SDP
+**Plain:** The back-and-forth in which a viewer's app proves who it is, agrees on media settings with the server, and then starts receiving the stream.
+**Simple:** You tap Join on a live class: the app shows your ticket, agrees on video quality, then the teacher appears.
 
 ### multicast streaming (IP multicast)
 **Meaning:** One-to-many network delivery where routers replicate a stream only where receivers exist.
 **Usage:** "Multicast is unbeatable inside a managed network; useless on the public internet."
 **Related:** broadcast, CDN, unicast
+**Plain:** One stream is sent once, and network routers make copies only along paths that lead to someone watching, instead of the sender sending a separate copy to each viewer.
+**Simple:** A teacher reads one story aloud; hallway speakers switch on only in classrooms where children are actually listening.
 
 ### unicast streaming
 **Meaning:** One-to-one delivery of a stream copy per viewer, the public-internet default.
 **Usage:** "Unicast scales by CDN, not by network replication."
 **Related:** multicast, CDN
+**Plain:** Each viewer gets their own separate copy of the stream sent directly to them. This is the normal way video travels over the public internet.
+**Simple:** A pizza shop delivers a separate pizza to each house that ordered, even when ten neighbors ordered the same one.
 
 ### broadcast streaming (in IP contexts)
 **Meaning:** Sending the same stream to all receivers, historically via satellite or managed multicast.
 **Usage:** "Broadcast streaming economics differ completely from unicast CDN delivery."
 **Related:** multicast, contribution, distribution
+**Plain:** The same stream is sent to every receiver at once, traditionally over satellite or a closely controlled private network, rather than a separate copy per viewer.
+**Simple:** A radio tower plays one song, and every radio tuned in hears it at the same moment.
 
 ### ABR client (player logic)
 **Meaning:** The player-side algorithm choosing renditions based on throughput and buffer state.
 **Usage:** "The ABR client, not the server, decides what the viewer watches."
 **Related:** ABR heuristics, throughput estimation
+**Plain:** Code inside the video player that keeps choosing which quality version to download next, based on how fast downloads are going and how much video is already saved up.
+**Simple:** Your train enters a tunnel; the player notices downloads slowing and quietly switches the show to a blurrier version so it keeps playing.
 
 ### throughput estimation
 **Meaning:** Measuring recent download speeds to predict what rendition the network can sustain.
 **Usage:** "Aggressive throughput estimation causes oscillation between rungs."
 **Related:** ABR heuristics, bandwidth estimation
+**Plain:** The player measures how fast recent pieces downloaded and uses that to guess which video quality the connection can keep up with next.
+**Simple:** The last few clips downloaded quickly, so the app guesses it can handle the sharp version of the next clip.
 
 ### manifest updating (live)
 **Meaning:** Regenerating and publishing playlists/MPDs as live segments become available.
 **Usage:** "Manifest updating cadence is a latency knob in its own right."
 **Related:** media playlist, live origin
+**Plain:** During a live stream, the server keeps rewriting and republishing the list of available video pieces each time new pieces are ready, so players can find them.
+**Simple:** A café's chalkboard menu gets a new line every few minutes as each fresh batch of muffins comes out of the oven.
 
 ### event playlist (@EVENT / VOD playlist)
 **Meaning:** A complete live playlist retained from start, allowing full-event catch-up from the beginning.
 **Usage:** "Event playlists let late joiners rewind to kick-off."
 **Related:** media playlist, DVR window
+**Plain:** A live playlist that keeps every piece from the start of the event instead of dropping old ones, so viewers can jump back to the beginning.
+**Simple:** You join a concert stream late and drag the slider all the way back to watch the opening song.
 
 ### discontinuity sequence
 **Meaning:** A counter in HLS incremented at discontinuities so players can detect track changes.
 **Usage:** "Bump the discontinuity sequence whenever the rendition structure changes."
 **Related:** discontinuity, media playlist
+**Plain:** A counter in an HLS playlist that goes up each time the stream has a break, such as a switch in format or source, so players know to reset rather than glitch.
+**Simple:** A TV show cuts to an ad from another company; a number ticks up so your player knows the picture is about to change.
 
 ### targeted duration (#EXT-X-TARGETDURATION)
 **Meaning:** The HLS declaration of the maximum segment duration players must buffer around.
 **Usage:** "Lying about target duration breaks player buffer maths."
 **Related:** media playlist, segment duration
+**Plain:** A line in an HLS playlist stating the longest any video piece will run. Players use it to plan how much to buffer and how often to check for updates.
+**Simple:** A playlist promises no clip runs longer than a set limit, so your phone plans how much to save up around that limit.
 
 ### media sequence number
 **Meaning:** The HLS counter numbering segments so clients can detect gaps and slides.
 **Usage:** "A skipped media sequence number means a vanished segment."
 **Related:** media playlist, sliding window
+**Plain:** A counter in an HLS playlist numbering the video pieces in order, so a player can spot when a piece is missing or older pieces have dropped off the list.
+**Simple:** Clips arrive numbered 41, 42, 44. The player notices 43 never showed up.
 
 ### playlist type (VOD/EVENT)
 **Meaning:** HLS declarations of whether a playlist is complete, an event recording, or a sliding live window.
 **Usage:** "Mislabelled playlist type makes players treat a finished VOD as live."
 **Related:** event playlist, media playlist
+**Plain:** A label in an HLS playlist saying whether it is a finished recording, a growing event that keeps everything, or a moving live window that drops old pieces.
+**Simple:** A playlist marked finished lets you skip to the end; one marked live keeps adding new clips as you watch.
