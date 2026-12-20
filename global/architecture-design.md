@@ -288,3 +288,129 @@ Terms for fundamental system design patterns, constraints and trade-offs.
 **Related:** horizontal scaling, load balancer, session, CAP theorem
 **Plain:** A stateless service forgets you after each request, so any copy of it can answer you. A stateful one remembers you, so you must reach the right copy.
 **Simple:** A vending machine serves anyone the same way; your regular barber remembers how you like your hair.
+
+### clean architecture (onion architecture)
+**Meaning:** An architecture style that arranges code in concentric layers, with business rules at the centre and frameworks, databases and UI at the edge. Source dependencies point only inward, so the core can be tested and changed without touching infrastructure.
+**Usage:** "In clean architecture the use case shouldn't import the ORM; put a repository interface in the domain layer."
+**Related:** hexagonal architecture (ports and adapters), dependency inversion principle (DIP), layered architecture, domain-driven design (DDD, domain model)
+**Plain:** A way to organise software in rings, with the core business rules in the middle and outside tools around them. Inner parts never depend on the outer ones.
+**Simple:** A house where the furniture can be swapped freely, but the foundations never depend on which sofa you buy.
+
+### dependency inversion principle (DIP)
+**Meaning:** The SOLID principle that high-level policy should not depend on low-level details; both should depend on abstractions, and the abstractions should be owned by the high-level side. It lets you swap databases, clients or devices without changing core logic.
+**Usage:** "Following dependency inversion, the order service depends on a PaymentGateway interface, not the vendor SDK."
+**Related:** SOLID principles (SRP, OCP, LSP, ISP, DIP), inversion of control (IoC), interface, coupling (tight coupling, loose coupling)
+**Plain:** Important business code should rely on a general agreement about what is needed, not on one specific tool. That way the tool can be replaced easily.
+**Simple:** A lamp needs any standard socket, not one particular power station, so you can change electricity suppliers without rewiring.
+
+### hexagonal architecture (ports and adapters)
+**Meaning:** An architecture where the application core exposes ports, technology-neutral interfaces for what it offers and needs, and adapters connect those ports to real UIs, databases, queues or tests. The core never knows which adapter is plugged in.
+**Usage:** "With ports and adapters we swapped Postgres for an in-memory adapter in tests without touching the core."
+**Related:** clean architecture (onion architecture), dependency inversion principle (DIP), adapter pattern, anti-corruption layer
+**Plain:** A design where the heart of a program talks to the outside world only through standard connection points. Different plugs can connect databases, screens or tests.
+**Simple:** A laptop with USB ports: you can plug in a mouse, a keyboard or a drive without opening the laptop.
+
+### inversion of control (IoC)
+**Meaning:** A design principle where a framework or container controls program flow and object creation, calling your code at the right moments instead of your code calling the library. Dependency injection, event handlers and template methods are common forms.
+**Usage:** "It's inversion of control: you don't call the handler, the framework calls it when the request arrives."
+**Related:** dependency injection, framework, dependency inversion principle (DIP), callback
+**Plain:** Instead of your code running the show and calling tools, a framework runs the show and calls your code when it is needed.
+**Simple:** "Don't call us, we'll call you": the agency phones you when a job comes up, instead of you phoning them daily.
+
+### Liskov substitution principle (LSP)
+**Meaning:** The SOLID principle that objects of a subtype must be usable anywhere the base type is expected without breaking correctness. Subtypes may not strengthen preconditions, weaken postconditions or violate the base type's invariants.
+**Usage:** "A read-only list that throws on add() breaks Liskov; callers of List expect add to work."
+**Related:** SOLID principles (SRP, OCP, LSP, ISP, DIP), inheritance, polymorphism, invariant
+**Plain:** If something claims to be a kind of another thing, it must work wherever that other thing is expected, without surprises.
+**Simple:** Any car rental should drive like a car; if the rented "car" can only reverse, it breaks the promise.
+
+### modular monolith
+**Meaning:** A single deployable application divided into well-bounded modules with explicit interfaces and no reaching into each other's internals or data. It gives much of the structure of microservices without their network and operational cost, and modules can be extracted later.
+**Usage:** "Let's start as a modular monolith and split out services only where scaling actually demands it."
+**Related:** monolith (monolithic architecture), microservices (microservice architecture), modularity, bounded context (domain boundary, context map)
+**Plain:** One program shipped as a single piece, but built inside from clearly separated parts that each keep to their own job.
+**Simple:** One office building with separate departments behind their own doors, instead of many small buildings across town.
+
+### modularity
+**Meaning:** The degree to which a system is split into separate modules that each hide their internals behind a clear interface and can be developed, tested and replaced independently. High modularity means high cohesion inside modules and loose coupling between them.
+**Usage:** "Better modularity would let the search team ship without waiting on everyone else's release."
+**Related:** cohesion (high cohesion, low cohesion), coupling (tight coupling, loose coupling), encapsulation, modular monolith
+**Plain:** Building software from separate parts that each do one job and can be changed or replaced without touching the rest.
+**Simple:** Building blocks: you can swap one block for another without knocking down the whole tower.
+
+### sequence diagram
+**Meaning:** A UML interaction diagram showing participants as vertical lifelines and the messages between them as arrows in time order from top to bottom. It is widely used to document request flows, protocols and call chains across services.
+**Usage:** "Draw a sequence diagram of the login flow so we can see where the token refresh happens."
+**Related:** UML (Unified Modeling Language), C4 model, architecture diagram, API call
+**Plain:** A drawing that shows who talks to whom, and in what order, as a process happens step by step.
+**Simple:** A comic strip of a restaurant order: customer to waiter, waiter to kitchen, kitchen back to waiter, waiter to customer.
+
+### single responsibility principle (SRP)
+**Meaning:** The SOLID principle that a module or class should have one reason to change, meaning it serves one actor or concern. Mixing unrelated concerns couples them, so a change for one stakeholder risks breaking another.
+**Usage:** "This class formats the PDF and also emails it; split it to respect single responsibility."
+**Related:** SOLID principles (SRP, OCP, LSP, ISP, DIP), cohesion (high cohesion, low cohesion), separation of concerns, god object (god class)
+**Plain:** Each piece of code should do one kind of job, so it only needs changing when that one job changes.
+**Simple:** A chef cooks and a cashier takes payments; if one person did both, a menu change could mess up the till.
+
+### single source of truth (SSOT)
+**Meaning:** The practice of keeping each piece of data or configuration authoritative in exactly one place, with every other copy derived from it. It prevents copies drifting apart and makes clear which value wins when they disagree.
+**Usage:** "The schema file is the single source of truth; the docs and client types are generated from it."
+**Related:** data consistency, configuration management, cache, denormalization
+**Plain:** Keeping each important fact in only one official place, so everyone uses the same version and copies never disagree.
+**Simple:** One family calendar on the fridge instead of five personal ones that never quite match.
+
+### strangler fig pattern
+**Meaning:** A migration approach where new functionality gradually replaces a legacy system by routing selected requests to new code behind a facade, until the old system handles nothing and can be removed. It avoids a risky big-bang rewrite.
+**Usage:** "We're using the strangler fig pattern: the proxy already sends checkout to the new service, the rest still hits the old app."
+**Related:** legacy system, facade pattern, anti-corruption layer, feature flag
+**Plain:** Replacing an old system piece by piece, sending more and more work to the new one until the old one can be switched off.
+**Simple:** Renovating a house room by room while living in it, instead of demolishing it and moving out for a year.
+
+### twelve-factor app (12-factor app)
+**Meaning:** A methodology of twelve practices for building portable, scalable cloud services, including config in environment variables, stateless processes, explicit dependencies, logs as event streams, and dev/prod parity. It shaped how most container platforms expect apps to behave.
+**Usage:** "It's not twelve-factor yet: the database password is in a file baked into the image."
+**Related:** environment variable, stateless service, environment parity (dev/prod parity), container
+**Plain:** A set of twelve rules for writing online services so they run the same anywhere and can easily grow by adding copies.
+**Simple:** A recipe card that works in any kitchen, because it never assumes a particular oven or pantry.
+
+### UML (Unified Modeling Language)
+**Meaning:** A standardized graphical notation for modelling software, defining diagram types such as class, sequence, activity, state and component diagrams. Teams today mostly use a lightweight subset for sketches and documentation rather than full model-driven design.
+**Usage:** "Just a rough UML class diagram is fine; we only need to see the inheritance."
+**Related:** sequence diagram, class diagram, C4 model, state machine
+**Plain:** A standard set of drawing rules for sketching how software is built and how its parts behave, so everyone reads the diagrams the same way.
+**Simple:** Like map symbols: everyone knows a blue line is a river, so any map reader understands any map.
+
+### anti-corruption layer (ACL)
+**Meaning:** A translation layer between your domain model and an external or legacy system that converts its concepts and data into your own terms. It stops the foreign model's quirks leaking into and distorting your design.
+**Usage:** "Put an anti-corruption layer around the old ERP API so its forty status codes don't spread through our domain."
+**Related:** domain-driven design (DDD, domain model), bounded context (domain boundary, context map), adapter pattern, strangler fig pattern
+**Plain:** A go-between that translates another system's messy way of describing things into your system's own clean terms.
+**Simple:** An interpreter at a meeting, so you keep speaking your language instead of adopting every odd phrase of the other side.
+
+### C4 model
+**Meaning:** A lightweight approach to software architecture diagrams at four zoom levels: system context, containers (deployable apps and data stores), components inside a container, and code. Each level answers a different audience's questions with simple boxes and arrows.
+**Usage:** "Start with a C4 context diagram for the security review; they don't need the component level."
+**Related:** UML (Unified Modeling Language), sequence diagram, architecture diagram, software architecture
+**Plain:** A way to draw software designs at four zoom levels, from the big picture down to the detailed parts.
+**Simple:** Like a map app: zoom from country to city to street to a single building.
+
+### Hyrum's law
+**Meaning:** The observation that with enough users of an API, every observable behaviour, documented or not, will be depended on by somebody. So even changes within the contract, like ordering or timing, can break consumers.
+**Usage:** "Hyrum's law: we never promised sorted results, but someone's script breaks now that they aren't."
+**Related:** API contract, backward compatibility, breaking change, semantic versioning (semver)
+**Plain:** When enough people use something, someone will rely on every little detail of how it behaves, even details nobody promised.
+**Simple:** A shop moves its bread aisle and regulars complain, though nobody ever promised the bread would stay there.
+
+### open-closed principle (OCP)
+**Meaning:** The SOLID principle that modules should be open for extension but closed for modification: new behaviour is added through new code, such as new implementations of an interface or plugins, instead of editing working, tested code.
+**Usage:** "To respect open-closed, add a new exporter class instead of another branch in that switch statement."
+**Related:** SOLID principles (SRP, OCP, LSP, ISP, DIP), polymorphism, strategy pattern, plugin architecture
+**Plain:** Software should let you add new features by adding new pieces, without rewriting the parts that already work.
+**Simple:** A power strip lets you plug in new devices without rewiring the house.
+
+### robustness principle (Postel's law)
+**Meaning:** The guideline "be conservative in what you send, be liberal in what you accept", from early Internet protocol design. It aids interoperability, but tolerating malformed input can entrench bugs and create security holes, so modern protocols often prefer strictness.
+**Usage:** "Postel's law got us here: every client sends broken headers because the server always accepted them."
+**Related:** Hyrum's law, input validation, protocol, backward compatibility
+**Plain:** A rule of thumb: send things exactly by the book, but be forgiving about what you receive from others.
+**Simple:** Write your letters neatly, but still try to read a friend's messy handwriting.

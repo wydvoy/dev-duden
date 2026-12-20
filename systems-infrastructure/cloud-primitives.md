@@ -499,3 +499,129 @@
 **Related:** virtual machine (VM), IaaS / PaaS / SaaS (cloud service models), autoscaling group, machine image
 **Plain:** A computer you rent over the internet from a cloud company. It is not a physical machine of your own, but a slice of a big one that behaves like a full computer.
 **Simple:** Renting a fully furnished flat by the night instead of buying a house.
+
+### ARN (Amazon Resource Name)
+**Meaning:** A structured string that uniquely identifies a cloud resource, encoding partition, service, region, account and resource path; used in access policies, cross-service references and API calls. Other clouds use similar resource IDs.
+**Usage:** "Paste the bucket's ARN into the policy's Resource field, not just its name."
+**Related:** IAM policy, IAM role, VPC (Virtual Private Cloud)
+**Plain:** A long unique name that points to exactly one thing in a cloud account, like a full postal address. Permission rules use it to say what is allowed.
+**Simple:** A full postal address with country, city, street and flat number, so the letter can only reach one door.
+
+### burstable instance (CPU credits)
+**Meaning:** A cloud VM type with a low baseline CPU share that earns credits while idle and spends them to run above baseline; once credits run out it is throttled or billed extra.
+**Usage:** "The API slowed every afternoon because the burstable instance ran out of CPU credits."
+**Related:** VM instance (cloud instance, EC2 instance), instance type (machine type, VM size), steal time (CPU steal)
+**Plain:** A cheap cloud computer that saves up spare power when quiet and spends it during busy spells. When the savings run out, it slows down.
+**Simple:** A phone plan where unused minutes roll over for busy days, but once they're gone you're slowed down.
+
+### dedicated interconnect (Direct Connect, ExpressRoute)
+**Meaning:** A private physical network link between an on-premises data center and a cloud provider's network, bypassing the public internet for steadier latency, higher bandwidth and often cheaper data transfer.
+**Usage:** "Nightly replication moved to the dedicated interconnect because the VPN kept saturating."
+**Related:** VPC (Virtual Private Cloud), site-to-site VPN, Egress / data transfer cost
+**Plain:** A private cable from a company's own building straight into a cloud provider's network, instead of sending data over the public internet.
+**Simple:** A private driveway from your house to the warehouse instead of using busy public roads.
+
+### elastic IP (static public IP, reserved IP)
+**Meaning:** A public IP address reserved in a cloud account that stays the same across instance restarts and can be remapped to another instance; providers bill for it, including while it sits unattached.
+**Usage:** "Attach the elastic IP to the standby so the partner's firewall allowlist keeps working."
+**Related:** IP address, NAT gateway, VM instance (cloud instance, EC2 instance)
+**Plain:** A fixed internet address you keep in your cloud account and can move from one server to another, so outsiders always reach you at the same address.
+**Simple:** Keeping your phone number when you switch phones: callers still dial the same number.
+
+### FinOps (cloud financial operations)
+**Meaning:** The practice of making cloud spending visible, attributed and optimized through shared ownership between engineering, finance and business, using cost allocation, budgets, forecasts and continuous optimization.
+**Usage:** "The FinOps report shows idle dev clusters are a fifth of our bill."
+**Related:** Cost allocation tags, Cost budget, Reserved instances / savings plans, rightsizing
+**Plain:** Teamwork between engineers and finance to understand and control what a company spends on cloud services, so everyone sees and owns their costs.
+**Simple:** A household sharing one spending tracker so everyone sees who used the heating and electricity.
+
+### instance store (ephemeral disk, local SSD)
+**Meaning:** Disk storage physically attached to a cloud VM's host, very fast but temporary: data is lost when the instance stops, is terminated or its host fails.
+**Usage:** "Use the instance store for scratch files only; anything important goes on a network volume."
+**Related:** Block storage (network disk), VM instance (cloud instance, EC2 instance), ephemeral storage (Kubernetes)
+**Plain:** A very fast disk built into the cloud computer itself, but it is wiped when the computer is stopped. Only temporary files should live there.
+**Simple:** A whiteboard in a rented meeting room: quick to use, but wiped clean when you leave.
+
+### instance type (machine type, VM size)
+**Meaning:** A cloud provider's predefined VM size that fixes the number of vCPUs, memory, network bandwidth and sometimes GPUs or local disk, grouped into families tuned for general, compute, memory or storage workloads.
+**Usage:** "Move the cache to a memory-optimized instance type; it's swapping on general purpose."
+**Related:** VM instance (cloud instance, EC2 instance), vCPU (virtual CPU), rightsizing
+**Plain:** The size option you pick for a rented cloud computer: how many processors, how much memory and what extras it comes with.
+**Simple:** Choosing a T-shirt size, small, medium or large, but for a rented computer.
+
+### landing zone (cloud foundation)
+**Meaning:** A pre-built, multi-account or multi-subscription cloud setup with shared networking, identity, logging and security guardrails, giving every new workload a compliant starting point.
+**Usage:** "New teams get an account vended from the landing zone with logging and guardrails already on."
+**Related:** IAM policy, VPC (Virtual Private Cloud), policy as code (OPA, Sentinel)
+**Plain:** A ready-made, well-organized cloud setup with security rules, logging and networking already in place, so new projects start on a safe base.
+**Simple:** A housing estate with roads, water and power laid before any house is built.
+
+### lift and shift (rehosting)
+**Meaning:** Moving an application to the cloud largely unchanged, typically onto VMs, to exit a data center quickly; it defers redesign, so cloud-native benefits and cost savings are often limited.
+**Usage:** "Phase one is lift and shift onto VMs; we'll containerize after the data center closes."
+**Related:** cloud-native, VM instance (cloud instance, EC2 instance), immutable infrastructure
+**Plain:** Moving existing software to the cloud as it is, without rebuilding it. It is fast, but it misses many of the cloud's advantages.
+**Simple:** Moving house by packing everything exactly as it was, instead of redesigning the rooms for the new place.
+
+### machine image (AMI, VM image)
+**Meaning:** A template containing an operating system disk and configuration from which cloud VMs are launched; baking software into custom images speeds boot time and supports immutable infrastructure.
+**Usage:** "Bake the agent into the machine image so new nodes don't install it at boot."
+**Related:** Launch template / launch configuration, immutable infrastructure, packer
+**Plain:** A saved snapshot of a whole computer setup that the cloud copies to start new machines, each one identical.
+**Simple:** A cookie cutter: every cookie comes out the same shape, quickly.
+
+### managed identity
+**Meaning:** A cloud identity, notably in Azure, attached to a resource such as a VM or function whose credentials the platform issues and rotates itself, letting the resource authenticate to other services without any stored secrets.
+**Usage:** "Give the function a managed identity and grant it read on the vault; delete the connection string."
+**Related:** Service Account / Workload Identity, Instance profile, OIDC federation (workload identity)
+**Plain:** A built-in login that the cloud gives to a program or server, with the cloud handling its passwords, so it can use other services without anyone storing secrets.
+**Simple:** A staff badge that opens the right doors automatically, so nobody needs to carry a ring of keys.
+
+### multi-cloud and hybrid cloud
+**Meaning:** Multi-cloud uses services from more than one public cloud provider; hybrid cloud combines public cloud with on-premises or private infrastructure, connected for shared workloads. Both trade added complexity for flexibility, resilience or regulatory fit.
+**Usage:** "We're hybrid: customer data stays on-prem while the web tier runs in the cloud."
+**Related:** cloud-native, dedicated interconnect (Direct Connect, ExpressRoute), IaaS / PaaS / SaaS (cloud service models)
+**Plain:** Multi-cloud means using several cloud companies at once; hybrid cloud means mixing rented cloud with computers you own. Both add choice but also complexity.
+**Simple:** Shopping at two supermarkets, or mixing groceries from the shop with vegetables from your own garden.
+
+### rightsizing
+**Meaning:** Adjusting the size or type of cloud resources to match their measured utilization, typically shrinking oversized instances, to cut cost without hurting performance.
+**Usage:** "Rightsizing the database replicas from 16 to 8 vCPUs saved a third with no latency change."
+**Related:** instance type (machine type, VM size), FinOps (cloud financial operations), Autoscaling
+**Plain:** Picking the right size of rented computer for the work it really does, usually smaller, to stop paying for power that sits unused.
+**Simple:** Swapping a half-empty delivery truck for a van that the parcels actually fill.
+
+### shared responsibility model
+**Meaning:** The division of security and operational duties between a cloud provider and its customer: the provider secures the underlying infrastructure, while the customer secures its data, identities, configuration and, depending on the service model, OS and applications.
+**Usage:** "Under the shared responsibility model, patching the VM's OS is on us, not the provider."
+**Related:** IaaS / PaaS / SaaS (cloud service models), IAM policy, Security group (SG)
+**Plain:** The rule of who protects what in the cloud. The provider looks after the buildings and machines; the customer looks after their own data, settings and logins.
+**Simple:** Renting a flat: the landlord fixes the roof, but locking your door is up to you.
+
+### target group (backend pool)
+**Meaning:** The set of instances, containers or IP addresses a load balancer forwards traffic to, along with the port, protocol and health check that decide which members receive requests.
+**Usage:** "The new pods aren't in the target group yet, so they're getting no traffic."
+**Related:** Health Check, Autoscaling group (ASG), Reverse Proxy
+**Plain:** The list of servers a traffic splitter sends visitors to. Servers that fail a regular check are skipped until they recover.
+**Simple:** The list of open checkout lanes a supermarket greeter sends shoppers to, skipping any lane that's closed.
+
+### vCPU (virtual CPU)
+**Meaning:** A virtual processor presented to a VM or container, usually backed by one hardware thread of a physical core, so two vCPUs often equal one physical core with hyperthreading.
+**Usage:** "Four vCPUs is really two physical cores here, so don't expect four times the throughput."
+**Related:** instance type (machine type, VM size), CPU time (user time, system time), steal time (CPU steal)
+**Plain:** A share of a real processor that a cloud computer sees as its own processor. Often two of them share one real processor core.
+**Simple:** Two cashiers sharing one till: each looks like a full checkout, but they share the same machine.
+
+### VPN gateway (cloud VPN gateway)
+**Meaning:** A managed cloud endpoint that terminates encrypted IPsec tunnels, connecting a virtual network to an on-premises network or another cloud over the internet.
+**Usage:** "Bring up a second tunnel on the VPN gateway so one ISP outage doesn't cut the office off."
+**Related:** site-to-site VPN, VPC (Virtual Private Cloud), dedicated interconnect (Direct Connect, ExpressRoute)
+**Plain:** A service in the cloud that creates a secure, private tunnel over the internet between a company's cloud network and its office network.
+**Simple:** A secure doorway between two buildings that sends visitors through a locked, covered walkway across a busy street.
+
+### well-architected framework
+**Meaning:** A cloud provider's set of design principles and review questions, grouped into pillars such as reliability, security, cost, performance, operational excellence and sustainability, used to assess and improve workloads.
+**Usage:** "The well-architected review flagged single-AZ databases as our biggest reliability risk."
+**Related:** availability zone (AZ, region), FinOps (cloud financial operations), shared responsibility model
+**Plain:** A checklist of good practices from cloud providers covering safety, reliability, cost and speed. Teams use it to review whether their setup is built well.
+**Simple:** A building inspector's checklist for fire safety, plumbing and wiring before you move in.

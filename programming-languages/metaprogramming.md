@@ -293,3 +293,73 @@
 **Meaning:** Emerging trends and research directions in macro systems; safer, more expressive, or more modular macro designs.
 **Usage:** "Future macro systems may offer better error messages, modular expansion, or gradual hygiene."
 **Related:** macro, research, safer, more expressive
+
+### annotation (C# attribute)
+**Meaning:** Structured metadata attached to declarations such as classes, methods or fields, written like @Override in Java or [Serializable] in C#. Compilers, frameworks and tools read it at build time or via reflection to change behavior.
+**Usage:** "Mark the endpoint with @Transactional and the framework wraps it in a transaction."
+**Related:** decorator (decorator), reflection (reflection), source generator (annotation processor), custom attribute (property metadata)
+**Plain:** A label attached to a piece of code that tells tools or frameworks to treat it in a special way.
+**Simple:** A 'fragile' sticker on a parcel: it doesn't change the contents, but tells handlers how to treat it.
+
+### constexpr (consteval)
+**Meaning:** A C++ specifier marking variables and functions that can be evaluated at compile time when given constant inputs, so results are baked into the program. consteval forces compile-time evaluation; Rust and Zig have similar const fn and comptime.
+**Usage:** "Make the lookup table constexpr so it's computed by the compiler instead of at startup."
+**Related:** compile-time evaluation (compile-time), template metaprogramming (TMP), constant folding, const generics
+**Plain:** A C++ marker that lets certain calculations be done once while building the program, instead of every time it runs.
+**Simple:** Pre-printing a times table on a card instead of calculating 7×8 each time someone asks.
+
+### eval function (runtime code evaluation)
+**Meaning:** A function in many dynamic languages that parses and executes a string as source code at runtime. It is powerful but slow and dangerous with untrusted input, since it can run arbitrary code.
+**Usage:** "Never call eval on the request body; that's remote code execution waiting to happen."
+**Related:** code injection, dynamic typing (dynamic type system), REPL, metaprogramming
+**Plain:** A feature that takes text and runs it as program instructions on the spot, which is risky if the text comes from strangers.
+**Simple:** Letting anyone write a note that your assistant will follow without question, even 'hand over the keys'.
+
+### introspection (type introspection)
+**Meaning:** The ability of a program to examine the type, attributes and methods of objects at runtime, such as type() and dir() in Python or instanceof in Java. Reflection extends it with the ability to modify or invoke what is found.
+**Usage:** "The serializer uses introspection to list the dataclass fields."
+**Related:** reflection (reflection), dynamic typing (dynamic type system), duck typing, metaprogramming
+**Plain:** A program's ability to look at its own objects while running and see what kind they are and what they contain.
+**Simple:** Reading the label on a jar to see what's inside before deciding how to use it.
+
+### metaclass
+**Meaning:** A class whose instances are themselves classes, controlling how classes are created and behave. In Python, type is the default metaclass, and custom metaclasses can register, validate or modify classes when they are defined.
+**Usage:** "The ORM's metaclass turns the field declarations into column mappings when the model class is defined."
+**Related:** class, metaprogramming, reflection (reflection), decorator (decorator)
+**Plain:** A blueprint for making blueprints: it decides how new kinds of objects are themselves set up.
+**Simple:** A cookie-cutter factory that decides how every cookie cutter it makes will be shaped.
+
+### SFINAE (substitution failure is not an error)
+**Meaning:** A C++ template rule: if substituting template arguments into a function template's signature fails, that overload is silently removed from consideration instead of causing a compile error. It enables compile-time feature detection, now largely replaced by C++20 concepts.
+**Usage:** "Use enable_if with SFINAE so this overload only exists for integral types."
+**Related:** C++ concepts, template metaprogramming (TMP), type traits, function overloading
+**Plain:** A C++ rule that quietly ignores a version of a function that doesn't fit the given types, instead of stopping with an error.
+**Simple:** A job posting that auto-skips applicants missing a licence instead of shutting down the whole hiring process.
+
+### source generator (annotation processor)
+**Meaning:** A compiler plugin that inspects source code during compilation and generates additional source files, for example serializers, mappers or dependency wiring. Examples include C# source generators, Java annotation processors and Kotlin KSP.
+**Usage:** "A source generator writes the JSON serializer at build time, so there's no reflection at runtime."
+**Related:** code generation, annotation (C# attribute), KSP / KAPT (Annotation Processing)
+**Plain:** A build tool add-on that automatically writes extra program code during the build, based on code you already wrote.
+**Simple:** A form letter template that fills in each customer's name and address while printing, so nobody types them.
+
+### template metaprogramming (TMP)
+**Meaning:** Using the C++ template system to perform computation at compile time, with templates as functions over types and values and specialization as branching. It powers type traits and expression templates but can be hard to read and slow to compile.
+**Usage:** "The unit checking is template metaprogramming, so mixing meters and seconds fails to compile."
+**Related:** type traits, SFINAE (substitution failure is not an error), constexpr (consteval), variadic template (parameter pack)
+**Plain:** Using C++'s template feature to make the compiler itself do calculations and checks before the program ever runs.
+**Simple:** Having the print shop check every form's math while printing, so no wrong total ever leaves the shop.
+
+### type traits
+**Meaning:** Compile-time templates in C++ that answer questions about types, such as std::is_integral or std::is_trivially_copyable, or transform them, such as std::remove_const. Generic code uses them to choose implementations or reject unsuitable types.
+**Usage:** "Check is_trivially_copyable in a static_assert before memcpy'ing the struct."
+**Related:** template metaprogramming (TMP), SFINAE (substitution failure is not an error), C++ concepts, static_assert
+**Plain:** Built-in C++ checks that let code ask questions about a kind of data, like 'is this a whole number?', before the program runs.
+**Simple:** Checking a package's label for 'liquid' or 'fragile' before choosing how to ship it.
+
+### variadic template (parameter pack)
+**Meaning:** A C++ template that accepts any number of type or value arguments, captured as a parameter pack and expanded with ... or fold expressions. It enables type-safe functions like std::make_tuple and printf-style formatting.
+**Usage:** "Make log() a variadic template so it takes any number of arguments with full type checking."
+**Related:** variadic function, template metaprogramming (TMP), fold expression, tuple
+**Plain:** A C++ way to write one function or type that can accept any number of inputs, each with its own type checked.
+**Simple:** A shopping bag that fits however many items you buy, while still checking each item at the till.

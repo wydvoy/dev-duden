@@ -589,3 +589,10 @@ Terms for measuring, hunting and fixing cost. Every claim here should be backed 
 **Related:** hot path, technical debt, premature optimization, profiling
 **Plain:** Code reshaped for speed becomes so rigid that the next change, or a better approach, is hard to make. Speed tuning should come after the design, not replace it.
 **Simple:** You glue furniture together to stop it wobbling. Now moving to a new house means breaking it apart.
+
+### premature optimization
+**Meaning:** Optimizing code for speed or memory before measuring that it matters, often making it more complex and harder to change for little real gain. Famously called "the root of all evil"; profile first, then optimize hot paths.
+**Usage:** "Hand-rolling a hash map here is premature optimization; this runs once at startup."
+**Related:** profiling, hot path, YAGNI (you aren't gonna need it), benchmark
+**Plain:** Spending effort making something faster before checking whether it is actually slow, often making it more complicated for no benefit.
+**Simple:** Tuning your bike's gears for a race before checking whether you're even entered in one.

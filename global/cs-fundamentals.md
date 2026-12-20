@@ -127,3 +127,143 @@ Basic computer science and computing terms used across every field.
 **Related:** Unicode (code point), character encoding, ASCII
 **Plain:** The most common way to store text from any language as computer bytes. Simple English letters take little space, other characters take a bit more.
 **Simple:** Like postage: a light letter needs one stamp, a heavier parcel needs two or three.
+
+### archive file (zip, tarball)
+**Meaning:** A single file that bundles many files and directories with their metadata, often compressed. Zip compresses each entry and allows random access; a tarball is a tar archive usually compressed as a whole, such as .tar.gz.
+**Usage:** "Attach the logs as a tarball so the folder structure and permissions survive."
+**Related:** Archive bomb (zip bomb), archive extraction safety (Zip Slip), binary file vs text file
+**Plain:** One file that packs many files and folders together, usually squeezed to take less space, so they are easy to send or store.
+**Simple:** Like a suitcase: pack lots of clothes into one bag to carry, then unpack them at the other end.
+
+### binary file vs text file
+**Meaning:** A text file contains bytes meant to be read as characters in some encoding, organized in lines; a binary file holds arbitrary bytes, such as images or compiled code, that only make sense to a specific program. Tools like diff and Git treat them differently.
+**Usage:** "Git marks the database dump as binary, so you won't get a useful diff of it."
+**Related:** character encoding, line endings (CRLF vs LF), diff (unified diff)
+**Plain:** A text file holds readable letters and lines you can open in any editor. A binary file holds data, like photos or programs, that only special software can make sense of.
+**Simple:** A handwritten letter anyone can read versus a music CD, which only makes sense once a player decodes it.
+
+### command-line flag (option, argument)
+**Meaning:** A named parameter passed to a command-line program to change its behavior, such as -v or --output=file. Short flags use one dash and a letter; long flags use two dashes and a word; positional arguments are passed without a name.
+**Usage:** "Run it with --dry-run first so it prints what it would delete without deleting anything."
+**Related:** command-line interface (CLI), shell (command interpreter, Bash), environment variable (env var)
+**Plain:** An extra word you type after a command to change what it does, often starting with one or two dashes.
+**Simple:** Ordering coffee and adding "extra hot, no sugar": same drink, adjusted to how you want it.
+
+### config file (configuration file)
+**Meaning:** A file holding settings, such as ports, paths and feature switches, that a program reads at startup to change its behavior without changing code. Common formats are YAML, TOML, JSON, INI and .env files.
+**Usage:** "Move the timeout into the config file so ops can tune it without a release."
+**Related:** YAML (YAML Ain't Markup Language), TOML (Tom's Obvious Minimal Language), environment variable (env var), dotfiles
+**Plain:** A file of settings a program reads when it starts, so people can change how it behaves without rewriting it.
+**Simple:** Like a thermostat: you change the temperature on the dial, not by rewiring the heater.
+
+### CSV (comma-separated values)
+**Meaning:** A plain-text tabular format where each line is a row and fields are separated by commas, with quoting for fields that contain commas or line breaks. It is widely used for spreadsheet exports, but dialects vary in delimiter, quoting and encoding.
+**Usage:** "The import broke because the CSV used semicolons and the parser expected commas."
+**Related:** JSON (JavaScript Object Notation), binary file vs text file, character encoding
+**Plain:** A simple file format for tables, where each line is a row and commas separate the columns. Spreadsheets can open and save it.
+**Simple:** A shopping list written as "apples,3,red" on each line, one item per line, columns split by commas.
+
+### file path (absolute vs relative path)
+**Meaning:** The textual location of a file or directory in a filesystem. An absolute path starts from the root, such as /etc/hosts or C:\Windows; a relative path is resolved from the current working directory, which is why scripts break when run from another folder.
+**Usage:** "Use a path relative to the script's own directory, not the shell's working directory."
+**Related:** glob pattern (wildcard pattern), PATH environment variable, shell (command interpreter, Bash)
+**Plain:** The address of a file on a computer. A full address starts from the top folder; a short one starts from wherever you currently are.
+**Simple:** A full postal address versus "two doors down from here": the second only works if you know where you're standing.
+
+### glob pattern (wildcard pattern)
+**Meaning:** A simple pattern syntax for matching file paths, where * matches any run of characters, ? one character, [abc] a set, and ** in many tools any number of directories. Shells expand globs before running a command; ignore files and build tools use them too.
+**Usage:** "The glob src/**/*.test.ts picks up every test file in every subfolder."
+**Related:** wildcard, regular expression (regex), .gitignore (ignore file), shell (command interpreter, Bash)
+**Plain:** A short pattern with stand-in symbols, like a star meaning "anything", used to pick many files by name at once.
+**Simple:** Asking for "all files ending in .jpg" instead of naming every photo one by one.
+
+### line endings (CRLF vs LF)
+**Meaning:** The characters that mark the end of a line in a text file: Unix-like systems use LF (\n), Windows traditionally uses CRLF (\r\n). Mismatches cause noisy diffs and broken shell scripts, so teams normalize them with .gitattributes or editor settings.
+**Usage:** "The script fails with 'bad interpreter' because it was saved with CRLF line endings on Windows."
+**Related:** binary file vs text file, character encoding, diff (unified diff)
+**Plain:** Invisible characters that mark where each line of text ends. Windows and other systems use different ones, which can confuse programs moving files between them.
+**Simple:** Like two countries using different paper sizes: the letter is the same, but it doesn't fit neatly in the other's folders.
+
+### Turing complete (Turing completeness)
+**Meaning:** The property of a language or system that can compute anything a Turing machine can, given unlimited memory and time. General-purpose languages are Turing complete; some surprising things are too, such as spreadsheet formulas, CSS with HTML, and some games' mechanics.
+**Usage:** "Once the config language got loops and conditionals it became Turing complete, and now configs can hang."
+**Related:** algorithm, regular expression (regex), recursion (recursive function)
+**Plain:** A label for any system that, in principle, can carry out any calculation a computer can, given enough time and memory.
+**Simple:** A set of building blocks so flexible that, with enough pieces, you could build any machine you can imagine.
+
+### Unix philosophy
+**Meaning:** A design approach from early Unix: write small programs that do one thing well, make them work together, and use text streams as the universal interface. It explains why command-line tools are combined with pipes rather than built as monoliths.
+**Usage:** "Following the Unix philosophy, the tool just prints JSON; filtering is left to jq."
+**Related:** pipe (shell pipeline), standard streams (stdin, stdout, stderr), command-line interface (CLI), cohesion (high cohesion, low cohesion)
+**Plain:** An approach to building software where each program does one job well and can easily be connected to others to do bigger tasks.
+**Simple:** A kitchen with a good knife, a good pan and a good whisk, rather than one gadget that does everything badly.
+
+### XML (Extensible Markup Language)
+**Meaning:** A markup format that represents structured data as nested, tagged elements with attributes, optionally validated against a schema such as XSD. It remains common in enterprise integration, document formats, SOAP and configuration, though JSON has replaced it in most web APIs.
+**Usage:** "The partner's API still returns XML, so we validate it against their XSD before parsing."
+**Related:** JSON (JavaScript Object Notation), HTML (HyperText Markup Language), XML bomb / entity expansion (server)
+**Plain:** A text format that labels pieces of data with tags in angle brackets, nested inside each other, so programs can exchange structured information.
+**Simple:** Like putting labelled envelopes inside labelled folders inside a labelled box, so anyone can find each piece.
+
+### YAML (YAML Ain't Markup Language)
+**Meaning:** A human-friendly data serialization format that uses indentation for nesting, dashes for lists and key: value pairs for maps. It is a superset of JSON and widely used for configuration, such as CI pipelines and Kubernetes manifests, but indentation and implicit typing cause surprising bugs.
+**Usage:** "The pipeline broke because one line in the YAML was indented with a tab."
+**Related:** JSON (JavaScript Object Notation), TOML (Tom's Obvious Minimal Language), config file (configuration file), Kubernetes manifest (YAML manifest)
+**Plain:** A tidy text format for settings and data, where indentation shows what belongs inside what. Many tools use it for configuration.
+**Simple:** Like an outline in a notebook: sub-points are indented under their main point to show they belong together.
+
+### byte order mark (BOM, Unicode signature)
+**Meaning:** A special code point, U+FEFF, placed at the start of a text file to signal UTF-16 or UTF-32 byte order or that the file is UTF-8. It is optional in UTF-8 and often breaks scripts, CSV parsers and shebang lines that do not expect it.
+**Usage:** "The first header column reads as garbage because the CSV starts with a UTF-8 BOM."
+**Related:** endianness (byte order), UTF-8 and UTF-16 (Unicode encodings), character encoding
+**Plain:** A few hidden bytes at the very start of a text file that announce how the text is encoded. Some programs expect it, others trip over it.
+**Simple:** Like a small "this side up" sticker on a box: helpful to some movers, confusing clutter to others.
+
+### De Morgan's laws
+**Meaning:** Rules of Boolean logic stating that NOT (A AND B) equals (NOT A) OR (NOT B), and NOT (A OR B) equals (NOT A) AND (NOT B). Developers use them to simplify or invert conditions correctly.
+**Usage:** "Apply De Morgan's laws: !(a && b) becomes !a || !b, which reads better in the guard clause."
+**Related:** Boolean logic (AND, OR, NOT, XOR), boolean (bool), bit manipulation (bitwise operations, bitmask)
+**Plain:** Two simple rules for flipping a "both" or "either" condition into its opposite correctly.
+**Simple:** "Not both tea and coffee" means "no tea or no coffee"; "neither tea nor coffee" means "no tea and no coffee".
+
+### dotfiles
+**Meaning:** Configuration files and directories whose names start with a dot, such as .bashrc, .gitconfig or .vimrc, which Unix-like systems hide by default. Developers often keep their dotfiles in a Git repository to set up new machines quickly.
+**Usage:** "Clone my dotfiles repo and run the install script to get the same shell setup."
+**Related:** config file (configuration file), shell (command interpreter, Bash), .gitignore (ignore file)
+**Plain:** Hidden settings files whose names begin with a dot, holding personal preferences for tools on a computer.
+**Simple:** Like your saved seat and mirror settings in a car, which you can copy to a new car.
+
+### kibibyte vs kilobyte (KiB, MiB, GiB)
+**Meaning:** Two families of size units: SI prefixes like kilobyte (kB) mean powers of 1000, while binary prefixes like kibibyte (KiB) mean powers of 1024. Mixing them explains why a "500 GB" disk shows about 465 GiB.
+**Usage:** "The limit is 64 MiB, not 64 MB; that's an extra 3 MB you'd otherwise lose."
+**Related:** bit and byte, binary and hexadecimal (number bases)
+**Plain:** Two ways of counting computer storage: one counts in thousands, the other in groups of 1,024. That is why storage sizes often look smaller than advertised.
+**Simple:** Like a "dozen" that sometimes means twelve and sometimes thirteen: both are used, so totals don't match.
+
+### man page (manual page)
+**Meaning:** The built-in reference documentation for commands, system calls and library functions on Unix-like systems, opened with the man command. It is organized into numbered sections, such as 1 for commands and 2 for system calls.
+**Usage:** "Check the man page; the flag you want is documented under OPTIONS."
+**Related:** command-line interface (CLI), command-line flag (option, argument), shell (command interpreter, Bash)
+**Plain:** The instruction manual built into Unix-like systems, which you can read for any command by typing "man" followed by its name.
+**Simple:** Like the user guide in a glovebox: it's right there in the car whenever you need it.
+
+### mojibake (encoding mismatch)
+**Meaning:** Garbled text produced when bytes in one character encoding are decoded with another, such as UTF-8 read as Latin-1 turning é into Ã©. It signals that somewhere a system assumed the wrong encoding.
+**Usage:** "Names show up as mojibake in the export, so something is decoding the UTF-8 as Windows-1252."
+**Related:** character encoding, UTF-8 and UTF-16 (Unicode encodings), byte order mark (BOM, Unicode signature)
+**Plain:** Scrambled, strange-looking characters that appear when a program reads text using the wrong decoding rules.
+**Simple:** Like reading a message with the wrong codebook: the letters are there, but the words come out as nonsense.
+
+### Moore's law
+**Meaning:** The observation that the number of transistors on a chip doubles roughly every two years, which drove decades of cheaper and faster computing. Its slowdown pushed the industry toward multicore CPUs, specialized accelerators and parallel software.
+**Usage:** "We can't wait for Moore's law to make this fast anymore; we need to parallelize it."
+**Related:** concurrency vs. parallelism, SoC (system on chip), FPGA (field-programmable gate array)
+**Plain:** An old prediction, which held for decades, that computer chips would pack twice as many tiny parts about every two years, making computers steadily faster and cheaper.
+**Simple:** Like a city that could fit twice as many homes on the same land every two years.
+
+### TOML (Tom's Obvious Minimal Language)
+**Meaning:** A minimal configuration format with INI-like sections, key = value pairs and explicit types such as strings, integers, dates and arrays. It is used by Rust's Cargo.toml and Python's pyproject.toml because it is unambiguous and easy to read.
+**Usage:** "Add the dependency to the [dependencies] table in Cargo.toml."
+**Related:** YAML (YAML Ain't Markup Language), config file (configuration file), JSON (JavaScript Object Notation)
+**Plain:** A simple, readable text format for settings, with headings in square brackets and lines like "name = value".
+**Simple:** Like a well-labelled form with sections and boxes, where each box holds one clear answer.

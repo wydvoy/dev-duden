@@ -762,3 +762,108 @@
 **Related:** chroma subsampling, 4:2:0 (chroma subsampling format), pixel format (pix_fmt), codec
 **Plain:** A way of storing colour that keeps brightness separate from colour. Video uses it because people notice brightness detail much more than colour detail.
 **Simple:** A black-and-white photo with a soft colour wash on top still looks right to us.
+
+### bits per pixel (bitrate vs resolution vs frame rate)
+**Meaning:** A rule-of-thumb metric that divides bitrate by pixels per second (width × height × frame rate) to judge whether a bitrate is enough for a resolution and frame rate. Too few bits per pixel causes visible compression artifacts.
+**Usage:** "At 3 Mbps, 1080p60 gives too few bits per pixel; drop to 720p and it'll look cleaner."
+**Related:** bitrate ladder, resolution, frame rate
+**Plain:** A quick way to check whether a video's data budget is big enough for its size and smoothness. Spreading too little data over too many pixels looks blocky.
+**Simple:** Like spreading the same amount of butter over more slices of bread: at some point each slice gets too thin.
+
+### Dolby Atmos (object-based audio delivery)
+**Meaning:** An immersive audio format that adds height and positioned sound objects to channel beds, rendered to the listener's speakers or headphones. Streaming services deliver it mainly in Dolby Digital Plus with Joint Object Coding, and discs in TrueHD.
+**Usage:** "Atmos only plays when the device signals E-AC-3 JOC support; otherwise we serve the 5.1 rendition."
+**Related:** Dolby Atmos for games (height channels), Dolby Digital (AC-3) and Dolby Digital Plus (E-AC-3), surround / immersive mixing (5.1, Atmos concepts generically)
+**Plain:** A surround sound format where sounds can be placed anywhere, including above you, and adjusted to whatever speakers you have.
+**Simple:** Like rain in a film that seems to fall from the ceiling, not just from speakers left and right.
+
+### Dolby Digital (AC-3) and Dolby Digital Plus (E-AC-3)
+**Meaning:** Surround audio codecs widely used in broadcast, discs and streaming: AC-3 supports up to 5.1 channels, while E-AC-3 is more efficient, supports more channels and can carry Dolby Atmos metadata.
+**Usage:** "Add an E-AC-3 5.1 rendition to the HLS ladder for living-room devices and keep AAC stereo for phones."
+**Related:** AAC (Advanced Audio Coding), Dolby Atmos (object-based audio delivery), downmixing (surround fold-down to stereo)
+**Plain:** Common formats for squeezing surround sound into a small file or stream for TV, discs and streaming apps.
+**Simple:** Like vacuum-packing a set of six speakers' worth of sound so it fits through a small pipe.
+
+### downmixing (surround fold-down to stereo)
+**Meaning:** Combining multi-channel audio such as 5.1 into fewer channels, usually stereo, using defined mixing coefficients so dialogue and effects stay balanced. Players or encoders do it when the device cannot play all channels.
+**Usage:** "Dialogue is too quiet on phones because the downmix buries the centre channel."
+**Related:** Dolby Digital (AC-3) and Dolby Digital Plus (E-AC-3), audio channels, loudness normalization
+**Plain:** Turning surround sound with many speakers into two-speaker sound, so it still sounds right on headphones or a TV.
+**Simple:** Like summarising a six-person conversation for someone who can only listen with two ears, keeping every voice audible.
+
+### IDR frame (instantaneous decoder refresh)
+**Meaning:** A special keyframe in H.264 and HEVC that clears the decoder's reference list, so no later frame refers to anything before it. Streaming segments usually start with one so players can join or seek cleanly there.
+**Usage:** "Segments must begin with an IDR, or players joining mid-stream show green garbage until the next one."
+**Related:** keyframe interval (GOP length, IDR interval), closed GOP, GOP (group of pictures)
+**Plain:** A full picture in a video stream that lets a player start fresh from that point, without needing anything that came before.
+**Simple:** Like a chapter that recaps the whole story so far, so you can start reading right there.
+
+### long GOP vs all-intra
+**Meaning:** Two video coding approaches: long GOP codecs predict most frames from neighbouring ones for high compression, while all-intra codecs compress every frame on its own, using more bits but making editing and frame-accurate cuts easy.
+**Usage:** "Shoot in all-intra for the edit, then deliver in long GOP for streaming."
+**Related:** GOP (group of pictures), intra-only codec, IDR frame (instantaneous decoder refresh), mezzanine file
+**Plain:** Two ways of compressing video: store mostly changes between frames to save space, or store every frame fully so editing is easy.
+**Simple:** Like writing a diary that says 'same as yesterday, except...' versus writing each day out in full.
+
+### NAL unit (network abstraction layer unit)
+**Meaning:** The basic packet of an H.264, HEVC or VVC bitstream, consisting of a short header that gives its type, followed by a payload such as a coded slice or parameter set. Packaging and streaming tools operate on NAL units.
+**Usage:** "The depacketizer drops NAL units with the wrong type, so the SPS never reaches the decoder."
+**Related:** SPS / PPS / VPS (parameter sets), Annex B vs AVCC (length-prefixed) bitstream format, OBU (open bitstream unit, AV1)
+**Plain:** The small labelled chunks that a compressed video stream is cut into. Each label says what the chunk holds, like picture data or settings.
+**Simple:** Like parcels in a delivery van, each with a label saying whether it holds furniture, screws or instructions.
+
+### hardware video decode APIs (NVDEC, VA-API, MediaCodec)
+**Meaning:** Platform interfaces that let software hand compressed video to dedicated GPU or system-on-chip decoder hardware: NVDEC on NVIDIA GPUs, VA-API mainly on Linux, and MediaCodec on Android. They cut CPU use and power for playback and transcoding.
+**Usage:** "Decode with VA-API and keep the frames on the GPU, or the CPU copy eats the whole budget."
+**Related:** hardware acceleration, planar and semi-planar pixel formats (NV12, I420, P010), codec
+**Plain:** Ways for programs to let the graphics chip do the heavy work of unpacking video, so the main processor stays free and battery lasts.
+**Simple:** Like sending your laundry to a dedicated machine instead of washing it by hand in the sink.
+
+### SPS / PPS / VPS (parameter sets)
+**Meaning:** Header structures in H.264 and HEVC bitstreams that carry decoder configuration such as profile, resolution and coding tools: the sequence, picture and (in HEVC) video parameter sets. A decoder needs them before it can decode any frame.
+**Usage:** "Repeat the SPS and PPS before every IDR so late joiners can start decoding."
+**Related:** NAL unit (network abstraction layer unit), IDR frame (instantaneous decoder refresh), codec
+**Plain:** Settings packed into a video stream that tell the player how the video was made, like its size. Without them the player can't show any picture.
+**Simple:** Like the instructions page in a flat-pack box: without it, the parts make no sense.
+
+### zero-latency encoding (low-latency tuning, no B-frames)
+**Meaning:** Encoder settings that remove lookahead, frame reordering and B-frames, and limit buffering so each frame is output as soon as it is encoded. It trades some compression efficiency for minimal delay in calls, game streaming and remote desktop.
+**Usage:** "Use the zero-latency tune with no B-frames; reordering alone adds two frames of delay."
+**Related:** B-frame, lookahead (encoder), glass-to-glass latency
+**Plain:** Encoder settings that send each video frame out immediately instead of waiting to compress better, so live video has almost no delay.
+**Simple:** Like a translator speaking each sentence right away instead of waiting for the whole paragraph to polish it.
+
+### Annex B vs AVCC (length-prefixed) bitstream format
+**Meaning:** Two ways to frame H.264 and HEVC NAL units: Annex B separates them with start codes and puts parameter sets in-band, used in transport streams; AVCC prefixes each with its length and stores parameter sets in the container header, used in MP4.
+**Usage:** "The decoder expects Annex B, so convert the MP4 samples by swapping length prefixes for start codes."
+**Related:** NAL unit (network abstraction layer unit), SPS / PPS / VPS (parameter sets), MPEG-TS (transport stream)
+**Plain:** Two ways of marking where each chunk of compressed video begins: a special marker pattern, or a number saying how long the chunk is.
+**Simple:** Like separating songs on a tape with a beep, versus writing each song's length on the label.
+
+### LCEVC (Low Complexity Enhancement Video Coding, MPEG-5 Part 2)
+**Meaning:** An MPEG standard that adds a lightweight enhancement layer on top of a lower-resolution base stream from any codec, such as H.264 or HEVC, improving quality or saving bitrate with little extra decoding cost.
+**Usage:** "Encode the base layer in H.264 at 540p and let LCEVC lift it to 1080p on capable players."
+**Related:** scalable video coding (SVC), codec, Dolby Vision FEL/BL (full enhancement layer / base layer)
+**Plain:** A video add-on that sends a smaller basic picture plus a light layer of extra detail, so viewers get sharper video using less data.
+**Simple:** Like sending a small photo plus a page of touch-up notes that a printer uses to make a sharp poster.
+
+### MV-HEVC (Multiview HEVC, spatial video)
+**Meaning:** An extension of HEVC that encodes two or more views, such as left and right eye images, in one stream, predicting one view from the other to save bits. It is used for stereoscopic 3D and spatial video recordings.
+**Usage:** "The headset expects MV-HEVC, so side-by-side stereo files need re-encoding first."
+**Related:** HEVC (H.265), stereoscopic 3D, NAL unit (network abstraction layer unit)
+**Plain:** A video format that stores two slightly different pictures, one for each eye, efficiently in a single file, for 3D viewing.
+**Simple:** Like a stereo photo viewer card, but stored cleverly so the two nearly identical pictures take little extra space.
+
+### OBU (Open Bitstream Unit, AV1)
+**Meaning:** The basic packet of an AV1 bitstream, with a header giving its type, such as sequence header, frame header, tile group or metadata, followed by its payload. It plays the role NAL units play in H.264 and HEVC.
+**Usage:** "The packager has to keep the sequence header OBU in the av1C box, or browsers won't decode it."
+**Related:** AV1, NAL unit (network abstraction layer unit), codec
+**Plain:** The small labelled chunks an AV1 video stream is made of. Each label says what kind of information the chunk carries.
+**Simple:** Like labelled boxes on a moving truck: 'kitchen', 'bedroom', 'instructions', so the unpacker knows what each is.
+
+### HE-AAC and xHE-AAC (High-Efficiency AAC)
+**Meaning:** AAC profiles for low bitrates: HE-AAC adds spectral band replication (and v2 parametric stereo) to sound good at around 32 to 64 kbps, while xHE-AAC uses USAC coding with built-in loudness control and seamless bitrate switching down to very low rates.
+**Usage:** "Use xHE-AAC on the radio app; it stays listenable at 16 kbps on bad mobile links."
+**Related:** AAC (Advanced Audio Coding), loudness normalization, adaptive bitrate streaming (ABR)
+**Plain:** Versions of a common audio format designed to keep music and speech sounding good even with very little data.
+**Simple:** Like a skilled sketch artist who captures a face with just a few lines when paper is scarce.

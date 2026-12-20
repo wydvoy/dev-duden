@@ -720,3 +720,129 @@
 **Related:** NumPy, Python, sparse matrix, ODE solver
 **Plain:** A free Python toolbox with ready-made math methods for science and engineering, like solving equations or fitting curves.
 **Simple:** Like a scientific calculator full of advanced buttons, built into Python.
+
+### broadcasting (array broadcasting)
+**Meaning:** Rules in array libraries like NumPy that let elementwise operations combine arrays of different shapes by virtually stretching size-1 or missing dimensions, without copying data.
+**Usage:** "Subtract the column means by broadcasting a (1, n) array against the (m, n) matrix."
+**Related:** NumPy (ndarray), array programming (whole-array operations), vectorisation (vectorization), einsum (Einstein summation)
+**Plain:** A shortcut where a small set of numbers is automatically reused across a bigger table, so you do not have to copy it yourself.
+**Simple:** Adding a 10% tip to every bill on a table by stating the rule once, not writing it under each bill.
+
+### determinant (matrix determinant)
+**Meaning:** A scalar computed from a square matrix that gives the factor by which it scales volume; it is zero exactly when the matrix is singular. In practice it is computed from an LU factorization, not by cofactor expansion.
+**Usage:** "Don't test for singularity with the determinant; check the condition number instead."
+**Related:** LU factorisation (LU decomposition), singular matrix, condition number, eigenvalue problem (eigenproblem)
+**Plain:** One number calculated from a square grid of numbers that shows how much it stretches space. If it is zero, the grid cannot be undone.
+**Simple:** Like checking whether a photo filter squashes the picture flat; if it does, you can never get the original back.
+
+### Eigen (C++ linear algebra library)
+**Meaning:** A header-only C++ template library for vectors, matrices and linear algebra, using expression templates to fuse operations and SIMD for speed; it provides dense and sparse decompositions and solvers.
+**Usage:** "Just use Eigen's LDLT for the small dense systems instead of linking LAPACK."
+**Related:** BLAS (Basic Linear Algebra Subprograms), LAPACK (Linear Algebra PACKage), expression templates, SIMD (single instruction multiple data)
+**Plain:** A free add-on for C++ programmers that does fast math on grids of numbers, and works just by adding its files to a project, with nothing separate to build.
+**Simple:** Like a ready-made toolbox that clips onto your workbench, so you don't have to build your own wrenches.
+
+### identity matrix
+**Meaning:** A square matrix with ones on the main diagonal and zeros elsewhere, the multiplicative identity: multiplying any compatible matrix by it leaves the matrix unchanged.
+**Usage:** "Initialize the transform to the identity matrix so an empty pipeline does nothing."
+**Related:** transpose (matrix transpose), inverse matrix, diagonal matrix, linear algebra
+**Plain:** A grid of numbers with ones running diagonally and zeros elsewhere. Multiplying by it changes nothing, like multiplying a number by one.
+**Simple:** Like a photo filter set to 'none': the picture comes out exactly as it went in.
+
+### orthogonal / unitary matrix
+**Meaning:** A square matrix whose inverse equals its transpose (orthogonal, real) or conjugate transpose (unitary, complex). Its columns are orthonormal, so it preserves lengths and angles and is numerically stable to apply.
+**Usage:** "Q from the QR factorization is orthogonal, so solving with it is just a transpose multiply."
+**Related:** QR factorisation (QR decomposition), transpose (matrix transpose), Gram-Schmidt orthogonalisation (classical/recursive), rotation matrix
+**Plain:** A grid of numbers that only rotates or flips things without stretching them, so undoing it is very easy.
+**Simple:** Like turning a map around on the table: the distances on it stay exactly the same.
+
+### PETSc (Portable, Extensible Toolkit for Scientific Computation)
+**Meaning:** An MPI-based library of scalable data structures and solvers for PDE problems, offering distributed vectors and matrices, Krylov solvers, preconditioners, nonlinear solvers and time integrators, configurable at runtime through options.
+**Usage:** "Try -ksp_type gmres -pc_type gamg on the command line before touching the PETSc code."
+**Related:** Krylov subspace method, preconditioner, MPI (Message Passing Interface), Trilinos / hypre (solver libraries)
+**Plain:** A free software library that gives scientists ready-made ways to solve very large equation systems across many computers.
+**Simple:** Like renting a fully equipped professional kitchen instead of building every oven and mixer yourself.
+
+### power iteration (inverse iteration)
+**Meaning:** An eigenvalue algorithm that repeatedly multiplies a vector by a matrix and normalizes it, converging to the eigenvector of the largest-magnitude eigenvalue. Inverse iteration applies the same idea to a shifted inverse to find the eigenvalue nearest a chosen shift.
+**Usage:** "For just the dominant mode, plain power iteration converges fast enough."
+**Related:** eigenvalue problem (eigenproblem), shift-and-invert (spectral transformation), Rayleigh quotient, PageRank
+**Plain:** A simple method that keeps applying the same transformation to a starting guess until it settles on the strongest direction.
+**Simple:** Like repeatedly passing a rumor around town until only the most popular version survives.
+
+### symmetric positive definite matrix (SPD)
+**Meaning:** A symmetric matrix with x^T A x > 0 for every nonzero vector x, equivalently all eigenvalues positive. SPD systems can be solved with Cholesky factorization or the conjugate gradient method.
+**Usage:** "The stiffness matrix is SPD, so use CG with an incomplete Cholesky preconditioner."
+**Related:** Cholesky factorisation (Cholesky decomposition), conjugate gradient method (CG), eigenvalue problem (eigenproblem), stiffness matrix / mass matrix (FEM system matrices)
+**Plain:** A special, well-behaved kind of number grid that is mirror-symmetric and always 'pushes outward', allowing faster and safer solving methods.
+**Simple:** Like a bowl-shaped valley: wherever you start, rolling downhill always leads to the single lowest point.
+
+### transpose (matrix transpose)
+**Meaning:** The operation that swaps a matrix's rows and columns, so entry (i, j) moves to (j, i). In code it is often a view or a flag passed to BLAS rather than an explicit copy.
+**Usage:** "Pass the transpose flag to GEMM instead of materializing A transposed."
+**Related:** BLAS (Basic Linear Algebra Subprograms), row-major vs column-major order, orthogonal / unitary matrix, leading dimension (lda, ldb)
+**Plain:** Flipping a table of numbers so its rows become columns and its columns become rows.
+**Simple:** Like turning a class seating chart sideways, so each row of desks becomes a column.
+
+### diagonal dominance (diagonally dominant matrix)
+**Meaning:** A matrix property where each diagonal entry's magnitude is at least the sum of the other entries' magnitudes in its row. Strict diagonal dominance guarantees nonsingularity and convergence of Jacobi and Gauss-Seidel iterations.
+**Usage:** "Jacobi converges here because the discretized matrix is strictly diagonally dominant."
+**Related:** Jacobi / Gauss-Seidel / SOR iterations (stationary iterative methods), preconditioner, sparse matrix, convergence tolerance (stopping criterion)
+**Plain:** A property of a number grid where the number on the diagonal of each row outweighs all the others in that row, making certain solving methods reliable.
+**Simple:** Like a tug-of-war where one strong anchor on each team outpulls everyone else together, so the result is predictable.
+
+### einsum (Einstein summation)
+**Meaning:** A function in NumPy, PyTorch and similar libraries that expresses tensor operations with index strings like 'ij,jk->ik', summing over repeated indices. It covers matrix products, traces, transposes and contractions in one compact call.
+**Usage:** "Write the batched bilinear form as einsum('bi,ij,bj->b') instead of three matmuls."
+**Related:** tensor contraction, broadcasting (array broadcasting), NumPy (ndarray), outer product
+**Plain:** A short text code that tells a math library how to combine multi-dimensional number tables, including which directions to add up.
+**Simple:** Like a recipe shorthand where 'flour+sugar->dough' says exactly what to mix and what comes out.
+
+### FFTW / cuFFT (FFT libraries)
+**Meaning:** Standard fast Fourier transform libraries: FFTW is a C library for CPUs that plans and benchmarks the fastest algorithm for a given size; cuFFT is NVIDIA's GPU implementation with a similar plan-based interface.
+**Usage:** "Create the FFTW plan once with FFTW_MEASURE and reuse it every time step."
+**Related:** FFT (fast Fourier transform), spectral method, convolution (discrete convolution), CUDA
+**Plain:** Ready-made software for quickly splitting signals into their frequencies, one for normal processors and one for graphics chips.
+**Simple:** Like a fast machine that sorts a jar of mixed coins by value in seconds.
+
+### leading dimension (lda, ldb)
+**Meaning:** In BLAS and LAPACK calls, the stride in elements between consecutive columns (column-major) or rows (row-major) of a matrix in memory. It lets routines operate on submatrices or padded arrays without copying.
+**Usage:** "The crash was a wrong lda: we passed the submatrix width instead of the full array's row count."
+**Related:** BLAS (Basic Linear Algebra Subprograms), LAPACK (Linear Algebra PACKage), row-major vs column-major order, stride
+**Plain:** A number you give math libraries that says how far apart each column starts in memory, so they can work on part of a bigger table.
+**Simple:** Like telling someone a bookshelf has 20 slots per shelf, even if you only want them to read the first five books.
+
+### MUMPS / SuperLU / PARDISO (sparse direct solvers)
+**Meaning:** Widely used libraries that solve sparse linear systems by factorization rather than iteration. MUMPS is a distributed multifrontal solver, SuperLU uses supernodal LU, and PARDISO is a shared-memory solver, also shipped in Intel MKL.
+**Usage:** "For this ill-conditioned problem, switch the preconditioner off and just use MUMPS."
+**Related:** LU factorisation (LU decomposition), sparse matrix, fill-in (sparse factorisation), PETSc (Portable, Extensible Toolkit for Scientific Computation)
+**Plain:** Software that solves huge systems of equations exactly by breaking them down step by step, instead of guessing and refining.
+**Simple:** Like solving a jigsaw by sorting all edge pieces first, rather than trying random pieces until they fit.
+
+### outer product
+**Meaning:** The product of a column vector and a row vector, u v^T, giving a matrix whose entries are u_i v_j. It forms rank-one updates and is a building block in BLAS (GER) and many algorithms.
+**Usage:** "The update is just a rank-one outer product, so call GER instead of a full GEMM."
+**Related:** tensor contraction, einsum (Einstein summation), BLAS Level 1 / 2 / 3, dot product
+**Plain:** Multiplying every number in one list by every number in another list to fill a whole table.
+**Simple:** Like a multiplication table: the row headers times the column headers fill every square.
+
+### reverse Cuthill-McKee ordering (RCM, bandwidth reduction)
+**Meaning:** A graph-based reordering of a sparse symmetric matrix's rows and columns that clusters nonzeros near the diagonal, reducing bandwidth and profile; this lowers fill-in in factorizations and improves cache locality.
+**Usage:** "Apply RCM before the banded solve and the fill drops dramatically."
+**Related:** sparse matrix, fill-in (sparse factorisation), METIS (graph partitioning library), LU factorisation (LU decomposition)
+**Plain:** A way of renumbering the unknowns in a big equation system so the important numbers sit close together, making solving cheaper.
+**Simple:** Like reseating wedding guests so people who talk to each other sit next to each other.
+
+### tensor contraction
+**Meaning:** Summing over one or more shared indices of multi-dimensional arrays, generalizing matrix multiplication and the dot product. Libraries map contractions to GEMM; the contraction order strongly affects cost.
+**Usage:** "Reorder the contraction so the biggest index is summed first and the intermediate stays small."
+**Related:** einsum (Einstein summation), outer product, BLAS Level 1 / 2 / 3, tensor (multidimensional array)
+**Plain:** Combining multi-dimensional tables of numbers by multiplying matching entries and adding them up along a shared direction.
+**Simple:** Like totaling a store's sales by multiplying each item's price by quantity sold and summing over all items.
+
+### Trilinos / hypre (solver libraries)
+**Meaning:** Large open-source libraries of scalable solvers and preconditioners for HPC. Trilinos is a collection of C++ packages for linear and nonlinear solvers and discretizations; hypre is known for parallel algebraic multigrid like BoomerAMG.
+**Usage:** "Use hypre's BoomerAMG as the preconditioner; it scales much better than ILU here."
+**Related:** algebraic multigrid (AMG), PETSc (Portable, Extensible Toolkit for Scientific Computation), preconditioner, MPI (Message Passing Interface)
+**Plain:** Free collections of software that help scientists solve gigantic equation systems on supercomputers.
+**Simple:** Like a big shared garage of specialist power tools that many workshops borrow from.

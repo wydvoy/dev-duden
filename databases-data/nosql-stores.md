@@ -283,3 +283,129 @@ The non-relational families (document, key-value, wide-column and graph) and the
 **Related:** document store, NoSQL, replica set, sharding
 **Plain:** A popular database that stores each record as a flexible bundle of named fields, rather than in strict rows and columns.
 **Simple:** Like keeping each customer in a folder that can hold any papers, instead of one rigid spreadsheet row.
+
+### aggregation pipeline (MongoDB)
+**Meaning:** MongoDB's query framework where documents pass through an ordered list of stages such as $match, $group, $lookup and $project, each transforming the stream. It handles filtering, joins and analytics inside the database.
+**Usage:** "Put $match first in the aggregation pipeline so it can use the index before $group."
+**Related:** MongoDB, document store, Aggregation
+**Plain:** A way to process records in MongoDB, a document database, by passing them through a chain of steps like filter, group and reshape.
+**Simple:** An assembly line where items are filtered, sorted into bins and then counted at the end.
+
+### BASE (basically available, soft state, eventually consistent)
+**Meaning:** A consistency model, contrasted with ACID, in which a distributed store favors availability, lets state be temporarily inconsistent across replicas and guarantees replicas converge eventually.
+**Usage:** "The store is BASE, so a read right after a write can return the old value."
+**Related:** ACID, eventual consistency, CAP theorem (consistency, availability, partition tolerance)
+**Plain:** A design approach where a database stays available and fast, accepting that copies may briefly disagree before catching up.
+**Simple:** Shared notes sync later: you may briefly see an old version, but all devices match in the end.
+
+### BSON (Binary JSON)
+**Meaning:** A binary encoding of JSON-like documents used by MongoDB for storage and wire transfer. It adds types JSON lacks, such as dates, binary data, 64-bit integers, decimals and ObjectId.
+**Usage:** "The ID is a BSON ObjectId, so convert it before comparing it to the string from the URL."
+**Related:** MongoDB, JSON (JavaScript Object Notation), serialization format (binary serialization)
+**Plain:** A compact computer-friendly version of the common JSON data format, used by MongoDB, with extra data types like dates.
+**Simple:** The same shopping list, packed in a tighter format with labels saying which items are numbers or dates.
+
+### capacity units (RCU/WCU, provisioned vs on-demand)
+**Meaning:** Throughput units in managed NoSQL databases such as DynamoDB, where a read or write capacity unit covers one operation of a set size per second. Tables are provisioned with fixed units or billed per request on demand.
+**Usage:** "We keep getting throttled at peak; switch the table to on-demand or raise the provisioned WCU."
+**Related:** DynamoDB (Amazon DynamoDB), Throttling, Autoscaling
+**Plain:** Units for how much reading and writing a cloud database can do each second, either reserved ahead of time or paid as used.
+**Simple:** Booking a set number of lanes at the pool versus paying per swim whenever you show up.
+
+### Apache Cassandra
+**Meaning:** An open-source, distributed wide-column database with a masterless ring architecture, tunable consistency and high write throughput. Data is partitioned by key across nodes and modeled around query patterns.
+**Usage:** "Model the Cassandra table around the query; you cannot join or filter on non-key columns efficiently."
+**Related:** wide-column store (column-family store), consistency level, consistent hashing
+**Plain:** A free database spread across many machines with no single boss server, built to handle huge numbers of writes and keep running when machines fail.
+**Simple:** A chain of equal shops each holding part of the stock, so closing one does not shut the business.
+
+### change stream (DynamoDB Streams, MongoDB change streams)
+**Meaning:** A database feature that exposes an ordered, resumable feed of inserts, updates and deletes so consumers can react to changes without polling. Examples include DynamoDB Streams and MongoDB change streams.
+**Usage:** "Hook a function to the change stream so the search index updates whenever an order changes."
+**Related:** Change data capture (CDC), event-driven architecture, oplog (MongoDB operations log)
+**Plain:** A live feed from the database listing every change in order, so other programs can react right away instead of checking again and again.
+**Simple:** Like a shop's receipt printer copy going straight to the warehouse, so they see every sale as it happens.
+
+### CQL (Cassandra Query Language)
+**Meaning:** The SQL-like query language of Apache Cassandra and compatible stores such as ScyllaDB. It looks like SQL but has no joins and is designed around efficient queries driven by the partition key and clustering columns.
+**Usage:** "That CQL query needs ALLOW FILTERING, which means the table is modeled wrong for it."
+**Related:** keyspace (Cassandra), wide-column store (column-family store), partition key, clustering key (sort key)
+**Plain:** CQL is the language used to ask the Cassandra database for data. It looks like the common SQL language but is built for lookups the data layout supports well.
+**Simple:** Like a library built for fetching books by shelf number, where asking for "all blue books" means searching the whole building.
+
+### document validation (schema validation)
+**Meaning:** Rules a document database enforces on writes to check required fields, types and value ranges, often expressed as JSON Schema. It adds structure to otherwise schemaless collections and rejects or warns on bad documents.
+**Usage:** "Turn on document validation for the users collection so nobody can insert a record without an email."
+**Related:** JSON schema, schemaless (schema-on-read), schema-on-write, document store
+**Plain:** A set of rules the database checks before saving a record, such as which fields must exist and what kind of value each holds.
+**Simple:** Like a form that won't submit until you fill in your name and the phone box only takes digits.
+
+### time-series rollup (retention downsampling)
+**Meaning:** Aggregating older time-series data into coarser intervals, such as per-second points into per-hour averages, and discarding the raw points. It keeps long histories cheap to store and fast to query.
+**Usage:** "Roll up metrics older than 30 days to five-minute averages, nobody needs per-second data from last year."
+**Related:** time-series store, data retention (retention period), continuous aggregate, materialized view
+**Plain:** Old detailed measurements are summarized into fewer, broader values, such as hourly averages, and the fine details are thrown away to save space.
+**Simple:** Like keeping daily step counts for this week but only monthly totals for past years.
+
+### embedded database (in-process database)
+**Meaning:** A database engine linked into the application as a library and running in its process, with no separate server. SQLite, RocksDB and LevelDB are common examples, often used for local storage or as building blocks of larger systems.
+**Usage:** "We use an embedded database on each node instead of calling out to a shared server."
+**Related:** SQLite, LSM tree (log-structured merge tree), key-value store
+**Plain:** A database that lives inside the program itself instead of running as a separate service, storing its data in local files.
+**Simple:** Like a notebook in your own bag versus a records office you have to phone each time.
+
+### Gremlin (graph traversal language)
+**Meaning:** A graph query language from Apache TinkerPop that expresses queries as step-by-step traversals across vertices and edges. It is supported by several graph databases, alongside declarative alternatives such as Cypher and GQL.
+**Usage:** "Write a Gremlin traversal that walks from the user to friends of friends and counts them."
+**Related:** graph store (graph database), Cypher (graph query language), traversal
+**Plain:** Gremlin is a language for asking a graph database questions by describing a walk from one connected item to the next.
+**Simple:** Like giving directions: start at Anna, go to her friends, then to their friends, and count who you meet.
+
+### in-memory database (IMDB)
+**Meaning:** A database that keeps its working data primarily in RAM rather than on disk, giving very low latency. Durability comes from snapshots, append logs or replication; Redis and SAP HANA are examples.
+**Usage:** "Session state lives in an in-memory database, so reads take well under a millisecond."
+**Related:** Redis (usage pattern), cache, persistence, key-value store
+**Plain:** A database that keeps its data in the computer's fast working memory instead of on the disk, so answers come back very quickly.
+**Simple:** Like keeping the phone numbers you need in your head instead of looking them up in a book each time.
+
+### keyspace (Cassandra)
+**Meaning:** The top-level namespace in Cassandra-style databases that groups tables and defines replication settings such as replication factor and strategy. It plays the role a database or schema plays in SQL systems.
+**Usage:** "Create a separate keyspace for analytics with a replication factor of three."
+**Related:** CQL (Cassandra Query Language), replication factor, wide-column store (column-family store)
+**Plain:** A named container for a group of tables in some databases, which also sets how many copies of the data are kept.
+**Simple:** Like a filing cabinet that holds several drawers and has a sign saying how many photocopies to keep.
+
+### multi-model database
+**Meaning:** A database that supports several data models, such as documents, key-value, graph and relational, through one engine and query layer. It avoids running a separate specialised store for each model.
+**Usage:** "A multi-model database lets us keep the graph of follows and the profile documents in one place."
+**Related:** document store, graph store (graph database), key-value store, polyglot persistence
+**Plain:** One database that can store data in several different shapes, like tables, documents and networks, instead of needing a different product for each.
+**Simple:** Like a kitchen appliance that bakes, steams and grills, so you don't need three machines.
+
+### Cypher (graph query language)
+**Meaning:** A declarative graph query language, created for Neo4j and the basis of the GQL standard, that matches patterns of nodes and relationships using ASCII-art syntax like (a)-[:FOLLOWS]->(b).
+**Usage:** "In Cypher the recommendation query is one MATCH pattern instead of five SQL joins."
+**Related:** graph store (graph database), Gremlin (graph traversal language), pattern matching
+**Plain:** Cypher is a language for asking a graph database questions by drawing the shape of connections you want, such as people who follow people.
+**Simple:** Like asking: find any person who knows someone who works at a bakery, by sketching it as dots and arrows.
+
+### Redis data structures (sorted set, hash, stream)
+**Meaning:** The native value types Redis offers beyond plain strings, including lists, sets, hashes, sorted sets, streams and bitmaps. Each comes with atomic server-side commands, which makes leaderboards, queues and counters simple to build.
+**Usage:** "Use a sorted set keyed by score for the leaderboard, ZREVRANGE gives the top ten instantly."
+**Related:** Redis (usage pattern), Leaderboard, key-value store, in-memory database (IMDB)
+**Plain:** Redis can store not just single values but ready-made shapes like ordered score lists, labeled records and message lines, each with built-in commands.
+**Simple:** Like a toolbox with a ranked scoreboard, a card index and a ticket roll already built, instead of only loose paper.
+
+### schema-on-write
+**Meaning:** The approach where data must conform to a defined schema when it is written, so invalid records are rejected up front. Relational databases work this way, in contrast to schema-on-read, where structure is applied at query time.
+**Usage:** "The warehouse is schema-on-write, so bad rows fail the load instead of breaking dashboards later."
+**Related:** schemaless (schema-on-read), schema, document validation (schema validation)
+**Plain:** Data has to match the agreed layout before it is saved, so mistakes are caught at the door instead of later.
+**Simple:** Like a parcel locker that only accepts boxes of the right size when you drop them off.
+
+### single-table design (DynamoDB)
+**Meaning:** A DynamoDB modelling approach that stores many entity types in one table, using generic composite partition and sort keys plus secondary indexes so each access pattern is served by a single query without joins.
+**Usage:** "With single-table design, the order and its line items share a partition key, so one query fetches both."
+**Related:** DynamoDB (Amazon DynamoDB), partition key, clustering key (sort key), secondary index in NoSQL (global secondary index, GSI)
+**Plain:** Storing many kinds of records, like customers and orders, together in one table, arranged so the records you need together can be fetched in one go.
+**Simple:** Like filing a customer's letters, invoices and receipts in the same folder so you grab everything at once.

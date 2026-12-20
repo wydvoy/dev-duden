@@ -461,3 +461,45 @@
 **Related:** MDM, Managed Device, Apple Business Manager, Supervised
 **Plain:** Apple accounts owned and controlled by an organization, plus a newer management approach replacing older setting files. The organization describes how each device should be, and the device keeps itself that way.
 **Simple:** The school says "every tablet runs the latest system," and each tablet updates itself to match without further instructions.
+
+### App Attest and DeviceCheck
+**Meaning:** Apple APIs that let a server verify requests come from a genuine, unmodified instance of the app on a real Apple device, using Secure Enclave keys attested by Apple, and store small per-device flags.
+**Usage:** "Gate the bonus endpoint behind App Attest so scripted clients can't farm rewards."
+**Related:** Secure Enclave, Play Integrity API, Jailbreak Detection, remote attestation
+**Plain:** Apple tools that let a company's server check that a request really comes from its genuine app on a real iPhone, not a fake copy or a script.
+**Simple:** A bouncer checking a hologram wristband that only the real festival could have issued.
+
+### ATS (App Transport Security)
+**Meaning:** An iOS and macOS policy that requires apps to use HTTPS with modern TLS and strong ciphers for network connections, with exceptions declared per domain in Info.plist.
+**Usage:** "The image server is plain HTTP, so ATS blocks it; fix the server rather than adding an exception."
+**Related:** HTTPS, TLS (Transport Layer Security), Info.plist, certificate pinning
+**Plain:** ATS (App Transport Security) is an Apple rule that makes apps use secure, encrypted internet connections by default, blocking unencrypted ones unless the app explains an exception.
+**Simple:** A building that only accepts sealed envelopes, turning away postcards anyone could read.
+
+### Data Protection classes (iOS file protection)
+**Meaning:** iOS file encryption levels that tie each file's key to the device lock state, such as complete protection, unavailable while locked, or until first user authentication, chosen per file.
+**Usage:** "The background task can't read the database because it uses complete protection and the phone is locked."
+**Related:** Keychain Access Control (Accessibility Classes), Secure Enclave, encryption at rest, Sandbox (iOS App Sandbox)
+**Plain:** iPhone settings deciding when each saved file can be unlocked: only while the phone is unlocked, or any time after the first unlock.
+**Simple:** A safe that only opens while you're in the room, versus one that stays unlocked after you open it once each morning.
+
+### Sign in with Apple
+**Meaning:** Apple's federated login using the user's Apple Account, offering private email relay addresses and minimal data sharing; App Store rules generally require offering it or an equivalent privacy-focused option when apps use third-party social logins.
+**Usage:** "We offer Google login, so add Sign in with Apple or another privacy-focused option before review."
+**Related:** OAuth 2.0, OpenID Connect (OIDC), social login, App Review (Apple)
+**Plain:** A login button that lets people sign in with their Apple account, and even hide their real email address from the app.
+**Simple:** Using a hotel's front desk as your mailing address so the shop never learns where you live.
+
+### pasteboard leakage (iOS clipboard exposure)
+**Meaning:** A privacy risk where sensitive data copied to the shared system pasteboard, such as passwords or codes, can be read by other apps or synced to other devices; mitigations include expiring, local-only items.
+**Usage:** "Mark the copied recovery code local-only with an expiry so it doesn't sync via Universal Clipboard."
+**Related:** Keychain (iOS), data leakage, Universal Clipboard, Data Protection classes
+**Plain:** When private things like passwords are copied, other apps or your other devices might read them from the shared copy-paste memory.
+**Simple:** Writing a secret on the office whiteboard to move it between rooms; anyone walking past can read it.
+
+### screen capture detection (iOS screenshot and recording detection)
+**Meaning:** Detecting when a screenshot is taken or the screen is being recorded or mirrored on iOS, via system notifications and the isCaptured flag, so apps can hide sensitive content; screenshots can be noticed but not prevented.
+**Usage:** "Blur the card number when the screen is captured; we can't block screenshots, only react."
+**Related:** Data Protection classes, pasteboard leakage, FLAG_SECURE, screen capture protection (secure surface)
+**Plain:** An iPhone app noticing when someone takes a screenshot or records the screen, so it can hide private details like card numbers.
+**Simple:** A cashier covering the card machine when they notice someone filming over your shoulder.

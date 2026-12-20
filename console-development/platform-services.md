@@ -650,3 +650,38 @@
 **Related:** action mapping (intent-based input), input glyphs (button prompt icons), Steam Deck Verified (Deck compatibility rating)
 **Plain:** A Steam feature that makes many kinds of game controllers work with a game and lets players change which button does what.
 **Simple:** Like a universal remote that can be set up to work with any TV, whatever brand it is.
+
+### online ID and account ID (platform user identifiers)
+**Meaning:** Platform-issued identifiers for users: a display name or online ID that players see and may change, and a stable numeric account ID that titles should use for saves, backends and matchmaking. Using the wrong one breaks after renames.
+**Usage:** "Key the backend profile on the account ID, not the online ID, because players can change their name."
+**Related:** sign-in (authentication, platform sign-in), user profiles (system user slots), privacy requirements (user data requirements), primary user (active user)
+**Plain:** The names and numbers a console service gives each player: a visible name they can change, and a hidden fixed number games should rely on.
+**Simple:** Your nickname can change, but your passport number stays the same; the bank should file you by the passport number.
+
+### online multiplayer subscription gate (online play entitlement)
+**Meaning:** A platform rule that online multiplayer requires an active paid subscription. Titles must check the entitlement before online play and show the platform's upsell or error flow, while free-to-play games may be exempt.
+**Usage:** "Check the online play entitlement before matchmaking and call the subscription upsell if it's missing."
+**Related:** entitlement check, sign-in (authentication, platform sign-in), certification, free-to-play
+**Plain:** Many consoles require a paid membership to play online with others, so games must check for it and show the sign-up option if it's missing.
+**Simple:** Like a gym where the pool is members-only: staff check your card and point you to sign-up if you don't have one.
+
+### platform text filtering (profanity filter, string validation)
+**Meaning:** A platform service that checks or masks offensive, personal or unsafe content in player-entered text such as names, chat and descriptions, applying regional rules. Certification often requires using it before showing text to others.
+**Usage:** "Run clan names through the platform text filter before they show up in other players' lobbies."
+**Related:** user-generated content (UGC moderation), content filters (content restrictions), chat moderation, certification
+**Plain:** A console service that checks words typed by players, like names or chat, and blocks or hides rude or unsafe ones.
+**Simple:** Like a moderator reading each sign before it's posted on a community notice board.
+
+### activities and game help (deep-linked activity cards)
+**Meaning:** Console system UI that shows game objectives, progress and hints as cards, which players can select to jump directly into a specific mission or mode. Titles report activity start, progress and end and handle the deep links.
+**Usage:** "Report the activity start when the mission loads so the card shows progress and the deep link works."
+**Related:** deep link, system overlay (guide button, home menu), achievements (trophies), platform services
+**Plain:** Cards shown in the console's menus that describe what you can do in a game and let you jump straight to it.
+**Simple:** Like a bookmark that opens a cookbook straight to tonight's recipe instead of the cover.
+
+### cross-play opt-out (crossplay toggle)
+**Meaning:** A setting, often required by platform rules, that lets players disable matchmaking with players on other platforms, plus how the title respects platform-level cross-network preferences and communicates the setting to matchmaking.
+**Usage:** "If the player turns off the crossplay toggle, matchmaking must only fill the lobby from the same platform."
+**Related:** cross-platform play (cross-play), matchmaking, user settings (platform preferences), certification
+**Plain:** An option that lets players choose not to be matched with people playing on other kinds of consoles or computers.
+**Simple:** Like choosing to play cards only with people from your own club rather than anyone in the park.

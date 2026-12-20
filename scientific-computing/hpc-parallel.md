@@ -503,3 +503,108 @@
 **Related:** HPC, column-major order, BLAS, MPI
 **Plain:** One of the oldest programming languages, still widely used for heavy scientific number-crunching on supercomputers.
 **Simple:** Like a classic workshop lathe: old design, but still the fastest tool for the job it was built for.
+
+### hardware accelerator (GPU, FPGA or ASIC accelerator)
+**Meaning:** A specialized co-processor such as a GPU, FPGA or ASIC to which a host CPU offloads compute-heavy kernels. Accelerators trade generality for far higher throughput or efficiency on parallel or fixed workloads.
+**Usage:** "Offload the stencil kernel to the accelerator and keep only the I/O on the host."
+**Related:** heterogeneous computing, GPU (graphics processing unit), offloading, FPGA (field-programmable gate array)
+**Plain:** An extra chip added to a computer that does one kind of heavy work much faster than the main processor.
+**Simple:** Like a kitchen hiring a pastry chef: the head cook hands over all the cakes and gets them back faster.
+
+### Dask / Ray (parallel Python frameworks)
+**Meaning:** Open-source Python frameworks that scale code across cores and clusters. Dask parallelizes NumPy- and pandas-style arrays and dataframes through lazy task graphs; Ray provides distributed tasks and actors, widely used for ML training and serving.
+**Usage:** "The dataframe no longer fits in RAM, so let's switch the pipeline to Dask and run it on the cluster."
+**Related:** NumPy (ndarray), task graph, work stealing, distributed computing
+**Plain:** Tools that let Python programs split big data jobs across many processors or computers instead of running on one.
+**Simple:** Like splitting a huge pile of envelopes among ten friends to stuff, then collecting the finished stacks.
+
+### fork-join parallelism (fork/join model)
+**Meaning:** A parallel pattern where a task forks into subtasks that run concurrently and then joins, waiting for all of them before continuing. It underlies OpenMP parallel regions, recursive divide-and-conquer and work-stealing pools.
+**Usage:** "It's a classic fork-join: split the mesh into blocks, process them in parallel, then join before the reduction."
+**Related:** work stealing, OpenMP, barrier synchronization, parallel reduction
+**Plain:** A way of running work in parallel: split one job into pieces, do them at the same time, then wait until all are finished.
+**Simple:** A teacher splits a quiz among four groups, waits for every group to finish, then adds up the scores.
+
+### heterogeneous computing
+**Meaning:** Using different kinds of processors, such as CPUs, GPUs, FPGAs and AI accelerators, within one system or application, assigning each part of the workload to the hardware that runs it best.
+**Usage:** "In our heterogeneous setup the CPU handles the mesh logic and the GPUs do the dense linear algebra."
+**Related:** hardware accelerator (GPU, FPGA or ASIC accelerator), SYCL / oneAPI, performance portability, heterogeneous cluster (mixed node types)
+**Plain:** Using a mix of different chips in one computer or program, each doing the kind of work it is best at.
+**Simple:** A moving crew where strong people carry furniture and careful people pack the dishes.
+
+### HIP / ROCm
+**Meaning:** ROCm is AMD's open-source GPU compute software stack; HIP is its C++ GPU programming interface, closely mirroring CUDA so code can be ported with tools like hipify and compiled for AMD or NVIDIA GPUs.
+**Usage:** "We hipified the CUDA kernels so the same code builds on the AMD nodes with ROCm."
+**Related:** CUDA, GPU (graphics processing unit), performance portability, SYCL / oneAPI
+**Plain:** Software from the chip maker AMD that lets programmers run heavy calculations on AMD graphics chips, written in a style very close to NVIDIA's version.
+**Simple:** Like a recipe written so it works in two brands of oven with only tiny changes.
+
+### Julia (programming language)
+**Meaning:** A high-level, dynamically typed language for scientific and numerical computing that JIT-compiles through LLVM, using multiple dispatch to reach near-C performance while keeping a concise, math-like syntax.
+**Usage:** "The prototype was too slow in Python, so we rewrote the solver in Julia and got C-like speed."
+**Related:** just-in-time compiler (JIT), multiple dispatch, Fortran, NumPy (ndarray)
+**Plain:** A programming language made for scientists that is easy to write like a scripting language but runs nearly as fast as low-level code.
+**Simple:** Like a calculator that understands plain math notation but still crunches numbers as fast as a pro tool.
+
+### METIS (graph partitioning library)
+**Meaning:** A widely used library for partitioning graphs and meshes into balanced parts with few cut edges, and for computing fill-reducing orderings of sparse matrices; ParMETIS is its MPI-parallel version.
+**Usage:** "Run METIS on the dual graph so each rank gets an equal number of cells and minimal halo traffic."
+**Related:** domain decomposition, load balancing, reverse Cuthill-McKee ordering (RCM, bandwidth reduction), sparse matrix
+**Plain:** A tool that cuts a large network or simulation grid into equal pieces while keeping the connections between pieces as few as possible.
+**Simple:** Splitting a city into delivery zones of equal size so drivers rarely need to cross into someone else's zone.
+
+### parallel prefix sum (scan)
+**Meaning:** An operation producing all running totals of a sequence under an associative operator, computed in parallel in O(log n) steps. Inclusive and exclusive scans are core building blocks for stream compaction, sorting and allocation on GPUs.
+**Usage:** "Do an exclusive scan over the flags to get each surviving element's output index."
+**Related:** parallel reduction, stream compaction, GPU (graphics processing unit), work efficiency
+**Plain:** Computing every running total of a list at once, using many processors together instead of adding one item after another.
+**Simple:** Like a bank statement's running balance column, but filled in by many clerks at the same time.
+
+### performance portability
+**Meaning:** The ability of one codebase to run efficiently on different hardware, such as CPUs and GPUs from several vendors, without per-platform rewrites. Usually achieved with abstraction layers like Kokkos, RAJA, SYCL or OpenMP offload.
+**Usage:** "Performance portability matters because the next machine might have a different GPU vendor."
+**Related:** Kokkos / RAJA (C++ performance portability libraries), SYCL / oneAPI, heterogeneous computing, HIP / ROCm
+**Plain:** Writing a program once so it runs fast on many kinds of computers, instead of rewriting it for each one.
+**Simple:** Like a suitcase that fits the overhead bin on every airline, not just one.
+
+### bulk synchronous parallel (BSP)
+**Meaning:** A parallel computing model where execution proceeds in supersteps: each process computes locally, exchanges messages, then waits at a global barrier before the next superstep. It simplifies reasoning about cost and correctness.
+**Usage:** "The solver is plain BSP: compute, swap halos, barrier, repeat."
+**Related:** barrier synchronization, MPI (Message Passing Interface), halo exchange (ghost-cell exchange), Pregel
+**Plain:** A way to organize parallel work in rounds: everyone computes, shares results, then waits for all others before the next round.
+**Simple:** A relay quiz where every team answers, swaps papers, and nobody starts the next question until all teams are done.
+
+### GPU-aware MPI (CUDA-aware MPI)
+**Meaning:** An MPI implementation that accepts GPU device memory pointers directly in send and receive calls, moving data between GPUs, often via GPUDirect RDMA, without explicit staging copies through host memory.
+**Usage:** "With GPU-aware MPI we pass device buffers straight to MPI_Isend and skip the host copies."
+**Related:** MPI (Message Passing Interface), RDMA (remote direct memory access), NVLink (GPU interconnect), halo exchange (ghost-cell exchange)
+**Plain:** A version of the standard message-passing library that lets graphics chips on different machines send data to each other directly, without stopping in main memory.
+**Simple:** Like shipping a parcel straight to a friend instead of dropping it at your house first and re-posting it.
+
+### Kokkos / RAJA (C++ performance portability libraries)
+**Meaning:** C++ libraries that express parallel loops and data layouts through abstractions, so one source compiles to OpenMP, CUDA, HIP or SYCL backends. Kokkos also manages memory spaces and array layouts; RAJA focuses on loop execution policies.
+**Usage:** "We wrapped the kernels in Kokkos::parallel_for so the same code runs on CPUs and GPUs."
+**Related:** performance portability, SYCL / oneAPI, HIP / ROCm, OpenMP
+**Plain:** Programming tools for C++ that let scientists write a loop once and have it run fast on ordinary processors or graphics chips.
+**Simple:** Like writing a letter once and having a service print it in whatever language each reader speaks.
+
+### PGAS (partitioned global address space)
+**Meaning:** A parallel programming model where all processes see one logically shared address space that is physically split among them, with each part having an owner. Remote data is read or written directly; examples include Coarray Fortran, UPC++, Chapel and OpenSHMEM.
+**Usage:** "With coarrays we just write a(:)[img] and skip the explicit MPI send."
+**Related:** MPI (Message Passing Interface), one-sided communication (RMA), Fortran, NUMA
+**Plain:** A way of programming many computers as if they shared one big memory, while each still knows which part lives closest to it.
+**Simple:** Like a shared bookshelf split across rooms: anyone can grab any book, but books in your own room are quickest.
+
+### SYCL / oneAPI
+**Meaning:** SYCL is a Khronos standard for single-source C++ heterogeneous programming, with kernels written as lambdas. oneAPI is Intel's toolkit built around the DPC++ SYCL compiler and libraries, targeting CPUs, GPUs and FPGAs.
+**Usage:** "The SYCL port lets us target Intel, NVIDIA and AMD GPUs from the same C++ source."
+**Related:** heterogeneous computing, performance portability, Kokkos / RAJA (C++ performance portability libraries), OpenCL
+**Plain:** An open standard and toolkit that let programmers write one C++ program whose heavy parts run on many kinds of chips.
+**Simple:** Like a universal remote that controls TVs from different brands with the same buttons.
+
+### task-based runtime system (Charm++, Legion, StarPU)
+**Meaning:** A runtime that executes a program expressed as a graph of tasks with data dependencies, dynamically scheduling them across CPUs, GPUs and nodes to overlap communication and balance load.
+**Usage:** "StarPU schedules the tile tasks onto whichever device is free, so we don't hand-place them."
+**Related:** task graph, work stealing, heterogeneous computing, load balancing
+**Plain:** Software that breaks a program into many small jobs with known order rules, then hands each job to whatever processor is free.
+**Simple:** Like a restaurant ticket system: dishes go to whichever cook is free, as long as the sauce is done before plating.

@@ -386,3 +386,38 @@ Terms for proving the port matches the original: determinism, replay, regression
 **Related:** emulator, snapshot, determinism, replay
 **Plain:** A complete freeze-frame of an emulated system that can be reloaded later to continue exactly from that moment.
 **Simple:** Like bookmarking a page and also freezing time, so everything is exactly where it was when you return.
+
+### characterization testing (golden master testing)
+**Meaning:** Testing legacy code by recording its current outputs for many inputs and asserting that changed or ported code produces exactly the same outputs, whether or not the behaviour is correct. It enables safe refactoring and porting without a specification.
+**Usage:** "Before touching the pricing engine we captured ten thousand golden master outputs as characterization tests."
+**Related:** snapshot test (golden file, approval test), regression test, language migration, trace comparison
+**Plain:** Recording what an old program currently does, then checking a new version does exactly the same thing, even before anyone knows if that behaviour is right.
+**Simple:** Like photographing every room before renovating, then checking afterwards that everything is back where it was.
+
+### test ROM (hardware accuracy test suite)
+**Meaning:** A small program written for a specific console or CPU that exercises particular hardware behaviour, such as instruction timing or video quirks, and reports pass or fail. Emulator and port developers run suites of them to measure accuracy.
+**Usage:** "We pass every CPU test ROM now, but the PPU timing tests still fail on sprite overflow."
+**Related:** cycle-accurate emulation, regression test, scanline timing, MMIO emulation
+**Plain:** A tiny program for an old game machine that checks one specific behaviour and shows whether an emulator copies it correctly.
+**Simple:** Like a driving test course with set manoeuvres; each cone tells you whether the car handled that turn correctly.
+
+### trace comparison (lockstep tracing)
+**Meaning:** Running the original program, usually in a reference emulator, and the port or recompiled version side by side, logging instruction or state traces, and diffing them to find the first point of divergence. It pinpoints translation and emulation bugs.
+**Usage:** "Trace comparison shows we diverge at frame 812 when the RNG seed is read one call early."
+**Related:** characterization testing, TAS movie replay, differential testing, static recompilation
+**Plain:** Running the original and the copy at the same time, writing down every step each takes, and finding the very first step where they disagree.
+**Simple:** Like two people following the same recipe side by side, comparing notes after every step to catch who went wrong first.
+
+### vertical blank (VBlank)
+**Meaning:** The interval between frames when a display has finished drawing and the beam returns to the top, used by older hardware for safe video updates and as the game loop's timing source. Emulators and ports must reproduce its timing and interrupts.
+**Usage:** "The game updates the sprite table in the VBlank interrupt, so our port must fire it at exactly 60 Hz."
+**Related:** scanline timing (raster effects), vsync (vertical synchronization), frame pacing, fixed timestep
+**Plain:** The short pause between one screen picture and the next. Old games used that pause to update graphics safely and to keep time.
+**Simple:** Like the moment a stagehand changes scenery while the curtain is briefly down between scenes.
+
+### TAS movie replay (input movie verification)
+**Meaning:** Replaying a recorded file of frame-exact controller inputs, as made for tool-assisted speedruns, on a port or emulator and checking the game reaches the same states. Any divergence reveals timing, randomness or logic differences from the original.
+**Usage:** "The port desyncs from the TAS movie replay in level 3, so our collision code differs somewhere."
+**Related:** tool-assisted speedrun (TAS), trace comparison, determinism (deterministic lockstep), characterization testing
+**Plain:** Playing back a recording of exact button presses on a rebuilt game to see whether everything happens exactly as it did in the original.
+**Simple:** Like replaying a chess game move by move on a new board to confirm it ends in the same position.

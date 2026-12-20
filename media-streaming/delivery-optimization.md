@@ -657,3 +657,101 @@
 **Related:** SCTE-35 (ad cue markers), server-side ad insertion, video player, ad marker insertion (live pipeline)
 **Plain:** Standard file formats that tell a video player which ads to show, where to get them, when to play them, and how to report views.
 **Simple:** A TV schedule note: "at minute 12, play this 30-second ad, and tick here once it's shown."
+
+### ad beacons (impression tracking pings)
+**Meaning:** HTTP requests a player or ad server fires at ad playback milestones, such as start, quartiles and completion, so ad systems can count impressions and bill advertisers. They are defined in VAST tracking events.
+**Usage:** "Beacons fire from the server in SSAI, so the client must report actual playback or we'll overcount."
+**Related:** VAST (Video Ad Serving Template), server-side ad insertion (SSAI), ad pod (ad break)
+**Plain:** Small signals sent while an ad plays, to report it was shown and how much of it was watched, so advertisers can be billed.
+**Simple:** Like a delivery driver texting 'left the depot', 'halfway', 'delivered', so the customer knows the parcel arrived.
+
+### ad pod (ad break)
+**Meaning:** A group of ads played back to back in one break, defined by total duration and slot rules such as maximum ad count. Ad servers fill pods, avoiding competing brands in the same pod.
+**Usage:** "The midroll pod is 90 seconds; if we only sell 60, fill the rest with promos."
+**Related:** ad beacons (impression tracking pings), server-guided ad insertion (SGAI, HLS interstitials), VAST (Video Ad Serving Template)
+**Plain:** A set of ads shown together in one commercial break.
+**Simple:** Like the block of commercials in the middle of a TV show: several ads in a row, then the show resumes.
+
+### CMCD (Common Media Client Data)
+**Meaning:** A CTA standard for media players to attach playback state, such as buffer length, bitrate, session ID and content ID, to each segment request as headers or query parameters, so the CDN can log and optimise delivery.
+**Usage:** "With CMCD in the CDN logs we can finally see the buffer was empty when the 503s hit."
+**Related:** CMSD (Common Media Server Data), quality of experience (QoE), CDN (content delivery network)
+**Plain:** A standard way for a video player to tell the delivery network how playback is going each time it asks for the next piece of video.
+**Simple:** Like a customer telling the waiter 'I'm almost out of food' with each order, so the kitchen prioritises them.
+
+### EPG (electronic program guide)
+**Meaning:** Schedule data and on-screen guide showing what airs on each channel and when, with titles, descriptions and times. Streaming and IPTV services build it from schedule feeds and use it for recording and catch-up.
+**Usage:** "The cloud DVR recorded the wrong show because the EPG feed didn't pick up the late-night schedule change."
+**Related:** linear channel (24/7 stream, playout channel), cloud DVR (nDVR, network DVR), time-shift (pause live TV)
+**Plain:** The on-screen TV schedule that shows what is on every channel and when.
+**Simple:** Like the TV listings page in a newspaper, but built into the TV and updated automatically.
+
+### dropped frames and duplicated frames
+**Meaning:** Frames that an encoder, network path or renderer skips or repeats because it cannot keep up or because frame rates do not match, producing visible stutter or judder. Players and encoders report counts of both as health metrics.
+**Usage:** "Dropped frames spike only on the 60 fps rendition, so the device decoder can't keep up."
+**Related:** jank (UI frame drops), frame rate, rebuffering
+**Plain:** When a video skips pictures or shows the same one twice because something can't keep up, making motion look jerky.
+**Simple:** Like a flip book with some pages torn out or stuck together: the movement jumps.
+
+### IPTV (Internet Protocol television, managed-network TV)
+**Meaning:** Television delivered over an operator's managed IP network to set-top boxes, often using multicast for live channels and unicast for on-demand, with controlled quality unlike public internet streaming.
+**Usage:** "On IPTV channel change is a multicast join, so zapping is fast without hitting the CDN."
+**Related:** multicast streaming (IP multicast), multicast ABR (mABR), OTT (over-the-top)
+**Plain:** TV sent over a phone or internet provider's own private network to your set-top box, instead of over the open internet.
+**Simple:** Like getting water through a dedicated pipe from your supplier rather than collecting it from public taps.
+
+### streaming business models (SVOD, AVOD, TVOD, FAST)
+**Meaning:** Common ways streaming services earn money: subscription video on demand, ad-supported video on demand, transactional rentals or purchases, and free ad-supported streaming TV made of linear channels.
+**Usage:** "The FAST channels reuse the AVOD library, packaged as 24/7 linear streams with SSAI."
+**Related:** video on demand (VOD), linear channel (24/7 stream, playout channel), server-side ad insertion (SSAI)
+**Plain:** Different ways streaming services make money: a monthly subscription, free with ads, pay per film, or free TV-style channels with ads.
+**Simple:** Like a gym membership, a free gym with posters everywhere, a day pass, or a free radio station.
+
+### cloud DVR (nDVR, network DVR)
+**Meaning:** A service that records live TV in the operator's or provider's cloud storage instead of on a local box, letting viewers play recordings on any device. Implementations may keep per-user copies or a shared copy depending on rules.
+**Usage:** "Cloud DVR recordings are just live-to-VOD assets with per-user entitlements on top."
+**Related:** live-to-VOD (live archive), DVR window, EPG (electronic program guide)
+**Plain:** Recording TV shows on the provider's computers instead of a box at home, so you can watch them later on any screen.
+**Simple:** Like saving photos to an online album instead of your phone, so they're there on any device.
+
+### CMSD (Common Media Server Data)
+**Meaning:** A CTA standard for servers and CDNs to send delivery information back to players and other CDN nodes in response headers, such as estimated throughput or a suggested maximum bitrate, helping playback decisions.
+**Usage:** "The edge sends CMSD hints when it's overloaded so the player can step down before stalling."
+**Related:** CMCD (Common Media Client Data), content steering (HLS / DASH CDN steering), adaptive bitrate streaming (ABR)
+**Plain:** A standard way for the video delivery servers to send helpful hints back to the player, like 'I'm busy' or 'this is fast'.
+**Simple:** Like a shop putting up a sign saying 'long queue here, try the next counter'.
+
+### content steering (HLS / DASH CDN steering)
+**Meaning:** A standard in HLS and DASH where a steering server tells players, through a periodically refreshed manifest, which CDN pathway to prefer, so traffic can shift between CDNs during a session without restarting playback.
+**Usage:** "Content steering moved half the viewers off the degraded CDN mid-match without a single restart."
+**Related:** multi-CDN steering (CDN selector), CDN (content delivery network), CMSD (Common Media Server Data)
+**Plain:** A way for a streaming service to tell video players, while they play, which delivery network to fetch from, so problems are avoided without interruption.
+**Simple:** Like a sat-nav rerouting you around a traffic jam while you keep driving.
+
+### multicast ABR (mABR)
+**Meaning:** Delivering adaptive bitrate streaming segments over multicast inside an operator network, then converting them back to normal unicast HTTP near the viewer, so popular live channels use much less core bandwidth.
+**Usage:** "mABR lets the World Cup final go out once per rendition instead of once per viewer."
+**Related:** multicast streaming (IP multicast), IPTV (Internet Protocol television, managed-network TV), adaptive bitrate streaming (ABR)
+**Plain:** Sending one copy of a popular live stream through the provider's network to many homes at once, then handing it to each device normally.
+**Simple:** Like delivering one big newspaper bundle to each neighbourhood, then dropping single copies at each door.
+
+### P2P CDN (peer-assisted delivery)
+**Meaning:** A delivery approach where viewers' players share video segments with each other, typically over WebRTC, to reduce traffic from the CDN, while falling back to the CDN when peers cannot supply segments in time.
+**Usage:** "Peer-assisted delivery cut CDN egress by 40% at peak, but only on long live sessions."
+**Related:** peer-to-peer (P2P) networking, CDN (content delivery network), WebRTC
+**Plain:** Viewers' devices pass pieces of the video to each other, so the main servers have less work to do.
+**Simple:** Like neighbours lending each other chapters of a book so the library doesn't need as many copies.
+
+### server-guided ad insertion (SGAI, HLS interstitials)
+**Meaning:** A hybrid ad model where the server marks ad breaks in the manifest, for example with HLS interstitials or DASH equivalents, and the player fetches and plays ads as separate assets. It combines server control with client-side tracking and personalisation.
+**Usage:** "With interstitials the main content stays cacheable and the player handles the ad pod itself."
+**Related:** server-side ad insertion (SSAI), ad pod (ad break), ad beacons (impression tracking pings)
+**Plain:** A way to show ads in streams where the server marks where breaks go and the player loads and plays the ads itself.
+**Simple:** Like a book with 'insert flyer here' marks; the reader picks up the right flyer at each mark.
+
+### time-shift (pause live TV)
+**Meaning:** A feature that lets viewers pause, rewind and resume a live stream within an available window behind the live edge, by serving earlier segments still kept on the server or device.
+**Usage:** "Time-shift is limited to two hours, so start-over for the whole match needs live-to-VOD."
+**Related:** DVR window, cloud DVR (nDVR, network DVR), live-to-VOD (live archive)
+**Plain:** Being able to pause or rewind a live TV programme and keep watching from where you were.
+**Simple:** Like pausing a live football match to grab a snack, then watching from that point a few minutes behind.

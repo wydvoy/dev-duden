@@ -445,3 +445,164 @@
 **Related:** static typing, type system, type conversion, memory safety
 **Plain:** A promise from the language that you can't accidentally treat one kind of data as another, like using text as a number.
 **Simple:** A plug shaped so it only fits the right socket, so you can't plug the kettle into the phone jack.
+
+### abstract data type
+**Meaning:** A type defined by its operations and their behavior, such as push and pop for a stack, independent of how it is implemented. The same ADT can be backed by an array or a linked list.
+**Usage:** "Treat the queue as an abstract data type; callers shouldn't care if it's a ring buffer."
+**Related:** data structure, interface (public interface, contract), encapsulation (information hiding), stack
+**Plain:** A kind of data described by what you can do with it, not by how it is stored inside.
+**Simple:** A vending machine is defined by 'insert coin, pick item, get snack', whatever machinery is inside.
+
+### boxing and unboxing
+**Meaning:** Boxing wraps a value type, such as an int, in a heap-allocated object so it can be used where an object reference is required; unboxing extracts the value back. It happens implicitly in Java and C# and costs allocations.
+**Usage:** "The List<Object> was boxing every int, which is why the GC was so busy."
+**Related:** value type, reference type, boxing allocations (C# boxing), garbage collection (GC)
+**Plain:** Putting a simple value, like a number, inside a wrapper object so it fits where objects are expected, then taking it out again.
+**Simple:** Putting a single coin into a gift box so it can go on a shelf meant for boxes; it takes extra space.
+
+### const correctness
+**Meaning:** The practice of consistently marking data, parameters and methods as const when they must not modify state, so the compiler enforces read-only access. In C++ it documents intent and lets const objects call only const methods.
+**Usage:** "Make getName() const; const correctness is why you can't call it on a const reference."
+**Related:** mutable vs immutable (mutability), const generics, constexpr (consteval), type safety
+**Plain:** Clearly marking everything that should never change, so the compiler stops any accidental change.
+**Simple:** Labeling museum pieces 'look, don't touch', and having a guard who enforces it.
+
+### duck typing
+**Meaning:** Treating an object as compatible with a role if it has the required methods or properties, regardless of its declared type: if it walks like a duck and quacks like a duck. Common in Python and Ruby; structural typing is its static counterpart.
+**Usage:** "Thanks to duck typing, anything with a read() method works as the input file."
+**Related:** dynamic typing (dynamic type system), structural typing (structural typing), protocol, interface (public interface, contract)
+**Plain:** If something can do what's needed, it's accepted, no matter what kind of thing it officially is.
+**Simple:** Any object that can hold a door open counts as a doorstop: a book, a shoe or an actual doorstop.
+
+### gradual typing (optional typing)
+**Meaning:** A type system that lets statically typed and untyped code coexist in one program, with type annotations added incrementally and an any-like type marking unchecked boundaries. TypeScript and Python type hints with mypy are prominent examples.
+**Usage:** "We're migrating with gradual typing: new modules are strict, old ones stay loose until touched."
+**Related:** static typing (static type system), dynamic typing (dynamic type system), type annotation (type hint), top type (any, Object, unknown)
+**Plain:** A way to add type checking to a program bit by bit, so checked and unchecked parts can live together.
+**Simple:** Labeling a messy garage one shelf at a time, instead of having to organize everything at once.
+
+### monomorphization
+**Meaning:** A compilation strategy for generics where the compiler produces a separate, specialized copy of generic code for each concrete type used. It enables static dispatch and inlining, at the cost of larger binaries and longer compiles; Rust and C++ templates use it.
+**Usage:** "Monomorphization makes the generic sort fast, but it doubled the binary size."
+**Related:** generics (generics / parametric polymorphism), static dispatch (early binding), type erasure, code bloat
+**Plain:** The compiler makes a dedicated copy of shared code for each kind of data it is used with, which runs fast but takes more space.
+**Simple:** Printing a separate instruction booklet in each language instead of one booklet with a translator.
+
+### nullable type (T?)
+**Meaning:** A type that explicitly permits null in addition to its normal values, written T? in Kotlin, C# and Swift. With null safety, non-nullable types reject null and the compiler forces checks before using a nullable value.
+**Usage:** "Make email a nullable type, since guests don't have one, and the compiler will make us check it."
+**Related:** null safety, option type (Option / Maybe), null pointer dereference, type narrowing (type guard, smart cast)
+**Plain:** A marking that says a value is allowed to be empty, so the program must check before using it.
+**Simple:** A form field marked 'optional': whoever reads the form knows to check whether it was filled in.
+
+### strong vs weak typing
+**Meaning:** An informal scale of how strictly a language prevents operations on mismatched types: strongly typed languages reject or require explicit conversions, while weakly typed ones convert implicitly, as when JavaScript evaluates "5" - 1 to 4. It is separate from static versus dynamic typing.
+**Usage:** "Python is dynamic but strongly typed, so adding a string to an int raises an error."
+**Related:** static typing (static type system), dynamic typing (dynamic type system), type conversion (type cast, coercion), type safety
+**Plain:** How strictly a language stops you mixing different kinds of data, like text and numbers, without saying so explicitly.
+**Simple:** A strict teacher rejects an answer in the wrong units; a lenient one quietly converts it for you, sometimes wrongly.
+
+### top type (any, Object, unknown)
+**Meaning:** The type that is a supertype of every other type, so any value can be assigned to it, such as Object in Java, Any in Kotlin, or any and unknown in TypeScript. unknown is safe because it requires narrowing before use.
+**Usage:** "Type the parsed JSON as unknown, not any, so we must validate it before using it."
+**Related:** bottom type (never), subtyping (subtype relation), gradual typing (optional typing), type narrowing (type guard, smart cast)
+**Plain:** The most general kind in a type system, which can hold any value at all.
+**Simple:** A 'miscellaneous' bin that accepts anything, so you must look inside before using what you pull out.
+
+### truthy and falsy
+**Meaning:** Values treated as true or false when used in a boolean context, such as an if condition. In JavaScript, 0, "", null, undefined, NaN and false are falsy; Python also treats empty collections as falsy.
+**Usage:** "An empty string is falsy, so the default kicked in even though the user cleared the field on purpose."
+**Related:** type conversion (type cast, coercion), boolean (bool), nullish coalescing, JavaScript (JS, ECMAScript)
+**Plain:** Some languages treat values like zero or empty text as 'no' and most other values as 'yes' when making a decision.
+**Simple:** Treating an empty wallet as 'no money' and any wallet with coins as 'yes', without counting.
+
+### type deduction (auto, var)
+**Meaning:** The compiler determining a variable's or template argument's type from its initializer or call arguments, as with auto in C++, var in Java and C#, and let in Rust. It is local inference: the type is still fixed at compile time.
+**Usage:** "Use auto for the iterator; type deduction gets it right and the line stays readable."
+**Related:** type inference (type inference), static typing (static type system), generics (generics / parametric polymorphism)
+**Plain:** The compiler works out a variable's type from the value you give it, so you don't have to write the type out.
+**Simple:** Labeling a jar 'same as what's inside': pour in rice and it's a rice jar from then on.
+
+### type erasure
+**Meaning:** Removing generic type information during compilation so that at runtime all instantiations share one representation, as with Java generics where List<String> and List<Integer> are both just List. In C++ it also names a technique, like std::function, hiding concrete types behind a uniform interface.
+**Usage:** "Because of type erasure you can't check instanceof List<String> at runtime."
+**Related:** generics (generics / parametric polymorphism), reified generics, monomorphization, Java
+**Plain:** The detailed type information used for checking is thrown away after compiling, so the running program sees only a general version.
+**Simple:** Packing items into identical plain boxes after checking them; later, nobody can tell what's inside from the outside.
+
+### type narrowing (type guard, smart cast)
+**Meaning:** A type checker refining a variable's type within a branch after a runtime check, such as typeof, instanceof, a null check or a custom type guard. TypeScript calls it narrowing; Kotlin performs smart casts.
+**Usage:** "After the null check the variable is narrowed to string, so no cast is needed."
+**Related:** union type (union type), nullable type (T?), flow-sensitive typing, structural pattern matching (match expression)
+**Plain:** After the program checks what kind of value something is, the checker remembers and allows uses that fit that kind.
+**Simple:** Once you've confirmed the caller is a doctor, you can ask medical questions without checking again.
+
+### type parameter (type variable, generic parameter)
+**Meaning:** A placeholder for a type in a generic class, function or interface, such as T in List<T>, filled in with a concrete type at use. It can be constrained to types meeting a bound, interface or trait.
+**Usage:** "Add a second type parameter for the key so the cache isn't hardcoded to strings."
+**Related:** generics (generics / parametric polymorphism), bounded type (bounded type parameter), C++ concepts, const generics
+**Plain:** A blank in a reusable piece of code that stands for a kind of data, filled in when the code is actually used.
+**Simple:** A form letter with 'Dear ___': the blank is filled with a different name each time it's sent.
+
+### C++ concepts
+**Meaning:** A C++20 feature for naming compile-time requirements on template arguments, such as std::integral or a custom Sortable, and constraining templates with them. They replace much SFINAE code and produce far clearer error messages.
+**Usage:** "Constrain the template with std::integral so passing a float gives a readable error."
+**Related:** SFINAE (substitution failure is not an error), type traits, generics (generics / parametric polymorphism), trait (trait)
+**Plain:** A C++ feature for stating clearly what a reusable piece of code requires of the data types it works with.
+**Simple:** A job ad that lists required skills up front, so unsuitable applicants are turned away with a clear reason.
+
+### const generics (non-type template parameter)
+**Meaning:** Generic parameters that are compile-time values rather than types, such as an array length N in Rust's [T; N] or C++'s std::array<T, N>. They let types encode sizes or other constants checked at compile time.
+**Usage:** "With const generics the matrix size is part of the type, so multiplying mismatched sizes won't compile."
+**Related:** type parameter (type variable, generic parameter), generics (generics / parametric polymorphism), constexpr (consteval), fixed-size array
+**Plain:** Letting a reusable piece of code be customized by a fixed number, like a size, that is checked before the program runs.
+**Simple:** An egg carton type marked 'holds exactly 12', so a 6-egg box can't be swapped in by mistake.
+
+### Hindley-Milner type inference (HM, Algorithm W)
+**Meaning:** A classic type system and inference algorithm that deduces the most general polymorphic type of every expression without annotations, using unification of type constraints. It underlies ML, OCaml and Haskell's core type inference.
+**Usage:** "Thanks to Hindley-Milner, the compiler infers map's full polymorphic type with no annotations at all."
+**Related:** type inference (type inference), unification, parametric polymorphism (parametric polymorphism), Haskell
+**Plain:** A well-known method that lets a compiler figure out the types of everything in a program on its own, in the most general form.
+**Simple:** Solving a Sudoku: from a few given numbers, every other cell is worked out by logic alone.
+
+### intersection type (A & B)
+**Meaning:** A type whose values satisfy several types at once, having all their members, written A & B in TypeScript. It is used to combine interfaces or mixins, and is the counterpart of a union type.
+**Usage:** "The props are an intersection type of BaseProps & WithTheme, so both sets of fields are required."
+**Related:** union type (union type), structural typing (structural typing), mixin (mixin), subtyping (subtype relation)
+**Plain:** A type that means 'all of these at once': a value must have every feature of each listed type.
+**Simple:** A job needing someone who is both a licensed driver and a qualified nurse; one skill isn't enough.
+
+### linear type (affine type)
+**Meaning:** A type system feature where a value must be used exactly once (linear) or at most once (affine), so resources cannot be duplicated or used after being consumed. Rust's ownership is affine; Haskell and others offer linear types.
+**Usage:** "Rust's moves are affine types: once the socket is passed on, the compiler forbids using it again."
+**Related:** borrow checker, ownership (ownership), move semantics (move), resource leak
+**Plain:** A rule that a value can only be used once, or at most once, so things like a file or a payment can't be reused by mistake.
+**Simple:** A single-use ticket: once scanned at the gate, it can't get anyone else in.
+
+### literal type
+**Meaning:** A type with exactly one value, such as the string "GET" or the number 42, used in TypeScript and Python's Literal. Unions of literal types model fixed sets of allowed values with compile-time checking.
+**Usage:** "Type method as 'GET' | 'POST', a union of literal types, so typos fail to compile."
+**Related:** union type (union type), enum (enumeration), type narrowing (type guard, smart cast), singleton type
+**Plain:** A type that allows exactly one specific value, so the checker can catch any other value, like a typo.
+**Simple:** A dropdown menu offering only 'Yes' or 'No', instead of a free text box where anything could be typed.
+
+### phantom type
+**Meaning:** A type parameter that appears in a type's signature but is not used in its data, serving only as a compile-time tag. It lets the compiler distinguish, for example, validated from unvalidated input or meters from feet at no runtime cost.
+**Usage:** "Tag the IDs with a phantom type so a UserId can't be passed where an OrderId is expected."
+**Related:** type parameter (type variable, generic parameter), newtype, zero-cost abstraction, type safety
+**Plain:** An invisible label added to a type, used only so the checker can tell apart things that look identical underneath.
+**Simple:** Two identical keys, one tagged 'front door' and one 'garage', so you never try the wrong one.
+
+### reified generics
+**Meaning:** Generics whose type arguments are kept at runtime, so code can inspect them, create instances or check instanceof against a specific instantiation. C# generics are reified, unlike Java's erased generics; Kotlin offers reified type parameters for inline functions.
+**Usage:** "In C# reified generics let us call typeof(T) to choose the serializer at runtime."
+**Related:** type erasure, generics (generics / parametric polymorphism), reflection (reflection), monomorphization
+**Plain:** Reusable code that still remembers, while the program runs, exactly which kind of data it was set up for.
+**Simple:** Boxes that keep their contents label after shipping, so the warehouse can sort them without opening each one.
+
+### type soundness (type safety theorem)
+**Meaning:** The property that a type system's guarantees hold at runtime: a well-typed program cannot reach a type error such as calling a method that doesn't exist. Many practical systems, such as TypeScript's, are deliberately unsound in places.
+**Usage:** "TypeScript isn't sound, so a cast can still smuggle a number where a string is typed."
+**Related:** static typing (static type system), type safety, progress and preservation, gradual typing (optional typing)
+**Plain:** A guarantee that if the type checker approves a program, the program will never hit a type mix-up while running.
+**Simple:** A safety inspector whose approval truly means the building won't collapse, not just that the paperwork looks right.

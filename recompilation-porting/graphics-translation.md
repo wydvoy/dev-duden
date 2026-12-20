@@ -400,3 +400,94 @@ Terms for moving rendering between graphics APIs, shader models, and fixed-funct
 **Related:** Wine, Vulkan, Direct3D, compatibility layer
 **Plain:** A tool that converts the graphics instructions Windows games use into a different graphics system available on Linux.
 **Simple:** Like converting a recipe from cups to grams so a kitchen with only a scale can still cook it.
+
+### emulator upscaling (internal resolution scaling)
+**Meaning:** An option in emulators and ports that renders 3D scenes at a multiple of the original console's native resolution, then outputs the sharper image. It improves clarity but can break effects that assumed the original pixel size.
+**Usage:** "At 4x internal resolution scaling the bloom effect misaligns, so we fixed the shader to use normalised coordinates."
+**Related:** render resolution (internal resolution), widescreen hack, HD texture pack, emulator (embedded sense, e.g. QEMU)
+**Plain:** An emulator setting that draws an old game's 3D graphics at a much higher resolution than the original machine could, making it look sharper.
+**Simple:** Like redrawing an old cartoon on a bigger canvas so the lines stay crisp on a large modern TV.
+
+### MoltenVK
+**Meaning:** An open-source implementation of a large subset of the Vulkan graphics API that runs on Apple's Metal, translating Vulkan calls and SPIR-V shaders. It lets Vulkan applications and translation layers run on macOS and iOS.
+**Usage:** "The Mac build uses MoltenVK, so we avoid Vulkan features it cannot map to Metal."
+**Related:** Vulkan, Metal (Apple graphics API), SPIRV-Cross, DXVK
+**Plain:** A free translation layer that lets programs written for one graphics system, Vulkan, run on Apple devices, which only use Apple's own system, Metal.
+**Simple:** Like a plug adapter that lets a European appliance work in an American socket.
+
+### MSL (Metal Shading Language)
+**Meaning:** Apple's C++-based language for writing GPU shaders and compute kernels for the Metal API. Ports to Apple platforms translate HLSL or GLSL shaders into MSL, often via SPIR-V tooling or Apple's converters.
+**Usage:** "The shader cross-compiler outputs MSL for the iOS build and HLSL for Windows."
+**Related:** Metal (Apple graphics API), HLSL (High-Level Shader Language), SPIRV-Cross, Metal Shader Converter
+**Plain:** The programming language used to write small graphics programs that run on the graphics chip in Apple devices.
+**Simple:** Like a regional dialect: the same lighting recipe must be rewritten in Apple's wording to work on an iPhone.
+
+### SPIRV-Cross
+**Meaning:** An open-source tool and library that converts SPIR-V shader bytecode back into high-level shading languages such as GLSL, HLSL and MSL, and reflects shader resources. It is a common step in cross-platform shader pipelines.
+**Usage:** "We compile HLSL to SPIR-V once, then SPIRV-Cross emits the MSL and GLSL variants."
+**Related:** shader bytecode (DXIL, SPIR-V), glslang, MSL (Metal Shading Language), naga
+**Plain:** A free tool that converts graphics programs from a neutral compiled form into the specific languages different systems need, such as Apple's or OpenGL's.
+**Simple:** Like turning one picture-only instruction sheet into written manuals in several different languages.
+
+### VKD3D-Proton
+**Meaning:** An open-source implementation of Direct3D 12 on top of Vulkan, maintained for Proton, that translates D3D12 calls and DXIL shaders so Windows games run on Linux. It complements DXVK, which covers Direct3D 9 to 11.
+**Usage:** "The DX12 path works on the Linux handheld through VKD3D-Proton, but the DX11 path uses DXVK."
+**Related:** DXVK, Proton (Steam Play), Direct3D 12 (D3D12, DirectX 12), D3D to Vulkan translation
+**Plain:** A free translation layer that lets Windows games using Microsoft's newer DirectX 12 graphics run on Linux, by turning those graphics commands into Vulkan ones.
+**Simple:** Like an interpreter at an embassy, turning one country's official requests into the language the host country's staff speak.
+
+### widescreen hack (widescreen patch)
+**Meaning:** A patch or emulator option that adjusts a 4:3 game's projection, field of view and often HUD placement so it renders correctly on 16:9 or wider screens instead of stretching. It may reveal unrendered or culled areas at the edges.
+**Usage:** "The widescreen hack works, but enemies pop in at the edges because the game culls to the old frustum."
+**Related:** aspect ratio (display), FOV scaling (Hor+, Vert-, aspect ratio scaling), emulator upscaling, culling (frustum culling)
+**Plain:** A modification that lets an old game made for square-ish TVs fill a modern wide screen properly, showing more of the scene instead of stretching it.
+**Simple:** Like widening a theatre stage so the audience sees more scenery, rather than stretching the actors to fill the space.
+
+### DXBC (DirectX bytecode)
+**Meaning:** The legacy compiled shader bytecode format used by Direct3D 10 and 11, produced by the FXC compiler. Translation layers such as DXVK convert DXBC to SPIR-V, and it has been superseded by DXIL for Direct3D 12 and Shader Model 6.
+**Usage:** "Older titles ship only DXBC, so the translation layer needs a separate DXBC-to-SPIR-V path."
+**Related:** shader bytecode (DXIL, SPIR-V), DXVK, Direct3D 11 (D3D11, DirectX 11), HLSL (High-Level Shader Language)
+**Plain:** The older compiled format of Windows graphics programs used by DirectX 10 and 11 games. Translation tools must convert it to run those games elsewhere.
+**Simple:** Like an old document format: newer software replaced it, but many games still use it, so converters must still read it.
+
+### gl4es
+**Meaning:** An open-source library that implements desktop OpenGL, including legacy fixed-function features, on top of OpenGL ES. It lets older desktop games and applications run on mobile, ARM boards and handhelds that only provide OpenGL ES drivers.
+**Usage:** "The port loads gl4es because the handheld GPU only exposes OpenGL ES 2."
+**Related:** OpenGL (OpenGL ES), fixed-function to shader conversion, Zink, box64 / box86
+**Plain:** A free translation layer that lets programs written for full desktop graphics run on phones and small devices that only support a lighter version.
+**Simple:** Like a converter that lets a full-size desktop game controller work with a tablet that only has a small port.
+
+### glslang
+**Meaning:** The Khronos reference compiler front end that validates GLSL and HLSL shaders and compiles them to SPIR-V. It is used both as a command-line tool and as a library inside engines and shader pipelines.
+**Usage:** "CI runs glslang validation on every shader so syntax errors fail before packaging."
+**Related:** GLSL (OpenGL Shading Language), SPIRV-Cross, shader bytecode (DXIL, SPIR-V), shader compilation (DXC, SPIR-V)
+**Plain:** The official checker and compiler for graphics programs written in common shader languages, turning them into a neutral compiled form graphics drivers accept.
+**Simple:** Like the official grammar checker and translator that turns a draft letter into a standard form every post office accepts.
+
+### Metal Shader Converter
+**Meaning:** Apple's tool and library that converts compiled DXIL shaders, the Direct3D 12 shader format, directly into Metal libraries. It helps bring Windows games to macOS without rewriting shaders by hand.
+**Usage:** "We feed DXC output to Metal Shader Converter instead of maintaining separate MSL sources."
+**Related:** MSL (Metal Shading Language), shader bytecode (DXIL, SPIR-V), Metal (Apple graphics API), SPIRV-Cross
+**Plain:** An Apple tool that converts graphics programs compiled for Windows games into the form Apple's graphics system uses, making Mac ports easier.
+**Simple:** Like a converter box that turns a foreign TV signal into one your own TV can display.
+
+### naga
+**Meaning:** A shader translator written in Rust, part of the wgpu project, that parses WGSL, SPIR-V and GLSL into an intermediate representation, validates it, and writes SPIR-V, HLSL, MSL, GLSL or WGSL. It powers shader handling in wgpu-based engines and browsers.
+**Usage:** "Our WGSL shaders go through naga at startup to produce MSL on Mac and HLSL on Windows."
+**Related:** WebGPU, SPIRV-Cross, MSL (Metal Shading Language), glslang
+**Plain:** A free tool that translates graphics programs between several shader languages, so one version can run on Windows, Mac, Linux and in web browsers.
+**Simple:** Like a universal translator that reads one recipe and rewrites it for kitchens in several countries.
+
+### scanline timing (raster effects)
+**Meaning:** Visual effects on older hardware produced by changing video registers partway through drawing a frame, timed to specific scanlines, such as split scrolling or colour changes. Emulators and ports must reproduce the timing or the effect breaks.
+**Usage:** "The status bar wobbles because our scanline timing fires the scroll change one line late."
+**Related:** vertical blank (VBlank), cycle-accurate emulation, MMIO emulation, CRT filter (scanline shader, CRT shader)
+**Plain:** Old games changed screen settings while the picture was still being drawn, line by line, to create special effects. Emulators must copy that exact timing.
+**Simple:** Like a painter switching brush colour halfway down a wall in one sweep; switch a moment late and the stripe is in the wrong place.
+
+### Zink
+**Meaning:** A Mesa driver that implements OpenGL on top of Vulkan, translating OpenGL calls and shaders into Vulkan. It lets devices with only Vulkan drivers run OpenGL applications and helps ports avoid maintaining separate OpenGL drivers.
+**Usage:** "On that GPU the OpenGL driver is buggy, so we run the game through Zink instead."
+**Related:** OpenGL (OpenGL ES), Vulkan, gl4es, DXVK
+**Plain:** A free graphics driver that lets programs written for the older OpenGL graphics system run on devices that only support the newer Vulkan system.
+**Simple:** Like an old remote that still works because a small adapter translates its signals for a new TV.

@@ -305,3 +305,87 @@
 **Related:** IRQL, BSOD (blue screen of death), DPC, paged pool
 **Plain:** A Windows crash caused by a hardware driver reading memory it wasn't allowed to touch at that moment.
 **Simple:** Like a surgeon reaching for a tool that was put away in another room mid-operation.
+
+### WinDbg core triage commands (!process, !thread, lm, k)
+**Meaning:** Basic WinDbg commands used in crash and hang triage: k shows the current thread's call stack, lm lists loaded modules (lmv adds version and timestamp details), !process inspects processes and their threads, and !thread shows a thread's state, IRP list and stack.
+**Usage:** "After !analyze -v, run lmvm on the suspect driver to get its timestamp, then !thread to see what it was waiting on."
+**Related:** WinDbg, !analyze -v (WinDbg), crash dump (dump file), call stack
+**Plain:** A handful of basic commands in Microsoft's debugger for looking inside a crashed Windows system: what was running, which drivers were loaded and the steps leading up.
+**Simple:** A detective's first questions at a scene: who was here, what were they doing, and what happened just before.
+
+### active memory dump (automatic memory dump)
+**Meaning:** Windows crash dump settings: an automatic memory dump records kernel memory like a kernel dump while letting Windows size the page file automatically; an active memory dump captures physical memory in use, excluding free pages and, on hosts, most guest VM memory.
+**Usage:** "Set the server to an active memory dump; a full dump of 512 GB is impractical, but we need user-mode pages too."
+**Related:** crash dump (dump file), minidump, page file, WinDbg
+**Plain:** Two Windows settings for what gets saved when the system crashes: one saves the core system memory, the other saves all memory actually in use.
+**Simple:** After a car accident, saving the dashcam plus the engine log, rather than every second of footage ever recorded.
+
+### Bugcheck 0x101 (CLOCK_WATCHDOG_TIMEOUT)
+**Meaning:** A Windows stop error raised when a secondary processor fails to respond to an expected clock interrupt within the allotted time, meaning that CPU is hung. Causes include firmware or hardware faults, overclocking and drivers spinning with interrupts disabled.
+**Usage:** "It's a 0x101 on the hypervisor host; check which processor stopped responding and update the BIOS microcode."
+**Related:** Bugcheck 0x124, interrupt, deadlock, crash dump (dump file)
+**Plain:** A Windows blue-screen crash that happens when one of the computer's processors freezes and stops answering the system's regular check-ins.
+**Simple:** A relay team member who stops responding to the walkie-talkie check, so the coach halts the race.
+
+### Bugcheck 0x139 (KERNEL_SECURITY_CHECK_FAILURE)
+**Meaning:** A Windows stop error raised when the kernel detects corruption of a critical data structure, often via a failed security check such as a corrupted list entry or stack buffer overrun. It is typically caused by a driver writing out of bounds.
+**Usage:** "The 0x139 parameter says a LIST_ENTRY was corrupted; turn on Driver Verifier special pool to catch the culprit."
+**Related:** Driver Verifier, buffer overflow, memory corruption, crash dump (dump file)
+**Plain:** A Windows blue-screen crash triggered when the core of the system notices that important internal data has been damaged, usually by a faulty driver.
+**Simple:** A bank vault alarm going off because a seal on an important ledger is broken.
+
+### Bugcheck 0x7B (INACCESSIBLE_BOOT_DEVICE)
+**Meaning:** A Windows stop error during startup meaning the system lost access to the boot volume, commonly due to a missing or wrong storage controller driver, changed disk controller mode, or a corrupted file system or boot configuration.
+**Usage:** "Switching the controller from AHCI to RAID in firmware gave us a 0x7B on the next boot."
+**Related:** boot process, storage driver, UEFI (Unified Extensible Firmware Interface), boot loader
+**Plain:** A Windows blue-screen crash at startup that means the system can't reach the disk it starts from, often because of a missing disk driver.
+**Simple:** Arriving home to find your key no longer fits the front door lock.
+
+### Bugcheck 0x7E (SYSTEM_THREAD_EXCEPTION_NOT_HANDLED)
+**Meaning:** A Windows stop error raised when a kernel system thread causes an exception, such as an access violation, that no handler catches. The parameters give the exception code and faulting address, which usually point to the responsible driver.
+**Usage:** "The 0x7E faults inside the storage filter driver; load the dump and set the context with .cxr from parameter 4."
+**Related:** exception handling, access violation, WinDbg, crash dump (dump file)
+**Plain:** A Windows blue-screen crash that happens when a core background task hits an error that nothing was prepared to handle.
+**Simple:** A factory machine jams and no one on shift knows how to clear it, so the whole line stops.
+
+### Bugcheck 0x7F (UNEXPECTED_KERNEL_MODE_TRAP)
+**Meaning:** A Windows stop error raised when the CPU generates a trap the kernel cannot handle, most often a double fault caused by kernel stack overflow, or a divide-by-zero or hardware fault in kernel mode. The first parameter identifies the trap type.
+**Usage:** "First parameter 8 on the 0x7F means double fault; check for a kernel stack overflow from deep filter recursion."
+**Related:** double fault, kernel stack overflow, Exception model (faults and system calls), crash dump (dump file)
+**Plain:** A Windows blue-screen crash that happens when the processor reports a serious error the system's core cannot recover from, often running out of working space.
+**Simple:** A fire alarm going off while the fire crew is already busy with another fire they can't leave.
+
+### Bugcheck 0x9F (DRIVER_POWER_STATE_FAILURE)
+**Meaning:** A Windows stop error raised when a driver handles a power transition inconsistently or holds a power IRP too long, such as during sleep, hibernate or device power-down. The dump identifies the blocked IRP and the device stack holding it.
+**Usage:** "The laptop bluescreens with 0x9F on sleep; !irp on parameter 4 shows the Wi-Fi driver never completed the power IRP."
+**Related:** Power IRP, IRP (I/O Request Packet), power management, crash dump (dump file)
+**Plain:** A Windows blue-screen crash that happens when a driver doesn't finish its part in time while the computer goes to sleep, wakes or turns a device off.
+**Simple:** Everyone leaves the office for the night, but one person never hands back the keys, so the building can't be locked.
+
+### Bugcheck 0xEF (CRITICAL_PROCESS_DIED)
+**Meaning:** A Windows stop error raised when a process the system marks as critical, such as csrss.exe, wininit.exe or smss.exe, terminates unexpectedly. Windows cannot continue without it, so it halts deliberately.
+**Usage:** "The 0xEF shows csrss exited; check whether security software or disk corruption killed it."
+**Related:** process, crash dump (dump file), system service, WinDbg
+**Plain:** A Windows blue-screen crash that happens when one of the essential background programs Windows needs to run suddenly stops.
+**Simple:** If the pilot leaves the cockpit mid-flight, the plane's autopilot ends the flight.
+
+### Bugcheck 0xFC / 0xBE (ATTEMPTED_EXECUTE_OF_NOEXECUTE_MEMORY, ATTEMPTED_WRITE_TO_READONLY_MEMORY)
+**Meaning:** Windows stop errors raised when kernel code tries to execute memory marked non-executable (0xFC) or write to read-only memory (0xBE). They usually indicate a corrupted pointer, a buggy driver, or code patching blocked by memory protections.
+**Usage:** "It's a 0xBE in our driver; we're writing into a read-only section after the image loaded."
+**Related:** DEP (Data Execution Prevention, NX bit), memory protection, page table, crash dump (dump file)
+**Plain:** Windows blue-screen crashes caused by system code trying to run data that isn't allowed to run, or changing memory that is locked against changes.
+**Simple:** Trying to write on a museum display case's glass, or following a shopping list as if it were driving directions.
+
+### crash utility (crash tool, Linux vmcore analysis)
+**Meaning:** An interactive tool for analysing Linux kernel crash dumps (vmcore files from kdump) or live systems, using the kernel's debug symbols. Commands like bt, log, ps and kmem show backtraces, the kernel log, tasks and memory state at crash time.
+**Usage:** "Open the vmcore with crash and run bt to see which task panicked and the kernel log just before."
+**Related:** kdump, kernel panic, crash dump (dump file), debug symbols
+**Plain:** A Linux tool for looking inside the saved memory from a crashed system to find out what went wrong.
+**Simple:** An accident investigator reading the black box flight recorder after a crash.
+
+### double fault
+**Meaning:** A CPU exception raised when a second exception occurs while the processor is trying to deliver a first one, for example when a kernel stack overflow prevents pushing the exception frame. On Windows it usually surfaces as bugcheck 0x7F with parameter 8.
+**Usage:** "It's a double fault: the stack overflowed, so the page fault handler itself faulted."
+**Related:** Bugcheck 0x7F (UNEXPECTED_KERNEL_MODE_TRAP), kernel stack overflow, Exception model (faults and system calls), triple fault
+**Plain:** An error that happens while the processor is already trying to handle another error. It usually means the system must stop.
+**Simple:** Tripping while running to pick yourself up from an earlier fall.

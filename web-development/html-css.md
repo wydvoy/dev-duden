@@ -211,3 +211,178 @@ Terms for HTML structure, CSS styling and page layout.
 **Related:** CSS positioning (static, relative, absolute, fixed, sticky), stacking context
 **Plain:** A style setting that decides which items appear on top when they overlap on a web page.
 **Simple:** Like stacking papers on a desk: a higher number means the sheet is placed further up the pile.
+
+### container query (@container)
+**Meaning:** A CSS feature that applies styles based on the size or style of an ancestor declared as a query container, instead of the viewport. It lets reusable components adapt to the space they are placed in.
+**Usage:** "Use a container query on the card so it switches to a row layout when the sidebar is wide enough."
+**Related:** media query (@media), responsive web design (RWD), CSS Grid (grid layout), component
+**Plain:** A way to make a part of a web page change its look based on the size of the box it sits in, not the whole screen.
+**Simple:** Like a sofa that folds into a chair when placed in a small room and opens fully in a big one.
+
+### CSS reset (normalize.css)
+**Meaning:** A stylesheet loaded first to remove or even out browsers' default styles. A hard reset zeros margins, padding and font sizes; normalize.css instead keeps useful defaults and fixes inconsistencies between browsers.
+**Usage:** "Pull in a modern CSS reset so headings don't get different margins in every browser."
+**Related:** user agent stylesheet, CSS cascade, cross-browser testing, CSS box model
+**Plain:** A starter set of style rules that wipes out or evens out each browser's built-in styling so a page looks the same everywhere.
+**Simple:** Like priming a wall before painting so old colours don't show through differently in each room.
+
+### CSS transform (translate, rotate, scale)
+**Meaning:** The CSS transform property moves, rotates, scales or skews an element visually in 2D or 3D without changing the space it occupies in layout. Transforms are GPU-friendly, so they are preferred for smooth animations.
+**Usage:** "Animate transform instead of top and left so the browser doesn't recalculate layout every frame."
+**Related:** CSS transition, CSS animation (@keyframes rule), compositing, reflow
+**Plain:** A styling instruction that slides, turns, enlarges or tilts an item on a web page without pushing other items around.
+**Simple:** Like moving a sticker on a window: the sticker shifts, but the window frame stays put.
+
+### dialog element (`<dialog>`)
+**Meaning:** A native HTML element for modal and non-modal dialogs. Calling showModal() opens it in the top layer with a ::backdrop, makes the rest of the page inert and handles Escape to close, giving accessible focus behavior without custom scripts.
+**Usage:** "Replace the hand-rolled modal with a dialog element; focus trapping and Escape come for free."
+**Related:** Dialog pattern (modal dialog), Popover API, focus trap, top layer
+**Plain:** A built-in web page building block for pop-up boxes, such as confirmation windows, that handles keyboard and screen-reader behaviour automatically.
+**Simple:** Like a ready-made pop-up card in a greeting card kit, instead of cutting and gluing your own.
+
+### DOCTYPE (standards mode, quirks mode)
+**Meaning:** The `<!DOCTYPE html>` declaration at the top of an HTML document tells the browser to render it in standards mode. Without it, browsers fall back to quirks mode, which emulates old, nonstandard layout behaviour.
+**Usage:** "The table widths were weird because the template lost its DOCTYPE and the page fell into quirks mode."
+**Related:** HTML (HyperText Markup Language), CSS box model, user agent stylesheet, rendering engine
+**Plain:** A short line at the start of a web page telling the browser to follow modern rules; leaving it out makes the browser behave in old-fashioned ways.
+**Simple:** Like writing "metric" at the top of a recipe so the cook doesn't guess you meant old cups and ounces.
+
+### favicon (site icon)
+**Meaning:** A small icon linked from a page's head, shown in browser tabs, bookmarks, history and home-screen shortcuts. Modern sites provide several sizes and formats such as ICO, PNG, SVG and an apple-touch-icon.
+**Usage:** "Add an SVG favicon with a dark-mode variant so the tab icon doesn't vanish on dark themes."
+**Related:** web app manifest, meta tag, HTML (HyperText Markup Language), PWA
+**Plain:** The tiny picture that appears next to a website's name in browser tabs and bookmarks.
+**Simple:** Like the small logo sticker on a folder tab that helps you spot the right folder fast.
+
+### HTML entity (character reference)
+**Meaning:** A code in HTML that represents a character, written as a named reference such as `&amp;` or `&lt;`, or a numeric one such as `&#169;`. It is used for reserved characters and is part of escaping untrusted output.
+**Usage:** "Encode the user's name as HTML entities before inserting it, or a stray < will break the markup."
+**Related:** output encoding, XSS, HTML (HyperText Markup Language), Unicode
+**Plain:** A short code in a web page that stands for a special character, like a less-than sign, so the browser shows it instead of treating it as code.
+**Simple:** Like writing "quote" in a telegram instead of a quotation mark, so the operator doesn't misread it.
+
+### HTML input types (`<input type>`)
+**Meaning:** Values of the input element's type attribute, such as text, email, number, date, checkbox, radio, range and file. They select built-in controls, mobile keyboards and validation, reducing custom JavaScript.
+**Usage:** "Use type=email and type=tel so phones show the right keyboard."
+**Related:** HTML form (`<form>`), form validation (constraint validation), HTML attribute, accessibility
+**Plain:** Settings that tell a web form box what kind of answer it expects, like an email, a number or a date, so the browser helps the user enter it.
+**Simple:** Like a form with a calendar for dates and tick boxes for yes or no, instead of blank lines everywhere.
+
+### margin collapsing (collapsing margins)
+**Meaning:** A CSS rule where vertical margins of adjacent block elements, or of a parent and its first or last child, combine into a single margin equal to the larger one instead of adding up. Flex and grid items do not collapse.
+**Usage:** "The gap is 24px, not 40px, because the paragraph margins collapse."
+**Related:** CSS box model, block formatting context (BFC), display property (CSS display), CSS Grid (grid layout)
+**Plain:** A web page styling rule where the empty space above and below stacked items merges into one gap instead of adding together.
+**Simple:** Like two people each asking for a metre of space in a queue; they stand one metre apart, not two.
+
+### mobile-first design
+**Meaning:** A design and CSS approach that starts with the layout for small screens and adds enhancements for larger ones using min-width media queries. It keeps the baseline light and prioritizes essential content.
+**Usage:** "Write the base styles mobile-first, then add min-width breakpoints for tablet and desktop."
+**Related:** responsive web design (RWD), media query (@media), responsive breakpoint (CSS breakpoint), progressive enhancement
+**Plain:** Designing a website for phones first, then adding extras for bigger screens like tablets and computers.
+**Simple:** Like packing a backpack with essentials first, then adding extras only if you take the bigger suitcase.
+
+### CSS overflow (hidden, auto, scroll)
+**Meaning:** The overflow property controls what happens when content is larger than its box: visible lets it spill out, hidden or clip cuts it off, and auto or scroll add scrollbars. Values other than visible and clip also create a new block formatting context.
+**Usage:** "The dropdown is clipped because its parent has overflow: hidden."
+**Related:** CSS box model, block formatting context (BFC), scroll snap, CSS positioning (static, relative, absolute, fixed, sticky)
+**Plain:** A style setting that decides what happens when content is too big for its box: spill out, get cut off, or become scrollable.
+**Simple:** Like a too-full drawer: let things stick out, trim them off, or add a sliding extension.
+
+### viewport units (vw, vh, dvh)
+**Meaning:** CSS length units relative to the viewport: 1vw is 1% of its width and 1vh 1% of its height. Newer dynamic (dvh), small (svh) and large (lvh) units handle mobile browser toolbars that resize the viewport.
+**Usage:** "Use 100dvh for the full-screen hero; 100vh jumps when the mobile address bar hides."
+**Related:** CSS units (px, em, rem, %), browser viewport (layout viewport, visual viewport), clamp(), responsive web design (RWD)
+**Plain:** Measurements for web page sizes based on a percentage of the visible screen area, so items scale with the window.
+**Simple:** Like saying "half the window wide" instead of "30 centimetres" when hanging a curtain.
+
+### web font (@font-face)
+**Meaning:** A font file, usually WOFF2, downloaded by the browser and declared with the CSS @font-face rule. Loading strategy, font-display and subsetting affect performance and flashes of invisible or unstyled text.
+**Usage:** "Self-host the web font as WOFF2 with font-display: swap so text shows immediately."
+**Related:** FOIT / FOUT, web performance, CSS (Cascading Style Sheets), preload
+**Plain:** A typeface that a website sends to your browser so text looks the same for everyone, even if the font isn't installed.
+**Simple:** Like a restaurant bringing its own plates to a catering event so the dishes look exactly as planned.
+
+### :has() selector (parent selector)
+**Meaning:** A CSS relational pseudo-class that matches an element if it contains, or is followed by, elements matching the given selector, such as form:has(:invalid). It allows styling a parent or earlier sibling based on its content, previously possible only with JavaScript.
+**Usage:** "Use .card:has(img) to give cards with images a different layout, no extra class needed."
+**Related:** CSS selector, pseudo-class (:hover, :focus), CSS specificity, container query
+**Plain:** A style rule that picks an item on a web page based on what is inside it, like styling a box only if it holds a picture.
+**Simple:** Like a rule saying "put a red sticker on any box that contains glass", checked by looking inside.
+
+### block formatting context (BFC)
+**Meaning:** A CSS layout region where block boxes are laid out independently of the outside: it contains its floats and its margins do not collapse with children. Created by display: flow-root, overflow other than visible, flex or grid items, and others.
+**Usage:** "Give the wrapper display: flow-root to start a new BFC so it wraps the floated image."
+**Related:** margin collapsing, float, CSS overflow, display property (CSS display)
+**Plain:** A self-contained area of a web page where the layout inside does not leak out or get affected by things around it.
+**Simple:** Like a fenced garden plot: what grows inside stays inside and the neighbours' plants don't creep in.
+
+### cascade layers (@layer)
+**Meaning:** A CSS feature that groups rules into named layers with an explicit priority order, so layer order decides conflicts before specificity does. It helps manage resets, frameworks and component styles without specificity battles.
+**Usage:** "Put the framework in a lower @layer so our overrides win without !important."
+**Related:** CSS cascade, CSS specificity, CSS reset, CSS nesting
+**Plain:** A way of sorting a website's style rules into ranked groups, so you control which group wins when rules disagree.
+**Simple:** Like stacking transparent sheets in a set order; the top sheet's drawings always show over the ones below.
+
+### clamp() (fluid typography)
+**Meaning:** A CSS function, clamp(min, preferred, max), that returns the preferred value but never below the minimum or above the maximum. Combined with viewport units it creates sizes that scale smoothly between limits, often for font sizes.
+**Usage:** "Set font-size: clamp(1rem, 2.5vw, 2rem) so the heading grows with the screen but never gets silly."
+**Related:** viewport units, CSS units (px, em, rem, %), responsive web design (RWD), media query (@media)
+**Plain:** A style setting that lets a size, such as text size, grow or shrink with the screen but stay within a smallest and largest limit.
+**Simple:** Like a thermostat set to follow the weather but never go below 18 or above 24 degrees.
+
+### CSS nesting
+**Meaning:** Native CSS syntax for writing rules inside other rules, using & to refer to the parent selector, much like preprocessors such as Sass. It is supported in modern browsers without a build step.
+**Usage:** "With native CSS nesting we can drop Sass for this project."
+**Related:** CSS selector, Sass, CSS specificity, cascade layers
+**Plain:** Writing style rules inside other style rules so related styling is grouped together, like an outline.
+**Simple:** Like writing a shopping list with sub-items: "Fruit: apples, pears" instead of repeating "fruit" each line.
+
+### details and summary (disclosure element)
+**Meaning:** The HTML `<details>` element creates a native collapsible section whose visible label is its `<summary>`; clicking it toggles the open attribute. It is keyboard-accessible without JavaScript and is used for FAQs and accordions.
+**Usage:** "Build the FAQ with details and summary; it's accessible and works with JavaScript off."
+**Related:** semantic HTML, accordion, dialog element, accessibility
+**Plain:** A built-in web page piece that shows a heading you can click to reveal or hide more text underneath.
+**Simple:** Like a folded note with a title on the outside; unfold it to read the rest.
+
+### CSS float
+**Meaning:** The float property moves an element to the left or right of its container so inline content such as text wraps around it. Once the main tool for page layouts, it is now mostly used for wrapping text around images.
+**Usage:** "We only use float for images in articles now; the layout itself is grid."
+**Related:** block formatting context (BFC), clearfix, CSS Grid (grid layout), flexbox
+**Plain:** A style setting that pushes an item, like a picture, to one side so text flows around it.
+**Simple:** Like a photo in a magazine placed on the left with the article text wrapping around its edge.
+
+### Popover API (popover attribute)
+**Meaning:** A web platform feature where adding the popover attribute to an element turns it into a popover shown in the top layer, toggled by popovertarget buttons or JavaScript, with built-in light dismiss and focus handling.
+**Usage:** "Use the Popover API for the menu; it renders above everything and closes on outside click."
+**Related:** dialog element, top layer, tooltip, CSS anchor positioning
+**Plain:** A built-in way to make small pop-up boxes, like menus, that appear on top of the page and close when you click elsewhere.
+**Simple:** Like a sticky note you lift up to read and that falls back when you look away.
+
+### CSS scroll snap
+**Meaning:** CSS properties such as scroll-snap-type and scroll-snap-align that make a scroll container settle on defined positions, for example aligning each slide of a carousel, without JavaScript.
+**Usage:** "Add scroll snap to the carousel so each swipe lands exactly on a card."
+**Related:** CSS overflow, carousel, touch scrolling, CSS (Cascading Style Sheets)
+**Plain:** A styling feature that makes scrolling stop neatly at set points, so each picture or section lines up perfectly.
+**Simple:** Like a drawer that clicks into place at each position instead of stopping anywhere.
+
+### user agent stylesheet (browser default styles)
+**Meaning:** The built-in stylesheet a browser applies to HTML before any author styles, giving defaults such as heading sizes, list bullets and body margins. Author CSS overrides it, and CSS resets neutralize it.
+**Usage:** "That 8px margin on body comes from the user agent stylesheet, not our CSS."
+**Related:** CSS reset, CSS cascade, CSS specificity, browser
+**Plain:** The basic look a browser gives every web page on its own, like big headings and bulleted lists, before the site adds its own styling.
+**Simple:** Like the default settings on a new phone before you choose your own wallpaper and ringtone.
+
+### vendor prefix (-webkit-, -moz-)
+**Meaning:** A browser-specific prefix on CSS properties or JavaScript APIs, such as -webkit- or -moz-, once used to ship experimental features. Browsers now prefer feature flags, and tools like Autoprefixer add any still-needed prefixes.
+**Usage:** "Autoprefixer adds the -webkit- version for the older Safari we still support."
+**Related:** Autoprefixer, browser compatibility, cross-browser testing, PostCSS
+**Plain:** A short label put in front of a style setting so it only works in one browser's version of a feature, used while features were experimental.
+**Simple:** Like a brand-specific adapter plug you needed before everyone agreed on one standard socket.
+
+### void element (self-closing tag)
+**Meaning:** An HTML element that cannot have content or a closing tag, such as img, br, input, meta and link. In HTML a trailing slash like `<br />` is allowed but ignored.
+**Usage:** "input is a void element, so don't write a closing input tag."
+**Related:** HTML element (HTML tag), HTML attribute, HTML (HyperText Markup Language), semantic HTML
+**Plain:** A web page building block that stands alone and holds nothing inside it, such as a line break or an image.
+**Simple:** Like a road sign: one post that says everything, with nothing between a start and an end.

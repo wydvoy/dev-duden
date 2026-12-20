@@ -858,3 +858,66 @@
 **Related:** AArch64 (ARM64), calling convention, instruction set architecture
 **Plain:** x86-64 is the type of processor language used by most Windows PCs and many servers. Programs must be built for it to run there.
 **Simple:** Like the most common plug type in a country: most appliances there are made to fit it.
+
+### assembly syntax (AT&T vs Intel)
+**Meaning:** The two common notations for x86 assembly. AT&T, the GNU default, puts the source before the destination and uses % and $ prefixes; Intel, used by MASM, NASM and most manuals, puts the destination first.
+**Usage:** "objdump defaults to AT&T; pass -M intel so the operand order matches the CPU manual."
+**Related:** assembler program (GAS, NASM, MASM), disassembly, assembly (source)
+**Plain:** Two different ways of writing the same processor instructions, which list the parts in opposite order.
+**Simple:** Like writing dates as day-month or month-day: same date, but misread one and you get it wrong.
+
+### System V AMD64 ABI
+**Meaning:** The calling convention and binary interface used by Linux, macOS and BSDs on x86-64: the first six integer arguments go in rdi, rsi, rdx, rcx, r8, r9, floats in xmm0–7, with a 128-byte red zone below the stack pointer.
+**Usage:** "Under the System V ABI the first argument is in rdi, so check rdi in the crash dump."
+**Related:** calling convention, Windows x64 calling convention, ABI (Application Binary Interface), red zone
+**Plain:** The agreed rules on Linux and Mac for how programs pass information between functions on 64-bit Intel and AMD processors.
+**Simple:** Like a standard handover form between shifts, so the next worker knows exactly which tray holds what.
+
+### assembler program (GAS, NASM, MASM)
+**Meaning:** Standalone tools that translate assembly source into object files, each with its own syntax and directives: GAS (GNU as) defaults to AT&T syntax, NASM uses Intel syntax on many platforms, and MASM is Microsoft's.
+**Usage:** "The boot code is NASM syntax, so it won't assemble with GAS without rewriting the directives."
+**Related:** assembler, assembly syntax (AT&T vs Intel), assembler directive, object file (.o/.obj)
+**Plain:** Programs that turn human-readable processor instructions into the binary code a computer runs. Each has its own dialect.
+**Simple:** Like different shorthand systems: each turns notes into a finished letter, but they can't read each other's notes.
+
+### branch prediction hint (likely, unlikely)
+**Meaning:** Annotations such as C++20 [[likely]]/[[unlikely]] or __builtin_expect that tell the compiler which branch is expected, so it lays out the common path for straight-line execution. They affect code layout, not CPU prediction directly.
+**Usage:** "Mark the error path [[unlikely]] so the hot loop stays tight."
+**Related:** out-of-order execution, compiler attribute (__attribute__, [[nodiscard]]), profile-guided optimization (PGO)
+**Plain:** Notes in code telling the compiler which choice usually happens, so it arranges the program to make that path faster.
+**Simple:** Like putting the most-used items at the front of the shelf and rarely used ones at the back.
+
+### compiler barrier (asm volatile memory clobber)
+**Meaning:** A construct like asm volatile("" ::: "memory") or std::atomic_signal_fence that stops the compiler reordering memory accesses across it, without emitting a CPU fence instruction. It does not order accesses between cores.
+**Usage:** "A compiler barrier fixed the signal handler, but for cross-core ordering you need a real memory fence."
+**Related:** memory barrier (barrier), volatile semantics (compiler), inline assembly (asm block), memory ordering (acquire-release)
+**Plain:** A marker in code that stops the compiler from moving reads and writes past it while optimizing. It doesn't affect how the processor itself orders them.
+**Simple:** Like a 'do not reorder' sign for the person packing boxes, though the delivery truck may still shuffle them.
+
+### instruction-level parallelism (ILP)
+**Meaning:** Executing several independent instructions at the same time within one CPU core through pipelining, superscalar issue and out-of-order execution. Compilers expose more ILP by breaking dependency chains, for example with multiple accumulators.
+**Usage:** "Split the sum into four accumulators; the single dependency chain was killing ILP."
+**Related:** pipelining, out-of-order execution, loop unrolling
+**Plain:** A processor doing several independent small steps at once inside one core, when the steps don't depend on each other.
+**Simple:** A cook boils pasta, chops onions and heats sauce at once, because none waits on another.
+
+### Itanium C++ ABI
+**Meaning:** The de facto C++ ABI used by GCC and Clang on most non-Windows platforms, defining name mangling, vtable layout, RTTI and zero-cost exception handling. Despite its name, it is used far beyond Itanium processors.
+**Usage:** "The _ZN prefix is Itanium ABI mangling; pipe it through c++filt to read it."
+**Related:** name mangling, vtable (virtual function table), ABI (Application Binary Interface), zero-cost exception handling
+**Plain:** The shared rules most non-Windows C++ compilers follow for how compiled code is laid out, so code built by different compilers can work together.
+**Simple:** Like a standard shipping container size, so cargo loaded at any port fits any ship.
+
+### volatile semantics (compiler)
+**Meaning:** In C and C++, volatile tells the compiler every access to an object is observable, so it must not remove, merge or reorder those accesses relative to other volatile accesses. It is for memory-mapped I/O, not thread synchronization.
+**Usage:** "The register poll got optimized into an infinite loop until we made the pointer volatile."
+**Related:** MMIO (memory-mapped I/O), compiler barrier (asm volatile memory clobber), as-if rule
+**Plain:** A keyword telling the compiler that a value may change behind its back, so it must read and write it every time, exactly as written.
+**Simple:** Like checking the mailbox every time rather than assuming it's still empty because it was this morning.
+
+### Windows x64 calling convention
+**Meaning:** Microsoft's x64 ABI: the first four arguments go in rcx, rdx, r8, r9 (or xmm0–3), the caller reserves 32 bytes of shadow space on the stack, and the stack is 16-byte aligned at calls. It differs from System V on Linux.
+**Usage:** "The callback crashed because the hand-written stub forgot the 32-byte shadow space."
+**Related:** System V AMD64 ABI, calling convention, MSVC (Microsoft Visual C++), stack alignment
+**Plain:** The rules 64-bit Windows programs follow for how functions pass information to each other.
+**Simple:** Like a building's rule that the first four deliveries go to named lockers, and the rest wait at the desk.

@@ -293,3 +293,10 @@
 **Related:** root of trust, boot ROM, key rotation
 **Plain:** A fixed root of trust (the first thing a device trusts) can't be changed, so it resists tampering; an updatable one can be refreshed when keys or methods age. Both need a controlled handover plan.
 **Simple:** A building's foundation can't be changed, but the front door lock can be replaced when keys get lost.
+
+### secure element (SE)
+**Meaning:** A tamper-resistant chip that stores secret keys and performs cryptographic operations internally, so keys never leave it. Found in payment cards, phones and IoT devices, it resists physical and side-channel attacks better than a general-purpose MCU.
+**Usage:** "Store the device identity key in the secure element so even a firmware dump can't reveal it."
+**Related:** HSM (hardware security module), TPM (trusted platform module), secure boot
+**Plain:** A small, hardened chip that keeps secret keys locked inside and does the security math itself, so the keys are never exposed even if someone takes the device apart.
+**Simple:** Like a bank teller behind thick glass who signs documents for you but never hands over the official stamp.

@@ -319,3 +319,94 @@
 **Related:** Fuzzing, property tests, Echidna, Foundry
 **Plain:** Invariant testing runs many random sequences of actions and checks after each one that key rules, like total shares never exceeding total assets, still hold.
 **Simple:** A tester randomly adds and removes coins from a piggy bank thousands of times, checking after each step that the count never goes below zero.
+
+### blockchain analytics (chain analysis)
+**Meaning:** Analyzing public blockchain data to trace fund flows, cluster addresses into entities, label services and estimate risk, used for compliance screening, investigations and research. Heuristics are probabilistic and can mislabel addresses.
+**Usage:** "Blockchain analytics flagged the deposit as two hops from a hacked bridge, so hold it for review."
+**Related:** address clustering, OFAC sanctions screening (crypto compliance), crypto mixer (coin mixer, tumbler), block explorer (blockchain explorer)
+**Plain:** Blockchain analytics means studying public crypto records to follow money and figure out who likely controls which addresses, often to catch crime.
+**Simple:** Like following footprints in snow; you can't see the walker, but the trail shows where they went and who they met.
+
+### infinite approval (unlimited allowance)
+**Meaning:** Granting a spender contract the maximum possible token allowance so users never need to approve again. Convenient, but if that contract is buggy, upgraded maliciously or the approval was phished, the attacker can take the whole balance, now or later.
+**Usage:** "Default to exact-amount approvals; infinite approval is how the router hack drained idle wallets."
+**Related:** Allowance (Approval), Approval Phishing, ERC-20 (Fungible Token), Permit (ERC-2612) Abuse
+**Plain:** Infinite approval means giving an app permission to move unlimited amounts of your crypto tokens. It saves clicks, but a hacked app could take everything.
+**Simple:** Like giving a shop a signed blank cheque so you never sign again, until the shop gets robbed.
+
+### inflation attack (first depositor attack)
+**Meaning:** An attack on share-based vaults such as ERC-4626: the first depositor mints a tiny number of shares, then donates assets directly to inflate the share price so later deposits round down to zero shares, letting the attacker take their funds.
+**Usage:** "Mint dead shares on deployment or use virtual offsets to block the inflation attack."
+**Related:** ERC-4626 (Tokenized Vault), precision loss (rounding errors in DeFi), Vault (Yield Vault), Front-running
+**Plain:** In an inflation attack, the first person to use a new savings-style contract manipulates its prices so later depositors get nothing back while the attacker keeps their money.
+**Simple:** Like the first member of a club setting the share price absurdly high, so the next person's payment buys zero shares.
+
+### crypto mixer (coin mixer, tumbler)
+**Meaning:** A service or smart contract, such as Tornado Cash, that pools deposits from many users and lets them withdraw to new addresses, breaking the on-chain link between source and destination. Used for privacy and for laundering, and some mixers are sanctioned.
+**Usage:** "The stolen funds went through a mixer, so tracing stops at the deposit pool."
+**Related:** privacy coin (Monero, Zcash), blockchain analytics (chain analysis), OFAC sanctions screening (crypto compliance), zero-knowledge proof (ZKP, ZK proof)
+**Plain:** A crypto mixer blends coins from many people and pays them out to fresh addresses, so nobody can easily trace where any coin came from.
+**Simple:** Like everyone dropping identical coins into one big jar and each later taking the same amount out from the pile.
+
+### on-chain randomness (weak randomness)
+**Meaning:** Generating random numbers inside a smart contract from block data such as timestamp, blockhash or prevrandao. Because these values are public or partly controllable by validators and callers, outcomes can be predicted or manipulated.
+**Usage:** "The lottery used block.timestamp for randomness, so bots just simulated and only entered when they'd win."
+**Related:** Chainlink VRF, RANDAO, block timestamp manipulation, pseudo-random number generator (PRNG)
+**Plain:** On-chain randomness is when a smart contract makes random numbers from public blockchain data. Since anyone can see or influence that data, the results can be predicted or rigged.
+**Simple:** Like picking a lottery winner using the time on a clock everyone can see; anyone can predict the result.
+
+### precision loss (rounding errors in DeFi)
+**Meaning:** Bugs from integer arithmetic in smart contracts, where division rounds toward zero, dividing before multiplying, or rounding in the user's favor leaks value. Repeated many times or combined with tiny amounts, attackers can drain funds.
+**Usage:** "Multiply before dividing and round against the user, or someone will loop tiny withdrawals to drain it."
+**Related:** rounding error (rounding mode, round-to-nearest), inflation attack (first depositor attack), ERC-4626 (Tokenized Vault), integer overflow
+**Plain:** Precision loss happens when a smart contract's whole-number maths rounds results, leaving tiny errors. Attackers can repeat these small errors many times to steal real money.
+**Simple:** Like a till that always rounds change up to the next cent; a thief makes a million tiny purchases and pockets the difference.
+
+### tx.origin authentication (tx.origin phishing)
+**Meaning:** Using Solidity's tx.origin, the externally owned account that started the transaction, for authorization. A malicious contract the owner is tricked into calling can then call the victim contract and pass the check; msg.sender should be used instead.
+**Usage:** "Replace the tx.origin check with msg.sender; any contract the owner interacts with could pass it."
+**Related:** msg.sender and msg.value, Access Control Vulnerability, Solidity, Approval Phishing
+**Plain:** This bug happens when a smart contract trusts whoever started a chain of actions instead of who is directly asking. A trick contract can then act in the owner's name.
+**Simple:** Like a guard letting in anyone who says the boss sent them, without checking who is actually at the door.
+
+### unchecked external call (unchecked return value)
+**Meaning:** A smart contract bug where a low-level call, send or non-reverting token transfer fails but the code ignores the returned false and carries on, leaving state inconsistent, such as marking a payout done when no funds moved.
+**Usage:** "The transfer returned false on that token and we never checked it; use SafeERC20."
+**Related:** Reentrancy, OpenZeppelin Contracts, ERC-20 (Fungible Token), pull over push (withdrawal pattern)
+**Plain:** This bug happens when a smart contract asks another one to do something, like send money, and doesn't check whether it actually worked before moving on.
+**Simple:** Like ticking a bill as paid after posting the cheque, without noticing the envelope came back undelivered.
+
+### address clustering
+**Meaning:** Grouping blockchain addresses likely controlled by the same entity using heuristics such as common-input ownership in Bitcoin, change detection, deposit address reuse and funding patterns. It underlies blockchain analytics but produces probabilistic, sometimes wrong, results.
+**Usage:** "Common-input clustering links all twelve addresses to the same exchange hot wallet."
+**Related:** blockchain analytics (chain analysis), UTXO (unspent transaction output), crypto mixer (coin mixer, tumbler), privacy coin (Monero, Zcash)
+**Plain:** Address clustering groups many crypto addresses that probably belong to the same person or company, based on clues in how they are used together.
+**Simple:** Like guessing several email accounts belong to one person because they always sign the same messages together.
+
+### block timestamp manipulation
+**Meaning:** The risk that block producers set block.timestamp within the protocol's allowed range to influence contracts that depend on it, for deadlines, randomness or interest. On Ethereum post-Merge slots fix it, but other chains allow more drift.
+**Usage:** "Don't use block.timestamp as randomness; the producer can nudge it to win."
+**Related:** on-chain randomness (weak randomness), Validator, Front-running, smart contract
+**Plain:** Block timestamp manipulation is when whoever creates a blockchain block slightly fudges its recorded time to gain an advantage in contracts that rely on that time.
+**Simple:** Like a referee who controls the stadium clock and can add a few seconds so their team scores before time runs out.
+
+### OFAC sanctions screening (crypto compliance)
+**Meaning:** Checking blockchain addresses and counterparties against sanctions lists, notably the US Treasury's OFAC SDN list, and blocking or reporting matches. Exchanges, stablecoin issuers and front ends do this, often using analytics providers to catch indirect exposure.
+**Usage:** "The deposit came from a sanctioned address, so compliance froze it and filed a report."
+**Related:** blockchain analytics (chain analysis), KYC (Know Your Customer), Travel Rule (FATF Travel Rule), crypto mixer (coin mixer, tumbler)
+**Plain:** Sanctions screening checks crypto addresses against government blacklists, mainly the US OFAC (Office of Foreign Assets Control) list, and blocks payments involving them.
+**Simple:** Like a bank teller checking every name against a list of banned people before handing over cash.
+
+### read-only reentrancy
+**Meaning:** A reentrancy variant where an attacker re-enters during a callback not to change state but to call another protocol's view function, such as a pool's price, while the first contract's state is temporarily inconsistent. The second protocol then acts on a wrong value.
+**Usage:** "Our oracle read the pool's virtual price mid-withdraw; check the pool's reentrancy lock before trusting it."
+**Related:** Reentrancy, ReentrancyGuard (nonReentrant modifier), view and pure functions (Solidity), Oracle Manipulation
+**Plain:** Read-only reentrancy is a trick where an attacker makes one app read another contract's numbers at the exact moment they are temporarily wrong, then profits from that mistake.
+**Simple:** Like checking a shop's stock list while a delivery is half-unpacked: the count is wrong for a moment, and someone exploits it.
+
+### Travel Rule (FATF Travel Rule)
+**Meaning:** An anti-money-laundering requirement from the Financial Action Task Force that virtual asset service providers, like exchanges, share originator and beneficiary information with each other for transfers above set thresholds, mirroring rules for bank wires.
+**Usage:** "Withdrawals to another exchange need the Travel Rule data attached, or the receiving side will reject them."
+**Related:** KYC (Know Your Customer), OFAC sanctions screening (crypto compliance), custodial vs non-custodial wallet, blockchain analytics (chain analysis)
+**Plain:** The Travel Rule requires crypto companies to pass along who sent and who receives a transfer, just like banks must for wire transfers, to fight money laundering.
+**Simple:** Like a parcel that must carry both sender and recipient addresses, so customs knows who it is from and to.

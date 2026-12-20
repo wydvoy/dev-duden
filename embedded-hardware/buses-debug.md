@@ -426,3 +426,87 @@
 **Related:** UART, self test, transceiver
 **Plain:** Sending output straight back into the input to check the connection and its software without the remote device. Passing doesn't prove the external hardware or cables work.
 **Simple:** You mail a letter to yourself; it arrives, so the post office works—but your friend's mailbox might still be broken.
+
+### bit banging
+**Meaning:** Implementing a serial protocol in software by toggling and sampling GPIO pins with precise timing, instead of using a dedicated peripheral. It is flexible but uses CPU time and is sensitive to interrupts.
+**Usage:** "We ran out of hardware UARTs, so the debug port is bit-banged at 9600 baud."
+**Related:** GPIO (general-purpose input/output), UART (universal asynchronous receiver-transmitter), SPI (serial peripheral interface), Interrupt latency
+**Plain:** Sending data by switching a pin on and off directly in software, instead of using a built-in part made for that job.
+**Simple:** Like sending Morse code by flicking a light switch by hand instead of using a signal lamp.
+
+### I2S (inter-IC sound)
+**Meaning:** A synchronous serial bus for digital audio between chips, using a bit clock, a word select (left/right) line and data, often with a master clock. It connects MCUs and SoCs to audio codecs, DACs and digital microphones.
+**Usage:** "The audio is pitched down because the I2S bit clock is set for 44.1 kHz while the codec expects 48 kHz."
+**Related:** SPI (serial peripheral interface), DMA (direct memory access), ADC (analog-to-digital converter)
+**Plain:** A wiring standard chips use to pass digital sound to each other, such as from a processor to a speaker chip.
+**Simple:** Like a dedicated audio cable inside a device, just between chips instead of between boxes.
+
+### QSPI / OSPI flash (quad/octal SPI)
+**Meaning:** SPI variants that use four or eight data lines, often double data rate, to read external flash much faster than single-line SPI. Many MCUs memory-map it so code can execute directly from the flash.
+**Usage:** "Put the graphics assets in QSPI flash and map them into the address space."
+**Related:** SPI (serial peripheral interface), XIP (execute in place), flash memory (sector, page, erase)
+**Plain:** A faster way for a chip to read an external memory chip, by sending data over four or eight wires at once instead of one.
+**Simple:** Like a four-lane road instead of a single lane between two towns.
+
+### 1-Wire
+**Meaning:** A low-speed bus that carries data, and optionally power, over a single line plus ground, with each device addressed by a unique 64-bit ID. Common for temperature sensors and identification chips.
+**Usage:** "All six temperature probes share one 1-Wire pin; we tell them apart by their ROM IDs."
+**Related:** I2C (inter-integrated circuit), Pull-up resistor, bit banging
+**Plain:** A way to connect several small sensors to a chip using just one data wire, each sensor having its own unique ID.
+**Simple:** Like a party line telephone where each house has its own ring code.
+
+### CRC-16 / CRC-32 (CRC parameters)
+**Meaning:** Concrete CRC variants defined by width, polynomial, initial value, bit reflection and final XOR, such as CRC-16/MODBUS or CRC-32/ISO-HDLC. Both ends must match all parameters, and many MCUs compute them in hardware.
+**Usage:** "Our CRC doesn't match the device's; it's CRC-16/MODBUS, not CCITT, so polynomial, init value and reflection all differ."
+**Related:** CRC (cyclic redundancy check), parity bit, checksum (protocol checksum)
+**Plain:** Specific recipes for calculating a short check number from data, so the receiver can spot corruption. Both sides must use the identical recipe.
+**Simple:** Like two people agreeing on exactly how to tally a shopping list; using different rules gives different totals.
+
+### Ethernet MAC / PHY (MII, RMII)
+**Meaning:** The MAC is the digital block handling Ethernet framing and addressing, often inside the MCU or SoC; the PHY is a separate chip handling the analog line signaling. They connect over interfaces such as MII, RMII or RGMII, with MDIO for configuration.
+**Usage:** "Link comes up but no packets flow; check the RMII reference clock between the MAC and PHY."
+**Related:** MAC address (hardware address), SoC (system on chip), SPI (serial peripheral interface)
+**Plain:** Wired network connections are split into a digital part that packages data and a separate chip that turns it into electrical signals on the cable.
+**Simple:** Like a writer who composes the letter and a postal worker who physically carries it.
+
+### function generator (signal generator)
+**Meaning:** A bench instrument producing test waveforms such as sine, square, triangle and pulses, with adjustable frequency, amplitude and offset. Arbitrary waveform generators can also play back custom signals.
+**Usage:** "Feed a 1 kHz sine from the function generator into the ADC input and check the FFT."
+**Related:** oscilloscope, ADC (analog-to-digital converter), bench power supply (current limit)
+**Plain:** A lab device that produces electrical test signals of chosen shapes and speeds to check how a circuit responds.
+**Simple:** Like a tuning fork you can set to any note to test whether an instrument responds correctly.
+
+### LIN bus (Local Interconnect Network)
+**Meaning:** A low-cost, single-wire automotive serial bus where one master node schedules all frames for a small cluster of slaves, typically up to 16 nodes in total, at up to 20 kbit/s. It handles simple, non-critical functions such as mirrors and seat controls, complementing CAN.
+**Usage:** "The window switch is a LIN slave behind the door module, not directly on CAN."
+**Related:** CAN bus (Controller Area Network), ECU (electronic control unit), UART (universal asynchronous receiver-transmitter)
+**Plain:** A simple, cheap wiring system in cars for small jobs like moving mirrors or seats, with one controller in charge.
+**Simple:** Like a teacher calling on each student in turn instead of everyone shouting at once.
+
+### MIPI CSI / DSI
+**Meaning:** High-speed serial interfaces from the MIPI Alliance: CSI-2 connects camera sensors and DSI connects displays to an application processor, typically over D-PHY or C-PHY lanes. Bring-up needs matching lane counts, clocks and device tree settings.
+**Usage:** "The camera probes over I2C but no frames arrive, so the CSI lane config is wrong."
+**Related:** display module (LCD, OLED, e-paper), I2C (inter-integrated circuit), Device Tree
+**Plain:** Standard high-speed connections between a processor and its camera or screen, like the ones inside phones.
+**Simple:** Like the thin ribbon cable inside a phone that carries the picture from the camera to the brain.
+
+### parity bit
+**Meaning:** An extra bit added so the number of ones in a word is even or odd, letting the receiver detect any single-bit error. It cannot correct errors or detect an even number of flipped bits.
+**Usage:** "Set the UART to 8E1; the device expects even parity."
+**Related:** CRC (cyclic redundancy check), UART (universal asynchronous receiver-transmitter), ECC (error-correcting code)
+**Plain:** One extra bit added to data so the receiver can tell if a single bit got flipped on the way.
+**Simple:** Like agreeing every group of coins must total an even number; an odd total means one coin got lost.
+
+### printf retargeting (stdout redirection)
+**Meaning:** Hooking the C library's low-level write function on bare-metal targets so printf output goes to a UART, SWO, semihosting or RTT channel. It provides debug logging where there is no console.
+**Usage:** "Retarget printf to SWO so logging doesn't eat the only UART."
+**Related:** SWO (serial wire output), UART (universal asynchronous receiver-transmitter), semihosting
+**Plain:** Making a tiny device's print messages go out over a wire to a computer screen, since the device has no screen of its own.
+**Simple:** Like rerouting a room's intercom to your phone so you hear announcements anywhere.
+
+### SDIO / SD card interface
+**Meaning:** The bus used to access SD memory cards in native multi-bit mode and SDIO peripherals such as Wi-Fi modules, with SPI mode as a slower fallback. Drivers handle card initialization, bus width and clock negotiation.
+**Usage:** "Logging drops samples in SPI mode; switch the card to 4-bit SDIO."
+**Related:** SPI (serial peripheral interface), DMA (direct memory access), file system (filesystem)
+**Plain:** The connection a device uses to read memory cards or to talk to add-on chips like Wi-Fi in the same way.
+**Simple:** Like the card slot in a camera, plus the same plug shape reused for other small add-ons.

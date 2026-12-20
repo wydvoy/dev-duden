@@ -762,3 +762,122 @@
 **Related:** pandas (Python DataFrame library), data lake, ETL
 **Plain:** Spark is a tool for processing huge amounts of data by splitting the work across many computers at once.
 **Simple:** Like splitting a giant stack of forms among a hundred clerks, then combining their totals.
+
+### Apache Arrow (Arrow columnar format)
+**Meaning:** A language-independent in-memory columnar data format and set of libraries that lets processes and tools share tabular data without serialization or copying, used widely by dataframes, query engines and data transfer protocols.
+**Usage:** "Return Arrow record batches so the dataframe library can read them zero-copy."
+**Related:** Parquet, columnar storage, zero-copy, dataframe
+**Plain:** A standard way to lay out tables of data in memory so different programs can share it instantly without converting it.
+**Simple:** Like shipping containers of a standard size that any port's cranes can lift without repacking.
+
+### Avro and ORC (data file formats)
+**Meaning:** Two big-data serialization formats: Avro is row-oriented with a schema stored with the data and strong support for schema evolution, common in streaming; ORC is columnar with compression and indexes, optimised for analytic queries.
+**Usage:** "Kafka messages are Avro with a schema registry, and the warehouse tables land as ORC."
+**Related:** Parquet, Backward compatibility (schema), schema registry, columnar storage
+**Plain:** Two file types for storing large amounts of data: one stores records one after another, the other stores each column together for fast analysis.
+**Simple:** Like filing customer forms one per folder versus keeping one list of all names and another of all addresses.
+
+### CSV and JSON Lines (JSONL, NDJSON)
+**Meaning:** Plain-text interchange formats for datasets: CSV stores rows as comma-separated values with an optional header; JSON Lines stores one JSON object per line, supporting nesting and easy streaming and appending.
+**Usage:** "Export the eval set as JSONL, one example per line, so we can stream it."
+**Related:** JSON, Parquet, ETL (extract, transform, load), serialization
+**Plain:** Simple text file types for data: one stores rows with commas between values, the other stores one structured record per line.
+**Simple:** Like a shopping list with commas between items, versus one filled-in index card per line.
+
+### data versioning (dataset versioning, DVC)
+**Meaning:** Tracking versions of datasets and model files alongside code, usually by storing content hashes in Git and the large files in object storage. Tools such as DVC let any commit reproduce the exact data a model was trained on.
+**Usage:** "Pin the training set with DVC so we can check out the exact data behind last month's model."
+**Related:** experiment tracking (ML/simulation run tracking concepts), Data lineage, Model registry
+**Plain:** Keeping a history of every version of a data set, the way code history is kept. You can go back and get the exact data used at any point.
+**Simple:** Like saving "report_v1", "report_v2" and so on, but done automatically for huge data files, so nothing gets overwritten.
+
+### Apache Flink (Flink)
+**Meaning:** An open-source distributed engine for stateful processing of unbounded and bounded data streams, with event-time windows, exactly-once state via checkpoints, and low latency. Commonly paired with Kafka for real-time pipelines.
+**Usage:** "We moved the fraud features from hourly Spark jobs to a Flink job reading straight off Kafka."
+**Related:** Streaming (stream processing), Kafka (event streaming platform), Exactly-once processing, Event time vs processing time
+**Plain:** A software system that processes data continuously as it arrives, keeping running totals and memory between events, across many machines.
+**Simple:** Like a cashier who updates the day's sales total with every purchase, instead of counting all receipts at closing time.
+
+### Hadoop (HDFS, MapReduce)
+**Meaning:** The open-source big-data stack built on HDFS, a distributed file system that splits files into replicated blocks across commodity machines, and MapReduce, a batch model of map and reduce steps. YARN schedules the jobs; Spark has largely replaced MapReduce.
+**Usage:** "The legacy reports still run as MapReduce jobs on the old Hadoop cluster."
+**Related:** Spark (Apache Spark, PySpark), Batch processing, Data lake, Shuffle (distributed shuffle)
+**Plain:** An older but influential system for storing and processing very large amounts of data by spreading files and work across many cheap computers.
+**Simple:** Like splitting a giant library census among hundreds of volunteers, each counting one shelf, then adding up their tallies.
+
+### idempotent pipeline (rerunnable pipeline)
+**Meaning:** A data pipeline whose runs can be repeated for the same input or time window without duplicating or corrupting output, typically by overwriting partitions or using merge/upsert keys instead of blind appends. It makes retries and backfills safe.
+**Usage:** "Make the job overwrite the day's partition so the pipeline stays idempotent when Airflow retries it."
+**Related:** Idempotency, Backfill, Exactly-once processing, Partitioning (data partitioning, partition pruning)
+**Plain:** A data process that can be run again for the same day or batch without creating duplicate records. Rerunning it gives the same result.
+**Simple:** Like redoing a jigsaw on its own board: doing it twice still leaves exactly one finished puzzle, not two stacked.
+
+### Polars / DuckDB (single-node analytics engines)
+**Meaning:** Polars is a fast DataFrame library written in Rust with lazy, multi-threaded query execution; DuckDB is an in-process columnar SQL database for analytics. Both process large files like Parquet on one machine, often replacing pandas or a small cluster.
+**Usage:** "Don't spin up Spark for 20 GB of Parquet; DuckDB will query it on your laptop in seconds."
+**Related:** pandas (Python DataFrame library), Parquet, Columnar storage, OLAP vs OLTP
+**Plain:** Two modern tools for quickly analyzing big tables of data on a single computer, without needing a cluster of servers.
+**Simple:** Like a powerful kitchen blender that handles a party's worth of smoothies, so you don't need to rent a commercial kitchen.
+
+### semantic layer (metrics layer)
+**Meaning:** A shared layer between the warehouse and BI tools that defines business metrics, dimensions and joins once in code, so every dashboard and query computes "revenue" or "active user" the same way.
+**Usage:** "Define net revenue in the semantic layer instead of rewriting the SQL in every dashboard."
+**Related:** Data warehouse, dbt (data build tool), Dimension table (dim table), Data contract
+**Plain:** One agreed place where a company writes down exactly how each business number is calculated, so every report shows the same answer.
+**Simple:** Like a shared recipe book for a restaurant chain, so every branch makes the same "house salad" the same way.
+
+### shuffle (distributed shuffle)
+**Meaning:** The step in distributed processing that redistributes records across workers by key over the network, so rows with the same key land together for a join, group-by or sort. It is usually the most expensive stage of a Spark job.
+**Usage:** "The job is slow because of a huge shuffle on user_id; broadcast the small table instead."
+**Related:** Spark (Apache Spark, PySpark), skew (data skew, key skew), broadcast join (map-side join), hash join
+**Plain:** When many computers share a data job, a shuffle moves each record to the computer responsible for its group, so related records end up together.
+**Simple:** Like mail carriers swapping letters at the sorting office so each carrier ends up with every letter for their own street.
+
+### windowing (tumbling, sliding, session windows)
+**Meaning:** Grouping an unbounded stream into finite windows for aggregation: tumbling windows are fixed and non-overlapping, sliding (hopping) windows overlap, and session windows close after a gap of inactivity. Watermarks decide when a window is complete.
+**Usage:** "Use a five-minute tumbling window for counts and a 30-minute session window for user visits."
+**Related:** Streaming (stream processing), Event time vs processing time, Apache Flink (Flink)
+**Plain:** Splitting a never-ending flow of events into time chunks, such as every five minutes, so you can count or total each chunk.
+**Simple:** Like counting cars passing your window: you jot a total every five minutes instead of tracking an endless list.
+
+### broadcast join (map-side join)
+**Meaning:** A distributed join where a small table is copied in full to every worker, so each worker joins it locally against its partition of the large table. It avoids shuffling the large table but fails if the small side does not fit in memory.
+**Usage:** "The country table is tiny, so hint a broadcast join and skip the shuffle."
+**Related:** shuffle (distributed shuffle), hash join, Spark (Apache Spark, PySpark)
+**Plain:** A way to combine a big table with a small one across many computers: each computer gets its own full copy of the small table.
+**Simple:** Like giving every cashier a printed price list instead of having them all phone the manager for each item.
+
+### data mesh
+**Meaning:** An organizational approach to analytics data where domain teams own and publish their data as products, supported by a self-serve platform and federated governance, instead of a central data team owning one pipeline for everything.
+**Usage:** "Under data mesh, the payments team owns the payments tables and their quality SLAs."
+**Related:** data product, Data contract, Data catalog, Data platform (lakehouse platform)
+**Plain:** A way of organizing company data where each team that creates data is responsible for sharing it well with everyone else, instead of one central team.
+**Simple:** Like a food market where each stall owner runs and labels their own stall, rather than one store stocking everything.
+
+### data product
+**Meaning:** A curated dataset or data service published for others to consume, with a named owner, documentation, schema, quality guarantees and access rules. It is the unit of ownership in a data mesh.
+**Usage:** "Treat the customer table as a data product: document it, version the schema and own the freshness SLA."
+**Related:** data mesh, Data contract, Data catalog
+**Plain:** A set of data that a team prepares for others to use, with an owner, instructions and promises about quality, like a finished product.
+**Simple:** Like a packaged sandwich with a label, ingredients list and use-by date, instead of loose ingredients in a fridge.
+
+### cloud data warehouse (Snowflake, BigQuery, Redshift)
+**Meaning:** A fully managed, columnar analytical database offered as a cloud service, separating storage from elastically scaled compute and billing by usage. Snowflake, BigQuery and Redshift are the common examples.
+**Usage:** "The dashboard query scanned 3 TB in BigQuery; add a partition filter before it runs every hour."
+**Related:** Data warehouse, Columnar storage, OLAP vs OLTP, Lakehouse
+**Plain:** A rented online database built for analyzing huge amounts of business data, where the provider runs the machines and you pay for what you use.
+**Simple:** Like using a laundromat's big machines when needed instead of buying and maintaining your own industrial washer.
+
+### snowflake schema
+**Meaning:** A dimensional model where dimension tables are normalized into further sub-dimension tables, so the diagram branches like a snowflake around the fact table. It saves redundancy at the cost of more joins than a star schema.
+**Usage:** "We flattened the snowflake schema back into a star because analysts kept writing five-way joins."
+**Related:** Star schema, Fact table, Dimension table (dim table), Data modeling (dimensional modeling)
+**Plain:** A way of laying out tables for reporting where descriptive details are split into extra linked tables, which avoids repetition but adds lookups.
+**Simple:** Like an address book that stores only a city name, with a separate card listing each city's region and country.
+
+### stateful stream processing
+**Meaning:** Stream processing where operators keep state across events, such as running counts, joins or deduplication sets, stored in a fault-tolerant state backend and restored from checkpoints after failure. It enables real-time aggregation and pattern detection.
+**Usage:** "Dedup needs stateful stream processing: keep seen IDs per key with a 24-hour TTL."
+**Related:** Streaming (stream processing), Apache Flink (Flink), Exactly-once processing, windowing (tumbling, sliding, session windows)
+**Plain:** Processing a live flow of events while remembering what came before, such as a running total, so each new event can be judged in context.
+**Simple:** Like a scorekeeper at a match who remembers the score so far, rather than only noting each new goal.

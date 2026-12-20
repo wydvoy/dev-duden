@@ -470,3 +470,115 @@ REST, GraphQL, RPC, webhooks, pagination, rate limiting, idempotency and version
 **Related:** reverse proxy, HTTP header (request header, response header), TLS
 **Plain:** A program that waits for browsers to ask for web pages and sends back the right files or answers.
 **Simple:** Like a waiter taking orders and bringing dishes back from the kitchen.
+
+### API client (HTTP client tool)
+**Meaning:** A tool for composing and sending HTTP requests by hand and inspecting the responses, such as curl on the command line or graphical apps like Postman, Insomnia or Bruno. Teams use them to explore, debug and share collections of API calls.
+**Usage:** "Paste the curl from the browser's network tab into your API client and replay it."
+**Related:** REST API, OpenAPI (Swagger), HTTP method (verb)
+**Plain:** A program that lets developers send requests to a web service by hand and see exactly what comes back, to test or explore it.
+**Simple:** Like a phone you can use to call a company's service line and hear the raw answer, without going through their app.
+
+### API documentation (API docs)
+**Meaning:** Documentation describing an API's endpoints, parameters, authentication, error codes and examples, often generated from an OpenAPI or similar spec and paired with guides. Accurate docs are a main driver of how quickly integrators succeed.
+**Usage:** "The API documentation is generated from the OpenAPI file, so update the spec, not the page."
+**Related:** OpenAPI (Swagger), API-first design, REST API
+**Plain:** The instructions that explain how other programs can talk to a service: what to ask for, how to ask, and what answers come back.
+**Simple:** Like a restaurant menu that lists every dish, how to order it and what arrives.
+
+### application server (app server)
+**Meaning:** The process that runs application code to handle requests, such as a Node.js process, Gunicorn, Puma or a Java servlet container, usually placed behind a web server or load balancer that handles TLS, static files and buffering.
+**Usage:** "Nginx terminates TLS and forwards to four Gunicorn application server workers."
+**Related:** web server, Reverse Proxy, WSGI / ASGI
+**Plain:** The program on a server that actually runs a website's logic, like checking logins or saving orders, usually sitting behind a front-door server.
+**Simple:** Like the kitchen of a restaurant, while the web server is the waiter who takes and delivers orders.
+
+### URL-encoded form body (application/x-www-form-urlencoded)
+**Meaning:** The default encoding for HTML form submissions, where fields are sent as key=value pairs joined by &, with special characters percent-encoded. It suits small text data; file uploads need multipart/form-data instead.
+**Usage:** "The OAuth token endpoint expects a URL-encoded form body, not JSON."
+**Related:** multipart/form-data, query string (query parameters), percent-encoding (URL encoding)
+**Plain:** The simplest way a web form sends what you typed to the server: each field's name and value joined into one line of text.
+**Simple:** Like a note reading name=Ana&city=Lisbon, with awkward characters swapped for codes.
+
+### multipart/form-data
+**Meaning:** An HTTP body encoding that splits a request into parts separated by a boundary string, each with its own headers. It is used for HTML forms that upload files, because binary data can be sent without text encoding.
+**Usage:** "The avatar upload fails because the client sets the Content-Type without the multipart boundary."
+**Related:** URL-encoded form body (application/x-www-form-urlencoded), Header: Content-Type, File upload handling
+**Plain:** A way of sending a form to a server in separate labeled sections, which is how websites upload files such as photos.
+**Simple:** Like a parcel with separate labeled envelopes inside: one for the letter, one for the photos.
+
+### Nginx
+**Meaning:** An open-source, event-driven web server widely used as a reverse proxy, load balancer, TLS terminator and static file server. Its asynchronous architecture handles many concurrent connections with little memory.
+**Usage:** "Add a location block in Nginx to proxy /api to the backend and cache the static assets."
+**Related:** web server, Reverse Proxy, load balancer
+**Plain:** Popular software that sits at the front of many websites, sending visitors' requests to the right place and serving files quickly.
+**Simple:** Like a busy building's front desk that directs every visitor to the right office.
+
+### PATCH vs PUT (partial vs full update)
+**Meaning:** Two HTTP methods for modifying resources: PUT replaces the whole resource with the sent representation and is idempotent, while PATCH applies a partial change, described in formats like JSON Merge Patch or JSON Patch, and is not guaranteed idempotent.
+**Usage:** "Use PATCH for the email change; a PUT without the other fields would wipe them."
+**Related:** HTTP method (verb), Idempotent method, REST API
+**Plain:** Two ways to update data through a web service: one replaces the whole record, the other changes only the parts you send.
+**Simple:** PUT is reprinting a whole form; PATCH is correcting one line on it with a pen.
+
+### filtering and sorting (collection query parameters)
+**Meaning:** Conventions for letting clients narrow and order a collection through query parameters, such as ?status=open&sort=-created_at. Good designs allowlist filterable and sortable fields, back them with indexes, and combine them with stable pagination.
+**Usage:** "Only allow sorting on indexed fields, or ?sort=description will table-scan."
+**Related:** Pagination, query string (query parameters), REST API
+**Plain:** Ways to ask a web service for just the items you want, in the order you want, by adding options to the web address.
+**Simple:** Like asking a shop assistant for only red shirts, size medium, cheapest first.
+
+### web scraping (crawling)
+**Meaning:** Programmatically fetching web pages and extracting data from their HTML or rendered DOM; crawling is following links to discover pages. Responsible scrapers respect robots.txt, terms and rate limits, and sites defend with bot detection.
+**Usage:** "The scraper broke again because they renamed the price element's class."
+**Related:** Puppeteer (headless Chrome automation), robots.txt, rate limiting, bot detection
+**Plain:** Using a program to visit web pages automatically and copy out information, such as prices or headlines, instead of reading them by hand.
+**Simple:** Like sending a helper to copy prices from every shop window on the street into a notebook.
+
+### WSGI / ASGI
+**Meaning:** Python standard interfaces between web servers and application frameworks. WSGI is synchronous, one request per call; ASGI is its asynchronous successor supporting WebSockets and long-lived connections. Gunicorn serves WSGI apps like Flask; Uvicorn serves ASGI apps like FastAPI.
+**Usage:** "Switch to an ASGI server if you want WebSockets in Django."
+**Related:** application server (app server), web server, async/await
+**Plain:** Agreed ways for Python web programs to plug into the server software that receives visitors' requests. The newer one handles many waiting connections better.
+**Simple:** Like a standard plug shape, so any Python appliance fits any server socket.
+
+### API-first design
+**Meaning:** Designing and agreeing an API's contract, usually as an OpenAPI or similar spec, before writing the implementation. Frontend, backend and partners can then build in parallel against mocks, and the spec drives docs, SDKs and validation.
+**Usage:** "We're API-first: the OpenAPI spec gets reviewed before anyone writes a handler."
+**Related:** OpenAPI (Swagger), API documentation (API docs), contract-first development (interface first)
+**Plain:** Planning exactly how a service will be talked to before building it, so different teams can work at the same time using that plan.
+**Simple:** Like agreeing the plug and socket shape before two factories start making lamps and outlets.
+
+### BaaS (Backend as a Service)
+**Meaning:** A hosted platform that provides ready-made backend features, such as authentication, database, file storage, realtime updates and functions, used directly from client SDKs. Firebase and Supabase are examples; it trades backend code for vendor lock-in.
+**Usage:** "For the prototype we'll use a BaaS for auth and storage instead of writing an API."
+**Related:** serverless (FaaS, function as a service), Edge function (edge runtime), vendor lock-in
+**Plain:** A ready-made online service that gives an app logins, data storage and file storage, so the team doesn't have to build its own server.
+**Simple:** Like renting a fully equipped kitchen instead of building one before opening a food stall.
+
+### batch endpoint (bulk API)
+**Meaning:** An API endpoint that accepts many operations or records in one request, reducing round trips and rate-limit cost. It must define size limits and whether it is all-or-nothing or reports per-item results with individual errors.
+**Usage:** "Use the bulk endpoint for the import; ten thousand single POSTs will hit the rate limit."
+**Related:** rate limiting, Idempotency key, REST API
+**Plain:** A way to send a service many items or instructions in one go, instead of one request per item.
+**Simple:** Like mailing one box of fifty letters instead of fifty separate envelopes.
+
+### CGI (Common Gateway Interface)
+**Meaning:** An early standard in which a web server starts a new external program for each request, passing request data in environment variables and stdin and reading the response from stdout. Process-per-request overhead led to FastCGI and in-process modules.
+**Usage:** "That legacy form still posts to a Perl script in cgi-bin."
+**Related:** FastCGI, web server, application server (app server)
+**Plain:** An old method where a web server runs a separate small program every time someone visits a page, and sends back whatever it prints.
+**Simple:** Like hiring and training a new cook for every single order, then letting them go.
+
+### FastCGI
+**Meaning:** A protocol that improves on CGI by keeping application processes running and sending them many requests over a socket. Nginx commonly talks FastCGI to PHP-FPM, a process manager pool of PHP workers.
+**Usage:** "Bump pm.max_children in PHP-FPM; Nginx is returning 502s when the FastCGI pool is exhausted."
+**Related:** CGI (Common Gateway Interface), Nginx, application server (app server)
+**Plain:** A faster way for web servers to run programs: the programs stay running and handle visitor after visitor, instead of restarting each time.
+**Simple:** Like keeping a team of cooks on shift rather than hiring a new one per order.
+
+### tRPC
+**Meaning:** A TypeScript library for building APIs as typed procedures called from the client, with types inferred directly from the server code rather than generated from a schema. It suits full-stack TypeScript monorepos where client and server ship together.
+**Usage:** "Rename the field in the tRPC router and the frontend fails to compile immediately."
+**Related:** RPC (Remote Procedure Call), TypeScript (TS), GraphQL
+**Plain:** A tool for TypeScript apps that lets the website call server functions directly, with the code editor catching mismatches before anything runs.
+**Simple:** Like a phone that won't even dial if you ask for an extension that doesn't exist.

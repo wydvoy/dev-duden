@@ -269,3 +269,129 @@ How work is grouped, made atomic, isolated from concurrent work, and coordinated
 **Related:** pessimistic locking, transaction, row-level lock, lost update
 **Plain:** A database read that also reserves the records it reads, so nobody else can change them until you finish your change.
 **Simple:** Taking the last concert ticket off the counter while you pay, so nobody else can grab it.
+
+### BASE (basically available, soft state, eventual consistency)
+**Meaning:** A consistency model contrasted with ACID: systems stay available during failures, replica state may change without new input, and replicas converge over time. Many NoSQL and distributed stores trade ACID's strict guarantees for BASE availability and scale.
+**Usage:** "Inventory needs ACID; the activity feed can live with BASE."
+**Related:** ACID, eventual consistency, CAP theorem, availability
+**Plain:** A design choice where a system always answers, even if copies briefly disagree, and the copies catch up later. It is the opposite trade-off to strict all-or-nothing database rules.
+**Simple:** Branch bulletin boards get the same notice at different times, but eventually all show it.
+
+### advisory lock
+**Meaning:** A lock on an application-chosen key, managed by the database but not tied to any row or table, which the database never takes on its own. Code uses it to coordinate work such as single-run jobs across processes.
+**Usage:** "Wrap the migration in pg_advisory_lock so only one pod runs it."
+**Related:** row lock (exclusive lock, shared lock), distributed lock, mutex, leader election
+**Plain:** A lock that programs agree to use by name, with the database just keeping track of who holds it. It only works if everyone checks it.
+**Simple:** A "room in use" sign on a door that isn't locked; people respect it by agreement.
+
+### autocommit
+**Meaning:** A connection mode in which every statement runs as its own transaction and commits immediately unless an explicit transaction is opened. Many drivers and SQL clients default to it, though Python's DB-API, for example, does not.
+**Usage:** "Autocommit was on, so the first three updates stuck when the fourth one failed."
+**Related:** transaction, BEGIN / COMMIT / ROLLBACK (transaction control statements), isolation level, ACID
+**Plain:** A setting where each database command is saved permanently right away, on its own. Nothing groups commands together unless you ask.
+**Simple:** Every keystroke in a document is saved instantly, with no separate Save button.
+
+### BEGIN / COMMIT / ROLLBACK (transaction control statements)
+**Meaning:** SQL statements that delimit a transaction: BEGIN starts it, COMMIT makes all its changes durable and visible together, and ROLLBACK discards them. SAVEPOINT allows partial rollbacks inside a transaction.
+**Usage:** "Put both inserts between BEGIN and COMMIT so we never get an order without its line items."
+**Related:** transaction, autocommit, savepoint, ACID
+**Plain:** Commands that mark where a group of database changes starts and ends. You either keep all the changes together or cancel them all.
+**Simple:** Filling a shopping cart, then either paying for everything at once or emptying the cart.
+
+### gap lock (next-key lock)
+**Meaning:** InnoDB locks that cover the gap between index records, or a record plus the gap before it, so other transactions cannot insert into a scanned range. They prevent phantom rows under repeatable read but are a common source of unexpected lock waits and deadlocks.
+**Usage:** "The deadlock came from gap locks; both transactions scanned the same empty range then tried to insert."
+**Related:** phantom read, row lock (exclusive lock, shared lock), deadlock, isolation level
+**Plain:** A database lock on the empty space between rows, so nobody can slip a new row into a range you are reading.
+**Simple:** Reserving the empty seats between two friends at the cinema so no stranger sits in the middle.
+
+### idle in transaction
+**Meaning:** A session state where a client has opened a transaction but is not running any statement, often because application code forgot to commit or is waiting on something slow. Such sessions keep locks and snapshots alive, blocking others and preventing cleanup.
+**Usage:** "A worker sat idle in transaction for an hour and vacuum couldn't clean anything."
+**Related:** vacuum (cleanup), lock timeout, connection pool, long-running transaction
+**Plain:** A database connection that started a group of changes and then just sits there without finishing. Meanwhile it keeps blocking others and stops cleanup.
+**Simple:** Someone holds the bathroom key, wanders off to chat, and the queue keeps growing.
+
+### inbox pattern (idempotent consumer)
+**Meaning:** A technique where a message consumer records each processed message ID in a database table in the same transaction as its side effects, and ignores messages already recorded. It turns at-least-once delivery into effectively-once processing.
+**Usage:** "Redeliveries are fine; the inbox table rejects any message ID we already handled."
+**Related:** outbox pattern, idempotency (idempotent operation), at-least-once delivery, exactly-once
+**Plain:** A receiver keeps a list of messages it has already handled and quietly ignores repeats. That way a message sent twice only has an effect once.
+**Simple:** Ticking off parcel numbers as you sign for them, so a second delivery of the same parcel gets refused.
+
+### intent lock (intention lock)
+**Meaning:** A lock taken on a higher level of the lock hierarchy, such as a table, to announce that a transaction holds or will take finer locks below it, such as rows. It lets the engine check conflicts with table locks without scanning every row lock.
+**Usage:** "The ALTER is blocked because every writer holds an intention-exclusive lock on the table."
+**Related:** row lock (exclusive lock, shared lock), lock escalation, deadlock, table lock
+**Plain:** A marker on a whole table saying "someone is locking rows inside here". It lets the database see at once whether locking the whole table would clash.
+**Simple:** A "guests inside" sign at a hotel floor's entrance, so cleaners know not to close the whole floor.
+
+### lock escalation
+**Meaning:** The automatic conversion of many fine-grained locks held by one transaction, such as row or page locks, into a single coarser table lock to save lock memory. It reduces overhead but can suddenly block other sessions.
+**Usage:** "The bulk delete hit the escalation threshold and locked the whole table."
+**Related:** row lock (exclusive lock, shared lock), intent lock (intention lock), lock contention, batch processing
+**Plain:** When a database swaps thousands of small locks on rows for one big lock on the whole table to save memory. It can suddenly shut others out.
+**Simple:** Instead of reserving 500 seats one by one, you rent the entire theatre, and nobody else gets in.
+
+### lock timeout
+**Meaning:** The maximum time a statement waits to acquire a lock before failing with an error, rather than waiting indefinitely. Short lock timeouts keep migrations and requests from piling up behind a blocking transaction.
+**Usage:** "Set lock_timeout to two seconds for the migration so it fails fast instead of queueing every query."
+**Related:** statement timeout, deadlock, idle in transaction, row lock (exclusive lock, shared lock)
+**Plain:** A limit on how long a database command will wait for something another user has locked before giving up with an error.
+**Simple:** Waiting at most five minutes for a fitting room, then leaving instead of standing there all afternoon.
+
+### read skew (inconsistent read)
+**Meaning:** An isolation anomaly where a transaction reads two related items at different moments and sees one before and one after another transaction's committed change, producing a state that never existed. Snapshot isolation prevents it.
+**Usage:** "The transfer report showed money missing; classic read skew from reading the two accounts at different times."
+**Related:** snapshot isolation, write skew, isolation level, non-repeatable read
+**Plain:** A mistake where a program reads two linked values at slightly different times and gets a mix of old and new data that never actually existed together.
+**Simple:** Checking one bank account before a transfer and the other after, so the money seems to have vanished.
+
+### read-only transaction
+**Meaning:** A transaction declared up front as performing no writes, which lets the database skip write bookkeeping, route it to replicas, or run it without conflicts, such as deferrable snapshots in serializable mode. Writes inside it are rejected.
+**Usage:** "Mark the reporting queries as read-only transactions so the router sends them to replicas."
+**Related:** read replica, snapshot isolation, transaction, isolation level
+**Plain:** A group of database commands marked as "only reading, not changing anything". The database can then handle it more cheaply or send it to a copy.
+**Simple:** A library visitor's pass that only lets you read in the reading room, not borrow or return books.
+
+### serializable snapshot isolation (SSI)
+**Meaning:** An implementation of serializable isolation that runs transactions on snapshots and tracks read-write dependencies between them, aborting one when a dangerous cycle appears. It avoids blocking readers while preventing anomalies like write skew.
+**Usage:** "Under SSI the two on-call updates conflict, and one gets a serialization failure to retry."
+**Related:** snapshot isolation, write skew, serialization failure, isolation level
+**Plain:** A way for a database to run transactions side by side on snapshots while still guaranteeing the result is as if they ran one by one. If a clash is detected, one is cancelled.
+**Simple:** Two people plan from photos of the same calendar; a checker cancels one plan if together they'd double-book.
+
+### serialization failure (retryable transaction abort)
+**Meaning:** An error raised when the database aborts a transaction to preserve isolation guarantees, such as under serializable or repeatable read, for example SQLSTATE 40001. The client is expected to retry the whole transaction.
+**Usage:** "Wrap the booking in a retry loop; under serializable we will see 40001 errors."
+**Related:** serializable snapshot isolation (SSI), deadlock, retry, isolation level
+**Plain:** An error where the database cancels your group of changes because it clashed with someone else's. The fix is simply to try the whole thing again.
+**Simple:** Two people grab the last concert ticket at once; one is told "please try again".
+
+### SKIP LOCKED (queue pattern)
+**Meaning:** A locking-read option, as in SELECT ... FOR UPDATE SKIP LOCKED, that skips rows other transactions have locked instead of waiting. It lets many workers pull distinct jobs from a table without contention, making a database table work as a queue.
+**Usage:** "Workers claim jobs with FOR UPDATE SKIP LOCKED, so no two grab the same row."
+**Related:** SELECT ... FOR UPDATE (locking read), job queue, row lock (exclusive lock, shared lock), worker
+**Plain:** A database option that lets each worker take the next free task and pass over tasks someone else is already holding, instead of waiting in line.
+**Simple:** At a deli counter, each server takes the next ticket nobody is serving instead of waiting behind a colleague.
+
+### transaction ID wraparound (XID wraparound)
+**Meaning:** A PostgreSQL hazard where the 32-bit transaction counter approaches its limit, making old rows appear to be in the future unless vacuum freezes them. If freezing falls behind, the database forces aggressive vacuums and finally refuses new writes.
+**Usage:** "That table hasn't been frozen in months; we're heading for XID wraparound."
+**Related:** vacuum (cleanup), MVCC (multi-version concurrency control), freezing, autovacuum
+**Plain:** PostgreSQL numbers every transaction with a counter that eventually runs out and restarts. Old rows must be re-marked in time, or the database stops accepting changes to stay safe.
+**Simple:** A raffle with a few billion ticket numbers: old stubs must be stamped "done" before numbers restart, or winners get confused.
+
+### two-phase locking (2PL)
+**Meaning:** A concurrency control protocol in which a transaction acquires locks during a growing phase and releases them only in a shrinking phase, never acquiring after releasing. It guarantees serializability; strict 2PL holds write locks until commit. Deadlocks remain possible.
+**Usage:** "MySQL serializable is basically strict two-phase locking, so readers block writers."
+**Related:** two-phase commit (2PC), row lock (exclusive lock, shared lock), deadlock, isolation level
+**Plain:** A rule where a transaction collects all the locks it needs first, and only lets them go at the end. This keeps simultaneous work from tangling.
+**Simple:** Picking up every tool you need before starting a repair and returning them all only when finished.
+
+### XA transactions (X/Open XA)
+**Meaning:** A standard interface that lets a transaction manager coordinate one atomic transaction across several resources, such as two databases or a database and a message broker, using two-phase commit. It is reliable but slow and blocks if the coordinator fails.
+**Usage:** "We dropped XA between the broker and the database and moved to the outbox pattern."
+**Related:** two-phase commit (2PC), outbox pattern, distributed transaction, saga pattern
+**Plain:** A standard way to make changes in two separate systems succeed or fail together. A coordinator asks both to get ready, then tells both to save.
+**Simple:** A wedding officiant asks both people "do you?" and only declares them married if both say yes.

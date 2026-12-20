@@ -389,3 +389,101 @@
 **Related:** Configuration Space, BAR (Base Address Register), Link Width, PCI Driver
 **Plain:** PCIe (Peripheral Component Interconnect Express) is the standard high-speed connection inside a computer that links the main processor to add-on parts like graphics cards and fast drives.
 **Simple:** Like a motorway with several lanes connecting a city centre to its suburbs.
+
+### AER (Advanced Error Reporting)
+**Meaning:** An optional PCI Express capability that records and reports detailed link and transaction errors, classified as correctable, non-fatal or fatal, to the operating system. It enables logging and recovery such as resetting the link instead of crashing.
+**Usage:** "The logs are full of AER correctable errors from the NVMe slot; reseat the card or check the riser."
+**Related:** PCI Express (PCIe, PCI), WHEA (Windows Hardware Error Architecture), Bugcheck 0x124, error recovery
+**Plain:** A feature of the fast connections inside a computer that reports detailed errors to the system, so it can log them and often recover.
+**Simple:** A car's dashboard warning lights that say which part is failing, rather than the car just stopping.
+
+### BIOS (Basic Input/Output System)
+**Meaning:** The legacy PC firmware stored on the motherboard that runs at power-on, initializes and tests hardware, then loads a boot sector from a disk in 16-bit real mode. It has largely been replaced by UEFI, though BIOS is still used loosely for firmware settings.
+**Usage:** "That old VM image only boots in legacy BIOS mode because the disk is MBR-partitioned."
+**Related:** UEFI (Unified Extensible Firmware Interface), boot loader, firmware, MBR (master boot record)
+**Plain:** The basic built-in program older computers run first when switched on, which checks the hardware and starts the operating system.
+**Simple:** A building's caretaker who turns on the lights and unlocks the doors before the staff arrive.
+
+### bounce buffer (swiotlb)
+**Meaning:** An intermediate buffer in memory a device can reach, used when a DMA target buffer is outside the device's addressable range or must be kept private. Data is copied through it; Linux's swiotlb provides this in software, at a copying cost.
+**Usage:** "Throughput tanked because the 32-bit device forced every transfer through swiotlb bounce buffers."
+**Related:** DMA mask (DMA addressing capability), DMA (Direct Memory Access), IOMMU (Input-Output Memory Management Unit), confidential computing
+**Plain:** A middle storage area that data is copied through when a device can't reach the memory where the data really is.
+**Simple:** A parcel locker: the courier can't enter your flat, so they drop the package where both of you can reach.
+
+### submission queue and completion queue (SQ/CQ)
+**Meaning:** A paired-ring interface, used by NVMe and also io_uring, where the host places commands in a submission queue and rings a doorbell, and the device posts results into a completion queue. Many queue pairs per device allow parallel, lock-free I/O per CPU.
+**Usage:** "Each CPU core gets its own NVMe submission and completion queue pair, so there's no lock contention."
+**Related:** doorbell register, Ring buffer (circular buffer), io_uring, interrupt affinity (smp_affinity)
+**Plain:** Two shared lists between a computer and a device: one where the computer posts jobs, one where the device reports back what's done.
+**Simple:** An order rail and a pick-up counter at a café: you post tickets on one, collect finished drinks at the other.
+
+### CXL (Compute Express Link)
+**Meaning:** An open interconnect standard running over the PCIe physical layer that adds cache-coherent memory access between CPUs and devices. It enables memory expansion, pooled memory shared across hosts and coherent accelerators.
+**Usage:** "We added CXL memory expanders so the database server gets another terabyte without more DIMM slots."
+**Related:** PCI Express (PCIe, PCI), cache coherence, NUMA (non-uniform memory access), memory pooling
+**Plain:** A fast connection standard that lets processors, extra memory and add-in cards share memory while keeping everyone's copy of the data up to date.
+**Simple:** Adding a shared annex to your kitchen pantry, with a system so everyone sees exactly what's on every shelf.
+
+### DMA mask (DMA addressing capability)
+**Meaning:** A driver-declared value stating which physical or bus address range a device can reach with DMA, such as 32-bit or 64-bit. The kernel uses it to allocate or map buffers the device can access, falling back to an IOMMU or bounce buffer otherwise.
+**Usage:** "Set the DMA mask to 64 bits; with the default 32-bit mask everything above 4 GB gets bounced."
+**Related:** DMA (Direct Memory Access), bounce buffer (swiotlb), IOMMU (Input-Output Memory Management Unit), DMA Address
+**Plain:** A setting a driver gives that says which parts of memory a device can reach directly.
+**Simple:** A delivery van that only covers postcodes up to a certain number, so parcels beyond go through a depot.
+
+### doorbell register
+**Meaning:** A device register, usually memory-mapped, that the host writes to tell the device new work is available, for example the new tail index of a submission queue. Writing it is the cheap signal that triggers the device to fetch commands.
+**Usage:** "Batch the commands and ring the doorbell once; one MMIO write per command is killing throughput."
+**Related:** submission queue and completion queue (SQ/CQ), MMIO (memory-mapped I/O), Ring buffer (circular buffer), device driver
+**Plain:** A special spot in a device the computer writes to, just to say "there's new work waiting for you".
+**Simple:** Ringing a shop's bell at the counter so the staff come out to see your order.
+
+### interrupt affinity (IRQ affinity, smp_affinity)
+**Meaning:** The set of CPUs allowed to handle a given hardware interrupt, configurable on Linux through /proc/irq/N/smp_affinity or irqbalance and on Windows through policies. Aligning interrupts with the cores and NUMA node running the workload improves cache locality and throughput.
+**Usage:** "Pin the NIC queue interrupts to the cores on its NUMA node; right now they all land on CPU 0."
+**Related:** IRQ (Interrupt Request), MSI-X, NUMA (non-uniform memory access), CPU pinning
+**Plain:** A setting that decides which of the computer's processors handle signals from a particular device.
+**Simple:** Assigning each checkout lane to particular shop staff, so one cashier isn't swamped while others idle.
+
+### PCIe hotplug (hot-plug, hot-swap)
+**Meaning:** The ability to add or remove a PCIe device while the system runs; the slot or port signals presence changes and the OS enumerates or tears down the device and its driver. Drivers must handle surprise removal cleanly.
+**Usage:** "The NVMe drive is hotplug-capable, so test that remove() runs cleanly when someone yanks it from the bay."
+**Related:** PCI Express (PCIe), Surprise Removal, Device Enumeration, probe and remove callbacks
+**Plain:** Plugging in or pulling out an expansion card or drive while the computer stays on. The system notices the change and starts or stops the matching driver.
+**Simple:** Swapping a drive in a running server is like changing a light bulb without switching off the whole house.
+
+### port-mapped I/O (PMIO, in/out instructions)
+**Meaning:** An x86 mechanism where devices live in a separate 64K I/O address space accessed with special IN and OUT instructions rather than ordinary memory loads and stores. Mostly legacy today; modern devices use memory-mapped I/O.
+**Usage:** "That old UART is port-mapped, so use inb() and outb() instead of readl() on the register."
+**Related:** MMIO (Memory-Mapped I/O), hardware register, BAR (Base Address Register)
+**Plain:** A way for the processor to talk to some devices using a separate set of numbered doors and special commands, instead of ordinary memory addresses. It is mostly used by older hardware.
+**Simple:** Instead of mailing letters to street addresses, you pass notes through numbered hatches in a separate wall.
+
+### DMA attack (Thunderbolt DMA attack)
+**Meaning:** An attack where a malicious device on an external PCIe-capable port such as Thunderbolt uses direct memory access to read or write system memory, bypassing the OS. IOMMU-based kernel DMA protection is the main defense.
+**Usage:** "Enable kernel DMA protection so a rogue Thunderbolt dock cannot do a DMA attack on a locked laptop."
+**Related:** DMA (Direct Memory Access), IOMMU (Input-Output Memory Management Unit), Thunderbolt, DMA Remapping
+**Plain:** An attack where a harmful gadget plugged into a fast port reads or changes the computer's memory directly, without the operating system checking. Hardware memory guards stop it.
+**Simple:** A visitor plugging into your laptop's port and walking straight into the vault, skipping the front desk.
+
+### USB endpoint (control, bulk, interrupt, isochronous)
+**Meaning:** An addressable data channel on a USB device, described in its descriptors, with a direction and a transfer type: control, bulk, interrupt or isochronous. Drivers send and receive data by submitting transfers to specific endpoints.
+**Usage:** "The sensor streams over a bulk IN endpoint, but configuration goes through endpoint zero."
+**Related:** USB descriptor, USB driver (URB), USB enumeration
+**Plain:** A USB device has several numbered channels, each for one direction and one kind of traffic, such as settings, big files or steady audio. Software talks to the device through these channels.
+**Simple:** Like separate counters at a post office: one for questions, one for parcels, one for urgent letters.
+
+### PCI vendor ID and device ID (VID/DID)
+**Meaning:** Two 16-bit numbers in a PCI/PCIe device's configuration space identifying its manufacturer and model. The OS matches them, along with subsystem IDs and class codes, against driver tables to choose which driver binds.
+**Usage:** "Add the new board revision's device ID to the pci_device_id table or the driver will never probe."
+**Related:** Configuration Space, Hardware IDs, PCI Driver, Device Enumeration
+**Plain:** Every expansion card carries two numbers: one for the company that made it and one for the model. The system reads them to pick the right driver.
+**Simple:** Like a barcode on a product telling the shop the brand and exact model, so it lands on the right shelf.
+
+### posted write flush (MMIO read-back)
+**Meaning:** PCI memory writes are posted: the CPU continues before the write reaches the device. Reading back a register on the same device forces earlier writes to complete, a common pattern before delays or when ordering matters.
+**Usage:** "Do a dummy read of the status register after disabling interrupts, otherwise the posted write may still be in flight."
+**Related:** MMIO (Memory-Mapped I/O), Memory Barrier, hardware register, PCI Express (PCIe)
+**Plain:** When the processor sends a setting to a device, it does not wait for it to arrive. Reading something back from the device makes sure the earlier message really got there.
+**Simple:** Dropping letters in a postbox, then phoning the recipient: once they answer, you know your letters arrived first.

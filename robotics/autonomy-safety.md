@@ -726,3 +726,101 @@
 **Related:** sensor fusion, object detection, SLAM, LiDAR
 **Plain:** The part of a robot's software that makes sense of what its cameras and sensors pick up, turning it into objects and obstacles.
 **Simple:** Like your eyes and brain turning light into "there's a chair two steps ahead".
+
+### cycle time (robot cycle time)
+**Meaning:** The time a robot or cell takes to complete one full repetition of its task, such as pick, place and return. It sets throughput and is a primary target when tuning motions, speeds and path blending.
+**Usage:** "We shaved 0.4 seconds off cycle time by blending the approach move into the place."
+**Related:** throughput, takt time, robot cell (workcell), trajectory planning
+**Plain:** How long a robot takes to do its job once, start to finish, before beginning again. Shorter times mean more items per hour.
+**Simple:** Like timing how long a barista takes to make one coffee and be ready for the next.
+
+### multi-robot coordination (robot fleet management)
+**Meaning:** Coordinating many robots that share a workspace by allocating tasks, planning paths that avoid conflicts and deadlocks, and managing traffic at intersections and chargers, usually through a central fleet manager or decentralised negotiation.
+**Usage:** "The fleet manager reserves the aisle so two AMRs never meet head-on."
+**Related:** Multi-Agent Path Finding (MAPF), task allocation, mobile robot (AMR, AGV), deadlock
+**Plain:** Organising a group of robots so they share out jobs and move around each other without collisions or getting stuck.
+**Simple:** Like air traffic control assigning runways and routes so planes never block each other.
+
+### sense-plan-act pipeline (perception-planning-control, autonomy stack)
+**Meaning:** The classic layered architecture of an autonomous robot: perception turns sensor data into a world model, planning decides the path or actions, and control turns that plan into actuator commands, repeated in a loop.
+**Usage:** "The jitter starts in perception, not control; the whole autonomy stack is just amplifying a bad pose."
+**Related:** perception stack (robot perception), motion planning, controller, localization
+**Plain:** The basic loop a self-driving robot follows: notice what is around it, decide what to do, then move its motors to do it, over and over.
+**Simple:** Like crossing a road: look both ways, decide when to go, then walk.
+
+### robot cell (workcell)
+**Meaning:** A defined, usually fenced or sensor-guarded area containing one or more industrial robots with their tooling, fixtures and safety devices, laid out to perform a specific production task.
+**Usage:** "The light curtain on the cell door stops the robot the moment someone steps in."
+**Related:** cycle time (robot cycle time), safety-rated monitored stop, light curtain, end effector
+**Plain:** A walled-off work area where an industrial robot and its tools do one job, with guards to keep people safe.
+**Simple:** Like a kitchen station with its own counter, tools and a gate so no one wanders in while knives are moving.
+
+### robot learning
+**Meaning:** The field of training robot behaviour from data rather than hand-coding it, using reinforcement learning in simulation or the real world, imitation of demonstrations, and large pretrained models, often with sim-to-real transfer.
+**Usage:** "We switched the grasping from hand-tuned heuristics to robot learning with a few thousand sim episodes."
+**Related:** Reinforcement learning (RL), imitation learning (learning from demonstration, behavior cloning), sim-to-real transfer, policy (reinforcement learning policy)
+**Plain:** Teaching robots skills by letting them learn from practice or from watching examples, instead of programming every move by hand.
+**Simple:** Like a child learning to ride a bike by trying and wobbling, not by reading a manual.
+
+### trajectory prediction (motion forecasting)
+**Meaning:** Predicting the likely future paths of other agents, such as vehicles, cyclists and pedestrians, over the next few seconds, often as several possible futures with probabilities, so the planner can avoid conflicts.
+**Usage:** "Trajectory prediction gave the cyclist a 30 percent chance of turning left, so the planner keeps a wider gap."
+**Related:** perception stack (robot perception), motion planning, multi-modal prediction, autonomous vehicle
+**Plain:** Guessing where nearby people and vehicles will move in the next few seconds, so a self-driving machine can plan around them.
+**Simple:** Like a goalkeeper reading a striker's run to guess where the ball will go.
+
+### VLA (vision-language-action model)
+**Meaning:** A foundation model that takes camera images and a natural-language instruction and directly outputs robot actions, typically built by extending a pretrained vision-language model with an action decoder or action tokens.
+**Usage:** "The VLA generalises to 'put the red cup in the sink' even though we never trained on that cup."
+**Related:** Foundation model, vision-language model (VLM), diffusion policy, action chunking
+**Plain:** A large AI model that looks through a robot's camera, reads a spoken or written instruction, and decides the robot's movements directly.
+**Simple:** Like telling a helper "pass me the blue mug" and they spot it and hand it over.
+
+### action chunking
+**Meaning:** A robot policy technique that predicts a short sequence of future actions at once rather than one action per step, then executes or blends the chunk, which reduces compounding errors and produces smoother motion.
+**Usage:** "With action chunking of 50 steps the arm stopped jittering between camera frames."
+**Related:** imitation learning (learning from demonstration, behavior cloning), diffusion policy, VLA (vision-language-action model), policy (reinforcement learning policy)
+**Plain:** Letting a robot plan its next several moves together instead of deciding each tiny move separately, which makes motion smoother.
+**Simple:** Like a pianist reading a whole phrase ahead rather than one note at a time.
+
+### Autoware / Apollo (open-source autonomous driving stacks)
+**Meaning:** Full open-source software stacks for self-driving vehicles covering localization, perception, prediction, planning and control. Autoware is built on ROS 2; Apollo is a separate platform with its own middleware.
+**Usage:** "We prototyped on Autoware so we got localization and planning nodes out of the box."
+**Related:** sense-plan-act pipeline (perception-planning-control, autonomy stack), ROS 2, autonomous vehicle, localization
+**Plain:** Free, ready-made software packages containing all the main parts a self-driving car needs, from seeing the road to steering.
+**Simple:** Like a complete starter kit for a model car that already includes the motor, wheels and remote.
+
+### diffusion policy
+**Meaning:** A robot control policy that generates action sequences with a denoising diffusion model conditioned on observations, which handles multi-modal demonstrations well and is commonly trained by imitation learning.
+**Usage:** "The diffusion policy learned both ways around the obstacle instead of averaging them into a crash."
+**Related:** Diffusion model, imitation learning (learning from demonstration, behavior cloning), action chunking, policy (reinforcement learning policy)
+**Plain:** A way of controlling a robot that starts from random movements and gradually refines them into a sensible plan, learned from example demonstrations.
+**Simple:** Like a sketch that starts as scribbles and is refined, stroke by stroke, into a clear drawing.
+
+### autonomous docking (auto-docking, charging dock)
+**Meaning:** A mobile robot behaviour that navigates back to a charging station and aligns precisely with its contacts or connector, often using fiducial markers, infrared beacons or lidar features for the final approach.
+**Usage:** "Auto-docking misses by a few centimetres, so we added an AprilTag on the dock for the last metre."
+**Related:** mobile robot (AMR, AGV), fiducial marker, localization, navigation stack
+**Plain:** A robot driving itself back to its charger and lining up exactly with the charging plugs, without human help.
+**Simple:** Like a robot vacuum heading home to its base when the battery runs low.
+
+### reward shaping
+**Meaning:** Adding extra reward terms to a reinforcement learning problem, such as progress toward a goal, to give the agent denser feedback and speed up learning. Poorly designed shaping can change the optimal behaviour or invite reward hacking.
+**Usage:** "Sparse success reward wasn't learning, so we shaped it with distance-to-object, carefully."
+**Related:** reward function (reward), Reinforcement learning (RL), Reward hacking, potential-based shaping
+**Plain:** Giving a learning program small bonuses for steps in the right direction, not just for the final goal, so it learns faster.
+**Simple:** Like saying "warmer, warmer" in a hide-and-seek game instead of only cheering at the end.
+
+### swarm robotics
+**Meaning:** An approach where many simple robots coordinate using local sensing and simple rules, without a central controller, so useful group behaviour such as flocking, coverage or construction emerges and survives individual robot failures.
+**Usage:** "There's no leader drone; the swarm keeps spacing using only neighbour distances."
+**Related:** multi-robot coordination (robot fleet management), emergent behavior, decentralized control, flocking
+**Plain:** Using lots of simple robots that each follow a few basic rules, so together they achieve a bigger task without a leader.
+**Simple:** Like ants building a nest: no ant has the plan, but the group still builds it.
+
+### world model
+**Meaning:** A learned model that predicts how an environment will change in response to actions, letting an agent plan or train by imagining outcomes instead of trying everything in the real world.
+**Usage:** "We train the policy inside the world model and only fine-tune on the real robot."
+**Related:** model-based reinforcement learning, Reinforcement learning (RL), robot learning, simulation
+**Plain:** An AI's internal guess of how the world works, which lets it picture what would happen before it actually acts.
+**Simple:** Like imagining how a glass would fall before you nudge it off the table.

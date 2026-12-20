@@ -412,3 +412,122 @@
 **Related:** IOC, malware analysis, domain and IP reputation, file hash
 **Plain:** A public website that checks a file or web address against many antivirus programs at once and shows what each one thinks.
 **Simple:** Like getting a second, third and fiftieth opinion from different doctors on the same X-ray in one go.
+
+### WHOIS (domain registration lookup)
+**Meaning:** A query protocol and record set returning registration details for domains and IP blocks, such as registrar, creation date and name servers. Analysts pivot on these fields to link attacker infrastructure, though privacy redaction and RDAP increasingly limit what is visible.
+**Usage:** "The phishing domain was registered two days ago through the same registrar and name servers as last month's campaign, per WHOIS."
+**Related:** C2 infrastructure tracking, Threat intelligence (TI, CTI), IOC Extraction, Attribution
+**Plain:** A public lookup that shows who registered a website name, when, and through which company. Investigators use it to connect suspicious websites to each other.
+**Simple:** Like looking up a car's licence plate to see when it was registered and at which dealership.
+
+### estimative language (words of estimative probability, WEP)
+**Meaning:** Standardized wording such as 'unlikely', 'likely' and 'almost certainly' mapped to defined probability ranges, often paired with a confidence level. It keeps intelligence judgments consistent and prevents readers from interpreting vague words differently.
+**Usage:** "Write 'likely' only if you mean 55 to 80 percent, and state confidence separately."
+**Related:** Threat intelligence (TI, CTI), Attribution, Attribution caveat
+**Plain:** Agreed words for how sure an analyst is, where each word stands for a set range of chances. Everyone then reads 'likely' the same way.
+**Simple:** Like a weather forecast always meaning 70 percent when it says 'rain likely', not whatever the presenter feels.
+
+### false flag (attribution deception)
+**Meaning:** Deliberately planted evidence, such as foreign-language strings, borrowed tools or reused infrastructure, intended to make an attack look like the work of a different actor. It is why attribution weighs many independent signals rather than single artifacts.
+**Usage:** "The foreign-language comments in the code could be a false flag; the infrastructure overlaps tell a different story."
+**Related:** Attribution, Attribution caveat, Diamond Model of Intrusion Analysis
+**Plain:** Fake clues left on purpose so an attack gets blamed on someone else. Investigators therefore check many separate clues before naming who did it.
+**Simple:** Like a burglar leaving someone else's dropped glove at the scene so police chase the wrong person.
+
+### malware configuration extraction (config extraction)
+**Meaning:** Recovering a sample's embedded settings, such as C2 addresses, encryption keys, campaign IDs and mutex names, usually by decrypting a config blob with family-specific parsers. Extracted configs feed blocklists and track campaigns across thousands of samples.
+**Usage:** "Run the config extractor on the new batch and push any fresh C2 domains to the blocklist."
+**Related:** IOC Extraction, C2 infrastructure tracking, YARA rule, malware family
+**Plain:** Pulling the hidden settings out of a harmful program, such as which servers it calls home to. Defenders then block those servers.
+**Simple:** Like finding the address book inside a captured spy's coat to learn who they report to.
+
+### OpenCTI
+**Meaning:** An open-source threat intelligence platform that stores, links and visualizes intelligence as a knowledge graph based on the STIX 2.1 model. Connectors import feeds, enrich observables and export to SIEMs and other tools.
+**Usage:** "Import the vendor report into OpenCTI so the new actor is linked to its known malware and infrastructure."
+**Related:** Threat Intelligence Platform (TIP), STIX (Structured Threat Information eXpression), TAXII, MISP
+**Plain:** A free program where security teams collect what they know about attackers and see how attackers, tools and targets connect.
+**Simple:** Like a detective's wall of photos and strings, but kept on a computer and updated automatically from many sources.
+
+### fuzzy hashing (ssdeep, TLSH)
+**Meaning:** Hashing that produces similar outputs for similar inputs, so files that differ slightly, like recompiled or repacked malware variants, can be matched by a similarity score. ssdeep uses context-triggered piecewise hashing; TLSH uses locality-sensitive hashing.
+**Usage:** "The SHA-256 is new, but ssdeep scores 92 against last month's loader; same family."
+**Related:** similarity hashing, imphash (import hash), Hash (digest), Clustering (in hunts)
+**Plain:** A way of fingerprinting files so that near-identical files get similar fingerprints, helping analysts spot slightly changed versions of known malware.
+**Simple:** Recognising a song even when it's covered in a different key, because the tune is nearly the same.
+
+### hacktivist
+**Meaning:** An attacker, or group, motivated by political, social or ideological causes, who uses techniques like DDoS, defacement, data leaks and doxxing to draw attention or punish targets. Some hacktivist personas are fronts for state-linked operations.
+**Usage:** "The DDoS lines up with the summit and a hacktivist channel claimed it within minutes."
+**Related:** Threat actor, nation-state actor (state-sponsored threat actor), DDoS (distributed denial of service), Attribution
+**Plain:** Someone who breaks into or disrupts computer systems to promote a political or social cause, rather than for money.
+**Simple:** A protester who spray-paints a slogan on a company's sign instead of robbing the till.
+
+### imphash (import hash)
+**Meaning:** An MD5 hash of a Windows PE file's import table, the list of imported DLLs and functions in order. Malware built from the same source or toolkit often shares an imphash even when the file hash changes, so it helps cluster related samples.
+**Usage:** "Different SHA-256s, same imphash across all twelve droppers; one builder made them."
+**Related:** import table, PE format (Portable Executable), fuzzy hashing (ssdeep, TLSH), Clustering (in hunts)
+**Plain:** A fingerprint made from the list of system functions a Windows program says it needs. Related malicious programs often share it even when other details change.
+**Simple:** Recognising cakes from the same bakery because they always list the same unusual ingredients in the same order.
+
+### infrastructure pivoting
+**Meaning:** Expanding from one known malicious indicator, such as a domain or IP, to related attacker infrastructure using shared attributes like TLS certificates, passive DNS history, WHOIS details, hosting patterns or server fingerprints. It uncovers infrastructure before it is used.
+**Usage:** "Pivoting on the cert serial found nine more domains on the same host, all registered last week."
+**Related:** passive DNS (pDNS), Certificate Transparency, C2 infrastructure tracking, Pivot chain
+**Plain:** Starting from one known bad web address and following shared clues to find the attacker's other addresses and servers.
+**Simple:** Finding one fake shop, then spotting the same phone number on five other fake shops.
+
+### initial access broker (IAB)
+**Meaning:** A cybercriminal who breaks into organisations, for example via stolen VPN credentials or exploited edge devices, and sells that access to other criminals, often ransomware affiliates. They are a key specialised role in the cybercrime economy.
+**Usage:** "The VPN login came from an account sold by an initial access broker two weeks before the ransomware."
+**Related:** Initial access (initial access vector), ransomware-as-a-service (RaaS), ransomware, Threat actor
+**Plain:** A criminal who breaks into companies' systems and then sells that way in to other criminals, instead of carrying out the attack themselves.
+**Simple:** A thief who copies office keys and sells them to burglars rather than robbing the place.
+
+### intrusion set
+**Meaning:** In threat intelligence and STIX, a grouping of adversary behaviours, tools and infrastructure believed to be run by one organisation, even when the real-world actor behind it is unknown. Vendors often give the same intrusion set different names.
+**Usage:** "We're tracking it as one intrusion set; attributing it to a country is a separate question."
+**Related:** Threat actor, STIX (Structured Threat Information eXpression), Attribution, Diamond Model of Intrusion Analysis
+**Plain:** A label for a group of related attacks that seem to come from the same attackers, even if nobody knows exactly who they are.
+**Simple:** Police linking several burglaries by the same habits and tools before knowing the burglar's name.
+
+### MISP (MISP threat sharing platform)
+**Meaning:** An open-source threat intelligence platform for storing, correlating and sharing indicators and context as events with attributes, tags and galaxies, such as threat actor and ATT&CK clusters. It is widely used by CERTs, ISACs and sharing communities.
+**Usage:** "Push the IOCs into MISP with the right TLP tag so the ISAC partners get them."
+**Related:** Threat Intelligence Platform (TIP), Information Sharing and Analysis Center (ISAC), Indicator of compromise (IOC), STIX (Structured Threat Information eXpression)
+**Plain:** A free tool that organisations use to store and share warning signs of attacks, like bad web addresses, with trusted partners.
+**Simple:** A neighbourhood watch noticeboard where members pin descriptions of suspicious cars for everyone to see.
+
+### passive DNS (pDNS)
+**Meaning:** Historical DNS resolution data collected by sensors observing real DNS answers, recording which domains resolved to which IPs and when. Analysts use it to see past infrastructure, link domains sharing IPs and track changes attackers make.
+**Usage:** "Passive DNS shows the domain pointed at the same IP as last year's phishing kit."
+**Related:** infrastructure pivoting, DNS logs (DNS query logging), C2 infrastructure tracking, DGA (Domain Generation Algorithm)
+**Plain:** A large history of which website names pointed to which internet addresses, and when. It helps link different suspicious websites to the same servers.
+**Simple:** An old phone directory archive showing who lived at an address in past years.
+
+### phishing kit
+**Meaning:** A packaged set of fake login pages, scripts and configuration that lets criminals quickly deploy a phishing site imitating a real service, often with credential and MFA code relay. Kits are sold or shared, and their leftover files and fingerprints help defenders track campaigns.
+**Usage:** "Same phishing kit as the last wave; the exfil script posts to an identical messaging bot."
+**Related:** phishing (spear phishing), Threat actor, infrastructure pivoting, MFA (Multi-Factor Authentication)
+**Plain:** A ready-made bundle of fake website pages and tools that scammers use to set up copycat login pages quickly.
+**Simple:** A costume kit that lets anyone dress up as a delivery driver in minutes.
+
+### ransomware-as-a-service (RaaS)
+**Meaning:** A cybercrime business model where ransomware developers rent their malware, leak sites and payment infrastructure to affiliates who carry out intrusions, with ransom proceeds split between them. It lets many lower-skilled actors run sophisticated attacks.
+**Usage:** "Different affiliates, same RaaS payload, so the TTPs vary even though the note looks identical."
+**Related:** ransomware, initial access broker (IAB), Threat actor, ransomware response
+**Plain:** A criminal scheme where makers of file-locking malware rent it out to other criminals and take a share of any ransom paid.
+**Simple:** A franchise: head office supplies the brand and tools, local operators run the shops and pay a cut.
+
+### takedown (domain or infrastructure takedown)
+**Meaning:** Getting malicious domains, servers, accounts or content removed or disabled by contacting registrars, hosting providers, platforms or authorities with evidence of abuse. Takedowns disrupt phishing and malware campaigns, though attackers often move quickly to new infrastructure.
+**Usage:** "File the takedown with the registrar now; the lookalike domain went live an hour ago."
+**Related:** Sinkholing, phishing kit, infrastructure pivoting, Indicator blocking (blocklisting)
+**Plain:** Asking the companies that host websites or register web addresses to shut down ones used for scams or attacks.
+**Simple:** Reporting a fake shop sign to the landlord so they remove it from the building.
+
+### threat landscape
+**Meaning:** The overall picture of current threats relevant to a sector, region or organisation, covering active actors, techniques, vulnerabilities and trends. Teams use threat landscape assessments to set detection, control and investment priorities.
+**Usage:** "The threat landscape for healthcare is mostly ransomware, so backups and EDR come first."
+**Related:** Threat intelligence (TI, CTI), threat model, Risk Assessment, Threat actor
+**Plain:** A big-picture view of the dangers a type of organisation currently faces online, used to decide what to protect first.
+**Simple:** A weather forecast for crime in your neighbourhood: which risks are rising and what to lock first.

@@ -298,3 +298,129 @@
 **Related:** ephemeral port, port, HTTPS, firewall
 **Plain:** Standard numbered doors that common services always use, like 443 for secure websites, so clients know where to knock.
 **Simple:** Like emergency numbers: everyone knows which number reaches the fire service without looking it up.
+
+### AQM (active queue management: CoDel, fq_codel)
+**Meaning:** Router and host queueing disciplines that drop or mark packets early, based on queueing delay, to keep buffers short and latency low under load. CoDel targets sojourn time; fq_codel adds per-flow fair queueing and is the Linux default on many systems.
+**Usage:** "Turning on fq_codel at the home router fixed video calls during big uploads."
+**Related:** bufferbloat, ECN (Explicit Congestion Notification), traffic shaping vs policing, TCP congestion control (CUBIC, BBR)
+**Plain:** Smart traffic handling in routers that throws away or flags a little data early when a queue builds up, so waiting times stay short for everyone.
+**Simple:** A café that stops taking orders briefly when the line gets too long, so drinks still come quickly.
+
+### bufferbloat
+**Meaning:** High and variable latency caused by oversized buffers in routers and modems that fill up under load, because loss-based congestion control keeps them full. Symptoms: calls and games lag whenever someone uploads or downloads.
+**Usage:** "Ping jumps from 15 to 600 ms during the upload, classic bufferbloat."
+**Related:** AQM (active queue management: CoDel, fq_codel), latency, TCP congestion control (CUBIC, BBR), jitter
+**Plain:** When network equipment holds too much waiting data in its queues, so everything gets delayed while the connection is busy, making calls and games lag.
+**Simple:** A shop with an endless queue: nobody is turned away, but everyone waits ages.
+
+### delayed ACK
+**Meaning:** A TCP receiver optimisation that waits briefly, up to around 40 to 200 ms, before acknowledging data, hoping to combine the ACK with a reply or acknowledge two segments at once. Combined with Nagle's algorithm it can cause notable latency stalls.
+**Usage:** "The 40 ms stalls are Nagle fighting delayed ACK; set TCP_NODELAY on the client."
+**Related:** Nagle's algorithm, TCP_NODELAY, duplicate ACK, TCP header fields (flags, window, options)
+**Plain:** The receiving computer waits a moment before confirming it got data, hoping to bundle the confirmation with something else and save effort.
+**Simple:** Waiting to reply "got it" until you have a second message to answer in the same text.
+
+### duplicate ACK
+**Meaning:** A TCP acknowledgement repeating the same sequence number because the receiver got a segment out of order, signalling a gap. Three duplicate ACKs trigger fast retransmit of the missing segment.
+**Usage:** "Wireshark shows a burst of duplicate ACKs, then a fast retransmission; a packet was lost at the edge."
+**Related:** fast retransmit / fast recovery, SACK, packet loss, TCP header fields (flags, window, options)
+**Plain:** When the receiver keeps repeating "I still only have up to part 10", telling the sender part 11 went missing.
+**Simple:** Your friend keeps texting "got page 4" while new pages arrive, so you resend page 5.
+
+### fast retransmit / fast recovery
+**Meaning:** TCP loss recovery where a sender resends a segment after three duplicate ACKs instead of waiting for the retransmission timeout, then cuts its congestion window (halving it in classic Reno) and keeps sending rather than restarting from slow start.
+**Usage:** "The losses are recovered by fast retransmit, so they cost a round trip, not a one-second timeout."
+**Related:** duplicate ACK, retransmission timeout (RTO), TCP congestion control (CUBIC, BBR), SACK
+**Plain:** A quick fix in internet data transfer: when the receiver signals a missing piece, the sender resends it right away and only slows down a little.
+**Simple:** When a page is clearly missing from a fax, you resend just that page now rather than waiting an hour.
+
+### half-open connection
+**Meaning:** A TCP connection one side still believes is open after the other side crashed, rebooted or lost its state, often behind a NAT or firewall that timed out the flow. Writes eventually fail with a reset; idle connections need keepalives to notice.
+**Usage:** "The pool held half-open connections after the firewall failover, so the first query on each one hung."
+**Related:** TCP keepalive, connection pool, NAT (Network Address Translation), RST (TCP reset)
+**Plain:** A network connection that one side thinks is still alive, while the other side has already forgotten it, so messages silently go nowhere.
+**Simple:** Talking on the phone without realising the other person hung up minutes ago.
+
+### listen backlog (accept queue)
+**Meaning:** The kernel queue of fully established TCP connections waiting for the application to call accept(), sized by the listen backlog argument and capped by somaxconn on Linux. When full, new connections are dropped or reset.
+**Usage:** "The SYNs are fine, but the accept queue overflows because the app accepts too slowly; raise somaxconn and add workers."
+**Related:** ss / netstat, SYN flood, three-way handshake, socket
+**Plain:** The waiting line of new connections a server has accepted at the network level but its program hasn't picked up yet. If the line fills, new visitors get turned away.
+**Simple:** Callers on hold waiting for a free agent; when the hold queue is full, new callers get a busy tone.
+
+### Multipath TCP (MPTCP)
+**Meaning:** A TCP extension that lets one connection use several network paths at once, such as Wi-Fi and cellular, through subflows, for higher throughput or seamless failover. Supported in the Linux kernel and used by some mobile operating systems.
+**Usage:** "With MPTCP the session survives leaving Wi-Fi because the cellular subflow takes over."
+**Related:** QUIC connection migration, TCP, link aggregation (LACP, port channel, bonding), ECMP (equal-cost multi-path)
+**Plain:** A way for one internet connection to use several networks at once, like Wi-Fi and mobile data, so it's faster and doesn't drop when one fails.
+**Simple:** Reading a book by passing pages through two windows; if one shuts, pages keep coming through the other.
+
+### port exhaustion (ephemeral port exhaustion)
+**Meaning:** Running out of local ephemeral ports for outbound connections to one destination, often because many short-lived connections sit in TIME_WAIT or a NAT gateway shares too few ports. New connections then fail.
+**Usage:** "The NAT gateway hit port exhaustion to the payments API; reuse connections with keep-alive."
+**Related:** ephemeral port, TIME_WAIT, connection pool, CGNAT (carrier-grade NAT)
+**Plain:** A computer runs out of free connection slots for talking to another server, usually from opening too many short connections, so new ones fail.
+**Simple:** A car park with plenty of visitors but every space taken by cars waiting to leave.
+
+### QUIC connection migration
+**Meaning:** QUIC's ability to keep a connection alive when the client's IP address or port changes, such as moving from Wi-Fi to mobile data, because connections are identified by connection IDs rather than the address and port tuple.
+**Usage:** "Connection migration means the download keeps going when the phone leaves the office Wi-Fi."
+**Related:** QUIC, Multipath TCP (MPTCP), NAT rebinding, HTTP/3
+**Plain:** A feature of a modern web protocol that keeps your connection going even when your phone switches networks, instead of starting over.
+**Simple:** A phone call that carries on as you walk from home Wi-Fi onto mobile data.
+
+### raw socket
+**Meaning:** A socket type that sends and receives packets with headers the program builds or reads itself, bypassing normal TCP or UDP processing. Used by ping, traceroute, packet crafting and scanners; it usually requires root or CAP_NET_RAW.
+**Usage:** "The scanner needs CAP_NET_RAW because it crafts SYN packets on a raw socket."
+**Related:** socket, packet capture, TCP header fields (flags, window, options), IP header fields
+**Plain:** A low-level way for a program to build and send network messages entirely by hand, including the address labels normally filled in automatically.
+**Simple:** Writing an envelope's every stamp and postmark yourself instead of handing a letter to the post office.
+
+### SACK (selective acknowledgment)
+**Meaning:** A TCP option that lets the receiver report non-contiguous blocks of data it already holds, so the sender retransmits only the missing segments instead of everything after the first gap.
+**Usage:** "With SACK enabled, one lost packet on the long-haul link no longer triggers a whole window of retransmits."
+**Related:** TCP (Transmission Control Protocol), TCP congestion control (CUBIC, BBR), packet loss
+**Plain:** When some pieces of data arrive and others are lost, the receiver tells the sender exactly which pieces it has. The sender then resends only the missing ones.
+**Simple:** A teacher collecting homework says "I have pages 1 to 3 and 5 to 9," so you only reprint page 4.
+
+### SO_REUSEADDR / SO_REUSEPORT
+**Meaning:** Socket options that relax port binding rules. SO_REUSEADDR lets a server rebind a port still in TIME_WAIT after a restart; SO_REUSEPORT lets several sockets or processes bind the same port, with the kernel spreading incoming connections between them.
+**Usage:** "Set SO_REUSEADDR so the service can restart immediately instead of failing with 'address already in use'."
+**Related:** socket API (Berkeley sockets, bind, listen, accept, connect), TCP connection states (TIME_WAIT, CLOSE_WAIT), load balancing
+**Plain:** Settings on a network connection point that let a program reuse a port right after restarting, or let several copies of a program share one port.
+**Simple:** Being allowed to park in your usual spot straight away, or letting several cashiers take customers from one shared queue.
+
+### socket API (Berkeley sockets, bind, listen, accept, connect)
+**Meaning:** The standard programming interface for network communication: create a socket, bind it to an address, listen and accept connections on a server, or connect from a client, then send and receive data. Nearly every networking library sits on top of it.
+**Usage:** "The hang is in accept(), so no client is actually reaching the listening socket."
+**Related:** Port/Socket, TCP (Transmission Control Protocol), Unix domain socket (UDS, local socket)
+**Plain:** The basic set of commands programs use to talk over a network: one side waits for callers, the other side calls, and then both send and receive data.
+**Simple:** A phone line: you get a number, wait for calls and pick up, or dial someone else, then talk.
+
+### TCP keepalive (SO_KEEPALIVE)
+**Meaning:** An optional TCP mechanism that sends small probe packets on an idle connection and closes it if the peer stops answering. Default timers are often hours, so services usually tune them to detect dead peers or keep NAT entries alive.
+**Usage:** "Idle database connections were silently dropped by the NAT, so we lowered the TCP keepalive interval to 60 seconds."
+**Related:** TCP (Transmission Control Protocol), keepalive / heartbeat, NAT (Network Address Translation)
+**Plain:** When a network connection has been quiet for a while, the computer sends a tiny check message. If nothing answers, it assumes the other side is gone and closes the connection.
+**Simple:** During a long silence on a phone call, you ask "Are you still there?" and hang up if nobody answers.
+
+### TCP_NODELAY
+**Meaning:** A socket option that disables Nagle's algorithm, so small writes are sent immediately instead of being held back to combine with later data. It reduces latency for interactive or request-response traffic at the cost of more small packets.
+**Usage:** "Each RPC had a 40 ms stall until we set TCP_NODELAY on the client socket."
+**Related:** Nagle's Algorithm, latency, TCP (Transmission Control Protocol)
+**Plain:** A setting that tells the computer to send small pieces of network data right away instead of waiting to bundle them together. Things feel faster, but more tiny messages are sent.
+**Simple:** Sending each text message as you type it instead of waiting to put several thoughts into one longer message.
+
+### goodput (throughput vs goodput)
+**Meaning:** Goodput is the rate of useful application data delivered, excluding protocol headers, retransmissions and other overhead. Throughput counts all bits on the wire, so goodput is always lower and is the number users actually experience.
+**Usage:** "The link shows 900 Mbit/s throughput, but with all the retransmits our goodput is closer to 600."
+**Related:** throughput, bandwidth, packet loss
+**Plain:** Throughput is everything sent over a connection. Goodput is only the part that is real, useful content, not the extra labels and resent copies.
+**Simple:** A delivery truck's full load versus only the goods you ordered, without the boxes, padding and replacement items.
+
+### Unix domain socket (UDS, local socket)
+**Meaning:** A socket for communication between processes on the same machine, addressed by a filesystem path instead of an IP and port. It skips the network stack, so it is faster than loopback TCP and can use file permissions for access control.
+**Usage:** "Point the app at the database's Unix domain socket instead of localhost TCP and the connection overhead drops."
+**Related:** IPC (inter-process communication), socket API (Berkeley sockets, bind, listen, accept, connect)
+**Plain:** A way for two programs on the same computer to talk to each other through a special file, without going through the network.
+**Simple:** Passing a note to a coworker through an internal mail slot instead of sending it by the postal service.

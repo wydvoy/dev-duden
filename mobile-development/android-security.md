@@ -385,3 +385,65 @@
 **Plain:** Android's Credential Manager connects password-free sign-in keys, called passkeys, from different providers. Apps use it to offer passkey sign-in.
 **Simple:** You tap Sign in and your phone offers a saved passkey. You touch the fingerprint sensor and you're in, no password typed.
 
+### allowBackup (Android backup rules)
+**Meaning:** An AndroidManifest attribute that controls whether the system backs up app data to the cloud and allows device-to-device transfer. Backup rules files can exclude sensitive data such as tokens or keys tied to the device.
+**Usage:** "Exclude the encrypted prefs in the backup rules; the restored ciphertext is useless without the device key."
+**Related:** AndroidManifest.xml (Manifest), Keystore (Android Keystore), EncryptedFile / EncryptedSharedPreferences, insecure data storage (mobile)
+**Plain:** A setting that decides whether Android copies an app's saved data to the cloud or a new phone, and which files are left out.
+**Simple:** Like choosing which drawers the movers pack; you leave the safe-deposit key behind because it won't work in the new house.
+
+### deep link hijacking (URL scheme hijacking)
+**Meaning:** An attack in which a malicious app registers the same custom URL scheme or intent filter as a legitimate app so it can intercept links, often stealing OAuth codes or tokens. Verified App Links and Universal Links prevent it.
+**Usage:** "Use verified App Links for the OAuth redirect; a custom scheme is open to deep link hijacking."
+**Related:** Custom URL Scheme, verified app links, Intent Filter, PKCE (Proof Key for Code Exchange)
+**Plain:** A harmful app pretends to be another app so links meant for the real one open in it instead, possibly exposing private data.
+**Simple:** Like a fake taxi waiting at the airport with your hotel's name on a sign, picking you up before the real driver arrives.
+
+### FLAG_SECURE (screenshot prevention)
+**Meaning:** An Android window flag that blocks screenshots and screen recording of the window and hides its content in the recent apps view. Banking and password apps use it, though it cannot stop an external camera.
+**Usage:** "Set FLAG_SECURE on the card details screen so it doesn't show up in the recents thumbnail."
+**Related:** Tapjacking, insecure data storage (mobile), OWASP MASVS and MASTG
+**Plain:** A setting that stops screenshots and screen recordings of a sensitive app screen, and blurs it in the list of recent apps.
+**Simple:** Like a museum room where you can look at the painting as long as you like, but cameras are not allowed.
+
+### insecure data storage (mobile)
+**Meaning:** A mobile security weakness where sensitive data such as tokens, passwords or personal data is stored unencrypted in preferences, databases, logs, caches or external storage, where other apps, backups or physical access can expose it.
+**Usage:** "The pentest flagged insecure data storage: the refresh token is in plain SharedPreferences."
+**Related:** EncryptedFile / EncryptedSharedPreferences, Keystore (Android Keystore), OWASP Mobile Top 10, allowBackup (Android backup rules)
+**Plain:** When a phone app saves private information, like passwords, without locking it up, so someone with access to the phone or its backups can read it.
+**Simple:** Like writing your bank PIN on a sticky note inside your wallet; whoever finds the wallet gets the PIN too.
+
+### OWASP MASVS and MASTG
+**Meaning:** OWASP's Mobile Application Security Verification Standard, which defines security requirements for mobile apps, and the Mobile Application Security Testing Guide, which explains how to test them on Android and iOS. Teams use them for audits and pentests.
+**Usage:** "Scope the pentest against MASVS-STORAGE and MASVS-NETWORK and use the MASTG test cases."
+**Related:** OWASP Top 10, OWASP Mobile Top 10, penetration testing, SSL Pinning (Certificate Pinning)
+**Plain:** A public checklist of security requirements for phone apps, plus a guide that explains how to test each one. OWASP is a non-profit security community.
+**Simple:** Like a building safety code plus the inspector's handbook explaining how to check each rule.
+
+### OWASP Mobile Top 10
+**Meaning:** OWASP's periodically updated list of the most critical security risks for mobile apps, such as improper credential usage, insecure communication and insecure data storage. It is used for awareness and to prioritize testing.
+**Usage:** "Map the findings to the OWASP Mobile Top 10 so management sees which risk categories we hit."
+**Related:** OWASP Top 10, OWASP MASVS and MASTG, insecure data storage (mobile)
+**Plain:** A well-known list of the ten biggest security dangers for phone apps, published by OWASP, a non-profit security community.
+**Simple:** Like a list of the ten most common ways homes get burgled, so you know which locks to fix first.
+
+### content provider leakage
+**Meaning:** An Android vulnerability where an exported or weakly protected ContentProvider exposes app data to other apps, often through missing permissions, SQL injection in queries or path traversal in file-serving providers.
+**Usage:** "Set exported to false on the provider; any installed app could query the users table, a classic content provider leakage."
+**Related:** ContentProvider, Exported Component, SQL Injection, path traversal (directory traversal)
+**Plain:** When an Android app's data-sharing door is left open, so any other app on the phone can read private information.
+**Simple:** Like a shop's storeroom door propped open; anyone walking by can take what's inside without asking.
+
+### intent redirection
+**Meaning:** An Android vulnerability where an exported component takes an attacker-supplied Intent from its extras and launches it with the app's own privileges, letting the attacker reach private components or files.
+**Usage:** "The deep link activity forwards the nested intent blindly; that's intent redirection to our non-exported provider."
+**Related:** Intent, Exported Component, PendingIntent, confused deputy
+**Plain:** A weakness where an Android app blindly passes on a request it received from another app, giving that app access it should not have.
+**Simple:** Like a receptionist who forwards any envelope to the vault room just because it came through the front desk.
+
+### task hijacking (StrandHogg)
+**Meaning:** An Android attack abusing taskAffinity and task-reparenting settings so a malicious activity is placed in a legitimate app's task and shown on top of it, for example as a fake login screen. StrandHogg is a well-known variant.
+**Usage:** "Set taskAffinity to empty and singleTask carefully; the audit flagged the login activity for task hijacking."
+**Related:** Activity, ActivityManager / Task Stack, Tapjacking, Overlay Permission (Display Over Other Apps)
+**Plain:** An attack where a harmful app slips its own fake screen into a real app, so the user thinks they are still in the real one.
+**Simple:** Like a fake ATM front fitted over the real cash machine; it looks right, but captures your card.

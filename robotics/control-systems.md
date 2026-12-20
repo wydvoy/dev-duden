@@ -586,3 +586,115 @@
 **Related:** Trajectory, Feedforward Control, Model Predictive Control (MPC), PID Controller
 **Plain:** Steering a robot so it stays on a planned path at the planned times, constantly fixing small errors.
 **Simple:** Like a runner pacing alongside a moving pace car, speeding up or slowing down to stay level with it.
+
+### admittance control
+**Meaning:** An interaction control method that measures external force, usually with a force-torque sensor, and converts it into a motion command through a virtual mass-spring-damper model. Suited to stiff, position-controlled industrial arms.
+**Usage:** "Use admittance control for hand guiding; the arm moves in the direction you push it."
+**Related:** impedance control, Force-Torque Sensor, compliant control (compliance control), hand guiding
+**Plain:** A way of controlling a robot so it moves smoothly in response to how hard it is pushed, based on a force measurement.
+**Simple:** Like a shopping trolley that glides further the harder you push it.
+
+### attitude control
+**Meaning:** Controlling a vehicle's orientation, its roll, pitch and yaw, using feedback from sensors such as IMUs, typically as the fast inner loop in drones, aircraft and spacecraft that higher-level position control depends on.
+**Usage:** "The drone wobbles because the attitude controller's D gain is too low."
+**Related:** AHRS (Attitude and Heading Reference System), Quaternion, PID controller, IMU (inertial measurement unit)
+**Plain:** Keeping a flying or floating vehicle tilted and pointed the right way, by constantly measuring its angle and correcting it.
+**Simple:** Like keeping a tray level while walking, making tiny wrist adjustments all the time.
+
+### compliant control (compliance control)
+**Meaning:** Control strategies that let a robot yield in a controlled way to external forces instead of rigidly holding position, through active methods such as impedance or admittance control or passive elastic elements, for safe contact and assembly.
+**Usage:** "Peg-in-hole needs compliant control, or tiny misalignments jam the part."
+**Related:** impedance control, admittance control, series elastic actuator, force control
+**Plain:** Making a robot give way gently when something pushes on it, instead of resisting stiffly, so it can touch things and people safely.
+**Simple:** Like a handshake that adjusts to the other person's grip instead of crushing it.
+
+### computed torque control (CTC, feedback linearization for manipulators)
+**Meaning:** A model-based control method that uses the robot's dynamic model to compute the joint torques that cancel gravity, inertia and Coriolis effects, leaving simple linear error dynamics that a PD loop tracks precisely.
+**Usage:** "Computed torque control only works if the inertia parameters are right; identify the payload first."
+**Related:** Inverse Dynamics, feedback linearization, PID controller, Joint Torque
+**Plain:** A robot control method that uses a precise physics model of the arm to work out exactly how much force each joint needs, so motions follow the plan closely.
+**Simple:** Like an experienced weightlifter who knows exactly how hard to push for each weight before lifting.
+
+### controllability and observability
+**Meaning:** Two properties of a state-space system: controllable means the inputs can steer the state to any value in finite time, observable means the full state can be reconstructed from the measured outputs over time.
+**Usage:** "The tilt angle isn't observable from the wheel encoders alone, so we added an IMU."
+**Related:** State Feedback, Observer, state-space model (state-space representation), Pole Placement
+**Plain:** Controllable means you can push the system into any state you want. Observable means you can work out its full condition just from what the sensors show.
+**Simple:** A car with a steering wheel is controllable; a car with only a speedometer can't tell you which way it faces, so heading isn't observable.
+
+### flight controller (autopilot, PX4, ArduPilot)
+**Meaning:** The onboard computer and firmware that stabilizes a drone or aircraft by reading IMU, barometer and GNSS data and running attitude, rate and position control loops, plus flight modes and failsafes. PX4 and ArduPilot are the main open-source autopilot stacks.
+**Usage:** "Run the mission in PX4 SITL first, then flash the same build to the flight controller."
+**Related:** drone, MAVLink, IMU (Inertial Measurement Unit), Failsafe
+**Plain:** The small computer on a drone that keeps it level and flying where it should, reading its motion sensors hundreds of times a second and adjusting the motors.
+**Simple:** Like an invisible pilot constantly nudging the controls so the drone hovers still even when the wind gusts.
+
+### force control (hybrid force/position control)
+**Meaning:** Control that regulates the contact force a robot applies rather than only its position. Hybrid force/position control splits task-space axes, controlling force along constrained directions and position along free ones, for tasks like polishing or insertion.
+**Usage:** "Use hybrid control: hold 10 newtons along Z and track the path in X and Y."
+**Related:** impedance control, Force-Torque Sensor, Task Space, wrench (force-torque vector)
+**Plain:** Instead of only moving to exact positions, the robot controls how hard it presses on something, while still following a path sideways.
+**Simple:** Wiping a table: you press down with steady pressure while your hand moves across the surface.
+
+### gravity compensation
+**Meaning:** Adding the joint torques needed to cancel the weight of a robot's links and payload, computed from its dynamic model, so the controller only handles the remaining motion. It also lets an arm float freely for hand guiding.
+**Usage:** "With gravity compensation on, the arm just floats and you can push it around by hand."
+**Related:** Gravity Vector, Inverse Dynamics, Feedforward Control, Hand Guiding
+**Plain:** The robot's motors push up just enough to cancel out the weight of its own arm, so it neither sags nor needs constant correction.
+**Simple:** Like a desk lamp with springs that stays wherever you leave it instead of flopping down.
+
+### linearization (Jacobian linearization)
+**Meaning:** Approximating nonlinear system dynamics by a linear model around an operating point, using the Jacobians of the dynamics with respect to state and input. It enables linear tools like LQR, EKF and stability analysis near that point.
+**Usage:** "We linearize the pendulum around upright and design the LQR gains from that model."
+**Related:** Linear Quadratic Regulator (LQR), Extended Kalman Filter (EKF), Jacobian, state-space model (state-space representation)
+**Plain:** Replacing a complicated curved behavior with a straight-line approximation that is accurate as long as you stay close to one chosen situation.
+**Simple:** The Earth looks flat when you only walk around your street, so a flat map works fine locally.
+
+### PD controller (proportional-derivative control)
+**Meaning:** A feedback controller that outputs a weighted sum of the error and its rate of change, omitting the integral term. It is common for joint position control and spring-damper behavior, often paired with gravity compensation to remove steady-state error.
+**Usage:** "Joint-level PD with gravity compensation is enough here; we don't need an integral term."
+**Related:** PID Controller, Proportional Term (P), Derivative Term (D), gravity compensation
+**Plain:** A controller that reacts to how far off the target you are and how fast that gap is changing, to move quickly without overshooting.
+**Simple:** Parking a car: you steer harder the farther off you are, and ease off as you approach quickly.
+
+### H-infinity control (H∞ control)
+**Meaning:** A robust control design method that chooses a controller minimizing the worst-case gain from disturbances to errors across all frequencies, guaranteeing performance despite bounded model uncertainty.
+**Usage:** "The H-infinity design keeps the arm stable even with a 30 percent payload mismatch."
+**Related:** Robust Control, Transfer Function, Frequency Response, Linear Quadratic Gaussian (LQG)
+**Plain:** A way of designing a controller that plans for the worst case, so the system still behaves well even when the model or conditions are wrong.
+**Simple:** Building a bridge for the heaviest possible truck and strongest wind, not just an average day.
+
+### Luenberger observer
+**Meaning:** A linear state observer that runs a copy of the system model and corrects it with a gain times the difference between measured and predicted outputs. The gain is chosen, for example by pole placement, so the estimation error converges quickly.
+**Usage:** "Velocity isn't measured, so a Luenberger observer estimates it from the encoder position."
+**Related:** Observer, Kalman Filter, Pole Placement, controllability and observability
+**Plain:** A software estimate of the hidden parts of a system, kept on track by constantly comparing its predictions with what the sensors actually read.
+**Simple:** Guessing a runner's speed from their lap times, adjusting your guess each time they pass the finish line.
+
+### whole-body control (operational space control)
+**Meaning:** Control that computes joint torques for all joints of a redundant or floating-base robot to achieve several task-space goals at once, such as hand pose, balance and posture, usually by prioritized or weighted optimization subject to contact constraints.
+**Usage:** "Whole-body control keeps the humanoid balanced while the arm reaches for the shelf."
+**Related:** Task Space, Null Space, floating base, humanoid robot
+**Plain:** A way of controlling every joint of a complex robot together so it can do several things at once, like reaching while staying balanced.
+**Simple:** Like a person leaning back with their hips while stretching to grab something from a high shelf.
+
+### sliding mode control
+**Meaning:** A robust nonlinear control method that drives the system state onto a chosen surface and keeps it there with switching control, making it insensitive to matched disturbances and model errors. Its high-frequency switching can cause chattering.
+**Usage:** "Sliding mode control rejects the friction well, but we need a boundary layer to stop the chattering."
+**Related:** Robust Control, Lyapunov Stability, Bang-Bang Control, Disturbance
+**Plain:** A tough controller that forces the system onto a target path and pushes hard back whenever it strays, ignoring many errors in the model.
+**Simple:** Like a ball rolling in a V-shaped gutter: whenever it drifts up one side, it is pushed straight back to the middle.
+
+### visual servoing (vision-based control)
+**Meaning:** Closing a robot's control loop directly on camera measurements, moving to drive image features (image-based) or an estimated pose (position-based) toward their desired values, so it tolerates calibration and model errors.
+**Usage:** "With visual servoing the gripper keeps lining up on the marker even if the part shifts."
+**Related:** Camera Calibration, Hand-Eye Calibration, Jacobian, Feature
+**Plain:** The robot steers its movements by watching a camera image continuously and correcting until things look right, instead of trusting precomputed positions.
+**Simple:** Threading a needle by watching the thread and nudging your hand until it lines up with the hole.
+
+### zero moment point (ZMP)
+**Meaning:** The point on the ground where the net moment from gravity and inertial forces has no horizontal component. A legged robot is dynamically balanced when its ZMP stays inside the support polygon of its feet, a classic criterion for walking control.
+**Usage:** "The planner keeps the ZMP inside the support polygon so the humanoid doesn't tip over mid-step."
+**Related:** center of mass (CoM), humanoid robot, gait (locomotion gait), legged robot
+**Plain:** A point under a walking robot used to check balance: as long as that point stays under its feet, the robot won't tip over.
+**Simple:** Like carrying a full tray while walking: you stay steady as long as the weight stays over your feet.

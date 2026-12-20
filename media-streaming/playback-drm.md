@@ -419,3 +419,66 @@
 **Related:** ABR client (player logic), HTMLMediaElement, playback buffer (player buffer), DRM
 **Plain:** The software in an app or web page that fetches a video, picks the best quality for your connection and plays it on screen.
 **Simple:** A jukebox that finds the record, picks the right speed and plays it through the speakers.
+
+### autoplay policy (muted autoplay)
+**Meaning:** Browser rules that block media from playing automatically with sound unless the user has interacted with the page or the site meets engagement criteria. Muted autoplay is generally allowed, so players start muted and offer an unmute button.
+**Usage:** "play() rejected because of the autoplay policy; start muted and show a tap-to-unmute badge."
+**Related:** video player (media player, player SDK), Media Session API (lock screen and media keys controls), user gesture
+**Plain:** Browsers stop videos from playing sound by themselves when a page opens. Videos may start silently, and sound comes on once the person taps or clicks.
+**Simple:** Like a shop video wall playing silently until you press a button to hear the sound.
+
+### continue watching (resume position)
+**Meaning:** A feature that stores a viewer's playback position and progress so they can resume a title later, often on another device. Players report position periodically to a backend, and the home screen shows a row of unfinished titles.
+**Usage:** "Send a heartbeat every 30 seconds so continue watching is accurate across TV and phone."
+**Related:** video player (media player, player SDK), playback session, heartbeat
+**Plain:** The app remembers where you stopped a show so you can pick up at the same moment later, even on a different device.
+**Simple:** Like a bookmark that moves with you from the paper book to the e-reader, opening exactly where you stopped.
+
+### player state machine (loading, playing, buffering, ended)
+**Meaning:** The set of states a media player can be in, such as idle, loading, playing, paused, buffering, seeking, ended and error, and the allowed transitions between them. UIs and analytics react to these state change events.
+**Usage:** "Fire the rebuffer metric only on the playing-to-buffering transition in the player state machine."
+**Related:** finite state machine (FSM), video player (media player, player SDK), rebuffering (stalling)
+**Plain:** A video player is always in one clear situation, like loading, playing, paused or waiting for data, and moves between them by fixed rules.
+**Simple:** Like a traffic light that is always red, yellow or green and only changes in a set order.
+
+### SourceBuffer (MSE buffer management)
+**Meaning:** The Media Source Extensions object a web player appends media segments into for one track type. The player monitors its buffered time ranges, waits for updateend between appends, and removes old data to avoid quota errors.
+**Usage:** "We hit QuotaExceededError because nobody called remove() on the SourceBuffer for content behind the playhead."
+**Related:** MSE (Media Source Extensions), fragmented MP4 (fMP4), video player (media player, player SDK)
+**Plain:** The holding area in a web page's video player where downloaded chunks of video are placed before they play, and cleared out after.
+**Simple:** Like a conveyor belt of sushi plates: the kitchen keeps adding plates ahead and clears empty ones behind you.
+
+### WebCodecs
+**Meaning:** A browser API that gives JavaScript low-level access to the browser's hardware and software video and audio encoders and decoders, frame by frame. It suits video editors, cloud gaming and custom streaming that need more control than a video element.
+**Usage:** "Decode the frames with WebCodecs and draw them to a canvas so we control latency ourselves."
+**Related:** codec (coder-decoder), MSE (Media Source Extensions), WebTransport, cloud gaming (game streaming)
+**Plain:** A way for web pages to compress and uncompress video and sound one picture at a time, using the same machinery the browser uses itself.
+**Simple:** Like getting into the kitchen yourself instead of ordering from the menu: you handle each ingredient directly.
+
+### video fingerprinting (perceptual hashing, content matching)
+**Meaning:** Identifying audio or video by computing compact perceptual fingerprints that stay similar after re-encoding, cropping or speed changes, then matching them against a reference database. Platforms use it to detect copyrighted or banned uploads.
+**Usage:** "The upload was flagged within seconds because its audio fingerprint matched the label's reference track."
+**Related:** hash function, Content moderation (moderation API), DRM (digital rights management)
+**Plain:** A way to recognise a video or song by a short summary of how it looks and sounds, even if it was compressed, cropped or slightly changed.
+**Simple:** Like recognising a friend's face in a blurry photo; the details change, but the overall features still match.
+
+### Media Capabilities API (decoding support detection)
+**Meaning:** A browser API that reports whether a given codec, resolution, frame rate and bitrate configuration is supported, and whether it will play smoothly and power-efficiently. Players use it to choose renditions better than canPlayType.
+**Usage:** "Ask the Media Capabilities API before offering the 4K AV1 rendition; it reports the decode isn't power-efficient here."
+**Related:** codecs string (RFC 6381 codec identifiers), adaptive streaming (ABR streaming), WebCodecs
+**Plain:** A question a web page can ask the browser: can this device play this kind of video smoothly and without draining the battery?
+**Simple:** Like asking a car rental desk whether the car handles mountain roads before booking it for a ski trip.
+
+### Media Session API (lock screen and media keys controls)
+**Meaning:** A browser API that publishes metadata such as title, artist and artwork for playing media and handles actions like play, pause, seek and next track. It connects web players to lock screens, notifications and hardware media keys.
+**Usage:** "Set the Media Session metadata so the podcast title and artwork show on the phone's lock screen."
+**Related:** video player (media player, player SDK), autoplay policy (muted autoplay), playback controls
+**Plain:** Lets a website's music or video player show its title and picture on the phone's lock screen and respond to the keyboard's play and skip buttons.
+**Simple:** You press the pause key on your keyboard and the song playing in a browser tab stops, with its cover shown on screen.
+
+### playback rate (playback speed)
+**Meaning:** The speed multiplier at which media plays, such as 0.5x or 2x. Players change it with a property like playbackRate and usually apply pitch correction so faster or slower speech keeps a natural voice.
+**Usage:** "Cap playback rate at 2x on low-end devices; the audio time-stretching chokes beyond that."
+**Related:** video player (media player, player SDK), time stretching, audio/video sync
+**Plain:** How fast a video or recording plays compared to normal. Speeding up or slowing down usually keeps voices sounding natural instead of high or deep.
+**Simple:** Listening to a podcast at 1.5x speed: you finish sooner, but the host doesn't sound like a cartoon chipmunk.

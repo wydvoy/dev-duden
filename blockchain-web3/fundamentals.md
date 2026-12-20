@@ -85,3 +85,24 @@ Core terms for how blockchains, transactions and tokens work.
 **Related:** dApp (decentralized application), crypto wallet, smart contract, DeFi
 **Plain:** Web3 describes internet apps built on blockchains, where users keep their own digital assets and identity instead of a company holding them.
 **Simple:** Like carrying your own wallet into each shop instead of every shop keeping an account in your name.
+
+### satoshi (sat)
+**Meaning:** The smallest unit of bitcoin, equal to one hundred-millionth of a BTC (0.00000001). Amounts and fee rates (sat/vB) are commonly expressed in sats, and software stores amounts as integer satoshis to avoid floating-point errors.
+**Usage:** "Store the balance as integer sats, never as a float in BTC."
+**Related:** Bitcoin (BTC), Transaction Fee (Block Fee), Ordinals (inscriptions), rounding error (rounding mode, round-to-nearest)
+**Plain:** A satoshi, or sat, is the smallest piece of a bitcoin. One bitcoin equals one hundred million satoshis.
+**Simple:** Like cents for a dollar, only much smaller: a hundred million sats make one bitcoin.
+
+### CBDC (Central Bank Digital Currency)
+**Meaning:** A digital form of a country's fiat currency issued and backed directly by its central bank, either for retail use by the public or for wholesale settlement between banks. It may or may not use blockchain technology.
+**Usage:** "The pilot is a wholesale CBDC, so only banks hold it, not retail users."
+**Related:** Stablecoin, tokenization, KYC (Know Your Customer)
+**Plain:** A CBDC (Central Bank Digital Currency) is digital money issued directly by a country's central bank, as official as its banknotes.
+**Simple:** Like a banknote from the national bank, but living in an app instead of your wallet.
+
+### DePIN (Decentralized Physical Infrastructure Networks)
+**Meaning:** Networks that use token rewards to get independent participants to deploy and run real-world hardware such as wireless hotspots, storage, compute or sensors, with usage and payments coordinated on a blockchain.
+**Usage:** "It's a DePIN project: people host the hotspots and earn tokens for proven coverage."
+**Related:** Arweave and Filecoin (decentralized storage networks), Governance Token, Proof of Stake (PoS)
+**Plain:** DePIN (Decentralized Physical Infrastructure Networks) pays ordinary people in crypto tokens to run real equipment, like Wi-Fi hotspots or storage drives, building a shared network together.
+**Simple:** Like neighbours each putting a Wi-Fi box in their window and getting paid whenever passers-by use it.

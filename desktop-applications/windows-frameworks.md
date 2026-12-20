@@ -405,3 +405,206 @@
 **Related:** message loop, window procedure (WndProc), HWND
 **Plain:** A small numbered note Windows sends to a program's window to tell it something happened, like "redraw yourself" or "button clicked".
 **Simple:** Like a receptionist handing a window notes: "resize now", "someone clicked", "please repaint".
+
+### console window (console host, conhost)
+**Meaning:** The text-mode window that hosts command-line programs on Windows, provided by conhost or Windows Terminal, handling text buffers, input and the console API that the program uses.
+**Usage:** "Double-clicking the tool flashes a console window, so build it as a GUI app."
+**Related:** GUI subsystem vs console subsystem, terminal emulator, stdin/stdout, Windows Terminal
+**Plain:** The black or dark text window on Windows where command-line programs show their output and read what you type.
+**Simple:** Like a typewriter window: text only, line by line, no buttons or pictures.
+
+### DataTemplate (ControlTemplate)
+**Meaning:** XAML templates: a DataTemplate defines how a data object is displayed, for example each list item, while a ControlTemplate replaces a control's whole visual structure without changing its behaviour.
+**Usage:** "Use a DataTemplate for the order rows and restyle the button with a ControlTemplate."
+**Related:** XAML, data binding (XAML binding), ResourceDictionary (XAML resources), visual tree (logical tree)
+**Plain:** Layout patterns in Windows apps: one decides how each piece of data looks on screen, the other redesigns how a control like a button looks.
+**Simple:** Like a cookie cutter for each item in a list, and a new costume for a button that still works the same.
+
+### dependency property (WPF)
+**Meaning:** A property backed by the WPF/WinUI property system rather than a field, supporting data binding, styles, animation, inheritance down the element tree and change callbacks, and resolving its value by precedence.
+**Usage:** "Make Header a dependency property or the binding won't work."
+**Related:** data binding (XAML binding), XAML, attached property, INotifyPropertyChanged
+**Plain:** A special kind of setting on screen elements in Windows apps that can be linked to data, styled and animated automatically.
+**Simple:** Like a thermostat setting that a schedule, a person, or a smart app can all change, with clear rules for who wins.
+
+### DWM (Desktop Window Manager)
+**Meaning:** The Windows compositing window manager that renders every window into an off-screen surface and composes the desktop with the GPU, enabling transparency, animations, live thumbnails and Mica effects; it also exposes DwmSetWindowAttribute options.
+**Usage:** "Use DwmSetWindowAttribute to get the dark title bar on Windows 11."
+**Related:** compositor, Mica (Acrylic, Windows materials), vsync, client area (non-client area)
+**Plain:** The part of Windows that draws all open windows together on screen, adding effects like shadows, see-through backgrounds and smooth animations.
+**Simple:** Like a stage manager arranging all the painted backdrops into one final scene for the audience.
+
+### GUI subsystem vs console subsystem
+**Meaning:** A flag in a Windows executable's PE header that tells the OS whether to attach a console window at launch; console apps get one automatically, while GUI apps start without one and must allocate or attach a console explicitly.
+**Usage:** "Link with the Windows subsystem so the release build doesn't pop up a console."
+**Related:** PE header (COFF header), console window (console host, conhost), linker, PE format (Portable Executable)
+**Plain:** A setting inside every Windows program that decides whether a black text window appears when it starts, or only the normal app window.
+**Simple:** Like a shop sign that says whether customers enter through the front showroom or the back service counter.
+
+### ICommand (command binding)
+**Meaning:** The .NET interface with Execute, CanExecute and CanExecuteChanged that lets XAML buttons and menu items bind to view-model actions, automatically enabling or disabling the control based on CanExecute.
+**Usage:** "Expose Save as an ICommand so the button greys out when nothing changed."
+**Related:** MVVM (Model-View-ViewModel), data binding (XAML binding), RelayCommand, INotifyPropertyChanged
+**Plain:** A way to link buttons in a Windows app to actions in the app's logic, including whether the button should currently be clickable.
+**Simple:** Like a lift button that lights up only when the lift can actually come.
+
+### INotifyPropertyChanged
+**Meaning:** A .NET interface with a single PropertyChanged event that a class raises when a property's value changes, so data bindings in WPF, WinUI and MAUI refresh the UI.
+**Usage:** "The label never updates because the view model doesn't raise PropertyChanged."
+**Related:** MVVM (Model-View-ViewModel), data binding (XAML binding), ObservableCollection, dependency property (WPF)
+**Plain:** A standard way for a piece of app data to announce that it has changed, so the screen showing it updates itself.
+**Simple:** Like a kitchen bell that rings whenever an order is ready, so the waiter knows to pick it up.
+
+### MAX_PATH (long path support)
+**Meaning:** The traditional 260-character limit on Windows file paths in many Win32 APIs; Windows 10 and later allow longer paths when both a system policy and the app's manifest opt in, or via the \\?\ prefix.
+**Usage:** "The build fails in deep node_modules folders because of MAX_PATH; enable long paths."
+**Related:** Win32 API (Windows API), application manifest, UNC path, file system
+**Plain:** An old Windows limit of 260 characters for a file's full location. Newer Windows can allow longer ones, but programs must ask for it.
+**Simple:** Like an address form with only so many boxes: a long street name doesn't fit unless you use the extended form.
+
+### MFC (Microsoft Foundation Classes)
+**Meaning:** Microsoft's long-standing C++ class library that wraps Win32 with document/view architecture, dialogs and controls; still maintained in Visual Studio but mainly used for legacy desktop applications.
+**Usage:** "That module is still MFC, so new screens get hosted in it through XAML Islands."
+**Related:** Win32 API (Windows API), C++, document/view architecture, WinUI
+**Plain:** An older Microsoft toolkit for building Windows programs in C++. Many long-running business programs are still built on it.
+**Simple:** Like an old but sturdy house frame that many families still live in, with new rooms added on.
+
+### NuGet
+**Meaning:** The package manager for .NET, which publishes and restores libraries as .nupkg files from nuget.org or private feeds, referenced in project files via PackageReference with version resolution and a lock file option.
+**Usage:** "Bump the NuGet package and run restore; the old version has the vulnerability."
+**Related:** package manager, dependency, lock file, .NET
+**Plain:** The system .NET developers use to download and share ready-made code libraries, so they don't have to write everything themselves.
+**Simple:** Like an app store for building blocks that programmers can add to their projects.
+
+### PerMonitorV2 (per-monitor DPI awareness v2)
+**Meaning:** The most complete Windows DPI awareness mode, in which a window receives WM_DPICHANGED and rescales itself when moved between monitors of different scaling, with the OS also scaling non-client areas, dialogs and common controls.
+**Usage:** "Declare PerMonitorV2 in the manifest so the window stays crisp on the 4K monitor."
+**Related:** DPI awareness, WM_DPICHANGED, application manifest, high-DPI
+**Plain:** A setting that lets a Windows app redraw itself sharply at the right size when you drag it between screens with different sharpness settings.
+**Simple:** Like a poster that reprints itself at the right size whenever you move it to a bigger wall.
+
+### resource script (.rc file)
+**Meaning:** A text file compiled by the Windows resource compiler into a .res file and linked into an executable, defining dialogs, menus, icons, string tables, version info and manifests.
+**Usage:** "Bump the FileVersion in the .rc file so the installer sees the update."
+**Related:** PE format (Portable Executable), application manifest, string table, version resource
+**Plain:** A text file listing a Windows program's built-in extras, such as icons, menus, dialog layouts and version numbers, that get packed into the program file.
+**Simple:** Like the packing list for a product box: manual, stickers, spare parts, all sealed inside.
+
+### SynchronizationContext
+**Meaning:** The .NET abstraction that represents where code should resume, such as a UI thread; await captures it so continuations return to the UI thread, and ConfigureAwait(false) opts out for library code.
+**Usage:** "The deadlock is .Result blocking the UI thread while the continuation waits for the SynchronizationContext."
+**Related:** async/await, UI thread, ConfigureAwait, UI dispatcher (Dispatcher, DispatcherQueue)
+**Plain:** A .NET feature that remembers which worker should continue a task after waiting, so screen updates happen in the right place.
+**Simple:** Like a relay race where the baton must return to the same runner who handles the finish line.
+
+### window class (RegisterClassEx)
+**Meaning:** A Win32 registration that names a type of window and binds its window procedure, cursor, icon, background brush and styles; windows are then created from the class name with CreateWindowEx.
+**Usage:** "Register a hidden window class just to receive the tray messages."
+**Related:** window procedure (WndProc), Win32 API (Windows API), message loop, Spy++
+**Plain:** In classic Windows programming, a template that says how a kind of window behaves and looks, from which actual windows are created.
+**Simple:** Like a cake recipe registered with the bakery; every cake of that kind is made from it.
+
+### child window (owned window)
+**Meaning:** Win32 window relationships: a child window lives inside its parent's client area and is clipped to it, like a control, while an owned window is a separate top-level window that stays above its owner and minimises with it.
+**Usage:** "Make the tool palette an owned window so it never falls behind the main window."
+**Related:** window class (RegisterClassEx), z-order, modal dialog, Win32 API (Windows API)
+**Plain:** Two ways Windows windows belong together: a child sits inside its parent, while an owned window floats separately but always stays in front of its owner.
+**Simple:** Like a picture on a wall versus a sticky note on the window glass that moves with the house.
+
+### ClearType (subpixel antialiasing)
+**Meaning:** Microsoft's text rendering technique that smooths font edges by lighting the individual red, green and blue subpixels of LCD pixels, increasing horizontal sharpness; it can cause colour fringes on rotated or non-RGB screens.
+**Usage:** "Text looks fringed in screenshots because ClearType renders against the subpixel layout."
+**Related:** anti-aliasing, font rendering, DirectWrite, high-DPI
+**Plain:** A Windows way of making text look sharper on flat screens by using the tiny red, green and blue dots inside each pixel separately.
+**Simple:** Like drawing finer letters by using each tip of a three-coloured pen instead of the whole pen.
+
+### client area (non-client area)
+**Meaning:** A window's client area is the content region the app draws, while the non-client area is the frame, title bar, borders and caption buttons drawn by the system; apps customise it via WM_NCCALCSIZE and hit testing.
+**Usage:** "To extend the tab strip into the title bar, shrink the non-client area in WM_NCCALCSIZE."
+**Related:** DWM (Desktop Window Manager), window procedure (WndProc), custom title bar, hit testing
+**Plain:** The part inside a window where the program shows its content, versus the frame and title bar around it that the system draws.
+**Simple:** Like a painting versus its frame: the artist does the painting, the shop supplies the frame.
+
+### Common Controls (comctl32 v6)
+**Meaning:** The Win32 library of standard controls such as list views, tree views, progress bars and tab controls; version 6 enables themed visual styles and must be opted into with an application manifest dependency.
+**Usage:** "The buttons look like Windows 95 because the manifest doesn't request comctl32 v6."
+**Related:** application manifest, Win32 API (Windows API), visual styles, side-by-side assemblies (WinSxS)
+**Plain:** The standard set of buttons, lists and other parts that classic Windows programs use. The modern-looking version must be asked for explicitly.
+**Simple:** Like a furniture catalogue where you must tick a box to get the new design instead of the old one.
+
+### Mica (Acrylic, Windows materials)
+**Meaning:** Windows 11 backdrop materials: Mica tints a window's background with the user's desktop wallpaper for long-lived windows, while Acrylic is a translucent blur for transient surfaces like flyouts and menus.
+**Usage:** "Set the backdrop to Mica so the settings window matches Windows 11."
+**Related:** DWM (Desktop Window Manager), vibrancy (NSVisualEffectView), WinUI 3, Fluent Design
+**Plain:** Windows 11 visual effects that let a window's background softly pick up colour from your wallpaper or blur what is behind it.
+**Simple:** Like a window tinted with the colour of the room behind it, softly glowing instead of plain grey.
+
+### owner-drawn control (custom draw)
+**Meaning:** A Win32 control whose appearance the application paints itself, via the owner-draw style and WM_DRAWITEM or the NM_CUSTOMDRAW notifications, while the control still handles input and behaviour.
+**Usage:** "Make the list box owner-drawn so each row can show an icon and two lines of text."
+**Related:** window procedure (WndProc), Common Controls (comctl32 v6), GDI, custom control
+**Plain:** A standard control, like a list, that keeps its normal behaviour but lets the program paint how it looks.
+**Simple:** Like a standard shop sign frame where you paint your own picture inside.
+
+### ResourceDictionary (XAML resources)
+**Meaning:** A XAML keyed collection of shared resources such as styles, brushes, templates and converters, merged at app, page or control level and looked up by StaticResource or ThemeResource references.
+**Usage:** "Move the colours into a ResourceDictionary so dark and light themes can swap them."
+**Related:** XAML, DataTemplate (ControlTemplate), theme, style
+**Plain:** A shared list of design settings, such as colours and styles, that every screen in a Windows app can reuse by name.
+**Simple:** Like a paint chart for a house: everyone uses 'ocean blue' by name instead of mixing their own.
+
+### routed event (WPF)
+**Meaning:** A WPF/WinUI event that travels through the element tree, either bubbling up from the source to ancestors or tunnelling down via Preview events, so parent elements can handle input from their children.
+**Usage:** "Handle the routed Click on the panel instead of wiring every button."
+**Related:** event bubbling, visual tree (logical tree), XAML, event handler
+**Plain:** An event in Windows apps that travels up or down through the nested parts of the screen, so a container can react to clicks on things inside it.
+**Simple:** Like a complaint that passes from clerk to manager to director until someone handles it.
+
+### side-by-side assemblies (WinSxS)
+**Meaning:** A Windows mechanism that stores multiple versions of shared DLLs in the WinSxS store and binds each application to the versions named in its manifest, avoiding DLL conflicts between apps.
+**Usage:** "The app fails with a side-by-side configuration error; the manifest references a runtime that isn't installed."
+**Related:** DLL hell, application manifest, Visual C++ Redistributable (VC++ runtime, vcredist), Common Controls (comctl32 v6)
+**Plain:** A Windows system that keeps several versions of the same shared files, so each program gets the version it was built for.
+**Simple:** Like a library keeping several editions of a textbook so each class reads the one its teacher assigned.
+
+### toast activator (COM activator)
+**Meaning:** A COM server class registered by a Windows desktop app so that clicking a toast notification or its buttons launches or wakes the app and passes the arguments, required for unpackaged apps to handle activation.
+**Usage:** "Clicks on the toast do nothing until the app registers its COM activator CLSID."
+**Related:** toast notification (Windows), COM (Component Object Model), app user model ID (AUMID), MSIX
+**Plain:** The piece of a Windows app that lets the system wake the app up when someone clicks one of its pop-up notifications.
+**Simple:** Like a doorbell wired to the right flat, so pressing it reaches the person who sent the invitation.
+
+### UNC path (Universal Naming Convention)
+**Meaning:** The Windows syntax for network resources, \\server\share\folder\file, which addresses files on SMB shares without a mapped drive letter; many tools and some APIs handle it differently from local paths.
+**Usage:** "Mapped drives aren't visible to the service, so use the UNC path instead."
+**Related:** SMB, file share, MAX_PATH (long path support), network drive
+**Plain:** A way of writing the address of a file on another computer in the network, starting with two backslashes and the computer's name.
+**Simple:** Like writing a full postal address instead of saying 'the blue house down the road'.
+
+### visual tree (logical tree)
+**Meaning:** Two hierarchies in WPF and XAML frameworks: the logical tree mirrors the elements written in markup, while the visual tree also includes every element generated by templates and is used for rendering, hit testing and event routing.
+**Usage:** "The border you can't find is in the visual tree from the ControlTemplate, not the logical tree."
+**Related:** XAML, DataTemplate (ControlTemplate), routed event (WPF), hit testing
+**Plain:** Two ways of looking at the nested parts of a Windows app screen: the parts the developer wrote, and every tiny piece actually drawn.
+**Simple:** Like a floor plan showing rooms versus a builder's plan showing every brick and pipe.
+
+### Win2D (Windows.UI.Composition)
+**Meaning:** Windows graphics APIs: Win2D is a GPU-accelerated immediate-mode 2D drawing library over Direct2D, and the Composition visual layer is a retained tree of visuals, brushes and animations rendered by the system compositor.
+**Usage:** "Draw the waveform with Win2D and animate the panel with a composition animation."
+**Related:** DWM (Desktop Window Manager), Direct2D, WinUI 3, retained mode
+**Plain:** Windows tools for drawing fast graphics and smooth animations using the graphics card, so apps feel fluid.
+**Simple:** Like giving a sketch artist a fast digital tablet instead of paper and pencil.
+
+### x:Bind (compiled binding)
+**Meaning:** A UWP and WinUI binding markup extension that is resolved and type-checked at compile time against the page's code-behind, generating code instead of using runtime reflection, making it faster than {Binding}.
+**Usage:** "Switch these to x:Bind; the typo would have been a compile error instead of a silent blank."
+**Related:** data binding (XAML binding), XAML, WinUI 3, UWP (Universal Windows Platform)
+**Plain:** A way of linking screen elements to data in Windows apps that is checked while building, so mistakes are caught early and it runs faster.
+**Simple:** Like proofreading an invitation before printing it, instead of discovering the wrong date at the party.
+
+### XAML Hot Reload
+**Meaning:** A Visual Studio feature that applies edits to XAML in a running WPF, WinUI or .NET MAUI app without restarting it, preserving app state, so layout and style changes appear immediately.
+**Usage:** "Keep the app running and tweak the margins with XAML Hot Reload."
+**Related:** hot reload (live code reloading), XAML, live visual tree, debugger
+**Plain:** A developer tool that shows layout changes in a running Windows app instantly, without closing and restarting it.
+**Simple:** Like rearranging furniture while guests are still sitting in the room, without asking them to leave.

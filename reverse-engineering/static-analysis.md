@@ -708,3 +708,234 @@ Terms for understanding a binary without running it: disassembly, decompilation,
 **Related:** stack canary, PIE (position-independent executable), RELRO, NX bit
 **Plain:** A quick check that lists which built-in protections against hacking a program was built with.
 **Simple:** Like a quick inspection noting which doors have locks, alarms or cameras before judging a building's security.
+
+### BinDiff
+**Meaning:** A binary diffing tool that matches functions and basic blocks between two versions of a binary using control-flow graph structure and other signatures, working with IDA Pro, Ghidra and Binary Ninja exports. Used for patch analysis and porting symbols.
+**Usage:** "BinDiff the patched DLL against last month's and the changed function is the bounds check."
+**Related:** binary diffing (binary comparison), Diaphora, patch diffing, control-flow graph
+**Plain:** A tool that compares two versions of a compiled program and shows which parts changed, even without the source code.
+**Simple:** Like spot-the-difference between two photos of the same room, matching each object first.
+
+### Detect It Easy (DIE)
+**Meaning:** A file identification tool that uses scriptable signatures to report a binary's type, compiler, linker, packer, protector and installer, plus entropy views. Widely used for triage and considered a successor to PEiD.
+**Usage:** "DIE says UPX 3.96 with a modified stub, so the standard unpacker probably won't work."
+**Related:** Packer / Protector Detection, packer, entropy analysis, triage
+**Plain:** A tool that looks at a program file and tells you what built it and whether it has been packed or protected to hide its contents.
+**Simple:** Like reading the maker's stamp and the type of glue on a parcel before you open it.
+
+### Windows driver reversing (DriverEntry, IOCTL dispatch)
+**Meaning:** Analysing a Windows kernel driver by starting at DriverEntry, finding the MajorFunction dispatch table it fills in, and following the IRP_MJ_DEVICE_CONTROL handler to map each IOCTL code to its handler and input checks.
+**Usage:** "Find the IRP_MJ_DEVICE_CONTROL handler from DriverEntry, then audit each IOCTL's buffer length check."
+**Related:** IOCTL (Input/Output Control), IRP (I/O Request Packet), device driver, BYOVD (Bring Your Own Vulnerable Driver)
+**Plain:** Studying the low-level software that lets Windows talk to hardware, by finding where it starts and which commands it accepts from programs.
+**Simple:** Like finding a building's front desk, then reading the list of requests each office will handle.
+
+### Electron app reversing (asar extraction)
+**Meaning:** Analysing an Electron desktop app by extracting its app.asar archive, which bundles the JavaScript, HTML and resources, to read or modify the code, sometimes after undoing minification or checking asar integrity settings.
+**Usage:** "Unpack app.asar and the whole frontend is just minified JavaScript you can read."
+**Related:** Electron, minification, source map, JavaScript deobfuscation
+**Plain:** Many desktop apps are built from web code packed into one archive file. Unpacking that file reveals the app's code so you can read it.
+**Simple:** Like unzipping a parcel that turns out to contain the app's full instruction booklet.
+
+### FindCrypt (crypto constant detection)
+**Meaning:** A plugin and technique for disassemblers that scans a binary for known cryptographic constants, such as AES S-boxes, SHA initial values and CRC tables, to locate and identify crypto routines quickly.
+**Usage:** "FindCrypt hit the AES S-box at 0x4a2000, so the function that references it is the encryptor."
+**Related:** crypto identification, YARA rule, static analysis, S-box
+**Plain:** A tool that searches a program for special numbers that well-known encryption methods always use, to find where the program encrypts data.
+**Simple:** Like spotting a recipe because it lists the unusual spice that only that dish uses.
+
+### Go binary reversing (gopclntab recovery)
+**Meaning:** Analysing stripped Go binaries by parsing the runtime's pclntab, moduledata and type metadata, which survive stripping, to recover function names, source file paths, types and string layouts that Go does not null-terminate.
+**Usage:** "The binary is stripped, but gopclntab still has every function name; run the Go loader script first."
+**Related:** Go (Golang), symbol recovery, stripped binary, Rust binary reversing
+**Plain:** Programs written in the Go language keep a hidden table of their own function names even after cleanup, which helps when taking them apart.
+**Simple:** Like a book with its chapter titles removed but the index still in the back.
+
+### Il2CppDumper
+**Meaning:** An open-source tool that reads a Unity IL2CPP game's global-metadata.dat and native library to recover class, method and field names with their addresses, producing scripts and stub assemblies for disassemblers.
+**Usage:** "Run Il2CppDumper on the APK, then load the script in Ghidra so every method gets its C# name back."
+**Related:** IL2CPP, Unity game reversing, symbol recovery, metadata
+**Plain:** A tool that recovers the original names of code in games made with Unity after they were converted into machine code.
+**Simple:** Like matching numbered lockers back to their owners using the gym's member list.
+
+### Java bytecode decompilation (JD-GUI, CFR, Fernflower)
+**Meaning:** Reconstructing Java source code from compiled .class and .jar files. Because JVM bytecode keeps class, method and type information, decompilers such as CFR, Fernflower and Procyon usually produce readable code unless it was obfuscated.
+**Usage:** "Throw the JAR into a decompiler; unless it's been through ProGuard you'll get near-original source."
+**Related:** Decompilation, bytecode, JVM (Java Virtual Machine), ProGuard
+**Plain:** Turning a compiled Java program back into readable source code. Java keeps lots of detail when compiled, so the result is often close to the original.
+**Simple:** Like rebuilding a cake recipe from a cake that still has its ingredient labels attached.
+
+### Android native library reversing (JNI_OnLoad)
+**Meaning:** Analysing an Android app's .so libraries by finding exported Java_ functions or the JNI_OnLoad routine that calls RegisterNatives, which maps Java native methods to their C or C++ implementations.
+**Usage:** "The method isn't exported by name; check JNI_OnLoad for the RegisterNatives table."
+**Related:** JNI (Java Native Interface), ELF (Executable and Linkable Format), Frida, APK
+**Plain:** Studying the fast, compiled parts of an Android app by finding the spot where it links its Java code to its machine code.
+**Simple:** Like finding the switchboard that connects each phone extension to the right desk.
+
+### objc_msgSend (Objective-C message dispatch)
+**Meaning:** The Objective-C runtime function through which method calls are made: it takes the receiver and a selector and looks up the implementation at runtime. In disassembly, calls through it are resolved by recovering the selector string.
+**Usage:** "Everything goes through objc_msgSend, so follow the selector in x1 to see which method is called."
+**Related:** Objective-C (Obj-C), selector, dynamic dispatch, class-dump
+**Plain:** In Apple's older programming language, every method call goes through one central function that looks up which code to run by name.
+**Simple:** Like a hotel operator who connects your call after you say the guest's name rather than dialling the room.
+
+### PyInstaller extraction (.pyc decompilation)
+**Meaning:** Unpacking a Python application frozen with PyInstaller by extracting its embedded archive, for example with pyinstxtractor, then decompiling the recovered .pyc bytecode back to Python source with tools such as pycdc or uncompyle6.
+**Usage:** "It's a PyInstaller exe; extract it and decompile main.pyc to read the stealer's config."
+**Related:** Decompilation, bytecode, Python, packer
+**Plain:** Some Python programs are bundled into a single runnable file. Extraction pulls the bundled pieces out so they can be turned back into readable code.
+**Simple:** Like opening a ship-in-a-bottle kit to get the original parts and plans back out.
+
+### rebasing (program rebase, image rebase)
+**Meaning:** Changing the base address a disassembler or debugger assumes for a loaded image so its addresses match where the code actually ran, for example to line up with an ASLR runtime address or a discovered firmware base.
+**Usage:** "Rebase the IDB to 0x7ff6a0000000 so the crash addresses from the dump match the listing."
+**Related:** ASLR (address space layout randomization), firmware base address discovery (load address recovery), relocation, image base
+**Plain:** Shifting all the addresses in an analysis tool so they match where the program really sat in memory when it ran.
+**Simple:** Like renumbering a street map's house numbers after learning the street actually starts two blocks later.
+
+### STL container recognition (C++ standard library layouts)
+**Meaning:** Identifying C++ standard library types such as std::string, std::vector and std::map in decompiled code from their in-memory layouts, like begin, end and capacity pointers or small-string buffers, and applying matching struct types.
+**Usage:** "Those three pointers at +0x18 are a std::vector; type them and the loop reads as a range-for."
+**Related:** structure recovery, decompilation, template instantiation, type recovery
+**Plain:** Spotting the common building blocks of C++ programs, like lists and text strings, in compiled code by recognising their typical shape in memory.
+**Simple:** Like recognising a filing cabinet in a blurry photo from its drawers and handles.
+
+### syscall number (system call number)
+**Meaning:** The index that selects which kernel service a system call invokes, passed in a register such as eax or x8. Numbers differ between architectures and, on Windows, between OS builds, which is why direct-syscall code must resolve them.
+**Usage:** "The syscall number for NtCreateFile changed in this build, so the hardcoded stub hits the wrong service."
+**Related:** system call (syscall), direct syscall, syscall table, ABI (application binary interface)
+**Plain:** The number a program gives the operating system to say which basic service it wants, like opening a file. These numbers can change between system versions.
+**Simple:** Like a ticket number at a deli counter that tells staff which dish you ordered.
+
+### Unity game reversing (Mono and IL2CPP)
+**Meaning:** Reverse engineering games built with Unity by decompiling Assembly-CSharp.dll for Mono builds with .NET decompilers, or by recovering metadata with tools like Il2CppDumper for IL2CPP builds, then hooking or modding methods.
+**Usage:** "It's a Mono build, so open Assembly-CSharp in dnSpy; no need for Il2CppDumper."
+**Related:** Il2CppDumper, IL2CPP, .NET decompilation (IL decompilation), game hacking
+**Plain:** Taking apart games made with the popular Unity engine to read or change their logic, using different tools depending on how the game was built.
+**Simple:** Like servicing a car: the tools you need depend on whether it has a petrol or electric engine.
+
+### WebAssembly reversing (wasm2wat, wasm decompilation)
+**Meaning:** Analysing WebAssembly modules by converting the binary to the text format with wasm2wat, decompiling with tools like wasm-decompile or Ghidra plugins, and tracing imports and exports to the surrounding JavaScript.
+**Usage:** "wasm2wat the module and check what it imports from JS; the license check calls back through env.verify."
+**Related:** WebAssembly (Wasm), decompilation, disassembly, JavaScript deobfuscation
+**Plain:** Studying code that runs inside web browsers in a compact compiled form, by turning it back into a readable text version.
+**Simple:** Like translating a recipe written in compact shorthand back into full sentences.
+
+### Binary Ninja IL (LLIL, MLIL, HLIL)
+**Meaning:** Binary Ninja's stack of intermediate languages: Low Level IL close to instructions, Medium Level IL with variables and types, and High Level IL resembling decompiled code, each available in SSA form for scripted analysis.
+**Usage:** "Write the plugin against MLIL in SSA form so you don't care about which registers the compiler chose."
+**Related:** Binary Ninja, intermediate representation (IR), SSA (static single assignment), lifting
+**Plain:** The readable in-between versions of a program that the Binary Ninja tool creates, from close-to-machine detail up to something like source code.
+**Simple:** Like a story summarised at three levels: every word, each paragraph's point, then the plot.
+
+### BSim (Ghidra function similarity)
+**Meaning:** A Ghidra feature that builds feature vectors from decompiled functions and stores them in a database, so similar functions can be found across many binaries, versions and even architectures.
+**Usage:** "Query BSim with the unknown function; it matched zlib's inflate in three other firmware images."
+**Related:** Ghidra, binary diffing (binary comparison), function signature recovery (signature reconstruction), FLIRT signature
+**Plain:** A feature of the free Ghidra tool that finds pieces of code that look alike across many programs, even if they were built differently.
+**Simple:** Like a music app recognising a song even when it's played on a different instrument.
+
+### class-dump
+**Meaning:** A command-line tool that reads Objective-C runtime metadata in a Mach-O binary and prints the class, protocol, method and property declarations as header files.
+**Usage:** "class-dump the app and grep the headers for anything with 'jailbreak' in the selector name."
+**Related:** Objective-C (Obj-C), Mach-O, objc_msgSend (Objective-C message dispatch), iOS app decryption (FairPlay decryption, decrypting IPAs)
+**Plain:** A tool that lists all the named building blocks and their actions inside an Apple app, just by reading the compiled file.
+**Simple:** Like reading a company's staff directory to learn every department and job title.
+
+### COM reversing (CLSID and interface recovery)
+**Meaning:** Identifying COM objects in Windows binaries by their CLSIDs and interface IIDs, then resolving calls made through interface vtables to named methods using type libraries, registry entries and known interface definitions.
+**Usage:** "That call through [rax+0xA0] is IWbemServices::ExecQuery once you apply the interface type."
+**Related:** COM (Component Object Model), GUID (globally unique identifier), vtable (virtual function table), type library
+**Plain:** Working out which shared Windows components a program uses, by matching their long ID numbers and their lists of actions to known names.
+**Simple:** Like identifying parcels by tracking numbers, then looking up what's inside each one.
+
+### Delphi binary reversing (IDR, DeDe)
+**Meaning:** Analysing programs built with Delphi or C++Builder by recovering class names, method tables, published event handlers and form resources from Delphi RTTI, using tools such as Interactive Delphi Reconstructor.
+**Usage:** "Load it in IDR first; the button's OnClick handler name points straight at the licence check."
+**Related:** RTTI (run-time type information), symbol recovery, resource section, decompilation
+**Plain:** Studying programs made with the Delphi language by reading the extra built-in information it leaves about windows, buttons and the code behind them.
+**Simple:** Like finding a stage play's prop list, which tells you which actor handles which prop and when.
+
+### Diaphora
+**Meaning:** An open-source binary diffing plugin, originally for IDA Pro, that matches functions between two databases using many heuristics, including pseudocode, graph and constant comparisons, and highlights changed functions for patch analysis.
+**Usage:** "Diaphora flagged a partial match in the parser; the new version adds a size check."
+**Related:** BinDiff, binary diffing (binary comparison), patch diffing, IDA Pro
+**Plain:** A free tool that compares two versions of a program and points out which parts changed, to understand what a security update fixed.
+**Simple:** Like comparing two editions of a book to highlight every changed sentence.
+
+### Hex-Rays microcode
+**Meaning:** The intermediate representation used internally by the IDA Pro Hex-Rays decompiler, which plugins can inspect and transform at several maturity levels, for example to remove obfuscation before pseudocode is generated.
+**Usage:** "Write a microcode optimizer to fold the opaque predicates before Hex-Rays builds the pseudocode."
+**Related:** IDA Pro, intermediate representation (IR), decompilation, deobfuscation
+**Plain:** The internal working version of a program that a popular decompiler builds on its way to readable code, which add-ons can clean up.
+**Simple:** Like a rough draft an editor can tidy before the final book is printed.
+
+### Lua bytecode decompilation (luac, LuaJIT)
+**Meaning:** Recovering Lua source from compiled bytecode chunks produced by luac or LuaJIT, used for scripting in games and embedded apps, with decompilers such as unluac or luajit-decompiler, often after reversing custom opcodes or encryption.
+**Usage:** "The game ships luac files with shuffled opcodes, so remap them before running unluac."
+**Related:** Lua, bytecode, decompilation, game hacking
+**Plain:** Turning compiled scripts written in the Lua language, often used in games, back into readable code.
+**Simple:** Like rewriting a knitting pattern by studying a finished scarf stitch by stitch.
+
+### Lumina (IDA Lumina server)
+**Meaning:** A Hex-Rays service for IDA Pro that stores function metadata, such as names, prototypes and comments, keyed by function hashes, so analysts can pull known names for matching functions or push their own.
+**Usage:** "Pull from Lumina first; half the statically linked OpenSSL gets named automatically."
+**Related:** IDA Pro, FLIRT signature, BSim (Ghidra function similarity), symbol recovery
+**Plain:** An online service for the IDA tool that shares names for well-known pieces of code, so each analyst doesn't have to rename them by hand.
+**Simple:** Like a shared contacts list that fills in names for numbers your friends already saved.
+
+### Miasm
+**Meaning:** An open-source Python reverse engineering framework that lifts machine code to its own intermediate representation and provides emulation, symbolic execution, data-flow analysis and simplification, often used for deobfuscation.
+**Usage:** "I used Miasm's symbolic engine to simplify the handler's mixed boolean-arithmetic expression."
+**Related:** symbolic execution, intermediate representation (IR), angr, Triton (dynamic binary analysis library)
+**Plain:** A free Python toolkit for taking apart compiled programs, simulating them and simplifying deliberately confusing code.
+**Simple:** Like a puzzle solver that rewrites a tangled riddle into a simple sentence.
+
+### multiple and virtual inheritance layout (C++ object layout)
+**Meaning:** How C++ compilers lay out objects that inherit from several bases: each polymorphic base subobject has its own vtable pointer, this-pointer adjustor thunks fix up calls, and virtual bases are reached through offsets in a vbtable or vtable.
+**Usage:** "That second vtable pointer at +0x10 means multiple inheritance, so the thunk subtracts 16 before jumping."
+**Related:** vtable (virtual function table), inheritance (class inheritance), thunk, vtable recovery (virtual table reconstruction)
+**Plain:** How C++ programs arrange an object in memory when it inherits features from more than one parent, which adds extra lookup tables and small fix-up steps.
+**Simple:** Like a child with two family address books, each opened at a different page.
+
+### ReClass (ReClass.NET)
+**Meaning:** A tool for interactively reconstructing data structures in a running process's memory: you point it at an address, view memory as typed fields, and refine classes and pointers as you learn them, then export them as C++ structs.
+**Usage:** "Map the entity list in ReClass, then export the struct for the overlay."
+**Related:** structure recovery, game hacking, Cheat Engine, memory layout
+**Plain:** A tool that shows a program's live memory as a grid you can label piece by piece, to work out how its data is organised.
+**Simple:** Like labelling the boxes in a stranger's attic one by one until you know what's where.
+
+### ropper
+**Meaning:** A command-line tool that searches binaries in formats like ELF, PE and Mach-O across x86, ARM, MIPS and PowerPC for return-oriented programming gadgets, with filtering and basic chain generation.
+**Usage:** "ropper found a pop rdi; ret in libc, so the chain is three gadgets."
+**Related:** ROP gadget, ROP (return-oriented programming), ROPgadget / gadget hunting, gadget chain
+**Plain:** A tool that hunts through a program for tiny reusable pieces of code that security researchers chain together to test exploits.
+**Simple:** Like searching old magazines for exact words to cut out and build a ransom-note sentence.
+
+### Rust binary reversing
+**Meaning:** Analysing compiled Rust programs, which involves demangling Rust symbols, coping with heavy monomorphization and inlining, recognising fat pointers for slices and trait objects, and filtering out panic and bounds-check paths.
+**Usage:** "Strings aren't null-terminated in Rust, so look for pointer plus length pairs around that panic call."
+**Related:** Rust, demangling, monomorphization, Go binary reversing (gopclntab recovery)
+**Plain:** Taking apart programs written in the Rust language, whose compiled form has its own quirks, like many near-copies of the same code and extra safety checks.
+**Simple:** Like reading a textbook where each chapter is printed five times with small changes.
+
+### SEH chain (exception registration chain)
+**Meaning:** On 32-bit Windows, a linked list of exception registration records stored on the stack, each holding a next pointer and a handler address, starting at FS:[0]. Overwriting it was a classic exploit technique, countered by SafeSEH and SEHOP.
+**Usage:** "The overflow reaches the SEH chain, so overwrite the handler and trigger an access violation."
+**Related:** structured exception handling (SEH), stack buffer overflow, SafeSEH, unwind info table (Win64 SEH)
+**Plain:** On older 32-bit Windows programs, a chain of notes on the program's working memory pointing to code that handles errors.
+**Simple:** Like a list of emergency contacts pinned to the wall; swap a number and the wrong person gets called.
+
+### Sleigh (Ghidra processor specification language)
+**Meaning:** Ghidra's language for describing an instruction set: how bytes decode to instructions and what each instruction does in P-code. Writing a Sleigh spec adds disassembly and decompilation support for a new or custom processor.
+**Usage:** "There's no Ghidra support for that DSP, so we wrote a Sleigh spec for its 40 opcodes."
+**Related:** Ghidra, P-code, instruction set architecture (ISA), disassembler
+**Plain:** A way of describing a processor's commands to the free Ghidra tool, so it can read and explain programs for that processor.
+**Simple:** Like writing a phrasebook so a translator can handle a new language.
+
+### Swift binary reversing
+**Meaning:** Analysing compiled Swift code by demangling Swift symbols, using type metadata and protocol conformance records to recover types, and accounting for Swift's calling convention, such as self and error passed in dedicated registers.
+**Usage:** "swift-demangle the symbol first; it's a closure inside the login view model's validate method."
+**Related:** Swift, demangling, Mach-O, objc_msgSend (Objective-C message dispatch)
+**Plain:** Taking apart apps written in Apple's Swift language, which stores names and types in a compressed, coded way that must be decoded first.
+**Simple:** Like reading a package's shipping label written in abbreviations you first have to expand.

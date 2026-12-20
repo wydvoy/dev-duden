@@ -292,3 +292,143 @@
 **Related:** DNS, root server, domain registrar, NS record
 **Plain:** The ending of a web address, like .com or .de. Each ending is run by an organisation that keeps the list of names under it.
 **Simple:** In "shop.example.com", the ".com" is like the country on a postal address, the widest part.
+
+### zone apex and ALIAS record (apex domain, naked domain, ANAME)
+**Meaning:** The zone apex is the root of a DNS zone, like example.com without www, where a CNAME is not allowed alongside SOA and NS records; ALIAS or ANAME records and CNAME flattening let it point at a hostname anyway.
+**Usage:** "The CDN wants a CNAME, but this is the apex, so use the provider's ALIAS record."
+**Related:** CNAME Record, A Record, SOA record (start of authority), DNS Zone
+**Plain:** The bare website name without "www" in front. Some address shortcuts aren't allowed there, so special record types let it point elsewhere anyway.
+**Simple:** A main entrance that can't have a "use the side door" sign, so a doorman quietly walks visitors there.
+
+### CAA record (Certification Authority Authorization)
+**Meaning:** A DNS record listing which certificate authorities may issue TLS certificates for a domain; CAs must check it before issuing, reducing the risk of unauthorized certificates.
+**Usage:** "Add a CAA record so only our ACME provider can issue certificates for the domain."
+**Related:** TLS (Transport Layer Security), Certificate Authority (CA), TXT Record, DNSSEC
+**Plain:** An entry in the internet's name directory (DNS) saying which companies are allowed to issue security certificates for a website.
+**Simple:** A note at the bank saying only these two named people may sign cheques on your behalf.
+
+### DNS delegation (zone delegation)
+**Meaning:** Handing authority for a subdomain to other nameservers by publishing NS records, plus glue records if needed, in the parent zone, so the child zone is managed separately.
+**Usage:** "Delegate dev.example.com to the cloud DNS zone so the platform team manages it."
+**Related:** NS Record, glue record, DNS Zone, DNS Referral
+**Plain:** When the owner of a website name hands control of one part of it, like a sub-address, to a different set of directory servers.
+**Simple:** A building manager handing the keys of one floor to a tenant, who then runs that floor.
+
+### DNS propagation
+**Meaning:** The informal term for the delay before a DNS change is seen everywhere, mostly caused by resolvers caching old records until their TTL expires and by registry updates for nameserver changes.
+**Usage:** "Lower the TTL a day before the migration so DNS propagation takes minutes, not hours."
+**Related:** TTL (Time to Live), DNS Resolver, Negative Caching, DNS delegation
+**Plain:** The waiting time after changing a website's address settings before everyone sees the change, because computers keep remembering the old answer for a while.
+**Simple:** Changing your phone number: friends keep calling the old one until they update their contact list.
+
+### DNS resource record (RR, RRset)
+**Meaning:** The basic unit of DNS data, consisting of a name, type, class, TTL and data, such as an A or MX record; all records sharing name, class and type form an RRset that is cached and signed together.
+**Usage:** "DNSSEC signs the whole RRset, so add both A records before regenerating signatures."
+**Related:** A Record, DNS Zone, TTL (Time to Live), DNSSEC
+**Plain:** A single entry in the internet's name directory (DNS), saying one fact about a website name, such as its address or mail server.
+**Simple:** One line in a phone book: a name, what kind of number it is, and the number itself.
+
+### DNS sinkhole
+**Meaning:** A resolver configuration that returns a fake or non-routable answer for chosen domains, blocking ads, malware or botnet command servers, and often logging which clients tried to reach them.
+**Usage:** "The sinkhole logs showed three laptops trying to reach the malware domain."
+**Related:** DNS Resolver, Botnet C2, DNS filtering, hosts file (/etc/hosts)
+**Plain:** A network's address book that deliberately gives wrong directions for known bad websites, so devices can't reach them and the attempts get noticed.
+**Simple:** A receptionist who sends calls for known scammers to a dead line and writes down who tried.
+
+### DNS spoofing
+**Meaning:** Forging DNS responses so clients receive a wrong address and are redirected to attacker-controlled hosts, by poisoning a resolver cache or by an on-path attacker answering first; DNSSEC and encrypted DNS mitigate it.
+**Usage:** "On the café Wi-Fi the attacker spoofed DNS replies and sent the bank domain to a phishing page."
+**Related:** DNS Cache Poisoning, DNSSEC, DoH (DNS over HTTPS), man-in-the-middle attack (MITM)
+**Plain:** Sending fake answers to a computer asking where a website is, so it goes to the attacker's copy instead of the real site.
+**Simple:** Someone swapping a street sign so you drive to their fake shop instead of the real one.
+
+### round-robin DNS (DNS-based load balancing)
+**Meaning:** Spreading traffic across servers by publishing multiple address records for one name and rotating their order in answers; it is simple but unaware of server health and affected by client caching.
+**Usage:** "Round-robin DNS keeps sending users to the dead node until its record is removed and caches expire."
+**Related:** load balancer, A Record, GeoDNS, TTL (Time to Live)
+**Plain:** Giving out a different server's address each time someone asks for the same website, so visitors are spread across several servers.
+**Simple:** A host seating guests at tables one, two, three, then back to one, without checking if a table is broken.
+
+### DDNS (dynamic DNS)
+**Meaning:** A service or protocol that automatically updates a DNS record when a host's IP address changes, commonly used for home connections with changing public IPs and for DHCP clients registering their names.
+**Usage:** "The router updates the DDNS name whenever the ISP hands us a new IP."
+**Related:** A Record, DHCP (Dynamic Host Configuration Protocol), TTL (Time to Live), domain name (FQDN, fully qualified domain name)
+**Plain:** DDNS (dynamic DNS) keeps a website name pointing at a home or office internet connection even when that connection's address keeps changing.
+**Simple:** A forwarding address that updates itself every time you move house, so letters always find you.
+
+### ECH (Encrypted Client Hello)
+**Meaning:** A TLS extension that encrypts the ClientHello, including the SNI with the requested hostname, using a public key the server publishes in DNS HTTPS records, so on-path observers cannot see which site is requested.
+**Usage:** "With ECH, the firewall only sees the CDN's public name, not the actual site."
+**Related:** SNI (Server Name Indication), HTTPS and SVCB records (service binding), TLS 1.3, DoH (DNS over HTTPS)
+**Plain:** ECH (Encrypted Client Hello) hides which website you're visiting from people watching the network, by encrypting the website name sent when a secure connection starts.
+**Simple:** Putting the recipient's name inside the envelope and only the building's address on the outside.
+
+### GeoDNS (geographic and latency-based DNS routing)
+**Meaning:** Answering DNS queries differently depending on the client's location or measured latency, so users are directed to the nearest or fastest server or region.
+**Usage:** "GeoDNS sends European users to the Frankfurt cluster and the rest to Virginia."
+**Related:** round-robin DNS, Anycast, latency-based routing (measured), Content Delivery Network (CDN)
+**Plain:** A website address directory that gives different answers depending on where you are, so you're sent to the nearest or fastest server.
+**Simple:** Calling a national pizza number and being put through to the branch nearest your house.
+
+### glue record
+**Meaning:** An A or AAAA record for a nameserver, stored in the parent zone, needed when the nameserver's name lies inside the zone it serves, which would otherwise create a circular lookup.
+**Usage:** "ns1.example.com serves example.com, so the registrar needs glue records with its IPs."
+**Related:** NS Record, DNS delegation, A Record, domain registrar
+**Plain:** An extra address note stored higher up in the internet's directory, so computers can find a directory server whose own name depends on itself.
+**Simple:** Writing a friend's address on the invitation because the directions say "ask at the friend's house".
+
+### HTTPS and SVCB records (service binding)
+**Meaning:** DNS record types that advertise how to connect to a service: alternative endpoints, ports, supported protocols via ALPN such as HTTP/3, address hints and ECH keys, letting clients connect correctly on the first try.
+**Usage:** "Publish an HTTPS record with h3 in ALPN so browsers try HTTP/3 immediately."
+**Related:** ECH (Encrypted Client Hello), HTTP/3, SRV Record, zone apex and ALIAS record (apex domain, naked domain, ANAME)
+**Plain:** Entries in the internet's name directory (DNS) telling browsers in advance how best to connect to a website, such as faster connection types and security keys.
+**Simple:** A shop's sign listing opening hours, side entrances and accepted cards, so you arrive ready.
+
+### mDNS (multicast DNS, Bonjour)
+**Meaning:** A protocol that resolves .local hostnames on a single network link by multicasting queries to UDP port 5353, with no DNS server needed. Paired with DNS-SD it lets devices advertise services, as in Apple's Bonjour and Linux Avahi.
+**Usage:** "The printer shows up via mDNS, but the guest VLAN blocks multicast, so nobody there can find it."
+**Related:** DNS-SD, zero-configuration networking, unicast / broadcast / multicast, DNS Resolver
+**Plain:** A way for devices on a home or office network to find each other by name without a central directory. Each device simply shouts its question to the whole local network.
+**Simple:** In a small office you call out "Who has the stapler?" and whoever has it answers, no front desk needed.
+
+### resolv.conf (search domains)
+**Meaning:** The Unix resolver configuration file listing DNS servers (nameserver), search domains appended to short names, and options like ndots. On many modern Linux systems it is generated by systemd-resolved or a network manager rather than edited by hand.
+**Usage:** "The pod tried five search domains before the real lookup because ndots is 5 in resolv.conf."
+**Related:** stub resolver, DNS Resolver, FQDN, ndots
+**Plain:** A small settings file on Linux and Mac computers that says which servers to ask for website addresses, and which endings to try when you type a short name.
+**Simple:** You say "call Sam" and your phone first tries "Sam at work", then "Sam at home", until one number exists.
+
+### root servers (DNS root zone)
+**Meaning:** The authoritative name servers for the DNS root zone, named a to m.root-servers.net and run by twelve operators across well over a thousand anycast sites. They answer by referring resolvers to the right top-level domain servers, such as those for .com.
+**Usage:** "A cold resolver starts at the root servers, but after that the TLD referrals sit in cache for days."
+**Related:** TLD, NS Record, anycast, recursive vs iterative DNS resolution (recursive resolver)
+**Plain:** The top of the internet's naming system. When a lookup starts from scratch, these servers say where to ask next, for example which servers handle names ending in .com.
+**Simple:** A library's main information desk does not know every book, but it tells you which floor holds history.
+
+### SPF / DKIM / DMARC (email authentication)
+**Meaning:** Three DNS-published email authentication mechanisms: SPF lists servers allowed to send for a domain, DKIM signs messages with a key whose public half sits in DNS, and DMARC tells receivers what to do when checks fail and where to send reports.
+**Usage:** "Mail to big providers started bouncing until we published DMARC and aligned DKIM with our From domain."
+**Related:** TXT Record, MX Record, phishing, SMTP
+**Plain:** Three published settings that let email providers check a message really came from the company it claims. They help stop fake emails pretending to be from your bank or employer.
+**Simple:** A letter has a known return address, a wax seal only the sender owns, and a note saying "shred anything without my seal".
+
+### split-horizon DNS (split DNS)
+**Meaning:** Serving different DNS answers for the same name depending on who asks, typically private addresses to internal clients and public ones to the internet. Common with VPNs and hybrid cloud, but mismatched views cause confusing it-works-for-me bugs.
+**Usage:** "Inside the VPN api.example.com resolves to 10.0.4.12 because of split-horizon DNS."
+**Related:** DNS Resolver, VPN, private IP address, A Record
+**Plain:** The same website name leads to different places depending on whether you are inside the company network or outside it, like an internal shortcut versus the public front door.
+**Simple:** Staff use the back entrance to the shop, customers use the front door, but both ask for "the shop".
+
+### stub resolver
+**Meaning:** The minimal DNS client built into an operating system or C library that forwards every query to a configured recursive resolver and trusts its answer, instead of walking the DNS hierarchy itself.
+**Usage:** "The stub resolver only reads resolv.conf, so it never saw the new nameserver until we restarted the service."
+**Related:** recursive vs iterative DNS resolution (recursive resolver), resolv.conf (search domains), DNS Resolver, DNS over HTTPS
+**Plain:** The small piece of every computer that looks up website addresses by simply asking a bigger lookup service and accepting the answer, rather than searching itself.
+**Simple:** Instead of researching a trip yourself, you ring a travel agent and take whatever plan they give you.
+
+### DANE (TLSA record)
+**Meaning:** DNS-based Authentication of Named Entities: publishing a TLSA record in a DNSSEC-signed zone that pins which certificate or public key a TLS service must present. Widely used for SMTP between mail servers, rarely by browsers.
+**Usage:** "Our MX has a TLSA record, so DANE-aware senders refuse to deliver if someone swaps the certificate."
+**Related:** DNSSEC, certificate pinning, TLS, SPF / DKIM / DMARC (email authentication)
+**Plain:** A way for a domain to publish, in its signed address records, exactly which security certificate its server will show, so impostors with other certificates are rejected.
+**Simple:** A company's verified directory listing shows a photo of its real courier, so you refuse anyone else at the door.

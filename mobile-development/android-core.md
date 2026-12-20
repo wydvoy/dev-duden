@@ -629,3 +629,360 @@
 **Related:** Android View, Resources (res/), Jetpack Compose, dp and sp
 **Plain:** A text file describing what an Android screen looks like, which buttons and labels go where, that the app turns into the real screen.
 **Simple:** A seating plan that the event staff use to set out the tables.
+
+### Activity Result API (registerForActivityResult)
+**Meaning:** The AndroidX API for launching another activity or a system request, such as picking a file or asking for a permission, and receiving its result through a registered callback. It replaces the deprecated startActivityForResult and onActivityResult pair.
+**Usage:** "Swap startActivityForResult for registerForActivityResult with the GetContent contract for the photo picker."
+**Related:** Activity, Intent, Runtime Permission, Fragment
+**Plain:** An Android way for one screen to open another screen or system dialog, such as a file picker, and get the chosen result back safely.
+**Simple:** Like sending a friend to the shop with a note, and they come back and hand you exactly what you asked for.
+
+### AlarmManager
+**Meaning:** An Android system service that schedules an Intent to fire at a specific time or interval, even if the app is not running. Exact alarms need special permission on newer versions; most deferrable work should use WorkManager instead.
+**Usage:** "Use AlarmManager with setExactAndAllowWhileIdle for the medication reminder; WorkManager can't guarantee the minute."
+**Related:** WorkManager, PendingIntent, Doze, JobScheduler
+**Plain:** A part of Android that wakes an app at a chosen time, such as for a reminder, even if the app is closed.
+**Simple:** Like setting an alarm clock that rings at 7:00 even though you are asleep and not watching it.
+
+### Android Gradle Plugin (AGP)
+**Meaning:** The Gradle plugin that knows how to build Android apps and libraries: compiling code and resources, merging manifests, running R8, and producing APKs and App Bundles. Its version must match compatible Gradle and Android Studio versions.
+**Usage:** "Upgrading AGP to the new major forced a Gradle wrapper bump and a namespace in every module."
+**Related:** Gradle, build.gradle.kts (Kotlin DSL build script), AAB (Android App Bundle), R8 / ProGuard (Code Shrinking)
+**Plain:** The add-on to the Gradle build tool that knows all the steps needed to turn Android source code into an installable app.
+**Simple:** Like a recipe card that teaches a general kitchen robot how to bake one specific kind of cake.
+
+### Android Studio Profiler (Android Profiler)
+**Meaning:** The profiling tools in Android Studio that record CPU activity, method and system traces, memory allocations and heap dumps for a running app. Developers use them to find jank, memory leaks and slow startup.
+**Usage:** "Capture a system trace in the Android Studio Profiler while scrolling; the main thread is stuck in bitmap decoding."
+**Related:** profiler, Systrace / Perfetto, Memory Leak, Macrobenchmark and Microbenchmark (Jetpack Benchmark)
+**Plain:** Tools inside the main Android development program that show how a running app uses the phone's processor and memory, to find slowdowns and waste.
+**Simple:** Like a car's engine diagnostics screen showing which part is working too hard or overheating while you drive.
+
+### App widget (Jetpack Glance, RemoteViews)
+**Meaning:** A small view of an Android app that lives on the home screen, updated by the app but rendered by the launcher process. It is built with RemoteViews or with Jetpack Glance, a Compose-style API that generates them.
+**Usage:** "Rewrite the weather widget in Glance; maintaining the RemoteViews XML is painful."
+**Related:** Jetpack Compose, PendingIntent, WorkManager, launcher
+**Plain:** A small live piece of an app placed on the phone's home screen, such as a weather box or music controls, without opening the app.
+**Simple:** Like a window display showing today's specials, so you know what's on without walking into the restaurant.
+
+### background execution limits (Android background restrictions)
+**Meaning:** Android rules that restrict what apps can do in the background, limiting background services, implicit broadcasts, location access and alarms to save battery. Work must instead use foreground services, WorkManager or JobScheduler.
+**Usage:** "Our sync service crashes on startService from the background; background execution limits mean it has to be WorkManager now."
+**Related:** Doze, Foreground Service, WorkManager, App Standby Bucket
+**Plain:** Android stops apps from doing much while they are not on screen, so batteries last longer. Apps must use approved ways for background tasks.
+**Simple:** Like a hotel switching off the lights in empty rooms; guests must ask the front desk to keep them on.
+
+### build type (debug and release)
+**Meaning:** A Gradle configuration in an Android project that defines how a variant is built, typically debug with debugging enabled and release with code shrinking, optimization and signing. Build types combine with product flavors into build variants.
+**Usage:** "Enable minify only in the release build type, otherwise debugging gets painful."
+**Related:** build variant (configuration), Android Gradle Plugin (AGP), R8 / ProGuard (Code Shrinking), BuildConfig
+**Plain:** Settings that decide whether an app is built for testing, with extra checks and logs, or for real users, made smaller, faster and signed.
+**Simple:** Like a dress rehearsal version of a play with the scripts on stage, versus opening night with everything polished.
+
+### build.gradle.kts (Kotlin DSL build script)
+**Meaning:** A Gradle build script written in the Kotlin DSL instead of Groovy, now the default for new Android projects. It gives static typing, IDE autocomplete and compile-time errors for build logic.
+**Usage:** "Migrate the app module to build.gradle.kts so the IDE stops guessing at our Groovy config."
+**Related:** Gradle, Android Gradle Plugin (AGP), version catalog (libs.versions.toml), Kotlin (Kotlin language)
+**Plain:** The file that tells the build tool how to put an Android app together, written in the Kotlin programming language so mistakes show up early.
+**Simple:** Like a recipe written in a strict template that flags a missing ingredient before you start cooking.
+
+### CameraX and Camera2 (Android camera APIs)
+**Meaning:** Android's camera APIs: Camera2 is the low-level, fine-grained framework API, while CameraX is a Jetpack library on top of it offering lifecycle-aware use cases like preview, image capture and analysis with consistent behavior across devices.
+**Usage:** "Use CameraX for the barcode scanner; we don't need Camera2's manual control and it saves device-specific bugs."
+**Related:** Jetpack, lifecycle-aware components, ML Kit, MediaStore
+**Plain:** Tools that let Android apps use the phone's camera. One gives full manual control; the other is simpler and works reliably on most phones.
+**Simple:** Like a camera with a fully manual mode and an automatic mode; most people get better photos on automatic.
+
+### ConstraintLayout
+**Meaning:** An Android ViewGroup that positions and sizes child views using constraints relative to each other and to the parent, allowing complex screens with a flat view hierarchy. It also supports chains, guidelines, barriers and MotionLayout animations.
+**Usage:** "Flatten those nested LinearLayouts into one ConstraintLayout; the measure pass is killing scroll performance."
+**Related:** ViewGroup, layout, Jetpack Compose, MotionLayout
+**Plain:** A way to arrange items on an Android screen by saying how each one lines up with the others and with the screen edges.
+**Simple:** Like arranging furniture by rules: the sofa faces the TV, and the lamp always sits right of the sofa.
+
+### content URI (content:// URI)
+**Meaning:** A URI with the content:// scheme that addresses data served by a ContentProvider rather than a file path. Apps access it through ContentResolver, and other apps can be granted temporary access without seeing the underlying file.
+**Usage:** "Don't parse the file path; open an InputStream from the content URI through ContentResolver."
+**Related:** ContentProvider, FileProvider, MediaStore, URI
+**Plain:** An address that points to a piece of data another app manages, such as a photo, instead of to a file directly.
+**Simple:** Like a coat-check ticket: you don't know where your coat hangs, but the ticket gets it back.
+
+### DiffUtil and ListAdapter
+**Meaning:** DiffUtil compares an old and new list and computes the minimal insert, remove, move and change operations; ListAdapter wraps it so RecyclerView updates and animates only the items that changed, running the diff on a background thread.
+**Usage:** "Switch to ListAdapter with a DiffUtil callback so submitting the new page doesn't redraw the whole list."
+**Related:** RecyclerView, RecyclerView Adapter (Adapter), ViewHolder pattern, Paging library (Paging 3)
+**Plain:** A helper that compares an old list with a new one and updates only the rows on screen that actually changed.
+**Simple:** Like a teacher updating the class list by crossing out one name and adding two, instead of rewriting the whole page.
+
+### edge-to-edge display (WindowInsets)
+**Meaning:** Drawing an app's content behind the status and navigation bars across the full screen, then using WindowInsets to pad or offset UI so nothing important is hidden under system bars, cutouts or the keyboard. It is enforced by default on recent Android versions.
+**Usage:** "Since targeting the new SDK forces edge-to-edge, apply the system bar insets or the toolbar sits under the clock."
+**Related:** display cutout, status bar, Jetpack Compose, ConstraintLayout
+**Plain:** The app fills the whole screen, including behind the clock and navigation buttons, and moves its buttons so nothing important gets covered.
+**Simple:** Like a poster printed to the edges of the frame, with the title placed where the frame's clips won't cover it.
+
+### FileProvider
+**Meaning:** An AndroidX ContentProvider that shares an app's private files with other apps through content URIs and temporary permission grants, instead of exposing raw file paths, which newer Android versions forbid.
+**Usage:** "Share the PDF through FileProvider; passing a file:// URI throws FileUriExposedException."
+**Related:** content URI (content:// URI), ContentProvider, Intent, scoped storage
+**Plain:** A safe way for an Android app to let another app open one of its files, granting temporary access without revealing where it is stored.
+**Simple:** Like a receptionist handing a visitor one document from the archive, rather than giving them the archive key.
+
+### fragment transaction (FragmentManager)
+**Meaning:** A batch of operations such as add, replace, remove, show or hide on fragments that FragmentManager applies together, optionally adding them to the back stack. Commits are asynchronous and must respect the host's saved state.
+**Usage:** "Wrap the replace in a fragment transaction with addToBackStack so Back returns to the list."
+**Related:** Fragment, Activity, back stack (task back stack), Navigation component (navigation graph)
+**Plain:** A set of changes that swaps parts of an Android screen in one go and can be undone with the Back button.
+**Simple:** Like rearranging a shop window in one move and noting the old layout so you can put it back.
+
+### Fused Location Provider
+**Meaning:** A Google Play services API that combines GPS, Wi-Fi, cell and sensor data to deliver device location with a requested accuracy and power trade-off. It is the recommended way to get location on Android devices with Play services.
+**Usage:** "Request balanced power accuracy from the Fused Location Provider; we don't need GPS precision for city weather."
+**Related:** GNSS / GPS (Global Navigation Satellite System), Geofence, Runtime Permission
+**Plain:** A service on Android phones that works out where you are by mixing satellite signals, Wi-Fi and phone towers, saving battery where possible.
+**Simple:** Like asking several neighbours for directions and combining their answers, rather than climbing a hill to look yourself.
+
+### Handler and Looper (Android message loop)
+**Meaning:** Looper runs a message loop on a thread, processing a queue of messages and runnables; a Handler posts work to a specific Looper, such as the main thread's. They underpin Android's UI thread and were the traditional way to switch threads.
+**Usage:** "Post the UI update through a Handler on the main Looper; you can't touch views from the network thread."
+**Related:** main thread (UI thread), event loop, Coroutine (Kotlin Coroutine), ANR (Application Not Responding)
+**Plain:** A behind-the-scenes setup where one worker keeps a to-do queue and helpers drop tasks in, so jobs run one at a time in order.
+**Simple:** Like the ticket rail in a diner kitchen: waiters clip orders on it, and the one cook handles them in turn.
+
+### Hilt and Dagger (Android dependency injection)
+**Meaning:** Dagger is a compile-time dependency injection framework that generates the code wiring objects together; Hilt is a Jetpack layer on Dagger with predefined components and scopes for Android classes such as activities and ViewModels.
+**Usage:** "Annotate the repository with @Inject and let Hilt provide it to the ViewModel instead of building it by hand."
+**Related:** Dependency Injection (Mobile), ViewModel, Koin, annotation processing
+**Plain:** Tools that automatically hand each part of an Android app the other parts it needs, worked out when the app is built.
+**Simple:** Like a stage manager who places every prop in the right spot before the actors walk on.
+
+### image loading library (Glide, Coil)
+**Meaning:** A library that downloads, decodes, resizes, caches in memory and on disk, and displays images in views or composables, handling lifecycle and recycling. Glide and Coil are the common choices on Android, Coil being Kotlin- and Compose-first.
+**Usage:** "Load the avatars with Coil so they're downsampled and cached instead of decoding full-size bitmaps."
+**Related:** RecyclerView, Jetpack Compose, OkHttp, caching
+**Plain:** A ready-made tool that fetches pictures from the internet, shrinks them to fit, remembers them for next time and shows them in the app.
+**Simple:** Like a photo shop that fetches, prints to the right frame size and keeps copies so the next order is instant.
+
+### Intent extras
+**Meaning:** Key-value data attached to an Android Intent through a Bundle, used to pass arguments such as IDs or flags to the activity, service or receiver it starts. Values must be primitives, strings, Parcelable or Serializable, and size is limited.
+**Usage:** "Pass only the order ID as an Intent extra; the full object blew past the transaction size limit."
+**Related:** Intent, Bundle, Parcel / Parcelable, PendingIntent
+**Plain:** Small pieces of information attached to a request that opens another screen in an Android app, such as which item to show.
+**Simple:** Like a note clipped to a work order saying 'room 12, urgent' so the next person knows exactly what to do.
+
+### lazy list (LazyColumn, LazyRow)
+**Meaning:** Jetpack Compose components that compose and lay out only the items currently visible in a scrolling list or row, reusing slots as the user scrolls. They replace RecyclerView in Compose UIs; stable item keys help preserve state and animations.
+**Usage:** "Give the LazyColumn items stable keys so reordering doesn't reset each row's expanded state."
+**Related:** Jetpack Compose, RecyclerView, Recomposition (Compose), Paging library (Paging 3)
+**Plain:** A scrolling list that only builds the rows you can currently see, so even a list of thousands stays fast.
+**Simple:** Like a train with only lit windows where passengers are looking; the dark carriages light up as you walk to them.
+
+### LeakCanary
+**Meaning:** An open-source Android library that detects memory leaks in debug builds by watching destroyed objects such as activities and fragments, dumping the heap when they are not garbage collected, and showing the reference chain that keeps them alive.
+**Usage:** "LeakCanary shows the activity is held by a static listener; unregister it in onDestroy."
+**Related:** Memory Leak, Heap Dump / Memory Search, garbage collection, Android Studio Profiler (CPU, memory, network, energy)
+**Plain:** A testing tool that spots when an Android app keeps holding on to memory it no longer needs, and shows what is holding it.
+**Simple:** Like a smoke alarm for a fridge left open: it beeps and points to the exact door that's still ajar.
+
+### lifecycleScope and viewModelScope
+**Meaning:** Kotlin coroutine scopes provided by AndroidX that are cancelled automatically when their owner ends: lifecycleScope when an activity or fragment is destroyed, viewModelScope when a ViewModel is cleared. They prevent leaked or orphaned background work.
+**Usage:** "Launch the fetch in viewModelScope so it survives rotation and is cancelled when the screen is gone."
+**Related:** Coroutine (Kotlin Coroutine), ViewModel, structured concurrency, Activity lifecycle (onCreate, onStart, onResume, onPause, onStop, onDestroy)
+**Plain:** Ways to run background work in an Android app that stop automatically when the screen or its data holder goes away.
+**Simple:** Like a babysitter whose shift ends automatically when the parents come home, so nobody is paid for idle hours.
+
+### Media3 and ExoPlayer
+**Meaning:** Media3 is the Jetpack media library family for Android, including ExoPlayer, a customizable player supporting HLS, DASH, DRM and adaptive streaming, plus session and UI components. Standalone ExoPlayer has been folded into Media3.
+**Usage:** "Migrate the player to Media3 ExoPlayer so the MediaSession and notification controls come built in."
+**Related:** video player (media player, player SDK), HLS (HTTP Live Streaming), Widevine, MediaSession
+**Plain:** A set of Android tools for playing video and audio, including a flexible player that handles online streaming and protected content.
+**Simple:** Like a universal DVD player that plays discs from every region and lets you swap in your own remote.
+
+### Navigation component (navigation graph)
+**Meaning:** A Jetpack library that defines an app's screens and the routes between them as a navigation graph, managing the back stack, arguments, deep links and transitions for fragments or Compose destinations.
+**Usage:** "Add the settings route to the navigation graph instead of doing a manual fragment transaction."
+**Related:** Fragment, Jetpack Compose, deep link, back stack (task back stack)
+**Plain:** An Android tool where the app's screens and the paths between them are drawn as a map, and moving between screens follows that map.
+**Simple:** Like a theme-park map showing every ride and path, so visitors always know how to get there and back.
+
+### OkHttp
+**Meaning:** An open-source HTTP client for Android and the JVM supporting HTTP/2, connection pooling, transparent compression, caching and retries. Interceptors let apps add headers, logging or authentication, and many libraries such as Retrofit build on it.
+**Usage:** "Add an OkHttp interceptor to attach the bearer token and log failed requests."
+**Related:** Retrofit, HTTP/2, interceptor, SSL Pinning (Certificate Pinning)
+**Plain:** A widely used library that Android apps use to send and receive data over the internet efficiently.
+**Simple:** Like a reliable courier company that reuses its vans, packs parcels small and retries if nobody answers the door.
+
+### remember and mutableStateOf (Compose state)
+**Meaning:** Jetpack Compose APIs for UI state: mutableStateOf creates an observable value that triggers recomposition when changed, and remember keeps that value across recompositions. rememberSaveable also survives configuration changes.
+**Usage:** "The counter resets because you created mutableStateOf without remember."
+**Related:** Jetpack Compose, Recomposition (Compose), state hoisting, ViewModel
+**Plain:** Tools that let a screen hold a value, like whether a box is ticked, and redraw itself when that value changes.
+**Simple:** Like a scoreboard that remembers the score between plays and updates the display the moment a goal is scored.
+
+### Retrofit
+**Meaning:** A type-safe HTTP client library for Android and Java that turns an annotated Kotlin or Java interface into API calls, converting JSON responses into objects and supporting coroutines. It runs on top of OkHttp.
+**Usage:** "Declare the endpoint as a suspend function in the Retrofit interface and let the converter parse the JSON."
+**Related:** OkHttp, REST API, Coroutine (Kotlin Coroutine), JSON
+**Plain:** A library that lets Android apps talk to web services by describing each request in a short list, and turns the replies into usable data.
+**Simple:** Like ordering from a printed menu by number; the kitchen handles details and returns the dish ready to eat.
+
+### theme and style (Android themes)
+**Meaning:** Resource-based styling in Android: a style sets attributes for one view, while a theme applies attributes such as colors, typography and shapes to a whole activity or app and can be inherited and overridden.
+**Usage:** "Don't hardcode the color; reference ?attr/colorPrimary so it follows the theme in dark mode."
+**Related:** Material Design (Material 3, Material You), dark mode, dynamic color (wallpaper-based theming)
+**Plain:** Saved sets of visual settings, like colors and fonts, applied to one item or the whole app so everything looks consistent.
+**Simple:** Like a house paint scheme: pick it once and every room follows, but one room can still get a feature wall.
+
+### versionCode and versionName
+**Meaning:** Two Android app version fields: versionCode is an internal integer that must increase with every release uploaded to a store, while versionName is the human-readable string such as 2.4.1 shown to users.
+**Usage:** "The upload was rejected because versionCode wasn't bumped; versionName can stay 3.2.0."
+**Related:** semantic versioning (semver), AAB (Android App Bundle), Android Gradle Plugin (AGP)
+**Plain:** Every Android app has a hidden counting number that goes up with each release, and a friendly version label that users see.
+**Simple:** Like a library book's catalogue number for staff, and the edition printed on the cover for readers.
+
+### ViewBinding
+**Meaning:** An Android build feature that generates a binding class for each XML layout, giving type-safe, null-safe references to its views. It replaces findViewById and has no expression language, unlike Data Binding.
+**Usage:** "Turn on ViewBinding and drop the findViewById calls; a renamed ID will now fail at compile time."
+**Related:** Android Data Binding Library, findViewById, Activity, Fragment
+**Plain:** A feature that creates ready-made links to every element on an Android screen design, so code can't reach for one that doesn't exist.
+**Simple:** Like a labeled keyring with one tag per door, instead of trying every key until one fits.
+
+### ViewGroup
+**Meaning:** An Android View that contains child views and is responsible for measuring and positioning them. Layouts such as LinearLayout, FrameLayout and ConstraintLayout are ViewGroups, and deep nesting of them slows rendering.
+**Usage:** "Write a custom ViewGroup so the chips wrap onto new lines without nesting three layouts."
+**Related:** ConstraintLayout, View, RecyclerView, layout pass
+**Plain:** A container on an Android screen that holds other items and decides how big each is and where it goes.
+**Simple:** Like a picture frame with several slots, deciding how large each photo is and where it sits.
+
+### ViewHolder pattern
+**Meaning:** An object that holds references to the subviews of one list item so they are looked up once and reused when the item view is recycled for new data. RecyclerView makes the pattern mandatory.
+**Usage:** "Bind the data in onBindViewHolder; never call findViewById there, the ViewHolder already has the references."
+**Related:** RecyclerView, RecyclerView Adapter (Adapter), DiffUtil and ListAdapter
+**Plain:** A small helper that remembers where each piece of a list row is, so when a row is reused for new content it can be refilled quickly.
+**Simple:** Like reusable name badges with fixed slots for name and company; you just slide in new cards for each guest.
+
+### Android Auto and Android TV
+**Meaning:** Android platform variants for cars and televisions. Android Auto projects templated, driver-safe media, messaging and navigation apps from the phone onto car displays, while Android TV runs apps with a lean-back, remote-controlled interface.
+**Usage:** "Expose the podcast library through a MediaBrowserService so it shows up in Android Auto without custom UI."
+**Related:** Wear OS, Leanback, MediaSession, D-pad navigation
+**Plain:** Versions of Android made for car dashboards and televisions, with simpler controls suited to driving or using a remote.
+**Simple:** Your phone's music app appears on the car screen with big, simple buttons you can tap safely at a red light.
+
+### AsyncTask (deprecated)
+**Meaning:** An old Android helper class for running background work and posting results to the UI thread. It was deprecated in API 30 because it leaked activities, mishandled rotation and serialized work, and is replaced by Kotlin coroutines or executors.
+**Usage:** "Rip out that AsyncTask and use viewModelScope; it's leaking the activity on rotation."
+**Related:** Coroutine (Kotlin Coroutine), Handler and Looper (Android message loop), lifecycleScope and viewModelScope
+**Plain:** An old, retired Android tool for doing slow work in the background and then updating the screen. Newer tools replaced it.
+**Simple:** Like an old kitchen timer that sometimes keeps ringing after you've left; newer ones switch off on their own.
+
+### BuildConfig
+**Meaning:** A Java class the Android Gradle Plugin generates per module and build variant, holding constants such as DEBUG, the application ID, version and custom fields. Since AGP 8 generation is opt-in via buildFeatures.
+**Usage:** "Read the API base URL from BuildConfig so debug and release point at different servers."
+**Related:** build type (debug and release), Android Gradle Plugin (AGP), build variant (configuration)
+**Plain:** A small file the build tool creates automatically, holding fixed facts about this particular app build, like whether it is a test version.
+**Simple:** Like the label on a cake box saying 'sample' or 'for sale' and the bake date, printed when it leaves the oven.
+
+### Compose Preview (@Preview)
+**Meaning:** An annotation that renders a Jetpack Compose function in the Android Studio design pane without running the app. Multiple previews can show themes, font scales, devices and sample data side by side.
+**Usage:** "Add a dark-mode @Preview with a long name so we catch the truncation before QA does."
+**Related:** Jetpack Compose, Previews (SwiftUI Previews), screenshot testing
+**Plain:** A way to see how a piece of an app screen looks right inside the coding program, without running the app on a phone.
+**Simple:** Like a fitting-room mirror showing an outfit in daylight and evening light without leaving the shop.
+
+### Android Data Binding Library
+**Meaning:** A Jetpack library that lets XML layouts bind views directly to data sources with expressions, including two-way binding and observable fields. It adds build time and is largely superseded by ViewBinding and Jetpack Compose.
+**Usage:** "Since the layouts barely use expressions, swap the Data Binding Library for ViewBinding and speed up the build."
+**Related:** ViewBinding, data binding (XAML binding), LiveData, MVVM (Model-View-ViewModel)
+**Plain:** An Android tool that links what a screen shows directly to the app's data, so the screen updates when the data changes.
+**Simple:** Like a scoreboard wired to the referee's whistle; each goal updates the display without anyone typing it in.
+
+### Google Play Instant (Instant Apps)
+**Meaning:** An Android feature that let users run a small, modular part of an app from a link or the Play Store without installing it. Google has since deprecated it, recommending App Links and lightweight installs instead.
+**Usage:** "We dropped the instant app module; Play Instant is deprecated and the size limits were brutal."
+**Related:** AAB (Android App Bundle), verified app links, dynamic feature module
+**Plain:** A way to try part of an Android app straight from a web link without installing it. It is being retired.
+**Simple:** Like test-driving a car around the block without buying it or taking it home.
+
+### JobScheduler
+**Meaning:** An Android system API that schedules background jobs to run when constraints such as network type, charging or idle state are met, batching work to save battery. WorkManager uses it under the hood on modern devices.
+**Usage:** "Use WorkManager rather than raw JobScheduler unless you need a platform-only job type."
+**Related:** WorkManager, AlarmManager, Doze, background execution limits (Android background restrictions)
+**Plain:** A part of Android that runs an app's background chores later, at a good moment, such as when the phone is charging or on Wi-Fi.
+**Simple:** Like running the dishwasher only overnight when electricity is cheap, instead of right after every meal.
+
+### Macrobenchmark and Microbenchmark (Jetpack Benchmark)
+**Meaning:** Jetpack libraries for measuring performance: Macrobenchmark drives a real app build to measure startup, scrolling and animation from outside, while Microbenchmark measures small code paths in loops with warm-up and stable clocks.
+**Usage:** "Add a Macrobenchmark for cold startup in CI and compare it with and without the Baseline Profile."
+**Related:** Baseline Profile, Benchmark, Android Studio Profiler (CPU, memory, network, energy), app startup time
+**Plain:** Testing tools that measure how fast an Android app or a small piece of its code runs, in a repeatable way.
+**Simple:** Like timing a whole relay race with a stopwatch, versus timing one runner's handover over and over.
+
+### dynamic color (wallpaper-based theming)
+**Meaning:** A Material 3 feature on Android 12 and later that derives an app's color scheme from the user's wallpaper, so apps share a personalised palette. Apps opt in and keep a fallback brand scheme on older devices.
+**Usage:** "Enable dynamic color on Android 12+, but keep our brand palette as the fallback for older phones."
+**Related:** Material Design (Material 3, Material You), theme and style (Android themes), dark mode
+**Plain:** Apps pick their colors automatically from the phone's wallpaper, so everything on the phone matches.
+**Simple:** Set a sunset photo as wallpaper, and your apps' buttons and menus turn warm oranges and pinks to match.
+
+### MediaStore
+**Meaning:** Android's system content provider indexing shared media collections such as images, video, audio and downloads. Apps query and insert into it through content URIs, which under scoped storage replaces direct file access to shared folders.
+**Usage:** "Save the exported photo through MediaStore so it lands in the gallery without storage permission."
+**Related:** content URI (content:// URI), ContentProvider, scoped storage, FileProvider
+**Plain:** Android's shared catalogue of the photos, videos and music on a phone, which apps use to find or add media.
+**Simple:** Like a building's shared photo album at reception; anyone may add photos or browse, but nobody rummages through flats.
+
+### multidex (64K method limit)
+**Meaning:** Splitting an Android app's compiled code across multiple DEX files because a single DEX file can reference at most 65,536 methods. It is built in from Android 5.0 and enabled automatically for minSdk 21 and above.
+**Usage:** "The build fails with too many method references; either enable multidex or let R8 shrink the dependencies."
+**Related:** DEX (Dalvik Executable), R8 / ProGuard (Code Shrinking), Android Gradle Plugin (AGP)
+**Plain:** An Android app's code file has a limit on how many functions it can list, so large apps split their code into several files.
+**Simple:** Like a phone book capped at 65,536 entries; a big city simply prints a second volume.
+
+### Paging library (Paging 3)
+**Meaning:** A Jetpack library that loads large data sets in pages from network or database as the user scrolls, exposing them as a Flow of PagingData with built-in loading states, retries and RemoteMediator for offline caching.
+**Usage:** "Move the feed to Paging 3 so we only fetch the next page when the user nears the end of the list."
+**Related:** RecyclerView, lazy list (LazyColumn, LazyRow), Room, pagination
+**Plain:** A tool that loads a long list a bit at a time as you scroll, instead of downloading everything at once.
+**Simple:** Like a waiter bringing dishes course by course as you eat, instead of covering the table with every plate at once.
+
+### predictive back gesture
+**Meaning:** An Android navigation feature, introduced in Android 13 and expanded later, that shows a preview animation of the destination, such as the previous screen or home, while the user is mid-swipe on Back. Apps opt in via OnBackPressedCallback or BackHandler.
+**Usage:** "Migrate off onBackPressed so the predictive back gesture can preview the home screen."
+**Related:** back stack (task back stack), Navigation component (navigation graph), Activity, gesture navigation
+**Plain:** While swiping back on an Android phone, you see a peek of where you'll land, so you can let go or change your mind.
+**Simple:** Like peeking around a door before walking through; if you don't like what you see, you step back.
+
+### SharedFlow
+**Meaning:** A hot Kotlin Flow that broadcasts emitted values to all active collectors, with configurable replay and buffer. It suits one-off events such as navigation or toasts, while StateFlow holds a current state.
+**Usage:** "Expose the snackbar messages as a SharedFlow with replay 0 so they don't fire again after rotation."
+**Related:** StateFlow, Kotlin Flow (Flow), Coroutine (Kotlin Coroutine), LiveData
+**Plain:** A stream of messages in Kotlin that is sent out to everyone currently listening, whether or not anyone asked for it.
+**Simple:** Like a stadium announcement: everyone present hears it, and anyone arriving later misses it unless it's repeated.
+
+### SplashScreen API (Android 12 launch screen)
+**Meaning:** The Android 12+ system API and its Jetpack compat library that show a standard launch screen with the app icon and background while the app starts. Apps can customize the icon and animation and keep it visible until data is ready.
+**Usage:** "Delete the custom splash activity and use the SplashScreen API; Android 12 shows its own anyway."
+**Related:** splash screen (title screen, launch logo), app startup time, Activity
+**Plain:** The short screen with the app's icon that Android shows while an app opens, in a consistent style across apps.
+**Simple:** Like a shop's open sign lighting up while the staff finish setting up inside.
+
+### StrictMode
+**Meaning:** An Android developer tool that detects accidental policy violations at runtime, such as disk or network access on the main thread or leaked closeable resources, and reports them by logging, flashing the screen or crashing in debug builds.
+**Usage:** "Turn on StrictMode in debug; it caught SharedPreferences being read on the main thread at startup."
+**Related:** ANR (Application Not Responding), main thread (UI thread), LeakCanary, SharedPreferences
+**Plain:** A test setting in Android that warns developers when the app does slow work, like reading files, in a place that can freeze the screen.
+**Simple:** Like a driving instructor tapping the brake whenever you look at your phone while driving.
+
+### version catalog (libs.versions.toml)
+**Meaning:** A Gradle feature that declares dependency coordinates, versions and plugins centrally in a TOML file, exposed to build scripts as type-safe accessors like libs.retrofit. It keeps versions consistent across modules.
+**Usage:** "Add the new library to libs.versions.toml instead of hardcoding the version in the module's build file."
+**Related:** Gradle, build.gradle.kts (Kotlin DSL build script), dependency management, BOM (bill of materials)
+**Plain:** One shared list naming every outside library a project uses and which version, so all parts of the project stay in step.
+**Simple:** Like a family's shared shopping list saying which brand and size of milk to buy, so nobody brings home different ones.
+
+### Wear OS
+**Meaning:** Google's Android-based operating system for smartwatches, with apps, tiles, complications and notifications designed for small round screens and short glances. Apps are typically built with Compose for Wear OS and must be battery-conscious.
+**Usage:** "Show the workout timer as a Wear OS tile so runners don't have to open the app."
+**Related:** Android Auto and Android TV, App widget (Jetpack Glance, RemoteViews), Health Services
+**Plain:** A version of Android made for smartwatches, with apps designed for a tiny screen and quick glances.
+**Simple:** Glancing at your wrist to see your step count or the next bus time without taking your phone out.

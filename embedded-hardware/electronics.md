@@ -524,3 +524,157 @@
 **Related:** resistor, Ohm's law, ADC, reference voltage
 **Plain:** Two resistors connected in a line that produce a smaller, fixed fraction of a voltage at the point between them.
 **Simple:** Like pouring a jug into two cups in a set ratio so one cup always gets exactly a third.
+
+### battery (Li-ion, coin cell)
+**Meaning:** A device's energy store, characterized by capacity, voltage curve, internal resistance and peak current. Li-ion cells need protected charging and temperature limits; coin cells hold little energy and sag under pulse loads such as radio bursts.
+**Usage:** "The coin cell can't source the radio's 15 mA burst; add a bulk capacitor."
+**Related:** Energy vs power, Brownout, power profiling (current measurement), USB Power Delivery (USB-C PD)
+**Plain:** The stored energy that powers a portable device. Different types differ in how much they hold, how fast they can deliver it and how they must be charged.
+**Simple:** A watch battery runs a clock for years but can't light a torch brightly even for a minute.
+
+### bench power supply (current limit)
+**Meaning:** An adjustable lab supply with set voltage and current limit; when the load tries to draw more, it switches to constant current. Setting a low limit during bring-up protects boards from shorts and shows the current draw.
+**Usage:** "Power the new board at 100 mA limit; if it hits the limit immediately, there's a short."
+**Related:** board bring-up (hardware bring-up), Current, power profiling (current measurement)
+**Plain:** A lab power box where you set the voltage and a maximum current, so a faulty board can't draw too much and burn.
+**Simple:** Like a tap with a flow limiter: a burst pipe only leaks a trickle instead of flooding the room.
+
+### breadboard (solderless breadboard)
+**Meaning:** A reusable prototyping board with spring contacts in connected rows, letting components and wires be plugged in without soldering. Its stray capacitance and loose contacts make it poor for high-speed or high-current circuits.
+**Usage:** "It works on the breadboard but the 20 MHz SPI is flaky; wait for the PCB."
+**Related:** PCB (printed circuit board), Arduino, soldering (reflow, rework)
+**Plain:** A plastic board full of holes where you push electronic parts and wires together to test a circuit without soldering.
+**Simple:** Like building with toy bricks before gluing anything: easy to change, not meant to be permanent.
+
+### crystal oscillator (HSE, LSE)
+**Meaning:** A quartz crystal resonator, with load capacitors, giving a precise clock; on MCUs the high-speed external (HSE) drives the system clock and the low-speed 32.768 kHz (LSE) drives the RTC. Wrong load capacitance shifts frequency or prevents start-up.
+**Usage:** "UART baud is off by 2 percent because we're on the internal RC, not the HSE crystal."
+**Related:** prescaler (clock divider), RTC (real-time clock), Capacitor
+**Plain:** A tiny part with a vibrating quartz crystal that keeps a chip's timing accurate.
+**Simple:** The same reason a quartz wristwatch keeps good time: the crystal vibrates at a very steady rate.
+
+### diode (flyback diode, Zener)
+**Meaning:** A component that conducts current mainly in one direction. Flyback diodes across relays and motors absorb the voltage spike when current is switched off; Zener diodes conduct in reverse at a set voltage for clamping or simple references.
+**Usage:** "The MOSFET died because the relay coil has no flyback diode."
+**Related:** LED (light-emitting diode, current-limiting resistor), TVS diode, inductor (ferrite bead)
+**Plain:** An electronic part that lets electricity flow one way only. Some kinds protect circuits from sudden voltage spikes.
+**Simple:** Like a one-way valve in a pipe that lets water through forward but blocks it coming back.
+
+### FIR / IIR filter (digital filter)
+**Meaning:** Digital filters for sampled signals: FIR filters use only current and past inputs, are always stable and can have linear phase; IIR filters also feed back past outputs, achieving sharp responses with fewer coefficients but risking instability and phase distortion.
+**Usage:** "Use a short IIR low-pass on the sensor; an FIR with that cutoff needs 200 taps."
+**Related:** Nyquist frequency (sampling theorem), ADC (analog-to-digital converter), Moving Average Filter
+**Plain:** Calculations that clean up a measured signal, for example removing noise, either from recent inputs only or also reusing their own earlier results.
+**Simple:** Like smoothing a shaky hand-drawn line by averaging nearby points.
+
+### Gerber files
+**Meaning:** The standard file format describing each PCB layer's copper, solder mask, silkscreen and outline for fabrication, usually sent with drill files. Reviewing them in a viewer catches export errors before ordering boards.
+**Usage:** "Check the Gerbers in a viewer; the board outline layer didn't export."
+**Related:** PCB (printed circuit board), Soldermask / silkscreen, BOM (bill of materials)
+**Plain:** The set of files you send to a factory to make a circuit board, describing each layer of the board.
+**Simple:** Like the printing plates for each colour of a poster, given to the print shop.
+
+### inductor (ferrite bead)
+**Meaning:** A component storing energy in a magnetic field and opposing changes in current, used in switching regulators and filters. A ferrite bead is a lossy inductor that turns high-frequency noise into heat on power and signal lines.
+**Usage:** "Add a ferrite bead on the analog supply to keep switching noise out of the ADC."
+**Related:** voltage regulator (linear vs switching), Capacitor, Decoupling capacitor (bypass)
+**Plain:** A coil-like part that resists sudden changes in electricity. Small bead versions soak up electrical noise.
+**Simple:** Like a heavy flywheel that resists speeding up or slowing down suddenly.
+
+### Kirchhoff's laws (KCL, KVL)
+**Meaning:** Two circuit laws: currents entering a node sum to zero (KCL), and voltages around any closed loop sum to zero (KVL). They underpin circuit analysis, from voltage dividers to debugging unexpected current paths.
+**Usage:** "By KCL that extra 3 mA has to go somewhere; the leak is through the ESD diode."
+**Related:** Voltage (potential difference), Current, Ohm's law (V = I × R)
+**Plain:** Two basic rules of electricity: the current flowing into a point equals what flows out, and voltage gains and drops around any loop cancel out.
+**Simple:** Water flowing into a pipe junction must all flow out; going around a loop of hills, you end at the same height.
+
+### logic level (3.3 V vs 5 V)
+**Meaning:** The voltage thresholds that define a digital high and low for a chip family, such as 3.3 V or 1.8 V CMOS. Connecting mismatched levels can misread signals or damage inputs unless pins are tolerant or levels are shifted.
+**Usage:** "The sensor is 5 V logic and the MCU pins aren't 5 V tolerant, so add a level shifter."
+**Related:** Level shifting, GPIO (general-purpose input/output), Absolute maximum ratings
+**Plain:** The voltage a chip treats as 'on' or 'off'. Chips using different voltages can misunderstand or damage each other if connected directly.
+**Simple:** Like two people with different hearing ranges: shout too loud and it hurts, whisper too quietly and nothing is heard.
+
+### multiplexer (mux, analog switch)
+**Meaning:** A circuit that connects one of several inputs to a single output based on select lines; analog switches pass analog signals, digital muxes route logic. Used to share an ADC or bus among many sensors.
+**Usage:** "Put the eight thermistors behind an analog mux and read them on one ADC channel."
+**Related:** ADC (analog-to-digital converter), GPIO (general-purpose input/output), shift register (74HC595)
+**Plain:** A switch chip that picks one of several signals and passes it through, so many sensors can share one input.
+**Simple:** Like a TV input button that picks which device's picture you see.
+
+### Nyquist frequency (sampling theorem)
+**Meaning:** Half the sampling rate; the sampling theorem says signals must contain no energy above it to be captured without aliasing. In practice designers sample well above twice the highest frequency and add an anti-aliasing filter.
+**Usage:** "At 1 kHz sampling the Nyquist frequency is 500 Hz, so that 800 Hz vibration aliases to 200 Hz."
+**Related:** aliasing (spectral aliasing), ADC (analog-to-digital converter), FIR / IIR filter (digital filter)
+**Plain:** To measure a signal correctly, you must take samples more than twice as fast as its fastest change; otherwise you see false patterns.
+**Simple:** Like filming a spinning wheel too slowly so it looks like it's turning backwards.
+
+### op-amp (operational amplifier)
+**Meaning:** A high-gain differential amplifier used with feedback resistors and capacitors to build amplifiers, buffers, filters and comparators. Its behavior depends on supply range, bandwidth, input offset and whether it is rail-to-rail.
+**Usage:** "Buffer the sensor with an op-amp so the ADC doesn't load it down."
+**Related:** ADC (analog-to-digital converter), comparator (analog comparator), FIR / IIR filter (digital filter)
+**Plain:** A basic electronic building block that amplifies the difference between two signals, used to boost or clean sensor signals.
+**Simple:** Like a microphone amplifier making a faint voice loud enough for the speakers.
+
+### optocoupler (galvanic isolation)
+**Meaning:** A component that passes a signal using light from an LED to a photodetector, with no electrical connection between sides. This galvanic isolation protects low-voltage logic from mains or noisy grounds; digital isolators do the same with capacitive or magnetic coupling.
+**Usage:** "The mains-side zero-cross detector goes through an optocoupler so the MCU never touches line voltage."
+**Related:** ground loop, LED (light-emitting diode, current-limiting resistor), Safety isolation
+**Plain:** A part that sends a signal across a gap using light, so two circuits can talk without being electrically connected.
+**Simple:** Like signalling with a torch across a river instead of stretching a wire over it.
+
+### shift register (74HC595)
+**Meaning:** A chip that clocks bits in serially and presents them in parallel, or the reverse, letting a few GPIO pins drive or read many signals. Several can be chained, as with the common 74HC595 output expander.
+**Usage:** "Drive the 24 LEDs from three chained 74HC595s using three pins."
+**Related:** GPIO (general-purpose input/output), SPI (serial peripheral interface), multiplexer (mux, analog switch)
+**Plain:** A chip that takes data one bit at a time and sets many outputs at once, so a few wires can control lots of lights or switches.
+**Simple:** Like loading train cars one by one through a single gate, then sending them all out side by side.
+
+### soldering (reflow, rework)
+**Meaning:** Joining components to a PCB with molten solder: reflow melts paste on pads in an oven for SMD assembly, hand soldering suits through-hole and fixes, and rework replaces parts with hot air or irons. Bad joints cause intermittent faults.
+**Usage:** "The intermittent reset was a cold solder joint on the crystal; reflow it."
+**Related:** PCB (printed circuit board), through-hole vs SMD (surface mount), breadboard
+**Plain:** Fixing electronic parts onto a board by melting a metal that sets hard and conducts electricity.
+**Simple:** Like using hot glue to fix parts, except the glue is metal and also carries electricity.
+
+### through-hole vs SMD (surface-mount device)
+**Meaning:** Two component mounting styles: through-hole parts have leads inserted through drilled holes, strong and easy to hand-solder; surface-mount parts sit on pads, are smaller, cheaper to assemble by machine and dominate modern boards.
+**Usage:** "Keep the connectors through-hole for strength; everything else is SMD."
+**Related:** soldering (reflow, rework), PCB (printed circuit board), breadboard
+**Plain:** Two ways to attach parts to a circuit board: pushing their legs through holes, or sitting tiny parts flat on its surface.
+**Simple:** Like nailing a picture through the wall versus sticking it on with tape.
+
+### voltage regulator (linear vs switching)
+**Meaning:** A circuit that holds an output voltage steady despite input and load changes. Linear regulators such as LDOs are simple and quiet but waste the voltage difference as heat; switching regulators are efficient but add ripple and EMI.
+**Usage:** "Dropping 12 V to 3.3 V at 500 mA needs a buck regulator; a linear part would cook."
+**Related:** LDO (low-dropout regulator), inductor (ferrite bead), PDN (power delivery network)
+**Plain:** A part that keeps a device's supply voltage steady, either simply by burning off the extra as heat or more efficiently by switching rapidly.
+**Simple:** Like a tap that always gives the same gentle flow, whether the water pressure behind it is high or low.
+
+### comparator (analog comparator)
+**Meaning:** A circuit, standalone or built into an MCU, whose output switches depending on which of two input voltages is higher. Hysteresis is added to avoid chatter near the threshold; it can wake the MCU without running the ADC.
+**Usage:** "Use the internal comparator on the battery voltage to wake the MCU when it drops below 3.0 V."
+**Related:** op-amp (operational amplifier), ADC (analog-to-digital converter), hysteresis
+**Plain:** A part that compares two voltages and outputs a simple yes or no for which one is higher.
+**Simple:** Like a thermostat that only cares whether the room is above or below the set temperature.
+
+### energy harvesting
+**Meaning:** Powering a device from ambient sources such as light, vibration, heat differences or radio waves, usually storing the trickle in a capacitor or small battery. It requires extremely low average power and careful duty cycling.
+**Usage:** "The solar cell harvests 50 microwatts indoors, so the sensor can only report every ten minutes."
+**Related:** duty cycling (radio duty cycle), battery (Li-ion, coin cell), Low-power sleep modes
+**Plain:** Powering a small device from energy already around it, like room light or vibration, instead of a battery that needs replacing.
+**Simple:** Like a solar garden light that charges by day and glows at night with no wires.
+
+### ground loop
+**Meaning:** An unintended current path formed when two devices are connected through more than one ground route, so differing ground potentials push current through signal references. It shows up as hum, noise or corrupted communication.
+**Usage:** "The noise disappears when the laptop runs on battery, so it's a ground loop through the USB cable."
+**Related:** optocoupler (galvanic isolation), Voltage (potential difference), ground plane
+**Plain:** Unwanted electrical noise caused when connected devices share ground through several paths at slightly different voltages.
+**Simple:** Like the hum you hear when an amplifier and computer are plugged into different sockets and connected together.
+
+### USB Power Delivery (USB-C PD)
+**Meaning:** A protocol on the USB-C configuration channel letting source and sink negotiate voltage and current beyond the 5 V default, up to 48 V and 240 W in extended power range. A device needs a PD controller or sink chip to request higher power.
+**Usage:** "The board only gets 5 V because nothing on it negotiates PD; add a sink controller for 20 V."
+**Related:** battery (Li-ion, coin cell), voltage regulator (linear vs switching), USB device/host/OTG
+**Plain:** A system where a USB-C charger and device agree on how much power to send, so larger devices like laptops can charge over USB.
+**Simple:** Like a waiter asking how hungry you are before deciding the portion size.

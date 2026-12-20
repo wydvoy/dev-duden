@@ -214,3 +214,59 @@
 **Related:** IRP_MJ_POWER, Registered Drivers, Notification
 **Plain:** A power management event is a notice from the power manager about a power change. Drivers learn of it through power requests or registered callbacks.
 **Simple:** The building announces over speakers that it's switching to backup power, and offices that signed up get the message.
+
+### ACPI tables (DSDT, SSDT, AML)
+**Meaning:** Firmware-provided tables describing hardware to the OS; the DSDT and SSDTs contain AML bytecode that the OS interprets to enumerate devices and run methods for power, thermal and configuration control.
+**Usage:** "The touchpad isn't enumerated because the DSDT declares it under the wrong I2C controller."
+**Related:** ACPI (Advanced Configuration and Power Interface), UEFI (Unified Extensible Firmware Interface), Device Enumeration
+**Plain:** Descriptions built into the computer's firmware that tell the operating system which devices exist and how to power them up and down.
+**Simple:** The house's wiring plan left by the builder, read by each new owner.
+
+### CPU P-states / C-states
+**Meaning:** Processor power states: P-states are active performance levels of frequency and voltage, while C-states are idle states, deeper ones saving more power but taking longer to wake.
+**Usage:** "The latency spikes came from deep C-states; cap them at C1 on the trading boxes."
+**Related:** Power Policy, Idle Detection, turbo boost
+**Plain:** Settings for how fast a processor runs while working, and how deeply it sleeps when idle. Deeper sleep saves more power but takes longer to wake.
+**Simple:** A car's gears for speed, and engine stop-start when waiting at lights.
+
+### Modern Standby (S0ix, connected standby)
+**Meaning:** A low-power idle model where the system stays in S0 with the SoC in deep idle states (S0ix) instead of entering S3 sleep, allowing background network activity and instant resume; drivers must support runtime idle well.
+**Usage:** "Battery drains overnight in Modern Standby because our driver keeps the device out of D3."
+**Related:** Power State S3, D3 Device Power State, Idle Detection
+**Plain:** A sleep mode where a laptop seems off but quietly stays slightly awake, like a phone, so it can fetch messages and wake instantly.
+**Simple:** A phone with its screen off that still receives messages.
+
+### PnP minor IRPs (IRP_MN_START_DEVICE, IRP_MN_REMOVE_DEVICE)
+**Meaning:** Minor function codes of IRP_MJ_PNP that the PnP manager sends to a device stack to start, query, stop, surprise-remove or remove a device. Each driver in the stack must handle or pass them down in the right order.
+**Usage:** "We freed the DMA buffers in surprise removal but forgot IRP_MN_REMOVE_DEVICE still comes afterwards."
+**Related:** Driver Stack, IRP, PnP, AddDevice routine
+**Plain:** Messages Windows sends to device drivers when a device is started, unplugged or removed. Each driver must react to them in the right order.
+**Simple:** Like a building manager sending notes: 'tenant moving in', 'tenant leaving', 'room now empty'. Each office must act on every note.
+
+### PoFx (Power Management Framework, runtime power framework)
+**Meaning:** A Windows kernel framework that lets a driver register device components and their power states, so the system can power individual components down while the device stays in use. It coordinates idle states with the device's overall power policy.
+**Usage:** "Register the GPU's display engine as a separate PoFx component so it can idle while video decode keeps running."
+**Related:** runtime power management (runtime PM), IRP_MJ_POWER, KMDF
+**Plain:** A Windows system that lets a driver switch off parts of a device that are not being used, while the rest keeps working. This saves battery.
+**Simple:** Like turning off the lights in empty rooms of a house while people are still at home in the kitchen.
+
+### runtime power management (runtime PM)
+**Meaning:** Putting individual devices into low-power states while the system is running, when they have been idle for a while, and waking them on demand. In Linux it is driven by usage counters and autosuspend delays per device.
+**Usage:** "The USB controller never autosuspends because something still holds a runtime PM reference."
+**Related:** suspend / resume (system sleep), PoFx (Power Management Framework, runtime power framework), wake lock (wakeup source)
+**Plain:** Switching off individual parts of a computer when they are not used, even while the computer itself stays on. They wake up again when needed.
+**Simple:** Like a printer that goes to sleep after a few idle minutes but wakes as soon as you send a page.
+
+### system suspend and resume (system sleep, S3, suspend-to-idle)
+**Meaning:** Moving the whole system into a sleep state and back: drivers save device state and power hardware down on suspend, then restore it on resume. Bugs here often show up as devices that fail after waking.
+**Usage:** "Wi-Fi is dead after resume because the driver never reprograms the firmware in its resume callback."
+**Related:** runtime power management (runtime PM), wake lock (wakeup source), IRP_MJ_POWER
+**Plain:** Putting the whole computer to sleep and waking it again. Each device must save what it was doing and pick it up again afterwards.
+**Simple:** Like closing a laptop lid: everything pauses, and when you open it your windows are where you left them.
+
+### wake lock (wakeup source)
+**Meaning:** A kernel or OS mechanism that a driver or app holds to stop the system from entering sleep while work is pending. In Linux, wakeup sources also record why the system woke or stayed awake.
+**Usage:** "The battery drain was a modem driver leaking a wakeup source, so the phone never suspended."
+**Related:** system suspend and resume (system sleep, S3, suspend-to-idle), runtime power management (runtime PM)
+**Plain:** A signal that tells the device not to go to sleep yet because something important is still happening. Forgetting to release it drains the battery.
+**Simple:** Like hanging a 'do not turn off the lights' sign while you finish working, then forgetting to take it down.

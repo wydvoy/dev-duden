@@ -529,3 +529,24 @@
 **Related:** reference semantics, value semantics, immutability, aliasing
 **Plain:** A shallow copy copies the outer container but still shares the items inside; a deep copy duplicates everything, inside and out.
 **Simple:** Copying a folder of shortcuts versus copying the actual files they point to.
+
+### borrow checker
+**Meaning:** The part of the Rust compiler that enforces ownership and borrowing rules: any number of shared references or one mutable reference, and no reference outliving its data. It prevents data races and use-after-free at compile time.
+**Usage:** "The borrow checker won't let me push to the vector while I'm holding a reference into it."
+**Related:** borrowing (borrow), ownership (ownership), lifetime (lifetime), Rust
+**Plain:** A strict checker in the Rust language that refuses to build a program if two parts could misuse the same memory unsafely.
+**Simple:** A library rule: many people may read a book at once, but only one may write in it, and only when nobody's reading.
+
+### unique_ptr and shared_ptr (C++ smart pointers)
+**Meaning:** C++ standard smart pointers: unique_ptr owns an object exclusively and deletes it when destroyed, and can only be moved; shared_ptr shares ownership through a reference count, deleting the object when the last owner goes away.
+**Usage:** "Return a unique_ptr; nothing else needs to share ownership of the parser."
+**Related:** smart pointer (smart pointer), RAII (Resource Acquisition Is Initialization), reference counting, weak_ptr
+**Plain:** Two C++ tools that automatically free memory: one for when a single owner holds something, one for when several share it.
+**Simple:** A rented car with one driver returns when they're done; a shared car returns only when the last passenger leaves.
+
+### value semantics vs reference semantics
+**Meaning:** With value semantics, assigning or passing a variable copies its data, so copies are independent; with reference semantics, both names refer to the same object, so changes through one are visible through the other.
+**Usage:** "Swift structs have value semantics, so mutating the copy doesn't touch the original array."
+**Related:** mutable vs immutable (mutability), pass by value vs pass by reference, deep copy
+**Plain:** Either a copy gives you your own separate version, or both names point to the same single thing that both see change.
+**Simple:** Photocopying a document versus sharing an online document link: edits to the photocopy stay private, edits online everyone sees.

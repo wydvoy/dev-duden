@@ -537,3 +537,129 @@
 **Related:** Serial Manipulator, End Effector, inverse kinematics, gripper
 **Plain:** A machine shaped like an arm with motorized joints that picks up, moves or works on things, often in factories.
 **Simple:** The big orange arm welding car doors on an assembly line, over and over, in the same exact spot.
+
+### Euler-Lagrange equations (Lagrangian dynamics)
+**Meaning:** A method for deriving a robot's equations of motion from its kinetic and potential energy, via the Lagrangian L = T - V. It yields the standard manipulator form with inertia matrix, Coriolis terms and gravity vector.
+**Usage:** "Derive the Euler-Lagrange equations for the two-link arm before you write the simulator."
+**Related:** Dynamics, Inertia Matrix, Coriolis Forces, Recursive Newton-Euler algorithm
+**Plain:** A recipe for working out how a robot will move by looking at its energy of motion and energy from height, instead of adding up every force.
+**Simple:** Like predicting a swing's motion from how its energy trades between height and speed, without tracking every push.
+
+### gait (locomotion gait)
+**Meaning:** The repeating pattern and timing in which a legged robot lifts and places its feet, such as walk, trot, pace or gallop. The gait sets which legs are in contact at each phase and strongly affects speed, stability and energy use.
+**Usage:** "Switch the quadruped from a walk to a trot gait above half a meter per second."
+**Related:** legged robot, zero moment point (ZMP), center of mass (CoM), humanoid robot
+**Plain:** The rhythm in which a walking robot moves its legs, like walking, trotting or running.
+**Simple:** A horse walks, trots and gallops with different leg rhythms; robot dogs switch rhythms the same way.
+
+### humanoid robot
+**Meaning:** A robot with a roughly human body layout, typically a torso, two arms, two legs and a head, designed to work in spaces and with tools built for people. It is a floating-base, highly redundant system that needs balance and whole-body control.
+**Usage:** "The humanoid robot can use the same stairs and door handles as the warehouse staff."
+**Related:** legged robot, whole-body control, floating base, Degrees of Freedom (DOF)
+**Plain:** A robot shaped like a person, with arms, legs and a head, so it can move around and use things made for humans.
+**Simple:** A robot that climbs the same stairs and opens the same doors you do, instead of needing ramps and special handles.
+
+### legged robot (quadruped, biped)
+**Meaning:** A mobile robot that moves by stepping on legs rather than rolling, such as four-legged quadrupeds or two-legged bipeds. Legs handle stairs and rough terrain but require balance control, contact planning and gait generation.
+**Usage:** "On rubble a legged robot beats a wheeled base, but the controller is much harder."
+**Related:** gait, humanoid robot, mobile robot, zero moment point (ZMP)
+**Plain:** A robot that walks on legs, like a robot dog or a two-legged walker, instead of driving on wheels.
+**Simple:** A robot dog can climb a rocky hiking path where a wheeled cart would get stuck.
+
+### mecanum wheel (omni wheel)
+**Meaning:** A wheel with angled free-spinning rollers around its rim, letting a robot base drive sideways and diagonally as well as forward. Omni wheels use perpendicular rollers. Both enable holonomic motion by mixing individual wheel speeds.
+**Usage:** "Mecanum wheels let the cart slide sideways into the docking station without turning."
+**Related:** Holonomic Drive, Differential Drive Kinematics, mobile robot, skid steering
+**Plain:** Special wheels with small rollers around the edge that let a robot move sideways or diagonally without turning first.
+**Simple:** Like an office chair that can slide in any direction, but driven by motors.
+
+### repeatability vs accuracy (robot)
+**Meaning:** Repeatability is how closely a robot returns to the same taught pose over many tries; accuracy is how closely it reaches a commanded pose computed from its model. Industrial arms usually have far better repeatability than absolute accuracy, which calibration improves.
+**Usage:** "Repeatability is 20 microns, but accuracy is a millimeter, so teach the points instead of computing them."
+**Related:** Kinematic Calibration, TCP (Tool Center Point), robot arm, precision vs accuracy
+**Plain:** Repeatability means a robot goes back to the exact same spot every time. Accuracy means it lands where you told it to on a map.
+**Simple:** A dart player hitting the same wrong spot every time is repeatable but not accurate.
+
+### SE(3) and SO(3) (Lie groups for rigid motion)
+**Meaning:** SO(3) is the group of 3D rotations and SE(3) the group of rigid transforms combining rotation and translation. Treating them as Lie groups, with exp/log maps to their tangent spaces, gives correct interpolation, differentiation and optimization of poses.
+**Usage:** "Do the pose update on SE(3) with the exponential map instead of adding to Euler angles."
+**Related:** Rotation Matrix, Transformation Matrix, Quaternion, Product of Exponentials
+**Plain:** Mathematical sets that describe every possible way to turn an object, or to turn and move it, with rules for combining and smoothly changing them.
+**Simple:** Like a rulebook for spinning and sliding a box around a room that never lets it stretch or squash.
+
+### wrench (force-torque vector)
+**Meaning:** A six-dimensional vector combining a force and a torque acting on a rigid body, expressed in a given frame. Wrenches are measured by force-torque sensors and map to joint torques through the Jacobian transpose.
+**Usage:** "Transform the measured wrench into the tool frame before checking the insertion force."
+**Related:** Force-Torque Sensor, Jacobian Transpose, Screw Theory, force control
+**Plain:** The total push and twist acting on an object, bundled together into one measurement.
+**Simple:** When you open a jar, your hand both presses on the lid and twists it; a wrench captures both.
+
+### articulated body algorithm (ABA)
+**Meaning:** Featherstone's recursive algorithm for forward dynamics of a kinematic tree, computing joint accelerations from torques in O(n) time for n joints, without forming and inverting the full inertia matrix. It is used in fast physics simulators.
+**Usage:** "The simulator uses ABA, so forward dynamics stays linear in the number of joints."
+**Related:** Forward Dynamics, Recursive Newton-Euler algorithm, Inertia Matrix, Drake
+**Plain:** A fast step-by-step method for working out how a robot's joints will speed up when its motors push, efficient even for robots with many joints.
+**Simple:** Like passing a message link by link down a chain, then back again, instead of solving one giant puzzle.
+
+### damped least squares (Levenberg-Marquardt IK)
+**Meaning:** An inverse kinematics update that solves for joint changes using a damped pseudoinverse of the Jacobian, adding a small damping term so the solution stays bounded near singularities at the cost of slight tracking error.
+**Usage:** "Use damped least squares so the arm doesn't whip around when it passes near the wrist singularity."
+**Related:** Jacobian Pseudoinverse, Singularity, Inverse Kinematics, nonlinear least squares
+**Plain:** A way of computing joint movements toward a target that gently limits wild motions when the arm is in an awkward, nearly stuck position.
+**Simple:** Like easing off the steering wheel on ice: you accept being slightly off course rather than spinning out.
+
+### Drake
+**Meaning:** An open-source C++ and Python toolbox for model-based design of robots, combining multibody dynamics simulation, systems modeling, and optimization tools for trajectory optimization, planning and control.
+**Usage:** "We prototype the trajectory optimization in Drake, then port the controller to the robot."
+**Related:** Trajectory Optimization, Simulation, Forward Dynamics, MuJoCo
+**Plain:** A free software toolkit for modeling, simulating and planning robot motion using physics and math optimization.
+**Simple:** A virtual workshop where you can test how a robot arm will move and fine-tune its plan before building anything.
+
+### exoskeleton (wearable robot)
+**Meaning:** A wearable robotic device fitted around a person's limbs or torso that adds or assists joint torque, used for rehabilitation, mobility assistance or reducing strain in lifting work. It must closely follow the wearer's intent and stay safe in physical contact.
+**Usage:** "The exoskeleton reads hip angle and assists only during the push-off phase of the step."
+**Related:** Series Elastic Actuator (SEA), impedance control, Human-in-the-Loop, gait
+**Plain:** A robotic frame worn on the body that adds strength or helps someone move, for example after an injury or during heavy lifting.
+**Simple:** Like a motorized knee brace that helps you stand up from a chair.
+
+### floating base
+**Meaning:** A robot base that is not bolted to the world, such as a legged robot, drone or space robot. Its pose adds six unactuated degrees of freedom that can only be controlled indirectly through contact forces or thrust.
+**Usage:** "Model it as a floating base; the torso pose is part of the state, not a fixed frame."
+**Related:** Degrees of Freedom (DOF), whole-body control, legged robot, Base Frame
+**Plain:** A robot whose body isn't fixed to the ground, so it has to keep itself balanced or in place using its legs or propellers.
+**Simple:** A factory arm is bolted to the floor; a walking robot is not, so it can fall over.
+
+### force closure (form closure)
+**Meaning:** Grasp conditions describing whether a grasp can resist any external wrench. Form closure achieves this purely by contact geometry; force closure relies on friction at the contacts and suitable finger forces.
+**Usage:** "Two fingertip contacts give force closure only if the line between them lies inside both friction cones."
+**Related:** grasp pose, wrench (force-torque vector), Grasp Planning, Friction
+**Plain:** Ways of checking whether a robot hand holds an object firmly enough that no push or twist can knock it loose.
+**Simple:** Pinching a card between two fingers relies on squeeze and friction; a marble cupped inside two closed hands is trapped by shape alone.
+
+### inverse kinematics solver (IKFast, TRAC-IK)
+**Meaning:** A software implementation that computes joint angles for a desired end-effector pose, either analytically with closed-form equations, as generated by IKFast, or numerically through iterative Jacobian or optimization methods such as TRAC-IK or KDL.
+**Usage:** "Swap the KDL plugin for TRAC-IK; it fails far less often near joint limits."
+**Related:** Inverse Kinematics, damped least squares, MoveIt, Joint Limit
+**Plain:** A piece of software that answers: how should each joint of the arm bend so the hand ends up exactly here?
+**Simple:** Like working out how to bend your shoulder, elbow and wrist to touch your nose with your fingertip.
+
+### Recursive Newton-Euler algorithm (RNEA)
+**Meaning:** An O(n) algorithm for inverse dynamics that computes joint torques for given positions, velocities and accelerations by propagating velocities and accelerations outward along the chain and forces and torques back inward.
+**Usage:** "Call RNEA each control cycle to get the feedforward torques for the planned trajectory."
+**Related:** Inverse Dynamics, articulated body algorithm (ABA), Euler-Lagrange equations, Joint Torque
+**Plain:** A fast method for working out how much each motor must push to make the robot move a certain way.
+**Simple:** Like checking a human chain passing a heavy box: work out each person's motion first, then how hard each must hold.
+
+### skid steering (tracked robot)
+**Meaning:** Steering a wheeled or tracked vehicle by driving the left and right sides at different speeds, so the vehicle turns by skidding its wheels or tracks sideways. It is simple and robust but makes odometry less reliable.
+**Usage:** "Skid steering ruins wheel odometry on turns, so lean on the IMU for heading."
+**Related:** Differential Drive Kinematics, Wheel Odometry, mecanum wheel, mobile robot
+**Plain:** Turning a vehicle by running the wheels or tracks on one side faster than the other, so it scrapes around rather than steering.
+**Simple:** Like a tank or a bulldozer turning on the spot by spinning its tracks in opposite directions.
+
+### underwater robot (AUV, ROV)
+**Meaning:** A robot operating underwater, either an autonomous underwater vehicle (AUV) running a preplanned mission without a tether, or a remotely operated vehicle (ROV) driven by an operator through a cable. GNSS and radio don't work underwater, so they rely on acoustics, sonar and inertial navigation.
+**Usage:** "The AUV surfaces every hour to get a GNSS fix and correct its inertial drift."
+**Related:** ultrasonic sensor, INS (Inertial Navigation System), Dead Reckoning, Teleoperation
+**Plain:** A robot that works underwater, either driving itself or steered by a person through a cable from a ship.
+**Simple:** Like a robotic submarine inspecting a ship's hull or a pipeline on the seabed.

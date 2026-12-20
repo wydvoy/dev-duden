@@ -1088,3 +1088,101 @@
 **Related:** mid-end, IR, passes
 **Plain:** Middle-end passes are steps that improve the program's mid-level internal form in ways that don't depend on any particular machine, so the same improved code can later be turned into code for different machines.
 **Simple:** You trim a travel plan by removing repeated stops, without naming any airline. Any airline can then book the shortened plan.
+
+### LLVM IR (LLVM bitcode)
+**Meaning:** LLVM's typed, SSA-based intermediate representation, written as human-readable .ll text or compact binary bitcode (.bc). Front ends like Clang and rustc emit it, and LLVM optimizes and lowers it to machine code.
+**Usage:** "Emit the LLVM IR with -emit-llvm -S and check whether the loop got vectorized."
+**Related:** LLVM, IR lowering, SSA (static single assignment), compiler pipeline (front end, middle end, back end)
+**Plain:** The in-between code format used by the LLVM compiler toolkit, sitting between source code and machine instructions.
+**Simple:** Like a universal draft language that translators write first, before producing the final text for each country.
+
+### A-normal form (ANF, administrative normal form)
+**Meaning:** An intermediate representation in which every argument to a function or operator is a variable or constant, so all intermediate results are bound to names with let. It makes evaluation order explicit and is a lighter alternative to CPS for functional compilers.
+**Usage:** "Lower the AST to ANF first so every subexpression has a name before we do closure conversion."
+**Related:** continuation-passing style (CPS), SSA (static single assignment), three-address code, intermediate representation (IR)
+**Plain:** A way for a compiler to rewrite code so every small step of a calculation gets its own name. That makes the order of steps clear.
+**Simple:** Instead of writing 'cook (chop onion + fry garlic)', you write 'a = chop onion; b = fry garlic; cook a and b'.
+
+### AutoFDO (sample-based profile-guided optimization)
+**Meaning:** Profile-guided optimization that uses hardware performance-counter samples collected from production runs, rather than an instrumented build, to guide inlining, block layout and branch decisions. It has low overhead, so profiles can come from real traffic.
+**Usage:** "We switched to AutoFDO so the profiles come from production perf samples instead of a slow instrumented build."
+**Related:** profile-guided optimization (PGO), post-link optimization (BOLT), sampling profiler, function inlining
+**Plain:** A way to make a program faster by watching how it really runs in use, with light sampling, then telling the compiler which parts matter most.
+**Simple:** A shop checks which aisles customers actually walk most during normal days, then moves the popular items closer to the door.
+
+### closure conversion
+**Meaning:** A compiler transformation that turns functions with free variables into closed code that takes an explicit environment record, paired with that record as a closure object. It lets nested and first-class functions be compiled to flat machine-level code.
+**Usage:** "After closure conversion every lambda becomes a code pointer plus an environment struct."
+**Related:** closure, lambda lifting, A-normal form (ANF), continuation-passing style (CPS)
+**Plain:** A compiler step that packs up the outside values a small function uses and hands them over in a bundle, so the function no longer reaches outside itself.
+**Simple:** Instead of a helper shouting to the kitchen for salt, you give them a lunchbox with the salt already packed inside.
+
+### continuation-passing style (CPS)
+**Meaning:** A program form in which functions never return; each takes an extra continuation argument representing the rest of the computation and calls it with its result. Compilers use CPS as an IR because control flow, returns and exceptions all become explicit calls.
+**Usage:** "In CPS, an early return is just calling a different continuation, so the optimizer sees it like any other call."
+**Related:** A-normal form (ANF), callback, tail call optimization (TCO), closure conversion
+**Plain:** A style of code where, instead of giving an answer back, each step is told what to do next and passes its result straight on.
+**Simple:** Rather than a clerk handing you a form back, they pass it directly to the next desk with a note saying who handles it after.
+
+### Csmith (random program generation)
+**Meaning:** A tool that generates random, valid C programs free of undefined behavior, used for differential testing of compilers: the same program is compiled by several compilers or optimization levels and any differing output reveals a compiler bug.
+**Usage:** "Csmith found a miscompile: -O2 printed a different checksum than -O0 on the same generated program."
+**Related:** fuzzing, differential testing, undefined behavior (UB), miscompilation
+**Plain:** A tool that writes lots of random but correct test programs. Running them through different compilers shows bugs when the results disagree.
+**Simple:** Giving the same random maths puzzle to three calculators; if one gives a different answer, that calculator is broken.
+
+### e-graph (equality saturation)
+**Meaning:** A data structure that compactly stores many equivalent forms of a program by grouping equal expressions into e-classes. Equality saturation applies rewrite rules until no new equivalences appear, then extracts the cheapest version, avoiding the phase-ordering problem of destructive rewrites.
+**Usage:** "With an e-graph we can apply every rewrite rule at once and pick the cheapest form at extraction time."
+**Related:** peephole optimization, term rewriting, phase ordering, instruction selection
+**Plain:** A way for a compiler to keep many equally correct versions of a calculation at once, then pick the cheapest one at the end.
+**Simple:** Writing down every route to the station on one map before choosing, instead of committing to the first shortcut you think of.
+
+### inlining attributes and heuristics (always_inline, noinline)
+**Meaning:** The cost model that decides whether a call is inlined, based on callee size, call frequency and thresholds, plus attributes like always_inline, noinline or forceinline that override it. Tuning them trades code size against call overhead and optimization opportunity.
+**Usage:** "Mark the error path noinline so it stops bloating the hot loop, and let the heuristics handle the rest."
+**Related:** function inlining, profile-guided optimization (PGO), code size, hot path
+**Plain:** The rules a compiler uses to decide when to paste a small function's code directly where it is used, plus markers developers add to force or forbid that.
+**Simple:** Deciding whether to copy a short recipe into your main recipe card or just write 'see page 12'; you can also insist either way.
+
+### lambda lifting
+**Meaning:** A transformation that moves nested functions to the top level, turning their free variables into extra parameters passed at every call site. Unlike closure conversion it needs no heap-allocated environment, but only works when all call sites are known.
+**Usage:** "Lambda lifting removed the closure allocation, since the helper is only called directly inside this function."
+**Related:** closure conversion, closure, function inlining, escape analysis
+**Plain:** A compiler step that moves a function defined inside another function to the outside, and passes in the values it needed as extra inputs.
+**Simple:** Instead of a cook asking the kitchen for the spices, the spices are handed over with every order, so the cook can work anywhere.
+
+### loop unswitching
+**Meaning:** A loop optimization that moves a loop-invariant condition outside the loop and creates one specialized copy of the loop per branch, removing the repeated test at the cost of larger code.
+**Usage:** "Loop unswitching hoisted the debug flag check, so the hot loop has no branch at all."
+**Related:** loop-invariant code motion (LICM), loop unrolling, branch prediction, code size
+**Plain:** When a check inside a loop gives the same answer every time, the compiler checks it once and makes two separate loops, one for each answer.
+**Simple:** Instead of asking 'is it raining?' before every step of your walk, you decide once at the door and grab an umbrella or not.
+
+### MLIR (Multi-Level Intermediate Representation)
+**Meaning:** A compiler infrastructure from the LLVM project for building IRs out of extensible dialects at different abstraction levels, such as tensors, loops and hardware ops, and progressively lowering between them. It is widely used in machine-learning and hardware compilers.
+**Usage:** "We model the tensor ops as an MLIR dialect and lower them to the linalg and LLVM dialects."
+**Related:** LLVM, intermediate representation (IR), lowering, domain-specific language (DSL)
+**Plain:** A toolkit for building compilers that describes programs at several levels of detail, from high-level ideas down to machine steps, and converts between those levels.
+**Simple:** Like having a building plan, then a floor plan, then a wiring diagram, each one turned into the next more detailed version.
+
+### post-link optimization (BOLT)
+**Meaning:** Optimizing an already linked binary using runtime profile data, mainly by reordering functions and basic blocks so hot code is packed together. BOLT is a widely used tool for this; gains come from fewer instruction-cache and TLB misses.
+**Usage:** "Running BOLT on the release binary gave us a few percent just from better hot code layout."
+**Related:** profile-guided optimization (PGO), AutoFDO (sample-based profile-guided optimization), instruction cache, link-time optimization (LTO)
+**Plain:** Speeding up a finished program by rearranging its pieces so the most used parts sit close together, based on how it ran in practice.
+**Simple:** Reorganizing a finished kitchen so the pans you grab most often hang right beside the stove.
+
+### sea of nodes
+**Meaning:** A graph-based IR where instructions are nodes connected by data and control dependency edges instead of being fixed in basic blocks, letting operations float freely until scheduling. It is used in several JIT compilers for Java and JavaScript.
+**Usage:** "In a sea of nodes IR, pure arithmetic isn't tied to a block, so code motion basically comes for free."
+**Related:** SSA (static single assignment), control flow graph (CFG), instruction scheduling, JIT compiler
+**Plain:** A way for a compiler to represent a program as a web of steps linked only by what depends on what, so steps can be moved around freely.
+**Simple:** A to-do list drawn as arrows showing which tasks need which, rather than a fixed order, so you can shuffle anything that isn't blocked.
+
+### three-address code (TAC)
+**Meaning:** A linear IR where each instruction performs one operation with at most three operands, typically a result and two inputs, such as t1 = a + b. Complex expressions are broken into temporaries, which simplifies analysis and code generation.
+**Usage:** "The front end emits three-address code, so every expression is already split into temporaries."
+**Related:** intermediate representation (IR), SSA (static single assignment), A-normal form (ANF), basic block
+**Plain:** A simple way for a compiler to write a program as tiny steps, each doing one operation on at most two values and storing the result.
+**Simple:** Writing 'total = price x 2 + tax' as two lines: 'step1 = price x 2', then 'total = step1 + tax'.

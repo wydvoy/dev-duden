@@ -400,3 +400,17 @@ Injection, SSRF, XXE, upload and path handling, deserialisation, and security he
 **Related:** bot detection, rate limiting, credential stuffing
 **Plain:** A small test on a website, like picking pictures with traffic lights, to check that a real person and not an automated program is using it.
 **Simple:** Like a bouncer asking a quick question only a real guest could answer.
+
+### bot detection (bot management)
+**Meaning:** Identifying and handling automated traffic by combining signals such as request patterns, IP reputation, browser fingerprints and challenges. It lets good bots like search crawlers through while blocking scrapers, credential stuffing and fake sign-ups.
+**Usage:** "Bot detection should challenge the login page, not block the search crawler."
+**Related:** CAPTCHA (bot challenge), Credential stuffing, Rate limiting, WAF (Web Application Firewall)
+**Plain:** Bot detection is how a website tells real people apart from automated programs, so it can stop the harmful ones while still letting useful ones in.
+**Simple:** A doorman who lets the postman in, but stops someone trying every door handle down the hall.
+
+### rate-limit key (per-IP vs per-user limiting)
+**Meaning:** The identifier a rate limiter counts requests against, such as client IP, user ID, API key or a combination. Per-IP limits catch anonymous abuse but hit shared networks, while per-user limits are fairer but need authentication first.
+**Usage:** "Key the login limit by IP and username, otherwise one office NAT locks out everyone."
+**Related:** Rate limiting, Credential stuffing, API throttling / rate limiting
+**Plain:** A rate-limit key decides who gets counted when a website limits how often requests can be made: by internet address, by user account, or both.
+**Simple:** A library limiting loans per card rather than per household, so a busy family isn't punished for one member.

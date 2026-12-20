@@ -375,3 +375,17 @@
 **Related:** Layer 1 (L1), Rollup, zero-knowledge proof
 **Plain:** A Layer 2 is a faster, cheaper network that sits on top of a main blockchain. It processes many transactions, then reports the results back to the main chain.
 **Simple:** Like a tab at a bar: many small orders, settled with the bank in one payment at the end.
+
+### IBC (Inter-Blockchain Communication)
+**Meaning:** A protocol, originating in the Cosmos ecosystem, that lets independent chains pass authenticated messages and tokens using on-chain light clients of each other plus off-chain relayers, without a trusted bridge operator.
+**Usage:** "Transfer the tokens over IBC; the relayer just carries packets, it can't forge them."
+**Related:** Cosmos SDK, Cross-Chain Messaging, Light Client, bridge (bridge)
+**Plain:** IBC (Inter-Blockchain Communication) is a standard way for separate blockchains to send each other messages and tokens securely, with each chain checking the other's records itself.
+**Simple:** Like two countries' post offices that can each verify the other's official stamps, so couriers can't tamper with the letters.
+
+### Lightning Network
+**Meaning:** A layer 2 payment network on Bitcoin made of two-party payment channels funded on-chain. Payments move off-chain between channel updates and route across multiple channels using hashed timelock contracts, giving near-instant, low-fee payments.
+**Usage:** "Small tips go over Lightning; only channel opens and closes hit the chain."
+**Related:** State Channel, Bitcoin (BTC), SegWit (Segregated Witness), Layer 1 (L1, base layer)
+**Plain:** The Lightning Network sits on top of Bitcoin so people can send small payments instantly and cheaply, only recording the final totals on the main blockchain.
+**Simple:** Like running a bar tab all night and settling the bill once at the end, rather than paying per drink.

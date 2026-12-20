@@ -228,3 +228,52 @@
 **Related:** Packet, Header Modification, Redirection
 **Plain:** A WFP (Windows network filtering) operation that changes a packet, such as editing its header (address label) or redirecting it.
 **Simple:** The post office restamps a letter with a new address and sends it to a different house.
+
+### Cache Manager (Windows Cache Manager)
+**Meaning:** The Windows kernel component that caches file data in system memory by mapping file views and working with the memory manager. It handles read-ahead and lazy writing for cached I/O, which file systems and filter drivers must interact with correctly.
+**Usage:** "The data was still in the Cache Manager's lazy-writer queue when the volume dismounted."
+**Related:** Page cache, Fast I/O, file system driver, memory-mapped file
+**Plain:** The part of Windows that keeps recently used file contents in memory, so reading and writing files is faster.
+**Simple:** A desk where you keep the files you're using, instead of walking to the filing cabinet each time.
+
+### fanotify
+**Meaning:** A Linux kernel API for filesystem event notification across whole mounts or filesystems that can also ask a user-space listener to allow or deny opens and accesses. Antivirus scanners and hierarchical storage managers use it.
+**Usage:** "The scanner uses fanotify permission events so a file can't be opened until it's been checked."
+**Related:** inotify, File-system minifilter (filter driver telemetry), on-access scanning, Linux kernel
+**Plain:** A Linux feature that tells a security or monitoring program whenever files are used, and can let that program approve or block the access.
+**Simple:** A building's front-desk guard who is told of every door opened and can stop someone from entering.
+
+### Fast I/O (fast I/O dispatch)
+**Meaning:** A Windows file system path where cached reads, writes and queries are served by direct function calls into the file system and Cache Manager, bypassing IRP creation. Legacy filters had to implement it; minifilters get the same callbacks, flagged so FLT_IS_FASTIO_OPERATION is true.
+**Usage:** "The filter missed the reads because they came through Fast I/O, not the IRP path."
+**Related:** IRP (I/O Request Packet), Cache Manager (Windows Cache Manager), Minifilter Driver, file system driver
+**Plain:** A shortcut inside Windows for quickly reading or writing files that are already in memory, skipping the usual paperwork.
+**Simple:** An express lane at the shop for customers who only have a few items and pay by card.
+
+### filter communication port (FltSendMessage)
+**Meaning:** The minifilter mechanism for exchanging messages between a file system minifilter and a user-mode service: the driver creates a port with FltCreateCommunicationPort, the service connects, and FltSendMessage or FilterGetMessage pass requests and replies.
+**Usage:** "The minifilter uses FltSendMessage to ask the user-mode service for a verdict before letting the open complete."
+**Related:** Minifilter Driver, IOCTL (I/O control code), user mode vs kernel mode, IPC (inter-process communication)
+**Plain:** A private message line between a file-watching part of Windows' core and a normal program, so they can ask each other questions.
+**Simple:** An intercom between the guard at the gate and the manager's office.
+
+### FUSE (Filesystem in Userspace)
+**Meaning:** A kernel interface, with a user-space library, that lets ordinary programs implement file systems without kernel code: the kernel forwards file operations to the user-space daemon. It powers tools like sshfs and cloud-storage mounts, at some performance cost.
+**Usage:** "We mounted the object store with a FUSE driver so legacy tools can read it like a normal directory."
+**Related:** virtual file system (VFS), mount, file system driver, user mode vs kernel mode
+**Plain:** A way to create new kinds of file storage as a normal program, without changing the core of the operating system.
+**Simple:** A remote assistant who fetches papers from another office whenever you open the drawer labelled with their name.
+
+### reparse point
+**Meaning:** An NTFS attribute containing a tagged data blob that makes the file system or a filter driver handle path resolution or file access specially. Symbolic links, junctions, deduplication and cloud placeholder files are implemented with reparse points.
+**Usage:** "The open returned STATUS_REPARSE because the path hits a junction; the I/O manager restarts it on the target."
+**Related:** Symlink (Symbolic Link), Minifilter Driver, NTFS, cloud placeholder file
+**Plain:** A special marker on a Windows file or folder that tells the system to handle it differently, such as sending you somewhere else.
+**Simple:** A "we've moved" sign on a shop door that points customers to the new address.
+
+### stream context (stream handle context)
+**Meaning:** Minifilter context structures attached by a filter to file system objects: a stream context is per file data stream and shared by all opens of it, a stream handle context is per file object or open handle. The filter manager manages their lifetime and reference counts.
+**Usage:** "Keep the scan verdict in the stream context so every handle to that file reuses it."
+**Related:** Minifilter Driver, file object, reference counting, filter communication port (FltSendMessage)
+**Plain:** Private notes a file-watching driver attaches to a file, either one note shared by everyone using it or one per person who opened it.
+**Simple:** A sticky note on a library book versus a note on each borrower's checkout slip.

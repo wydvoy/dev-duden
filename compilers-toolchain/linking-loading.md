@@ -496,7 +496,7 @@
 **Simple:** You remove the name labels and debug notes from a program before sharing it. The file gets smaller, but crash reports show fewer readable names.
 
 ### ELF interpreter
-**Meaning:** The ET_INTERP dynamic loader path embedded in an executable, specifying which ld.so to run.
+**Meaning:** The PT_INTERP dynamic loader path embedded in an executable, specifying which ld.so to run.
 **Usage:** "readelf lists the ELF interpreter used by the binary."
 **Related:** ELF, dynamic linker, program header
 **Plain:** An ELF interpreter is a path stored in a program file that names the dynamic loader the system should run first to load the program's libraries.
@@ -557,3 +557,45 @@
 **Related:** undefined reference, link error (multiple definition), linker, translation unit
 **Plain:** A linker error happens when the pieces of a program compile but cannot be joined, because something is missing or defined twice.
 **Simple:** Like assembling furniture where every part is fine but one screw is missing from the box.
+
+### C++ standard library implementation (libstdc++, libc++, MSVC STL)
+**Meaning:** The concrete library that provides the containers, algorithms, strings and runtime support defined by the C++ standard. libstdc++ ships with GCC, libc++ with LLVM and the MSVC STL with Visual Studio; they are not ABI-compatible, so passing standard types between code built against different ones breaks.
+**Usage:** "The crash came from linking one library against libc++ and the rest against libstdc++."
+**Related:** ABI (application binary interface), standard library, C runtime (CRT), linker
+**Plain:** The actual code that provides C++'s built-in tools, like lists and text handling. Different compilers ship their own versions, which don't always mix.
+**Simple:** Like different brands of the same toolkit: each has a hammer and screwdriver, but parts from one don't fit the other's case.
+
+### DLL hell (dependency hell for shared libraries)
+**Meaning:** Breakage caused when applications share system-wide dynamic libraries and one install replaces a library with an incompatible version, or several versions conflict. Side-by-side assemblies, versioned sonames and app-local copies are the usual remedies.
+**Usage:** "Installing the other tool overwrote the shared runtime, classic DLL hell."
+**Related:** shared library (dynamic library), soname, ABI (application binary interface), dynamic linking
+**Plain:** Problems that appear when several programs share the same helper files and one program swaps in a version the others can't use.
+**Simple:** Two families share one fridge, and one swaps the milk for oat milk; the other family's recipes stop working.
+
+### ldd (list shared library dependencies)
+**Meaning:** A Unix tool that prints which shared libraries an executable or library needs and where the dynamic loader would resolve each one, used to diagnose missing or wrong library versions. It may run the loader, so avoid it on untrusted binaries.
+**Usage:** "Run ldd on the binary; libssl shows 'not found', so the container is missing it."
+**Related:** dynamic linker, shared library, rpath, soname
+**Plain:** A command that lists which shared helper files a program needs to start, and where the computer will find each one.
+**Simple:** Like checking a recipe's ingredient list against your pantry before cooking, to spot anything missing.
+
+### library search path (-L, -l)
+**Meaning:** Linker options that control which libraries are linked: -L adds a directory to search, and -l<name> links lib<name> found there. Order matters for static libraries, and the link-time path differs from the runtime loader path.
+**Usage:** "It links fine with -L pointing at the build dir, but at runtime it fails because the loader path doesn't include it."
+**Related:** linker, rpath, static library, ldd (list shared library dependencies)
+**Plain:** Settings that tell the build tool which folders to look in for shared code and which pieces of shared code to include.
+**Simple:** Telling a helper 'look in the garage and the shed' and 'bring the ladder', so they know where to search and what to fetch.
+
+### nm (symbol listing tool)
+**Meaning:** A command-line tool that lists the symbols in object files, archives and binaries, with their type such as defined, undefined, weak, text or data. It is used to debug undefined-reference errors and check what a library exports.
+**Usage:** "Check nm on the archive; the symbol shows as U, so it's referenced but never defined."
+**Related:** symbol table, undefined reference, objdump, name mangling
+**Plain:** A command that lists the names of functions and data inside a compiled file, and whether each one is provided there or needed from elsewhere.
+**Simple:** Like reading a book's index to see which topics it covers and which it only refers you elsewhere for.
+
+### fast linkers (lld, gold, mold)
+**Meaning:** Alternative linkers designed to be much faster than the traditional GNU ld: gold from GNU binutils (now deprecated), lld from LLVM and mold, which links heavily in parallel. They shorten build turnaround for large C, C++ and Rust projects.
+**Usage:** "Switching to mold took our incremental link from forty seconds to two."
+**Related:** linker, link-time optimization (LTO), incremental build, build time
+**Plain:** Newer versions of the tool that joins compiled pieces into a finished program, built to do the joining much faster.
+**Simple:** Like swapping one person stapling a big report page by page for a team that staples sections at the same time.

@@ -384,3 +384,94 @@
 **Related:** GUI (graphical user interface), QWidgets, cross-platform framework
 **Plain:** A set of ready-made building blocks, like buttons, menus and text boxes, that programmers use to build an app's on-screen interface.
 **Simple:** Like a box of standard building bricks for making app screens instead of carving each piece yourself.
+
+### Avalonia
+**Meaning:** An open-source cross-platform .NET UI framework using XAML and MVVM, similar to WPF, that renders its own controls with Skia on Windows, macOS, Linux, mobile and WebAssembly.
+**Usage:** "Porting the WPF tool to Avalonia lets it run on the Mac."
+**Related:** WPF (Windows Presentation Foundation), XAML, MVVM, Uno Platform
+**Plain:** A toolkit for building one .NET desktop app that runs on Windows, Mac and Linux with the same look.
+**Simple:** A recipe that cooks the same in any kitchen because it brings its own pans.
+
+### CEF (Chromium Embedded Framework)
+**Meaning:** An open-source framework for embedding Chromium-based web views in native applications, exposing a C/C++ API for browser windows, rendering and JavaScript bindings. Many desktop apps and game launchers use it to show web content.
+**Usage:** "The launcher UI is HTML in a CEF view, and the game itself is native."
+**Related:** Chromium embedded build, WebView2, Electron, off-screen rendering
+**Plain:** A building block that lets a regular program include a full web browser window inside itself.
+**Simple:** A TV set built into a fridge door, using a standard TV part inside.
+
+### ipcMain / ipcRenderer (Electron IPC)
+**Meaning:** Electron modules for messaging between the main process and renderer processes: renderers send or invoke on named channels, and the main process handles them, often through a preload script exposed via contextBridge. Handlers must validate input since renderers are less trusted.
+**Usage:** "Expose a narrow API with contextBridge and handle it with ipcMain.handle; never give the renderer the raw ipcRenderer."
+**Related:** main process (Electron), renderer process (Electron), contextBridge, Inter-window communication
+**Plain:** The messaging system in Electron apps that lets the visible window ask the behind-the-scenes part of the app to do things, like saving a file.
+**Simple:** A restaurant's order window between the dining room and the kitchen.
+
+### JavaFX / Swing
+**Meaning:** Java's desktop GUI toolkits: Swing is the older toolkit bundled with the JDK that draws its own lightweight components, and JavaFX is its successor, now a separate OpenJFX project, with a scene graph, CSS styling, FXML and hardware-accelerated rendering.
+**Usage:** "The internal tool is still Swing; new screens are JavaFX."
+**Related:** GUI (graphical user interface), scene graph, Native look and feel, Tkinter
+**Plain:** Two toolkits for building desktop windows and buttons in the Java language. Swing is the older one; JavaFX is newer and more modern.
+**Simple:** An older and a newer set of building blocks from the same toy company.
+
+### native look and feel (platform-native UI)
+**Meaning:** A user interface that uses or faithfully matches the host operating system's own controls, fonts, menus, shortcuts and behaviours. It makes an app feel at home and inherit accessibility, at the cost of looking different per platform.
+**Usage:** "Users complain it doesn't feel native; the shortcuts and menu placement are Windows-style on the Mac."
+**Related:** Human Interface Guidelines, wxWidgets, cross-platform framework, accessibility API
+**Plain:** An app that looks and behaves just like the other programs on your computer, using the same style of buttons, menus and shortcuts.
+**Simple:** A visitor who speaks the local language and follows local customs, so nobody notices they're foreign.
+
+### Tkinter
+**Meaning:** Python's standard GUI library, a binding to the Tcl/Tk toolkit, shipped with most Python installations. It is simple and dependency-free, suited to small tools, with themed ttk widgets for a more native look.
+**Usage:** "It's a five-field form, Tkinter is plenty and needs no install."
+**Related:** GUI (graphical user interface), JavaFX / Swing, Qt, Native look and feel
+**Plain:** A simple toolkit that comes with Python for making basic windows, buttons and forms.
+**Simple:** The basic toolbox that comes free with a new flat: enough for small repairs.
+
+### Flutter desktop
+**Meaning:** Flutter's support for building Windows, macOS and Linux apps from the same Dart codebase as mobile, rendering its own widgets with its engine and accessing native APIs through platform channels or plugins.
+**Usage:** "We reused the mobile screens in Flutter desktop and only rewrote the menu bar."
+**Related:** Flutter, platform channel, cross-platform framework, Native look and feel
+**Plain:** Using the Flutter toolkit, usually used for phone apps, to also build programs for Windows, Mac and Linux from the same code.
+**Simple:** Using the same cake recipe for cupcakes and a big birthday cake, adjusting just the pan.
+
+### inter-window communication (multi-window messaging)
+**Meaning:** Passing messages or shared state between several windows of one desktop application, typically through the main process, a shared store or broadcast channels. It keeps windows in sync, for example a settings window updating the editor.
+**Usage:** "Route inter-window communication through the main process instead of windows talking directly."
+**Related:** ipcMain / ipcRenderer (Electron IPC), state management, BroadcastChannel, main process (Electron)
+**Plain:** How separate windows of the same app tell each other about changes, so they all stay up to date.
+**Simple:** Walkie-talkies between rooms of a house so everyone hears when dinner is ready.
+
+### NW.js (node-webkit)
+**Meaning:** An open-source runtime for desktop apps built with HTML, CSS and JavaScript that combines Chromium and Node.js, allowing Node APIs to be called directly from page scripts. It predates Electron and is still used, notably for some HTML5 games.
+**Usage:** "The game ships on NW.js, so desktop builds are Chromium plus Node in one context."
+**Related:** Electron, Chromium embedded build, Node.js, Tauri
+**Plain:** A tool that turns a website-style app into an installable desktop program by bundling a browser with extra computer access.
+**Simple:** Putting a web page in its own picture frame so it hangs on the wall like a real program.
+
+### Uno Platform
+**Meaning:** An open-source .NET framework that runs apps written with WinUI-style XAML and C# on Windows, macOS, Linux, iOS, Android and WebAssembly, either with native controls or its Skia renderer.
+**Usage:** "Uno lets us take the WinUI app to the browser via WebAssembly."
+**Related:** WinUI 3, Avalonia, XAML, WebAssembly (Wasm)
+**Plain:** A toolkit that lets a Windows-style .NET app also run on Mac, Linux, phones and in a web browser.
+**Simple:** Writing a speech once and having it delivered in several countries with only small tweaks.
+
+### Wails
+**Meaning:** An open-source Go framework for desktop apps that pairs a Go backend with a web frontend rendered in the system webview, producing small binaries without bundling Chromium. Go methods are bound and callable from JavaScript.
+**Usage:** "Wails gives us Tauri-sized binaries, but we keep the backend in Go."
+**Related:** Tauri, Electron, WebView2, Go
+**Plain:** A tool for building small desktop apps where the screens are made like a web page and the logic is written in the Go language.
+**Simple:** A shop window display using the mall's own glass instead of bringing a whole new storefront.
+
+### WebContentsView (BrowserView)
+**Meaning:** An Electron API for embedding additional web contents, each with its own renderer, inside a window alongside or over the main page, such as a browser tab area. WebContentsView replaced the deprecated BrowserView in recent Electron versions.
+**Usage:** "Use a WebContentsView for the docs panel instead of an iframe so it's isolated."
+**Related:** renderer process (Electron), main process (Electron), webview tag, Electron
+**Plain:** A feature of Electron that places an extra, separate web page inside an app window, like a second browser panel.
+**Simple:** Mounting a second TV inside a picture frame on the same wall, each with its own channel.
+
+### wxWidgets
+**Meaning:** An open-source C++ GUI toolkit that wraps each platform's native widgets, Win32, Cocoa and GTK, so apps get a genuinely native look and feel from one codebase. Bindings exist for other languages such as wxPython.
+**Usage:** "We chose wxWidgets because the dialogs must look exactly native on all three platforms."
+**Related:** Native look and feel, Qt, GTK, Win32
+**Plain:** A toolkit for building programs that run on Windows, Mac and Linux while using each system's real built-in buttons and menus.
+**Simple:** A universal remote that presses each TV's own buttons instead of offering its own.

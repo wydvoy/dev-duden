@@ -384,3 +384,87 @@
 **Related:** PowerShell script-block events, AMSI (Antimalware Scan Interface), audit policy (Advanced Audit Policy)
 **Plain:** Settings that make Windows record what PowerShell, a powerful built-in command tool, actually ran, so investigators can see an attacker's commands.
 **Simple:** Like recording every phone call made from the office's most powerful phone.
+
+### EPP (endpoint protection platform)
+**Meaning:** Preventive security software on laptops and servers that combines antivirus, exploit prevention, firewall and device control to stop threats before they run. It is often bundled with EDR, which focuses on detection, investigation and response after the fact.
+**Usage:** "The EPP blocked the dropper, but we still need EDR telemetry to see how it got there."
+**Related:** antivirus (AV), Endpoint Detection and Response (EDR), NGAV (next-generation antivirus), Endpoint sensor (agent)
+**Plain:** Security software on each computer that tries to stop bad programs from running at all. It is the prevention layer, while other tools investigate what slipped through.
+**Simple:** A bouncer at the door who turns away known troublemakers before they get inside the club.
+
+### Event ID 1102 (audit log cleared)
+**Meaning:** The Windows Security log event recorded when the security audit log is cleared. Because attackers clear logs to hide their tracks, it is a high-value alert, especially outside planned maintenance.
+**Usage:** "We got a 1102 on the file server at 3 a.m.; nobody on the ops team cleared that log."
+**Related:** Log clearing (event log tampering), Windows Event Logs, Anti-forensics, Event ID 4624 / 4625 (logon success / failure)
+**Plain:** A Windows record that says someone wiped the security history on a computer. Attackers often do this to hide what they did, so it is a warning sign.
+**Simple:** A shop's camera footage suddenly erased overnight; the erase itself tells you something suspicious happened.
+
+### Event ID 4688 (process creation)
+**Meaning:** The native Windows Security event logged each time a new process starts, including parent process and, if enabled by policy, the full command line. It is a core source for detecting malicious execution when Sysmon is not deployed.
+**Usage:** "Turn on command-line auditing so 4688 shows the full PowerShell arguments, not just the executable."
+**Related:** Sysmon Event ID 1 (ProcessCreate), Windows Event Logs, Process tree (process lineage), Endpoint telemetry
+**Plain:** A Windows record written every time a program starts, showing which program launched it and, if switched on, the exact instructions it was given.
+**Simple:** A guest book at the door noting who came in, who brought them, and what they said they came for.
+
+### Event ID 4769 (Kerberos service ticket request)
+**Meaning:** The domain controller event logged when a Kerberos service ticket is requested. Bursts of requests for many services, or requests using weak RC4 encryption, are classic signs of Kerberoasting.
+**Usage:** "Alert on one account pulling 4769s for fifty SPNs with RC4 in a minute; that's Kerberoasting."
+**Related:** Kerberoasting, Kerberos, Windows Event Logs, golden ticket
+**Plain:** A record made on the main login server whenever someone asks for a pass to use a network service. Unusual bursts can reveal password-cracking attempts.
+**Simple:** A front desk logging every request for a room key; one guest asking for fifty keys at once is suspicious.
+
+### Event ID 7045 (service installed)
+**Meaning:** The Windows System log event recorded when a new service is installed. Attackers create services for persistence and remote execution, so unexpected 7045 events, especially with random names or odd paths, are strong indicators.
+**Usage:** "Every PsExec run leaves a 7045 for PSEXESVC, so hunt for that on hosts nobody admins."
+**Related:** scheduled task, lateral movement via SMB, Windows Event Logs, persistence hunting
+**Plain:** A Windows record made when a new background program is set up to run automatically. Attackers often do this to keep their access, so surprise entries matter.
+**Simple:** Finding a new name added to the staff roster that no manager remembers hiring.
+
+### HIDS (host-based intrusion detection system)
+**Meaning:** Software on an individual host that watches files, logs, processes and configuration for signs of intrusion, often with file integrity monitoring and rule-based log analysis. OSSEC and Wazuh are well-known open-source examples.
+**Usage:** "The HIDS flagged a changed sshd_config on the bastion within a minute of the edit."
+**Related:** IDS (Intrusion Detection System), Endpoint Detection and Response (EDR), Log source
+**Plain:** A watchdog program installed on one computer that looks for signs of a break-in, such as changed system files or strange log entries.
+**Simple:** A burglar alarm fitted inside one house, sensing doors and drawers opened that shouldn't be.
+
+### logon type (Windows logon types)
+**Meaning:** A numeric field in Windows logon events (4624/4625) that says how a session was created, for example 2 interactive, 3 network, 4 batch, 5 service, 10 remote interactive (RDP). It separates normal access patterns from lateral movement.
+**Usage:** "Type 10 logons to the payroll server from a workstation subnet? Nobody should be RDPing there."
+**Related:** Event ID 4624 / 4625 (logon success / failure), lateral movement via RDP, Windows Event Logs, Kerberos
+**Plain:** A number in Windows login records that tells how someone signed in: at the keyboard, over the network, as a background task, or by remote desktop.
+**Simple:** A visitor log noting whether each person walked in, phoned in, or came through the delivery door.
+
+### NGAV (next-generation antivirus)
+**Meaning:** Antivirus that adds machine-learning models, behaviour monitoring and exploit prevention on top of signature matching, so it can block unknown or fileless malware. The term is mostly marketing for modern EPP engines.
+**Usage:** "NGAV caught the new loader on behaviour alone; no signature existed for it yet."
+**Related:** antivirus (AV), EPP (endpoint protection platform), Signature-based detection, machine learning (ML)
+**Plain:** Modern virus protection that looks at how a program behaves, not just a list of known viruses, so it can stop brand-new threats.
+**Simple:** A guard who stops anyone acting shifty, not only people whose faces are on the wanted posters.
+
+### osquery
+**Meaning:** An open-source agent that exposes operating system state, such as processes, users, open ports and installed software, as SQL tables. Teams query whole fleets with it for inventory, compliance checks and threat hunting.
+**Usage:** "Run an osquery against the fleet: select hosts where that browser extension ID shows up."
+**Related:** Endpoint telemetry, Threat hunting, Endpoint sensor (agent), Velociraptor
+**Plain:** A free tool that lets you ask questions about many computers at once, like searching a spreadsheet, such as which machines run a certain program.
+**Simple:** Asking every house on a street, in one message, "who has a red car?" and getting a list back.
+
+### Windows Event Forwarding (WEF)
+**Meaning:** A built-in Windows feature that pushes selected event logs from many machines to a central collector using subscriptions and Windows Remote Management, without installing a third-party agent. It is a common low-cost way to feed a SIEM.
+**Usage:** "We use WEF subscriptions to pull 4688 and 4769 into a collector, then ship that to the SIEM."
+**Related:** Windows Event Logs, Log source, Security Information and Event Management (SIEM), Ingestion
+**Plain:** A free Windows feature that sends chosen activity records from many computers to one central computer, so they can be reviewed in one place.
+**Simple:** Every branch office mailing a copy of its visitor log to head office each day.
+
+### Event ID 4720 (user account created)
+**Meaning:** The Windows Security event logged when a local or domain user account is created. Unexpected creations, especially followed by group membership changes, can indicate attacker persistence.
+**Usage:** "A 4720 for 'svc_backup2' followed by a Domain Admins add is not a normal Tuesday."
+**Related:** Windows Event Logs, persistence hunting, Event ID 4624 / 4625 (logon success / failure), Identity provider (IdP)
+**Plain:** A Windows record made when a new user account is created. A surprise new account can mean an attacker made themselves a way back in.
+**Simple:** Discovering a spare key to your office was cut, and nobody remembers ordering it.
+
+### Falco
+**Meaning:** An open-source runtime security tool for containers, Kubernetes and Linux hosts that watches system calls, usually via eBPF, and fires alerts when rules match suspicious behaviour such as a shell spawning inside a container.
+**Usage:** "Falco fired 'Terminal shell in container' on the payments pod, so someone exec'd in."
+**Related:** eBPF (Extended Berkeley Packet Filter), Container runtime telemetry, seccomp, Detection rule (analytic)
+**Plain:** A free tool that watches what programs inside containers are doing and raises an alert when something looks wrong, like someone opening a command window.
+**Simple:** A motion sensor inside a sealed shipping container that alerts you if anyone opens a box.

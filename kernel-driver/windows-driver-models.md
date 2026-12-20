@@ -403,3 +403,283 @@
 **Related:** WDF (Windows Driver Frameworks), Driver Signature, INF (Information File), Test Signing
 **Plain:** WDK (Windows Driver Kit) is the official bundle of tools and files needed to build and test hardware drivers for Windows.
 **Simple:** A model kit with the parts, glue, paint and instructions all in one box.
+
+### AddDevice routine
+**Meaning:** In the Windows Driver Model, the callback the PnP manager calls when a device the driver supports appears. It creates the functional device object (FDO) and attaches it to the device stack.
+**Usage:** "AddDevice just creates the FDO and attaches it; hardware init waits for IRP_MN_START_DEVICE."
+**Related:** WDM (Windows Driver Model), FDO, Driver Stack, EvtDriverDeviceAdd (KMDF)
+**Plain:** The step where a Windows driver gets told a new device has appeared and sets itself up to handle it.
+**Simple:** Like a new employee getting a desk and a name badge on day one, before any real work arrives.
+
+### buffered I/O vs direct I/O
+**Meaning:** Two ways Windows passes data buffers to drivers: buffered I/O copies user data into a system buffer, while direct I/O locks the user's pages and gives the driver a memory descriptor list (MDL). Direct I/O suits large transfers; buffered I/O suits small ones.
+**Usage:** "Use direct I/O for the 4 MB frame reads; copying them through a system buffer doubles the cost."
+**Related:** METHOD_BUFFERED / METHOD_IN_DIRECT / METHOD_NEITHER, MDL (memory descriptor list), IRP
+**Plain:** Two ways to hand data to a driver: make a copy for it, or let it work straight on the original after locking it in place.
+**Simple:** Photocopying a short letter is fine, but for a thick book you lend the original and tape it shut so no pages move.
+
+### catalog file (.cat)
+**Meaning:** A signed file in a Windows driver package that contains hashes of all the package's files. Windows checks the signature and hashes when installing and loading the driver.
+**Usage:** "You changed the INF after signing, so the hash no longer matches the catalog file and install fails."
+**Related:** INF file, Attestation Signing, WHQL Signature
+**Plain:** A signed list of fingerprints for every file in a driver package. Windows uses it to check nothing has been changed.
+**Simple:** Like a sealed packing slip listing every item in a box; if something was swapped, the slip won't match.
+
+### class driver
+**Meaning:** A generic driver that implements the common behaviour of a whole device class, such as HID, USB mass storage or audio, so devices that follow the class specification work without a vendor-specific driver.
+**Usage:** "The device is USB Audio Class 2 compliant, so the inbox class driver handles it and we don't ship anything."
+**Related:** Driver Stack, miniport driver (port/miniport model), Filter Driver
+**Plain:** A general-purpose driver that works for all devices of one standard type, so each device does not need its own special driver.
+**Simple:** Like a universal remote that works with any TV following the standard, without buying a special remote for each brand.
+
+### DbgPrint / KdPrint
+**Meaning:** Windows kernel routines that send formatted debug messages to the kernel debugger or a capture tool. KdPrint is a macro that compiles to DbgPrint only in debug builds.
+**Usage:** "Wrap the trace in KdPrint so it disappears from the release build."
+**Related:** kernel debugger (KD), WPP software tracing / TraceLogging, printk and dynamic debug (pr_debug, dev_dbg)
+**Plain:** Commands that let a Windows driver write messages for developers to read while debugging.
+**Simple:** Like leaving sticky notes for the repair crew that are removed before the house is sold.
+
+### device instance ID (device instance path)
+**Meaning:** A string Windows assigns to identify one specific device instance, combining the bus enumerator, hardware ID and an instance-specific part, for example a USB path with a serial number. It is stable across reboots.
+**Usage:** "Look up the device instance ID in the setup log to see which of the two identical adapters failed."
+**Related:** hardware ID, Device Manager, pnputil / devcon
+**Plain:** A unique name Windows gives to each individual device, so two identical devices can still be told apart.
+**Simple:** Like a car's registration number: two cars of the same model still have different plates.
+
+### device interface (device interface class GUID)
+**Meaning:** A Windows mechanism where a driver registers an interface identified by a GUID for its device, and applications enumerate that GUID to find and open the device instead of relying on a fixed name.
+**Usage:** "Don't hardcode the symbolic link; enumerate our device interface GUID and open whatever path comes back."
+**Related:** IoCreateDevice / IoCreateSymbolicLink, GUID, DeviceIoControl
+**Plain:** A way for a driver to announce 'I offer this kind of service' under a unique code, so programs can find the device without knowing its exact name.
+**Simple:** Like listing your shop under 'plumbers' in a directory, so customers find you by category, not by street address.
+
+### Device Manager (devmgmt.msc)
+**Meaning:** The Windows administrative tool that lists devices by type, shows their drivers, status and error codes, and lets users update, roll back, disable or uninstall drivers.
+**Usage:** "Device Manager shows code 10 on the adapter, so the start IRP failed."
+**Related:** pnputil / devcon, device instance ID (device instance path), driver package
+**Plain:** The Windows window that shows all the hardware in a computer and whether each part's driver is working.
+**Simple:** Like a building's panel showing every room's lights and alarms, with a warning light on anything broken.
+
+### DeviceIoControl
+**Meaning:** The Win32 function an application calls to send an IOCTL code with input and output buffers to a driver through an open device handle. The driver receives it as an IRP_MJ_DEVICE_CONTROL request.
+**Usage:** "The tool calls DeviceIoControl with our custom IOCTL to read the sensor registers."
+**Related:** IOCTL (Input/Output Control), IRP_MJ_CREATE / READ / WRITE / DEVICE_CONTROL, METHOD_BUFFERED / METHOD_IN_DIRECT / METHOD_NEITHER
+**Plain:** The Windows command a program uses to send a special request straight to a device's driver.
+**Simple:** Like using a service hatch to pass a specific work order directly to the mechanics in the back.
+
+### Windows Drivers principles (DCH: declarative, componentized, hardware support apps)
+**Meaning:** Microsoft's rules for modern driver packages: installation is declarative INF only, optional parts ship as separate components, and UI comes as separate apps. Driver package isolation adds that drivers keep their files and state in isolated locations.
+**Usage:** "No more co-installers; the package has to be DCH-compliant to pass submission."
+**Related:** INF file, DriverStore, driver package
+**Plain:** Modern rules for how Windows drivers are packaged: simple install instructions, optional parts kept separate, and settings apps delivered on their own.
+**Simple:** Like flat-pack furniture with a clear parts list and no hidden tools, so any home can assemble it the same way.
+
+### DriverStore (driver store)
+**Meaning:** The protected system folder where Windows keeps verified copies of staged driver packages. Devices are installed from it, so a driver must be staged there before Windows can use it.
+**Usage:** "pnputil /add-driver stages the package in the DriverStore; it installs when a matching device shows up."
+**Related:** pnputil / devcon, catalog file (.cat), Windows Drivers principles (DCH: declarative, componentized, hardware support apps)
+**Plain:** A protected storage room in Windows where approved drivers are kept, ready to install when matching hardware appears.
+**Simple:** Like a pharmacy's locked shelf: medicine is checked when stocked, then handed out when a matching prescription arrives.
+
+### EvtDriverDeviceAdd (KMDF device add callback)
+**Meaning:** The KMDF callback the framework calls when a supported device is found. The driver sets up its callbacks, creates its WDFDEVICE object and I/O queues there, replacing the WDM AddDevice routine.
+**Usage:** "Create the default queue in EvtDriverDeviceAdd and leave hardware setup to EvtDevicePrepareHardware."
+**Related:** AddDevice routine, KMDF, WDFDEVICE / WDFQUEUE / WDFREQUEST
+**Plain:** The step where a modern Windows driver is told about a new device and creates the objects it needs to serve it.
+**Simple:** Like setting up a new shop counter and a ticket queue when a branch opens, before any customers arrive.
+
+### Filter Manager (fltmgr) and minifilter altitude
+**Meaning:** The Windows component that hosts file system minifilter drivers and calls them in an order set by each one's altitude, a number assigned by Microsoft. Higher altitudes see requests first on the way down.
+**Usage:** "Our scanner sits at a higher altitude than the encryption filter, so it sees plaintext."
+**Related:** Minifilter Driver, Filter Driver, File-system minifilter (filter driver telemetry)
+**Plain:** A Windows part that manages small add-on drivers watching file activity, and decides the order they get to look, using a fixed rank number.
+**Simple:** Like floors in a building: a letter sent down stops at each floor in order, top floor first.
+
+### KMDF I/O queue (sequential, parallel, manual dispatch)
+**Meaning:** A framework object that receives I/O requests for a device and delivers them to driver callbacks. Sequential queues give one request at a time, parallel queues many at once, and manual queues hold requests until the driver fetches them.
+**Usage:** "Make the control queue sequential so we never have two register writes in flight."
+**Related:** WDFDEVICE / WDFQUEUE / WDFREQUEST, KMDF, pending IRP (STATUS_PENDING, IoMarkIrpPending)
+**Plain:** A line where requests for a device wait. The driver chooses to handle them one at a time, many at once, or pick them up when ready.
+**Simple:** Like a bakery deciding whether to serve customers one by one, open many counters, or take numbers and call them later.
+
+### IoCallDriver / IoCompleteRequest
+**Meaning:** WDM routines for moving an IRP through a device stack: IoCallDriver passes it to the next lower driver, and IoCompleteRequest marks it finished and returns it up the stack with a status.
+**Usage:** "After IoCompleteRequest the IRP belongs to someone else, so never touch it again."
+**Related:** IRP, Driver Stack, pending IRP (STATUS_PENDING, IoMarkIrpPending)
+**Plain:** Two commands in a Windows driver: one passes a request down to the next driver, the other says the request is finished.
+**Simple:** Like handing a form to the next desk, or stamping it 'done' and sending it back to the person who asked.
+
+### IoCreateDevice / IoCreateSymbolicLink
+**Meaning:** WDM routines that create a device object for a driver and give it a user-visible name, such as a link under \DosDevices, so applications can open it with CreateFile.
+**Usage:** "The control device gets created in DriverEntry with IoCreateDevice plus a symbolic link for the CLI tool."
+**Related:** device interface (device interface class GUID), DeviceIoControl, Object Manager (kernel objects)
+**Plain:** Commands that create a device inside Windows and give it a name that ordinary programs can use to reach it.
+**Simple:** Like opening a new office and putting a nameplate on the door so visitors can find it.
+
+### I/O Kit (IOKit)
+**Meaning:** Apple's object-oriented C++ framework for device drivers in the macOS and iOS kernel, built around a registry of driver objects that match and attach to device nubs. User-space apps access it through the IOKit framework.
+**Usage:** "Check the I/O Registry to see whether our driver actually matched the USB device."
+**Related:** macOS kext and DriverKit, device driver, Driver Stack
+**Plain:** Apple's system for writing drivers on Mac and iPhone, which matches each device to the right driver and lets apps talk to it.
+**Simple:** Like a matchmaking service that pairs each new piece of hardware with the right helper program.
+
+### IRP cancellation (cancel routine, cancel-safe queue)
+**Meaning:** The mechanism for cancelling a pending IRP when its thread exits or the request is aborted. Drivers holding IRPs set a cancel routine or use cancel-safe queues to avoid races between completion and cancellation.
+**Usage:** "Use a cancel-safe queue; our hand-rolled cancel routine races with completion and double-frees the IRP."
+**Related:** pending IRP (STATUS_PENDING, IoMarkIrpPending), IoCallDriver / IoCompleteRequest, race condition
+**Plain:** How a Windows driver handles a request that was given up on while still waiting, without mixing it up with finishing it normally.
+**Simple:** Like a restaurant cancelling an order: the kitchen must not serve the dish to the table after it's been called off.
+
+### IRP major function codes (IRP_MJ_CREATE, IRP_MJ_READ, IRP_MJ_WRITE, IRP_MJ_DEVICE_CONTROL)
+**Meaning:** The most common major request types in an IRP: open a handle, read data, write data and device-specific control (IOCTL). A WDM driver sets a dispatch routine for each code it supports in its MajorFunction table.
+**Usage:** "We never handled IRP_MJ_CLEANUP, so pending reads hang after the app closes the handle."
+**Related:** IRP, IRP_MJ_POWER, DeviceIoControl
+**Plain:** Labels on requests sent to a Windows driver saying what is wanted: open, read, write, or a special command.
+**Simple:** Like envelope stamps saying 'new account', 'withdrawal', 'deposit' or 'special request', sorted to the right clerk.
+
+### KMDF object hierarchy and context space
+**Meaning:** In KMDF every framework object has a parent, and deleting a parent deletes its children, which manages lifetimes. Each object can also carry a typed context area where the driver stores its own per-object data.
+**Usage:** "Put the ring buffer pointer in the device context so it's freed when the WDFDEVICE goes away."
+**Related:** WDFDEVICE / WDFQUEUE / WDFREQUEST, KMDF, object lifetime
+**Plain:** In modern Windows drivers, objects are arranged like a family tree so removing one removes everything under it. Each object also has a pocket for the driver's own notes.
+**Simple:** Like closing a folder that also closes its subfolders, where each folder has a sticky note for your own reminders.
+
+### macOS kext and DriverKit (kernel extensions, system extensions)
+**Meaning:** A kext is a bundle of code loaded into the macOS kernel; DriverKit is Apple's replacement that runs drivers as user-space system extensions with a restricted API. Apple deprecates kexts where DriverKit offers an alternative.
+**Usage:** "Port the kext to DriverKit; newer macOS versions warn users about legacy extensions."
+**Related:** I/O Kit (IOKit), UMDF (User-Mode Driver Framework), kernel module
+**Plain:** Two ways to write drivers on a Mac: the old way puts code inside the system core, the new way runs it outside, so a crash hurts less.
+**Simple:** Like moving a noisy workshop from inside the house to a garden shed: if something breaks, the house is fine.
+
+### IOCTL transfer types (METHOD_BUFFERED, METHOD_IN_DIRECT, METHOD_OUT_DIRECT, METHOD_NEITHER)
+**Meaning:** The buffer method encoded in a Windows IOCTL code, telling the I/O manager whether to copy data through a system buffer, lock user pages with an MDL, or pass raw user pointers. METHOD_NEITHER requires the driver to probe and capture buffers itself.
+**Usage:** "Switch that IOCTL off METHOD_NEITHER; we're dereferencing user pointers without probing them."
+**Related:** buffered I/O vs direct I/O, DeviceIoControl, ProbeForRead / ProbeForWrite
+**Plain:** Settings in each special driver command that say how the data is handed over: copied, locked in place, or passed raw and checked by the driver.
+**Simple:** Like choosing to mail a copy, lend a sealed original, or just give an address and let the courier check it.
+
+### ntoskrnl.exe (NT kernel and executive)
+**Meaning:** The Windows kernel image that contains the kernel and the executive subsystems such as the memory, I/O, object and process managers. Drivers link against its exported routines.
+**Usage:** "The crash stack ends in ntoskrnl, but the real culprit is our driver one frame up."
+**Related:** Object Manager (kernel objects), kernel, bugcheck (BSOD)
+**Plain:** The core file of Windows that runs memory, devices, programs and security. Drivers rely on the services it provides.
+**Simple:** Like the engine block of a car: almost every other part bolts on to it and depends on it.
+
+### Object Manager (kernel objects)
+**Meaning:** The Windows executive component that manages named and reference-counted kernel objects such as files, processes, events and devices, and the namespace they live in. Handles in user mode refer to these objects.
+**Usage:** "Look in the Object Manager namespace with WinObj to see if our device name was created."
+**Related:** ObReferenceObject / ObDereferenceObject, handle, ntoskrnl.exe (NT kernel and executive)
+**Plain:** The part of Windows that keeps track of its internal items like open files and running programs, names them, and knows how many users each has.
+**Simple:** Like a library catalogue that tracks every book, where it sits and how many people have it checked out.
+
+### ObReferenceObject / ObDereferenceObject
+**Meaning:** Windows kernel routines that increment and decrement the reference count of a kernel object, keeping it alive while a driver uses it. A missing dereference leaks the object; an extra one can free it while still in use.
+**Usage:** "Every ObReferenceObjectByHandle needs a matching ObDereferenceObject, or the process object leaks."
+**Related:** reference counting, Object Manager (kernel objects), use-after-free
+**Plain:** Commands that tell Windows 'I'm using this item' and 'I'm done with it', so it is only removed when nobody needs it.
+**Simple:** Like signing a library book in and out: the book is only shelved away when no one still has it.
+
+### PAGED_CODE and #pragma alloc_text
+**Meaning:** Driver conventions for pageable code: alloc_text places functions in a pageable section, and the PAGED_CODE macro asserts in debug builds that the function runs at an IRQL low enough for paging.
+**Usage:** "The DPC called a PAGED_CODE function, which is why the checked build asserted."
+**Related:** IRQL (Interrupt Request Level), paged pool vs nonpaged pool, Driver Verifier
+**Plain:** Markers in driver code saying 'this part may be swapped out of memory' plus a check that it is only run when that is safe.
+**Simple:** Like storing rarely used tools in the shed, with a reminder never to need them while you're up on the roof.
+
+### pending IRP (STATUS_PENDING, IoMarkIrpPending)
+**Meaning:** An I/O request a driver accepts but completes later: it calls IoMarkIrpPending, returns STATUS_PENDING, and calls IoCompleteRequest when the work finishes. This allows asynchronous I/O without blocking the caller.
+**Usage:** "If you return STATUS_PENDING, you must have called IoMarkIrpPending first, or the I/O manager gets confused."
+**Related:** IoCallDriver / IoCompleteRequest, IRP cancellation (cancel routine, cancel-safe queue), asynchronous I/O
+**Plain:** A request a driver accepts now but finishes later, telling the caller 'in progress' instead of making it wait.
+**Simple:** Like a dry cleaner giving you a ticket: your shirt isn't ready yet, but you don't have to stand at the counter.
+
+### pnputil / devcon
+**Meaning:** Command-line tools for managing Windows drivers and devices: pnputil, built into Windows, adds, deletes and lists driver packages and devices; devcon is an older WDK sample tool for similar device operations.
+**Usage:** "Script the install with pnputil /add-driver /install so the lab machines stay identical."
+**Related:** DriverStore, Device Manager (devmgmt.msc), INF file
+**Plain:** Text commands for installing, removing and listing drivers and devices on Windows, handy for automation.
+**Simple:** Like using a written checklist for a technician instead of clicking through every room by hand.
+
+### port / miniport driver model (Storport, NDIS miniport)
+**Meaning:** A Windows driver design where a Microsoft-supplied port driver implements the shared logic for a device class and a vendor miniport driver handles only the hardware-specific parts through a defined interface.
+**Usage:** "We only write the Storport miniport; queueing and power are handled by the port driver."
+**Related:** class driver, NDIS (Network Driver Interface Specification), Driver Stack
+**Plain:** A way to build drivers where Microsoft supplies the common part and each hardware maker only adds the bit specific to their device.
+**Simple:** Like a franchise: headquarters supplies the kitchen system and menu, each shop just adds its local staff.
+
+### ProbeForRead / ProbeForWrite
+**Meaning:** Windows kernel routines that check a user-mode buffer lies in user address space and is properly aligned, raising an exception if not. They must be called inside a try/except block before touching user pointers.
+**Usage:** "Wrap the copy in __try and call ProbeForRead first, or a bad pointer from user mode crashes the box."
+**Related:** IOCTL transfer types (METHOD_BUFFERED, METHOD_IN_DIRECT, METHOD_OUT_DIRECT, METHOD_NEITHER), input validation, Zw vs Nt routines
+**Plain:** Checks a Windows driver runs to make sure an address given by a normal program really belongs to that program before using it.
+**Simple:** Like a bank teller checking an account number belongs to the customer before handing out money.
+
+### PsCreateSystemThread (kernel system thread)
+**Meaning:** A Windows kernel routine that creates a thread running in kernel mode, typically in the system process, for background work in a driver. The driver must make it exit and wait for it before unloading.
+**Usage:** "The worker from PsCreateSystemThread is still running at unload, which is why we bugcheck."
+**Related:** kernel thread, work item, Driver Unload
+**Plain:** A command that starts a background worker inside the Windows core for a driver. The driver must stop it before it is removed.
+**Simple:** Like hiring a night watchman for a building: you must send them home before locking up for good.
+
+### SAL annotations (source-code annotation language)
+**Meaning:** Microsoft macros such as _In_, _Out_ and _IRQL_requires_ added to function declarations to describe buffer sizes, nullability and driver rules, so static analysis tools can find bugs at compile time.
+**Usage:** "Add _IRQL_requires_max_(PASSIVE_LEVEL) so Code Analysis flags anyone calling it from a DPC."
+**Related:** static analysis, Static Driver Verifier (SDV) / CodeQL for drivers, IRQL (Interrupt Request Level)
+**Plain:** Labels added to code that describe how each function should be used, so checking tools can spot mistakes before the program runs.
+**Simple:** Like labels on a cable saying 'input' and 'max 5 volts', so mistakes are caught before plugging in.
+
+### SSDT (System Service Descriptor Table)
+**Meaning:** The Windows kernel table that maps system call numbers to the kernel routines that handle them. On 64-bit Windows, Kernel Patch Protection detects changes to it and crashes the system.
+**Usage:** "Old rootkits hooked the SSDT; PatchGuard bugchecks if anyone tries that now."
+**Related:** SSDT hook, system call, Kernel Patch Protection (PatchGuard)
+**Plain:** A list inside Windows that says which internal routine handles each request a program makes to the system core.
+**Simple:** Like a phone switchboard list: extension 42 always rings the payroll office.
+
+### Static Driver Verifier (SDV) and CodeQL for drivers
+**Meaning:** Static analysis tools for Windows drivers: SDV checks driver code against rules about correct use of kernel interfaces, and CodeQL runs Microsoft's driver query suites, which are required for WHCP certification.
+**Usage:** "CodeQL flagged a missing ProbeForRead, so the submission would have been rejected anyway."
+**Related:** SAL annotations (source-code annotation language), Driver Verifier, static analysis
+**Plain:** Tools that read a driver's code without running it and point out rule breaks and likely bugs, required before Microsoft certifies it.
+**Simple:** Like a building inspector checking blueprints for safety issues before construction starts.
+
+### upper and lower filter drivers (filter position)
+**Meaning:** Filter drivers placed in a device stack either above the function driver, seeing requests before it, or below it, between the function driver and the bus driver. Their position decides which requests and data they can observe or change.
+**Usage:** "Make it an upper filter on the keyboard class so we see the key data after the function driver parses it."
+**Related:** Filter Driver, Driver Stack, class driver
+**Plain:** Extra drivers placed either before or after a device's main driver, so they can watch or adjust requests at that point.
+**Simple:** Like a proofreader who reads a letter either before or after the main editor, seeing a different version.
+
+### VBS (virtualization-based security)
+**Meaning:** A Windows feature that uses the hypervisor to create an isolated memory region and trust level, protecting security functions such as code integrity checks and credential secrets from a compromised normal kernel.
+**Usage:** "With VBS and HVCI on, the driver can't allocate executable nonpaged pool any more."
+**Related:** Secure Kernel (VTL1, Virtual Trust Level 1), HVCI (hypervisor-protected code integrity), hypervisor
+**Plain:** A Windows protection that uses the computer's virtualization features to wall off sensitive parts, so even a hacked core can't touch them.
+**Simple:** Like keeping the safe in a separate locked annex, so a burglar inside the house still can't reach it.
+
+### HID minidriver (virtual HID device)
+**Meaning:** A driver that connects a device's own transport to the Windows HID class driver, or creates a software-only HID device, so it appears to the system as a keyboard, mouse, game controller or other human interface device.
+**Usage:** "Expose the touch panel through a HID minidriver and the OS gestures just work."
+**Related:** class driver, HID (human interface device), VHF (Virtual HID Framework)
+**Plain:** A small driver that makes a device, real or virtual, look like a standard keyboard, mouse or controller to Windows.
+**Simple:** Like an adapter that lets any oddly shaped plug fit a standard wall socket.
+
+### WDFDEVICE / WDFQUEUE / WDFREQUEST
+**Meaning:** The core KMDF object handles: WDFDEVICE represents a device, WDFQUEUE an I/O queue that delivers requests, and WDFREQUEST a single I/O request wrapping an IRP.
+**Usage:** "Complete the WDFREQUEST with WdfRequestComplete, never by touching the underlying IRP."
+**Related:** KMDF, KMDF I/O queue (sequential, parallel, manual dispatch), KMDF object hierarchy and context space
+**Plain:** The main building blocks of a modern Windows driver: one for the device, one for the waiting line of requests, and one for each request.
+**Simple:** Like a shop, its checkout line, and each customer's shopping basket.
+
+### WPP software tracing / TraceLogging
+**Meaning:** Windows tracing frameworks built on ETW: WPP adds preprocessor-generated, low-overhead trace calls whose format strings live outside the binary, and TraceLogging emits self-describing events that need no separate manifest.
+**Usage:** "Enable the WPP provider with tracelog and decode it with the PDB to see what happened before the hang."
+**Related:** ETW (Event Tracing for Windows), DbgPrint / KdPrint, logging
+**Plain:** Built-in ways for Windows drivers to record detailed, fast diary entries about what they are doing, readable later by developers.
+**Simple:** Like a flight recorder that logs every step with almost no extra effort, ready to replay after a problem.
+
+### Zw vs Nt routines
+**Meaning:** Two variants of Windows system service routines: Nt calls trust the previous mode and validate parameters as coming from user mode, while Zw calls set the previous mode to kernel. Drivers normally call Zw versions.
+**Usage:** "Call ZwOpenFile here; NtOpenFile would check our kernel buffer as if it came from user mode."
+**Related:** system call, SSDT (System Service Descriptor Table), ProbeForRead / ProbeForWrite
+**Plain:** Two names for the same Windows system services. One version trusts the caller is the system itself, the other double-checks as if a normal program called.
+**Simple:** Like a staff door and a public entrance to the same office: staff skip the security check, visitors don't.

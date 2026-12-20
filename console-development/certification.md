@@ -496,3 +496,31 @@
 **Related:** Proton (Steam Play), Steam Input, certification (platform certification, compliance testing), docked vs handheld mode (hybrid console modes)
 **Plain:** A rating Valve gives games on its Steam Deck handheld, showing how well each game works there, from fully checked to not supported.
 **Simple:** Like a 'works with this charger' sticker on a box: it tells buyers the game runs well on their handheld.
+
+### save indicator (saving icon)
+**Meaning:** An on-screen icon shown while the game writes save data, telling players not to power off or remove storage. Platform requirements often specify its presence and minimum display time.
+**Usage:** "Keep the save indicator up for at least a second, even if the write finishes faster."
+**Related:** autosave requirements, save data requirements, atomic save (safe save write), certification
+**Plain:** A small icon a game shows while it is saving progress, warning players not to switch off the console.
+**Simple:** The little spinning disc in the corner that means 'don't turn me off right now'.
+
+### insufficient storage handling (storage space checks)
+**Meaning:** Checking free space before creating saves or downloading content, and when space is short, telling the player how much is needed and offering a way out instead of failing silently or corrupting data. It is a common certification requirement.
+**Usage:** "Query free space before the first save and show the platform's insufficient storage dialog with the exact amount."
+**Related:** save data requirements, system dialogs (platform error UI), cloud storage quota (save storage limit), certification
+**Plain:** Making sure there is enough room on the console before saving or downloading, and clearly telling the player how much space to free if there isn't.
+**Simple:** Checking a suitcase has room before packing the gifts, and saying 'clear two shirts' rather than just zipping it and breaking it.
+
+### user-initiated sign-out handling
+**Meaning:** Correctly reacting when the active user signs out of their profile mid-game, for example by stopping saves for that user, returning to the title screen and prompting for a new user, without crashing or writing to the wrong profile.
+**Usage:** "Cert flagged our sign-out handling: we kept autosaving after the primary user signed out."
+**Related:** primary user (active user), sign-in (authentication, platform sign-in), user-controller pairing (controller-to-user association), certification
+**Plain:** Making sure a game copes safely when the player logs out of their console account while playing, without crashing or saving to the wrong account.
+**Simple:** Someone leaves a shared table mid-game; you stop writing scores in their name and ask who's playing now.
+
+### platform concept approval (pitch approval)
+**Meaning:** A review step some platform holders require before or during development, where a game's concept, content and release plan is submitted for approval, separate from the technical certification of the final build.
+**Usage:** "Concept approval came back, so we can request dev kits and a product ID."
+**Related:** certification, platform holder, age rating, SKU (stock keeping unit, platform build variant)
+**Plain:** Getting a console maker to say yes to a game idea and its plans before or while it is made, separate from the final quality check.
+**Simple:** Like showing your landlord a renovation plan before you start, long before the final inspection.

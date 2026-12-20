@@ -435,3 +435,290 @@
 **Related:** ARP, IP address, anycast, multicast streaming
 **Plain:** Three ways of sending: to one device, to every device nearby, or only to the devices that asked to receive it.
 **Simple:** A phone call, a loudspeaker announcement, and a group chat only members receive.
+
+### administrative distance
+**Meaning:** A router's ranking of how trustworthy each source of routes is, used when two sources offer the same prefix: lower wins, for example connected 0, static 1, eBGP 20, OSPF 110, RIP 120. Metrics only compare routes within one protocol.
+**Usage:** "The static route wins over OSPF because of its lower administrative distance."
+**Related:** routing metric, routing table, OSPF (Open Shortest Path First), static route
+**Plain:** A trust score routers use when different sources suggest a path to the same place. The source with the lowest score is believed.
+**Simple:** When a friend and a paper map disagree, you trust the satnav first, the map second, the friend last.
+
+### AS path (BGP AS_PATH)
+**Meaning:** The BGP attribute listing the autonomous systems a route has passed through. It prevents loops, since a router rejects routes containing its own AS number, and shorter paths are generally preferred; operators prepend their AS to make a path look longer.
+**Usage:** "We prepended our AS three times on the backup link so inbound traffic prefers the primary."
+**Related:** BGP (Border Gateway Protocol), autonomous system (AS), BGP community, eBGP vs iBGP
+**Plain:** The list of networks a route announcement has travelled through on the internet. Routers use it to avoid loops and usually prefer shorter lists.
+**Simple:** A parcel's tracking history lists each depot it passed; you'd pick the route with fewer depots.
+
+### BGP community
+**Meaning:** A tag attached to BGP routes that signals policy to other routers, such as do-not-export, blackhole this prefix or set local preference. Standard communities are two 16-bit values; large communities fit 32-bit AS numbers.
+**Usage:** "Tag the prefix with the provider's blackhole community to drop the DDoS upstream."
+**Related:** BGP (Border Gateway Protocol), AS path (BGP AS_PATH), route map, blackholing
+**Plain:** A label attached to internet route announcements that tells other networks how to treat them, for example "don't pass this on".
+**Simple:** A sticker on a parcel saying "do not forward" or "deliver by hand" that every depot respects.
+
+### BGP hijack / route leak
+**Meaning:** Two BGP failures: a hijack is announcing address space you do not own, by mistake or malice, so traffic goes to you; a route leak is passing on routes in violation of policy, for example re-announcing one provider's routes to another, pulling traffic through the wrong network.
+**Usage:** "The outage was a route leak: a small ISP re-announced a full table to its upstream."
+**Related:** RPKI / ROV (route origin validation), BGP (Border Gateway Protocol), AS path (BGP AS_PATH), BGP Hijacking DDoS
+**Plain:** Mistakes or attacks where an internet network claims addresses it doesn't own, or passes on routes it shouldn't, so traffic gets lost or sent through the wrong place.
+**Simple:** A shop wrongly lists your address as its own, so the post office sends your mail there.
+
+### broadcast domain / collision domain
+**Meaning:** A broadcast domain is the set of hosts that receive each other's layer 2 broadcasts, bounded by routers or VLANs; a collision domain is a shared medium where simultaneous transmissions collide, which full-duplex switch ports eliminated.
+**Usage:** "Splitting the flat network into VLANs shrinks each broadcast domain and cuts the ARP noise."
+**Related:** VLAN, unicast / broadcast / multicast, switch, ARP
+**Plain:** A broadcast domain is the group of devices that all hear a message shouted to everyone; a collision domain is a group sharing one line where talking at once garbles both.
+**Simple:** Everyone in one room hears an announcement; on an old party line, two callers speaking together drown each other out.
+
+### CGNAT (carrier-grade NAT)
+**Meaning:** Large-scale NAT run by an ISP so many customers share a pool of public IPv4 addresses, often using the 100.64.0.0/10 range internally. It breaks inbound connections and port forwarding, and complicates abuse tracking.
+**Usage:** "Port forwarding can't work here; the customer is behind CGNAT with a 100.64 address."
+**Related:** NAT (Network Address Translation), IPv4 exhaustion, NAT traversal, dual stack
+**Plain:** When an internet provider makes many homes share the same public internet address, because addresses have run out. It stops others from connecting in to your devices.
+**Simple:** A whole apartment block sharing one street address, so a courier can't find your flat without help.
+
+### data plane vs control plane (networking)
+**Meaning:** The split inside network devices between the data (forwarding) plane, which moves each packet at line rate using tables, and the control plane, which runs routing protocols and builds those tables. Software-defined networking moves the control plane to central controllers.
+**Usage:** "The control plane is still converging, but the data plane keeps forwarding on the old FIB."
+**Related:** SDN (software-defined networking), routing table, CoPP (Control Plane Policing), FIB
+**Plain:** Network gear has two jobs: quickly passing traffic along using a lookup table, and separately working out what that table should say.
+**Simple:** Delivery drivers follow their route sheets all day, while the planning office decides tomorrow's routes.
+
+### data center network fabric
+**Meaning:** The switching network that interconnects servers in a data centre, usually a spine-leaf design with many equal-cost paths, high east-west bandwidth and an EVPN-VXLAN or routed underlay, managed as one system.
+**Usage:** "The fabric has 3:1 oversubscription at the leaves, so rack-to-rack jobs saturate."
+**Related:** spine-leaf topology (Clos), ECMP (equal-cost multi-path), VXLAN, fat-tree topology
+**Plain:** The web of switches and cables inside a data centre that links every server to every other one, built so traffic has many fast routes.
+**Simple:** A city with a dense grid of roads so you can get from any house to any other by many short routes.
+
+### DHCPv6
+**Meaning:** The IPv6 version of DHCP, which hands out addresses (stateful) or just options like DNS servers (stateless) to hosts, and supports prefix delegation to routers. Hosts learn whether to use it from flags in router advertisements.
+**Usage:** "The ISP uses DHCPv6 prefix delegation to give the router a /56."
+**Related:** SLAAC, DHCP, NDP (Neighbor Discovery Protocol), IPv6
+**Plain:** The service that automatically hands out network settings, and sometimes addresses, to devices using the newer internet address format (IPv6).
+**Simple:** A hotel reception desk that gives each new guest a room number and the Wi-Fi password.
+
+### DSCP marking
+**Meaning:** Setting the six-bit Differentiated Services Code Point in the IP header to label a packet's traffic class, such as EF for voice, so routers apply matching queueing and priority. Marks are often reset at trust boundaries like the internet edge.
+**Usage:** "Mark voice as EF, but the provider bleaches DSCP at the edge, so it only helps inside the WAN."
+**Related:** QoS (Quality of Service), IP header fields, traffic shaping vs policing, jitter
+**Plain:** A label stamped on network traffic saying how urgent it is, so routers can let important things like voice calls go first.
+**Simple:** A "priority" sticker on a parcel so sorting staff handle it before regular post.
+
+### dual stack
+**Meaning:** Running IPv4 and IPv6 side by side on the same hosts, networks and services, so clients can use either. The usual IPv6 transition approach; clients prefer IPv6 with Happy Eyeballs falling back quickly to IPv4.
+**Usage:** "The load balancer is dual stack, so publish both an A and an AAAA record."
+**Related:** IPv6, NAT64 / DNS64, Happy Eyeballs, AAAA Record
+**Plain:** Running the old and new internet address systems at the same time on the same equipment, so everyone can connect whichever one they have.
+**Simple:** A shop accepting both cash and card while customers switch over to paying by phone.
+
+### eBGP vs iBGP
+**Meaning:** BGP sessions between different autonomous systems (eBGP) versus within one autonomous system (iBGP). They follow different rules: eBGP changes the next hop and AS path, iBGP does not re-advertise routes learned from iBGP peers, so it needs a full mesh or route reflectors.
+**Usage:** "Add the new edge router as a route reflector client instead of extending the iBGP full mesh."
+**Related:** BGP (Border Gateway Protocol), autonomous system (AS), AS path (BGP AS_PATH), IGP vs EGP
+**Plain:** Two flavours of the internet's main routing protocol: one connects separate organisations' networks, the other shares those routes inside a single organisation.
+**Simple:** Ambassadors talk between countries, while ministries inside each country pass the news along to each other.
+
+### ECMP (equal-cost multi-path)
+**Meaning:** Routing that installs several next hops with the same best cost for one destination and spreads traffic across them, usually by hashing flow fields so each flow stays on one path and packets do not reorder.
+**Usage:** "One elephant flow can still max out a single link because ECMP hashes per flow, not per packet."
+**Related:** load balancing, spine-leaf topology (Clos), routing metric, link aggregation (LACP, port channel, bonding)
+**Plain:** When several equally good routes exist, the router uses all of them, sending different conversations down different routes to share the load.
+**Simple:** Supermarket staff send each shopper to one of several equally short checkout lines.
+
+### EIGRP (Enhanced Interior Gateway Routing Protocol)
+**Meaning:** A Cisco-developed interior routing protocol, an advanced distance-vector design using the DUAL algorithm to keep loop-free backup routes (feasible successors) for fast convergence. Published as an informational RFC but mostly found in Cisco networks.
+**Usage:** "EIGRP has a feasible successor, so failover to the backup link was sub-second."
+**Related:** OSPF (Open Shortest Path First), link-state vs distance-vector routing, IGP vs EGP, routing metric
+**Plain:** A routing method, mainly on Cisco equipment, that lets routers in one organisation share paths and keep a ready backup route for fast switch-over.
+**Simple:** A courier who always knows a second safe road, so a closed bridge barely slows them down.
+
+### EVPN (Ethernet VPN)
+**Meaning:** A BGP-based control plane that advertises MAC and IP addresses for layer 2 and layer 3 VPN overlays, most often over VXLAN in data centres. It replaces flood-and-learn with learned routes and supports multihoming.
+**Usage:** "With EVPN the leaves learn MACs over BGP, so we stopped flooding unknown unicast across the fabric."
+**Related:** VXLAN, BGP (Border Gateway Protocol), overlay vs underlay network, data center network fabric
+**Plain:** A way for data centre switches to share, using the internet's routing protocol, which devices live where, so separate sites act like one local network.
+**Simple:** A shared building directory telling every receptionist which floor each employee sits on, so nobody shouts down corridors.
+
+### FHRP (first-hop redundancy protocol: VRRP, HSRP)
+**Meaning:** Protocols that let two or more routers share a virtual IP and MAC address as hosts' default gateway, so a standby takes over if the active one fails. VRRP is the open standard, HSRP and GLBP are Cisco's.
+**Usage:** "Hosts point at the VRRP virtual IP, so losing one core router barely dropped a ping."
+**Related:** default gateway, high availability, failover, virtual IP (VIP)
+**Plain:** A setup where two routers share one gateway address that computers use to reach the outside, and the spare takes over instantly if the main one fails.
+**Simple:** A shop's phone number rings at two desks; if one assistant is away, the other answers.
+
+### hop count
+**Meaning:** The number of routers a packet passes through between source and destination, visible in traceroute output and used as the metric in RIP. It says little about latency, since one hop may cross an ocean.
+**Usage:** "It's only six hops, but one of them is a transatlantic link."
+**Related:** traceroute, TTL / hop limit (IP), RIP (Routing Information Protocol), routing metric
+**Plain:** How many routers, or stops, a piece of data passes through on its way to its destination.
+**Simple:** Counting how many train changes a journey needs, which says nothing about how long each ride is.
+
+### IGP vs EGP
+**Meaning:** Interior gateway protocols such as OSPF, IS-IS and EIGRP route within one organisation's network (autonomous system); exterior gateway protocols, today only BGP, route between autonomous systems.
+**Usage:** "OSPF is our IGP for internal prefixes; BGP carries the internet routes."
+**Related:** OSPF (Open Shortest Path First), BGP (Border Gateway Protocol), eBGP vs iBGP, autonomous system (AS)
+**Plain:** Routing methods split into two kinds: ones used inside a single organisation's network, and the one used between different organisations across the internet.
+**Simple:** Local streets are planned by the city, while motorways linking cities follow national rules.
+
+### inter-VLAN routing (router on a stick, SVI)
+**Meaning:** Routing traffic between VLANs, either with one router interface trunked to the switch carrying subinterfaces per VLAN (router on a stick) or with switch virtual interfaces on a layer 3 switch.
+**Usage:** "The VLANs can't talk because nobody set up inter-VLAN routing on the core switch."
+**Related:** VLAN, layer 3 switch, trunk port, default gateway
+**Plain:** Letting separate sections of a network, which are kept apart for tidiness and safety, exchange traffic through a router.
+**Simple:** Separate departments on separate floors can still send each other mail through the central mailroom.
+
+### IP fragmentation
+**Meaning:** Splitting an IP packet larger than the next link's MTU into fragments that are reassembled at the destination. IPv6 routers never fragment, and oversized IPv4 packets with the Don't Fragment bit set are dropped with an ICMP error, which Path MTU Discovery relies on.
+**Usage:** "The VPN breaks large responses because ICMP is blocked and the DF bit is set, so PMTUD fails."
+**Related:** MTU, Path MTU discovery, IP header fields, MSS clamping
+**Plain:** Breaking a piece of internet data into smaller parts when it is too big for one stretch of network, then putting it back together at the destination.
+**Simple:** A sofa too wide for the door gets taken apart, carried through in pieces, and rebuilt inside.
+
+### IGMP / PIM (multicast routing)
+**Meaning:** The protocols behind IP multicast: hosts use IGMP (MLD on IPv6) to join and leave multicast groups on their local network, and routers use PIM to build distribution trees so streams reach only networks with interested receivers.
+**Usage:** "The IPTV stream stops at the core because PIM isn't enabled on that interface."
+**Related:** unicast / broadcast / multicast, multicast streaming (IP multicast), Multicast Filtering, IGMP snooping
+**Plain:** The rules that let devices sign up for a group stream, like live TV, and let routers deliver that stream only to the parts of the network where someone signed up.
+**Simple:** A newsletter sent only to streets where somebody subscribed, with each street getting one copy to share.
+
+### IPv6 link-local address (fe80::)
+**Meaning:** An IPv6 address in fe80::/10 that every IPv6 interface configures automatically and that is only valid on its own link. Neighbour discovery and routing protocols use it, and since it is ambiguous across interfaces you add a zone index like %eth0.
+**Usage:** "ping fe80::1%eth0, the zone index tells the kernel which link you mean."
+**Related:** NDP (Neighbor Discovery Protocol), SLAAC, IPv6, APIPA
+**Plain:** An address a device gives itself automatically, usable only to talk to other devices on the same local network segment, never across the wider internet.
+**Simple:** A nickname only used within your household; it means nothing to anyone outside the house.
+
+### layer 3 switch (multilayer switch)
+**Meaning:** A switch that also routes between VLANs and subnets in hardware, at wire speed, usually via switch virtual interfaces. Common at the core and distribution layers of campus networks.
+**Usage:** "Move the gateway to the layer 3 switch so inter-VLAN traffic doesn't hairpin through the firewall."
+**Related:** inter-VLAN routing (router on a stick, SVI), router, switch, VLAN
+**Plain:** A network switch that can also do a router's job of passing traffic between separate network sections, very quickly.
+**Simple:** A post office counter that both sorts local mail and forwards letters to other towns.
+
+### link aggregation (LACP, port channel, bonding)
+**Meaning:** Combining several physical links into one logical link for more bandwidth and redundancy, negotiated with LACP (IEEE 802.3ad, now 802.1AX). Each flow is hashed onto one member link, so a single flow never exceeds one link's speed.
+**Usage:** "Bond both 25G ports with LACP so a single cable failure doesn't take the host down."
+**Related:** ECMP (equal-cost multi-path), network interface card (NIC), high availability, switch
+**Plain:** Joining several network cables between two devices so they act as one bigger, sturdier connection. If one cable fails, traffic keeps flowing over the others.
+**Simple:** Opening extra lanes on a bridge: more cars cross, and one closed lane doesn't stop traffic.
+
+### link-state vs distance-vector routing
+**Meaning:** The two classic families of interior routing protocols: in link-state protocols such as OSPF and IS-IS every router floods its links and computes shortest paths over the whole map; in distance-vector protocols such as RIP routers share only their distances to destinations with neighbours.
+**Usage:** "Link-state converges faster because each router sees the full topology, not just neighbours' claims."
+**Related:** OSPF (Open Shortest Path First), RIP (Routing Information Protocol), Dijkstra's algorithm, EIGRP (Enhanced Interior Gateway Routing Protocol)
+**Plain:** Two ways routers learn paths: either each one builds a full map of the network, or each just hears from neighbours how far away places are.
+**Simple:** One traveller studies the full city map; another just asks nearby people "how far to the station from here?"
+
+### NAT64 / DNS64
+**Meaning:** An IPv6 transition pair: DNS64 synthesises AAAA records for IPv4-only names by embedding the IPv4 address in a prefix such as 64:ff9b::/96, and NAT64 translates the resulting IPv6 packets to IPv4. Lets IPv6-only networks reach IPv4 servers.
+**Usage:** "The app broke on the IPv6-only network because it hardcoded an IPv4 literal that DNS64 can't help with."
+**Related:** dual stack, AAAA Record, NAT (Network Address Translation), IPv6
+**Plain:** Tools that let devices that only speak the new internet address format reach websites that only have old-format addresses, by translating between the two.
+**Simple:** An interpreter who rewrites your address book into a format your new phone understands and translates calls both ways.
+
+### NDP (Neighbor Discovery Protocol)
+**Meaning:** The ICMPv6-based protocol IPv6 hosts use to find neighbours' link-layer addresses, discover routers and prefixes through router advertisements, detect duplicate addresses and check reachability. It replaces ARP and parts of DHCP from IPv4.
+**Usage:** "Router advertisements via NDP carry the prefix, so hosts configure themselves with SLAAC."
+**Related:** ARP, SLAAC, IPv6 link-local address (fe80::), DHCPv6
+**Plain:** The way devices on a modern (IPv6) network find each other's hardware addresses and learn which router to use, replacing an older lookup method.
+**Simple:** New neighbours knock on doors to learn who lives where and where the bus stop is.
+
+### network address / broadcast address
+**Meaning:** The first and last addresses of an IPv4 subnet: the network address, with all host bits zero, identifies the subnet itself, and the broadcast address, with all host bits one, reaches every host. Neither is normally assigned to a host, except on /31 links.
+**Usage:** "A /29 has eight addresses, but minus network and broadcast you get six usable hosts."
+**Related:** subnet, CIDR, subnet mask, unicast / broadcast / multicast
+**Plain:** In each block of network addresses, the first one names the whole block and the last one means "everyone in this block", so neither is given to a single device.
+**Simple:** On a street, the street name means the whole street and a flyer to "all houses" reaches everyone; no house uses those labels.
+
+### network interface card (NIC, network adapter)
+**Meaning:** The hardware, a card or chip, that connects a computer to a network, with its own MAC address and often offloads such as checksums, segmentation and multiple receive queues. Virtual machines and containers get virtual NICs.
+**Usage:** "The VM has two NICs, one on the app subnet and one on management."
+**Related:** MAC address, ethtool, link aggregation (LACP, port channel, bonding), SR-IOV
+**Plain:** The part of a computer that physically plugs it into a network, by cable or wireless.
+**Simple:** The socket and plug that connects your home's wiring to the power grid, but for data.
+
+### network topology (star, mesh, ring, bus)
+**Meaning:** The physical or logical arrangement of nodes and links in a network: star connects everything to a central node, mesh links nodes to many peers, ring passes traffic around a loop, bus shares one medium. It drives cost, resilience and failure modes.
+**Usage:** "It's a star topology, so the core switch is a single point of failure."
+**Related:** spine-leaf topology (Clos), mesh topology, single point of failure (SPOF), LLDP / CDP (neighbor discovery)
+**Plain:** The shape of a network: how devices are wired together, such as all to one hub, each to many others, or in a circle.
+**Simple:** Bike spokes meeting at a hub versus a spider web of connections versus children holding hands in a circle.
+
+### overlay vs underlay network
+**Meaning:** An overlay is a virtual network built on top of another by encapsulating traffic, such as VXLAN, GRE or WireGuard tunnels; the underlay is the physical or routed network that carries the encapsulated packets. Problems in either can look like the other.
+**Usage:** "Pods talk over the VXLAN overlay, but the drops were really an MTU issue in the underlay."
+**Related:** VXLAN, EVPN (Ethernet VPN), tunnel, CNI (Container Network Interface)
+**Plain:** An overlay is a pretend network drawn on top of a real one; the underlay is the real wiring carrying it underneath.
+**Simple:** Shipping containers move between companies on their own schedule, but they ride on ordinary trucks and roads.
+
+### PoE (Power over Ethernet)
+**Meaning:** Delivering electrical power alongside data over standard Ethernet cabling, from a PoE switch or injector to devices such as IP phones, Wi-Fi access points and cameras. IEEE 802.3af, at and bt define increasing power budgets up to around 90 W.
+**Usage:** "The new access points need PoE+, and the switch's power budget is already maxed out."
+**Related:** network interface card (NIC), switch, wireless access point, IoT
+**Plain:** Sending electricity through the same network cable that carries data, so devices like cameras and Wi-Fi boxes need no separate power socket.
+**Simple:** A doorbell that runs on the same wire that carries its chime, so no plug is needed.
+
+### RIP (Routing Information Protocol)
+**Meaning:** One of the oldest interior routing protocols, a distance-vector design that uses hop count as its metric with a maximum of 15 and sends periodic updates. Simple but slow to converge, now mostly found in labs and small legacy networks.
+**Usage:** "RIP marked the route unreachable at 16 hops, which is why the far branch vanished."
+**Related:** link-state vs distance-vector routing, hop count, OSPF (Open Shortest Path First), routing loop
+**Plain:** An old, simple way for routers to share routes by telling neighbours how many stops away each destination is.
+**Simple:** Passing directions by word of mouth: "the bakery is three streets away from me".
+
+### routing loop
+**Meaning:** A fault where routers forward packets in a circle between them, typically due to inconsistent routing tables during convergence or a misconfiguration, until the packets' TTL expires. Shows as repeating hops in traceroute.
+**Usage:** "Traceroute bounces between the same two routers; the static routes created a routing loop."
+**Related:** TTL / hop limit (IP), traceroute, routing table, spanning tree protocol (STP)
+**Plain:** A mistake where routers keep sending traffic around in a circle between each other, so it never arrives and eventually expires.
+**Simple:** Two receptionists each sure the other handles your parcel, so it bounces between desks forever.
+
+### routing metric
+**Meaning:** The cost a routing protocol assigns to a path to choose among routes it learned itself: hop count in RIP, interface cost from bandwidth in OSPF, composite bandwidth and delay in EIGRP. Lowest metric wins within the protocol.
+**Usage:** "Raise the OSPF cost on the backup link so its metric is higher and traffic prefers the fibre."
+**Related:** administrative distance, hop count, OSPF (Open Shortest Path First), ECMP (equal-cost multi-path)
+**Plain:** A score that routers give each possible path, like distance or speed, to decide which route is best.
+**Simple:** A satnav weighing distance, traffic and tolls to rate each route and pick the lowest score.
+
+### RPKI / ROV (route origin validation)
+**Meaning:** Resource Public Key Infrastructure lets address holders sign Route Origin Authorizations stating which AS may originate their prefixes; routers doing route origin validation drop BGP announcements that contradict them, blocking many hijacks and leaks.
+**Usage:** "Once we published ROAs, the hijacked announcement was marked invalid by networks doing ROV."
+**Related:** BGP hijack / route leak, BGP (Border Gateway Protocol), AS path (BGP AS_PATH), PKI
+**Plain:** A signed record proving which network is allowed to announce a given block of internet addresses, so other networks can reject false claims.
+**Simple:** A land registry certificate showing who owns a plot, so a stranger can't put up a "mine" sign.
+
+### SLAAC (stateless address autoconfiguration)
+**Meaning:** The IPv6 mechanism where hosts build their own global addresses from the prefix in router advertisements plus a self-generated interface identifier, without a DHCP server. Privacy extensions use random, rotating identifiers.
+**Usage:** "Hosts get addresses through SLAAC, so DHCPv6 only hands out the DNS servers."
+**Related:** DHCPv6, NDP (Neighbor Discovery Protocol), IPv6 link-local address (fe80::), IPv6
+**Plain:** A way devices on a modern (IPv6) network give themselves an address automatically, by taking the area code the router announces and adding their own unique part.
+**Simple:** Moving to a street, you learn its name from the sign and pick a house number nobody else uses.
+
+### spine-leaf topology (Clos)
+**Meaning:** A two-tier data centre design where every leaf switch connects to every spine switch, so any two servers are the same small number of hops apart and capacity grows by adding spines. Derived from Clos switching networks and usually run with ECMP.
+**Usage:** "Add two more spines to cut oversubscription without touching the leaves."
+**Related:** data center network fabric, ECMP (equal-cost multi-path), fat-tree topology, network topology (star, mesh, ring, bus)
+**Plain:** A data centre wiring pattern where every rack's switch connects to every central switch, so any server reaches any other through the same short number of steps.
+**Simple:** Every village has a road to every motorway junction, so any trip is village, junction, village.
+
+### traffic shaping vs policing
+**Meaning:** Two ways to enforce a rate limit: shaping buffers excess packets and sends them later to smooth traffic, adding delay; policing drops or re-marks packets over the rate immediately, which is cheap but causes loss and TCP backoff.
+**Usage:** "The provider polices at 100 Mbit/s, so shape to 95 on our side to avoid the drops."
+**Related:** QoS (Quality of Service), token bucket, rate limiting, DSCP marking
+**Plain:** Two ways to keep traffic under a speed limit: shaping makes extra traffic wait its turn, policing simply throws the extra away.
+**Simple:** A motorway on-ramp light holding cars back, versus a bouncer turning away anyone past the room's limit.
+
+### TTL / hop limit (IP)
+**Meaning:** An IP header counter set by the sender and decremented by each router; when it reaches zero the packet is dropped and an ICMP Time Exceeded is returned. It stops looping packets and is what traceroute exploits. IPv6 calls it hop limit.
+**Usage:** "Traceroute sends probes with TTL 1, 2, 3 and so on to make each hop answer."
+**Related:** traceroute, routing loop, IP header fields, hop count
+**Plain:** A countdown number on each piece of internet data, reduced at every router; when it hits zero the data is thrown away so it can't wander forever.
+**Simple:** A bus ticket valid for five stops: once used up, you must get off wherever you are.
+
+### VXLAN (Virtual Extensible LAN)
+**Meaning:** An overlay that encapsulates layer 2 Ethernet frames in UDP (port 4789) with a 24-bit network identifier, allowing about 16 million segments over a routed layer 3 underlay. Used in data centre fabrics, often with EVPN, and by container networks.
+**Usage:** "Lower the pod MTU by 50 bytes to leave room for the VXLAN header."
+**Related:** overlay vs underlay network, EVPN (Ethernet VPN), VLAN, MTU
+**Plain:** A way to build many separate virtual local networks that stretch across a large data centre by wrapping their traffic inside ordinary internet packets.
+**Simple:** Putting a sealed envelope for one office inside a courier bag, so it crosses town and arrives unopened.

@@ -491,3 +491,80 @@ Recovering undocumented wire formats, state machines and cryptography from captu
 **Related:** ACK, retransmission, reliability
 **Plain:** A reply asking the sender to send certain pieces again because they went missing or arrived damaged.
 **Simple:** A friend reads your mailed chapters and writes back: “Page five was torn, please send it again.”
+
+### ASN.1 / DER (Abstract Syntax Notation One, Distinguished Encoding Rules)
+**Meaning:** ASN.1 is a schema language for describing data structures, and DER is its canonical binary tag-length-value encoding. Together they define X.509 certificates, PKCS keys and many telecom protocols.
+**Usage:** "The blob starts with 0x30 0x82, so it's a DER SEQUENCE; run it through an ASN.1 parser."
+**Related:** X.509 certificate, TLV (type-length-value), PEM, protocol reverse engineering
+**Plain:** A standard way to describe data and pack it into bytes, used for digital certificates and phone network messages.
+**Simple:** Like a strict form layout where every answer starts with its box number and how long it is.
+
+### BLE sniffing (Bluetooth Low Energy sniffing)
+**Meaning:** Capturing Bluetooth Low Energy packets over the air with dedicated hardware, such as nRF sniffers or Ubertooth, or via the phone's HCI snoop log, to reverse engineer device protocols, GATT services and pairing.
+**Usage:** "Turn on the HCI snoop log and pair the lock; we'll see which GATT characteristic unlocks it."
+**Related:** Bluetooth / BLE, GATT, Wireshark, protocol reverse engineering
+**Plain:** Listening in on the short-range wireless messages between gadgets like fitness bands and phones, to understand how they talk.
+**Simple:** Like holding a radio scanner near two walkie-talkies to note down what they say to each other.
+
+### Charles Proxy / Fiddler (HTTP debugging proxies)
+**Meaning:** Desktop HTTP and HTTPS proxies that sit between an app and the network, decrypt TLS using an installed root certificate, and let you inspect, replay, rewrite and throttle requests. Common for debugging and reversing mobile and desktop API traffic.
+**Usage:** "Route the phone through Charles and you'll see the app hits a hidden v2 endpoint on login."
+**Related:** mitmproxy, Burp Suite (Mobile Proxying), certificate pinning, man-in-the-middle (MITM)
+**Plain:** Programs that sit between an app and the internet, showing every message the app sends and receives, even encrypted ones, once you trust their certificate.
+**Simple:** Like a mail room that opens, reads and reseals every letter before passing it on.
+
+### raw protobuf decoding (schemaless protobuf decoding)
+**Meaning:** Reading Protocol Buffers bytes without the .proto file by parsing the wire format directly: each field's number and wire type are recovered, then types and meaning are inferred from values, for example with protoc --decode_raw.
+**Usage:** "No .proto in the APK, so decode_raw the response and map field 3 to the user ID by hand."
+**Related:** Protocol Buffers (protobuf), wire format, protocol reverse engineering, gRPC
+**Plain:** Working out the contents of a compact data message without its official description, by reading the numbered pieces and guessing what each one means.
+**Simple:** Like reading a form where the labels were cut off, guessing "box 3" is a phone number because it looks like one.
+
+### SDR (software-defined radio)
+**Meaning:** Radio hardware that digitises a wide band of radio frequencies so demodulation and decoding happen in software, letting one device capture, analyse and transmit many protocols. Used to reverse key fobs, sensors and other RF links.
+**Usage:** "Capture the remote's signal with the SDR, then use URH to recover the bit pattern."
+**Related:** RF (Radio Frequency), rolling code (hopping code), protocol reverse engineering, demodulation
+**Plain:** A radio whose tuning and decoding are done by a computer program, so one device can listen to, and send, many kinds of wireless signals.
+**Simple:** Like a universal remote that can learn any TV's language instead of being built for one brand.
+
+### USB sniffing (usbmon, USBPcap)
+**Meaning:** Capturing the packets exchanged between a host and a USB device, using software capture such as Linux usbmon or Windows USBPcap viewed in Wireshark, or a hardware analyser, to reverse a device's control and data protocol.
+**Usage:** "Sniff the vendor app with USBPcap and replay the control transfers from a Python script."
+**Related:** USB descriptor, Wireshark, protocol reverse engineering, USB device/host/OTG
+**Plain:** Recording the messages a computer and a plugged-in gadget send each other over the cable, to learn how to control the gadget yourself.
+**Simple:** Like tapping a phone line to learn the exact words needed to order from a shop.
+
+### CBOR (Concise Binary Object Representation)
+**Meaning:** A compact binary data format standardised in RFC 8949 with a JSON-like data model plus binary strings and tags. It is used in constrained IoT protocols such as CoAP, in WebAuthn and in COSE security messages.
+**Usage:** "The WebAuthn attestation object is CBOR, so decode it before you look for the public key."
+**Related:** MessagePack, JSON, CoAP, WebAuthn
+**Plain:** A way of packing data into very few bytes, like a shorthand version of the common JSON text format, popular on small connected gadgets.
+**Simple:** Like writing a shopping list in shorthand codes so it fits on a tiny sticky note.
+
+### MessagePack (msgpack)
+**Meaning:** A compact binary serialisation format with a JSON-like data model of maps, arrays, strings and numbers, where small values are encoded in one or two bytes. Used in RPC systems, caches and game networking.
+**Usage:** "The websocket frames look like garbage because they're MessagePack; decode them and they're just JSON-style maps."
+**Related:** CBOR (Concise Binary Object Representation), JSON, serialization, Protocol Buffers (protobuf)
+**Plain:** A way of packing structured data, like the common JSON format, into fewer bytes so it travels and stores more efficiently.
+**Simple:** Like folding clothes tightly to fit the same outfit into a smaller bag.
+
+### Netzob
+**Meaning:** An open-source tool for reverse engineering unknown communication protocols that infers message formats by aligning and clustering captured messages, and infers the protocol state machine, which can then drive simulation or fuzzing.
+**Usage:** "Feed the pcap to Netzob and it splits the messages into fields and guesses the length and type bytes."
+**Related:** protocol reverse engineering, differential analysis (message diffing), state machine, fuzzing
+**Plain:** A free tool that studies recorded messages between devices and guesses their structure and the order they are sent in.
+**Simple:** Like comparing many letters from the same office to work out their standard template.
+
+### rolling code (hopping code)
+**Meaning:** A remote-entry scheme where the transmitter and receiver share a counter-driven algorithm so each button press sends a new code, defeating simple replay. Attacks like RollJam jam and capture an unused code to use later.
+**Usage:** "It's a rolling code system, so replaying the capture fails unless we jam the receiver and keep a fresh code."
+**Related:** replay attack, SDR (software-defined radio), KeeLoq, one-time password (OTP)
+**Plain:** A system for car keys and garage remotes where each button press sends a new code, so recording one press and replaying it does not work.
+**Simple:** Like a password that changes every time you use it, so overhearing it once is useless.
+
+### MS-RPC interface reversing (MIDL interface recovery)
+**Meaning:** Recovering Microsoft RPC interfaces from binaries by locating the interface UUID, procedure format strings and NDR stubs the MIDL compiler generated, then rebuilding the IDL so each remote procedure can be called or fuzzed.
+**Usage:** "RpcView gave us the interface UUID; decompile the NDR format strings to rebuild the IDL for opnum 12."
+**Related:** RPC (remote procedure call), IDL (interface definition language), COM (Component Object Model), named pipe
+**Plain:** Working out the hidden list of commands a Windows program accepts from other programs, so you can call or test those commands yourself.
+**Simple:** Like reconstructing a restaurant's secret menu by studying what the kitchen knows how to cook.

@@ -403,3 +403,486 @@
 **Related:** Hard IRQ, Softirq, kmalloc / kfree, Workqueue
 **Plain:** Some core system code runs on behalf of a program and may pause; other code runs to answer an urgent hardware signal and must never pause.
 **Simple:** A cashier can take a break between customers, but not while catching a falling glass.
+
+### ALSA (Advanced Linux Sound Architecture)
+**Meaning:** The Linux kernel sound subsystem and its user-space library, providing drivers and APIs for PCM audio, mixers, MIDI and sound card control. Sound servers such as PipeWire and PulseAudio sit on top of it.
+**Usage:** "The codec works in ALSA directly, so the crackling must be coming from the sound server."
+**Related:** device driver, character device (char device), Ring Buffer
+**Plain:** The part of Linux that talks to sound cards, playing and recording audio. Other audio programs on the computer use it underneath.
+**Simple:** Like the wiring behind a home stereo that every speaker and microphone plugs into.
+
+### scheduling while atomic (sleeping in atomic context)
+**Meaning:** A Linux kernel bug class where code that may sleep, such as mutex_lock, GFP_KERNEL allocation or copy_from_user, runs while holding a spinlock, in an interrupt handler or with preemption disabled. The kernel reports 'scheduling while atomic' or 'sleeping function called from invalid context'.
+**Usage:** "The might_sleep check caught a sleeping-in-atomic bug: kmalloc(GFP_KERNEL) under the spinlock."
+**Related:** process context vs interrupt context, Spinlock, GFP flags, Oops
+**Plain:** A common mistake in Linux core code: telling the processor to pause and wait at a moment when it is not allowed to wait, which can freeze or crash the system.
+**Simple:** Taking a nap while holding the only door open for an ambulance; everyone behind you is stuck.
+
+### block layer (blk-mq, bio)
+**Meaning:** The Linux subsystem between filesystems and storage drivers that turns I/O into bio structures, merges and schedules them, and dispatches requests through blk-mq, the multi-queue framework that maps per-CPU software queues onto hardware queues.
+**Usage:** "The NVMe driver plugs into blk-mq with one hardware queue per CPU."
+**Related:** block device, Inode, device driver
+**Plain:** The part of Linux that collects reading and writing requests for disks, groups them sensibly and hands them to the disk drivers, using several queues to keep many processors busy.
+**Simple:** A post office sorting room that bundles letters by street and sends them out through several delivery vans at once.
+
+### BPF maps
+**Meaning:** Kernel data structures such as hash tables, arrays, ring buffers and per-CPU maps that eBPF programs use to keep state and share data with user space through file descriptors and the bpf() syscall.
+**Usage:** "The probe counts packets per IP in a BPF hash map and the agent reads it every second."
+**Related:** eBPF (Extended Berkeley Packet Filter), Ring Buffer, Per-CPU Variable
+**Plain:** Storage boxes inside the Linux core where small safe kernel programs keep counts and notes, which normal programs can also read.
+**Simple:** A shared whiteboard: the night guard tallies visitors on it, and the manager reads it in the morning.
+
+### BPF verifier
+**Meaning:** The Linux kernel component that statically checks every eBPF program before loading, proving bounded execution, safe memory access and correct helper use. Programs it cannot prove safe are rejected.
+**Usage:** "The verifier rejected the program because it couldn't prove the pointer stayed in bounds; add an explicit length check."
+**Related:** eBPF (Extended Berkeley Packet Filter), BPF maps, static analysis
+**Plain:** A checker inside Linux that inspects every small add-on program before it runs, and refuses anything that could crash the system or loop forever.
+**Simple:** A bouncer who reads your whole plan for the evening and only lets you in if nothing in it could cause trouble.
+
+### BTF / CO-RE (BPF Type Format, compile once run everywhere)
+**Meaning:** BTF is compact type information describing kernel and BPF data structures. CO-RE uses it so an eBPF program compiled once can relocate field accesses at load time to match the running kernel's struct layouts.
+**Usage:** "With CO-RE we ship one BPF object instead of compiling against every customer's kernel headers."
+**Related:** eBPF (Extended Berkeley Packet Filter), BPF verifier, kernel headers
+**Plain:** A description of the kernel's data layouts that lets one small add-on program adjust itself to work on many Linux versions without being rebuilt.
+**Simple:** A universal plug adapter that reshapes itself to fit whatever socket it meets.
+
+### buddy allocator (page allocator)
+**Meaning:** The Linux allocator for physical memory pages that keeps free blocks in power-of-two sizes; it splits larger blocks on allocation and merges free neighbouring 'buddies' on release to limit fragmentation.
+**Usage:** "The order-4 allocation failed because the buddy allocator had no contiguous 64K blocks left."
+**Related:** Slab Allocator, kmalloc / kfree, Page Table, vmalloc
+**Plain:** The part of Linux that hands out physical memory in chunks of 1, 2, 4, 8 pages and so on, splitting big chunks and joining freed neighbours back together.
+**Simple:** Cutting a chocolate bar in halves until the piece fits, then sticking matching halves back together when returned.
+
+### BUG_ON / WARN_ON
+**Meaning:** Linux kernel assertion macros: WARN_ON prints a stack trace and continues when a condition is true, while BUG_ON triggers an oops that kills the task or panics. Kernel maintainers discourage new BUG_ON in favour of WARN_ON and error handling.
+**Usage:** "Replace that BUG_ON with WARN_ON_ONCE and return -EINVAL; we shouldn't crash the box for this."
+**Related:** Oops, Kernel Panic, Stack Trace
+**Plain:** Checks in Linux core code that complain loudly when something impossible happens. One just prints a warning; the other stops the process or the whole system.
+**Simple:** A smoke detector that beeps (warning) versus one that shuts off the gas for the whole building (bug).
+
+### checkpatch.pl (kernel patch submission)
+**Meaning:** The Linux kernel script that checks patches for coding-style and common mistakes before they are emailed to maintainers and mailing lists with git send-email, the kernel's standard review workflow.
+**Usage:** "Run checkpatch.pl --strict and fix the warnings before you send v2 to the list."
+**Related:** mainline kernel, linting, code review
+**Plain:** A tool that checks changes to the Linux code for style and common errors before they are emailed to the people who review them.
+**Simple:** Spell-checking an essay before handing it to a strict teacher.
+
+### common clock framework / regulator framework
+**Meaning:** Linux kernel subsystems that give drivers a uniform API to enable, rate-set and gate clocks (clk_get, clk_prepare_enable) and to switch and set voltage on power supplies (regulator_get, regulator_enable), backed by platform-specific providers.
+**Usage:** "The camera stays dead until you enable its clock and regulator in probe."
+**Related:** Device Tree, platform device / platform driver, pinctrl, power management
+**Plain:** Shared tools in Linux that drivers use to turn on timing signals and power supplies for chips, without knowing the exact board wiring.
+**Simple:** Light switches and dimmers on one panel, so any room can ask for power without touching the wiring.
+
+### container_of
+**Meaning:** A Linux kernel macro that computes a pointer to an enclosing structure from a pointer to one of its members, using offsetof. It is the basis of intrusive data structures and embedding generic objects in driver structs.
+**Usage:** "In the work handler, use container_of to get back to the device struct that embeds the work_struct."
+**Related:** kernel linked list (list_head), kobject, Workqueue
+**Plain:** A helper in Linux code that, given a pointer to one part of a bigger record, works out where the whole record starts.
+**Simple:** Knowing which seat number you hold in a theatre row lets you find where the row begins.
+
+### device node (device file, /dev)
+**Meaning:** A special file, usually under /dev, that represents a device and routes open, read, write and ioctl calls to the driver identified by its major and minor numbers. udev typically creates them automatically.
+**Usage:** "The driver loads, but udev never created the device node, so /dev/mydev is missing."
+**Related:** character device (char device), block device, major / minor number, File Operations
+**Plain:** A special file that stands for a piece of hardware. Opening and reading it actually talks to the device through its driver.
+**Simple:** A phone extension number: dialling it does not call a file, it rings the device's desk.
+
+### devm_* managed resources (devres)
+**Meaning:** Linux device-managed helpers, such as devm_kzalloc and devm_request_irq, that register cleanup with the device so resources are freed automatically when probe fails or the driver unbinds, reducing error-path leaks.
+**Usage:** "Switch to devm_ioremap_resource and you can delete half the error-unwind code in probe."
+**Related:** probe and remove callbacks, Resource Leak Detection, kmalloc / kfree
+**Plain:** Linux helpers that remember everything a driver borrowed and give it all back automatically when the driver is removed.
+**Simple:** A hotel that checks out every item from your room for you when you leave, so nothing is forgotten.
+
+### DMA mapping API (dma_map_single, dma_alloc_coherent)
+**Meaning:** Linux kernel functions that produce device-visible addresses for buffers, handling IOMMUs, bounce buffers and cache maintenance. Coherent allocations stay shared; streaming mappings transfer ownership between CPU and device.
+**Usage:** "Never hand the device a virtual address; map the buffer with dma_map_single and check dma_mapping_error."
+**Related:** DMA (Direct Memory Access), Coherent DMA, Non-Coherent DMA, IOMMU (Input-Output Memory Management Unit)
+**Plain:** Linux functions that prepare memory so a hardware device can read or write it directly, giving the device the right address and keeping caches in sync.
+**Simple:** Giving a delivery driver the loading dock address, not your desk number, so they can drop parcels directly.
+
+### DPDK (Data Plane Development Kit, kernel bypass)
+**Meaning:** A set of user-space libraries and poll-mode drivers that let applications send and receive packets directly from NIC queues, bypassing the kernel network stack for very high throughput and low latency at the cost of dedicated CPU cores.
+**Usage:** "The packet broker hits line rate with DPDK, but it burns two cores spinning on the queues."
+**Related:** user-space driver, XDP (eXpress Data Path), VFIO, Net Device
+**Plain:** A toolkit that lets a program grab network traffic straight from the network card, skipping the operating system, so it can handle huge volumes very fast.
+**Simple:** A restaurant with its own loading dock that takes deliveries directly instead of through the mall's shared entrance.
+
+### DRM/KMS (Direct Rendering Manager, kernel mode setting)
+**Meaning:** The Linux graphics subsystem: DRM manages GPU memory, command submission and access control, while KMS sets display modes, planes and outputs in the kernel. Modern GPU drivers and Wayland compositors are built on it.
+**Usage:** "The panel stays black because the KMS driver never found a valid mode for the connector."
+**Related:** device driver, Device Tree, framebuffer
+**Plain:** The part of Linux that controls graphics cards and screens: sharing the graphics chip between programs and setting screen resolution.
+**Simple:** An air-traffic controller for the graphics chip, also deciding how each screen is laid out.
+
+### kernel error return convention (-EINVAL, ERR_PTR)
+**Meaning:** Linux kernel functions return 0 on success and a negative errno value on failure; functions returning pointers encode errors with ERR_PTR and callers test with IS_ERR and PTR_ERR.
+**Usage:** "devm_clk_get returns an ERR_PTR, not NULL, so check IS_ERR before using the clock."
+**Related:** error code mapping, NTSTATUS (STATUS_SUCCESS), Syscall (System Call)
+**Plain:** In Linux core code, functions report failure by returning a negative number that names the problem, and pointer results can secretly carry such an error code.
+**Simple:** A cloakroom ticket that is either a real hook number or a red ticket saying why your coat is missing.
+
+### EXPORT_SYMBOL / EXPORT_SYMBOL_GPL
+**Meaning:** Linux kernel macros that make a function or variable available to loadable modules; EXPORT_SYMBOL_GPL restricts it to modules declaring a GPL-compatible license.
+**Usage:** "The module fails to load with unknown symbol because that helper is only EXPORT_SYMBOL_GPL."
+**Related:** LKM (Loadable Kernel Module), MODULE_LICENSE, kallsyms
+**Plain:** Markers in Linux code that let add-on modules use a particular function. Some functions are only shared with modules released under an open license.
+**Simple:** Tools on a shared workbench: some anyone may use, some only club members may borrow.
+
+### fentry / fexit (BPF trampoline)
+**Meaning:** eBPF attach types that hook the entry and exit of kernel functions through a generated BPF trampoline, giving typed access to arguments and return values with lower overhead than kprobes.
+**Usage:** "Use fexit instead of a kretprobe; you get the return value and args with almost no overhead."
+**Related:** eBPF (Extended Berkeley Packet Filter), Kprobes (Kernel Probes), Kretprobe, BTF / CO-RE
+**Plain:** A fast way to run a small watcher program right when a kernel function starts and when it finishes, to see what went in and what came out.
+**Simple:** Fitting a turnstile counter at a room's entrance and exit to record who comes in and what they carry out.
+
+### GFP flags (GFP_KERNEL, GFP_ATOMIC)
+**Meaning:** Linux memory allocation flags telling the allocator how it may behave: GFP_KERNEL may sleep and reclaim memory, while GFP_ATOMIC never sleeps and is required in interrupt or spinlock context.
+**Usage:** "We're in the IRQ handler, so that kmalloc needs GFP_ATOMIC, not GFP_KERNEL."
+**Related:** kmalloc / kfree, scheduling while atomic, buddy allocator
+**Plain:** Settings passed when Linux code asks for memory, saying whether it is allowed to wait for memory to be freed or must get an answer immediately.
+**Simple:** Ordering takeaway: 'I'll wait for it' versus 'give me whatever is ready right now'.
+
+### gpiod (Linux GPIO descriptor API)
+**Meaning:** The Linux kernel and user-space interface for general-purpose I/O lines: drivers obtain lines with gpiod_get and set or read them, while user space uses the GPIO character device and libgpiod instead of the deprecated sysfs interface.
+**Usage:** "Get the reset pin with devm_gpiod_get from the device tree instead of hard-coding a GPIO number."
+**Related:** GPIO (general-purpose input/output), pinctrl, Device Tree
+**Plain:** The standard way Linux programs and drivers switch simple on/off pins on a chip, such as turning an LED on or reading a button.
+**Simple:** A row of light switches with labels, so you flip 'reset' rather than 'switch 17'.
+
+### hrtimer (high-resolution timer)
+**Meaning:** A Linux kernel timer with nanosecond-resolution expiry backed by clock event devices, used where jiffy-based timer lists are too coarse, such as nanosleep, scheduling and precise driver timeouts.
+**Usage:** "A timer_list only gets jiffy resolution; use an hrtimer for the 250-microsecond poll."
+**Related:** Timer List, jiffies, Timer Object
+**Plain:** A very precise timer inside Linux that can go off after tiny fractions of a second, unlike the regular timers that tick more coarsely.
+**Simple:** A stopwatch measuring hundredths of a second instead of a wall clock that only shows minutes.
+
+### I2C / SPI client driver
+**Meaning:** A Linux driver for a peripheral on an I2C or SPI serial bus, such as a sensor or codec, registered with i2c_driver or spi_driver and bound to devices described in the device tree or ACPI.
+**Usage:** "The temperature sensor is an I2C client driver; it probes when the device tree node matches its compatible."
+**Related:** I2C (inter-integrated circuit), regmap, platform device / platform driver, Device Tree
+**Plain:** A driver for a small chip, such as a temperature sensor, that talks to the main processor over a simple two- or four-wire connection.
+**Simple:** A shared intercom line in an office: each small device has its own number to be called on.
+
+### input subsystem (evdev)
+**Meaning:** The Linux framework that normalizes keyboards, mice, touchscreens and game controllers into input events, exposed to user space through /dev/input/event* nodes by the evdev handler.
+**Usage:** "The touchscreen driver reports ABS_MT events, and libinput reads them from evdev."
+**Related:** device node, device driver, character device (char device)
+**Plain:** The part of Linux that turns key presses, mouse moves and screen touches from many kinds of devices into one standard stream of events.
+**Simple:** A translator turning taps, clicks and button presses from many gadgets into one common language.
+
+### interrupt coalescing (interrupt moderation)
+**Meaning:** A device feature that delays and batches interrupts, raising one after a number of events or a timeout, trading a little latency for much lower CPU overhead at high packet or I/O rates.
+**Usage:** "Lower the rx-usecs coalescing on the NIC; the latency-sensitive service cares more than the CPU cost."
+**Related:** IRQ (Interrupt Request), NAPI, MSI-X
+**Plain:** Instead of interrupting the processor for every single packet or event, the device waits a moment and reports several together, saving effort.
+**Simple:** A mail carrier who brings all of today's letters at once instead of ringing the bell for each one.
+
+### jiffies
+**Meaning:** The Linux kernel global counter incremented on each timer tick, at HZ ticks per second, used for coarse timeouts and timestamps; comparisons must use time_after() to handle wraparound.
+**Usage:** "Use time_after(jiffies, timeout) instead of a plain comparison so wraparound doesn't break it."
+**Related:** hrtimer (high-resolution timer), Timer List, Watchdog Timer
+**Plain:** A counter inside Linux that goes up by one on every regular clock tick. Code uses it to measure rough time spans.
+**Simple:** Counting the ticks of a clock to know roughly how long you have waited.
+
+### kallsyms (System.map)
+**Meaning:** The Linux kernel's symbol table mapping addresses to function and variable names, exposed at /proc/kallsyms; System.map is the equivalent file produced at build time. Used to symbolize oopses and by tracing tools.
+**Usage:** "Addresses in /proc/kallsyms show as zero because kptr_restrict hides them from non-root users."
+**Related:** Symbol Files, Oops, Stack Trace, ftrace (function tracer)
+**Plain:** A list matching memory addresses inside the Linux core to readable function names, so crash reports and tools can say which function was running.
+**Simple:** A phone book turning bare numbers into people's names.
+
+### Kbuild (kernel Makefiles)
+**Meaning:** The Linux kernel build system, based on Make and obj-y/obj-m variables, used to build the kernel and both in-tree and out-of-tree modules against a configured source or headers tree.
+**Usage:** "The out-of-tree driver just needs obj-m += mydrv.o and a make -C against the kernel build dir."
+**Related:** Kconfig / menuconfig (.config), out-of-tree module, kernel headers
+**Plain:** The set of build rules that turns Linux source code into the kernel and its add-on modules.
+**Simple:** A recipe book saying which ingredients go into which dish and in what order.
+
+### KCSAN (Kernel Concurrency Sanitizer)
+**Meaning:** A Linux kernel dynamic data-race detector that uses compiler instrumentation and watchpoints to catch unsynchronized concurrent accesses where at least one is a write and they are not marked with READ_ONCE/WRITE_ONCE or atomics.
+**Usage:** "KCSAN reported a race on the stats counter; mark it with READ_ONCE or make it atomic."
+**Related:** KASAN (Kernel Address Sanitizer), READ_ONCE / WRITE_ONCE, data race
+**Plain:** A testing tool that watches the Linux core while it runs and reports when two processors touch the same data at once without proper coordination.
+**Simple:** A referee who blows the whistle when two players grab the ball at the same time.
+
+### kdump (crash kernel, vmcore)
+**Meaning:** A Linux crash dump mechanism where a second kernel preloaded into reserved memory with kexec boots on panic and saves the crashed kernel's memory as a vmcore for later analysis.
+**Usage:** "Reserve crashkernel=512M so kdump can capture a vmcore next time the box panics."
+**Related:** Kernel Panic, Kernel Dump, Post-Mortem Analysis
+**Plain:** When Linux crashes, a small backup system starts up and saves a copy of the crashed memory so engineers can find out what went wrong.
+**Simple:** A flight recorder that keeps working after the crash so investigators can read it.
+
+### kernel headers (linux-headers)
+**Meaning:** The kernel's header files and build configuration, usually packaged per kernel release, needed to compile modules for that exact running kernel version.
+**Usage:** "DKMS failed because linux-headers for the new kernel weren't installed."
+**Related:** out-of-tree module, Kbuild, DKMS (Dynamic Kernel Module Support), uname -r
+**Plain:** Files describing the internals of one specific Linux version, needed to build add-on modules that fit that version.
+**Simple:** The exact measurements of a car model, needed to build a roof rack that fits it.
+
+### kernel linked list (list_head)
+**Meaning:** The Linux kernel's intrusive circular doubly linked list: a struct list_head is embedded in each object and macros like list_for_each_entry use container_of to walk the owning structures.
+**Usage:** "Embed a list_head in the request struct and use list_for_each_entry_safe when deleting while iterating."
+**Related:** container_of, linked list, RCU (Read-Copy-Update)
+**Plain:** The standard way Linux code chains records together: each record carries its own links to the next and previous ones.
+**Simple:** Children holding hands in a circle, each holding the neighbour on either side.
+
+### kernel lockdown (lockdown LSM)
+**Meaning:** A Linux security mode that stops even root from modifying the running kernel, blocking unsigned modules, /dev/mem access, kexec of unsigned images and similar interfaces, typically enabled with Secure Boot.
+**Usage:** "The module won't load because Secure Boot turned on kernel lockdown; sign it with an enrolled key."
+**Related:** Secure Boot, module signing, Kernel Patch Protection (KPP, PatchGuard)
+**Plain:** A protection mode where even the all-powerful administrator account cannot change the running core of Linux, closing common back doors.
+**Simple:** A museum display case that even the manager cannot open during opening hours.
+
+### kernel preemption (PREEMPT, PREEMPT_RT)
+**Meaning:** Linux build options controlling whether kernel code can be interrupted to run a higher-priority task: none, voluntary, full PREEMPT, and PREEMPT_RT, which makes most spinlocks sleepable and IRQs threaded for real-time latency.
+**Usage:** "On PREEMPT_RT the spinlock becomes a sleeping lock, so code that relied on raw spinlock semantics must use raw_spinlock_t."
+**Related:** Preemption, Spinlock, request_irq / threaded IRQ, Priority Inversion
+**Plain:** Settings deciding whether the Linux core can pause its own work to let something more urgent run. The real-time option keeps delays short and predictable.
+**Simple:** A chef who can drop chopping mid-onion to plate an urgent order.
+
+### kernel thread (kthread)
+**Meaning:** A thread that runs only in kernel space with no user address space, created with kthread_run and stopped with kthread_stop, used for background work in drivers and subsystems.
+**Usage:** "Use a workqueue instead of a dedicated kthread unless you really need a long-running loop."
+**Related:** Workqueue, Task Structure, kernel space vs user space
+**Plain:** A background worker that lives entirely inside the Linux core, doing housekeeping jobs that no normal program asked for.
+**Simple:** A building's maintenance staff working behind the scenes, never seen by visitors.
+
+### kobject
+**Meaning:** The Linux kernel base object embedded in device-model structures, providing reference counting, a parent hierarchy and a directory representation in sysfs.
+**Usage:** "Don't kfree the struct directly; drop the kobject reference and free it in the release callback."
+**Related:** Sysfs (/sys), Reference Count, Linux device model
+**Plain:** A basic building block in Linux that keeps count of who is using an object and shows it as a folder in the system's device listing.
+**Simple:** A library card that tracks who has borrowed a book and lists it in the catalogue.
+
+### Linux device model (bus, device, driver)
+**Meaning:** The Linux kernel framework that represents hardware as devices on buses, matches them to drivers, calls probe and remove, and manages power and hotplug, all reflected in sysfs.
+**Usage:** "Register it as a platform driver and let the device model call probe when the matching device appears."
+**Related:** probe and remove callbacks, platform device / platform driver, kobject, Sysfs (/sys)
+**Plain:** The way Linux keeps track of every piece of hardware, which connection it is on, and which driver looks after it.
+**Simple:** A school register listing each class, each pupil and which teacher is responsible for them.
+
+### mainline kernel (upstream kernel)
+**Meaning:** The official Linux kernel source tree that releases are cut from, into which changes flow through subsystem maintainers; 'upstreaming' means getting code accepted there instead of carrying private patches.
+**Usage:** "Let's upstream the driver so we stop rebasing it on every kernel release."
+**Related:** out-of-tree module, checkpatch.pl, no stable kernel ABI
+**Plain:** The official shared version of Linux. Getting your changes into it means everyone gets them and you no longer have to maintain them yourself.
+**Simple:** Getting your recipe into the official cookbook instead of keeping a handwritten card taped inside your copy.
+
+### major / minor number
+**Meaning:** The pair of numbers identifying a Linux device file: the major number selects the driver and the minor number selects which device instance that driver handles. Together they form a dev_t.
+**Usage:** "Use alloc_chrdev_region so the kernel picks a free major number instead of hard-coding one."
+**Related:** device node, character device (char device), block device
+**Plain:** Two numbers attached to a device file: the first says which driver handles it, the second says which of that driver's devices it is.
+**Simple:** A street number and flat number: the building, then the exact door.
+
+### misc device (miscdevice)
+**Meaning:** A Linux helper for registering a simple character device that shares the misc major number and gets an automatically assigned minor and /dev node, avoiding full cdev setup.
+**Usage:** "It's one control node, so just register a miscdevice instead of allocating a whole chrdev region."
+**Related:** character device (char device), major / minor number, device node
+**Plain:** A shortcut in Linux for creating one simple device file without the usual setup paperwork.
+**Simple:** Renting a mailbox at the post office instead of building your own mail room.
+
+### driver mmap (remap_pfn_range)
+**Meaning:** A driver implementing the mmap file operation to map device registers or kernel buffers into a process's address space, typically using remap_pfn_range, io_remap_pfn_range or vm_insert_page.
+**Usage:** "Implement mmap with remap_pfn_range so user space can read the frame buffer without copying."
+**Related:** memory-mapped file, File Operations, copy_to_user / copy_from_user, page frame number (PFN) database
+**Plain:** A way for a driver to let a normal program see a device's memory directly, so data does not have to be copied back and forth.
+**Simple:** Giving a visitor a window into the warehouse instead of carrying every box out to them.
+
+### module signing (Linux)
+**Meaning:** Linux support for cryptographically signing kernel modules and verifying the signature on load; with enforcement enabled, unsigned or wrongly signed modules are rejected.
+**Usage:** "Sign the DKMS module with the MOK key or it won't load with Secure Boot enabled."
+**Related:** Secure Boot, kernel lockdown, Driver Signing, tainted kernel
+**Plain:** Linux can check a digital signature on each add-on module before loading it, and refuse modules that are not signed by a trusted key.
+**Simple:** A sealed letter with a wax stamp: if the seal is wrong, it is not opened.
+
+### MODULE_LICENSE (module license declaration)
+**Meaning:** A macro declaring a Linux module's license; GPL-compatible values allow access to EXPORT_SYMBOL_GPL symbols, while others taint the kernel as proprietary.
+**Usage:** "Without a GPL MODULE_LICENSE the module taints the kernel and can't link to GPL-only exports."
+**Related:** EXPORT_SYMBOL / EXPORT_SYMBOL_GPL, tainted kernel, LKM (Loadable Kernel Module)
+**Plain:** A label inside a Linux add-on module saying which license it uses. Open-licensed modules get access to more features; others mark the system as using closed code.
+**Simple:** A membership card: members get into every room, guests get a visitor sticker and fewer rooms.
+
+### monolithic kernel vs microkernel
+**Meaning:** Two OS kernel designs: a monolithic kernel runs drivers, filesystems and networking in one privileged address space, while a microkernel keeps only minimal services there and runs the rest as isolated user-space servers. Hybrid kernels mix both.
+**Usage:** "Linux is monolithic, so a buggy driver can take down the whole system; on a microkernel it would just restart."
+**Related:** operating system kernel (OS kernel), kernel mode, user-space driver
+**Plain:** Two ways to build an operating system's core: one big program that does everything with full power, or a tiny core with most jobs done by separate, safer helper programs.
+**Simple:** One chef cooking everything versus a head chef directing independent stations that can be swapped out if one fails.
+
+### NAPI (New API, network polling)
+**Meaning:** The Linux network driver interface that switches from per-packet interrupts to polling under load: the IRQ schedules a poll function that processes a budget of packets with interrupts disabled.
+**Usage:** "Enable NAPI in the driver; under load we were taking an interrupt per packet."
+**Related:** interrupt coalescing, Net Device, Softirq, Skb (Socket Buffer)
+**Plain:** A Linux technique for network cards: when traffic is heavy, the system stops reacting to every single packet and instead collects them in batches.
+**Simple:** When the doorbell rings constantly, you just stand at the door and let the queue in.
+
+### no stable kernel ABI (unstable in-kernel API)
+**Meaning:** The Linux policy that internal kernel interfaces may change in any release, so out-of-tree modules must be rebuilt and adapted per kernel; only the user-space ABI, such as syscalls, is kept stable.
+**Usage:** "Our binary driver broke again on the new release; that's the no-stable-ABI policy, so let's upstream it."
+**Related:** mainline kernel, out-of-tree module, ABI (application binary interface)
+**Plain:** Linux does not promise that its internal connection points stay the same between versions, so add-on modules must be rebuilt for each version. Only the interface for normal programs stays fixed.
+**Simple:** A theatre that rearranges backstage every season, though the audience entrance never moves.
+
+### out-of-tree module
+**Meaning:** A Linux kernel module whose source lives outside the official kernel tree and is built separately against kernel headers, often via DKMS; it must track internal API changes and taints the kernel.
+**Usage:** "Every kernel update breaks the out-of-tree module, so DKMS rebuilds it on install."
+**Related:** DKMS (Dynamic Kernel Module Support), kernel headers, tainted kernel, mainline kernel
+**Plain:** An add-on for Linux that is kept and built separately from the official code, so it must be rebuilt and fixed whenever Linux changes.
+**Simple:** An aftermarket car part not made by the car maker, which may need adjusting for every new model.
+
+### pinctrl (pin control subsystem)
+**Meaning:** The Linux subsystem that configures SoC pins: multiplexing each pin to a function such as UART, I2C or GPIO and setting bias, drive strength and other electrical properties, usually from the device tree.
+**Usage:** "The UART is silent because pinctrl still muxes those pads as GPIOs."
+**Related:** gpiod, Device Tree, platform device / platform driver
+**Plain:** The part of Linux that decides what each physical pin on a chip is used for, and how it behaves electrically.
+**Simple:** A switchboard deciding whether each wall socket powers a lamp, a TV or nothing.
+
+### printk (dev_err, pr_info)
+**Meaning:** The Linux kernel logging function and its wrappers, which write leveled messages to the kernel ring buffer read with dmesg; dev_* variants prefix the device name.
+**Usage:** "Use dev_err instead of printk so the log shows which device failed."
+**Related:** bpf_trace_printk, Oops, logging
+**Plain:** The way Linux core code writes messages to the system log, which you can read with a command called dmesg.
+**Simple:** A ship's logbook where the crew notes important events with a level of urgency.
+
+### READ_ONCE / WRITE_ONCE
+**Meaning:** Linux kernel macros that force a single, untorn access to a shared variable and stop the compiler from merging, repeating or eliminating it. They do not order memory between CPUs; barriers or atomics are still needed for that.
+**Usage:** "Mark the lockless flag read with READ_ONCE so the compiler doesn't hoist it out of the loop."
+**Related:** Memory Barrier, Atomic Operation, KCSAN (Kernel Concurrency Sanitizer)
+**Plain:** Markers in Linux code saying 'really read or write this value exactly once, right here', so the compiler cannot cleverly skip or split it.
+**Simple:** Telling a helper: actually look at the clock now, don't just repeat what it said earlier.
+
+### regmap
+**Meaning:** A Linux kernel abstraction for device register access that hides whether registers sit on I2C, SPI or MMIO, adding caching, bulk access and debugfs dumps behind one API.
+**Usage:** "Convert the codec to regmap and you get register caching and debugfs for free."
+**Related:** I2C / SPI client driver, hardware register, MMIO (Memory-Mapped I/O)
+**Plain:** A single toolkit in Linux for reading and writing a chip's settings, whatever kind of connection the chip uses.
+**Simple:** A universal remote that works the same whether the TV uses infrared or Bluetooth.
+
+### request_firmware
+**Meaning:** A Linux kernel API that loads a device firmware blob from the filesystem, typically /lib/firmware, so drivers can upload it to hardware at probe or resume time.
+**Usage:** "Probe fails with -ENOENT because request_firmware can't find the blob in /lib/firmware."
+**Related:** firmware, probe and remove callbacks, device driver
+**Plain:** A Linux function drivers use to fetch a device's own small program from a disk folder and send it to the hardware when it starts.
+**Simple:** A musician fetching their sheet music from the library before the concert starts.
+
+### request_irq / threaded IRQ
+**Meaning:** Linux APIs for registering an interrupt handler; request_threaded_irq splits it into a quick hard-IRQ part and a thread function that runs in process context and may sleep.
+**Usage:** "Use request_threaded_irq; the handler has to talk over I2C, which can sleep."
+**Related:** ISR (Interrupt Service Routine), Hard IRQ, Bottom Half, Workqueue
+**Plain:** Linux functions that tell the system which driver code to run when a device signals it. The threaded version does the slow part in a separate background task.
+**Simple:** A receptionist takes the call quickly and passes the long conversation to a colleague.
+
+### Rust for Linux
+**Meaning:** The effort and infrastructure for writing Linux kernel code, mainly drivers, in Rust, using safe abstractions over kernel APIs to prevent memory-safety bugs; support has been in mainline since 6.1.
+**Usage:** "The new GPU driver is written against the Rust for Linux bindings, so most of it is safe code."
+**Related:** memory safety, device driver, mainline kernel
+**Plain:** Work to let parts of Linux, mostly drivers, be written in the Rust language, which prevents many memory mistakes that cause crashes and security holes.
+**Simple:** Building with interlocking bricks that cannot be fitted wrongly, instead of loose bricks and mortar.
+
+### SMEP / SMAP (Supervisor Mode Execution/Access Prevention)
+**Meaning:** x86 CPU features that stop kernel-mode code from executing (SMEP) or, outside explicitly allowed windows, accessing (SMAP) user-space pages, blocking exploits that redirect the kernel to attacker-controlled user memory.
+**Usage:** "With SMAP on, any direct user pointer dereference faults; use copy_from_user."
+**Related:** SMEP bypass, copy_to_user / copy_from_user, kernel space vs user space
+**Plain:** Processor safety features that stop the powerful core of the operating system from running or reading code planted in normal program memory.
+**Simple:** Security staff who refuse to follow instructions written on notes passed in from the public lobby.
+
+### syzkaller
+**Meaning:** An unsupervised, coverage-guided kernel fuzzer that generates syscall sequences from templates, runs them in VMs and reports crashes with reproducers; its public instance continuously fuzzes Linux.
+**Usage:** "syzbot found a use-after-free in our driver and even attached a C reproducer."
+**Related:** coverage-guided fuzzing, KASAN (Kernel Address Sanitizer), Syscall (System Call)
+**Plain:** A testing tool that bombards an operating system's core with huge numbers of random but sensible requests to find crashes and security bugs.
+**Simple:** A robot pressing every button combination on a vending machine all night to find one that jams it.
+
+### tainted kernel
+**Meaning:** A Linux state flag set when something compromises debugging trust, such as loading a proprietary, unsigned or out-of-tree module, a forced load or a prior oops; taint letters appear in crash reports.
+**Usage:** "Upstream won't look at the oops because the kernel is tainted by the proprietary GPU module."
+**Related:** MODULE_LICENSE, out-of-tree module, Oops, module signing
+**Plain:** A mark Linux sets when something unofficial or broken has been loaded, warning anyone reading a crash report that it may not be Linux's fault.
+**Simple:** A warranty sticker that breaks when you open the device yourself.
+
+### tracepoint (static tracepoint)
+**Meaning:** A static instrumentation hook compiled into the Linux kernel at a meaningful point with a defined set of fields; it costs almost nothing when disabled and can be consumed by ftrace, perf or eBPF.
+**Usage:** "Hook the sched_switch tracepoint instead of a kprobe; its format won't break on the next kernel."
+**Related:** ftrace (function tracer), Kprobes (Kernel Probes), eBPF (Extended Berkeley Packet Filter), ETW Provider
+**Plain:** A built-in checkpoint in the Linux code that tracing tools can switch on to record when something happens, with almost no cost when switched off.
+**Simple:** Motion-sensor cameras built into a hallway that only record when you turn them on.
+
+### IDT (Interrupt Descriptor Table)
+**Meaning:** The x86 table mapping each interrupt and exception vector, such as page fault or general protection fault, to its kernel handler; the CPU consults it on every trap and hardware interrupt.
+**Usage:** "A double fault means the CPU faulted again while delivering the page fault, so check the IDT entry and the kernel stack."
+**Related:** Interrupt Vector, Trap Frame, Exception Code, ISR (Interrupt Service Routine)
+**Plain:** A table the processor looks at whenever something interrupts normal work, such as an error or a device signal, to find which piece of system code should handle it.
+**Simple:** An emergency contact list by the phone: fire, call this number; flood, call that one.
+
+### UIO (Userspace I/O)
+**Meaning:** A minimal Linux framework where a tiny kernel stub exposes device memory and interrupts through /dev/uioN, letting the rest of the driver run in user space via mmap and read.
+**Usage:** "For the FPGA we use UIO: mmap the registers and block on read() for interrupts."
+**Related:** VFIO, user-space driver, device node
+**Plain:** A small Linux helper that lets a normal program control a simple device directly, so most of the driver does not have to live inside the system core.
+**Simple:** The landlord gives you a key to the meter cupboard so you can read it yourself.
+
+### uname -r (kernel release)
+**Meaning:** The command printing the running Linux kernel release string, used to locate the matching /lib/modules directory and headers when building or installing modules.
+**Usage:** "Install linux-headers-$(uname -r) so the module builds against the running kernel."
+**Related:** kernel headers, out-of-tree module, insmod / modprobe / rmmod / lsmod
+**Plain:** A command that shows exactly which version of Linux is currently running, needed to pick matching add-ons.
+**Simple:** Checking your car's exact model year before buying spare parts.
+
+### URB (USB Request Block)
+**Meaning:** The Linux structure a USB driver fills in to describe a transfer to an endpoint and submits asynchronously to the USB core with usb_submit_urb; a completion callback reports the result.
+**Usage:** "Resubmit the interrupt URB in the completion handler or you'll stop getting key events."
+**Related:** USB endpoint, IRP (I/O Request Packet), Completion Routine
+**Plain:** A form a Linux USB driver fills in to ask for data to be sent to or received from a USB device, with a note to call back when done.
+**Simple:** Filling in a courier slip, handing over the parcel, and getting a text when it's delivered.
+
+### user-space driver
+**Meaning:** A driver whose device logic runs in an ordinary process instead of the kernel, accessing hardware through interfaces like UIO, VFIO, libusb or UMDF, trading some performance and features for isolation and easier development.
+**Usage:** "Make it a user-space driver over libusb; a crash then kills the daemon, not the machine."
+**Related:** UIO (Userspace I/O), VFIO, UMDF (User-Mode Driver Framework), DPDK
+**Plain:** Software that controls a device while running as a normal program, not inside the system core, so if it crashes the whole computer keeps going.
+**Simple:** A contractor working from a site office instead of the control room: mistakes stay contained.
+
+### V4L2 (Video4Linux2)
+**Meaning:** The Linux kernel API and driver framework for video capture and processing devices such as cameras, tuners and codecs, using ioctls and buffer queues on /dev/videoN.
+**Usage:** "The camera shows up as /dev/video0, so we stream frames with V4L2 mmap buffers."
+**Related:** device node, IOCTL in Linux, DMA Buffer
+**Plain:** The standard Linux system for webcams, TV tuners and video hardware, giving programs one way to capture video from them.
+**Simple:** A universal camera mount that fits any brand, so the tripod works the same.
+
+### VFIO (Virtual Function I/O)
+**Meaning:** A Linux framework that safely exposes a PCI or platform device to user space, using the IOMMU to confine its DMA, so VMs can use device passthrough and user-space drivers like DPDK cannot DMA into arbitrary memory.
+**Usage:** "Bind the NIC to vfio-pci and pass it through to the VM."
+**Related:** IOMMU (Input-Output Memory Management Unit), SR-IOV (Single Root I/O Virtualization), user-space driver, DPDK
+**Plain:** A Linux feature that hands a whole hardware device to a program or virtual machine while hardware guards keep it from touching any memory it shouldn't.
+**Simple:** Lending a guest your car but with a key that only opens their own garage.
+
+### vmalloc
+**Meaning:** A Linux kernel allocator returning memory that is virtually contiguous but may be physically scattered, mapped through page tables; useful for large buffers but slower and unsuitable for DMA.
+**Usage:** "The table is 8 MB, so use kvmalloc and let it fall back to vmalloc."
+**Related:** kmalloc / kfree, buddy allocator, Page Table, DMA mapping API
+**Plain:** A way to get a large block of memory in the Linux core that looks continuous to the program but is actually made of pieces scattered around.
+**Simple:** Books in one catalogue order even though they sit on shelves all over the building.
+
+### vmlinux / bzImage
+**Meaning:** vmlinux is the uncompressed, statically linked Linux kernel ELF file with symbols, used for debugging; bzImage is the compressed, bootable x86 kernel image the bootloader loads.
+**Usage:** "Load vmlinux into crash or gdb; the bzImage has no debug symbols."
+**Related:** kdump, Symbol Files, kallsyms
+**Plain:** Two forms of the Linux core program: a large version full of labels for debugging, and a squeezed version the computer actually starts from.
+**Simple:** A full annotated script for rehearsal, and a pocket-sized copy used on stage.
+
+### XDP (eXpress Data Path)
+**Meaning:** A Linux eBPF hook that runs a program on each received packet in the network driver, before an skb is allocated, to drop, pass, redirect or transmit it at very high speed.
+**Usage:** "We drop the DDoS traffic in XDP before it ever reaches the network stack."
+**Related:** eBPF (Extended Berkeley Packet Filter), DPDK, NAPI, Skb (Socket Buffer)
+**Plain:** A Linux feature that runs a tiny program on every incoming network packet right at the network card's driver, so bad traffic can be thrown away very early and fast.
+**Simple:** A bouncer at the car park entrance, turning troublemakers away before they reach the club door.
+
+### initcall levels (module_init ordering)
+**Meaning:** The ordered stages, such as early, core, subsys, fs, device and late, in which built-in Linux kernel init functions run at boot; module_init maps to the device level when code is built in.
+**Usage:** "The driver probes before its clock provider exists, so move the provider to subsys_initcall or use deferred probe."
+**Related:** Init Function, LKM (Loadable Kernel Module), probe and remove callbacks
+**Plain:** Linux starts its built-in parts in a set order of stages at boot, so basic services exist before the parts that depend on them.
+**Simple:** Building a house: foundation, then walls, then roof, then furniture.

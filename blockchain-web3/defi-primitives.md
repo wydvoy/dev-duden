@@ -305,3 +305,59 @@
 **Related:** DeFi (decentralized finance), Liquidity Pool, Lending/Collateral
 **Plain:** Total value locked is how much money people have deposited into a crypto service. It is used as a rough sign of how popular it is.
 **Simple:** Like counting how much cash is sitting in all of a bank's vaults.
+
+### Chainlink (Chainlink oracle network)
+**Meaning:** A decentralized oracle network whose independent node operators fetch and aggregate off-chain data, most widely price feeds, and publish it to smart contracts. It also offers verifiable randomness (VRF), automation and cross-chain messaging (CCIP).
+**Usage:** "Read the price from the Chainlink feed and reject it if updatedAt is too stale."
+**Related:** Oracle, Oracle Manipulation, Chainlink VRF, TWAP oracle (time-weighted average price)
+**Plain:** Chainlink is a network that brings outside information, like current prices, onto blockchains so smart contracts can use it.
+**Simple:** Like a panel of independent reporters whose combined reading of the stock price gets posted on a public board.
+
+### DEX aggregator (swap aggregator)
+**Meaning:** A service that finds the best execution for a token swap by searching many decentralized exchanges and splitting or routing the trade across pools, returning a single transaction that executes the route with slippage protection.
+**Usage:** "Route swaps through an aggregator; on large trades the split route saves almost a percent."
+**Related:** DEX (decentralized exchange), Slippage, Liquidity Pool, Automated Market Maker (AMM)
+**Plain:** A DEX aggregator checks many crypto exchanges at once and splits your trade between them to get you the best overall price.
+**Simple:** Like a flight comparison site that books part of your trip with one airline and part with another to get the cheapest total.
+
+### TWAP oracle (time-weighted average price)
+**Meaning:** A price oracle that reports an asset's average price over a time window, computed from accumulated on-chain prices such as Uniswap's cumulative ticks. Averaging makes single-block price manipulation, like flash-loan attacks, far more expensive, at the cost of lag.
+**Usage:** "Use a 30-minute TWAP for collateral pricing; spot price can be moved with a flash loan."
+**Related:** Oracle Manipulation, Flash Loan Attack, Uniswap, Chainlink (Chainlink oracle network)
+**Plain:** A TWAP (time-weighted average price) oracle gives smart contracts an average price over a period instead of the latest price, making brief fake price spikes much harder.
+**Simple:** Like judging a shop's prices by its average over a month, not by one flash sale on a single afternoon.
+
+### Uniswap
+**Meaning:** A widely used decentralized exchange protocol on Ethereum and other chains built on automated market makers. v2 popularized the constant-product pool, v3 added concentrated liquidity and v4 added hooks, and its designs are widely forked.
+**Usage:** "Seed a Uniswap v3 pool with a narrow range around the launch price."
+**Related:** Automated Market Maker (AMM), Liquidity Pool, DEX (decentralized exchange), Slippage
+**Plain:** Uniswap is a popular crypto exchange run entirely by smart contracts. People trade against shared pools of tokens instead of with a company in the middle.
+**Simple:** Like a self-service currency booth where the exchange rate shifts automatically depending on how much of each currency is left inside.
+
+### Chainlink VRF
+**Meaning:** Chainlink's service that delivers random numbers to smart contracts together with a cryptographic proof, checked on-chain, that the value was generated correctly and not manipulated by the oracle, miners or users.
+**Usage:** "Pick the raffle winner with Chainlink VRF; blockhash randomness can be gamed by validators."
+**Related:** VRF (Verifiable Random Function), on-chain randomness (weak randomness), Chainlink (Chainlink oracle network), Oracle
+**Plain:** Chainlink VRF gives smart contracts random numbers along with proof that nobody rigged them, useful for fair lotteries or games.
+**Simple:** Like a lottery draw filmed and sealed by a notary, so anyone can check the balls weren't swapped.
+
+### order book DEX (CLOB DEX)
+**Meaning:** A decentralized exchange that matches buy and sell limit orders in a central limit order book (CLOB), like traditional exchanges, rather than trading against AMM pools. Usually run on high-throughput chains, appchains or with off-chain matching and on-chain settlement.
+**Usage:** "Market makers prefer the order book DEX because they can quote tight limit orders."
+**Related:** DEX (decentralized exchange), Automated Market Maker (AMM), Appchain (Application-Specific Chain), Front-running
+**Plain:** An order book DEX is a crypto exchange where people post the prices they want to buy or sell at, and matching orders are paired up, much like a stock exchange.
+**Simple:** Like a market noticeboard where buyers and sellers pin their prices, and a deal happens when two notes match.
+
+### proof of reserves (PoR)
+**Meaning:** An attestation, often using Merkle trees of customer balances and signed on-chain addresses, that a custodian such as an exchange holds assets at least equal to its customers' deposits. Without liabilities and audits it can still hide debts.
+**Usage:** "Publish proof of reserves monthly, with a Merkle root so each user can check their balance is included."
+**Related:** Merkle Proof, custodial vs non-custodial wallet, Stablecoin, Merkle Tree
+**Plain:** Proof of reserves is when a crypto company publicly shows that it really holds enough coins to cover all its customers' deposits.
+**Simple:** Like a bank opening its vault for a public count and letting each customer check their deposit is on the list.
+
+### USDC and USDT (USD Coin, Tether)
+**Meaning:** The two largest fiat-backed stablecoins, each a token pegged to the US dollar and issued on many blockchains by a company (Circle and Tether) holding reserves mostly in cash and short-term US Treasuries. Issuers handle minting and redemption and can freeze addresses.
+**Usage:** "Accept both USDC and USDT, but check the token contract per chain; the decimals differ on some."
+**Related:** Stablecoin, ERC-20 (Fungible Token), proof of reserves (PoR), Minting (Token Mint)
+**Plain:** USDC and USDT are the most popular stablecoins: digital tokens meant to always be worth one US dollar, backed by money their issuing companies hold.
+**Simple:** Like casino chips worth exactly one dollar each, because the cashier keeps a real dollar behind the counter for every chip.

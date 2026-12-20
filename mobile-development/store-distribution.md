@@ -762,3 +762,31 @@
 **Related:** App Store (Apple App Store), App Store Server Notifications (Apple), in-app purchase, entitlement (rights check)
 **Plain:** Apple's built-in tool that lets apps sell extras and subscriptions inside the app and check what a user has paid for.
 **Simple:** A shop's till system that rings up sales and remembers who bought a membership.
+
+### Ad Hoc distribution (iOS)
+**Meaning:** An iOS distribution method that installs signed builds directly on up to 100 devices per type registered by UDID in a provisioning profile, used for testing outside TestFlight and the App Store.
+**Usage:** "Register the client's iPad UDID and send an Ad Hoc build for the demo."
+**Related:** Provisioning Profile, UDID (Unique Device Identifier), TestFlight (Distribution), Enterprise Signing (In-House)
+**Plain:** A way to give a test version of an iPhone app to a short, registered list of specific devices, without going through the App Store.
+**Simple:** A private screening for a guest list of named people before the film reaches cinemas.
+
+### consumable and non-consumable purchase (in-app purchase types)
+**Meaning:** In-app purchase types: consumables are used up and can be bought repeatedly, like game coins, while non-consumables are bought once, owned permanently and must be restorable across devices.
+**Usage:** "Gems are consumable; the ad-free upgrade is non-consumable, so it needs Restore Purchases."
+**Related:** Subscriptions (Auto-Renewable), Restore Purchases, StoreKit (StoreKit 2), Google Play Billing Library
+**Plain:** Two kinds of things you can buy inside an app: items that get used up and bought again, and items you buy once and keep.
+**Simple:** Buying coffee every morning versus buying the coffee mug once and keeping it.
+
+### Google Play Billing Library
+**Meaning:** Google's Android library for selling digital goods and subscriptions through Google Play, handling product queries, purchase flows, acknowledgement and querying owned purchases, with server-side verification.
+**Usage:** "Acknowledge the purchase within three days, or Play Billing refunds it automatically."
+**Related:** Receipt Validation (Server-Side), Real-Time Developer Notifications (RTDN), consumable and non-consumable purchase, Subscriptions (Auto-Renewable)
+**Plain:** Google's toolkit for Android apps to sell things inside the app, like upgrades or subscriptions, with payment handled by Google Play.
+**Simple:** A shop inside a mall using the mall's own tills, so the mall handles every card payment.
+
+### mobile ads SDK (AdMob)
+**Meaning:** A library integrated into an app to request and display ads, such as banners, interstitials, rewarded and native ads, handling targeting, consent, mediation across ad networks and revenue reporting; Google AdMob is a widely used example.
+**Usage:** "Show the rewarded ad only after the consent form, and preload it so it opens instantly."
+**Related:** App Tracking Transparency (ATT), IDFA (Identifier for Advertisers), SDK Inventory / SDK Declaration, Free App / Freemium
+**Plain:** A piece of ready-made code app makers add to show adverts inside their app and earn money when people see or tap them.
+**Simple:** Renting the side of your house to a billboard company: they bring the posters, you get paid.

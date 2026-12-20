@@ -230,3 +230,52 @@
 **Related:** failover, redundancy, single point of failure, SLO
 **Plain:** Building a system so it keeps working even when some parts fail, usually by having spare copies ready to take over automatically.
 **Simple:** A plane with two engines can keep flying if one stops.
+
+### change management (change advisory board, CAB)
+**Meaning:** An IT operations process that records, assesses, approves and schedules changes to production systems to reduce the risk of outages. Formal setups use a change advisory board; modern teams automate low-risk standard changes through CI/CD.
+**Usage:** "Database failovers count as normal changes, so they need a ticket and CAB approval."
+**Related:** change freeze, deployment, ITIL, postmortem
+**Plain:** A formal process for planning, checking and approving changes to live systems so updates do not accidentally break things.
+**Simple:** Like a building that requires a permit and an inspection before anyone knocks down a wall.
+
+### DevOps
+**Meaning:** A culture and set of practices that bring software development and IT operations together, with shared ownership, automation of build, test and deployment, infrastructure as code and fast feedback from production. Goals include frequent, reliable releases.
+**Usage:** "In a DevOps setup the team that writes the service also deploys and runs it."
+**Related:** CI/CD, SRE, infrastructure as code, platform engineering
+**Plain:** A way of working where the people who build software and the people who run it work as one team, automating releases so they are fast and safe.
+**Simple:** Like chefs who cook, serve and hear diners' feedback themselves instead of passing plates to a separate team.
+
+### DR strategies (backup and restore, pilot light, warm standby, multi-site)
+**Meaning:** Disaster recovery approaches ordered by cost and recovery speed: backup and restore rebuilds from backups; pilot light keeps core data replicated with minimal servers; warm standby runs a scaled-down copy; multi-site active-active runs full capacity in several locations.
+**Usage:** "A warm standby meets our 15-minute RTO; pilot light would take an hour to scale up."
+**Related:** disaster recovery (DR), RTO, RPO, failover
+**Plain:** Different levels of backup plans for a major outage, from cheap and slow to restore up to expensive copies that can take over almost instantly.
+**Simple:** Like spare keys at home, a spare car in the garage, or a second fully-stocked house you could move into today.
+
+### noisy neighbor
+**Meaning:** A tenant or workload on shared infrastructure that uses so much CPU, disk I/O, network or cache that it degrades performance for others on the same host or cluster. Mitigations include resource limits, quotas and isolation.
+**Usage:** "Latency jumped because a noisy neighbor on the same node was saturating the disk."
+**Related:** multi-tenancy, resource limits, throttling, thin provisioning
+**Plain:** When one user on a shared server hogs resources and makes everything slower for the others sharing it.
+**Simple:** Like a flatmate running the washing machine, dishwasher and three showers, so your shower turns to a trickle.
+
+### platform engineering (internal developer platform, IDP)
+**Meaning:** The discipline of building and running an internal developer platform: self-service tools, templates and paved paths for deploying, observing and operating services, so product teams ship without each team managing infrastructure details.
+**Usage:** "The platform team gives us a template that creates the repo, pipeline and dashboards in one click."
+**Related:** DevOps, golden path, developer portal, infrastructure as code
+**Plain:** A team that builds ready-made tools and shortcuts so other developers can launch and run their software themselves without deep server knowledge.
+**Simple:** Like a shared office kitchen with tools set up, so each team can cook without building its own kitchen.
+
+### production readiness review (PRR)
+**Meaning:** A structured check before a service launches or takes significant traffic, covering monitoring, alerting, on-call, capacity, failure modes, security, backups and runbooks. It is often a prerequisite for SRE support.
+**Usage:** "We can't take the launch traffic until the production readiness review signs off on alerts and runbooks."
+**Related:** SRE, runbook, on-call, launch checklist
+**Plain:** A checklist review before a new service goes live, making sure it can be watched, supported and recovered if something breaks.
+**Simple:** Like a pre-flight checklist pilots run before take-off, even when they're sure the plane is fine.
+
+### status page
+**Meaning:** A public or internal web page that shows the current health of a service's components and publishes incident updates and scheduled maintenance. It is usually hosted separately so it stays reachable during outages.
+**Usage:** "Post an investigating update on the status page before support gets flooded with tickets."
+**Related:** incident, uptime, SLA, incident communication
+**Plain:** A web page where a company shows whether its services are working and posts updates when something goes wrong.
+**Simple:** Like the departures board at a train station that shows which trains are running and which are delayed.

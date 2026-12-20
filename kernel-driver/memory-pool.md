@@ -228,3 +228,59 @@
 **Related:** DriverUnload, Lookaside List, Object Reuse
 **Plain:** Lookaside list free returns a memory block to the lookaside list so it can be reused later. If the list is full, the block is released instead.
 **Simple:** You put your cup back on the rack for the next person; if the rack is full, it goes to the cupboard.
+
+### poolmon / !pool / !poolused
+**Meaning:** Windows tools for inspecting kernel pool usage: poolmon shows live allocations by pool tag, while the WinDbg extensions !pool and !poolused inspect a specific allocation or summarize usage per tag in a dump or live session.
+**Usage:** "poolmon shows our tag growing steadily, so it's a nonpaged pool leak; confirm with !poolused in the dump."
+**Related:** Pool Tag, Pool Tracking, WinDbg, Memory Leak
+**Plain:** Windows tools that show how much core system memory each driver is using, labelled by a short tag, to find which one is leaking.
+**Simple:** A utility meter per apartment, revealing which tenant leaves the taps running.
+
+### commit charge (commit limit)
+**Meaning:** In Windows, the total virtual memory that has been promised to processes and the system and must be backed by RAM or the paging file; when it reaches the commit limit, allocations fail even if physical RAM looks free.
+**Usage:** "The box has free RAM but hit the commit limit, so grow the pagefile."
+**Related:** paging file, Memory Leak, Paged Pool
+**Plain:** The amount of memory Windows has promised to programs. It cannot promise more than real memory plus disk overflow space, even if not all promised memory is in use.
+**Simple:** A hotel can only take as many bookings as it has rooms, even if some guests haven't arrived yet.
+
+### contiguous memory allocation (MmAllocateContiguousMemory)
+**Meaning:** A Windows kernel routine that allocates physically contiguous nonpaged memory within an address range, for devices that cannot do scatter-gather DMA; such memory gets scarce as RAM fragments.
+**Usage:** "The legacy card needs one 4 MB physically contiguous buffer, so allocate it early with MmAllocateContiguousMemory."
+**Related:** Scatter-Gather List, DMA (Direct Memory Access), NonPaged Pool, Coherent DMA
+**Plain:** A Windows function that grabs one unbroken stretch of real memory for a device that can't handle data spread across many places.
+**Simple:** Booking a whole row of seats together at a cinema rather than scattered single seats.
+
+### ExAllocatePool2 / ExAllocatePool3
+**Meaning:** Modern Windows kernel pool allocation APIs that replace ExAllocatePoolWithTag, take POOL_FLAG values and zero memory by default to prevent uninitialized-memory disclosure.
+**Usage:** "Port the driver to ExAllocatePool2; the old ExAllocatePoolWithTag is deprecated and doesn't zero memory."
+**Related:** ExAllocatePoolWithTag, Pool Tag, pool flags, ExFreePoolWithTag
+**Plain:** Newer Windows functions drivers use to borrow memory, which wipe it clean first so old leftover data cannot leak.
+**Simple:** Getting a freshly cleaned hotel room instead of one with the last guest's notes still on the desk.
+
+### page frame number (PFN, PFN database)
+**Meaning:** A PFN is the index of a physical memory page; Windows keeps a PFN database with an entry per physical page recording its state, such as free, standby, modified or active, and its owner. Linux keeps the equivalent in struct page.
+**Usage:** "The bugcheck points at a corrupted PFN entry, so suspect a driver double-unlocking an MDL."
+**Related:** Page Table, MDL (Memory Descriptor List), Bugcheck 0x4E
+**Plain:** Every page of real memory has a number, and the system keeps a big table recording what each page is currently used for.
+**Simple:** A parking lot register listing each numbered bay and whether it is free, reserved or occupied.
+
+### paging file (pagefile.sys, page file)
+**Meaning:** The Windows disk file that backs pageable memory when RAM is short and, together with RAM, sets the commit limit; it is also used to write crash dumps.
+**Usage:** "Don't disable the paging file on servers; you lose crash dumps and the commit limit drops."
+**Related:** commit charge, Kernel Dump, Paged Pool
+**Plain:** A file on the disk that Windows uses as extra memory when real memory runs low. It also stores crash information.
+**Simple:** Storing seldom-used clothes in the attic when the wardrobe is full.
+
+### pool flags (POOL_FLAG_NON_PAGED, POOL_FLAG_UNINITIALIZED)
+**Meaning:** Flags passed to ExAllocatePool2 selecting pool type and behavior, such as POOL_FLAG_NON_PAGED or POOL_FLAG_PAGED, plus modifiers like POOL_FLAG_UNINITIALIZED to skip default zeroing and POOL_FLAG_RAISE_ON_FAILURE.
+**Usage:** "Pass POOL_FLAG_NON_PAGED since the buffer is touched at DISPATCH_LEVEL."
+**Related:** ExAllocatePool2 / ExAllocatePool3, NonPaged Pool, Paged Pool, Pool Type
+**Plain:** Options a Windows driver gives when asking for memory, such as 'must always stay in real memory' or 'skip cleaning it first'.
+**Simple:** Ticking boxes on a rental form: 'keep it ready at the front' or 'no need to clean'.
+
+### section object (mapped view)
+**Meaning:** A Windows memory object representing shareable memory, either file-backed or pagefile-backed; processes or drivers map views of it into address spaces with ZwMapViewOfSection to share data.
+**Usage:** "Create a named section and map a view in both the driver and the service to share the ring buffer."
+**Related:** memory-mapped file, Shared Memory, MDL (Memory Descriptor List)
+**Plain:** A Windows way to share one block of memory, or a file, between several programs, each seeing it through its own window.
+**Simple:** One whiteboard in a shared room that several teams can see through their own windows.

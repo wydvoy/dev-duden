@@ -174,3 +174,129 @@
 **Related:** IOPS, NVMe, latency, storage tier
 **Plain:** Two kinds of computer storage. Hard disks spin and use a moving arm, so they are slower; solid-state drives use memory chips, so they are faster but cost more.
 **Simple:** A record player has to move the needle to the song; a phone playlist jumps to any song instantly.
+
+### backup rotation (grandfather-father-son, GFS)
+**Meaning:** A retention scheme that keeps backups at several intervals, for example daily (son), weekly (father) and monthly (grandfather), reusing or deleting older copies. It balances storage cost against how far back you can restore.
+**Usage:** "With GFS we keep seven dailies, four weeklies and twelve monthlies."
+**Related:** backup retention, snapshot, RPO, incremental backup
+**Plain:** A plan for which backup copies to keep and for how long, such as recent daily ones plus fewer older weekly and monthly ones.
+**Simple:** Like keeping this week's receipts, one per week for the month, and one per month for the year.
+
+### backup tools (restic, Borg, Veeam)
+**Meaning:** Software that creates, schedules and restores backups. Open-source tools like restic and Borg do deduplicated, encrypted, incremental backups to local or cloud storage; enterprise suites like Veeam add VM-level backup and central management.
+**Usage:** "restic dedupes the snapshots, so nightly backups only upload the chunks that changed."
+**Related:** deduplication, incremental backup, snapshot, backup rotation
+**Plain:** Programs that make safe copies of your data, store only what changed since last time, lock them with encryption, and help you restore them.
+**Simple:** Like a photo album that only adds new pictures each night and keeps it locked.
+
+### block vs file vs object storage
+**Meaning:** Three storage access models: block storage exposes raw volumes a server formats with a file system; file storage shares a hierarchical file system over the network (NFS, SMB); object storage stores whole objects with metadata in flat buckets accessed by HTTP API.
+**Usage:** "Use block storage for the database, a file share for the legacy app, and object storage for user uploads."
+**Related:** Block storage (network disk), Object storage, NAS, SAN
+**Plain:** Three ways to store data: as a raw disk for one computer, as shared folders, or as items in a huge online warehouse fetched by name.
+**Simple:** Like an empty room you furnish yourself, a shared filing cabinet, or a coat check where you get items back by ticket.
+
+### Ceph
+**Meaning:** An open-source distributed storage system that provides object (RADOS Gateway, S3-compatible), block (RBD) and file (CephFS) storage from one cluster of commodity servers. It replicates or erasure-codes data across nodes and self-heals when disks fail.
+**Usage:** "Our OpenStack volumes live on Ceph RBD, so losing one storage node doesn't lose data."
+**Related:** distributed file system, erasure coding, Object storage, replication
+**Plain:** Free software that joins many ordinary servers into one big, self-repairing storage pool that can hold files, disks and objects.
+**Simple:** Like a library that keeps copies of every book in several branches, so one branch flooding loses nothing.
+
+### disk encryption (LUKS, dm-crypt)
+**Meaning:** Encrypting a whole disk or partition at the block level so data at rest is unreadable without a key. On Linux, dm-crypt does the encryption in the kernel and LUKS defines the on-disk header and key slots for passphrases.
+**Usage:** "All laptops need LUKS full-disk encryption, so a stolen device doesn't leak customer data."
+**Related:** encryption at rest, key management, TPM, block device
+**Plain:** Scrambling everything on a disk so that only someone with the right password or key can read it.
+**Simple:** Like a diary that's written in secret code, so a thief who takes it just sees gibberish.
+
+### disk quota
+**Meaning:** A file system limit on how much space or how many files (inodes) a user, group or project may use. Soft limits allow a grace period; hard limits reject further writes.
+**Usage:** "The build failed because the CI user hit its disk quota on the shared volume."
+**Related:** file system, inode, storage, resource limits
+**Plain:** A cap on how much storage space each person or group is allowed to use on a shared disk.
+**Simple:** Like each tenant getting one storage locker in the basement, and no more.
+
+### distributed file system (HDFS, GlusterFS)
+**Meaning:** A file system whose data and metadata are spread across many networked machines but presented as one namespace. Examples include HDFS for big data, GlusterFS and CephFS; they add capacity by adding nodes and replicate data for fault tolerance.
+**Usage:** "The Spark jobs read their input straight from HDFS, so the data stays close to the compute."
+**Related:** Ceph, NFS, replication, data locality
+**Plain:** A way of storing files across many computers that looks like one big shared drive to the people and programs using it.
+**Simple:** Like a set of shelves spread over many rooms, with one catalogue telling you where each book is.
+
+### Fibre Channel (FC)
+**Meaning:** A high-speed network technology and protocol stack dedicated to storage area networks, carrying block storage traffic (SCSI or NVMe) between servers and storage arrays over FC switches with low latency and lossless delivery.
+**Usage:** "The database hosts connect to the array over Fibre Channel, not the regular Ethernet network."
+**Related:** SAN, iSCSI, HBA, block storage
+**Plain:** A special high-speed network used only to connect servers to large storage systems in data centres.
+**Simple:** Like a private express road built only for delivery trucks between the warehouse and the shops.
+
+### fsck (file system check)
+**Meaning:** A Unix utility that checks a file system for inconsistencies, such as orphaned inodes or wrong block counts, and repairs them. It usually runs on an unmounted file system, for example after an unclean shutdown.
+**Usage:** "The volume wouldn't mount after the power cut, so we ran fsck from the rescue shell."
+**Related:** file system, journaling file system, inode, data corruption
+**Plain:** A tool that inspects a disk's filing system for damage, usually after a crash, and fixes what it can.
+**Simple:** Like a librarian checking the catalogue against the shelves after a storm and fixing mismatched entries.
+
+### hot spare (RAID rebuild)
+**Meaning:** An idle disk installed in a RAID array that the controller automatically uses to replace a failed disk. The rebuild then reconstructs the missing data onto it from mirror copies or parity, which takes time and stresses the remaining disks.
+**Usage:** "A disk died overnight, but the hot spare kicked in and the rebuild finished by morning."
+**Related:** RAID, parity, degraded mode, redundancy
+**Plain:** A spare disk kept in a storage system so it can automatically replace a broken one and get a copy of the lost data.
+**Simple:** Like a substitute player on the bench who runs on the moment a teammate is injured.
+
+### iSCSI (Internet Small Computer Systems Interface)
+**Meaning:** A protocol that carries SCSI block storage commands over TCP/IP, so servers (initiators) can use remote disks (targets) on a storage array as if they were local, over ordinary Ethernet.
+**Usage:** "Mount the iSCSI LUN on the new host and it shows up as /dev/sdb."
+**Related:** Fibre Channel, SAN, LUN, block storage
+**Plain:** A way for a computer to use a disk in another machine over a normal network, as if it were plugged in directly.
+**Simple:** Like streaming a film from a shop's shelf over the internet but watching it like it's in your own player.
+
+### NVMe (Non-Volatile Memory Express)
+**Meaning:** A storage protocol and interface designed for flash SSDs attached over PCIe, with many deep parallel command queues and low overhead, giving far lower latency and higher throughput than SATA or SAS. NVMe over Fabrics extends it across networks.
+**Usage:** "Moving the database to local NVMe dropped p99 write latency from milliseconds to microseconds."
+**Related:** SSD, PCIe, IOPS, TRIM
+**Plain:** A modern, very fast way for a computer to talk to its solid-state storage, built for speed rather than old spinning disks.
+**Simple:** Like replacing a single-lane road to the warehouse with a multi-lane motorway.
+
+### rsync
+**Meaning:** A file copying and synchronization tool that transfers only the differences between source and destination using a rolling checksum algorithm, locally or over SSH. It preserves permissions and timestamps and is widely used for backups and mirroring.
+**Usage:** "rsync the assets to the new server first, then a second run only copies what changed."
+**Related:** delta sync, SSH, incremental backup, mirroring
+**Plain:** A tool that copies files between places and, on later runs, sends only the parts that changed, saving time.
+**Simple:** Like updating a friend's copy of a book by mailing only the corrected pages, not the whole book.
+
+### software RAID vs hardware RAID (mdadm)
+**Meaning:** Software RAID is implemented by the operating system, such as Linux mdadm or ZFS, using the host CPU; hardware RAID uses a dedicated controller with its own processor and often a battery-backed cache, hiding the disks from the OS.
+**Usage:** "We use mdadm software RAID so a dead controller doesn't strand the array."
+**Related:** RAID, hot spare, battery-backed write cache, ZFS
+**Plain:** Two ways to combine several disks for safety or speed: letting the computer's own system manage them, or using a special add-on card.
+**Simple:** Like organizing your bookshelves yourself versus hiring a librarian with their own catalogue system.
+
+### tape backup (LTO)
+**Meaning:** Backing up to magnetic tape cartridges, today mostly the LTO (Linear Tape-Open) format, which offers very low cost per terabyte, long shelf life and offline storage that ransomware cannot reach, at the cost of slow sequential access.
+**Usage:** "Monthly backups go to LTO tape and get shipped offsite as our air-gapped copy."
+**Related:** air gap, backup rotation, archive, cold storage
+**Plain:** Saving backup copies onto cassette-like tapes that are cheap, last for years, and can be stored offline away from hackers.
+**Simple:** Like keeping a printed copy of important papers in a bank vault, slow to fetch but safe.
+
+### thin provisioning
+**Meaning:** Allocating storage capacity to volumes logically up front but consuming physical space only as data is actually written. It improves utilization but allows overcommitment, so pools must be monitored to avoid running out of space.
+**Usage:** "The volumes are thin provisioned, so 10 TB is promised but only 3 TB is actually used."
+**Related:** overcommitment, storage pool, TRIM, thin vs thick provisioned disk
+**Plain:** Promising storage space to users but only setting it aside when they actually fill it, so the total promised can exceed what really exists.
+**Simple:** Like a gym selling more memberships than it has machines, betting not everyone comes at once.
+
+### TRIM (discard)
+**Meaning:** A command, such as ATA TRIM or NVMe Deallocate, by which the operating system tells an SSD or thin-provisioned volume that certain blocks no longer hold data. This helps garbage collection, keeps write performance up and lets thin storage reclaim space.
+**Usage:** "Enable periodic fstrim so the SSDs and the thin pool get freed blocks back."
+**Related:** SSD, thin provisioning, NVMe, file system
+**Plain:** A signal the computer sends to a solid-state drive saying which spaces are now empty, so the drive can tidy up and stay fast.
+**Simple:** Like telling the cleaner which hotel rooms have checked out, so they can prepare them early.
+
+### battery-backed write cache (BBU, BBWC)
+**Meaning:** Memory cache on a RAID or storage controller that acknowledges writes before they reach the disks, protected by a battery or flash backup so unwritten data survives a power loss. It greatly speeds writes safely.
+**Usage:** "The controller switched to write-through because the BBU failed its learn cycle, so writes got slow."
+**Related:** write-back cache, hardware RAID, fsync, durability
+**Plain:** A small fast memory on a disk controller that holds data briefly before saving it, with a battery so nothing is lost if power fails.
+**Simple:** Like a waiter jotting orders on a notepad before entering them, with the notepad kept even in a blackout.

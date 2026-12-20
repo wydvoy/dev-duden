@@ -274,3 +274,45 @@ Terms for build pipelines, delivery patterns and release management.
 **Related:** production environment, smoke test, deployment pipeline, release
 **Plain:** A full practice copy of the live system where a new version is tried out before real customers see it.
 **Simple:** A dress rehearsal on the real stage before opening night.
+
+### alpha release (beta release, pre-release)
+**Meaning:** Early software releases before general availability: an alpha is feature-incomplete and usually internal, a beta is feature-complete but not yet stable and goes to wider testers. Versions are often tagged like 2.0.0-alpha.1 or 2.0.0-beta.3.
+**Usage:** "Ship it as 3.0.0-beta.1 so early adopters can try it without the stable channel picking it up."
+**Related:** release candidate (RC), general availability (GA), semantic versioning (semver), beta channel
+**Plain:** Early test versions of software released before the finished one. An alpha is rough and mostly internal; a beta is nearly done and shared with testers.
+**Simple:** A restaurant's soft opening for friends and family before the grand opening to the public.
+
+### dependency hell
+**Meaning:** The situation where a project's dependencies require conflicting, incompatible or deeply tangled versions of shared packages, so installing or upgrading one breaks another. Lock files, semantic versioning and isolated environments reduce it.
+**Usage:** "Upgrading the HTTP library dropped us into dependency hell: two plugins pin different major versions."
+**Related:** dependency, lock file, semantic versioning (semver), transitive dependency
+**Plain:** When the add-on pieces a program needs demand different, clashing versions of the same thing, so fixing one breaks another.
+**Simple:** Two board games each need the same dice, but one needs six-sided and the other ten-sided, and you own one set.
+
+### end of life (EOL)
+**Meaning:** The date after which a software version, platform or product no longer receives updates, security patches or support from its maintainers. Running EOL software leaves known vulnerabilities unpatched, so teams track EOL dates to plan upgrades.
+**Usage:** "That runtime version hits end of life in April; after that there are no security patches."
+**Related:** long-term support (LTS), deprecation, security patch, upgrade
+**Plain:** The date when the makers stop fixing or updating a product, so problems found after that stay unfixed.
+**Simple:** A phone model that no longer gets updates: it still turns on, but new security problems never get fixed.
+
+### long-term support (LTS)
+**Meaning:** A release line that the maintainers commit to supporting with security and bug fixes for an extended period, often several years, while newer feature releases come and go. Production systems usually standardize on LTS versions for stability.
+**Usage:** "Pin the base image to the current LTS; we don't want to chase a new major every six months."
+**Related:** end of life (EOL), release cycle, semantic versioning (semver), security patch
+**Plain:** A version of software that the makers promise to keep fixing for several years, so businesses can rely on it without upgrading often.
+**Simple:** Buying a car model the maker promises spare parts for ten years, instead of one discontinued next year.
+
+### dependency update bot (Dependabot, Renovate)
+**Meaning:** An automated service that scans a repository's manifests and lock files, detects outdated or vulnerable dependencies, and opens pull requests that bump them, often grouped and scheduled. CI then tests each update before a human merges.
+**Usage:** "Renovate opened twelve PRs overnight; let's group minor updates so it's one weekly PR."
+**Related:** dependency, lock file, pull request (PR, merge request), vulnerability scanning
+**Plain:** An automatic helper that notices when the outside software a project uses has newer or safer versions, and proposes the update.
+**Simple:** A pantry assistant that spots expiring jars and leaves fresh replacements on the counter for you to approve.
+
+### environment parity (dev/prod parity)
+**Meaning:** Keeping development, staging and production environments as similar as possible in software versions, backing services, configuration shape and data, so behaviour seen in one holds in the others. Containers and infrastructure as code make parity easier.
+**Usage:** "Staging runs SQLite but prod runs Postgres; that parity gap is why the migration only failed in prod."
+**Related:** twelve-factor app (12-factor app), staging environment, infrastructure as code (IaC), container
+**Plain:** Making the testing setup match the real live setup as closely as possible, so problems show up before customers see them.
+**Simple:** Rehearsing a play on the real stage with real props, not in a living room.

@@ -651,3 +651,115 @@
 **Related:** Nav2, SLAM, localization, path planning
 **Plain:** Getting a moving robot from where it is to where it should go without hitting anything, figuring out its position and route along the way.
 **Simple:** Like walking to a friend's house: know where you are, pick a route, and step around puddles.
+
+### collision geometry (robot collision model)
+**Meaning:** Simplified shapes attached to robot links and objects for collision checking, such as primitives, low-poly meshes or convex hulls from convex decomposition, kept separate from detailed visual meshes because checks must run thousands of times per plan.
+**Usage:** "Use capsules for the arm's collision geometry; the CAD mesh makes planning ten times slower."
+**Related:** Collision Checking, convex decomposition, URDF, Bounding Volume Hierarchy (BVH)
+**Plain:** Simple stand-in shapes, like boxes and tubes, that a robot uses to check whether it would bump into something, because exact shapes are too slow to check.
+**Simple:** Planning furniture moves with cardboard boxes of the right size instead of the real sofa.
+
+### coverage path planning
+**Meaning:** Planning a path that passes a robot's tool or sensor over every point of an area while avoiding obstacles, often by decomposing the area into cells swept in back-and-forth patterns. It is used for cleaning, mowing, painting and inspection.
+**Usage:** "Coverage path planning splits the room into cells and runs a boustrophedon sweep in each one."
+**Related:** Path Planning, Occupancy Grid, Costmap, frontier exploration
+**Plain:** Planning a route that makes a robot pass over every part of an area, like a lawn or a floor, without missing spots.
+**Simple:** Like mowing a lawn in neat back-and-forth stripes so no patch of grass gets skipped.
+
+### frontier exploration
+**Meaning:** An exploration strategy where a robot repeatedly drives to frontiers, the boundaries between mapped free space and unknown space in its occupancy map, until no reachable frontiers remain and the area is fully mapped.
+**Usage:** "Frontier exploration finished the floor plan in twenty minutes without anyone driving the robot."
+**Related:** Occupancy Grid, SLAM, coverage path planning, navigation goal
+**Plain:** The robot builds a map by repeatedly heading to the edge between places it has already seen and places it hasn't.
+**Simple:** Exploring a dark house by always walking toward the nearest doorway you haven't looked through yet.
+
+### navigation goal (goal pose)
+**Meaning:** The target position and orientation sent to a mobile robot's navigation stack, typically a stamped pose in the map frame. The planner computes a path to it and the controller drives the robot there.
+**Usage:** "Send the navigation goal in the map frame, not odom, or the robot drives to the wrong spot."
+**Related:** robot navigation, PoseStamped, Global Planner, Nav2
+**Plain:** The spot and facing direction you tell a robot to drive to.
+**Simple:** Like dropping a pin in a map app and also saying which way you want to be facing when you arrive.
+
+### grasp pose (grasp quality)
+**Meaning:** The position and orientation of a gripper relative to an object at which it closes to pick the object up, plus a quality score estimating how robust that grasp is to disturbances, slip or pose errors. Planners rank candidate grasps by this score.
+**Usage:** "The network outputs a hundred grasp poses; we take the highest-quality one that is reachable."
+**Related:** Grasp Planning, force closure, gripper, Pick-and-Place
+**Plain:** Where and at what angle a robot's hand should grab an object, plus a score for how secure that grip will be.
+**Simple:** Picking up a mug by the handle is a good grasp; pinching the rim is a risky one.
+
+### pure pursuit
+**Meaning:** A geometric path-tracking controller that steers a vehicle along the circular arc toward a lookahead point a fixed distance ahead on the path. Larger lookahead gives smoother but less precise tracking.
+**Usage:** "Increase the pure pursuit lookahead; at this speed the robot weaves around the path."
+**Related:** trajectory tracking control, Stanley controller, Ackermann Steering, Local Planner
+**Plain:** A simple way to follow a route: keep steering toward a point a little way ahead on the path.
+**Simple:** Like riding a bike by looking at a spot a few meters ahead on the road and steering toward it.
+
+### bin picking
+**Meaning:** An industrial task in which a robot picks parts that lie randomly piled in a bin, using 3D vision to find parts and their poses, then planning collision-free grasps around the bin walls and neighboring parts.
+**Usage:** "Bin picking fails when parts are shiny, so we added a structured-light camera."
+**Related:** 6D object pose estimation, grasp pose, Pick-and-Place, Structured Light
+**Plain:** A robot grabbing jumbled-up parts one by one out of a box, using a camera to see where each part lies.
+**Simple:** Like reaching into a messy bucket of toy blocks and pulling out one specific block at a time.
+
+### dexterous manipulation (in-hand manipulation)
+**Meaning:** Manipulation that uses multi-fingered hands or finger gaiting to reposition and reorient an object within the grasp, rather than only pick and place. It involves many contacts, slip and rolling, and is a frontier for learned control.
+**Usage:** "Dexterous manipulation lets the hand rotate the screwdriver into position without setting it down."
+**Related:** gripper, Tactile Sensor, imitation learning, force closure
+**Plain:** A robot hand moving an object around with its fingers, like turning or repositioning it, rather than simply grabbing and dropping it.
+**Simple:** Like rolling a pen between your fingers to get it into writing position without putting it down.
+
+### model predictive path integral (MPPI)
+**Meaning:** A sampling-based model predictive control method that simulates many randomly perturbed control sequences, weights them by cost, and averages them into the next control. It handles nonlinear dynamics and non-smooth costs and runs well on GPUs.
+**Usage:** "The MPPI controller samples two thousand rollouts per cycle on the GPU."
+**Related:** Model Predictive Control (MPC), Local Planner, Cost Function, Nav2
+**Plain:** A controller that tries out thousands of possible short-term moves in simulation, then blends the best ones into its next action.
+**Simple:** Like imagining many ways to cross a crowded room, then heading the way most good options point.
+
+### peg-in-hole (contact-rich manipulation)
+**Meaning:** A classic assembly benchmark where a robot inserts a peg into a tight-fitting hole. Because clearances are smaller than positioning error, it requires compliance, force feedback or search strategies rather than pure position control.
+**Usage:** "Peg-in-hole only works with impedance control; with stiff position control it jams every time."
+**Related:** impedance control, force control, Force-Torque Sensor, Pick-and-Place
+**Plain:** A test task where a robot pushes a rod into a snug hole, which needs feeling and gentle adjustment, not just precise movement.
+**Simple:** Like plugging a cable into the back of a TV you can't see, wiggling until it slides in.
+
+### planning scene
+**Meaning:** The world model a motion planner checks against: the robot's current state, attached objects, and collision geometry of known obstacles and sensed environment. In MoveIt it is maintained by a planning scene monitor and updated from sensors.
+**Usage:** "Add the table to the planning scene, or MoveIt will happily plan straight through it."
+**Related:** MoveIt, collision geometry, Collision Checking, OctoMap
+**Plain:** The robot's internal picture of itself and the objects around it, used to plan moves that won't hit anything.
+**Simple:** Like a floor plan with all the furniture drawn on it, which you check before moving a heavy box.
+
+### Stanley controller
+**Meaning:** A path-tracking control law for car-like vehicles that steers from the heading error plus a cross-track error term at the front axle whose effect shrinks as speed rises. It was developed for Stanford's 2005 DARPA Grand Challenge winner, Stanley.
+**Usage:** "Stanley tracks tighter than pure pursuit on the parking lot test, but oscillates at low speed."
+**Related:** pure pursuit, Ackermann Steering, trajectory tracking control, Local Planner
+**Plain:** A steering rule for self-driving cars that corrects both for pointing the wrong way and for drifting sideways off the path.
+**Simple:** Like a driver who straightens the car and also steers back toward the lane center when drifting.
+
+### multi-robot task allocation (MRTA)
+**Meaning:** Deciding which robot in a fleet performs which task, and often in what order, to optimize objectives such as completion time or travel distance. Methods range from auctions and assignment algorithms to optimization solvers.
+**Usage:** "The task allocation auction gives each pick order to the nearest idle robot."
+**Related:** Multi-Agent Path Finding (MAPF), data association (Hungarian algorithm), mobile robot, Task Planning
+**Plain:** Deciding which robot in a team does which job so the work gets done quickly and fairly.
+**Simple:** Like a dispatcher sending the nearest free taxi to each new passenger.
+
+### timed elastic band (TEB)
+**Meaning:** A local planner that represents the robot's path as a sequence of poses with time intervals and optimizes it for time, smoothness, obstacle clearance and kinematic limits, which suits car-like robots that must maneuver.
+**Usage:** "Use the TEB planner for the Ackermann robot; DWA can't plan the three-point turns."
+**Related:** Elastic Band, Local Planner, Dynamic Window Approach (DWA), Trajectory Optimization
+**Plain:** A planning method that treats the route like a stretchy rubber band with timing, pulling it tight and pushing it away from obstacles.
+**Simple:** Like a rubber band stretched between two pins that bends smoothly around obstacles in the way.
+
+### visibility graph
+**Meaning:** A graph whose nodes are a start, a goal and polygon obstacle vertices, with edges between every pair that can see each other without crossing an obstacle. Searching it yields the shortest path in 2D, which hugs obstacle corners.
+**Usage:** "The visibility graph gives the shortest route, but it scrapes every corner, so inflate the obstacles first."
+**Related:** Roadmap, A* Search, Voronoi roadmap, Path Planning
+**Plain:** A map of straight-line connections between obstacle corners that can see each other, used to find the shortest route.
+**Simple:** Like stretching a string tight from start to goal around tables in a room; it touches only the corners.
+
+### Voronoi roadmap (generalized Voronoi diagram)
+**Meaning:** A roadmap built from the points equidistant from the two nearest obstacles, giving paths that maximize clearance. Robots follow it when staying far from obstacles matters more than path length.
+**Usage:** "Plan on the Voronoi roadmap in narrow corridors so the robot keeps to the middle."
+**Related:** visibility graph, Roadmap, Path Planning, Signed Distance Field (SDF)
+**Plain:** A network of paths that run as far as possible from all obstacles, so the robot stays safely in the middle.
+**Simple:** Like walking down the exact middle of a hallway to stay clear of both walls.

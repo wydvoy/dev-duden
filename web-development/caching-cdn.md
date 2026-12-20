@@ -330,3 +330,66 @@ HTTP caching, validators, edge behaviour, invalidation, and cache abuse.
 **Related:** s-maxage, max-age, CDN
 **Plain:** One response that gives browsers one lifetime and shared delivery networks another, letting the network keep files longer while browsers check sooner. This is the usual setup for fixed files.
 **Simple:** The warehouse keeps stock for a week, but each shop checks the warehouse every morning.
+
+### edge function (edge runtime)
+**Meaning:** Server code deployed to a CDN or platform's many edge locations and run close to the user, usually in a lightweight isolate runtime with Web-standard APIs, fast cold starts and limits on CPU time and Node.js APIs. Used for routing, auth checks and personalization.
+**Usage:** "Do the geo redirect in an edge function so it never reaches the origin."
+**Related:** CDN (Content Delivery Network), serverless (FaaS, function as a service), CDN cache (edge cache)
+**Plain:** Small pieces of website code that run on servers spread around the world, near each visitor, so responses come back faster.
+**Simple:** Like a chain shop handling simple returns at every local branch instead of sending them all to headquarters.
+
+### static asset hosting (object storage plus CDN)
+**Meaning:** Serving built frontend files such as HTML, JavaScript, CSS and images from object storage, like an S3-compatible bucket, behind a CDN, with no application server. Fingerprinted filenames allow long cache lifetimes.
+**Usage:** "The marketing site is just static asset hosting: a bucket, a CDN and a deploy script."
+**Related:** CDN (Content Delivery Network), SSG (Static Site Generation), Cache-Control
+**Plain:** Putting a website's ready-made files in online storage and delivering them through a worldwide network of servers, without any program running for each visit.
+**Simple:** Like printing leaflets once and stacking them in shops everywhere, rather than writing each one on request.
+
+### Age header
+**Meaning:** An HTTP response header giving the number of seconds since a cached response was generated or validated at the origin. Clients and caches use it with max-age to judge freshness; a nonzero value shows a cache served the response.
+**Usage:** "Age: 3540 with max-age 3600 means that object goes stale in a minute."
+**Related:** Cache-Control, CDN cache (edge cache), Cache-Status header
+**Plain:** A label on a web response saying how many seconds ago it was fetched from the original server, showing how old the stored copy is.
+**Simple:** Like a 'baked 2 hours ago' tag on bread at the bakery counter.
+
+### Cache-Status header
+**Meaning:** A standardized HTTP response header (RFC 9211) in which each cache in the path reports how it handled the request, such as hit, forward reason, TTL and whether it stored the response. It standardizes what vendor-specific X-Cache headers did.
+**Usage:** "Cache-Status says fwd=uri-miss at the edge, so the purge worked."
+**Related:** Age header, CDN cache (edge cache), Cache-Control
+**Plain:** A label on a web response that tells you whether a stored copy was used along the way, and if not, why not.
+**Simple:** Like a receipt note saying 'from shelf stock' or 'ordered from the warehouse because the shelf was empty'.
+
+### full-page cache
+**Meaning:** Caching an entire rendered HTML response so later requests skip application code and the database. It gives large speedups for anonymous traffic but must bypass or vary on cookies, sessions and personalized content.
+**Usage:** "Logged-in users bypass the full-page cache because of the cart cookie."
+**Related:** CDN cache (edge cache), Varnish (HTTP accelerator), cache invalidation (staleness)
+**Plain:** Saving a whole finished web page so the next visitor gets the copy instantly, without the server building it again.
+**Simple:** Like photocopying a finished newsletter for everyone instead of hand-writing each copy.
+
+### image CDN (on-the-fly image transformation)
+**Meaning:** A CDN service that resizes, crops, compresses and converts images to formats like WebP or AVIF per request, based on URL parameters or the browser's Accept header, and caches each variant at the edge.
+**Usage:** "Request ?w=640&format=auto from the image CDN instead of storing five sizes."
+**Related:** Image optimisation, Responsive images (`srcset`/`sizes`), CDN (Content Delivery Network)
+**Plain:** A service that automatically makes the right size and type of each picture for every visitor's screen, then keeps those versions ready nearby.
+**Simple:** Like a photo shop printing any size you ask for from one original, and keeping copies of popular sizes.
+
+### microcaching
+**Meaning:** Caching dynamic responses for a very short time, typically one to ten seconds, at a reverse proxy. Under heavy traffic it collapses many identical requests into one backend hit per interval while content stays almost live.
+**Usage:** "A one-second microcache on the homepage took the backend from 2,000 to 5 requests per second."
+**Related:** Reverse Proxy, Nginx, stale-while-revalidate
+**Plain:** Keeping a copy of a busy page for just a second or so, so that a crowd of visitors at once only makes the server build it once.
+**Simple:** Like a café writing today's specials on a board each minute instead of answering every customer individually.
+
+### session store
+**Meaning:** A shared server-side store, often Redis or a database table, that holds session data keyed by a session ID in a cookie. It lets any app instance serve any user and makes sessions revocable.
+**Usage:** "Move sessions to the shared session store so we can drop sticky sessions on the load balancer."
+**Related:** Redis (usage pattern), cookie-based authentication (session authentication), sticky sessions
+**Plain:** A central place where a website keeps who's logged in and their temporary data, so any of its servers can recognize a returning visitor.
+**Simple:** Like a cloakroom where any attendant can find your coat from the ticket number.
+
+### Varnish (HTTP accelerator)
+**Meaning:** An open-source caching reverse proxy that sits in front of web servers and serves cached HTTP responses from memory. Its behavior, including what to cache, key and purge, is programmed in its own configuration language, VCL.
+**Usage:** "Strip the tracking query params in VCL so Varnish doesn't cache a copy per campaign."
+**Related:** Reverse Proxy, full-page cache, surrogate key
+**Plain:** Software placed in front of a website that remembers pages and hands out copies very quickly, so the main server does less work.
+**Simple:** Like a receptionist who memorizes common answers so the expert upstairs isn't disturbed.

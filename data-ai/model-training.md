@@ -524,3 +524,157 @@
 **Related:** Pretrained model, Fine-tuning, Feature extraction
 **Plain:** Taking what an AI model learned for one job and reusing it for a related job, so it learns the new job faster with fewer examples.
 **Simple:** Someone who plays violin picks up viola much faster than a total beginner.
+
+### compute budget (training FLOPs, GPU-hours)
+**Meaning:** The total compute allotted to training or evaluating a model, measured in floating-point operations or accelerator-hours. It bounds model size, data and run count, and drives scaling-law trade-offs.
+**Usage:** "With our compute budget we can train the 7B model on 2T tokens or the 13B on 1T, not both."
+**Related:** Scaling laws, FLOPS (floating-point operations per second), Training run
+**Plain:** How much computing power a team can spend on training an AI model, which limits how big it can be and how much data it can learn from.
+**Simple:** Like a fuel budget for a road trip: it decides how far, how fast and how many detours you can take.
+
+### contrastive learning (InfoNCE)
+**Meaning:** A training approach that pulls embeddings of matching pairs together and pushes non-matching pairs apart, often using an InfoNCE loss with in-batch negatives. It underlies CLIP and most text embedding models.
+**Usage:** "Train the retriever with contrastive learning on query-passage pairs and use the rest of the batch as negatives."
+**Related:** hard negatives (hard negative mining), CLIP, Embedding model
+**Plain:** Teaching a model by showing it which items belong together and which do not, so it places related items close and unrelated ones far apart.
+**Simple:** Matching game: this caption goes with this photo, not those other ninety-nine.
+
+### FSDP / ZeRO (sharded data parallelism)
+**Meaning:** Data-parallel training that shards parameters, gradients and optimizer state across workers instead of replicating them, gathering shards only when needed. It makes models too large for one GPU trainable at modest communication cost.
+**Usage:** "The model does not fit with plain DDP, so switch to FSDP and shard the optimizer state too."
+**Related:** Data parallelism (DP), Optimizer state, Tensor parallelism (TP)
+**Plain:** A way to train a big AI model on many graphics chips by splitting its stored pieces between them, rather than giving every chip a full copy.
+**Simple:** Instead of each cook keeping the whole cookbook, each keeps a few chapters and they pass pages around when needed.
+
+### loss curve (training curve)
+**Meaning:** A plot of training and validation loss against steps or epochs. Its shape reveals divergence, plateaus, spikes and overfitting, and it is the first thing checked when a run misbehaves.
+**Usage:** "The loss curve spiked at step 40k and never recovered; check the data shard and lower the LR."
+**Related:** Validation loss, Overfitting, Learning rate
+**Plain:** A chart showing how a model's error changes as it trains. It should mostly go down; odd shapes point to problems.
+**Simple:** A weight-loss chart over weeks: steady decline is good, a sudden jump means something went wrong.
+
+### model versioning
+**Meaning:** Tracking each trained model artifact with a unique version tied to its code, data, hyperparameters and metrics, so models can be compared, reproduced and rolled back. It is usually done in a model registry.
+**Usage:** "Tag it as v14 with the data snapshot hash so we can roll back if the new one regresses."
+**Related:** Model registry, Experiment tracking, Reproducibility
+**Plain:** Keeping a labeled record of every trained model and how it was made, so teams can compare them or go back to an older one.
+**Simple:** Like saving each draft of an essay with notes on what changed, so you can return to an earlier one.
+
+### open-weight model
+**Meaning:** A model whose trained weights are published for anyone to download, run and fine-tune, under a license that may restrict use. Unlike fully open-source models, training data and code are often not released.
+**Usage:** "Use an open-weight model on our own GPUs so customer data never leaves the VPC."
+**Related:** Fine-tuning, Checkpoint, Hugging Face (Transformers, Hugging Face Hub)
+**Plain:** An AI model whose finished internals are shared publicly, so others can run and adapt it themselves, even if how it was trained stays private.
+**Simple:** A recipe shared with exact amounts so you can cook it at home, though the test kitchen's notes are kept private.
+
+### optimizer state
+**Meaning:** Per-parameter buffers kept by the optimizer between steps, such as Adam's first and second moment estimates. For Adam it is typically twice the parameter count in FP32, often dominating training memory.
+**Usage:** "Most of the 80 GB goes to optimizer state, so shard it or switch to an 8-bit optimizer."
+**Related:** Adam optimizer (Adam, AdamW), FSDP / ZeRO (sharded data parallelism), Checkpoint
+**Plain:** Extra running notes the training method keeps for every adjustable number in a model. They often take more memory than the model itself.
+**Simple:** A coach tracks each athlete's recent trend and consistency, and those notes fill more binders than the roster.
+
+### RoPE (rotary position embedding)
+**Meaning:** A position encoding that rotates query and key vectors by angles proportional to token position, so attention scores depend on relative distance. It is the default in most current LLMs and can be rescaled for longer contexts.
+**Usage:** "We extended context by scaling the RoPE base frequency and doing a short fine-tune on long documents."
+**Related:** positional encoding (position embedding), Transformer, Context extension
+**Plain:** A way to tell a language model where each word sits in a sentence by slightly rotating its numbers, so the model knows how far apart words are.
+**Simple:** Each word turns a clock hand by its position, so comparing two hands tells how far apart the words are.
+
+### scaling laws (Chinchilla scaling)
+**Meaning:** Empirical power-law relationships between model loss and compute, parameter count and training tokens. Chinchilla-style results give the compute-optimal balance of model size and data, roughly 20 tokens per parameter.
+**Usage:** "By the scaling laws a 3B model wants about 60B tokens, so 10B tokens leaves performance on the table."
+**Related:** Compute budget, Training run, Pretraining
+**Plain:** Rules of thumb that predict how much better an AI model gets when you add more computing power, data or size, and how to balance them.
+**Simple:** Knowing roughly how much faster a team moves for each extra person and truck, so you hire the right mix.
+
+### training run (training job)
+**Meaning:** One end-to-end execution of training a model with a fixed configuration, from initialization or a checkpoint to completion, with its own logs, metrics and outputs.
+**Usage:** "Kick off three training runs with different seeds so we can tell noise from a real gain."
+**Related:** Checkpoint, Experiment tracking, Loss curve
+**Plain:** One full session of teaching an AI model with a chosen set of settings, from start to finish.
+**Simple:** Like one batch in the oven: you set the recipe and temperature, then see how it comes out.
+
+### validation loss (val loss)
+**Meaning:** The loss computed on a held-out validation set not used for training. Tracking it against training loss detects overfitting and guides early stopping and checkpoint selection.
+**Usage:** "Train loss keeps dropping but val loss turned up at epoch 6, so keep the epoch 5 checkpoint."
+**Related:** Loss curve, Overfitting, Early stopping
+**Plain:** The model's error measured on practice data it never trained on. It shows whether the model is truly learning or just memorizing.
+**Simple:** Grading a student on fresh practice questions rather than the ones they already memorized.
+
+### DeepSpeed / Megatron-LM
+**Meaning:** Open-source libraries for large-scale distributed training: DeepSpeed provides ZeRO sharding, offloading and training utilities, while Megatron-LM provides tensor and pipeline parallelism for transformers. They are often combined.
+**Usage:** "We train with Megatron for tensor parallelism and DeepSpeed ZeRO for the optimizer state."
+**Related:** FSDP / ZeRO (sharded data parallelism), Tensor parallelism (TP), Pipeline parallelism (PP)
+**Plain:** Free software toolkits that help train very large AI models by spreading the work across many graphics chips.
+**Simple:** Moving-company playbooks for carrying a piano too heavy for one person, telling everyone which part to lift.
+
+### emergent abilities
+**Meaning:** Capabilities that appear in larger models but are absent or near chance in smaller ones, such as multi-step arithmetic. Whether they are truly abrupt or an artifact of threshold-style metrics is debated.
+**Usage:** "Do not count on emergent abilities; measure the task at two model sizes before betting on the bigger one."
+**Related:** Scaling laws, Evaluation (eval), Capability evaluation
+**Plain:** Skills that seem to show up suddenly once an AI model gets big enough, even though smaller versions could not do them at all.
+**Simple:** A child seems unable to read for months, then suddenly reads whole sentences, even if learning was gradual.
+
+### fill-in-the-middle (FIM)
+**Meaning:** A training objective for code models where a document is split into prefix, middle and suffix, reordered with special tokens, and the model learns to generate the middle. It enables editor completions that use code both before and after the cursor.
+**Usage:** "The completion endpoint sends prefix and suffix in FIM format so the model sees the closing brace."
+**Related:** Next-token prediction (causal language modeling), Special tokens, Code completion
+**Plain:** Training a code-writing model to fill a gap in the middle of a file by looking at what comes before and after it.
+**Simple:** Like a crossword clue where you use both the letters before and after the blank to guess the word.
+
+### MFU (model FLOPs utilization)
+**Meaning:** The ratio of the model FLOPs a training run actually achieves per second to the hardware's theoretical peak. It is the standard efficiency metric for large-scale training; roughly 30 to 60 percent is common.
+**Usage:** "MFU is at 25 percent, so we are bottlenecked on communication, not compute."
+**Related:** GPU occupancy and utilization (GPU idle bubbles), FLOPS (floating-point operations per second), Compute budget
+**Plain:** A percentage showing how much of the graphics chips' maximum math power training actually uses. Higher means less waste.
+**Simple:** A truck rated for ten tons that usually carries four is running at forty percent utilization.
+
+### gradient norm (grad norm)
+**Meaning:** The magnitude, usually L2 norm, of the gradient vector across all parameters at a training step. It is logged to spot instability, since spikes often precede loss divergence, and is the quantity gradient clipping caps.
+**Usage:** "Grad norm spiked to 50 right before the loss blew up, so tighten clipping."
+**Related:** Gradient clipping, Loss curve, Exploding gradient
+**Plain:** A single number for how big the model's adjustment signal is on a training step. Sudden jumps warn that training may go off the rails.
+**Simple:** A car's speedometer suddenly jumping to triple speed warns you to brake before you crash.
+
+### label smoothing
+**Meaning:** A regularization technique that replaces one-hot targets with slightly softened ones, such as 0.9 for the correct class and the rest spread over others. It discourages overconfidence and often improves calibration.
+**Usage:** "Add label smoothing of 0.1; the classifier is 99 percent sure even when it is wrong."
+**Related:** Cross-entropy loss (log loss), Regularization, Calibration
+**Plain:** Telling the model during training that the right answer is very likely rather than completely certain, so it learns to be less overconfident.
+**Simple:** A teacher marks answers as almost certainly right, so students learn to leave a little room for doubt.
+
+### context extension (long-context training, YaRN)
+**Meaning:** Techniques for increasing the context length a model handles, such as rescaling RoPE frequencies (position interpolation, YaRN) followed by fine-tuning on long sequences, plus efficient attention to keep memory manageable.
+**Usage:** "We used YaRN to go from 8k to 64k, then a short long-document fine-tune to recover quality."
+**Related:** RoPE (rotary position embedding), Context window (retrieval budget), Fine-tuning
+**Plain:** Ways to let a language model read much longer texts at once than it was first trained on.
+**Simple:** Teaching someone used to reading one page at a time to keep a whole chapter in mind.
+
+### NCCL (NVIDIA Collective Communications Library)
+**Meaning:** A library implementing collective operations such as all-reduce, all-gather and broadcast across NVIDIA GPUs over NVLink, PCIe and network fabrics. Distributed training frameworks use it to sync gradients and shards.
+**Usage:** "The job hangs at startup with an NCCL timeout, so one node probably cannot reach the others."
+**Related:** Data parallelism (DP), FSDP / ZeRO (sharded data parallelism), CUDA
+**Plain:** Software that lets many graphics chips quickly share and combine numbers with each other while training a model together.
+**Simple:** Like a group chat where every cook posts their tally and instantly sees the combined total.
+
+### RLVR (reinforcement learning with verifiable rewards)
+**Meaning:** Reinforcement learning on tasks whose outputs can be checked automatically, such as math answers or code that passes tests, using the check as the reward instead of a learned reward model. It is a main recipe for reasoning models.
+**Usage:** "For the coding set we can do RLVR because the unit tests are the reward."
+**Related:** GRPO (group relative policy optimization), Reward model, Fine-tuning
+**Plain:** Improving an AI model by rewarding it whenever its answer can be checked and found correct, like a math result or code that passes tests.
+**Simple:** Practicing puzzles with an answer key: every correct solution earns a point, so you learn what works.
+
+### data shuffling (epoch shuffling)
+**Meaning:** Randomizing the order of training examples, usually reshuffling each epoch, so batches are not correlated by source or label. Poor shuffling causes loss spikes and biased updates; time series splits must not shuffle across time.
+**Usage:** "The loss oscillates per shard, so the loader is not shuffling across files."
+**Related:** Epoch, Mini-batch, Data loader
+**Plain:** Mixing up the order of training examples so the model does not see them in a predictable sequence.
+**Simple:** Shuffling flashcards before each study session so you do not just learn the order.
+
+### WordPiece / Unigram tokenization
+**Meaning:** Subword tokenization algorithms: WordPiece merges pieces that most increase training-data likelihood (used by BERT), while Unigram starts with a large vocabulary and prunes pieces by likelihood. Both are alternatives to BPE.
+**Usage:** "The BERT checkpoint uses WordPiece, so you need its exact vocab file or the IDs will not match."
+**Related:** Byte-pair encoding (BPE), SentencePiece, Tokenizer
+**Plain:** Methods that split text into word pieces a model can handle, so rare words are built from common chunks.
+**Simple:** Unhappiness becomes un, happi and ness, pieces the model has seen many times.

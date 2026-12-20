@@ -615,3 +615,213 @@
 **Related:** Kubernetes cluster, kubelet, pod, control plane
 **Plain:** One of the computers in a Kubernetes group that actually runs the programs, following instructions from the management part.
 **Simple:** One delivery van in a fleet: it carries whatever parcels the dispatcher assigns it.
+
+### Argo CD
+**Meaning:** A GitOps continuous-delivery controller for Kubernetes that continuously compares cluster state with manifests in Git, shows drift in a UI and syncs changes, manually or automatically.
+**Usage:** "Merge the manifest change and Argo CD will sync it to the cluster within a minute."
+**Related:** IaC GitOps, Flux (Flux CD), Kubernetes manifest (YAML manifest)
+**Plain:** A tool that keeps a Kubernetes setup matching the files stored in a code repository, updating the cluster whenever those files change.
+**Simple:** A thermostat that keeps the room matching the number on the dial, adjusting whenever the setting changes.
+
+### cert-manager
+**Meaning:** A Kubernetes controller that requests, issues and automatically renews TLS certificates from sources such as ACME (Let's Encrypt) or internal CAs, storing them as Secrets for ingresses and workloads.
+**Usage:** "cert-manager renews the ingress certificates thirty days before expiry."
+**Related:** Let's Encrypt / ACME (Automatic Certificate Management Environment), Ingress, Certificate Renewal
+**Plain:** A tool that automatically gets and renews the security certificates websites need, so they never expire unnoticed.
+**Simple:** A service that renews your passport automatically before it runs out.
+
+### Kubernetes multi-tenancy
+**Meaning:** Sharing one Kubernetes cluster between teams or customers while isolating them using namespaces, RBAC, resource quotas, network policies and policy enforcement; hard isolation may require separate clusters or virtual clusters.
+**Usage:** "For multi-tenancy each team gets a namespace with its own quota and network policy."
+**Related:** Namespace, LimitRange, Pod Security Standards (baseline, restricted)
+**Plain:** Letting several teams use the same Kubernetes system safely, each with its own space, limits and permissions so they can't disturb one another.
+**Simple:** An office building with separate locked floors for each company, sharing lifts and power.
+
+### CoreDNS (cluster DNS)
+**Meaning:** The default DNS server in Kubernetes clusters, running as pods that resolve Service and pod names such as my-svc.my-ns.svc.cluster.local and forward other queries upstream.
+**Usage:** "Lookups were timing out because CoreDNS was CPU-throttled; scale it up."
+**Related:** Domain Name System (DNS), DNS-based Service Discovery, kube-proxy
+**Plain:** The phone book inside a Kubernetes system that turns service names into addresses so apps can find each other.
+**Simple:** An office receptionist who knows every extension and forwards outside calls elsewhere.
+
+### emptyDir volume
+**Meaning:** A Kubernetes volume created empty when a pod is scheduled to a node and deleted when the pod is removed; containers in the pod share it for scratch space or caches, optionally in memory.
+**Usage:** "Use an emptyDir for the sidecar handoff; nothing there needs to survive the pod."
+**Related:** Pod, ephemeral storage (Kubernetes), Sidecar container
+**Plain:** A temporary shared folder for the containers in one Kubernetes unit, erased when that unit goes away.
+**Simple:** A shared scratch pad on a meeting table, thrown away when the meeting ends.
+
+### Envoy (Envoy proxy)
+**Meaning:** A high-performance open-source layer 7 proxy configured dynamically via the xDS APIs, used as an edge gateway and as the sidecar data plane in service meshes such as Istio.
+**Usage:** "Envoy's access logs show the 503s are upstream connection resets."
+**Related:** service mesh (service mesh layer, sidecar mesh), Reverse Proxy, Istio
+**Plain:** A fast traffic-handling program that sits in front of services, routing, balancing and watching the requests between them.
+**Simple:** A smart switchboard operator connecting calls, rerouting when lines are busy and noting every call.
+
+### ephemeral storage (Kubernetes)
+**Meaning:** Node-local disk used by pods for container writable layers, logs and emptyDir volumes; it can be requested and limited, and exceeding the limit or node disk pressure gets pods evicted.
+**Usage:** "The pod was evicted for ephemeral storage; it wrote 20 GB of logs to the container layer."
+**Related:** emptyDir volume, pod eviction, Container filesystem write layer
+**Plain:** Temporary disk space on the machine running an app, used for logs and scratch files. It disappears with the app, and overusing it gets the app removed.
+**Simple:** A hotel room's wastepaper basket: fine for scraps, emptied when you leave, and overflowing gets you a word from staff.
+
+### ExternalName Service
+**Meaning:** A Kubernetes Service type with no selector or proxying that returns a DNS CNAME to an external hostname, letting in-cluster clients use a stable service name for an outside dependency.
+**Usage:** "Point the db Service at the managed database with ExternalName so apps keep using db."
+**Related:** CoreDNS (cluster DNS), Domain Name System (DNS), DNS-based Service Discovery
+**Plain:** A Kubernetes name that simply points to an address outside the cluster, so apps can use a familiar name for an outside service.
+**Simple:** A forwarding address: mail sent to the old name gets redirected to the real location.
+
+### Flux (Flux CD)
+**Meaning:** A CNCF GitOps toolkit of Kubernetes controllers that pull manifests, Kustomize overlays and Helm releases from Git or OCI sources and continuously reconcile the cluster to match.
+**Usage:** "Flux picked up the new Helm chart version from the repo and upgraded the release."
+**Related:** Argo CD, IaC GitOps, Kustomize
+**Plain:** A tool that keeps Kubernetes systems in step with settings stored in a code repository, applying changes automatically.
+**Simple:** A gardener who checks the garden plan daily and replants anything that doesn't match it.
+
+### hostPath volume
+**Meaning:** A Kubernetes volume that mounts a file or directory from the node's filesystem into a pod; useful for node agents but a security risk and tied to one node.
+**Usage:** "Only the log collector DaemonSet may use hostPath; Pod Security blocks it elsewhere."
+**Related:** DaemonSet, Pod Security Standards (baseline, restricted), Container escape
+**Plain:** Giving an app direct access to a folder on the physical machine it runs on. Handy for system tools but risky for ordinary apps.
+**Simple:** Letting a guest into the house's storage room instead of just their guest room.
+
+### informer (list-watch, shared informer)
+**Meaning:** A Kubernetes client component that lists objects, then watches the API for changes, keeping a local cache and invoking event handlers; controllers use shared informers to avoid polling the API server.
+**Usage:** "Read from the informer cache instead of calling the API server on every reconcile."
+**Related:** Controller / reconciliation loop, API server (kube-apiserver), etcd
+**Plain:** A part of Kubernetes tools that keeps a local copy of system information and gets notified of changes, instead of asking repeatedly.
+**Simple:** Subscribing to a newsletter instead of phoning the shop every hour to ask what's new.
+
+### Istio
+**Meaning:** An open-source service mesh for Kubernetes that adds mutual TLS, traffic routing, retries, policy and telemetry between services, using Envoy proxies as sidecars or a sidecarless ambient mode.
+**Usage:** "Istio shifts 10% of traffic to v2 with a VirtualService weight."
+**Related:** service mesh (service mesh layer, sidecar mesh), Envoy (Envoy proxy), mTLS (mutual TLS)
+**Plain:** A tool that manages how services talk to each other: securing connections, steering traffic and recording what happens, without changing the apps.
+**Simple:** A building's internal mail system that encrypts every memo, reroutes them and logs deliveries.
+
+### KEDA (Kubernetes Event-Driven Autoscaling)
+**Meaning:** A Kubernetes autoscaler that scales workloads based on external event sources such as queue length, stream lag or metrics, including scaling to and from zero replicas, by feeding the Horizontal Pod Autoscaler.
+**Usage:** "KEDA scales the consumers on queue depth and parks them at zero overnight."
+**Related:** HPA (Horizontal Pod Autoscaler), Autoscaling, Backpressure
+**Plain:** A tool that adds or removes copies of an app based on how much work is waiting, even down to none when idle.
+**Simple:** A restaurant calling in cooks when the order queue grows, and sending everyone home when empty.
+
+### kube-state-metrics
+**Meaning:** A Kubernetes add-on that watches the API and exposes the state of objects such as deployments, pods and nodes as Prometheus metrics, complementing resource-usage metrics.
+**Usage:** "Alert on kube-state-metrics' restart count, not on CPU, for crash loops."
+**Related:** Prometheus, kubelet, HPA (Horizontal Pod Autoscaler)
+**Plain:** A helper that reports the status of everything in a Kubernetes system, such as how many copies are running, as numbers for dashboards and alerts.
+**Simple:** A stock counter reporting how many items are on each shelf, not how heavy they are.
+
+### kubectl port-forward
+**Meaning:** A kubectl command that tunnels a local port through the API server to a port on a pod or service, giving temporary access to cluster-internal endpoints without exposing them.
+**Usage:** "Port-forward the admin UI to localhost:8080 instead of adding an ingress."
+**Related:** kubectl, Port Forwarding, SSH tunneling (SSH local/remote/dynamic forwarding, -L/-R/-D)
+**Plain:** A command that temporarily connects a port on your own computer to an app inside the cluster, so you can reach it privately.
+**Simple:** A temporary private phone line to one office inside a building, without a public number.
+
+### Lease object (Kubernetes leader election)
+**Meaning:** A lightweight Kubernetes Lease resource that replicas update as a heartbeat to claim leadership, so only one controller instance acts at a time while others stand by; also used for node heartbeats.
+**Usage:** "Two replicas run, but the Lease ensures only one reconciles."
+**Related:** Controller / reconciliation loop, primary (leader, write primary), kubelet
+**Plain:** A shared sign-in sheet that copies of a program use so only one of them is in charge at a time; if it stops checking in, another takes over.
+**Simple:** A talking stick: only the person holding it speaks, and it passes on if they leave.
+
+### local Kubernetes cluster (kind, minikube, k3s)
+**Meaning:** A lightweight Kubernetes installation running on a laptop or CI runner, using containers or a small VM, for development and testing without a cloud cluster.
+**Usage:** "Spin up a kind cluster in CI to run the Helm chart tests."
+**Related:** Kubernetes cluster, managed Kubernetes (EKS, GKE, AKS), Helm chart
+**Plain:** A small practice version of Kubernetes that runs on your own computer, for testing before using a real cluster.
+**Simple:** A model train set to test track layouts before building the real railway.
+
+### node pool (node group)
+**Meaning:** A group of nodes in a Kubernetes cluster that share machine type, OS image, labels and taints, scaled and upgraded together; workloads target pools via selectors or tolerations.
+**Usage:** "Put the GPU jobs on a separate node pool with a taint so web pods stay off it."
+**Related:** Kubernetes node (worker node), Cluster Autoscaler, Autoscaling group (ASG)
+**Plain:** A set of identical machines inside a Kubernetes system, managed together, so certain apps can be placed on the right kind of machine.
+**Simple:** A fleet's vans and trucks grouped separately, so heavy loads always get a truck.
+
+### Pending pod (unschedulable pod)
+**Meaning:** A pod stuck in Pending because the scheduler cannot place it, typically due to insufficient CPU or memory, unmatched node selectors or taints, or unbound volumes; its events explain why.
+**Usage:** "It's Pending because no node has 8 GiB free; describe shows Insufficient memory."
+**Related:** kube-scheduler, Cluster Autoscaler, Taint
+**Plain:** An app waiting to start because Kubernetes can't find any machine that fits its needs, such as enough memory.
+**Simple:** A party guest waiting at the door because every table is full.
+
+### pod eviction
+**Meaning:** Removing pods from a node, either by the kubelet when the node runs low on memory, disk or PIDs, or through the Eviction API during drains, which respects PodDisruptionBudgets.
+**Usage:** "The pods were evicted for memory pressure, so set proper requests."
+**Related:** ephemeral storage (Kubernetes), QoS class (Guaranteed, Burstable, BestEffort), PDB (PodDisruptionBudget)
+**Plain:** When Kubernetes moves apps off a machine, either because the machine is running out of resources or because it is being serviced.
+**Simple:** Clearing a crowded train carriage by asking some passengers to switch to another one.
+
+### Pod Security Admission
+**Meaning:** The built-in Kubernetes admission controller that enforces, audits or warns on the Pod Security Standards (privileged, baseline, restricted) per namespace, configured through namespace labels.
+**Usage:** "Label the namespace enforce=restricted and Pod Security Admission rejects root pods."
+**Related:** Pod Security Standards (baseline, restricted), Admission controller, Namespace
+**Plain:** A built-in gatekeeper in Kubernetes that checks each app's security settings and blocks or flags unsafe ones, based on the rules set for each area.
+**Simple:** A nightclub bouncer applying the dress code for each room before letting people in.
+
+### PriorityClass (pod priority and preemption)
+**Meaning:** A Kubernetes object assigning a priority value to pods; when resources are short, the scheduler can preempt (evict) lower-priority pods to place higher-priority ones.
+**Usage:** "Give the payments pods a high PriorityClass so batch jobs get preempted first."
+**Related:** kube-scheduler, pod eviction, Pending pod (unschedulable pod)
+**Plain:** A ranking for apps in Kubernetes. When space runs out, more important apps can push less important ones aside.
+**Simple:** Ambulances getting through traffic first while other cars pull over.
+
+### server-side apply
+**Meaning:** A Kubernetes apply mode where the API server merges submitted configuration and tracks which manager owns each field, reporting conflicts when two managers try to set the same field.
+**Usage:** "Use server-side apply so the HPA and Argo CD don't fight over replicas."
+**Related:** kubectl, Kubernetes manifest (YAML manifest), Argo CD
+**Plain:** A way Kubernetes merges changes and remembers which tool set each setting, so tools don't silently overwrite each other.
+**Simple:** A shared spreadsheet where each cell remembers who filled it in and warns others before overwriting.
+
+### static pod
+**Meaning:** A pod managed directly by a node's kubelet from a manifest file on disk, not through the API server; used to run control-plane components, with a read-only mirror pod visible in the API.
+**Usage:** "The API server is a static pod, so edit the manifest in /etc/kubernetes/manifests."
+**Related:** kubelet, control plane (Kubernetes control plane), API server (kube-apiserver)
+**Plain:** An app that a machine starts by itself from a local file, without central management. Kubernetes uses it to start its own core parts.
+**Simple:** A generator wired to start automatically in a building, independent of the main control room.
+
+### Cluster API (CAPI)
+**Meaning:** A Kubernetes project providing declarative APIs and controllers to create, upgrade and delete Kubernetes clusters themselves on various infrastructure providers, managed from a management cluster.
+**Usage:** "We create workload clusters by applying Cluster API manifests to the management cluster."
+**Related:** Kubernetes cluster, Controller / reconciliation loop, Crossplane
+**Plain:** A way to create and manage whole Kubernetes systems by describing them in files, the same way Kubernetes manages apps.
+**Simple:** A factory that builds and maintains factories, following blueprints.
+
+### Downward API
+**Meaning:** A Kubernetes mechanism that exposes a pod's own metadata, such as name, namespace, labels and resource limits, to its containers via environment variables or mounted files.
+**Usage:** "Inject the pod name through the Downward API so logs say which replica wrote them."
+**Related:** Pod, ConfigMap, environment variable (env var)
+**Plain:** A way for an app in Kubernetes to learn facts about itself, like its own name or memory limit, without asking anyone.
+**Simple:** A name badge pinned on you at check-in, so you always know your own table number.
+
+### GVK (Group, Version, Kind)
+**Meaning:** The triple that identifies a Kubernetes resource type, such as apps/v1 Deployment; together with a resource name it maps to an API endpoint, and controllers and clients use it to decode objects.
+**Usage:** "The CRD bumped to v1beta2, so update the GVK in the client scheme."
+**Related:** CRD (CustomResourceDefinition), API server (kube-apiserver), Kubernetes manifest (YAML manifest)
+**Plain:** The three-part label that tells Kubernetes exactly what type of thing a file describes: its family, its version and its kind.
+**Simple:** A product's brand, model year and model name, which together tell you exactly what it is.
+
+### Karpenter
+**Meaning:** An open-source Kubernetes node autoscaler that watches unschedulable pods and launches right-sized nodes directly from cloud capacity, and consolidates or removes underused nodes.
+**Usage:** "Karpenter picked spot instances that fit the pending pods instead of scaling a fixed node group."
+**Related:** Cluster Autoscaler, node pool (node group), Spot / preemptible instances
+**Plain:** A tool that adds just the right size of machine when apps are waiting for room, and removes machines that sit underused.
+**Simple:** A taxi company sending exactly the right size car for each group, and sending empty cars home.
+
+### Linkerd
+**Meaning:** A lightweight open-source service mesh for Kubernetes that uses a small Rust-based sidecar proxy to provide automatic mutual TLS, retries, load balancing and golden metrics.
+**Usage:** "Linkerd gave us mTLS between services with one annotation."
+**Related:** service mesh (service mesh layer, sidecar mesh), Istio, mTLS (mutual TLS)
+**Plain:** A simple tool that secures and monitors traffic between services in Kubernetes, without changing the apps themselves.
+**Simple:** A courier service that seals every internal letter and tracks how long each delivery takes.
+
+### Sealed Secrets
+**Meaning:** A Kubernetes controller and CLI that encrypt Secrets with a cluster-held public key into SealedSecret resources safe to commit to Git; only the in-cluster controller can decrypt them.
+**Usage:** "Commit the SealedSecret; the controller turns it into a real Secret in the cluster."
+**Related:** External secret / secret store CSI, IaC GitOps, hardcoded secrets
+**Plain:** A way to lock passwords so they can be safely stored alongside code, with only the live system able to unlock them.
+**Simple:** A letter in a locked box that only the recipient's key opens, so the postman can carry it safely.

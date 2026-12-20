@@ -482,3 +482,199 @@
 **Related:** EDR, SIEM, MDR, alert correlation
 **Plain:** XDR (extended detection and response) is security software that combines warnings from computers, email, networks and cloud accounts into one connected story of an attack.
 **Simple:** Like a detective linking a stolen key, a strange car and a broken window into one burglary instead of three separate reports.
+
+### alert enrichment
+**Meaning:** Automatically attaching context to an alert before an analyst sees it, such as user and asset details, threat-intel reputation, geolocation and related recent alerts. Good enrichment cuts triage time and makes prioritisation more accurate.
+**Usage:** "With enrichment the alert already shows the host is a domain controller and the IP is on three blocklists."
+**Related:** Alert triage, GeoIP enrichment, Threat Intelligence Platform (TIP), Playbook (SOAR playbook)
+**Plain:** Adding helpful background to a security warning automatically, like who the user is and whether an address is known to be bad, so analysts decide faster.
+**Simple:** A delivery note that already lists the customer's history and address notes, so the driver needn't phone around.
+
+### alert queue
+**Meaning:** The list of open, unassigned or in-progress alerts awaiting triage in a SIEM, SOAR or case management tool, usually sorted by severity and age. Its size and age are key indicators of SOC workload and coverage.
+**Usage:** "The alert queue hit 600 overnight; let's bulk-close that noisy rule and fix it."
+**Related:** Alert triage, Alert Fatigue, SOC analyst (security analyst, tier 1/2/3), MTTA (mean time to acknowledge)
+**Plain:** The waiting list of security warnings that analysts still need to look at, usually with the most serious ones at the top.
+**Simple:** The ticket line at a deli counter, with urgent orders bumped to the front.
+
+### asset inventory (CMDB context)
+**Meaning:** An authoritative list of an organisation's hosts, applications and cloud resources with owners, criticality and environment, often held in a configuration management database (CMDB). SOCs use it to prioritise and route alerts and to spot unknown devices.
+**Usage:** "The alert came from an IP that isn't in the asset inventory, which is a problem in itself."
+**Related:** alert enrichment, crown jewels (critical assets), attack surface, Endpoint
+**Plain:** A complete, up-to-date list of an organisation's computers and systems, who owns each one and how important it is.
+**Simple:** A school register listing every pupil, their class and their parent's phone number.
+
+### benign true positive (BTP)
+**Meaning:** An alert where the detection logic fired correctly on the activity it was designed to catch, but the activity turns out to be authorised, such as an admin running a sanctioned scanner. It is distinct from a false positive, where the logic itself misfired.
+**Usage:** "Mark it a benign true positive: it really was Mimikatz, but it was the red team's approved test."
+**Related:** True positive (TP), False positive (FP), Alert tuning, Allowlist (whitelist)
+**Plain:** A security alarm that worked exactly as designed, but the activity it spotted turned out to be allowed, like an approved test.
+**Simple:** A smoke alarm going off because someone is lighting birthday candles: it worked, but there's no fire.
+
+### crown jewels (critical assets)
+**Meaning:** An organisation's most critical systems and data, such as identity infrastructure, customer databases or payment systems, whose compromise would cause the greatest harm. Monitoring, hardening and response priorities are set around them.
+**Usage:** "Domain controllers and the payments database are crown jewels, so they get the tightest alert thresholds."
+**Related:** asset inventory (CMDB context), Risk Assessment, threat model, Detection coverage
+**Plain:** The most important systems and information an organisation has, the ones that would cause the most damage if attacked.
+**Simple:** The family heirlooms you'd put in the safe, not in the kitchen drawer.
+
+### DNS logs (DNS query logging)
+**Meaning:** Records of DNS queries and responses from resolvers or network sensors, including client, queried name, record type and answer. They are used to detect command-and-control beacons, algorithm-generated domains and DNS tunnelling.
+**Usage:** "DNS logs show the host asking for thousands of random subdomains of one zone; that's tunnelling."
+**Related:** DNS Tunneling, DGA (Domain Generation Algorithm), C2 over DNS, passive DNS (pDNS)
+**Plain:** A record of which website names each computer looked up. Unusual lookups can reveal infected machines talking to attackers.
+**Simple:** A phone bill listing every number dialled, where repeated calls to a strange number stand out.
+
+### EPS (events per second)
+**Meaning:** The rate at which log events are ingested and processed by a SIEM or pipeline, used for sizing hardware, estimating storage and, with some vendors, licensing. Peak EPS matters as much as average because bursts can cause dropped or delayed events.
+**Usage:** "Turning on firewall allow logs will triple our EPS and blow the licence."
+**Related:** Ingestion, Security Information and Event Management (SIEM), security data pipeline (log pipeline), Log source
+**Plain:** How many log records a security system takes in each second. It decides how big the system must be and sometimes what it costs.
+**Simple:** Counting how many cars pass a toll booth each second to decide how many booths you need.
+
+### full packet capture (FPC)
+**Meaning:** Continuously recording complete network packets, headers and payloads, at key points so investigators can later replay sessions, extract files and confirm exactly what was sent. Storage costs limit retention to days or weeks, and encryption limits payload visibility.
+**Usage:** "We have full packet capture on the DMZ for seven days, so we can see exactly what was exfiltrated."
+**Related:** packet capture (pcap), PCAP analysis (network traffic forensics), Zeek (formerly Bro), NDR (network detection and response)
+**Plain:** Recording all the data travelling across a network, not just summaries, so investigators can replay exactly what was sent.
+**Simple:** A CCTV recording of the whole shop floor, not just a count of people entering.
+
+### GeoIP enrichment
+**Meaning:** Adding location and network-owner details, such as country, city and autonomous system number, to IP addresses in security events using a GeoIP database. It powers rules like impossible travel and unexpected-country logins, though VPNs and proxies make it approximate.
+**Usage:** "GeoIP enrichment tags the login as a hosting provider ASN in another country, so bump the severity."
+**Related:** alert enrichment, Impossible travel, ASN (Autonomous System Number), sign-in logs (identity provider logs)
+**Plain:** Adding a rough location and the owner of the network to each internet address in a security record, to spot logins from unexpected places.
+**Simple:** Seeing the postmark on a letter tells you roughly which city it was sent from.
+
+### Microsoft Sentinel
+**Meaning:** Microsoft's cloud-native SIEM and SOAR service built on Azure Log Analytics workspaces, where detections are written as scheduled analytics rules in KQL and automated responses run as playbooks on Logic Apps.
+**Usage:** "Write the detection as a Sentinel analytics rule in KQL and attach the isolate-host playbook."
+**Related:** Security Information and Event Management (SIEM), SIEM query language (SPL, KQL), Playbook (SOAR playbook), Correlation rule
+**Plain:** A security monitoring service from Microsoft that runs in the cloud, collects activity records and raises alerts about possible attacks.
+**Simple:** A central security desk in the cloud watching cameras from every building you own.
+
+### MTTA (mean time to acknowledge)
+**Meaning:** The average time between an alert being raised and an analyst or responder acknowledging and starting to work on it. In a SOC it reflects staffing, queue health and alert quality, and it feeds into overall response time.
+**Usage:** "MTTA on high-severity alerts crept to 40 minutes at night; we need better on-call coverage."
+**Related:** MTTD (mean time to detect), MTTR (mean time to respond / resolve), alert queue, Triage SLA
+**Plain:** The average time it takes for someone to start looking at a security alert after it appears.
+**Simple:** How long, on average, a ringing phone at a help desk rings before someone picks up.
+
+### NDR (network detection and response)
+**Meaning:** Security tooling that analyses network traffic, using packet inspection, flow records and machine-learning baselines, to detect threats like lateral movement, beaconing and exfiltration, and can trigger response actions. It complements EDR for unmanaged devices.
+**Usage:** "The printer can't run EDR, but NDR saw it scanning port 445 across the subnet."
+**Related:** Endpoint Detection and Response (EDR), XDR (extended detection and response), Flow Records (NetFlow/IPFIX), Beaconing hunt
+**Plain:** Security tools that watch traffic moving across a network to spot attacks, including on devices that can't run security software themselves.
+**Simple:** A guard watching the corridors, not individual rooms, spotting anyone wandering where they shouldn't.
+
+### proxy logs (web proxy logs)
+**Meaning:** Records from a forward web proxy or secure web gateway of outbound HTTP and HTTPS requests, including user, URL or domain, method, status, bytes and user agent. They are key for spotting command-and-control traffic, malicious downloads and data exfiltration.
+**Usage:** "Proxy logs show 2 GB uploaded to a file-sharing site from the finance laptop last night."
+**Related:** DNS logs (DNS query logging), Log source, Beaconing hunt, exfiltration
+**Plain:** Records of every website request that goes through a company's internet gateway, showing who visited what and how much data moved.
+**Simple:** A company post room log showing every parcel sent out, by whom, to where and how heavy.
+
+### reported phishing triage (phishing mailbox triage)
+**Meaning:** The SOC process for analysing suspicious emails that users report, usually to a dedicated mailbox or report button: extracting headers, links and attachments, checking reputation and sandbox results, then removing related messages and blocking indicators.
+**Usage:** "Reported phishing triage found 40 copies; purge them all and block the sender domain."
+**Related:** phishing (spear phishing), Phishing response automation, Alert triage, secure email gateway (SEG)
+**Plain:** How a security team checks emails that staff flag as suspicious, decides if they're dangerous, and removes any copies from other inboxes.
+**Simple:** Neighbours handing a strange leaflet to the police, who check it and warn the whole street.
+
+### secure email gateway (SEG)
+**Meaning:** An email filtering service that sits in front of or alongside mailboxes and inspects inbound and outbound messages for spam, phishing, malicious links and attachments, often with URL rewriting and attachment sandboxing.
+**Usage:** "The SEG rewrote the link, so we can see exactly who clicked it."
+**Related:** phishing (spear phishing), DMARC (Domain-based Message Authentication, Reporting and Conformance), reported phishing triage (phishing mailbox triage), Sandbox
+**Plain:** A security filter that checks every email coming in or going out and blocks junk, scams and dangerous attachments.
+**Simple:** A mailroom that opens and scans every parcel before it reaches anyone's desk.
+
+### security data lake
+**Meaning:** Large, low-cost storage, often cloud object storage with open table formats, that keeps high-volume security telemetry for long periods and is queried separately from the SIEM. It lowers ingestion costs while keeping data available for hunting and investigations.
+**Usage:** "Send raw flow logs to the security data lake and only alertable events to the SIEM."
+**Related:** Data lake, Security Information and Event Management (SIEM), security data pipeline (log pipeline), OCSF (Open Cybersecurity Schema Framework)
+**Plain:** A big, cheap storage area for large amounts of security records, kept for a long time so they can be searched when needed.
+**Simple:** A warehouse for old files: slower to search than the desk drawer, but you never run out of room.
+
+### security data pipeline (log pipeline)
+**Meaning:** A processing layer that collects security logs, filters noise, reshapes and enriches events, and routes them to destinations such as a SIEM, data lake or archive. Tools like Cribl, Vector or Fluent Bit cut cost and decouple sources from tools.
+**Usage:** "Drop the debug fields in the pipeline before they hit the SIEM; that saves a third of our ingest."
+**Related:** Ingestion, security data lake, EPS (events per second), Normalization
+**Plain:** A system that collects security records, cleans them up, trims the unneeded parts and sends each to the right storage or tool.
+**Simple:** A sorting office that removes junk mail and sends each letter to the right department.
+
+### SIEM use case (detection use case)
+**Meaning:** A documented detection scenario that defines the threat or risk it covers, the required data sources, detection logic, severity, response steps and owner. A use case library makes SIEM coverage measurable and maintainable.
+**Usage:** "Write it up as a SIEM use case: data source, logic, false-positive notes and the runbook link."
+**Related:** Detection rule (analytic), Detection coverage, Security Information and Event Management (SIEM), Runbook
+**Plain:** A written plan for one kind of attack the security system should spot: what to watch, how to recognise it, and what to do.
+**Simple:** A recipe card listing the ingredients, the steps and what to do if it burns.
+
+### sign-in logs (identity provider logs)
+**Meaning:** Authentication records from an identity provider such as Microsoft Entra ID or Okta, listing user, application, result, MFA details, IP, location, device and risk signals for each sign-in. They are central to detecting account takeover, password spraying and token theft.
+**Usage:** "Sign-in logs show MFA satisfied by a token claim from a new device; that smells like token theft."
+**Related:** Identity provider (IdP), Impossible travel, MFA (Multi-Factor Authentication), GeoIP enrichment
+**Plain:** Records kept by a company's login service of every attempt to sign in, including who, from where, on what device and whether it worked.
+**Simple:** A hotel front desk log of every key card issued, to whom, at what time and for which room.
+
+### Snort
+**Meaning:** A long-standing open-source network intrusion detection and prevention system that inspects traffic against signature rules. Its rule syntax became a de facto standard and is largely reused by other engines such as Suricata.
+**Usage:** "The vendor ships the detection as a Snort rule, so it drops straight into our Suricata sensors."
+**Related:** IDS (Intrusion Detection System), IPS (Intrusion Prevention System), Suricata, Signature-based detection
+**Plain:** A free program that watches network traffic and raises an alarm when it matches known attack patterns.
+**Simple:** A spam filter for network traffic, matching each message against a list of known scams.
+
+### Suricata
+**Meaning:** An open-source, multi-threaded network IDS, IPS and network security monitoring engine that matches Snort-compatible signature rules and also logs protocol metadata, such as HTTP, DNS and TLS, and extracts files, usually as EVE JSON.
+**Usage:** "Suricata's EVE logs give us TLS SNI and JA3 for every flow, not just rule hits."
+**Related:** Snort, Zeek (formerly Bro), IDS (Intrusion Detection System), NDR (network detection and response)
+**Plain:** A free tool that watches network traffic, alerts on known attack patterns and keeps detailed records of what each connection did.
+**Simple:** A border checkpoint that checks passports against a wanted list and also logs every traveller's details.
+
+### log time synchronization (NTP for logs)
+**Meaning:** Keeping the clocks of all log sources aligned, typically via NTP against a trusted time source, and logging in UTC with time zones recorded. Without it, timelines, correlation rules and cross-system investigations produce wrong ordering and missed matches.
+**Usage:** "The firewall was eight minutes off, so our timeline had the exfiltration before the login."
+**Related:** clock skew, Timeline analysis (super timeline), Correlation rule, forensic readiness
+**Plain:** Making sure every computer's clock shows exactly the same time, so records from different systems can be lined up correctly.
+**Simple:** If every witness's watch shows a different time, nobody can agree on what happened first.
+
+### true negative (TN)
+**Meaning:** A detection outcome where benign activity was correctly not alerted on. Together with true and false positives and false negatives, it forms the confusion matrix used to measure detection precision and false positive rate.
+**Usage:** "Most traffic is true negatives; the hard part is not turning a few into false positives when we tune."
+**Related:** True positive (TP), False positive (FP), False negative (FN), False positive rate (FPR)
+**Plain:** When nothing bad happened and the security system correctly stayed quiet.
+**Simple:** A smoke alarm that stays silent while you make toast without burning it.
+
+### VPC flow logs
+**Meaning:** Cloud network flow records, offered by AWS, Google Cloud and Azure, that capture source and destination IPs, ports, protocol, bytes, packets and accept or reject decisions for traffic in a virtual network. They support threat detection and forensics but contain no payloads.
+**Usage:** "VPC flow logs show the instance pushing 30 GB to an unknown IP on port 443 overnight."
+**Related:** VPC (Virtual Private Cloud), Flow Records (NetFlow/IPFIX), NDR (network detection and response), exfiltration
+**Plain:** Records of network connections inside a cloud network: who talked to whom, on which channel and how much data moved, but not what was said.
+**Simple:** An itemised phone bill: it shows who called whom and for how long, not the conversation.
+
+### Zeek (formerly Bro)
+**Meaning:** An open-source network security monitoring framework that turns traffic into rich, structured protocol logs, such as conn.log, dns.log, http.log and ssl.log, and supports custom detection scripts. It is used more for visibility and hunting than for signature alerting.
+**Usage:** "Pivot from conn.log to ssl.log in Zeek to see the certificate on those long-lived connections."
+**Related:** Suricata, PCAP analysis (network traffic forensics), NDR (network detection and response), Beaconing hunt
+**Plain:** A free tool that watches network traffic and writes tidy summaries of every connection and what it was doing, which analysts then search.
+**Simple:** A court stenographer recording who spoke, when and about what, rather than taping every word.
+
+### MTTC (mean time to contain)
+**Meaning:** The average time from detecting an incident to containing it, for example isolating hosts or disabling accounts, so the attacker can no longer spread or cause further harm. It is a common measure of SOC and incident response effectiveness.
+**Usage:** "Automated host isolation took our MTTC from four hours to under twenty minutes."
+**Related:** MTTD (mean time to detect), MTTR (mean time to respond / resolve), Containment phase, MTTA (mean time to acknowledge)
+**Plain:** The average time it takes, after an attack is spotted, to stop it from spreading further.
+**Simple:** How long, on average, firefighters take to stop a fire spreading after arriving.
+
+### notable event (Splunk ES)
+**Meaning:** In Splunk Enterprise Security, an event created when a correlation search matches, placed in the Incident Review queue with severity, urgency, owner and status for analyst triage. In risk-based alerting, notables are raised from accumulated risk instead of every rule hit.
+**Usage:** "Tune that correlation search; it produced 300 notable events last night and none were real."
+**Related:** Correlation search, Risk-based alerting (RBA), Alert triage, alert queue
+**Plain:** In one popular security product, an item created when a detection rule matches, placed in a list for analysts to review.
+**Simple:** A flagged item in a teacher's marking pile that needs a closer look before grades go out.
+
+### OCSF (Open Cybersecurity Schema Framework)
+**Meaning:** An open, vendor-neutral schema for security events that defines standard event classes, categories and attributes so logs from different products share one structure. It simplifies normalisation, cross-tool analytics and data lake storage.
+**Usage:** "If the vendor already emits OCSF, we skip writing another field-mapping parser."
+**Related:** Normalization, security data lake, security data pipeline (log pipeline), STIX (Structured Threat Information eXpression)
+**Plain:** A shared format that security products can use to write their records, so data from many tools looks the same and is easier to combine.
+**Simple:** Everyone agreeing to write dates the same way, so calendars from different families line up.

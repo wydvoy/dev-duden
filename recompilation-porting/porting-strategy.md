@@ -519,3 +519,87 @@ Terms for choosing and executing a port: wrapper, source port or rewrite, and th
 **Related:** cross-platform, porting, OpenGL, game loop
 **Plain:** A free toolkit that handles windows, keyboard, controllers and sound the same way on many systems, so games are easier to move between them.
 **Simple:** A universal remote that works with any TV brand, so you learn one set of buttons.
+
+### Apple Silicon transition (Intel-to-ARM Mac migration)
+**Meaning:** The migration of macOS software from Intel x86-64 to Apple's ARM64 chips, involving native ARM64 builds, universal binaries containing both architectures, and Rosetta 2 translation for code not yet ported. Dependencies and plugins often set the pace.
+**Usage:** "We ship a universal binary now; the last blocker in the Apple Silicon transition was a closed-source audio plugin."
+**Related:** Rosetta 2, Universal Binary (fat binary), AArch64 (ARM64), ARM64EC
+**Plain:** The move of Mac programs from Intel chips to Apple's own chips. Developers rebuild their apps, while older apps run through a built-in translator.
+**Simple:** Like a country switching from one plug shape to another: new appliances use the new plug, old ones keep working through adapters.
+
+### big-endian to little-endian port (endianness port)
+**Meaning:** Porting code from big-endian platforms such as PowerPC or some MIPS-based consoles to little-endian x86 or ARM, which requires byte-swapping multi-byte values read from files, network data and memory-mapped structures. Missed swaps cause corrupted numbers.
+**Usage:** "Half the bugs in the big-endian to little-endian port were save files loading with swapped integers."
+**Related:** endianness (byte order), byte swapping (byteswap), XenonRecomp, endian-aware parsers (byte-order readers)
+**Plain:** Some computers store multi-byte numbers biggest part first, others smallest part first. Moving code between them means flipping the order whenever data is read.
+**Simple:** Like moving between countries that write dates day-month and month-day; every date must be flipped or the 3rd of April becomes March 4th.
+
+### codemod (automated code modification)
+**Meaning:** An automated, syntax-aware rewrite applied across a whole codebase, usually by transforming the abstract syntax tree, to perform migrations such as API renames or framework upgrades. It turns thousands of manual edits into one reviewable change.
+**Usage:** "Do not fix the call sites by hand, write a codemod and run it across the monorepo."
+**Related:** refactoring (cleanup, improvement), AST (abstract syntax tree), language migration, transpiler
+**Plain:** A small program that automatically rewrites many files of code in the same way, for example to switch every use of an old feature to a new one.
+**Simple:** Like find-and-replace that understands grammar, so it fixes every sentence correctly instead of blindly swapping words.
+
+### Cygwin / MSYS2
+**Meaning:** Environments that provide a POSIX-like shell, tools and libraries on Windows. Cygwin runs Unix programs through a compatibility DLL, while MSYS2 offers a Unix-style shell and package manager mainly used to build native Windows binaries with MinGW-w64 toolchains.
+**Usage:** "Build the Windows release from the MSYS2 UCRT64 shell so it does not depend on the Cygwin DLL."
+**Related:** MinGW-w64 (Minimalist GNU for Windows), POSIX (Portable Operating System Interface), Wine (Wine Is Not an Emulator), cross-compilation
+**Plain:** Tools that give Windows a Unix-style command window and programs, so software written for Linux or Unix can be built or run there.
+**Simple:** Like a travel adapter kit that lets your home appliances work abroad without rewiring them.
+
+### Emscripten
+**Meaning:** An open-source compiler toolchain, based on LLVM, that compiles C and C++ to WebAssembly plus JavaScript glue, emulating POSIX, OpenGL ES and SDL APIs on top of browser features. It is widely used to port native engines and libraries to the web.
+**Usage:** "The web build compiles the engine with Emscripten and maps our OpenGL ES calls to WebGL."
+**Related:** WebAssembly (Wasm), LLVM, SDL (Simple DirectMedia Layer), WebGL
+**Plain:** A free tool that converts programs written for regular computers into a form that runs inside a web browser.
+**Simple:** Like adapting a stage play for radio, so the same story works in a completely different medium.
+
+### frame rate unlock (60 fps patch)
+**Meaning:** A change that decouples a game's simulation, animation and timers from a fixed frame rate, often 30 fps, so a port or patch can render at 60 fps or higher without the game running too fast. It usually means scaling per-frame logic by delta time.
+**Usage:** "The frame rate unlock broke the jump height because gravity was still applied per frame."
+**Related:** delta time (deltaTime, dt), fixed timestep, frame pacing, widescreen hack
+**Plain:** A fix that lets an old game draw more pictures per second for smoother motion, without everything in the game speeding up too.
+**Simple:** Like replaying a flip-book with more pages in between, so motion looks smoother while the story still takes the same time.
+
+### GLFW
+**Meaning:** An open-source, lightweight C library for creating windows and graphics contexts and handling keyboard, mouse and gamepad input on Windows, macOS and Linux. It supports OpenGL and Vulkan and is common in tools, samples and small engines.
+**Usage:** "The sample uses GLFW for the window and input, so it runs the same on all three desktops."
+**Related:** SDL (Simple DirectMedia Layer), OpenGL, Vulkan, frame pacing
+**Plain:** A free building block that opens a window and reads keyboard and mouse input the same way on Windows, Mac and Linux, so graphics programs can focus on drawing.
+**Simple:** Like a standard picture frame that fits any wall; you just slot in your painting.
+
+### language migration (code translation)
+**Meaning:** Porting a codebase from one programming language to another, for example C to Rust or COBOL to Java, by manual rewrite, automated translators or incremental replacement behind stable interfaces. Behaviour is usually guarded by characterization tests.
+**Usage:** "The language migration goes module by module behind the FFI, so we never have a big-bang rewrite."
+**Related:** transpiler, c2rust (C-to-Rust translation), characterization testing, codemod
+**Plain:** Moving a program from one programming language to another while keeping it doing exactly the same thing.
+**Simple:** Like translating a long novel into another language chapter by chapter, checking each one still tells the same story.
+
+### MinGW-w64 (Minimalist GNU for Windows)
+**Meaning:** A GCC-based toolchain with Windows headers and import libraries for building native Windows executables without a POSIX runtime. It is widely used for cross-compiling Windows binaries from Linux and supersedes the original MinGW project.
+**Usage:** "CI cross-compiles the Windows build on Linux with MinGW-w64 and tests it under Wine."
+**Related:** Cygwin / MSYS2, cross-compilation, GCC (GNU Compiler Collection), Wine (Wine Is Not an Emulator)
+**Plain:** A free set of tools that builds regular Windows programs using the open-source GCC compiler, even from a Linux computer.
+**Simple:** Like a kitchen abroad that can still bake your home country's bread, using local ovens and imported recipes.
+
+### Python 2 to 3 migration
+**Meaning:** The large porting effort to move code from Python 2 to Python 3, which changed text into separate str and bytes types, made print a function, changed integer division and reorganised parts of the standard library. Python 2 reached end of life in 2020.
+**Usage:** "Most of the Python 2 to 3 migration was untangling where we mixed bytes and text."
+**Related:** language migration, codemod, characterization testing, Unicode (code point)
+**Plain:** The move of programs from an old version of the Python programming language to a newer one that works differently, especially with text.
+**Simple:** Like updating a house's wiring to a new standard: most rooms are simple, but every old socket has to be checked.
+
+### c2rust (C-to-Rust translation)
+**Meaning:** An open-source tool that automatically translates C code into equivalent but unsafe Rust that compiles and behaves the same. It serves as a starting point for migration, after which the code is refactored incrementally into safe, idiomatic Rust.
+**Usage:** "c2rust got us a working Rust build in a day; making it safe Rust is the real project."
+**Related:** language migration, transpiler, characterization testing
+**Plain:** A free tool that converts programs written in C into the Rust language automatically, producing a rough version people then improve to make safer.
+**Simple:** Like a word-for-word translation of a manual: it works, but someone still rewrites it to read naturally.
+
+### libretro core
+**Meaning:** An emulator, game engine or game packaged as a module against the libretro API, which standardises video, audio, input and save handling. Frontends such as RetroArch load cores to provide shared features like shaders, netplay and rewind.
+**Usage:** "Port the emulator as a libretro core and you get rewind and shaders from the frontend for free."
+**Related:** emulator (embedded sense, e.g. QEMU), SDL (Simple DirectMedia Layer), plugin architecture, emulation
+**Plain:** A game or emulator packaged as a plug-in for a shared front-end app that handles the screen, sound and controllers for everything plugged into it.
+**Simple:** Like cartridges for one console: each brings its own game, while the console provides the screen and controllers.

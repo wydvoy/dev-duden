@@ -895,3 +895,493 @@
 **Related:** Neural network, Checkpoint, Gradient descent (SGD), Parameter count
 **Plain:** The numbers inside an AI model that it adjusts while learning. Together they store everything the model has learned.
 **Simple:** Like the settings on a sound mixer, tweaked during practice until the band sounds right, then saved.
+
+### autoencoder
+**Meaning:** A neural network trained to reconstruct its input after compressing it through a narrow bottleneck, so the encoder learns a compact latent representation. Used for compression, denoising, anomaly detection and as a basis for VAEs.
+**Usage:** "Flag transactions the autoencoder reconstructs badly; those are our anomalies."
+**Related:** VAE (variational autoencoder), Latent space, Dimensionality reduction (PCA)
+**Plain:** An AI model that learns to squeeze data into a short summary and then rebuild the original from that summary.
+**Simple:** Like describing a face in ten words so well that a sketch artist can redraw it from your description.
+
+### autoregressive model
+**Meaning:** A model that generates a sequence one element at a time, each step conditioned on all previously generated elements, factorizing the joint probability as a product of conditionals. GPT-style LLMs are autoregressive over tokens.
+**Usage:** "It's autoregressive, so latency grows with output length; streaming hides some of it."
+**Related:** Next-token prediction (causal language modeling), causal mask (causal attention), KV cache
+**Plain:** A model that builds its output piece by piece, each new piece chosen based on everything it has produced so far.
+**Simple:** Like writing a story one word at a time, always rereading what you've written to choose the next word.
+
+### Bayes' theorem (Bayesian inference)
+**Meaning:** The rule P(A|B) = P(B|A)P(A)/P(B), used to update a prior belief into a posterior after seeing evidence. Bayesian inference applies it to model parameters, giving distributions with uncertainty instead of single estimates.
+**Usage:** "With a 1% base rate, Bayes says most of those positive flags are still false alarms."
+**Related:** probability distribution, Naive Bayes, maximum likelihood estimation (MLE), Bayesian optimization
+**Plain:** A rule for updating how likely you think something is when new evidence arrives, starting from what you believed before.
+**Simple:** Like thinking rain is unlikely, then seeing dark clouds and raising your guess, without forgetting it rarely rains here.
+
+### BERT (bidirectional encoder representations from transformers)
+**Meaning:** An encoder-only transformer pretrained with masked language modeling, reading context on both sides of each token. BERT-style models remain common for classification, named entity recognition and embeddings.
+**Usage:** "A fine-tuned BERT classifier is cheaper and just as accurate as calling an LLM for this."
+**Related:** Masked language modeling (MLM), Transformer, encoder-only / decoder-only model
+**Plain:** An influential AI language model that understands text by reading words on both sides of each word at once. It is good at sorting and tagging text.
+**Simple:** Like filling in a blank in a sentence by reading both what comes before and what comes after it.
+
+### categorical encoding (label encoding, target encoding)
+**Meaning:** Converting categorical features into numbers a model can use: one-hot encoding creates a column per category, label encoding assigns integers, and target encoding replaces categories with outcome statistics, which needs care to avoid leakage.
+**Usage:** "Target-encode the zip code with out-of-fold means, or the model will just memorize the labels."
+**Related:** one-hot encoding, Feature, feature vector
+**Plain:** Turning word-like categories, such as colors or cities, into numbers that a prediction model can work with.
+**Simple:** Like giving each city on a delivery list a number code, so a sorting machine can handle them.
+
+### causal mask (causal attention)
+**Meaning:** An attention mask that blocks each position from attending to later positions, so a token's representation depends only on earlier tokens. It lets decoder-only models train on all positions in parallel while staying autoregressive.
+**Usage:** "The model was cheating during training because we forgot the causal mask."
+**Related:** Attention mask, autoregressive model, Self-attention
+**Plain:** A rule inside a language model that stops each word from peeking at words that come after it, so it learns to predict only from the past.
+**Simple:** Like covering the rest of a page with a card while reading, so you can't see the ending in advance.
+
+### computational graph
+**Meaning:** A directed graph whose nodes are operations and whose edges carry tensors, representing a model's computation. Frameworks use it for automatic differentiation by backpropagation and for compilation and optimization.
+**Usage:** "Detach that tensor, or the whole history stays in the computational graph and leaks memory."
+**Related:** Backpropagation (backprop), torch.compile (graph compilation), JAX
+**Plain:** A map of every math step a model performs and how results flow from one to the next, which lets software work backward to learn.
+**Simple:** Like a recipe flowchart showing which ingredients feed each step, so you can trace why a cake came out salty.
+
+### cross-attention
+**Meaning:** Attention in which queries come from one sequence and keys and values from another, letting one stream read from another, such as a decoder attending to encoder outputs or an image generator attending to text embeddings.
+**Usage:** "The text prompt conditions the U-Net through cross-attention layers."
+**Related:** Self-attention, encoder-decoder (seq2seq), multi-head attention
+**Plain:** A step inside an AI model where one kind of information, like a picture being drawn, looks things up in another, like the text prompt.
+**Simple:** Like a translator glancing back at the original sentence while writing each word of the translation.
+
+### curse of dimensionality
+**Meaning:** The set of problems that appear as the number of features grows: data becomes sparse, the volume to cover explodes, and distances between points become nearly equal, weakening distance-based methods and requiring far more data.
+**Usage:** "k-NN on 2,000 raw features fails because of the curse of dimensionality; reduce dimensions first."
+**Related:** Dimensionality reduction (PCA), k-nearest neighbors (k-NN), feature vector
+**Plain:** As you describe things with more and more measurements, the data gets spread so thin that finding patterns or similar items becomes very hard.
+**Simple:** Like friends easily meeting on a single street, but almost never bumping into each other in a huge multistory city.
+
+### embedding layer (embedding table)
+**Meaning:** A trainable matrix with one row per vocabulary item that maps integer token or category IDs to dense vectors by row lookup. It is the first layer of language models and is often tied to the output layer.
+**Usage:** "Adding new tokens means resizing the embedding layer and training those rows."
+**Related:** Embedding (vector), Tokenizer, Embedding dimension
+**Plain:** The first part of a language model that turns each word's ID number into a list of numbers capturing its meaning.
+**Simple:** Like a codebook where looking up word number 512 gives you its full description card.
+
+### encoder-only / decoder-only model
+**Meaning:** The two main single-stack transformer designs: encoder-only models such as BERT attend bidirectionally and suit classification and embeddings, while decoder-only models such as GPT use causal attention and generate text. Encoder-decoder models combine both.
+**Usage:** "For reranking use an encoder-only model; for generation it has to be decoder-only."
+**Related:** Transformer, encoder-decoder (seq2seq), BERT (bidirectional encoder representations from transformers), causal mask (causal attention)
+**Plain:** Two main kinds of language model: one reads whole texts to understand or sort them, the other writes new text word by word.
+**Simple:** Like the difference between a careful reader grading essays and a writer composing a new essay.
+
+### exploration vs exploitation
+**Meaning:** The tradeoff in reinforcement learning, bandits and recommendation between trying uncertain actions to learn more and choosing the action currently believed best to collect reward. Strategies include epsilon-greedy, UCB and Thompson sampling.
+**Usage:** "Keep 5% exploration in the ranker or it will never learn whether new items are good."
+**Related:** multi-armed bandit (contextual bandit), Reinforcement learning (RL)
+**Plain:** The choice between trying something new to learn about it and sticking with what you already know works well.
+**Simple:** Like choosing between your favorite restaurant and a new one that might be better or worse.
+
+### feature vector
+**Meaning:** A fixed-length array of numbers describing one example, with one entry per feature, that a model takes as input. Raw data is turned into feature vectors by feature engineering or learned encoders.
+**Usage:** "Each session becomes a 128-dimensional feature vector before it hits the classifier."
+**Related:** Feature, Embedding (vector), categorical encoding (label encoding, target encoding)
+**Plain:** A list of numbers that describes one item, such as a house's size, age and rooms, in a form a model can read.
+**Simple:** Like a form card for a house: 3 bedrooms, 120 square meters, built 1990, all as numbers.
+
+### GPT (generative pre-trained transformer)
+**Meaning:** A family of decoder-only transformer models pretrained on large text corpora with next-token prediction and then fine-tuned to follow instructions. The term is also used loosely for any such LLM.
+**Usage:** "Under the hood it's a GPT-style decoder; the chat behavior comes from fine-tuning."
+**Related:** large language model (LLM), Next-token prediction (causal language modeling), encoder-only / decoder-only model
+**Plain:** A kind of AI language model that learns by reading huge amounts of text and predicting the next word, then is trained to follow instructions.
+**Simple:** Like someone who has read a huge library and can continue any sentence you start in a natural way.
+
+### GRU (gated recurrent unit)
+**Meaning:** A recurrent neural network cell with update and reset gates that control how much past hidden state to keep, addressing vanishing gradients like an LSTM but with fewer parameters and no separate cell state.
+**Usage:** "A small GRU was plenty for the sensor sequences and trains faster than the LSTM."
+**Related:** recurrent neural network (RNN), LSTM (long short-term memory), hidden state (hidden size, d_model)
+**Plain:** A building block for AI models that read sequences, like text or sensor data, deciding at each step what to remember and what to forget.
+**Simple:** Like a note-taker in a long meeting deciding which old notes to keep and which to cross out.
+
+### hidden layer
+**Meaning:** Any layer of a neural network between the input and output layers, whose activations are internal learned representations. The number and width of hidden layers set the model's depth and capacity.
+**Usage:** "Add a second hidden layer before you go wider; the model is underfitting."
+**Related:** multilayer perceptron (MLP, feedforward network), Neuron (unit), Activation function (ReLU, GELU)
+**Plain:** A middle stage inside an AI model, between where data goes in and where the answer comes out, where the model works things out.
+**Simple:** Like the kitchen of a restaurant: diners see orders go in and dishes come out, but not the steps in between.
+
+### hidden state (hidden size, d_model)
+**Meaning:** The internal vector a network keeps for each position or time step; in RNNs it carries memory across steps, in transformers it is each token's representation passing through layers. Its length is the hidden size, d_model.
+**Usage:** "The probe reads the hidden state at layer 20 of the final token."
+**Related:** hidden layer, recurrent neural network (RNN), Embedding dimension
+**Plain:** The model's private working notes for each word or step, a list of numbers it updates as it processes the input.
+**Simple:** Like a scratchpad a reader updates after every sentence, summarizing what the story means so far.
+
+### validation set (dev set, hold-out set)
+**Meaning:** Data held out from training and used to tune hyperparameters, select checkpoints and decide early stopping. It is separate from the test set, which is used only for the final unbiased estimate.
+**Usage:** "Pick the checkpoint on the validation set; don't touch the test set until the report."
+**Related:** Test set (evaluation set), Cross-validation (k-fold CV), Overfitting
+**Plain:** A portion of example data kept aside during training to check how well the model does on things it hasn't learned from, while still adjusting it.
+**Simple:** Like practice exams a student uses to decide how to study, kept separate from the real final exam.
+
+### hypothesis testing (p-value)
+**Meaning:** A statistical procedure that asks whether observed data are unlikely under a null hypothesis of no effect. The p-value is the probability of a result at least this extreme if the null were true; small values suggest a real effect.
+**Usage:** "The lift looks good but p is 0.2; we need more traffic before calling it."
+**Related:** statistical significance, confidence interval, A/B test (online experiment)
+**Plain:** A method for checking whether a result could easily have happened by chance. The p-value says how often results this extreme would appear if nothing real were going on.
+**Simple:** Like flipping a coin 10 times and getting 9 heads, then asking how often a fair coin would do that.
+
+### image segmentation (semantic, instance)
+**Meaning:** Labeling an image at pixel level: semantic segmentation assigns a class to every pixel, instance segmentation separates individual objects of the same class, and panoptic segmentation combines both.
+**Usage:** "Bounding boxes aren't enough for the robot; we need instance segmentation masks for each part."
+**Related:** object detection (bounding box detection), U-Net, Segment Anything (SAM), intersection over union (IoU, Jaccard index)
+**Plain:** Having a computer color every pixel of a photo by what it belongs to, such as road, car or person, sometimes telling each car apart.
+**Simple:** Like a coloring book where every part of a street photo is filled in: cars red, road gray, people blue.
+
+### intersection over union (IoU, Jaccard index)
+**Meaning:** A measure of overlap between a predicted and a true box or mask: the area of their intersection divided by the area of their union, from 0 to 1. Detection metrics count a prediction as correct above a threshold such as 0.5.
+**Usage:** "The boxes are in the right place but loose; IoU is only 0.6."
+**Related:** mean average precision (mAP), non-maximum suppression (NMS), object detection (bounding box detection)
+**Plain:** A score from 0 to 1 for how much a guessed area overlaps the true area of an object in an image.
+**Simple:** Like laying two paper cutouts on top of each other and measuring how much they overlap compared with their combined area.
+
+### JAX
+**Meaning:** A Python library offering a NumPy-like API with composable function transformations: automatic differentiation (grad), just-in-time compilation with XLA (jit), automatic vectorization (vmap) and parallelism. Widely used for large-scale research on TPUs and GPUs.
+**Usage:** "Write the loss in JAX, vmap it over the batch and jit the whole step."
+**Related:** NumPy (ndarray), PyTorch, TPU (tensor processing unit), computational graph
+**Plain:** A popular programming toolkit for the math behind AI, which can automatically work out how to improve models and run them fast on special chips.
+**Simple:** Like a calculator that not only computes a formula but also tells you which knob to turn to improve the answer.
+
+### knowledge cutoff (training cutoff)
+**Meaning:** The date after which a model's training data contains little or no information, so it lacks knowledge of later events unless given it through retrieval, tools or the prompt.
+**Usage:** "The model doesn't know about that library release; it's past the knowledge cutoff, so pass the docs in context."
+**Related:** Pretraining corpus, Retrieval-augmented generation (RAG), large language model (LLM)
+**Plain:** The date when an AI model's learning material ends. It doesn't know about events after that unless someone tells it.
+**Simple:** Like someone back from a year at a remote research station who hasn't heard the latest news.
+
+### local minimum
+**Meaning:** A point where the loss is lower than all nearby points but not the lowest overall; a saddle point has zero gradient but curves down in some directions. In large networks saddle points and flat regions slow training more than bad local minima.
+**Usage:** "Loss plateaued for 2k steps; probably a saddle point or flat region, not a bad local minimum."
+**Related:** Gradient descent (SGD), momentum (optimizer momentum), Learning rate
+**Plain:** A spot where a model's error is lower than anything nearby, but not the lowest possible, so training can get stuck there.
+**Simple:** Like a hiker in fog who reaches the bottom of a small dip and thinks it's the valley floor.
+
+### Markov decision process (MDP)
+**Meaning:** The formal model of a reinforcement learning problem: states, actions, transition probabilities, rewards and a discount factor, where the next state depends only on the current state and action. Policies are optimized to maximize expected return.
+**Usage:** "Frame the inventory problem as an MDP: stock level is the state, the order size is the action."
+**Related:** Reinforcement learning (RL), reward function (reward), policy gradient (REINFORCE, actor-critic), Q-learning (DQN)
+**Plain:** A way of describing a decision problem as situations, choices, rewards and chances of what happens next, where only the current situation matters.
+**Simple:** Like a board game where your next move depends only on the current board, not how you got there.
+
+### maximum likelihood estimation (MLE)
+**Meaning:** Choosing model parameters that make the observed data most probable under the model, usually by minimizing negative log-likelihood. Cross-entropy training of classifiers and language models is maximum likelihood estimation.
+**Usage:** "Training with cross-entropy is just MLE on next tokens."
+**Related:** Cross-entropy loss (log loss), probability distribution, Bayes' theorem (Bayesian inference)
+**Plain:** Picking the settings for a model that make the data you actually saw look as likely as possible.
+**Simple:** Like guessing a coin's bias as 70% heads after seeing 7 heads in 10 flips, since that fits best.
+
+### mean absolute error (MAE)
+**Meaning:** A regression metric equal to the average of absolute differences between predictions and true values, in the target's units. It is less sensitive to outliers than mean squared error.
+**Usage:** "MAE is 2.1 days on delivery time, so most estimates are off by about two days."
+**Related:** Mean squared error (MSE), R-squared (coefficient of determination), Regression
+**Plain:** The average amount by which predictions miss the real values, ignoring whether they were too high or too low.
+**Simple:** Like averaging how many minutes late or early each bus was, regardless of which.
+
+### momentum (optimizer momentum)
+**Meaning:** An optimization technique that adds a fraction of the previous update to the current gradient step, building velocity in consistent directions and damping oscillation. It speeds up gradient descent and is part of Adam.
+**Usage:** "SGD with 0.9 momentum converged; plain SGD just bounced across the valley."
+**Related:** Gradient descent (SGD), Adam optimizer (Adam, AdamW), Learning rate
+**Plain:** A trick for training models where each step keeps some of the previous step's direction, so learning moves faster and smoother.
+**Simple:** Like a ball rolling downhill that keeps its speed over small bumps instead of stopping at each one.
+
+### multi-armed bandit (contextual bandit)
+**Meaning:** A sequential decision problem where an agent repeatedly picks one of several options with unknown payoffs and learns from rewards, balancing exploration and exploitation. Contextual bandits use features of each request; used for ad, ranking and experiment allocation.
+**Usage:** "Use a bandit instead of a fixed A/B split so traffic shifts to the winning headline early."
+**Related:** exploration vs exploitation, A/B test (online experiment), Reinforcement learning (RL)
+**Plain:** A method for repeatedly choosing between options with unknown payoffs, learning as you go and steering toward the best one.
+**Simple:** Like trying several slot machines and gradually playing more on the one that seems to pay out most.
+
+### n-gram
+**Meaning:** A contiguous sequence of n items, usually words, characters or tokens, from text: bigrams for n=2, trigrams for n=3. N-gram counts power classic language models, text features, metrics like BLEU and deduplication.
+**Usage:** "Dedup the corpus with 13-gram overlap against the benchmark to catch contamination."
+**Related:** BLEU / ROUGE (n-gram overlap metrics), Tokenizer, language model (LM)
+**Plain:** A short run of words or letters taken in order from text, such as two-word or three-word chunks.
+**Simple:** Like "New York City": three words in a row counted together as one three-word piece.
+
+### Naive Bayes
+**Meaning:** A probabilistic classifier that applies Bayes' theorem while assuming features are independent given the class. Despite that simplification it trains fast and works well as a text-classification baseline, such as spam filtering.
+**Usage:** "Start with a Naive Bayes baseline on the tickets before anyone fine-tunes a transformer."
+**Related:** Bayes' theorem (Bayesian inference), Classification, Baseline
+**Plain:** A simple, fast way for a computer to sort items into categories by adding up how strongly each clue points to each category.
+**Simple:** Like a spam filter noting that "free", "winner" and "prize" each make an email more likely to be junk.
+
+### named entity recognition (NER)
+**Meaning:** An NLP task that finds spans of text naming entities and labels their types, such as person, organization, location, date or product. Used for information extraction, redaction and search indexing.
+**Usage:** "Run NER over the tickets first so we can redact names and account numbers."
+**Related:** natural language processing (NLP), BERT (bidirectional encoder representations from transformers), Tokenizer
+**Plain:** Having a computer pick out names of people, companies, places and dates in text and label what each one is.
+**Simple:** Like highlighting a news story with a yellow pen for people, green for places and blue for companies.
+
+### non-maximum suppression (NMS)
+**Meaning:** A post-processing step in object detection that keeps the highest-scoring box and drops other boxes overlapping it above an IoU threshold, repeating until none remain, so each object gets one detection.
+**Usage:** "We get three boxes per car; lower the NMS IoU threshold."
+**Related:** object detection (bounding box detection), intersection over union (IoU, Jaccard index), mean average precision (mAP)
+**Plain:** A cleanup step that removes duplicate boxes drawn around the same object in an image, keeping only the most confident one.
+**Simple:** Like several people circling the same face in a photo, and keeping only the circle from whoever is surest.
+
+### normal distribution (Gaussian distribution)
+**Meaning:** The symmetric bell-shaped probability distribution set by its mean and standard deviation, with about 68% of values within one standard deviation. Sums of many independent effects tend toward it, which is why many methods assume it.
+**Usage:** "Initialize the weights from a normal distribution with standard deviation 0.02."
+**Related:** probability distribution, confidence interval, hypothesis testing (p-value)
+**Plain:** A common pattern where most values cluster around the average and fewer appear the further you go from it, forming a bell-shaped curve.
+**Simple:** Like adult heights: most people are near average, and very short or very tall people are rare.
+
+### policy gradient (REINFORCE, actor-critic)
+**Meaning:** Reinforcement learning methods that directly adjust a policy's parameters in the direction that increases expected reward, estimated from sampled episodes. REINFORCE uses raw returns; actor-critic methods add a learned value function to reduce variance. PPO is a popular variant.
+**Usage:** "We switched from REINFORCE to an actor-critic setup because the gradients were too noisy."
+**Related:** Reinforcement learning (RL), Q-learning (DQN), Markov decision process (MDP), RLHF (reinforcement learning from human feedback)
+**Plain:** A way of teaching a learning system by making the choices that led to good results more likely next time.
+**Simple:** Like a basketball player shooting more often from spots where they scored, while a coach helps judge which shots were good.
+
+### pooling (max pooling, average pooling)
+**Meaning:** A downsampling operation that summarizes small windows of a feature map by their maximum or average, reducing spatial size and adding some translation invariance. Global pooling collapses a whole map or sequence into one vector.
+**Usage:** "Mean-pool the token vectors to get one sentence embedding."
+**Related:** convolutional neural network (CNN, ConvNet), convolutional layer (convolution, kernel, stride), Embedding (vector)
+**Plain:** Shrinking a grid of numbers by replacing each small patch with its biggest value or its average, keeping the gist with less detail.
+**Simple:** Like shrinking a photo by turning each 2x2 block of pixels into one pixel of the strongest color.
+
+### precision-recall curve (PR-AUC)
+**Meaning:** A plot of precision against recall across classification thresholds; the area under it, PR-AUC or average precision, summarizes performance. It is more informative than ROC-AUC when the positive class is rare.
+**Usage:** "With 0.1% fraud, ROC-AUC looks great; check the PR curve before you celebrate."
+**Related:** Precision, Recall (sensitivity), ROC-AUC, mean average precision (mAP)
+**Plain:** A chart showing the tradeoff between being accurate when you flag something and catching all the cases, as you change how strict the system is.
+**Simple:** Like a fishing net: finer mesh catches more fish but also more junk, coarser mesh misses fish but brings less junk.
+
+### probability distribution
+**Meaning:** A function giving the probability of each possible outcome of a random variable, as a mass function for discrete values or a density for continuous ones. Classifiers and language models output distributions over classes or tokens.
+**Usage:** "The model's output is a probability distribution over the vocabulary; sampling picks from it."
+**Related:** Softmax, normal distribution (Gaussian distribution), Sampling
+**Plain:** A description of all the possible results of something uncertain and how likely each one is.
+**Simple:** Like a weather forecast listing 60% sun, 30% cloud and 10% rain for tomorrow.
+
+### Q-learning (DQN)
+**Meaning:** A value-based reinforcement learning algorithm that learns Q-values, the expected return of taking an action in a state, from the Bellman update, and acts greedily on them. DQN approximates Q with a neural network using replay buffers and target networks.
+**Usage:** "The DQN learned the game but needed a replay buffer and a frozen target network to stay stable."
+**Related:** Reinforcement learning (RL), Markov decision process (MDP), policy gradient (REINFORCE, actor-critic)
+**Plain:** A way for a learning system to score how good each possible action is in each situation, then pick the highest-scoring one.
+**Simple:** Like keeping a notebook rating each move in each game position, updating ratings after every game you play.
+
+### R-squared (coefficient of determination)
+**Meaning:** A regression metric for the share of variance in the target that the model explains: 1 is a perfect fit, 0 matches always predicting the mean, and negative values are worse than that.
+**Usage:** "R-squared is 0.85 on validation, but check the residuals for the high-price homes."
+**Related:** linear regression, mean absolute error (MAE), Mean squared error (MSE)
+**Plain:** A score showing how much of the ups and downs in real values a prediction model accounts for, where 1 means a perfect match.
+**Simple:** Like a weather model that explains 85% of why temperatures change day to day, with the rest left unexplained.
+
+### RMSE (root mean squared error)
+**Meaning:** The square root of the mean squared error between predictions and true values. It is expressed in the same units as the target and penalizes large errors more heavily than mean absolute error.
+**Usage:** "RMSE dropped from 14 to 9 dollars, so the price model is off by about nine dollars on a typical prediction."
+**Related:** Mean squared error (MSE), Loss function, Regression
+**Plain:** A score for how far a model's number guesses are from the real numbers, in the same units as the answer. Big misses count extra.
+**Simple:** A weather model with an RMSE of 2 degrees is usually about two degrees off, and badly wrong days count extra.
+
+### selection bias (sampling bias)
+**Meaning:** A distortion that occurs when the data collected is not representative of the population the model or analysis will be applied to. Models trained on such data learn patterns that fail on the people or cases left out.
+**Usage:** "Our training set only has users who finished onboarding, so there is selection bias against everyone who churned early."
+**Related:** Distribution shift, Class imbalance, Bias evaluation
+**Plain:** The data was gathered in a way that leaves some groups out or overcounts others. Conclusions drawn from it then do not hold for everyone.
+**Simple:** Asking only gym members how often people exercise will make the whole town look much fitter than it is.
+
+### sentiment analysis (opinion mining)
+**Meaning:** An NLP task that classifies text by the emotion or attitude it expresses, usually positive, negative or neutral, sometimes per aspect or on a score scale. It is used on reviews, support tickets and social posts.
+**Usage:** "Run sentiment analysis on the app store reviews and flag anything negative that mentions login."
+**Related:** Text classification, Natural language processing (NLP), Fine-tuning
+**Plain:** Software reads a piece of writing and decides whether it sounds happy, unhappy or neutral. Companies use it to sort reviews and complaints.
+**Simple:** A program reads a thousand restaurant reviews and sorts them into thumbs up and thumbs down piles.
+
+### shape (tensor shape)
+**Meaning:** The tuple of dimension sizes of a tensor, such as (batch, sequence, hidden). Operations require compatible shapes, so shape mismatches and silent broadcasting are among the most common bugs in deep learning code.
+**Usage:** "It crashed on the matmul: the input shape is (32, 512) but the layer expects 768 features."
+**Related:** tensor (multidimensional array), Broadcasting, Embedding dimension
+**Plain:** The size of a block of numbers along each of its directions, like rows and columns. Steps only fit together when these sizes line up.
+**Simple:** A tray of eggs that is 6 by 5 has shape (6, 5). A lid made for a 6 by 4 tray will not fit.
+
+### standard deviation (SD, σ)
+**Meaning:** A measure of how spread out values are around their mean, equal to the square root of the variance. It is in the data's own units and underlies z-scores, error bars and feature scaling.
+**Usage:** "Latency has a mean of 80 ms but a standard deviation of 60, so the average hides a lot of slow requests."
+**Related:** Standardization, Outlier, Covariance
+**Plain:** A number that says how much values usually differ from their average. A small number means they are close together, a large one means widely scattered.
+**Simple:** Two classes average 70 on a test. In one everyone scored 68 to 72; in the other scores ranged from 30 to 100.
+
+### standardization (z-score scaling)
+**Meaning:** Rescaling each feature by subtracting its mean and dividing by its standard deviation, giving zero mean and unit variance. Statistics must be computed on the training set only and reused at inference to avoid leakage.
+**Usage:** "Fit the scaler on train only, then apply the same standardization to validation and prod inputs."
+**Related:** Normalization, Feature engineering, Data leakage
+**Plain:** Converting numbers so each column is centered on zero and measured in a common unit of spread. This stops big-number columns from dominating small ones.
+**Simple:** Comparing a height in centimeters with a salary in dollars is easier once both say how unusual a value is.
+
+### support vector machine (SVM)
+**Meaning:** A supervised model that finds the decision boundary with the largest margin between classes, defined by the nearest training points (support vectors). With a kernel it can learn non-linear boundaries.
+**Usage:** "For a few thousand rows of tabular data an SVM with an RBF kernel is still a solid baseline."
+**Related:** Kernel trick, Logistic regression, Classification
+**Plain:** A classic method that separates two groups of examples by drawing the widest possible gap between them. New items are labeled by which side they fall on.
+**Simple:** Laying a ruler between red and blue marbles on a table, positioned so it stays as far from both colors as possible.
+
+### t-SNE / UMAP
+**Meaning:** Non-linear dimensionality reduction techniques that project high-dimensional data, such as embeddings, into 2D or 3D while preserving local neighborhoods. They are used for visualization; distances between far-apart clusters are not reliable.
+**Usage:** "Plot the embeddings with UMAP, and do not read anything into how far apart the clusters are."
+**Related:** Dimensionality reduction (PCA), Embedding (vector), Clustering (k-means)
+**Plain:** Methods that squash data with very many measurements into a flat picture, keeping similar items near each other. They help people see groups in the data.
+**Simple:** Turning a huge library catalog into a map where books on similar topics sit close together as islands.
+
+### TensorFlow (Keras)
+**Meaning:** An open-source machine learning framework for building, training and deploying neural networks, with Keras as its high-level model-building API. It is known for production tooling such as TensorFlow Serving and TensorFlow Lite (now LiteRT).
+**Usage:** "The legacy model is a Keras SavedModel, so we serve it with TensorFlow Serving instead of porting it to PyTorch."
+**Related:** PyTorch, Neural network, Model serving
+**Plain:** A free toolkit for creating and running AI models. Keras is its simpler layer that lets you build a model from ready-made pieces.
+**Simple:** Like a kitchen with both pro equipment and a simple recipe card system, so beginners and chefs can cook there.
+
+### text classification
+**Meaning:** Assigning one or more predefined labels to a piece of text, such as topic, intent, language or spam. It is done with classic models over word features, fine-tuned encoders or prompted LLMs.
+**Usage:** "Intent routing is just text classification over the first message, so a small fine-tuned encoder is enough."
+**Related:** Sentiment analysis, Fine-tuning, Bag of words
+**Plain:** Software reads a text and puts it into one of several categories, such as spam or not spam, or which department should handle it.
+**Simple:** A mailroom worker who reads each letter and drops it into the bills, ads or personal tray.
+
+### time series forecasting
+**Meaning:** Predicting future values of a sequence ordered in time, such as demand or traffic, from its past values and related signals. Models must handle trend and seasonality, and validation must split by time to avoid leakage.
+**Usage:** "Do not shuffle before the split; the forecasting backtest has to train on the past and test on later weeks."
+**Related:** ARIMA, Seasonality, Data leakage
+**Plain:** Using past numbers recorded over time to predict what comes next, like next week's sales. It accounts for trends and repeating patterns.
+**Simple:** Looking at how busy a cafe was every Monday this year to guess how many staff next Monday needs.
+
+### vision transformer (ViT)
+**Meaning:** A transformer architecture for images that splits an image into fixed-size patches, embeds each patch as a token and processes them with self-attention. It is the backbone of most modern image encoders.
+**Usage:** "Swap the CNN backbone for a ViT pretrained on the larger dataset and fine-tune at 224 pixels."
+**Related:** Transformer, convolutional neural network (CNN, ConvNet), CLIP
+**Plain:** An image model that cuts a picture into small squares and treats them like words in a sentence, letting every square compare itself with every other.
+**Simple:** Cutting a photo into a grid of tiles and having each tile look at all the others to work out the scene.
+
+### vision-language model (VLM)
+**Meaning:** A model that takes images and text as input and produces text, typically by feeding a vision encoder's outputs into a language model. It handles captioning, visual question answering, OCR-like reading and screenshot understanding.
+**Usage:** "The VLM can read the chart in the screenshot, so we do not need a separate OCR step."
+**Related:** Vision transformer (ViT), CLIP, Multimodal RAG
+**Plain:** An AI model that can look at pictures and talk about them, answering questions about what an image or screenshot shows.
+**Simple:** You send a photo of your fridge and ask what you can cook, and it lists dishes from what it sees.
+
+### word embedding (word2vec, GloVe)
+**Meaning:** A dense vector for each word, learned so that words used in similar contexts get similar vectors. Classic methods give one static vector per word, unlike contextual embeddings from transformers.
+**Usage:** "word2vec features are fine for the baseline, but they cannot tell bank the river from bank the lender."
+**Related:** Embedding (vector), Cosine similarity, Bag of words
+**Plain:** Each word gets a list of numbers learned from how it is used, so words with related meanings end up with similar numbers.
+**Simple:** On a map of words, cat sits near dog and kitten, while invoice sits far away next to receipt.
+
+### YOLO (You Only Look Once)
+**Meaning:** A family of single-stage object detection models that predict bounding boxes and classes in one forward pass over the image. They trade a little accuracy for real-time speed and are widely used on video and edge devices.
+**Usage:** "A small YOLO model runs at 60 fps on the edge box, which is enough for counting people at the door."
+**Related:** Object detection, convolutional neural network (CNN, ConvNet), Computer vision (CV)
+**Plain:** A fast kind of image model that looks at a picture once and draws boxes around the objects it finds, labeling each one.
+**Simple:** A security camera that instantly draws a box around every car and person in each frame as they pass.
+
+### ARIMA (autoregressive integrated moving average)
+**Meaning:** A classical statistical model for time series that predicts values from past values (autoregressive), past forecast errors (moving average) and differencing to remove trend (integrated). SARIMA adds seasonal terms.
+**Usage:** "Before training a neural forecaster, check whether a plain ARIMA already beats it on the backtest."
+**Related:** Time series forecasting, Seasonality, Regression
+**Plain:** A traditional formula for predicting the next value in a series using recent values and recent mistakes, after removing the overall trend.
+**Simple:** Guessing tomorrow's temperature from the last few days and how wrong yesterday's guess was.
+
+### AutoML (automated machine learning)
+**Meaning:** Tools that automate model selection, feature preprocessing and hyperparameter tuning by searching over candidate pipelines against a validation metric. They give strong baselines quickly but can hide leakage and cost a lot of compute.
+**Usage:** "Let AutoML run overnight on the churn data so we know what a decent baseline looks like."
+**Related:** Hyperparameter tuning, Cross-validation, Model selection
+**Plain:** Software that tries many different AI model setups automatically and picks the one that scores best, so people do not tune each by hand.
+**Simple:** Like a robot chef that tries hundreds of recipe tweaks overnight and serves you the best-tasting version.
+
+### bag of words (BoW)
+**Meaning:** A text representation that counts how often each vocabulary word appears in a document, ignoring word order. It is simple and fast, and feeds classic classifiers and keyword search.
+**Usage:** "A bag of words with logistic regression got 90 percent, so the transformer has to beat that to be worth it."
+**Related:** TF-IDF, Text classification, Stop words
+**Plain:** Describing a text only by which words it contains and how often, without caring about their order.
+**Simple:** Tipping a sentence's words into a bag and counting them: dog bites man and man bites dog look the same.
+
+### few-shot learning (FSL)
+**Meaning:** Training or adapting a model to perform a new task from only a handful of labeled examples, often by meta-learning across many small tasks so it learns how to learn. Distinct from few-shot prompting, which uses examples in the prompt without training.
+**Usage:** "We only have five labeled photos per new product, so this has to be a few-shot learning setup."
+**Related:** Few-shot prompting, Transfer learning, Fine-tuning
+**Plain:** Teaching a model a new task from just a few examples, usually because it has already practiced picking up new tasks quickly.
+**Simple:** Someone who has learned many card games can play a new one after watching just two rounds.
+
+### hierarchical clustering (agglomerative clustering)
+**Meaning:** Clustering that builds a tree of nested groups, usually by repeatedly merging the two closest clusters. The tree (dendrogram) can be cut at any level, so the number of clusters need not be fixed upfront.
+**Usage:** "Run hierarchical clustering on the error messages and cut the dendrogram where the groups still make sense."
+**Related:** Clustering (k-means), Unsupervised learning, Euclidean distance
+**Plain:** Grouping items step by step by repeatedly joining the most similar ones, producing a family tree of groups you can split at any level.
+**Simple:** Sorting photos by pairing near-identical shots, then grouping pairs into events, then events into trips.
+
+### kernel trick
+**Meaning:** A technique that lets algorithms which only need dot products, such as SVMs, work in a high-dimensional feature space by computing a kernel function on the original inputs instead. This yields non-linear models without building the features explicitly.
+**Usage:** "The data is not linearly separable, but the kernel trick with an RBF kernel handles it without new features."
+**Related:** Support vector machine (SVM), Dot product (inner product), Feature engineering
+**Plain:** A shortcut that lets a simple method draw curved dividing lines by measuring similarity in a clever way, without computing a huge set of extra features.
+**Simple:** Dots on a sheet can't be split by a straight line, but lifting the sheet into a bowl lets a flat cut separate them.
+
+### loss landscape
+**Meaning:** The surface formed by the loss function over a model's parameter space. Its shape, such as sharp versus flat minima, saddle points and plateaus, affects how easily optimizers train the model and how well it generalizes.
+**Usage:** "Warmup helps here because the loss landscape is very sharp in the first few hundred steps."
+**Related:** Loss function, Gradient descent, Optimizer
+**Plain:** A way of picturing a model's error as hills and valleys. Training is walking downhill to find a low point.
+**Simple:** A hiker in fog trying to reach the lowest valley, feeling only the slope under their feet.
+
+### machine translation (MT)
+**Meaning:** Automatically translating text from one language to another, today mostly with neural sequence-to-sequence or large language models. Quality is measured with metrics such as BLEU or COMET plus human review.
+**Usage:** "Route support tickets through machine translation first, then let agents answer in their own language."
+**Related:** Transformer, Natural language processing (NLP), Evaluation (eval)
+**Plain:** Software that translates text between languages automatically.
+**Simple:** Typing a Spanish menu into a phone app and getting it back in English in a second.
+
+### matrix factorization (latent factor model)
+**Meaning:** A recommendation technique that decomposes the sparse user-item interaction matrix into two low-rank matrices of user and item embeddings. The dot product of a user and item vector predicts the missing rating or affinity.
+**Usage:** "Matrix factorization on the click data is our baseline recommender; the transformer has to beat it."
+**Related:** Collaborative filtering, Embedding (vector), Dot product (inner product)
+**Plain:** A way to recommend items by learning a few hidden taste scores for each user and each item from what people already liked.
+**Simple:** The system learns you like sci-fi and humor, notices a film scores high on both, and suggests it.
+
+### receptive field
+**Meaning:** The region of the input, such as a patch of pixels, that can influence a particular unit or feature in a neural network. It grows with depth, stride and dilation in CNNs and determines how much context a feature sees.
+**Usage:** "The receptive field is too small to see the whole defect, so add a layer or use dilated convolutions."
+**Related:** convolutional layer (convolution, kernel, stride), convolutional neural network (CNN, ConvNet), Vision transformer (ViT)
+**Plain:** The part of an image that a given piece of the network can actually see. Deeper layers see larger areas.
+**Simple:** Looking through a paper tube at a painting: a wider tube shows more of it and gives more context.
+
+### representation learning
+**Meaning:** Learning useful features or embeddings from raw data automatically, rather than designing them by hand. Good representations make downstream tasks easier and are the goal of most pretraining.
+**Usage:** "The pretrained encoder already did the representation learning, so a linear probe on top is enough."
+**Related:** Self-supervised learning, Embedding (vector), Pretraining
+**Plain:** Letting a model figure out for itself which features of the data matter, instead of people listing them by hand.
+**Simple:** Instead of being told look for whiskers and ears, a child sees many animals and works out what tells them apart.
+
+### specificity (true negative rate, TNR)
+**Meaning:** The share of actual negatives a classifier correctly labels negative: TN / (TN + FP). It complements recall (sensitivity) and is key where false alarms are costly.
+**Usage:** "Recall is great, but specificity is only 0.7, so 30 percent of healthy accounts get flagged as fraud."
+**Related:** Recall (sensitivity), Precision, False positive
+**Plain:** Of all the cases that really are negative, how many the model correctly says are negative. High specificity means few false alarms.
+**Simple:** A smoke alarm with high specificity rarely goes off when you are only making toast.
+
+### stemming / lemmatization
+**Meaning:** Text normalization that reduces words to a base form so variants match: stemming chops suffixes with rules (running to run, studies to studi), while lemmatization uses vocabulary and grammar to return the dictionary form (better to good).
+**Usage:** "Enable stemming in the search analyzer so a query for invoices also matches invoice."
+**Related:** Tokenization, Stop words, Full-text search
+**Plain:** Trimming words down to a common root so different forms of a word count as the same word.
+**Simple:** Treating run, runs, running and ran as the same word when searching a recipe book.
+
+### tanh (hyperbolic tangent)
+**Meaning:** An activation function that squashes inputs into the range -1 to 1 and is zero-centered, unlike sigmoid. It is common for RNN hidden states and LSTM cell updates but saturates for large inputs, which can cause vanishing gradients.
+**Usage:** "Use tanh on the output so the predicted steering value stays between -1 and 1."
+**Related:** Activation function (ReLU, GELU), sigmoid (logistic function), Vanishing gradient
+**Plain:** A math function used inside neural networks that turns any number into one between minus one and one, flattening out at the extremes.
+**Simple:** A volume knob that responds smoothly in the middle but stops changing once you turn it far either way.
+
+### unembedding (LM head)
+**Meaning:** The final layer of a language model that projects each hidden state onto the vocabulary, producing one logit per token. It is often weight-tied to the input embedding matrix.
+**Usage:** "The LM head is tied to the embeddings, so resizing the vocab changes both."
+**Related:** Logits, Embedding (vector), Softmax
+**Plain:** The last step of a text model that turns its internal numbers into a score for every possible next word.
+**Simple:** After thinking, the model gives each word in the dictionary a score for how well it fits next.

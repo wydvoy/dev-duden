@@ -671,3 +671,17 @@
 **Related:** playout delay, jitter buffer
 **Plain:** The total time from when someone speaks to when the listener hears it, including recording, compressing, sending, waiting and playing.
 **Simple:** You say "Hi!" on a call, your friend hears it a moment later, and you both start talking at once.
+
+### cloud gaming (game streaming)
+**Meaning:** Running games on remote servers with GPUs and streaming the rendered video to the player's device while sending controller input back. Playability depends on low end-to-end latency from input, encoding, network and decoding.
+**Usage:** "Cloud gaming is unplayable above about 80 ms round trip, so we route players to the nearest GPU region."
+**Related:** WebRTC (Web Real-Time Communication), input latency, WebCodecs, edge computing
+**Plain:** Playing a video game that actually runs on a powerful computer far away. Your device just shows the video and sends your button presses back.
+**Simple:** Like a remote-controlled toy car you watch through a camera; the car is elsewhere, but you steer it live from home.
+
+### MediaRecorder API
+**Meaning:** A browser API that records a MediaStream, such as camera, microphone, screen or canvas, into compressed media chunks like WebM or MP4. Chunks are delivered through dataavailable events for saving or uploading.
+**Usage:** "Use MediaRecorder with a one-second timeslice so we can upload the screen recording while it's still running."
+**Related:** WebRTC (Web Real-Time Communication), WebM, getUserMedia, WebCodecs
+**Plain:** A built-in browser tool that records your camera, microphone or screen into a video or audio file right inside a web page.
+**Simple:** Like pressing record on a camcorder, except the camcorder is your browser tab capturing your webcam.

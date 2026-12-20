@@ -561,3 +561,220 @@ Rendering strategies, hydration, bundlers, module systems, and package managemen
 **Related:** React, Angular, UI component, reactivity
 **Plain:** A tool for building interactive web pages from reusable pieces that update themselves when data changes, and that can be added to a site gradually.
 **Simple:** Like adding smart bulbs room by room instead of rewiring the whole house at once.
+
+### Babel
+**Meaning:** A JavaScript compiler that transforms modern syntax, JSX and TypeScript into code for target environments through a plugin and preset system, such as @babel/preset-env driven by browserslist. Faster native tools now often replace it for plain transpilation.
+**Usage:** "We only kept Babel for that one decorator plugin; everything else runs through SWC."
+**Related:** Transpilation, Polyfill, esbuild / SWC (native-speed build tools)
+**Plain:** A tool that rewrites new-style JavaScript code into an older style that more web browsers understand.
+**Simple:** Like translating modern slang into plain language so older relatives understand the letter.
+
+### BEM (Block Element Modifier)
+**Meaning:** A CSS class naming convention of the form block__element--modifier, such as card__title--large. Flat, descriptive class names avoid specificity battles and make the relationship between styles and markup obvious.
+**Usage:** "Name it nav__item--active per BEM instead of nesting selectors three levels deep."
+**Related:** CSS specificity, CSS Modules, utility-first CSS (Tailwind CSS)
+**Plain:** A naming habit for web page styles where each name says what part it belongs to and what variation it is.
+**Simple:** Like labeling drawers 'kitchen, cutlery, spoons' so anyone can tell where something lives.
+
+### component library (UI kit)
+**Meaning:** A packaged collection of reusable, styled UI components such as buttons, dialogs and tables, often with built-in accessibility and theming. It can be an open-source library or a team's own implementation of its design system.
+**Usage:** "Use the dialog from the component library; it already handles focus trapping."
+**Related:** design system, Storybook, design tokens
+**Plain:** A ready-made set of building blocks for screens, such as buttons and menus, that developers reuse so every page looks and behaves the same.
+**Simple:** Like a box of standard Lego pieces instead of carving each brick yourself.
+
+### CSS framework (Bootstrap)
+**Meaning:** A prebuilt stylesheet, sometimes with small scripts, offering a grid, typography and ready components through class names. Bootstrap popularized the approach; it speeds up building at the cost of generic look and unused CSS.
+**Usage:** "The admin panel is plain Bootstrap; no need for custom design there."
+**Related:** utility-first CSS (Tailwind CSS), component library (UI kit), CSS preprocessor (Sass, SCSS, Less)
+**Plain:** A ready-made set of styles that gives a website a decent layout and look quickly, by adding standard names to page elements.
+**Simple:** Like buying a furnished show flat instead of choosing every chair yourself.
+
+### CSS Modules
+**Meaning:** CSS files whose class names are scoped locally by the build tool, which rewrites them to unique generated names and exports a mapping to JavaScript. Styles can no longer leak between components by name collision.
+**Usage:** "Both components have a .title class, but CSS Modules keeps them separate."
+**Related:** CSS-in-JS, BEM (Block Element Modifier), Bundler
+**Plain:** A way of writing page styles so each one only affects the part of the website it belongs to, by giving every style a unique hidden name.
+**Simple:** Like two classrooms both having a student named Sam, with the school register calling them Sam-A and Sam-B.
+
+### CSS-in-JS
+**Meaning:** Writing component styles in JavaScript or TypeScript, either generated at runtime (styled-components, Emotion) or extracted at build time (vanilla-extract, Linaria). Runtime libraries enable dynamic styles but add cost and complicate server components.
+**Usage:** "We're moving off runtime CSS-in-JS because it blocks React Server Components."
+**Related:** CSS Modules, utility-first CSS (Tailwind CSS), RSC (React Server Components)
+**Plain:** A way of writing a website's looks inside the same code that builds its parts, instead of in separate style files.
+**Simple:** Like writing a recipe's plating instructions right next to each cooking step instead of on a separate card.
+
+### design system
+**Meaning:** A shared set of design principles, design tokens, reusable components, patterns and usage guidelines, maintained as a product, that keeps interfaces consistent across teams and platforms. The code side is usually a component library.
+**Usage:** "Don't build a custom date picker; propose it to the design system team."
+**Related:** component library (UI kit), design tokens, Storybook
+**Plain:** An agreed set of rules and reusable building blocks that a company uses so all its apps and websites look and feel the same.
+**Simple:** Like a brand rulebook plus a parts catalog, so every shop in a chain looks alike.
+
+### ESLint
+**Meaning:** The standard pluggable linter for JavaScript and TypeScript, which parses code and applies configurable rules, many with autofix. Since version 9 it uses the flat config file eslint.config.js; plugins cover React, accessibility and imports.
+**Usage:** "Enable the exhaustive-deps rule in ESLint; it would have caught that stale closure."
+**Related:** Linter, Prettier, TypeScript (TS)
+**Plain:** A tool that reads JavaScript code and points out likely mistakes and style problems, and can fix many automatically.
+**Simple:** Like a spellchecker for code that also flags sentences likely to confuse readers.
+
+### Express (Express.js)
+**Meaning:** A minimal, unopinionated web framework for Node.js providing routing and a middleware chain over the HTTP server. Its simplicity made it the default Node backend framework and many others build on its patterns.
+**Usage:** "Add the auth check as Express middleware before the /admin routes."
+**Related:** middleware, Node.js, REST API
+**Plain:** A small, popular toolkit for building web servers in JavaScript, handling which code runs for each web address.
+**Simple:** Like a basic switchboard that routes each incoming call to the right desk, nothing fancier.
+
+### headless CMS
+**Meaning:** A content management system that stores and edits content but has no presentation layer, delivering content through REST or GraphQL APIs to any frontend, app or device. Editors keep a UI; developers choose the rendering stack.
+**Usage:** "Marketing edits pages in the headless CMS and the Next.js site rebuilds on publish."
+**Related:** CMS (content management system), Jamstack, SSG (Static Site Generation)
+**Plain:** A tool where staff write and manage website content, which is then sent to any website or app to display in its own way.
+**Simple:** Like a newsroom that writes stories once and sends them to the paper, the app and TV.
+
+### jQuery
+**Meaning:** A JavaScript library from 2006 that simplified DOM selection, manipulation, events and AJAX behind one $ API and smoothed over browser differences. Modern browser APIs cover most of it, but it remains in many legacy sites.
+**Usage:** "The checkout still uses jQuery for the modal; rewrite it when we touch that page."
+**Related:** DOM (Document Object Model), AJAX (Asynchronous JavaScript and XML), Polyfill
+**Plain:** An older, very widespread tool that made it easier to change web pages with JavaScript, when browsers behaved very differently.
+**Simple:** Like a universal remote from the days when every TV brand needed different buttons.
+
+### Next.js
+**Meaning:** A React framework providing file-based routing, server-side rendering, static generation, React Server Components, server actions and API routes in one toolchain. Its App Router builds on Server Components and streaming.
+**Usage:** "Move the data fetching into a Server Component in the Next.js App Router."
+**Related:** React, SSR (Server-Side Rendering), SSG (Static Site Generation), RSC (React Server Components)
+**Plain:** A popular toolkit for building websites with React that handles pages, loading data on the server and speed for you.
+**Simple:** Like a kit house: walls, wiring and plumbing included, you choose the rooms and decor.
+
+### node_modules
+**Meaning:** The directory where npm, Yarn or pnpm install a JavaScript project's dependencies, resolved by Node.js by walking up parent directories. It is generated from the lockfile, never committed, and notoriously large.
+**Usage:** "Delete node_modules and reinstall from the lockfile; something's half-upgraded."
+**Related:** npm (npm CLI, Node package manager), lockfile, Hoisting (node_modules)
+**Plain:** The folder where a JavaScript project keeps all the add-on code it downloaded. It can be rebuilt at any time and gets very big.
+**Simple:** Like a pantry restocked from a shopping list: throw it out and you can always rebuy everything.
+
+### PostCSS / Autoprefixer
+**Meaning:** PostCSS is a tool that parses CSS into a tree and runs JavaScript plugins over it; Autoprefixer is its best-known plugin, adding vendor prefixes based on browserslist targets and Can I use data. Tailwind and many build tools run on PostCSS.
+**Usage:** "Autoprefixer adds the -webkit- prefix for older Safari; don't write it by hand."
+**Related:** browser compatibility (Can I use), CSS preprocessor (Sass, SCSS, Less), Bundler
+**Plain:** A tool that automatically adjusts a website's style code, for example adding extra versions so older browsers understand newer styles.
+**Simple:** Like an assistant who adds translations under every sign so tourists from older countries understand them too.
+
+### Prettier
+**Meaning:** An opinionated code formatter for JavaScript, TypeScript, CSS, HTML, JSON, Markdown and more that reprints code from its syntax tree in one consistent style, with very few options. It ends style debates in code review.
+**Usage:** "Run Prettier on save; the review shouldn't be about semicolons."
+**Related:** Formatter, ESLint, Pre-commit
+**Plain:** A tool that automatically tidies code into one standard layout, so everyone's code looks the same.
+**Simple:** Like a typesetter who reformats every submitted letter in the same font and spacing.
+
+### Svelte (SvelteKit)
+**Meaning:** A UI framework that compiles components at build time into efficient JavaScript that updates the DOM directly, without a virtual DOM. Svelte 5 uses runes for explicit reactivity; SvelteKit is its full-stack application framework.
+**Usage:** "The widget bundle is tiny because Svelte compiles away the framework."
+**Related:** React, Virtual DOM, Signals (fine-grained reactivity)
+**Plain:** A tool for building interactive websites that does most of its work before the site ships, so pages stay small and fast.
+**Simple:** Like a cook who preps everything in advance so plating at the table is instant.
+
+### tsconfig.json
+**Meaning:** The configuration file for a TypeScript project, setting compiler options such as strict mode, target, module resolution and paths, and which files are included. Project references and extends let monorepos share and split configurations.
+**Usage:** "Turn on strict in tsconfig.json for the new package from day one."
+**Related:** TypeScript (TS), type definitions (.d.ts, DefinitelyTyped), Monorepo
+**Plain:** The settings file that tells TypeScript, a typed version of JavaScript, how strictly to check the code and how to build it.
+**Simple:** Like the house rules sheet a referee reads before a match.
+
+### type definitions (.d.ts, DefinitelyTyped)
+**Meaning:** TypeScript declaration files (.d.ts) that describe the types of JavaScript code without implementation. Libraries ship their own or the community provides them through DefinitelyTyped, installed as @types/<package>.
+**Usage:** "The library has no bundled types, so install its package from DefinitelyTyped."
+**Related:** TypeScript (TS), tsconfig.json, npm (npm CLI, Node package manager)
+**Plain:** Files that describe what kind of data a piece of JavaScript code expects and returns, so a code editor can catch mistakes.
+**Simple:** Like a label on an appliance saying which plug and voltage it needs, without opening it up.
+
+### Vite
+**Meaning:** A frontend build tool that serves source files as native ES modules during development for near-instant startup and hot module replacement, and bundles for production. It is the default tooling for Vue, Svelte and many React setups.
+**Usage:** "Vite's dev server starts in under a second, even on the big repo."
+**Related:** Bundler, HMR (Hot Module Replacement), webpack, esbuild / SWC (native-speed build tools)
+**Plain:** A tool that runs a website on a developer's computer with almost instant updates while coding, then packages it efficiently for release.
+**Simple:** Like a kitchen that serves dishes as they're cooked during tasting, then packs meals neatly for delivery.
+
+### webpack
+**Meaning:** A highly configurable JavaScript module bundler that builds a dependency graph from entry points and emits bundles, using loaders to transform files and plugins to customize output. It long dominated frontend builds and still powers many large apps.
+**Usage:** "The webpack config has eleven loaders; migrating to Vite will take a sprint."
+**Related:** Bundler, Loader (webpack), code splitting, Vite
+**Plain:** A widely used tool that gathers all the code files of a website and packs them into a few efficient files for browsers.
+**Simple:** Like a warehouse packer collecting items from every shelf into a few well-packed boxes.
+
+### Axios
+**Meaning:** A promise-based HTTP client library for browsers and Node.js offering automatic JSON handling, interceptors, timeouts and request cancellation. The built-in fetch API now covers much of the same ground.
+**Usage:** "The Axios interceptor refreshes the token on a 401 and retries the request."
+**Related:** Fetch API, Promise, HTTP client
+**Plain:** A popular add-on for JavaScript that makes it easy for a program to send requests to web services and get answers back.
+**Simple:** Like a courier service that handles the envelopes and tracking, so you just say what to send.
+
+### Deno / Bun (JavaScript runtimes)
+**Meaning:** Alternative server-side JavaScript and TypeScript runtimes to Node.js. Deno, built on V8 and Rust, emphasizes secure permissions and web-standard APIs; Bun, built on JavaScriptCore and Zig, emphasizes speed and bundles a package manager, bundler and test runner. Both support most npm packages.
+**Usage:** "The scripts run under Bun now; installs went from forty seconds to four."
+**Related:** Node.js, npm (npm CLI, Node package manager), TypeScript (TS)
+**Plain:** Newer programs for running JavaScript outside the browser, alternatives to the long-standard one called Node.js, aiming to be safer or faster.
+**Simple:** Like new engine models that still run on the same fuel as the old one.
+
+### design tokens
+**Meaning:** Named, platform-agnostic values for design decisions such as colors, spacing, typography and radii (color.text.primary), stored as data and transformed into CSS variables, iOS and Android resources. A change to a token propagates everywhere.
+**Usage:** "Dark mode is just a second token set; components only reference semantic tokens."
+**Related:** design system, CSS custom properties (CSS variables), component library (UI kit)
+**Plain:** Named settings for a product's look, like 'main brand color', kept in one place so every app and website uses exactly the same values.
+**Simple:** Like naming a paint 'company blue' in the catalog, so changing the catalog repaints every store.
+
+### esbuild / SWC (native-speed build tools)
+**Meaning:** JavaScript and TypeScript compilers written in Go (esbuild) and Rust (SWC) that transpile, minify and, for esbuild, bundle code tens of times faster than JavaScript-based tools. SWC powers Next.js compilation; esbuild underpins many CLIs, test runners and earlier Vite versions.
+**Usage:** "Swapping ts-loader for SWC cut the build from four minutes to forty seconds."
+**Related:** Babel, Transpilation, Bundler, Vite
+**Plain:** Very fast tools, written in quicker programming languages, that convert and package website code in seconds instead of minutes.
+**Simple:** Like replacing a hand-cranked printing press with an electric one: same pages, far faster.
+
+### htmx (hypermedia-driven UI)
+**Meaning:** A small JavaScript library that adds attributes like hx-get and hx-swap to HTML so any element can issue requests and swap in HTML fragments returned by the server. Interactivity comes from server-rendered HTML instead of a client-side framework.
+**Usage:** "The search box is three htmx attributes and a partial template, no React needed."
+**Related:** AJAX (Asynchronous JavaScript and XML), SSR (Server-Side Rendering), Progressive enhancement
+**Plain:** A small tool that lets web pages update parts of themselves by asking the server for ready-made pieces of page, without heavy JavaScript.
+**Simple:** Like replacing one paragraph in a printed brochure with a sticker instead of reprinting the brochure.
+
+### Jamstack
+**Meaning:** A web architecture of prebuilt static frontends served from a CDN, with dynamic features added through JavaScript and APIs (the JAM). The term has faded as frameworks blend static and server rendering, but the pattern remains.
+**Usage:** "The docs site is classic Jamstack: built on merge, served from the CDN, search via an API."
+**Related:** SSG (Static Site Generation), headless CMS, static asset hosting (object storage plus CDN)
+**Plain:** A way of building websites where pages are made in advance and served from fast worldwide servers, with live features added by calling online services.
+**Simple:** Like a pre-printed menu handed out instantly, with a phone number for daily specials.
+
+### npx
+**Meaning:** A command bundled with npm that runs an executable from a package, using the local project install or temporarily downloading it, without a global install. It is common for one-off commands and project scaffolding.
+**Usage:** "Just run npx prettier --check . in CI; no global install needed."
+**Related:** npm (npm CLI, Node package manager), scaffolding (project generator), node_modules
+**Plain:** A command that runs a JavaScript tool once without permanently installing it on the computer.
+**Simple:** Like borrowing a ladder from the hardware store for an hour instead of buying one.
+
+### resumability (Qwik)
+**Meaning:** An approach, introduced by the Qwik framework, where the server serializes application and listener state into the HTML so the client resumes where the server stopped, loading component code only on interaction, instead of re-executing components to hydrate.
+**Usage:** "With resumability, nothing runs on load; the click handler downloads when you click."
+**Related:** Hydration, Partial hydration, SSR (Server-Side Rendering)
+**Plain:** A way for a web page to pick up exactly where the server left off, loading interactive code only when a visitor actually clicks something.
+**Simple:** Like a paused video game that continues from the save point instead of replaying the level.
+
+### scaffolding (project generator)
+**Meaning:** Generating a new project or component skeleton with a CLI, such as npm create vite or create-next-app, which writes files, configuration and dependencies from a template. It encodes conventions so new projects start consistent.
+**Usage:** "Scaffold the service with the internal template so CI and linting come preconfigured."
+**Related:** npx, boilerplate, template repository
+**Plain:** Using a tool that automatically creates the starting files and folders for a new software project, so you don't set everything up by hand.
+**Simple:** Like buying a cake mix with the tin and instructions included, ready to customize.
+
+### server actions (server functions)
+**Meaning:** Functions marked to run on the server that client components or forms can call directly, with the framework generating the network endpoint and serialization, as in React's 'use server'. They must still validate input and check authorization like any endpoint.
+**Usage:** "The form posts straight to a server action, but it still needs the permission check."
+**Related:** RSC (React Server Components), Next.js, Progressive enhancement
+**Plain:** A way for a website's button or form to run code on the server directly, without developers writing a separate web address for it.
+**Simple:** Like a doorbell wired straight to the kitchen instead of going through the front desk.
+
+### Storybook
+**Meaning:** A tool for developing, viewing and documenting UI components in isolation, where each story renders a component in a specific state. It doubles as a living component catalog and a base for visual and interaction tests.
+**Usage:** "Add a story for the empty and error states so design can review them."
+**Related:** component library (UI kit), design system, visual regression testing (visual diff testing)
+**Plain:** A workshop app where developers build and show each piece of a website's interface on its own, in every state, outside the real site.
+**Simple:** Like a showroom displaying each furniture piece separately, in every color, before it goes into homes.

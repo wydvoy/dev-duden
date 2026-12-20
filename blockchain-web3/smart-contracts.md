@@ -347,3 +347,101 @@
 **Related:** Solidity, Gas, smart contract
 **Plain:** In blockchain programs, these are functions that only look at data or just calculate. Because they change nothing, reading them is free.
 **Simple:** Like checking a price tag versus buying the item: looking costs nothing.
+
+### ecrecover (signature recovery)
+**Meaning:** An EVM precompile, exposed in Solidity, that returns the address that produced a given ECDSA signature over a message hash. Used to verify off-chain signatures; it returns the zero address on invalid input, and signatures can be malleable or replayed without nonces.
+**Usage:** "Check that ecrecover didn't return address zero, and include a nonce and chain ID in the signed message."
+**Related:** ECDSA (Elliptic Curve Digital Signature Algorithm), Selector / Signature Malleability (ECDSA), replay attack, Digital signature
+**Plain:** ecrecover works out which wallet signed a message, so a smart contract can check that a person really approved something without them sending a transaction.
+**Simple:** Like matching a handwritten signature to the name on file to see who actually signed the note.
+
+### ERC-1967 (proxy storage slots)
+**Meaning:** A standard defining fixed, pseudo-random storage slots in which proxy contracts store their implementation, admin and beacon addresses, so they never collide with the implementation's variables and explorers and tools can find them.
+**Usage:** "Read the ERC-1967 implementation slot to confirm the proxy points at the new version."
+**Related:** UUPS Proxy (Universal Upgradeable Proxy Standard), Proxies/Upgrades, Delegatecall, initializer (initialize function)
+**Plain:** ERC-1967 sets agreed hidden spots where upgradeable smart contracts store which version of their code they currently use, so the data never gets mixed up.
+**Simple:** Like every building keeping its fuse box in the same marked cupboard, so electricians always know where to look.
+
+### gas estimation (eth_estimateGas)
+**Meaning:** Predicting how much gas a transaction will consume, usually by calling the node's eth_estimateGas, which simulates execution and searches for the lowest sufficient gas limit. Results can be wrong when state changes before inclusion, so wallets add a margin.
+**Usage:** "Estimation passed but the tx ran out of gas; add a 20% buffer for the loop that depends on pool state."
+**Related:** gas limit, Gas, transaction simulation (tx simulation, transaction preview), gas price (fee per gas)
+**Plain:** Gas estimation predicts how much computing work, and so how much fee, a blockchain transaction will need before you send it.
+**Simple:** Like a taxi app quoting the fare before the ride; traffic may change it, so you budget a little extra.
+
+### gas optimization (gas golfing)
+**Meaning:** Reducing the gas a smart contract costs to deploy or call, through techniques like packing storage variables, caching storage reads, using calldata, custom errors and unchecked math. Extreme versions are called gas golfing and can hurt readability and safety.
+**Usage:** "Pack those three uint64s into one slot; that saves two cold SSTOREs per mint."
+**Related:** Gas, Opcodes, Transient Storage (EIP-1153), Solidity
+**Plain:** Gas optimization means rewriting smart contract code so it uses less computing work, making it cheaper for users to run on the blockchain.
+**Simple:** Like packing a suitcase cleverly so you fit everything in one bag and avoid paying for a second.
+
+### initializer (initialize function)
+**Meaning:** A function that sets up state in upgradeable contracts in place of a constructor, because a proxy delegatecalls into the implementation and never runs its constructor. It must be guarded to run only once and implementations should disable it.
+**Usage:** "Call _disableInitializers in the implementation's constructor so nobody can initialize it directly."
+**Related:** Constructor, Proxies/Upgrades, UUPS Proxy (Universal Upgradeable Proxy Standard), OpenZeppelin Contracts
+**Plain:** An initializer is a set-up function for upgradeable smart contracts that sets starting values. It must only ever run once, or an attacker could take control.
+**Simple:** Like the first-time setup of a new phone: it should happen once, not every time someone else picks it up.
+
+### OpenZeppelin Contracts
+**Meaning:** A widely used open-source library of audited Solidity building blocks, including ERC-20, ERC-721 and ERC-1155 implementations, access control, proxies, SafeERC20 and security utilities, which projects inherit instead of writing from scratch.
+**Usage:** "Inherit OpenZeppelin's ERC20 and AccessControl; don't hand-roll the token."
+**Related:** ERC-20 (Fungible Token), Ownable (onlyOwner), Proxies/Upgrades, ReentrancyGuard (nonReentrant modifier)
+**Plain:** OpenZeppelin Contracts is a free, well-checked collection of ready-made smart contract parts, like standard tokens and permission systems, that developers reuse.
+**Simple:** Like buying certified, tested door locks instead of making your own from scratch.
+
+### Ownable (onlyOwner)
+**Meaning:** A common Solidity access-control pattern, popularized by OpenZeppelin, where a contract records a single owner address and restricts sensitive functions with an onlyOwner modifier, with functions to transfer or renounce ownership.
+**Usage:** "Make the owner a multisig, not a single key, before mainnet; everything is onlyOwner."
+**Related:** Access Control Patterns, Multisig (Multi-signature), OpenZeppelin Contracts, msg.sender and msg.value
+**Plain:** Ownable is a simple pattern where one account is the owner of a smart contract, and only that account can use its admin functions.
+**Simple:** Like a shop where only the person holding the master key can change the prices.
+
+### payable (Solidity payable)
+**Meaning:** A Solidity keyword marking a function, constructor or address as able to receive ether. Calls that send ether to non-payable functions revert, and receive or payable fallback functions handle plain ether transfers.
+**Usage:** "The deposit reverted because the function wasn't marked payable."
+**Related:** Solidity, msg.sender and msg.value, Ethereum (ETH, ether), view and pure functions (Solidity)
+**Plain:** In the Solidity language, payable marks the parts of a smart contract that are allowed to accept the Ethereum currency. Others reject payments.
+**Simple:** Like a vending machine slot labeled coins accepted; push money into any other slot and it comes straight back.
+
+### pull over push (withdrawal pattern)
+**Meaning:** A smart contract design where the contract records amounts owed and lets recipients withdraw them, instead of sending funds to many addresses in one transaction. It isolates failing or malicious recipients and reduces reentrancy and gas-limit risks.
+**Usage:** "Don't loop over winners sending ETH; record balances and let them claim."
+**Related:** Reentrancy, gas limit, denial of service (DoS), unchecked external call (unchecked return value)
+**Plain:** Pull over push means a smart contract records what each person is owed and lets them collect it, rather than sending money to everyone at once.
+**Simple:** Like leaving prize envelopes at the front desk for winners to collect, instead of mailing them all and handling every bounce.
+
+### ReentrancyGuard (nonReentrant modifier)
+**Meaning:** An OpenZeppelin base contract whose nonReentrant modifier sets a lock flag on entry and clears it on exit, so any call that re-enters a guarded function during execution reverts. It complements, not replaces, the checks-effects-interactions pattern.
+**Usage:** "Mark withdraw and claim nonReentrant; both make external calls before the bookkeeping is finished."
+**Related:** Reentrancy, Checks-Effects-Interactions (CEI), OpenZeppelin Contracts, read-only reentrancy
+**Plain:** ReentrancyGuard is a ready-made safety lock for smart contracts. While a protected function is running, any attempt to call back into it is refused.
+**Simple:** Like a single-person changing room with a lock: while someone is inside, nobody else can get in until they come out.
+
+### transaction receipt (receipt)
+**Meaning:** The record a node returns for an executed transaction, including success or revert status, gas used, effective gas price, created contract address and emitted event logs. Apps read receipts to confirm outcomes and decode events.
+**Usage:** "Don't trust the hash alone; wait for the receipt and check status is 1."
+**Related:** Event / Log, Gas, logs bloom (block logs bloom filter), block explorer (blockchain explorer)
+**Plain:** A transaction receipt is the record created after a blockchain transaction runs, showing whether it worked, how much it cost and what events happened.
+**Simple:** Like the till slip after you pay: it shows whether the payment went through, the amount and what you bought.
+
+### logs bloom (block logs bloom filter)
+**Meaning:** A 2048-bit bloom filter in each Ethereum block header and receipt recording which contract addresses and event topics appear in its logs, letting nodes quickly skip blocks that cannot contain a matching event during log queries.
+**Usage:** "eth_getLogs uses the logs bloom to skip blocks, but false positives still need a real scan."
+**Related:** bloom filter, transaction receipt (receipt), Event / Log, blockchain indexer (chain indexer)
+**Plain:** The logs bloom is a compact summary in each Ethereum block that hints which events might be inside, so searches can skip blocks that definitely don't have them.
+**Simple:** Like a contents sticker on a moving box: if it doesn't list books, you skip it; if it does, you still open it to check.
+
+### Move language (Sui Move, Aptos Move)
+**Meaning:** A smart contract language, originally from Meta's Diem project and used on Sui and Aptos, built around resources: typed assets that cannot be copied or implicitly dropped, only moved, preventing whole classes of token bugs by design.
+**Usage:** "In Move the coin is a resource, so you physically can't duplicate it by mistake."
+**Related:** smart contract, Rust, Solidity, Solana program (on-chain program)
+**Plain:** Move is a programming language for smart contracts where digital assets behave like physical objects: they can be handed over, but never accidentally copied or lost.
+**Simple:** Like real banknotes: you can give one away, but you can't photocopy it into two.
+
+### Vyper
+**Meaning:** A Pythonic smart contract language for the EVM that deliberately omits features like inheritance, modifiers and inline assembly to favor readability and auditability. It is used in some large DeFi protocols.
+**Usage:** "The pool is written in Vyper, so audit it against the specific compiler version it used."
+**Related:** Solidity, EVM (Ethereum Virtual Machine), Compiler Bug / Solidity Bug, Bytecode
+**Plain:** Vyper is a programming language for Ethereum smart contracts that looks like Python and leaves out complicated features on purpose, making code easier to check.
+**Simple:** Like a kitchen with only basic utensils: fewer fancy tools means fewer ways to cut yourself.

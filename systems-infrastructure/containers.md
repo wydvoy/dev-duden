@@ -405,3 +405,94 @@
 **Related:** Docker, Container image, YAML, Kubernetes
 **Plain:** A tool that starts several connected software containers together, like an app plus its database, using one settings file.
 **Simple:** A recipe card that lists every dish for a dinner and cooks them all together at the push of one button.
+
+### BuildKit (docker buildx)
+**Meaning:** The modern Docker image build engine, the default for docker build since Docker Engine 23 and extended by docker buildx; it runs independent build steps in parallel and supports advanced caching, build secrets and multi-platform images.
+**Usage:** "Use buildx with a registry cache so CI builds reuse layers between runners."
+**Related:** Dockerfile, Multi-stage build, multi-arch image (manifest list, image index)
+**Plain:** The newer engine Docker uses to build container images. It does several steps at once and reuses earlier work to finish faster.
+**Simple:** A kitchen where several cooks prepare dishes at once and reuse prepped ingredients instead of starting from scratch.
+
+### container healthcheck (HEALTHCHECK)
+**Meaning:** A command the container runtime runs periodically inside a container, defined in the Dockerfile or compose file, whose exit code marks the container healthy or unhealthy for restarts and dependency ordering.
+**Usage:** "Add a HEALTHCHECK that curls /health so compose waits for the DB before starting the API."
+**Related:** Health Check, Liveness probe, Docker Compose (docker-compose.yml, compose.yaml)
+**Plain:** A small test that runs regularly inside a container to check the app is really working, not just switched on.
+**Simple:** A nurse checking a patient's pulse every few minutes, not just seeing they're in bed.
+
+### container orchestration
+**Meaning:** Automating the deployment, scheduling, scaling, networking and self-healing of containers across a cluster of machines, with Kubernetes as the dominant system.
+**Usage:** "Once we hit forty services, we needed container orchestration instead of SSH and scripts."
+**Related:** Kubernetes cluster, Docker Swarm (swarm mode), Container
+**Plain:** Software that manages many containers across many machines: starting them, spreading them out, adding more when busy and replacing ones that fail.
+**Simple:** An air-traffic controller deciding which plane uses which runway, and rerouting when one is closed.
+
+### container restart policy
+**Meaning:** A rule telling the container runtime what to do when a container exits: never restart, restart only on failure, always restart, or restart unless explicitly stopped.
+**Usage:** "Set restart: unless-stopped so the worker comes back after a host reboot."
+**Related:** Container runtime, container healthcheck (HEALTHCHECK), systemd
+**Plain:** A setting that decides whether a stopped container should automatically start again, and in which situations.
+**Simple:** A lamp on a timer that switches itself back on after a power cut, unless you turned it off yourself.
+
+### Docker socket (docker.sock)
+**Meaning:** The Unix socket, usually /var/run/docker.sock, through which clients talk to the Docker daemon; any container with it mounted can control the daemon and effectively gain root on the host.
+**Usage:** "Don't mount docker.sock into the CI container; that's root on the build host."
+**Related:** Container escape, Docker, Rootless container
+**Plain:** The private doorway programs use to give orders to Docker. Anything that can reach it can effectively take full control of the computer.
+**Simple:** Handing someone the master key to the building just so they can open the mailroom.
+
+### ephemeral container (debug container)
+**Meaning:** A temporary container added to a running Kubernetes pod, for example with kubectl debug, to troubleshoot it with tools the original minimal image lacks; it shares the pod's namespaces and is never restarted.
+**Usage:** "The image is distroless, so attach an ephemeral container with busybox to poke around."
+**Related:** kubectl, Distroless image, Pod sandbox
+**Plain:** A short-lived helper container slipped into a running app to inspect it, bringing tools the app itself doesn't include.
+**Simple:** A mechanic plugging a diagnostic device into a running car instead of taking the engine apart.
+
+### exit code 137 (SIGKILL)
+**Meaning:** A process exit status of 128 plus signal 9, meaning it was forcibly killed with SIGKILL; in containers it most often indicates the out-of-memory killer hit the memory limit.
+**Usage:** "Exit code 137 again, so the worker is blowing past its 512 MiB limit."
+**Related:** exit code, OOM killer, Memory limit / OOMKilled
+**Plain:** A number a program reports when it was forced to stop without warning. In containers it usually means the program used more memory than allowed.
+**Simple:** A referee's red card: the player didn't leave on their own, they were sent off.
+
+### layer caching (Docker build cache)
+**Meaning:** Reusing unchanged image layers from earlier builds; since a changed instruction invalidates all layers after it, Dockerfiles copy dependency manifests and install packages before copying frequently changing source code.
+**Usage:** "Copy package.json first so editing a source file doesn't invalidate the npm install layer."
+**Related:** Image layer, Dockerfile, Build cache
+**Plain:** Saving finished build steps so the next build can skip them. Steps that rarely change go first, so small edits don't force everything to rebuild.
+**Simple:** Baking: if only the icing changes, keep yesterday's cake layers and just redo the top.
+
+### image pull secret
+**Meaning:** Stored registry credentials that a container runtime or Kubernetes uses to authenticate when pulling images from a private registry, referenced from a pod or service account.
+**Usage:** "The pod's stuck in ImagePullBackOff because the namespace has no image pull secret."
+**Related:** ImagePullBackOff (ErrImagePull), Artifact Registry, Service Account / Workload Identity
+**Plain:** A saved login that lets the system download app packages from a private storage place.
+**Simple:** A members' card you show at a private warehouse before they hand you the goods.
+
+### daemonless image build (Kaniko, Buildah)
+**Meaning:** Building OCI container images without a privileged Docker daemon, by executing Dockerfile steps in user space inside a normal container; common in Kubernetes-based CI where mounting the Docker socket is unsafe.
+**Usage:** "Our CI runs on Kubernetes, so we build images with a daemonless builder instead of Docker-in-Docker."
+**Related:** Docker socket (docker.sock), Rootless container, Dockerfile
+**Plain:** Making container packages without needing the powerful background Docker service, so builds can run safely inside ordinary, locked-down containers.
+**Simple:** Baking bread with a portable oven instead of needing access to the restaurant's main kitchen.
+
+### multi-arch image (manifest list, image index)
+**Meaning:** A single image tag pointing to an index of platform-specific images, such as amd64 and arm64, from which the runtime automatically pulls the variant matching the host.
+**Usage:** "Publish a multi-arch image so the same tag runs on Graviton nodes and developer Macs."
+**Related:** Image tag, BuildKit (docker buildx), Container image
+**Plain:** One name for a container package that actually holds versions for different kinds of processors. Each computer automatically gets the version that fits it.
+**Simple:** One shoe order that delivers the right size to each family member automatically.
+
+### Podman
+**Meaning:** A daemonless, Docker-compatible container engine that runs containers as ordinary child processes, supports rootless operation by default and can group containers into pods.
+**Usage:** "Podman takes the same CLI flags, so alias docker=podman mostly just works."
+**Related:** Docker, Rootless container, Container runtime
+**Plain:** A free tool for running containers, much like Docker, but without a background service and able to run safely without administrator rights.
+**Simple:** A cordless drill: does the same job as the corded one, without being plugged into the wall.
+
+### Docker Swarm (swarm mode)
+**Meaning:** Docker's built-in clustering and orchestration mode that joins hosts into a swarm and runs declared services with replicas, rolling updates and an overlay network; simpler but far less used than Kubernetes.
+**Usage:** "For three hosts, Swarm was enough; we'll move to Kubernetes when we outgrow it."
+**Related:** container orchestration, Docker Compose (docker-compose.yml, compose.yaml), Kubernetes cluster
+**Plain:** Docker's simple built-in way to run containers across several computers as one group, keeping the right number running.
+**Simple:** A small team captain coordinating a few players, versus a full coaching staff running a league.

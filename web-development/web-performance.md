@@ -393,3 +393,108 @@ Core Web Vitals, the critical rendering path, loading strategies, and budgets.
 **Related:** Core Web Vitals, PerformanceObserver, RUM
 **Plain:** A small Google code library that measures the three main real-visitor speed scores and reports them, using the correct counting rules. Homemade versions often score layout jumps wrongly.
 **Simple:** A site adds a tiny script that reports each visitor's loading, response and page-jump scores back to its dashboard.
+
+### above the fold
+**Meaning:** The part of a page visible in the viewport without scrolling. Content there drives first impressions and metrics like LCP, so it is loaded with priority while content below is lazy loaded.
+**Usage:** "Don't lazy-load the hero image, it's above the fold and it's our LCP element."
+**Related:** LCP (Largest Contentful Paint), lazy loading, browser viewport (layout viewport, visual viewport)
+**Plain:** Above the fold means the part of a web page you see right away, before you scroll down.
+**Simple:** The top half of a folded newspaper on a stand, the part passers-by see first.
+
+### bfcache (back/forward cache)
+**Meaning:** A browser optimization that keeps a fully loaded page, including its JavaScript state, in memory when the user navigates away, so Back or Forward restores it instantly. Unload handlers, open connections and Cache-Control: no-store can make pages ineligible.
+**Usage:** "Remove the unload listener, it's blocking bfcache and making back navigations slow."
+**Related:** Main thread, Service worker performance (offline/fast repeat), Core Web Vitals
+**Plain:** The back/forward cache keeps a page you just left frozen in memory, so pressing Back shows it instantly, just as you left it.
+**Simple:** Bookmarking a page in a book with your notes still clipped in, so flipping back needs no searching.
+
+### bundle analyzer (bundle visualizer)
+**Meaning:** A tool that maps a JavaScript bundle's contents, typically as a treemap of modules by size, to show which dependencies and code make up the shipped files. It is used to find duplicate, oversized or accidentally included packages.
+**Usage:** "The bundle analyzer shows we're shipping the full date library twice."
+**Related:** Bundle size (JavaScript weight), Tree shaking, Code splitting, bundler (JS bundler)
+**Plain:** A bundle analyzer shows, like a picture, what makes up a website's code files and how big each part is, so developers can spot what to trim.
+**Simple:** Emptying a heavy suitcase onto the bed to see which items take up the most room.
+
+### modern image formats (WebP, AVIF)
+**Meaning:** Image formats that compress far better than JPEG and PNG at similar quality while supporting transparency and, for AVIF, HDR and wide color. They are served with picture element fallbacks or content negotiation to cut page weight.
+**Usage:** "Serving AVIF with a WebP fallback shaved a megabyte off the product page."
+**Related:** Image optimisation, Responsive images (`srcset`/`sizes`), LCP (Largest Contentful Paint)
+**Plain:** WebP and AVIF are newer kinds of image files that look just as good as older formats but are much smaller, so web pages load faster.
+**Simple:** Vacuum-packing clothes for a trip: the same clothes, much less space in the bag.
+
+### PageSpeed Insights and WebPageTest
+**Meaning:** Web performance testing tools. PageSpeed Insights runs a Lighthouse lab audit and shows real-user Core Web Vitals field data; WebPageTest runs detailed lab tests from chosen locations, devices and networks with waterfalls and filmstrips.
+**Usage:** "PageSpeed Insights says the field LCP is poor, so rerun it on WebPageTest with a slow 4G profile."
+**Related:** Lighthouse, Core Web Vitals, Field data (CrUX / RUM), waterfall chart
+**Plain:** These are free tools that test how fast a web page loads and point out what's slowing it down, using test runs and data from real visitors.
+**Simple:** Taking your car to a garage that times it on a test track and also checks how it has driven for real owners.
+
+### unnecessary re-render (wasted render)
+**Meaning:** A component rendering again without any change to its output, usually because a parent re-rendered or props got new object identities. Excessive re-renders waste main-thread time and are fixed with memoization, stable references or state colocation.
+**Usage:** "Every keystroke re-renders the whole sidebar, memoize the list."
+**Related:** Virtual DOM, props, Main thread, INP (Interaction to Next Paint)
+**Plain:** An unnecessary re-render is when an app redraws part of the screen even though nothing in it changed, wasting effort and slowing things down.
+**Simple:** Repainting the whole room every time you hang a new picture on one wall.
+
+### TBT (Total Blocking Time)
+**Meaning:** A lab metric summing, for every long main-thread task between First Contentful Paint and Time to Interactive, the time beyond 50 milliseconds. It approximates how unresponsive a page is during load and correlates with INP.
+**Usage:** "TBT jumped after adding the analytics script, it runs one big task on load."
+**Related:** Long task (performance sense), FCP (First Contentful Paint), INP (Interaction to Next Paint), Lighthouse
+**Plain:** Total Blocking Time measures how long a page was too busy to respond to taps or clicks while it was loading.
+**Simple:** Adding up all the moments a waiter was too busy to take your order during the first half hour.
+
+### TTI (Time to Interactive)
+**Meaning:** A lab metric marking when a page has rendered content and its main thread has been quiet enough, with no long tasks for five seconds, to respond reliably to input. Lighthouse has removed it in favour of TBT and INP.
+**Usage:** "TTI looks fine in the lab, but real users still see slow INP on low-end phones."
+**Related:** TBT (Total Blocking Time), INP (Interaction to Next Paint), Long task (performance sense), Hydration
+**Plain:** Time to Interactive is how long it takes until a web page not only looks ready but actually responds when you tap or click.
+**Simple:** A shop with lights on and doors open, but staff still unpacking boxes; it's truly open once someone can serve you.
+
+### virtual scrolling (list virtualization, windowing)
+**Meaning:** Rendering only the list or grid rows currently visible in the viewport plus a small buffer, and reusing DOM nodes as the user scrolls. It keeps lists of thousands of items fast by bounding DOM size and render work.
+**Usage:** "Virtualize the table, rendering 20,000 rows at once is killing scroll performance."
+**Related:** infinite scroll, DOM, Main thread, IntersectionObserver
+**Plain:** Virtual scrolling means only drawing the items you can see on screen in a long list, and swapping them as you scroll, so the page stays fast.
+**Simple:** A train window: you only see a few metres of the landscape at a time, but the whole countryside is still out there.
+
+### waterfall chart (network waterfall)
+**Meaning:** A timeline view, as in DevTools or WebPageTest, showing each resource request as a bar with phases like DNS, connect, wait and download. It reveals request chains, blocking resources and late-discovered assets.
+**Usage:** "The waterfall shows the font isn't requested until the CSS finishes, preload it."
+**Related:** browser DevTools (developer tools), TTFB (Time to First Byte), critical rendering path, PageSpeed Insights and WebPageTest
+**Plain:** A waterfall chart shows every file a web page loads as a bar on a timeline, so you can see what waits on what and what takes longest.
+**Simple:** A cooking schedule showing when each dish starts and finishes, revealing that dessert waited for the oven the roast was using.
+
+### CSS sprites (image sprites)
+**Meaning:** A technique that combines many small images, such as icons, into one image file and shows each piece with background-position. It cut HTTP requests under HTTP/1.1 and has been largely replaced by SVG icons and HTTP/2.
+**Usage:** "The old toolbar still uses CSS sprites, we can swap them for an SVG icon set."
+**Related:** sprite (2D sprite, sprite renderer), CSS (Cascading Style Sheets), HTTP/2
+**Plain:** CSS sprites put many small pictures into one big image file, and the page shows only the part it needs each time, which used to make sites load faster.
+**Simple:** A sheet of stamps: you tear off the one you need instead of buying each stamp in its own envelope.
+
+### hydration cost
+**Meaning:** The time and main-thread work spent downloading, parsing and executing JavaScript to attach event handlers and state to server-rendered HTML. High hydration cost delays interactivity, so it is reduced with partial, selective or island-based hydration.
+**Usage:** "The page paints fast from SSR, but hydration cost pushes INP over budget on mid-range phones."
+**Related:** Hydration, Partial hydration, Selective hydration, Main thread
+**Plain:** Hydration cost is the extra work a browser does to make a page that already looks ready actually respond to clicks. Too much of it makes the page feel frozen at first.
+**Simple:** A shop front fully dressed, but the staff still need time to switch on the tills before anyone can pay.
+
+### LoAF (Long Animation Frames API)
+**Meaning:** A browser performance API that reports animation frames taking longer than 50 milliseconds and attributes the delay to the scripts, styles and layout work involved. It succeeds the Long Tasks API for diagnosing poor INP.
+**Usage:** "LoAF attribution points at a third-party script's event listener behind our slow INP."
+**Related:** Long task (performance sense), INP (Interaction to Next Paint), requestAnimationFrame
+**Plain:** The Long Animation Frames API helps developers find out why a page felt stuck, by recording slow screen updates and which code caused them.
+**Simple:** A dashcam that saves the clip whenever the car hesitates, so you can see exactly what caused it.
+
+### Navigation Timing and User Timing APIs
+**Meaning:** Browser performance APIs. Navigation Timing exposes timestamps for a page load's phases such as DNS, connection, response and DOM events; User Timing lets code add custom marks and measures that appear in DevTools and monitoring.
+**Usage:** "Add a User Timing mark when the search results render so RUM can report it."
+**Related:** TTFB (Time to First Byte), Field data (CrUX / RUM), browser DevTools (developer tools)
+**Plain:** These browser tools let developers measure how long each step of loading a page took, and add their own timing checkpoints too.
+**Simple:** A race with official split times at each checkpoint, plus your own stopwatch for when you tied your shoe.
+
+### Speed Index
+**Meaning:** A lab metric measuring how quickly a page's visible content fills in during load, computed from video frames of visual progress. A lower score means more of the page appears earlier, even if loading finishes at the same time.
+**Usage:** "Inlining the critical CSS dropped Speed Index by almost a second."
+**Related:** FCP (First Contentful Paint), LCP (Largest Contentful Paint), Lighthouse, PageSpeed Insights and WebPageTest
+**Plain:** Speed Index measures how quickly a web page looks filled in as it loads, not just when it finishes.
+**Simple:** Two kitchens finishing at the same time, but one serves starters early, so guests feel fed sooner.

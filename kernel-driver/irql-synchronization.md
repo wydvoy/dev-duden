@@ -312,3 +312,66 @@
 **Related:** Contention, Performance, Lock Analysis
 **Plain:** Numbers the kernel collects while running about how often each lock is used and how often code had to wait for it.
 **Simple:** A store counts how long customers wait at each checkout, showing which lane needs another cashier.
+
+### DIRQL (device IRQL)
+**Meaning:** The range of Windows interrupt request levels above DISPATCH_LEVEL at which hardware interrupts are delivered and a device's ISR runs. Code at DIRQL must be very short and may only touch nonpaged memory and interrupt-safe locks.
+**Usage:** "The ISR runs at DIRQL, so just acknowledge the hardware and queue a DPC for the real work."
+**Related:** IRQL (Interrupt Request Level), ISR (Interrupt Service Routine), DPC (Deferred Procedure Call), DEVICE_LEVEL
+**Plain:** In Windows, a very high priority level used while handling a signal from a hardware device. Code running there must be tiny and quick because it blocks almost everything else.
+**Simple:** A fire alarm interrupts every meeting, so you only shout one sentence and leave the details for later.
+
+### fast mutex (guarded mutex, FAST_MUTEX)
+**Meaning:** A lightweight Windows kernel mutex that raises IRQL to APC_LEVEL while held, preventing APC delivery. It is cheaper than a dispatcher mutex but cannot be acquired recursively; guarded mutexes are now implemented the same way.
+**Usage:** "Use a fast mutex here; we never recurse and the code runs below DISPATCH_LEVEL."
+**Related:** Mutex (Mutual Exclusion Object), APC_LEVEL, Spinlock, Executive Resource
+**Plain:** A quick lock in the Windows core that lets only one piece of code use something at a time. It is cheap but cannot be taken twice by the same thread.
+**Simple:** A single bathroom key on a hook: fast to grab, but you cannot take it again while you already hold it.
+
+### interlocked operations (InterlockedIncrement, InterlockedCompareExchange)
+**Meaning:** Windows compiler intrinsics and APIs that perform atomic read-modify-write operations on memory, such as increment, exchange and compare-and-swap, with full memory barrier semantics. They are safe at any IRQL on nonpaged data.
+**Usage:** "Bump the reference count with InterlockedIncrement instead of taking a spinlock."
+**Related:** Atomic Operation, Lock-Free, Memory Barrier, Reference Count
+**Plain:** Built-in Windows commands that change a number in memory in one unbreakable step, so two processors updating it at once cannot mess it up.
+**Simple:** A turnstile counter that clicks once per person, even when two people push at the same moment.
+
+### interrupt spinlock (KeSynchronizeExecution)
+**Meaning:** A Windows spinlock associated with an interrupt object that raises to the device's DIRQL. KeSynchronizeExecution or WdfInterruptAcquireLock uses it so non-ISR code can safely share data and registers with the ISR.
+**Usage:** "Wrap the register update in KeSynchronizeExecution so it cannot race the ISR."
+**Related:** Spinlock, ISR (Interrupt Service Routine), DIRQL (device IRQL), IRQL Raising
+**Plain:** A special lock that lets normal driver code and the urgent hardware handler take turns touching the same data, by briefly blocking that device's interrupts.
+**Simple:** Putting a 'do not disturb' sign on the door that even the emergency caller respects while you tidy the shared desk.
+
+### KEVENT (kernel event object)
+**Meaning:** A Windows kernel dispatcher object with signaled and not-signaled states used to coordinate threads. Notification events wake all waiters and stay signaled; synchronization events wake one waiter and reset automatically.
+**Usage:** "Signal the KEVENT from the completion routine and let the caller wait on it."
+**Related:** Completion Event, Synchronization Primitive, KeWaitForSingleObject, Work Item
+**Plain:** A Windows signal flag that one part of the system raises so waiting parts know they can continue.
+**Simple:** A traffic light: cars wait on red and go when it turns green.
+
+### KeWaitForSingleObject (dispatcher object wait)
+**Meaning:** The Windows kernel routine that blocks the current thread until a dispatcher object, such as an event, mutex, semaphore, timer or thread, is signaled or a timeout expires. Waiting with a nonzero timeout requires IRQL below DISPATCH_LEVEL.
+**Usage:** "Don't call KeWaitForSingleObject with a timeout from the DPC; you're at DISPATCH_LEVEL."
+**Related:** KEVENT (kernel event object), Timer Object, Semaphore, PASSIVE_LEVEL
+**Plain:** A Windows command that makes a piece of code pause until something it is waiting for happens, or until a time limit runs out.
+**Simple:** Sitting by the door until the delivery bell rings, or giving up after ten minutes.
+
+### push lock (EX_PUSH_LOCK)
+**Meaning:** A compact Windows kernel reader/writer lock stored in a single pointer-sized value, allowing shared or exclusive acquisition at APC_LEVEL or below. Used widely inside the kernel and exposed to minifilters through FltAcquirePushLockShared and FltAcquirePushLockExclusive.
+**Usage:** "Swap the ERESOURCE for a push lock; we only need shared readers and the occasional writer."
+**Related:** RW Lock (Read-Write Lock), Executive Resource, fast mutex
+**Plain:** A small Windows lock that lets many readers in together but only one writer at a time, and takes very little memory.
+**Simple:** A museum room: many visitors can look at once, but it closes to everyone while a curator rearranges it.
+
+### queued spinlock (in-stack queued spinlock)
+**Meaning:** A spinlock where waiting CPUs line up in a queue and each spins on its own local flag, giving first-come fairness and less cache-line bouncing than a plain spinlock. Windows exposes KeAcquireInStackQueuedSpinLock; Linux spinlocks use a similar qspinlock.
+**Usage:** "Under heavy contention the in-stack queued spinlock scaled much better than the plain one."
+**Related:** Spinlock, Cache Coherency, SMP (Symmetric Multi-Processing), Lock Statistics
+**Plain:** A lock where processors waiting for it form an orderly line, each watching only its own place, so nobody cuts in and they do not jam each other.
+**Simple:** Taking a numbered ticket at the deli counter instead of everyone crowding the counter at once.
+
+### threaded DPC
+**Meaning:** A Windows deferred procedure call that normally runs at PASSIVE_LEVEL in a high-priority real-time thread instead of DISPATCH_LEVEL, reducing latency impact on the system. It may still run at DISPATCH_LEVEL if threaded DPCs are disabled, so code must handle both.
+**Usage:** "We moved the long processing into a threaded DPC to cut DPC latency spikes."
+**Related:** DPC (Deferred Procedure Call), DISPATCH_LEVEL, PASSIVE_LEVEL, DPC_WATCHDOG_VIOLATION
+**Plain:** A Windows way to postpone driver work so it runs in a high-priority helper thread instead of blocking everything else.
+**Simple:** Instead of stopping the whole kitchen to wash dishes, you hand them to a fast helper who works alongside.

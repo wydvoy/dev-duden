@@ -510,3 +510,45 @@
 **Related:** dynamic resolution scaling, performance mode vs quality mode (graphics modes), hardware budgets (performance budgets), thermal throttling
 **Plain:** A console that plugs into a TV or is held in your hands runs at different speeds in each case, so games must work well in both.
 **Simple:** A laptop runs faster when plugged in and slows down on battery to save power; the game has to look fine either way.
+
+### APU (accelerated processing unit)
+**Meaning:** A single chip combining CPU cores, a GPU and memory controllers, sharing one pool of memory. Modern home consoles are built on custom APUs, which shapes their memory budgets and bandwidth trade-offs.
+**Usage:** "The CPU and GPU sit on one APU, so heavy GPU bandwidth slows the CPU's memory access too."
+**Related:** unified memory architecture (UMA, shared CPU/GPU memory), SoC (system on a chip), memory bandwidth (bandwidth budget), GPU architecture (vendor GPU design)
+**Plain:** A single computer chip that does both general work and graphics work, sharing the same memory. Most modern game consoles use one.
+**Simple:** Like a kitchen where the baker and the decorator share one counter; when one spreads out, the other has less room.
+
+### console generation (current-gen, last-gen, next-gen)
+**Meaning:** The grouping of consoles into hardware eras released around the same time, used to describe targets and support plans. Next-gen means the upcoming or newest hardware, and last-gen the previous one still being supported.
+**Usage:** "We're current-gen only, the last-gen memory budget was too tight for the streaming system."
+**Related:** cross-gen development (last-gen and current-gen), mid-generation refresh (pro console), console backward compatibility, hardware budget
+**Plain:** The idea that game consoles come in waves, roughly every several years, and people group them as old, current or upcoming hardware.
+**Simple:** Like phone models: last year's, this year's and the one that's coming out next.
+
+### hardware decompression unit (decompression block)
+**Meaning:** Dedicated silicon in some modern consoles that decompresses data as it streams from storage, for formats such as zlib or Kraken, freeing CPU cores and letting effective read speeds exceed raw SSD bandwidth.
+**Usage:** "Pack assets in the format the hardware decompression unit supports, or we burn CPU cores unpacking them."
+**Related:** CPU decode cost (decompression cost), asset streaming, DirectStorage (low-overhead storage API), compression
+**Plain:** A special part of the console's chip that unpacks squashed game files automatically as they load, so the main processor doesn't have to.
+**Simple:** Like a vacuum-packed duvet that fluffs back up by itself the moment you open the bag, without you shaking it.
+
+### mid-generation refresh (pro console)
+**Meaning:** An upgraded console model released partway through a generation with a faster GPU or more memory, running the same game library. Games may add enhanced modes, such as higher resolution, when they detect it.
+**Usage:** "On the pro console we bump to 4K output and keep the base model at 1440p."
+**Related:** console generation (current-gen, last-gen, next-gen), performance mode vs quality mode (graphics modes), hardware budget, SKU (stock keeping unit, platform build variant)
+**Plain:** A more powerful version of a console released a few years after the original, which plays the same games but can make them look or run better.
+**Simple:** Like a newer model of the same car that takes the same parts but has a bigger engine.
+
+### CPU and GPU clock profiles (performance profiles, boost mode)
+**Meaning:** Platform-selectable configurations of CPU and GPU clock speeds and power limits that a title can request or the system applies, such as favouring GPU speed or enabling higher clocks for back-compatible titles.
+**Usage:** "Request the GPU-favoured clock profile for gameplay and drop to the low-power one in menus."
+**Related:** hardware budget, thermal design (thermal envelope), SMT mode (simultaneous multithreading toggle), docked vs handheld mode (hybrid console modes)
+**Plain:** Preset speed settings for a console's processors that a game can choose, trading power use and heat for performance.
+**Simple:** Like choosing eco or sport mode in a car: one saves fuel, the other goes faster.
+
+### SMT mode (simultaneous multithreading toggle)
+**Meaning:** A console setting that lets a title choose whether CPU cores run two hardware threads each, which adds parallel throughput, or one thread per core at a slightly higher clock, which favours single-thread speed.
+**Usage:** "Our job system scales well, so we keep SMT on and take the lower clock."
+**Related:** hyper-threading, CPU and GPU clock profiles (performance profiles, boost mode), job system, thread affinity
+**Plain:** A choice for games on some consoles: let each processor core juggle two tasks at once, or run one task per core a little faster.
+**Simple:** Like a chef deciding to cook two dishes at once a bit slower, or one dish at a time at full speed.

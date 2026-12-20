@@ -57,3 +57,52 @@ Terms for CPU architectures, registers and assembly code basics.
 **Related:** ARM / AArch64, assembly language, CPU registers, calling convention
 **Plain:** The family of processor designs used in most Windows and many Linux PCs and servers, with their own set of machine instructions.
 **Simple:** Like the most common plug type in an area: most desktop and server software is built to fit it.
+
+### immediate operand (immediate value)
+**Meaning:** A constant value encoded directly inside a machine instruction, such as the 5 in `add eax, 5`, rather than read from a register or memory. Instruction sets limit immediate sizes, so large constants may be built from several instructions or loaded from memory.
+**Usage:** "The key is a 32-bit immediate in the XOR, so it is visible right in the disassembly."
+**Related:** addressing mode, instruction encoding, constant recovery (immediate recovery), opcode
+**Plain:** A fixed number written directly into a computer instruction itself, rather than fetched from somewhere else.
+**Simple:** Like a recipe step saying 'add 2 eggs' instead of 'add the number of eggs written on the fridge'.
+
+### Intel vs AT&T syntax
+**Meaning:** The two common text notations for x86 assembly. Intel syntax lists the destination first with plain register names, while AT&T syntax, used by GNU tools by default, puts the source first and adds % to registers, $ to immediates and size suffixes.
+**Usage:** "objdump defaults to AT&T syntax; pass -M intel if you want it to match IDA."
+**Related:** x86 / x86-64 (AMD64, x64), disassembler, assembler, immediate operand
+**Plain:** Two different ways of writing the same low-level instructions for Intel-style chips. They put things in opposite order and use different symbols.
+**Simple:** Like writing dates as day-month or month-day: the same date, but easy to misread if you assume the wrong style.
+
+### LEA (load effective address)
+**Meaning:** An x86 instruction that computes an address from base, index, scale and displacement and stores the result in a register without accessing memory. Compilers also use it for fast arithmetic, such as multiplying by 3 or adding two registers plus a constant.
+**Usage:** "That LEA is not a pointer, the compiler is just computing x*5 in one instruction."
+**Related:** addressing mode, x86 / x86-64 (AMD64, x64), ModR/M and SIB bytes, instruction encoding
+**Plain:** An instruction on Intel-style chips that calculates a memory location without actually visiting it. Compilers often reuse it as a quick calculator.
+**Simple:** Like working out a house's address from street and number without walking there, then using that sum for other maths too.
+
+### MIPS (MIPS architecture)
+**Meaning:** A classic load/store RISC instruction set architecture with fixed 32-bit instructions, widely used in routers, embedded devices and consoles such as the PlayStation and Nintendo 64. Reverse engineers must watch for its branch delay slots and register conventions.
+**Usage:** "Remember the branch delay slot, the instruction after the MIPS jump still executes."
+**Related:** branch delay slot, RISC-V, instruction set architecture (ISA), m2c (mips_to_c)
+**Plain:** A family of simple processor instruction sets used in many routers, gadgets and older game consoles.
+**Simple:** Like a small set of standard Lego bricks: simple pieces, but you can build almost anything with enough of them.
+
+### ARM/Thumb interworking
+**Meaning:** The mechanism on 32-bit ARM for switching between the ARM and Thumb instruction sets, where branch instructions such as BX and BLX use the lowest bit of the target address to select the mode. Disassemblers that guess the mode wrongly produce garbage.
+**Usage:** "The function pointer ends in 1, so it is Thumb code; set the mode in the disassembler before analysing."
+**Related:** Thumb / Thumb-2 instruction set, ARM architecture (Arm, AArch64, AArch32), disassembler, instruction encoding
+**Plain:** Older ARM chips can run two styles of instructions, a full-size one and a compact one. Programs switch between them using a hidden marker in jump addresses.
+**Simple:** Like a bilingual speaker switching language mid-conversation; a listener who misses the switch hears nonsense.
+
+### instruction prefix (x86 prefix)
+**Meaning:** One or more bytes placed before an x86 opcode that modify the instruction, such as LOCK for atomicity, REP for string repetition, operand-size overrides, REX for 64-bit registers, and VEX or EVEX for vector instructions. Decoders must parse them first.
+**Usage:** "That LOCK prefix makes the increment atomic, so this is a reference count."
+**Related:** instruction encoding, ModR/M and SIB bytes, x86 / x86-64 (AMD64, x64), opcode
+**Plain:** Extra bytes at the start of an Intel-style instruction that change how it behaves, such as making it work on bigger numbers or safely across processor cores.
+**Simple:** Like the word 'urgent' stamped on an envelope: same letter, but handled differently.
+
+### ModR/M and SIB bytes
+**Meaning:** Bytes in x86 instruction encoding that follow the opcode: ModR/M selects register or memory operands and addressing form, and the optional SIB (scale-index-base) byte describes complex memory addresses like base plus index times scale. Disassemblers decode them to recover operands.
+**Usage:** "The ModR/M byte says memory operand, so read the SIB byte for the base and index registers."
+**Related:** instruction encoding, addressing mode, instruction prefix, LEA (load effective address)
+**Plain:** Small parts of an Intel-style machine instruction that say which registers or memory locations it works on, and how to calculate those memory locations.
+**Simple:** Like the address lines on an envelope that say exactly which building, floor and flat the letter goes to.
