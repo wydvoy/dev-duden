@@ -130,3 +130,17 @@
 **Related:** texture baking, texel density, texture atlas, high-poly and low-poly
 **Plain:** Unfolding a 3D object's surface flat so a 2D picture can be painted onto it and wrapped back around.
 **Simple:** Like peeling an orange in one piece, laying the peel flat, drawing on it, then putting it back.
+
+### retopology (retopo)
+**Meaning:** Rebuilding a clean, lower-polygon mesh over a high-resolution sculpt or scan, with good edge flow for deformation and UVs, so detail can be baked into normal maps for real-time use.
+**Usage:** "Sculpt is done; retopo it to under 20k tris and bake the normals from the high poly."
+**Related:** model topology (edge loops, edge flow), normal map baking, high poly and low poly, UV unwrapping
+**Plain:** Redrawing a very detailed 3D model as a simpler one with neat, even shapes, so it runs fast in a game but still looks detailed.
+**Simple:** Like tracing a detailed drawing with a few clean lines, then painting the fine details back on.
+
+### model topology (edge loops, edge flow)
+**Meaning:** The arrangement of vertices, edges and faces in a mesh; good topology uses mostly quads and edge loops that follow form and muscle lines so the model shades cleanly, deforms well when animated and is easy to edit.
+**Usage:** "Add two more edge loops around the elbow, the topology collapses when the arm bends."
+**Related:** retopology (retopo), skinning, polygon mesh, smoothing groups (hard and soft edges)
+**Plain:** How the tiny flat pieces that make up a 3D model are laid out. A tidy layout bends and looks smooth when the character moves.
+**Simple:** Like the seams on clothing: well-placed seams let a sleeve bend at the elbow without bunching.

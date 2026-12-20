@@ -249,3 +249,122 @@
 **Related:** experience and leveling, RPG (role-playing game), build diversity, meta loop (progression loop)
 **Plain:** A chart of abilities in a game where unlocking one opens the next ones along its branch, so players choose how their character grows.
 **Simple:** Like school subjects: you must pass basic maths before you can take algebra, then calculus.
+
+### difficulty settings (difficulty modes)
+**Meaning:** Player-selectable presets or individual sliders that change challenge, such as enemy damage, aim assistance, timing windows or puzzle hints. Modern games often split them into granular assist options for accessibility.
+**Usage:** "Story mode halves incoming damage, and the parry window is its own slider."
+**Related:** difficulty curve (pacing curve), dynamic difficulty adjustment (DDA, difficulty rubber-banding), accessibility options (subtitle, colorblind, remapping features), aim assist (reticle friction, aim magnetism)
+**Plain:** Choices that let players make a game easier or harder, such as easy, normal and hard, or separate switches for specific help.
+**Simple:** Choosing the beginner slope or the black run at a ski resort.
+
+### gating (ability gating, lock and key)
+**Meaning:** Level design that blocks areas until the player has a required item, ability or story progress, such as a ledge reachable only after the double jump. It structures exploration and pacing, especially in Metroidvania games.
+**Usage:** "The east wing is gated behind the grapple, so players can't sequence-break into it."
+**Related:** progression, level design, backtracking, skill tree (talent tree, tech tree)
+**Plain:** Blocking parts of a game until the player has earned a key, a power or a skill that lets them through.
+**Simple:** A locked garden gate you can only open after finding the key in the shed.
+
+### grinding (grind)
+**Meaning:** Repeating the same activity, such as fighting easy enemies or replaying missions, mainly to earn experience, currency or items. Designers tune it carefully because too much grind feels like padding and too little shortens progression.
+**Usage:** "Players hit a wall at level 30 and have to grind for two hours; flatten that XP curve."
+**Related:** progression, experience points (XP), compulsion loop, meta loop (progression loop)
+**Plain:** Doing the same task in a game over and over to collect points or items needed to move forward.
+**Simple:** Mowing lawns all summer, one after another, just to save up for a bike.
+
+### MDA framework (mechanics, dynamics, aesthetics)
+**Meaning:** A game design framework that describes games as mechanics (rules), dynamics (behaviour emerging when players interact with the rules) and aesthetics (the emotional experience). Designers build from mechanics while players experience aesthetics first.
+**Usage:** "In MDA terms, the stamina mechanic produces cautious dynamics, which kills the power-fantasy aesthetic."
+**Related:** core loop, design pillars, player fantasy (core fantasy), emergent gameplay
+**Plain:** A way to think about games in three layers: the rules, what happens when people play by them, and how playing makes them feel.
+**Simple:** In tag, the rules are 'tagged means it', the chasing is what happens, and the thrill is the feeling.
+
+### metagame (the meta)
+**Meaning:** Strategy that lives above individual matches: the currently dominant characters, builds and tactics the community converges on, or the long-term systems outside a match. Balance patches deliberately shift the meta.
+**Usage:** "After the patch the meta moved to double support, so ranked feels completely different."
+**Related:** game balance (balancing, nerf and buff), meta loop (progression loop), skill-based matchmaking (SBMM, MMR, matchmaking rating)
+**Plain:** The popular strategies players settle on as the best way to win right now, which change whenever the game is updated.
+**Simple:** In a school league everyone copies the winning team's tactic, until the rules change.
+
+### tutorial (tutorialization)
+**Meaning:** Teaching players a game's controls and mechanics, either through explicit prompts and dedicated levels or by designing early levels so players discover each mechanic safely. Good tutorialization introduces one idea at a time.
+**Usage:** "Cut the text popups; tutorialize the wall jump with a pit they can't cross any other way."
+**Related:** first-time user experience (FTUE), level design, difficulty curve (pacing curve), player verbs (core verbs)
+**Plain:** The part of a game, or the way it is built, that teaches you how to play it.
+**Simple:** Riding a bike with training wheels on an empty car park before going on the road.
+
+### design pillars
+**Meaning:** A short list, usually three to five, of core principles that describe what a game must be. Teams use them to judge features and cut anything that does not support at least one pillar.
+**Usage:** "Does this crafting system serve any of our pillars? If not, it's cut."
+**Related:** player fantasy (core fantasy), core loop, MDA framework (mechanics, dynamics, aesthetics), game design document (GDD)
+**Plain:** A few key ideas a team agrees on about what the game should be, used to decide which features belong and which do not.
+**Simple:** A restaurant's motto 'fresh, local, simple' that decides which dishes make the menu.
+
+### player fantasy (core fantasy)
+**Meaning:** The role or experience a game promises the player, such as being a stealthy thief or a starship captain. Mechanics, art and story are judged by how well they deliver that fantasy.
+**Usage:** "Waiting for stamina to refill breaks the ninja player fantasy; movement has to feel instant."
+**Related:** power fantasy, design pillars, player verbs (core verbs), MDA framework (mechanics, dynamics, aesthetics)
+**Plain:** The dream a game lets you live out, like being a detective or a dragon rider, which everything in the game should support.
+**Simple:** A costume party where the whole room is decorated so you truly feel like a pirate.
+
+### player verbs (core verbs)
+**Meaning:** The actions available to the player, such as jump, shoot, build or talk, which define how they interact with the game. Designers keep the core verbs few and make them combine in interesting ways.
+**Usage:** "Our core verbs are dash, grapple and parry; every level should test combinations of them."
+**Related:** core loop, moment-to-moment gameplay, player fantasy (core fantasy), game mechanics
+**Plain:** The things a player can actually do in a game, like run, jump or trade, which shape what playing it feels like.
+**Simple:** In football your verbs are run, pass, kick and tackle; you build everything else from them.
+
+### moment-to-moment gameplay
+**Meaning:** What the player is doing and deciding second by second, such as aiming, dodging and moving, as opposed to longer session or progression loops. It is the innermost layer of the gameplay loops and must feel good on its own.
+**Usage:** "The upgrades are fine, but moment-to-moment gameplay is dull; combat needs more feedback."
+**Related:** core loop, meta loop (progression loop), game feel, player verbs (core verbs)
+**Plain:** What you are actually doing every few seconds while playing, as opposed to the bigger goals you work toward over hours.
+**Simple:** In cooking, the chopping and stirring right now, not the plan for the whole dinner party.
+
+### compulsion loop
+**Meaning:** A repeating cycle of action, reward and new goal, often with unpredictable rewards, designed to keep players coming back. The term is used both neutrally for engagement loops and critically for manipulative designs.
+**Usage:** "Open crate, get random gear, need a better crate: that compulsion loop is what retention depends on."
+**Related:** variable reward (variable ratio schedule), Skinner box, core loop, retention
+**Plain:** A pattern where doing something gives a reward that makes you want to do it again, which games use to keep people playing.
+**Simple:** Scratch cards: scratch, sometimes win, buy another, repeat.
+
+### player types (Bartle taxonomy)
+**Meaning:** A 1996 model from early text-based multiplayer games (MUDs) that sorts player motivations into achievers, explorers, socializers and killers. Designers use it, and later more detailed motivation models, to check that a game offers something for each audience.
+**Usage:** "Raids serve achievers, but explorers have nothing to find after the main story."
+**Related:** player motivation, player fantasy (core fantasy), metagame (the meta), retention
+**Plain:** A simple way to group players by what they enjoy most: winning, exploring, chatting with others or competing against them.
+**Simple:** At a theme park, some chase every ride, some wander, some chat and some race friends.
+
+### power fantasy
+**Meaning:** A design goal of making the player feel strong, skilled or unstoppable, for example through escalating abilities, crowds of weak enemies and dramatic feedback. It is often contrasted with vulnerability-focused design such as survival horror.
+**Usage:** "Late game should be a power fantasy: let them clear a room with one ability."
+**Related:** player fantasy (core fantasy), game feel, progression, juice (game juice)
+**Plain:** Designing a game so the player feels mighty and in control, able to beat challenges that would be impossible in real life.
+**Simple:** Playing make-believe as a superhero who can lift cars and whom nobody can stop.
+
+### appointment mechanics (return timers)
+**Meaning:** Mechanics that ask players to come back at set times, such as crops that are ready in four hours, daily quests or timed events. They drive habitual sessions but can feel like obligations if overused.
+**Usage:** "The forge finishes in eight hours, an appointment mechanic to bring them back tomorrow."
+**Related:** daily login reward, retention, FOMO (Fear Of Missing Out), live operations (live ops)
+**Plain:** Game features that tell you to come back at a specific time, like a plant that is ready to pick in a few hours.
+**Simple:** Bread rising in the oven, so you set a timer and come back to the kitchen later.
+
+### Skinner box (operant conditioning in games)
+**Meaning:** A critical term for game designs built mainly on reward schedules, especially unpredictable ones, that condition players to repeat simple actions, named after behavioural experiments with lever-pressing animals.
+**Usage:** "Without the story it's just a Skinner box: click, loot, click."
+**Related:** compulsion loop, variable reward (variable ratio schedule), loot box, dark patterns
+**Plain:** A disapproving name for a game that keeps people playing mostly with frequent random rewards, rather than real fun.
+**Simple:** A slot machine you keep pulling not because it's fun, but because the next pull might pay.
+
+### loss aversion (in game design)
+**Meaning:** The tendency for people to feel losses more strongly than equal gains. Games use it in streaks, item durability, decaying rewards and limited-time offers, and designers must weigh motivation against frustration.
+**Usage:** "Losing a 30-day streak hurts more than the reward felt good; that's loss aversion working against us."
+**Related:** FOMO (Fear Of Missing Out), daily login reward, appointment mechanics (return timers), dark patterns
+**Plain:** People hate losing something more than they enjoy gaining the same thing, and games use this feeling to keep players engaged.
+**Simple:** Losing a ten-pound note feels worse than finding one feels good.
+
+### magic circle
+**Meaning:** The idea that playing a game creates a separate space where special rules and meanings apply, such as a pawn being a soldier, and that players accept those rules while inside it.
+**Usage:** "Breaking the fourth wall here pops the magic circle; players stop caring about the stakes."
+**Related:** MDA framework (mechanics, dynamics, aesthetics), immersion, player fantasy (core fantasy)
+**Plain:** The shared understanding that, while a game is going on, its own rules and meanings count, even if they would be silly in real life.
+**Simple:** Inside the chalk lines, the floor is lava; step outside and it's just a floor again.

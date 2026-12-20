@@ -405,3 +405,199 @@
 **Related:** navmesh (navigation mesh), A* (A-star), steering, NPC
 **Plain:** How a game works out a route for a character to walk from where it is to where it wants to go without bumping into walls.
 **Simple:** Like a satnav planning a route through streets around closed roads.
+
+### environment query (EQS, spatial query for AI)
+**Meaning:** An AI technique, formalised in Unreal's Environment Query System, that generates candidate points or actors around an agent, scores them with tests such as distance, visibility and path length, and returns the best one, for example a cover spot or flank position.
+**Usage:** "The EQS for cover scores points by distance to player and line of sight; weight the LOS test higher."
+**Related:** utility AI, line of sight (LOS check), tactical pathfinding, behavior tree (BT)
+**Plain:** A way for a game character to pick a good spot by checking many nearby places against rules, like 'hidden from the player' and 'close by', and choosing the best.
+**Simple:** Like choosing a picnic spot by checking several patches for shade, flat ground and distance from the car.
+
+### flow field pathfinding (vector field navigation)
+**Meaning:** A pathfinding method that computes, once per goal, a grid where each cell stores the direction toward the target, usually from a Dijkstra cost field; any number of units can then follow the arrows, which suits RTS crowds heading to one destination.
+**Usage:** "With 2,000 units going to the same rally point, a flow field is way cheaper than 2,000 A* queries."
+**Related:** pathfinding, A* (A-star), flocking / boids, crowd avoidance (RVO / ORCA local avoidance)
+**Plain:** A way to guide many game units at once by painting the whole map with arrows that point toward the goal, so each unit just follows the arrow it stands on.
+**Simple:** Like a festival with signs at every corner pointing to the main stage, so the whole crowd finds it without maps.
+
+### fog of war
+**Meaning:** A mechanic, common in strategy games, that hides map areas and enemy units outside the vision range of a player's units; usually implemented as a visibility grid or texture updated from unit sight radii and line of sight.
+**Usage:** "Fog of war updates on a 64 by 64 grid every 200 ms; enemy units outside it aren't even sent to the client."
+**Related:** line of sight (LOS check), minimap (overview map), vision cone (field of view, FOV perception), interest management
+**Plain:** A game feature that hides parts of the map you can't currently see, so you only know what your own units are close enough to spot.
+**Simple:** Like a dark house where you only see the rooms where someone is holding a flashlight.
+
+### influence map
+**Meaning:** A grid or graph laid over the game world where each cell holds values spread from units or events, such as threat, control or danger, that decay with distance; AI reads it to pick safe paths, front lines or attack targets.
+**Usage:** "Add enemy turret ranges to the threat influence map so the scouts route around them."
+**Related:** tactical pathfinding, utility AI, flow field pathfinding (vector field navigation), heat map
+**Plain:** A hidden map that shows how strong each side is in every area, which game AI uses to decide where it's safe and where the danger is.
+**Simple:** Like a weather map where dark red patches show storms, so you plan your drive around them.
+
+### minimax and alpha-beta pruning (game tree search)
+**Meaning:** Minimax searches a tree of possible moves in a two-player turn-based game, assuming each side plays its best reply; alpha-beta pruning skips branches that cannot change the result, giving the same answer far faster.
+**Usage:** "The chess AI does minimax to depth 6 with alpha-beta, and move ordering makes the pruning actually work."
+**Related:** Monte Carlo tree search (MCTS), depth-first search (DFS), heuristic, evaluation function
+**Plain:** A way for a computer opponent to pick moves in turn-based games by imagining your best answers to each move, and skipping options that clearly can't be better.
+**Simple:** Like a chess player thinking: if I move here, you'd take my queen, so forget that move and check the others.
+
+### navmesh agent settings (agent radius, height, step height)
+**Meaning:** The size and movement parameters of a navigating character type, such as radius, height, maximum step height and slope, used to bake a navmesh and to follow paths; different agent sizes usually need separate navmeshes.
+**Usage:** "The ogre needs its own agent radius; on the default navmesh it walks into doorways it can't fit."
+**Related:** navmesh (navigation mesh), pathfinding, off-mesh link, character controller
+**Plain:** The size and climbing ability of a game character, used to work out where it can walk, so a big monster doesn't try to squeeze through a tiny gap.
+**Simple:** Like giving a moving van's height and width to a route planner so it avoids low bridges and narrow alleys.
+
+### Recast and Detour (navmesh library)
+**Meaning:** A widely used open-source navigation library: Recast builds navmeshes by voxelising level geometry and extracting walkable polygons, and Detour queries them for pathfinding, string pulling and crowd steering; several major engines build on it.
+**Usage:** "Our navmesh is Recast under the hood, so tweak cell size and walkable climb before blaming the AI."
+**Related:** navmesh (navigation mesh), pathfinding, runtime navmesh generation (tiled navmesh), crowd avoidance (RVO / ORCA local avoidance)
+**Plain:** A free, widely used toolkit that works out where game characters can walk in a level and then finds routes through it.
+**Simple:** Like a surveyor who maps every walkable path in a park, plus a guide who uses that map to give directions.
+
+### attack token system (kung-fu circle)
+**Meaning:** A combat AI technique that limits how many enemies may attack the player at once by handing out a small number of attack tokens; enemies without a token circle, taunt or wait, which keeps fights readable and fair.
+**Usage:** "Only two attack tokens on Normal; the other grunts should strafe at mid range until one frees up."
+**Related:** squad AI (squad tactics), AI director, utility AI, game feel
+**Plain:** A rule that only lets a few enemies attack you at the same moment, while the rest wait their turn, so fights feel exciting but not unfair.
+**Simple:** Like an action movie where the thugs politely attack the hero one or two at a time.
+
+### squad AI (squad tactics)
+**Meaning:** AI where a group of agents coordinates as a unit, sharing knowledge and assigning roles such as suppress, flank or advance, often through a squad-level planner or blackboard above each member's own behaviour.
+**Usage:** "The squad blackboard assigns one flanker; right now all four guys try to flank at once."
+**Related:** blackboard, attack token system (kung-fu circle), behavior tree (BT), tactical pathfinding
+**Plain:** Game enemies that work together as a team, with different jobs like covering fire or sneaking around the side, instead of each acting alone.
+**Simple:** Like a football team where one player blocks, one passes and one runs, instead of everyone chasing the ball.
+
+### companion AI (buddy AI)
+**Meaning:** AI for a friendly character that accompanies the player, handling following, staying out of the way, helping in combat and reacting to the player's actions, while avoiding frustrations such as blocking doorways or alerting enemies.
+**Usage:** "Make the companion teleport behind the player if it's off screen and stuck, nobody wants an escort mission."
+**Related:** NPC (non-player character), pathfinding, behavior tree (BT), squad AI (squad tactics)
+**Plain:** The computer control behind a friendly character who travels with you in a game, helping out without getting in your way.
+**Simple:** Like a good hiking buddy who keeps pace, hands you water and never stands in the middle of the narrow trail.
+
+### task node (behavior tree leaf, action node)
+**Meaning:** A leaf node in a behavior tree that performs actual work, such as moving to a location, playing an animation or waiting, and reports success, failure or running back to its parent composite node.
+**Usage:** "Write a custom task node for reloading; it returns running until the montage finishes."
+**Related:** behavior tree (BT), selector node (behavior tree fallback node), sequence node (behavior tree), decorator node (behavior tree condition / inverter)
+**Plain:** The parts at the very ends of a game character's decision tree that actually do something, like walk, attack or wait, then report whether it worked.
+**Simple:** Like the actual chores on a to-do list, such as 'buy milk', as opposed to the headings that organise them.
+
+### LLM-powered NPCs (generative AI characters)
+**Meaning:** Non-player characters whose dialogue or decisions are generated at runtime by a large language model, usually given a persona, memory and game-state context, and constrained by guardrails and scripted hooks to keep them on topic and on budget.
+**Usage:** "The LLM-powered NPC can chat freely, but quest state changes only go through tool calls we validate."
+**Related:** large language model (LLM), NPC (non-player character), dialogue system (dialogue tree, branching dialogue), guardrails
+**Plain:** Game characters that talk using an AI text generator (a large language model), so they can answer what players say instead of reading fixed lines.
+**Simple:** Like a shopkeeper actor who improvises answers to any question, instead of reading the same three lines from a card.
+
+### hierarchical pathfinding (HPA*)
+**Meaning:** A pathfinding approach that splits the map into clusters, precomputes paths between cluster entrances, plans first on this coarse graph and then refines only the needed local pieces, making long paths on large maps much cheaper than plain A*.
+**Usage:** "Cross-map paths take 40 ms with plain A*; HPA* gets them under one millisecond."
+**Related:** A* (A-star), pathfinding, jump point search (JPS), navmesh (navigation mesh)
+**Plain:** A faster way to find long routes in big game worlds: plan roughly between regions first, then work out the detailed steps only where needed.
+**Simple:** Like planning a road trip city to city first, then checking street directions only when you arrive in each town.
+
+### jump point search (JPS)
+**Meaning:** An optimisation of A* for uniform-cost grid maps that skips over runs of symmetric equivalent paths and only expands special jump points, often speeding up grid pathfinding by an order of magnitude while still finding optimal paths.
+**Usage:** "The tile map is uniform cost, so swap A* for JPS and the open list barely grows."
+**Related:** A* (A-star), hierarchical pathfinding (HPA*), pathfinding, grid
+**Plain:** A shortcut for finding routes on square-grid game maps that skips over boring straight stretches and only stops at corners where choices matter.
+**Simple:** Like walking down a long hallway without checking every floor tile, and only stopping to think at the doors.
+
+### Monte Carlo tree search (MCTS)
+**Meaning:** A game AI search method that grows a move tree by repeatedly selecting promising branches, playing random or guided simulations to the end and backing up the results; it needs no hand-made evaluation function and handles huge branching factors.
+**Usage:** "Minimax can't cope with the card game's branching, so the AI runs MCTS with a 50 ms budget per turn."
+**Related:** minimax and alpha-beta pruning (game tree search), Monte Carlo simulation, Reinforcement learning (RL), heuristic
+**Plain:** A way for a computer opponent to choose moves by playing out many quick pretend games from each option and favouring the ones that win most often.
+**Simple:** Like testing a board game move by quickly playing it out a hundred times in your head and seeing how often you win.
+
+### reinforcement learning agents in games (ML-Agents)
+**Meaning:** Game characters or test bots trained by reinforcement learning, which learn behaviour from rewards over many simulated episodes; toolkits such as Unity ML-Agents connect a game environment to training code and run the trained policy in-game.
+**Usage:** "We train the racing bots with RL overnight, then ship the frozen policy as an ONNX model."
+**Related:** Reinforcement learning (RL), policy (reinforcement learning policy), automated playtesting, NPC (non-player character)
+**Plain:** Game characters that learn how to play by trial and error, getting rewards for good results, instead of having every action written by a programmer.
+**Simple:** Like a dog learning tricks from treats: try something, get rewarded, try that again more often.
+
+### smart objects (usable world objects)
+**Meaning:** World objects that advertise the interactions they offer, such as sit, use or open, together with slots, animations and rules, so AI agents can find and use them without each character hard-coding how; popularised by life-simulation games.
+**Usage:** "Make the bench a smart object with two slots; the NPC schedule just asks for any free seat nearby."
+**Related:** NPC schedules (daily routines), utility AI, interaction system, environment query (EQS, spatial query for AI)
+**Plain:** Things in a game world, like chairs or vending machines, that tell nearby characters how to use them, so the characters don't need to know in advance.
+**Simple:** Like a chair with a little sign saying 'sit here, facing this way', so any visitor knows what to do.
+
+### StateTree (Unreal)
+**Meaning:** Unreal Engine's general-purpose hierarchical state machine system that combines state-machine transitions with behavior-tree style selection and tasks; it is used for AI, Mass entities and gameplay logic, and is lighter than a full behavior tree.
+**Usage:** "Move the turret logic from the behavior tree to a StateTree; it's really just three states."
+**Related:** hierarchical state machine (HSM), behavior tree (BT), Mass Entity (Unreal Mass, MassAI), Finite State Machine (FSM)
+**Plain:** A tool in Unreal Engine for describing how a game character switches between modes, like idle, alert and attacking, organised in nested groups.
+**Simple:** Like a traffic light plan with sub-steps: 'green' has its own small routine before switching to 'yellow'.
+
+### NPC schedules (daily routines)
+**Meaning:** A system that gives non-player characters time-based routines, such as working, eating and sleeping at set in-game hours and places, so the world feels alive and characters can be found where expected.
+**Usage:** "The blacksmith's schedule sends him home at 20:00, so the quest marker has to follow him."
+**Related:** NPC (non-player character), smart objects (usable world objects), day-night cycle, utility AI
+**Plain:** Daily timetables for game characters, so the baker works in the morning, eats at noon and goes home at night, just like real people.
+**Simple:** Like a town where the postman always walks the same route at nine and the café owner opens at seven.
+
+### parallel node (behavior tree)
+**Meaning:** A behavior tree composite that runs several children at the same time, with a policy deciding when it finishes, for example when the main task completes or when any or all children succeed; Unreal calls its version Simple Parallel.
+**Usage:** "Use a parallel node so the enemy keeps shooting while it moves to cover."
+**Related:** behavior tree (BT), sequence node (behavior tree), selector node (behavior tree fallback node), task node (behavior tree leaf, action node)
+**Plain:** A part of a game character's decision tree that lets it do several things at once, like running and shooting at the same time.
+**Simple:** Like walking while talking on the phone, instead of finishing one before starting the other.
+
+### observer aborts (behavior tree aborts)
+**Meaning:** A behavior tree feature where a decorator keeps watching its condition and, when it changes, interrupts the running branch (self), lower-priority branches, or both, so the AI reacts at once instead of waiting for the current task to end.
+**Usage:** "Set the 'has target' decorator to abort lower priority, otherwise the guard finishes the whole patrol before noticing you."
+**Related:** decorator node (behavior tree condition / inverter), behavior tree (BT), blackboard, selector node (behavior tree fallback node)
+**Plain:** A rule in a game character's decision tree that interrupts what it is doing the moment something important changes, like spotting the player.
+**Simple:** Like stopping the vacuum mid-room the moment you hear the doorbell, instead of finishing the carpet first.
+
+### context steering
+**Meaning:** A steering technique where each behaviour writes interest and danger values into a small set of direction slots around the agent; the agent masks out dangerous directions and picks the most interesting remaining one, avoiding the deadlocks of summed steering forces.
+**Usage:** "Switching the drones to context steering fixed them jittering between the wall and the target."
+**Related:** steering (steering behaviors), obstacle avoidance (whisker / feeler steering), crowd avoidance (RVO / ORCA local avoidance), flocking / boids
+**Plain:** A way for game characters to choose which way to move by rating each direction for how appealing and how dangerous it is, then picking the safest good one.
+**Simple:** Like a cyclist glancing all around, ruling out the directions with cars, then heading the best remaining way toward home.
+
+### tactical pathfinding (cover-aware paths)
+**Meaning:** Pathfinding that adds tactical costs, such as enemy exposure, threat or distance from cover, to path edges so agents prefer safer or sneakier routes rather than just the shortest one.
+**Usage:** "With tactical pathfinding the soldiers hug the crates instead of jogging across the open courtyard."
+**Related:** influence map, pathfinding, A* (A-star), cover system
+**Plain:** Route finding for game characters that prefers safe paths, like moving behind walls, instead of simply taking the shortest way into danger.
+**Simple:** Like walking home the long way under the shop awnings because it's raining, instead of crossing the open square.
+
+### asynchronous pathfinding (path request queue)
+**Meaning:** Running path searches off the main game thread or spread over several frames through a request queue with a per-frame budget, so many agents can request paths without causing frame-time spikes; results arrive later via callback.
+**Usage:** "Path requests go through the async queue with a 1 ms budget, so the zombie horde no longer hitches the frame."
+**Related:** pathfinding, job system, frame timing budget, time slicing
+**Plain:** Working out game characters' routes in the background a bit at a time, so the game keeps running smoothly even when many characters need directions.
+**Simple:** Like a busy café taking orders at the counter and calling your name later, instead of making everyone wait while each coffee is made.
+
+### 3D navigation for flying AI (sparse voxel octree navigation)
+**Meaning:** Navigation for agents that move freely in three dimensions, such as drones or spaceships, usually built on a sparse voxel octree that marks free and blocked space at varying resolution and is searched with A*, since walkable navmeshes cannot represent volume.
+**Usage:** "The flying drones need SVO navigation; the navmesh only knows about the floor."
+**Related:** octree, navmesh (navigation mesh), A* (A-star), pathfinding
+**Plain:** Route finding for flying game characters, using a map of empty and blocked 3D space split into boxes of different sizes, since floor maps don't work in the air.
+**Simple:** Like a bird knowing which pockets of air are open between tree branches, not just which ground is walkable.
+
+### runtime navmesh generation (tiled navmesh)
+**Meaning:** Building or rebuilding the navigation mesh while the game runs, usually in fixed-size tiles so only areas near changed geometry are regenerated; needed for procedural levels, destructible environments and player building.
+**Usage:** "The base-building mode needs runtime navmesh; rebuild only the tiles under the placed wall."
+**Related:** navmesh (navigation mesh), dynamic obstacle carving (navmesh carving), Recast and Detour (navmesh library), procedural generation
+**Plain:** Updating the map of walkable areas while the game is being played, piece by piece, so characters can handle walls that get built or blown up.
+**Simple:** Like a city updating its online map for one street when it closes for repairs, not redrawing the whole city.
+
+### AI handicaps (reaction delay, aim error)
+**Meaning:** Deliberate limits added to game AI so it feels fair and beatable, such as reaction delays, aim spread that tightens over time, missed first shots or slower decisions, often tuned per difficulty level.
+**Usage:** "Give the snipers a 0.6 second reaction delay and a deliberate first miss on Normal."
+**Related:** AI cheating (omniscient AI), difficulty curve, dynamic difficulty adjustment (DDA), game feel
+**Plain:** Weaknesses added on purpose to computer opponents, like slower reactions or imperfect aim, so players have a fair chance and the game stays fun.
+**Simple:** Like a parent playing table tennis gently with a child so the rally lasts and the child can win.
+
+### AI cheating (omniscient AI)
+**Meaning:** When game AI uses information or advantages unavailable to the player, such as seeing through fog of war, knowing the player's exact position or getting resource bonuses; often used to raise difficulty cheaply but disliked when players notice.
+**Usage:** "Players think the AI cheats; the patrol does read the player's position directly, so route it through perception instead."
+**Related:** AI handicaps (reaction delay, aim error), fog of war, perception, rubber-banding
+**Plain:** When a computer opponent secretly knows or gets things a human player couldn't, like seeing through walls, to make it harder to beat.
+**Simple:** Like a card player who sneaks a peek at your hand.

@@ -342,3 +342,17 @@
 **Related:** reproducibility, build metadata, SDK release, diagnostics
 **Plain:** Information saved inside a built game or package recording which kit, build programs and code versions made it. It lets someone recreate and fix a reported bug long afterwards.
 **Simple:** Months later, a bug report arrives. The label inside the game shows exactly which tool versions built it, so the team rebuilds that copy.
+
+### Steamworks (Steamworks SDK)
+**Meaning:** Valve's SDK and partner backend for shipping on Steam, giving games APIs for achievements, stats, leaderboards, cloud saves, lobbies and matchmaking, networking, Workshop, DLC ownership checks and DRM wrapping.
+**Usage:** "Hook the achievement unlocks into Steamworks and test them with the dev app ID first."
+**Related:** achievements (platform achievements), cloud saves (save sync, online save storage), Steam Workshop, platform SDK (software development kit)
+**Plain:** The toolkit Valve gives game makers to connect their game to Steam features like achievements, saved games in the cloud and online play.
+**Simple:** Like the socket that lets an appliance plug into a house's power and plumbing: the game plugs into Steam's features through it.
+
+### Microsoft GDK (Game Development Kit)
+**Meaning:** Microsoft's unified game development kit for Xbox consoles and Windows PC, providing common APIs for Xbox services, input, storage and packaging so one codebase can target Xbox Series X|S and PC through the Microsoft Store and PC Game Pass.
+**Usage:** "Moving to the GDK means the PC and Xbox builds share the same save and achievement code."
+**Related:** platform SDK (software development kit), achievements (platform achievements), cloud saves (save sync, online save storage), Steamworks (Steamworks SDK)
+**Plain:** Microsoft's toolkit for making games that run on Xbox consoles and Windows PCs using mostly the same code.
+**Simple:** Like one recipe written so it works in two different kitchens, the console's and the PC's, with only small adjustments.

@@ -503,3 +503,10 @@
 **Related:** unified memory (managed memory), GPU memory budget (VRAM budget), memory bandwidth
 **Plain:** In this design the main processor and the graphics chip use one shared pool of memory instead of separate ones.
 **Simple:** Like two cooks sharing one fridge: no carrying food between kitchens, but they can get in each other's way.
+
+### docked vs handheld mode (hybrid console modes)
+**Meaning:** The two operating modes of a hybrid console: docked on a TV with higher GPU clocks and output resolution, and handheld on battery with lower clocks and a smaller screen. Games must budget, test and often scale resolution for both.
+**Usage:** "Handheld mode drops the GPU clock, so we render at 540p and upscale to the panel."
+**Related:** dynamic resolution scaling, performance mode vs quality mode (graphics modes), hardware budgets (performance budgets), thermal throttling
+**Plain:** A console that plugs into a TV or is held in your hands runs at different speeds in each case, so games must work well in both.
+**Simple:** A laptop runs faster when plugged in and slows down on battery to save power; the game has to look fine either way.

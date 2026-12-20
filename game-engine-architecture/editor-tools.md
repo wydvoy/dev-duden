@@ -312,3 +312,45 @@
 **Related:** selection sets, property grid, property binding, transactional editing
 **Plain:** Shared settings are changed across every selected object at once, so each one receives the same change.
 **Simple:** Select ten text boxes, pick blue, and all ten turn blue together.
+
+### engine UI system (runtime UI layer)
+**Meaning:** The engine layer that builds, lays out, styles and renders menus and the HUD at runtime, with widgets, input focus, animation and data binding, using a retained-mode or immediate-mode model.
+**Usage:** "Build the inventory in the engine UI system, not with debug ImGui; it needs gamepad focus."
+**Related:** retained mode UI, immediate mode GUI (IMGUI), HUD (heads-up display)
+**Plain:** The part of a game engine used to build and show menus, buttons and on-screen information like health bars.
+**Simple:** Like the dashboard of a car, the system that shows speed, fuel and buttons to the driver.
+
+### editor-only code (editor guards)
+**Meaning:** Code and data compiled only into editor builds, guarded by preprocessor checks such as WITH_EDITOR or UNITY_EDITOR or placed in editor-only modules, and stripped from shipping builds to save size and avoid tool dependencies.
+**Usage:** "Wrap that thumbnail helper in an editor guard; it breaks the shipping build."
+**Related:** editor plugins (tool plugins), conditional compilation, build configuration
+**Plain:** Parts of the program that are only included in the version used to make the game, and left out of the version players get.
+**Simple:** A tailor's chalk marks and pins are removed before the suit leaves the shop.
+
+### distributed compilation (IncrediBuild, FASTBuild, distcc)
+**Meaning:** Spreading compilation of source files and shaders across many networked machines and cores, with tools such as IncrediBuild, FASTBuild or distcc, to cut long C++ build times on large engine codebases.
+**Usage:** "Full rebuild is two hours locally, twelve minutes with distributed compilation across the build farm."
+**Related:** build cache, unity build (jumbo build), build farm
+**Plain:** Sharing the job of turning code into a program across many computers at once, so it finishes much faster.
+**Simple:** Ten friends each painting one room finish the house far faster than one painter.
+
+### reference viewer (asset dependency viewer)
+**Meaning:** An editor tool that shows, as a graph, which assets a selected asset references and which assets reference it, used to trace why something is loaded, packaged or too large.
+**Usage:** "The reference viewer shows the main menu pulls in every boss texture."
+**Related:** asset dependency graph (asset dependency map), hard and soft asset references, size map
+**Plain:** A tool in the game editor that draws a map of which files use which, so you can see why something gets loaded.
+**Simple:** A family tree showing who each person is related to, in both directions.
+
+### editor utility scripts (editor utility widgets, editor automation)
+**Meaning:** Custom editor tools and batch actions built by designers or technical artists with visual scripts or editor scripting, such as bulk renaming assets or placing props, run inside the editor rather than the game.
+**Usage:** "Make an editor utility that fixes the material slots on all selected meshes in one click."
+**Related:** editor plugins (tool plugins), Python editor scripting, technical artist
+**Plain:** Small home-made tools inside the game editor that automate boring, repeated tasks for the team.
+**Simple:** Like a spreadsheet macro that formats a hundred rows with one button press.
+
+### Python editor scripting
+**Meaning:** Automating content tools such as game engine editors, Maya, Blender or Houdini through their embedded Python APIs, for batch imports, asset validation, pipeline glue and custom tools.
+**Usage:** "Write a Python editor script that reimports every FBX in the folder with the new settings."
+**Related:** editor utility scripts, asset pipeline, command-line build tooling (batch mode)
+**Plain:** Using the Python programming language to control art and game-making programs automatically instead of clicking by hand.
+**Simple:** A player piano plays the song from a paper roll, so nobody has to press each key.

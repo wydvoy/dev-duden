@@ -347,3 +347,17 @@
 **Related:** barrier synchronization, job scheduler, swapchain management, graceful shutdown
 **Plain:** A checkpoint at the end of each frame where the engine waits until every job submitted that frame has finished, before the image is shown or the game shuts down.
 **Simple:** The stage curtain stays closed until every actor is in place, then it opens on the scene.
+
+### async loading thread (loading thread)
+**Meaning:** A dedicated background thread that performs file reads, decompression and deserialisation of assets off the game thread, handing finished objects back for final setup so loading does not cause frame hitches.
+**Usage:** "Turn on the async loading thread; deserialisation is eating 30 ms on the game thread."
+**Related:** asset streaming (async loading), main thread / game thread (simulation thread), frame hitch from asset loading (loading stall / synchronous load)
+**Plain:** A separate worker inside the game that loads files in the background so the game doesn't freeze while it waits.
+**Simple:** A waiter brings dishes from the kitchen while you keep chatting at the table.
+
+### job dependency counter (atomic wait counter)
+**Meaning:** An atomic counter attached to a group of jobs that is decremented as each finishes; jobs or fibers waiting on the counter are released when it reaches zero, expressing dependencies in a job system without locks.
+**Usage:** "Kick the animation jobs with a counter and have the skinning job wait on it hitting zero."
+**Related:** job system, fiber job (stackful coroutine), job graph (work dependency graph)
+**Plain:** A shared number that counts down as tasks finish; when it hits zero, the tasks waiting for them can start.
+**Simple:** A teacher counts pupils back onto the bus; when the missing count reaches zero, the bus can leave.

@@ -462,3 +462,185 @@
 **Related:** matchmaking, Elo rating, netcode, player retention
 **Plain:** Online games secretly score how good each player is and try to put players of similar skill in the same match.
 **Simple:** Like a tennis club arranging games between people of similar level so matches stay close.
+
+### aimbot and wallhack
+**Meaning:** Two of the most common client-side cheats in shooters: an aimbot aims automatically, usually by reading enemy positions from game memory or the screen, and a wallhack reveals enemies through walls. Server-side relevance culling and anti-cheat detection are the main defenses.
+**Usage:** "Stop replicating enemies behind walls; the wallhack only works because the client knows where they are."
+**Related:** cheating / anti-cheat, interest management (replication relevance), kernel-level anti-cheat (EAC, BattlEye, Vanguard)
+**Plain:** Cheating programs for shooting games. One aims your gun at enemies for you; the other lets you see enemies through walls.
+**Simple:** Like a darts player with a magnet guiding every dart, or one with X-ray glasses in hide-and-seek.
+
+### network ownership (authority transfer)
+**Meaning:** The assignment of which machine simulates and has final say over a networked object, and the handoff of that authority between server and clients. Passing ownership to the interacting player makes physics objects feel responsive but trusts that client.
+**Usage:** "Transfer network ownership of the ball to whoever kicks it so their client simulates it without lag."
+**Related:** client-server authority, client-authoritative (client trust model), host migration (server handoff)
+**Plain:** Deciding which player's computer is in charge of an object in an online game, and handing that control to another computer when needed.
+**Simple:** Like passing a talking stick: whoever holds it decides what happens until they pass it on.
+
+### Photon (PUN, Fusion)
+**Meaning:** A family of hosted multiplayer networking SDKs and cloud relay services, widely used with Unity. PUN is the older room-based library, while Fusion adds tick-based state sync, prediction and server or host modes.
+**Usage:** "We prototyped on Photon Fusion so we didn't have to run our own relay servers."
+**Related:** relay server (connection relay), Netcode for GameObjects (NGO), Mirror (Unity networking library)
+**Plain:** A ready-made online service and toolkit that lets developers add multiplayer to their games without running their own servers.
+**Simple:** Like renting a meeting room with phones already installed instead of building your own office.
+
+### GGPO (rollback netcode library)
+**Meaning:** An open-source rollback networking library for peer-to-peer games, originally built for fighting games. It predicts remote inputs, simulates ahead, then rolls back and resimulates when real inputs arrive, hiding latency with little or no input delay.
+**Usage:** "Our emulator core is deterministic, so we can drop in GGPO for online play."
+**Related:** rollback netcode, determinism (deterministic lockstep), input delay (input buffering for rollback)
+**Plain:** A free toolkit for online fighting games that guesses what the other player will press and quickly fixes the screen if it guessed wrong.
+**Simple:** Like finishing a friend's sentence on a bad phone line, then correcting yourself if they said something else.
+
+### kernel-level anti-cheat (EAC, BattlEye, Vanguard)
+**Meaning:** Anti-cheat software that runs as an operating-system kernel driver so it can detect memory tampering and cheat drivers that user-mode protection cannot see. It is effective but controversial for its deep system access and stability risk.
+**Usage:** "Cheaters moved to kernel drivers, so user-mode scanning alone can't catch them anymore."
+**Related:** cheating / anti-cheat, integrity checks (client tamper detection), aimbot and wallhack
+**Plain:** Cheat-detection software that runs at the deepest level of the computer, where it can spot cheating programs that hide from normal tools.
+**Simple:** Like a security guard with keys to every room in a building, not just the lobby.
+
+### drop-in/drop-out multiplayer
+**Meaning:** A design where players can join or leave a running session at any time without restarting the level or match. The game must spawn, scale and remove players and their state on the fly.
+**Usage:** "Co-op is drop-in/drop-out, so a friend can join mid-mission and the enemies scale up."
+**Related:** late join / join in progress (mid-match joining), host migration (server handoff), split-screen
+**Plain:** A way of playing together where friends can join or leave the game at any moment without starting over.
+**Simple:** Like a pickup football game in the park where people join and leave as they please.
+
+### bots (AI players, bot backfill)
+**Meaning:** AI-controlled players that fill empty match slots, replace players who disconnect or give new players easier early matches. They shorten queue times but should be clearly disclosed or carefully tuned.
+**Usage:** "Backfill with bots if the queue takes more than 60 seconds in low-population regions."
+**Related:** match backfill, skill-based matchmaking (SBMM, MMR, matchmaking rating), behavior tree
+**Plain:** Computer-controlled players that join an online match when there aren't enough real people.
+**Simple:** Like a board game where an extra pretend player follows simple rules when one friend is missing.
+
+### network role (Authority, Autonomous Proxy, Simulated Proxy)
+**Meaning:** Unreal Engine's per-machine label for a replicated actor: Authority on the server, Autonomous Proxy on the owning client that sends input and predicts, and Simulated Proxy on other clients that only display it. Code branches on the role.
+**Usage:** "Only run the reload prediction when the pawn is an Autonomous Proxy, not on simulated proxies."
+**Related:** actor / entity replication (property replication), client prediction (local prediction), network ownership (authority transfer)
+**Plain:** A label that tells each computer in an online game how it relates to a character: in charge of it, controlling it, or just watching it.
+**Simple:** In a puppet show, the director decides, the puppeteer moves the puppet, and the audience just watches.
+
+### RepNotify (OnRep functions)
+**Meaning:** An Unreal Engine mechanism that calls a function on a client whenever a replicated property's value arrives or changes. It is used to update visuals or effects in response to server state, such as playing an effect when health drops.
+**Usage:** "Play the door animation in OnRep_IsOpen so late joiners also see it open."
+**Related:** actor / entity replication (property replication), network variable (SyncVar, NetworkVariable), RPC (remote procedure call)
+**Plain:** A small piece of code that runs on a player's computer every time it learns a shared value changed, so it can react.
+**Simple:** Like a doorbell that rings whenever the postman updates your mailbox.
+
+### network variable (SyncVar, NetworkVariable)
+**Meaning:** A field that a netcode library automatically keeps synchronized from the authoritative server to clients, sending updates when the value changes. Mirror calls it SyncVar and Unity Netcode for GameObjects calls it NetworkVariable.
+**Usage:** "Make health a NetworkVariable with an OnValueChanged hook instead of sending an RPC every hit."
+**Related:** replication, RepNotify (OnRep functions), Netcode for GameObjects (NGO)
+**Plain:** A value in an online game, like health or score, that is automatically kept the same on every player's computer.
+**Simple:** Like a shared scoreboard: when the referee changes it, every fan's screen updates.
+
+### client-authoritative (client trust model)
+**Meaning:** A netcode model where clients decide outcomes such as their own position or hits and the server accepts them. It is simple and feels responsive but makes cheating easy, so it suits co-op or casual games more than competitive ones.
+**Usage:** "Movement is client-authoritative for now; add server validation before the ranked mode ships."
+**Related:** authoritative server (server authority model), server validation (input validation), network ownership (authority transfer)
+**Plain:** An online game setup where each player's computer decides what happened to them, and the server simply believes it.
+**Simple:** Like a game where each player reports their own score with no referee checking.
+
+### game server orchestration (fleet management, Agones, GameLift)
+**Meaning:** Automatically scaling, allocating and recycling dedicated game server instances so each match gets a server on demand. Tools such as Agones on Kubernetes and Amazon GameLift manage fleets across regions.
+**Usage:** "The orchestrator keeps a buffer of warm servers per region so matches start instantly."
+**Related:** dedicated server (authoritative remote server), region / datacenter selection (server region routing), concurrent users (CCU, peak concurrents)
+**Plain:** Software that starts, assigns and shuts down game servers automatically so every online match has a server ready.
+**Simple:** Like a taxi dispatcher sending cars where riders are and parking them when demand drops.
+
+### server browser (server list)
+**Meaning:** An in-game list of available official or community servers showing name, map, players and ping, from which players choose where to join. It is the alternative to automatic matchmaking.
+**Usage:** "Sort the server browser by ping and hide full servers by default."
+**Related:** dedicated server (authoritative remote server), ping / RTT (round-trip time), skill-based matchmaking (SBMM, MMR, matchmaking rating)
+**Plain:** A list inside a game showing online game rooms you can join, with details like how full and how fast each one is.
+**Simple:** Like a list of open tables in a card club, where you pick one to sit at.
+
+### shards and realms (MMO world copies)
+**Meaning:** Separate parallel copies of an MMO's world, each hosting its own population, characters and economy. Splitting players across shards keeps each world's load manageable, at the cost of separating friends.
+**Usage:** "She's on a different realm, so you'll need a character transfer to play together."
+**Related:** server meshing, phasing (per-player world state), instance
+**Plain:** Several identical copies of an online game world, each with its own group of players who can't meet players in other copies.
+**Simple:** Like a theme park with three identical branches; friends at different branches never bump into each other.
+
+### network condition simulation (lag and packet loss emulation)
+**Meaning:** Deliberately adding latency, jitter, packet loss or bandwidth limits during development to test how netcode behaves on bad connections. Engines and OS tools provide these settings so bugs appear before players hit them.
+**Usage:** "Test with 150 ms and 3 percent loss in the network emulator; the reload desyncs only then."
+**Related:** packet loss, jitter, and latency (connection quality), network profiling (packet capture analysis), rubber-banding (catch-up correction)
+**Plain:** Making a test connection slow and unreliable on purpose to see how an online game copes with bad internet.
+**Simple:** Like testing an umbrella under a garden hose before taking it out in a real storm.
+
+### game backend services (BaaS, PlayFab, Nakama)
+**Meaning:** Hosted or self-hosted backend platforms that provide player accounts, inventories, virtual economy, leaderboards, cloud saves and matchmaking through an SDK. BaaS stands for backend as a service; examples include PlayFab and the open-source Nakama.
+**Usage:** "Use the backend service for inventories and leaderboards instead of building our own database layer."
+**Related:** entitlement (owned-item access record), skill-based matchmaking (SBMM, MMR, matchmaking rating), cloud save
+**Plain:** Ready-made online services that handle a game's player accounts, saved items, rankings and similar features, so the developer doesn't build them from scratch.
+**Simple:** Like a hotel's front desk handling bookings and keys, so the band playing there can just play.
+
+### peeker's advantage
+**Meaning:** The latency effect where a player moving around a corner sees and shoots an opponent before that opponent's client shows them. It comes from round-trip delay plus interpolation and is reduced by higher tick rates and lower latency.
+**Usage:** "Higher tick rate cuts peeker's advantage, but it never goes to zero."
+**Related:** lag compensation, interpolation delay (remote entity buffering), tick rate
+**Plain:** In online shooters, the player who steps out from a corner sees the other player a moment before being seen, because of internet delay.
+**Simple:** Like peeking around a door while the other person's view of you is a split second behind.
+
+### simulation tick number (frame number)
+**Meaning:** The sequential index of each fixed simulation step, used to label inputs, snapshots and events so peers or server and clients can align them exactly. Rollback, prediction and lag compensation all depend on it.
+**Usage:** "Stamp every input with its tick number so the server applies it on the same step the client predicted."
+**Related:** tick rate, fixed timestep simulation (deterministic step), snapshot (state snapshot, delta snapshot)
+**Plain:** A counter for each small step of an online game's simulation, so every computer knows exactly which moment a button press belongs to.
+**Simple:** Like page numbers in a shared book, so everyone reads the same line at the same time.
+
+### Netcode for GameObjects (NGO)
+**Meaning:** Unity's official high-level networking library for GameObject-based games, built around NetworkObjects, NetworkBehaviours, RPCs and NetworkVariables. It suits small to mid-scale co-op and session games on top of Unity Transport.
+**Usage:** "We moved off the deprecated networking and onto Netcode for GameObjects with Unity Relay."
+**Related:** network variable (SyncVar, NetworkVariable), Mirror (Unity networking library), Photon (PUN, Fusion)
+**Plain:** Unity's own toolkit for adding online multiplayer to games, handling how objects and data are shared between players.
+**Simple:** Like a built-in walkie-talkie set that comes with a toy kit, so the pieces can talk to each other.
+
+### Mirror (Unity networking library)
+**Meaning:** An open-source high-level networking library for Unity, descended from the deprecated UNet. It offers server-authoritative NetworkBehaviours, SyncVars, commands and client RPCs, with swappable transports such as KCP.
+**Usage:** "The project still uses Mirror, so SyncVars and Commands work the old UNet way."
+**Related:** Netcode for GameObjects (NGO), network variable (SyncVar, NetworkVariable), reliable UDP libraries (ENet, KCP)
+**Plain:** A free, community-made toolkit for adding online multiplayer to games built with Unity.
+**Simple:** Like a free community recipe book that replaced a cookbook its publisher stopped printing.
+
+### local player controller assignment (device pairing)
+**Meaning:** Mapping physical input devices to local players in couch co-op and split-screen, including join prompts, reassignment after disconnect and profile sign-in on consoles. Bad pairing logic causes the wrong player to move or lose control.
+**Usage:** "When pad two reconnects, pair it back to player two instead of spawning a new player."
+**Related:** drop-in/drop-out multiplayer, split-screen, input mapping
+**Plain:** Deciding which game controller belongs to which player when several people play on the same screen.
+**Simple:** Like handing out coloured remote controls so each kid knows which toy car is theirs.
+
+### match backfill
+**Meaning:** The matchmaker filling open slots in a match already in progress, usually after players leave, with new players or bots. It keeps teams even but must avoid dropping newcomers into lost games.
+**Usage:** "Only backfill during the first half; nobody wants to join a match that's 0 to 12."
+**Related:** late join / join in progress (mid-match joining), bots (AI players, bot backfill), skill-based matchmaking (SBMM, MMR, matchmaking rating)
+**Plain:** When someone leaves an online match, the game finds a new player to take their place while the match continues.
+**Simple:** Like a substitute stepping into a football game when a player gets injured.
+
+### server meshing
+**Meaning:** An architecture that splits one seamless game world across many servers, each simulating part of it, and hands entities between servers as they move. It aims to support far more players in one shared space than a single server can.
+**Usage:** "With server meshing the station and the planet below can run on different servers without a loading screen."
+**Related:** shards and realms (MMO world copies), interest management (replication relevance), dedicated server (authoritative remote server)
+**Plain:** Running one big online world on many servers that work together, passing players between them without them noticing.
+**Simple:** Like relay runners handing off a baton so smoothly the race never stops.
+
+### phasing (per-player world state)
+**Meaning:** Showing different versions of the same area to different players based on their quest progress or choices, while they share the same server. Players in different phases may not see each other.
+**Usage:** "After the quest the village is burned for you, but your friend is still in the old phase."
+**Related:** shards and realms (MMO world copies), instance, interest management (replication relevance)
+**Plain:** In an online game, two players can stand in the same place but see it differently, depending on how far each has got in the story.
+**Simple:** Like two people reading the same comic, one on page 5 and one on page 50.
+
+### sync test (desync checksum)
+**Meaning:** A test that runs a deterministic simulation and compares checksums of game state across rollback resimulation or between peers, failing on the first mismatch. It catches nondeterminism early in lockstep and rollback games.
+**Usage:** "The sync test caught a mismatch at frame 812; someone iterated a hash map in the physics step."
+**Related:** desync, determinism (deterministic lockstep), rollback netcode
+**Plain:** An automatic check that every computer in an online game calculates exactly the same thing, using a short fingerprint of the game state.
+**Simple:** Like two accountants adding the same receipts and comparing totals to spot a mistake.
+
+### reliable UDP libraries (ENet, KCP)
+**Meaning:** Networking libraries that add optional reliability, ordering and fragmentation on top of UDP, letting games mix guaranteed messages with fast unreliable ones on one connection. ENet and KCP are widely used examples.
+**Usage:** "Swap the transport to KCP; we need reliable RPCs without TCP's head-of-line blocking on everything."
+**Related:** reliable vs unreliable channels (ordered delivery), UDP (User Datagram Protocol), Mirror (Unity networking library)
+**Plain:** Tools that make a fast but unreliable way of sending internet data more dependable, letting a game choose which messages must arrive.
+**Simple:** Like posting most letters normally but sending the important ones by tracked mail.

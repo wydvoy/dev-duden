@@ -291,3 +291,17 @@
 **Related:** mod loading, GUID, redirectors, asset database
 **Plain:** Mods replace the game's original files, like images or sounds, by matching their name or ID. When no replacement exists, the original is used.
 **Simple:** A mod swaps the helmet picture for a pirate hat. Remove the mod and the normal helmet returns.
+
+### engine build tool (module build rules)
+**Meaning:** Engine-specific build tooling that reads per-module rule files declaring dependencies, includes and platform settings, then generates IDE project files and drives the compiler and linker for the engine and game modules.
+**Usage:** "Add the module to the dependency list in its build rules, otherwise the linker can't find the symbols."
+**Related:** unity build (jumbo build), module (mod), build graph (dependency graph)
+**Plain:** The engine's own tool that reads a description of each code part and its needs, then builds the whole program.
+**Simple:** A head chef reads each dish's recipe card and tells every cook what to prepare and in which order.
+
+### monolithic vs modular builds
+**Meaning:** Two ways to link an engine: a monolithic build links all modules into one executable for shipping speed and optimisation, while a modular build keeps modules as separate dynamic libraries for faster iteration and hot reload in development.
+**Usage:** "Editor builds are modular for hot reload; the shipping game is monolithic."
+**Related:** shared library (dynamic library), hot reload (live code reloading), module (mod)
+**Plain:** Either packing the whole program into one file, or keeping it as many separate pieces that can be swapped easily.
+**Simple:** A glued model ship versus a LEGO ship you can take apart and rebuild.

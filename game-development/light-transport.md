@@ -284,3 +284,31 @@
 **Related:** Hi-Z SSR, glossy reflections, importance sampling, real-time denoiser
 **Plain:** Screen reflections that send lines in random directions chosen by how the surface scatters light, so rough surfaces give correctly blurred reflections after filtering.
 **Simple:** Wet asphalt shows long soft streaks of a neon sign, matching the road's roughness, instead of a sharp mirror image smudged afterward.
+
+### shader execution reordering (SER)
+**Meaning:** A GPU ray tracing feature that lets shaders regroup threads by hit material or a coherence hint before running hit shading, reducing divergence. Available via vendor extensions and DirectX Raytracing 1.2, it can significantly speed up path tracing.
+**Usage:** "Reorder by material ID before shading; SER cut our path tracing pass by a third."
+**Related:** ray tracing, path tracing, warp divergence, any-hit shader
+**Plain:** A graphics card feature that sorts similar light-simulation work together before doing it, so the work runs faster.
+**Simple:** Like sorting a pile of letters by street before delivering them.
+
+### opacity micromaps (OMM)
+**Meaning:** A ray tracing feature that stores per-triangle maps of opaque, transparent or unknown micro-regions derived from alpha textures, so hardware can skip any-hit shader calls for most rays through foliage and fences. Part of DirectX Raytracing 1.2.
+**Usage:** "Baking opacity micromaps for the trees removed most of the any-hit calls."
+**Related:** alpha testing (cutout), any-hit shader, ray tracing, BVH
+**Plain:** A graphics feature that marks which parts of see-through surfaces like leaves are solid, so the computer doesn't have to check each time.
+**Simple:** Like a stencil showing where the holes in a fence are, so you don't feel each plank.
+
+### radiance cascades
+**Meaning:** A real-time global illumination technique that stores light in a hierarchy of probe cascades: near-field cascades have many probes with few directions, far ones fewer probes with more directions and longer rays. Merging them gives noise-free GI.
+**Usage:** "Radiance cascades gave our 2D game soft bounced light without any denoiser."
+**Related:** global illumination, light probes, DDGI (dynamic diffuse global illumination), spherical harmonics
+**Plain:** A way of simulating light bouncing around a scene in real time, mixing detailed nearby light with rougher faraway light so it looks smooth.
+**Simple:** Like seeing nearby details sharply but distant hills only as broad shapes, then combining both views.
+
+### light propagation volumes (LPV)
+**Meaning:** An early real-time global illumination technique that injects light from reflective shadow maps into a 3D grid of spherical harmonic cells, then iteratively spreads it to neighbours to approximate one diffuse bounce.
+**Usage:** "LPV leaks light through thin walls; we'll replace it with probe-based GI."
+**Related:** global illumination, spherical harmonics, reflective shadow maps, DDGI (dynamic diffuse global illumination)
+**Plain:** An older way for games to fake light bouncing around a room by spreading light step by step through a 3D grid.
+**Simple:** Like dye spreading through water from cell to cell in an ice cube tray.

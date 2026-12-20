@@ -641,3 +641,122 @@
 **Related:** depth buffer / depth attachment, transparency sorting, overdraw
 **Plain:** For each dot on the screen, the computer remembers how far away the nearest thing is, and skips drawing anything farther behind it.
 **Simple:** Painting a scene where you never paint a tree over a house that stands in front of it.
+
+### near and far clip planes (near plane, far plane)
+**Meaning:** The two distances that bound a camera's view frustum; geometry closer than the near plane or beyond the far plane is not drawn. Their ratio controls depth precision, so a tiny near value causes z-fighting.
+**Usage:** "Set the near plane to 0.1, not 0.001; the distant mountains are z-fighting."
+**Related:** frustum (view frustum), z-fighting (texture acne), depth buffer (depth-stencil buffer), reverse-Z (reversed depth buffer)
+**Plain:** The closest and farthest distances a game camera can see. Anything nearer or further than these limits is simply not drawn.
+**Simple:** A torch that only lights objects between one step and one hundred steps away.
+
+### render layers and culling masks (camera layers)
+**Meaning:** A system for tagging objects with layers and filtering by layer, so each camera or light only renders or affects certain objects, such as a minimap camera seeing only icons.
+**Usage:** "Put the first-person arms on their own layer and exclude it from the world camera's culling mask."
+**Related:** camera stacking (overlay cameras), render texture (render to texture, RTT), light linking, layer mask
+**Plain:** Labels you put on objects so that each camera or light can be told to show or ignore certain groups of them.
+**Simple:** Transparent sheets on an overhead projector: choose which sheets each projector shows.
+
+### reverse-Z (reversed depth buffer)
+**Meaning:** A depth mapping that stores the near plane as 1 and the far plane as 0 in a floating-point depth buffer. It balances float precision against perspective distribution, nearly eliminating z-fighting at long distances.
+**Usage:** "With reverse-Z and a float depth buffer we can push the far plane out to 50 km."
+**Related:** depth buffer (depth-stencil buffer), near and far clip planes (near plane, far plane), z-fighting (texture acne), logarithmic depth buffer
+**Plain:** A trick that flips how the graphics card records distance, so faraway objects get much more accurate depth and stop flickering through each other.
+**Simple:** Moving a ruler's finest markings to the far end, where measuring was blurriest, instead of where it was already sharp.
+
+### fill rate (pixel fill rate)
+**Meaning:** How many pixels per second a GPU can shade and write to render targets. Fill-rate bound scenes slow down with resolution, overdraw and heavy transparency rather than with triangle count.
+**Usage:** "We're fill-rate bound; halving the particle overdraw gained more than any mesh LOD."
+**Related:** overdraw, overdraw reduction (overdraw optimization, fill-rate optimization), GPU bound, dynamic resolution
+**Plain:** How many dots on the screen a graphics card can colour in each second. Higher resolutions and stacked see-through effects use it up fastest.
+**Simple:** How fast a painter can cover a wall: bigger walls and more coats take longer.
+
+### quad overdraw (small-triangle inefficiency)
+**Meaning:** Wasted pixel shading caused because GPUs shade pixels in 2x2 quads: triangles covering only a few pixels still pay for whole quads, so dense, tiny triangles multiply shading cost. LOD and micro-triangle rasterizers reduce it.
+**Usage:** "The quad overdraw view is all red on distant trees; their LODs swap far too late."
+**Related:** overdraw, LOD (level-of-detail), fill rate (pixel fill rate), visibility buffer rendering
+**Plain:** When triangles are so small they cover only a few screen dots, the graphics card still does work for a block of four, wasting effort.
+**Simple:** Buying eggs only by the four-pack, even when the recipe needs just one.
+
+### Gaussian splatting (3D Gaussian splatting, 3DGS)
+**Meaning:** A technique that represents a scene as millions of 3D Gaussian blobs with colour, opacity and orientation, fitted from photos, and renders them by sorting and blending splats. It gives photorealistic captured scenes at real-time frame rates.
+**Usage:** "We captured the courtyard as a Gaussian splat and render it as the background behind gameplay."
+**Related:** photogrammetry, point cloud, radiance field, rasterization
+**Plain:** A way of turning photos of a real place into a 3D scene made of millions of soft, coloured blobs that can be viewed from any angle in real time.
+**Simple:** Recreating a room by spraying millions of tiny, coloured, fuzzy dots that together look like the real thing.
+
+### stereo rendering (single-pass instanced, multiview)
+**Meaning:** Rendering the two eye views needed for VR or AR efficiently, for example drawing both eyes in one pass with instancing or GPU multiview instead of rendering the scene twice.
+**Usage:** "Switching to single-pass instanced stereo nearly halved our draw-call cost on the headset."
+**Related:** foveated rendering, reprojection for VR (timewarp, spacewarp), draw call, GPU instancing
+**Plain:** Drawing the slightly different pictures for each eye in a virtual reality headset, ideally in one go rather than twice.
+**Simple:** Taking a photo with a two-lens camera in one click instead of two separate shots.
+
+### foveated rendering (fixed and eye-tracked)
+**Meaning:** Rendering at full detail only where the eye looks and at lower resolution or shading rate in the periphery. Fixed foveation assumes the lens centre; eye-tracked foveation follows the gaze, which saves much more GPU time.
+**Usage:** "With eye-tracked foveated rendering we can afford the higher resolution on the headset."
+**Related:** variable rate shading (VRS), stereo rendering (single-pass instanced, multiview), dynamic resolution, eye tracking
+**Plain:** Making only the spot you are looking at sharp and the edges blurrier, which you don't notice but which saves a lot of graphics work, especially in VR.
+**Simple:** A painter detailing the face in a portrait but using quick strokes for the background.
+
+### material quality levels (shader LOD, fallback shaders)
+**Meaning:** Cheaper variants of materials or shaders selected per platform, quality setting or distance, such as dropping parallax or extra texture layers on low settings or mobile devices.
+**Usage:** "On low quality the rock material falls back to a two-texture variant without POM."
+**Related:** shader permutations (shader variants), LOD (level-of-detail), scalability settings, GPU bound
+**Plain:** Simpler versions of an object's look that the game uses on weaker devices or lower settings so it runs smoothly.
+**Simple:** A restaurant that serves the same dish with a simpler garnish when the kitchen is busy.
+
+### camera stacking (overlay cameras)
+**Meaning:** Compositing several cameras into one image, with overlay cameras drawn on top of a base camera, for example a separate camera for first-person weapons or 3D UI so they never clip into walls.
+**Usage:** "The weapon renders with an overlay camera in the stack, so it never pokes through walls."
+**Related:** render layers and culling masks (camera layers), render texture (render to texture, RTT), field of view (FOV)
+**Plain:** Using several game cameras at once and layering their pictures, such as one for the world and one for your weapon on top.
+**Simple:** Laying a clear sheet with a drawing on top of a photo so both show together.
+
+### logarithmic depth buffer (log depth)
+**Meaning:** A technique that writes a logarithmically distributed depth value from the shader instead of standard perspective depth, spreading precision across huge view ranges such as planets plus cockpits. Writing depth per pixel disables early depth testing, so reverse-Z is often preferred.
+**Usage:** "For the space scenes we use a logarithmic depth buffer; planets and cockpit both need precision."
+**Related:** reverse-Z (reversed depth buffer), z-fighting (texture acne), near and far clip planes (near plane, far plane), depth buffer (depth-stencil buffer)
+**Plain:** Ways to keep the graphics card's distance measurements accurate when a scene contains both very close and very distant objects.
+**Simple:** A ruler with millimetre marks up close and kilometre marks far away, so both stay readable.
+
+### primitive topology (triangle list, triangle strip)
+**Meaning:** The setting that tells the GPU's input assembly stage how to group vertices into primitives: point lists, line lists or strips, and triangle lists, strips or fans.
+**Usage:** "The terrain patches use triangle strips; the index buffer assumes a list, hence the spikes."
+**Related:** index buffer, vertex buffer, rasterization, draw call
+**Plain:** The rule that tells the graphics card how to join a list of corner points into dots, lines or triangles.
+**Simple:** Connect-the-dots: the rule decides whether you join every pair, every three, or each new dot to the last two.
+
+### visibility buffer rendering
+**Meaning:** A rendering approach that first writes only triangle and instance IDs per pixel, then reconstructs attributes and shades in a later pass. It decouples geometry from shading cost and suits very dense geometry, as in virtualized-geometry renderers.
+**Usage:** "The visibility buffer lets us shade once per pixel no matter how many micro-triangles hit it."
+**Related:** deferred rendering (deferred), G-buffer, quad overdraw (small-triangle inefficiency), virtualized geometry
+**Plain:** A way of drawing where the game first records which tiny triangle is seen at each screen dot, and only afterwards works out its colour.
+**Simple:** Labelling each seat in a theatre with who sits there first, then dressing only the people actually seen.
+
+### neural rendering (neural texture compression, neural shaders)
+**Meaning:** Using small neural networks inside the real-time renderer, for example to decompress textures, evaluate complex materials, denoise ray tracing or upscale frames, often accelerated by GPU tensor hardware.
+**Usage:** "Neural texture compression cut the material VRAM by half at similar quality."
+**Related:** DLSS (deep learning super sampling), denoising, texture compression (BC / ASTC), tensor cores
+**Plain:** Using tiny trained AI models inside the graphics process of a game to store textures more compactly, add detail or sharpen images.
+**Simple:** A chef who remembers a recipe as a short note and reconstructs the whole dish from it.
+
+### reprojection for VR (timewarp, spacewarp)
+**Meaning:** Warping the most recent rendered frame to match the latest head pose (timewarp) or extrapolating motion to synthesize frames (spacewarp), so a VR headset never shows a stale or missing frame, which reduces judder and motion sickness.
+**Usage:** "We dipped below 90 fps and spacewarp hid it, but the hands smear."
+**Related:** temporal reprojection, frame generation, motion vectors, stereo rendering (single-pass instanced, multiview)
+**Plain:** Tricks a virtual reality headset uses to shift or fill in images when the game is late, so the view always follows your head smoothly.
+**Simple:** Quickly sliding last second's photo to match where you now look, while the new photo develops.
+
+### portal rendering (render-to-texture portals)
+**Meaning:** Rendering a second view of the world through an in-world opening, such as a mirror, window or teleport portal, by drawing from a virtual camera into a render texture or into a stencil-masked region with an oblique near plane.
+**Usage:** "The portal uses a stencil pass and an oblique clip plane so geometry behind the exit doesn't leak."
+**Related:** render texture (render to texture, RTT), stencil test / stencil buffer, planar reflections, portal culling (cell and portal systems)
+**Plain:** Showing another place inside a window or doorway in the game by drawing what a second camera sees there.
+**Simple:** A live video screen on a wall showing the room next door, lined up so it looks like a hole.
+
+### pre-rendered backgrounds (FMV, Bink video)
+**Meaning:** Using images or video rendered offline instead of real-time geometry, such as painted backgrounds with 3D characters on top, or full-motion video cutscenes played through codecs such as Bink.
+**Usage:** "The intro is a pre-rendered Bink video; in-game scenes stay real-time."
+**Related:** cutscene (cinematic, in-engine cinematic), video playback, skybox, matte painting
+**Plain:** Pictures or videos made ahead of time and played back in the game, instead of being drawn live by the game.
+**Simple:** A stage play with a painted backdrop behind the live actors.

@@ -629,3 +629,24 @@
 **Related:** platform services, API versioning, firmware, platform SDK
 **Plain:** Building a game so it keeps working when the console's system changes in the future. Developers plan for this, but nothing guarantees it will work.
 **Simple:** The console gets a big system update, and the game you bought last year keeps running fine.
+
+### Epic Online Services (EOS)
+**Meaning:** A free, engine-agnostic set of cross-platform online services from Epic Games, including accounts and friends, lobbies, matchmaking, voice, achievements, player data storage, crossplay identity linking and Easy Anti-Cheat, usable on any store or platform.
+**Usage:** "We use EOS lobbies so PC and console players can join the same party."
+**Related:** cross-platform play (cross-play), lobby (pre-game session), account linking (cross-platform linking), cheating / anti-cheat
+**Plain:** Free online features from Epic Games that let players on different devices and stores find each other, play together and keep progress.
+**Simple:** Like a shared meeting hall that people from different neighbourhoods can all walk into to play together.
+
+### Steam Workshop
+**Meaning:** Steam's built-in system for publishing, browsing and subscribing to user-generated content such as mods, maps and skins, where subscribed items download and update automatically and are exposed to the game through Steamworks UGC APIs.
+**Usage:** "Expose the level editor export to Workshop so players can subscribe to each other's maps."
+**Related:** user-generated content (UGC), mod compatibility surface (modding hooks), Steamworks (Steamworks SDK)
+**Plain:** A part of Steam where players share things they made for a game, like new levels or costumes, and others add them with one click.
+**Simple:** Like a community library shelf: you take a player-made level, and it shows up in your game automatically.
+
+### Steam Input
+**Meaning:** Steam's controller abstraction layer that reads almost any gamepad and lets players or developers remap it, either to keyboard and mouse input or, through the action-set API, to named in-game actions with correct button glyphs.
+**Usage:** "Use Steam Input action sets so the prompts show the right PlayStation or Xbox buttons."
+**Related:** action mapping (intent-based input), input glyphs (button prompt icons), Steam Deck Verified (Deck compatibility rating)
+**Plain:** A Steam feature that makes many kinds of game controllers work with a game and lets players change which button does what.
+**Simple:** Like a universal remote that can be set up to work with any TV, whatever brand it is.

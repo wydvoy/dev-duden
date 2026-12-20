@@ -665,3 +665,45 @@
 **Related:** volumetric fog, aerial perspective, atmospheric haze
 **Plain:** Cheap fog that gets thinner smoothly the higher you go, calculated directly for each pixel along the view instead of sampling through the air step by step.
 **Simple:** From a mountain, you see thick fog low in the valley that thins smoothly upward, leaving the sky clear.
+
+### light layers (light linking, lighting channels)
+**Meaning:** An engine feature that restricts which objects a light affects by matching layer or channel bitmasks between lights and meshes. It lets artists add character-only rim lights or keep interior lights from touching exterior geometry.
+**Usage:** "Put the cinematic rim light on lighting channel 2 so it only hits the hero, not the walls behind him."
+**Related:** rim light (back light), collision layer / mask, three-point lighting (key, fill, rim)
+**Plain:** A setting that decides which objects a light is allowed to shine on. Other objects in the scene simply ignore that light.
+**Simple:** A stage spotlight that lights only the lead actor, while the scenery next to them stays dark.
+
+### light baking (lightmap baking, GPU lightmapper)
+**Meaning:** Precomputing lighting, shadows and bounce light offline and storing the result in lightmaps or probes. Bake time drives artist iteration speed, so modern engines offer GPU lightmappers that bake much faster than CPU path tracers.
+**Usage:** "The CPU bake took four hours; switching to the GPU lightmapper got it under ten minutes."
+**Related:** baked lighting / lightmaps, light probes, global illumination (GI), lightmap bake resolution (texel resolution per mesh)
+**Plain:** Working out how light falls in a level ahead of time and saving the result. The game then shows that stored lighting instead of calculating it while you play.
+**Simple:** Like painting shadows onto a model house once, instead of moving real lamps around every time someone looks at it.
+
+### light function (light function material)
+**Meaning:** An Unreal Engine material applied to a light that modulates its intensity per pixel, for example to make it flicker, project moving caustics or cast cloud patterns. It is evaluated at runtime and adds shading cost.
+**Usage:** "Drive the torch flicker with a light function instead of animating the intensity in Blueprint."
+**Related:** light cookie (gobo, projected texture), cloud shadows, material
+**Plain:** A small effect attached to a light that changes its brightness across the scene or over time, such as flickering or rippling patterns.
+**Simple:** A campfire light that pulses unevenly, or sunlight on a pool floor that ripples like water.
+
+### lightmap denoiser (OIDN, OptiX denoiser)
+**Meaning:** A filter that removes path-tracing noise from baked lightmaps so bakes can use far fewer samples. Common choices are Intel Open Image Denoise (OIDN) and NVIDIA's OptiX denoiser, both built into engine lightmappers.
+**Usage:** "Turn on the OIDN denoiser and drop samples to 256; the bake looks the same in a quarter of the time."
+**Related:** light baking (lightmap baking, GPU lightmapper), real-time denoiser (NRD-style denoising), path tracing (PT)
+**Plain:** A cleanup step for precomputed lighting. It smooths away the grainy speckles left by a quick lighting calculation, so the result looks clean without waiting longer.
+**Simple:** Like a photo app smoothing the grain out of a picture taken in a dim room.
+
+### ambient cube (ambient light cube)
+**Meaning:** A compact ambient lighting representation storing six colors, one per axis direction, and blending them by the surface normal. Popularized by Valve's Source engine, it is a cheap alternative to spherical harmonics for probe lighting.
+**Usage:** "For the low-end path we sample an ambient cube per probe instead of full L2 spherical harmonics."
+**Related:** spherical harmonics (SH lighting), light probes, ambient light (flat ambient)
+**Plain:** A cheap way to store the soft background light around an object as just six colors, one for each direction: up, down, left, right, front and back.
+**Simple:** Imagine standing in a room and noting six colors: the ceiling glow, the floor bounce and four walls.
+
+### light complexity (overlapping light cost)
+**Meaning:** The rendering cost of many dynamic lights affecting the same pixels, since each overlapping light adds shading work. Engines provide a light complexity view mode that heat-maps this overlap so artists can trim radii or lights.
+**Usage:** "Light complexity is solid red in the market square; shrink those lamp radii or bake half of them."
+**Related:** point light attenuation, overdraw reduction (overdraw optimization, fill-rate optimization), frame budget
+**Plain:** How much extra work the computer does when many lights shine on the same spot. More overlapping lights means each pixel takes longer to draw.
+**Simple:** Five people shining torches on the same desk: every torch uses up batteries, but the desk barely gets any brighter.

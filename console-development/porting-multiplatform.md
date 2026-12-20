@@ -15,3 +15,17 @@ Terms for shipping one game across several consoles and PC.
 **Related:** multiplatform development, console porting budgets (port budgets), platform certification
 **Plain:** Porting means adapting a game made for one machine so it runs properly on another, often weaker or different, machine.
 **Simple:** Like adapting a stage play to a smaller theatre: same story, but sets and lighting must change.
+
+### Proton (Steam Play)
+**Meaning:** Valve's compatibility layer, built on Wine plus DirectX-to-Vulkan translation such as DXVK and VKD3D-Proton, that runs Windows games on Linux and powers Steam Deck without a native port.
+**Usage:** "It runs fine under Proton; the only crash was the anti-cheat until we enabled its Proton support."
+**Related:** Wine (Wine Is Not an Emulator), compatibility layer, Vulkan, Steam Deck Verified (Deck compatibility rating)
+**Plain:** Software from Valve that lets games made for Windows run on Linux computers, including the Steam Deck, without being rewritten.
+**Simple:** Like a live interpreter who lets a Windows game talk to a Linux machine as if they spoke the same language.
+
+### cross-gen development (last-gen and current-gen)
+**Meaning:** Shipping one game on two console generations at once, such as PS4 and PS5, which forces content and systems to fit the older hardware's CPU, memory and storage speed while scaling features up on newer machines.
+**Usage:** "Because we're cross-gen, the streaming design has to survive a hard drive, not just an SSD."
+**Related:** console porting budgets (port budgets), hardware budgets (performance budgets), quality presets and scalability groups (low/medium/high scaling), performance mode vs quality mode (graphics modes)
+**Plain:** Making one game that runs on both an older and a newer console, so it must fit the old machine while looking better on the new one.
+**Simple:** Like writing a play that must work in a small village hall and a big modern theatre.
