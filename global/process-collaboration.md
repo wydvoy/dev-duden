@@ -337,3 +337,101 @@ Terms for how engineers plan, review and work together across teams.
 **Related:** product backlog, acceptance criteria, sprint, software requirements
 **Plain:** A one-sentence description of something a user wants to do and why, used to plan what to build next.
 **Simple:** "As a shopper, I want to save my cart so I can finish buying later."
+
+### bikeshedding (law of triviality)
+**Meaning:** Spending a disproportionate amount of time and debate on trivial, easy-to-grasp details while complex, important issues get little attention, because everyone feels qualified to weigh in on the trivial ones.
+**Usage:** "We spent forty minutes on the button colour and five on the data migration; classic bikeshedding."
+**Related:** code review, design review, meeting, decision making
+**Plain:** When a group spends ages arguing about small, easy topics while big, hard ones get skipped.
+**Simple:** A council approving a power plant in minutes, then arguing for hours over the colour of its bike shed.
+
+### bus factor (truck factor)
+**Meaning:** The minimum number of team members who would have to suddenly leave before a project stalls because nobody else knows critical parts. A bus factor of one is a serious risk addressed by documentation, pairing and knowledge sharing.
+**Usage:** "Only Sam understands the billing job; that's a bus factor of one, so let's pair on it."
+**Related:** knowledge sharing, documentation, pair programming, single point of failure (SPOF)
+**Plain:** How many people could leave a team before the work gets stuck because nobody else knows how things work.
+**Simple:** If only grandma knows the family recipe and never wrote it down, the recipe is one person away from vanishing.
+
+### copyleft
+**Meaning:** A licensing approach that lets anyone use, modify and share software, but requires distributed derivative works to be released under the same license terms. The GPL is the best-known copyleft license; permissive licenses like MIT do not have this requirement.
+**Usage:** "Check with legal first; linking that GPL library into our shipped binary triggers its copyleft terms."
+**Related:** software license (MIT, GPL, Apache 2.0), open source software (OSS, open source), permissive license, license compliance
+**Plain:** A type of free software license that lets people reuse and change the work, as long as they share their changed versions under the same free terms.
+**Simple:** A shared recipe that says: cook and change it freely, but if you hand out your version, include the same rule.
+
+### definition of done (DoD)
+**Meaning:** A shared, explicit checklist a team agrees a work item must meet before it counts as complete, such as code reviewed, tests passing, docs updated and deployed to staging. It prevents "done but not really" work.
+**Usage:** "It's not done yet; our definition of done includes updated runbooks and a passing load test."
+**Related:** acceptance criteria, scrum (framework, sprint framework), user story, code review
+**Plain:** A team's agreed checklist of everything that must be finished before a task can be called complete.
+**Simple:** A room is "clean" only when bed made, floor vacuumed and bin emptied, not just when toys are shoved under the bed.
+
+### dev environment (local development environment)
+**Meaning:** The machine, tools, runtimes, dependencies, services and configuration a developer uses to write, build, run and debug code locally. Scripts, containers and dev containers make it reproducible so new team members are productive quickly.
+**Usage:** "Run the setup script first; it installs everything the dev environment needs, including a local database."
+**Related:** IDE (integrated development environment), dev container, environment parity (dev/prod parity), onboarding
+**Plain:** All the tools and settings on a programmer's own computer that let them write and test software before it goes live.
+**Simple:** A carpenter's workshop with tools laid out, where furniture is built and tried before delivery.
+
+### dogfooding (eating your own dog food)
+**Meaning:** Using your own product or tool internally for real work, usually before external release, so the team experiences its bugs and rough edges first-hand.
+**Usage:** "We're dogfooding the new dashboard internally for two weeks before customers get it."
+**Related:** beta release, internal testing, user feedback, alpha release (beta release, pre-release)
+**Plain:** When a company uses its own product every day itself, to find problems before customers do.
+**Simple:** A restaurant whose staff eat its new dishes for lunch before they go on the menu.
+
+### kanban
+**Meaning:** A flow-based work management method that visualizes work items as cards moving across columns on a board, limits work in progress per column, and focuses on reducing cycle time rather than fixed sprints.
+**Usage:** "The review column hit its WIP limit on the kanban board, so nobody starts new work until something moves."
+**Related:** WIP limit (work in progress limit), scrum (framework, sprint framework), cycle time, agile (iterative, scrum)
+**Plain:** A way of organizing work by moving task cards across a board from to-do to done, with limits on how many tasks are in progress at once.
+**Simple:** A café order rail: tickets move from new to cooking to served, and cooks don't take more than the grill holds.
+
+### maintainer (project maintainer)
+**Meaning:** A person with responsibility and repository permissions for a software project, who reviews and merges contributions, triages issues, cuts releases and sets direction. In open source, maintainers are often volunteers stretched thin.
+**Usage:** "Ping a maintainer for review; the PR has been approved by contributors but can't merge without one."
+**Related:** open source software (OSS, open source), pull request (PR, merge request), contributor guide (CONTRIBUTING), code review
+**Plain:** A person who looks after a software project: checks and accepts changes from others, handles problem reports and publishes new versions.
+**Simple:** The caretaker of a community garden who decides what gets planted and keeps it tidy.
+
+### product manager (PM)
+**Meaning:** The role responsible for deciding what a product should do and why, by understanding users and the market, setting priorities, and defining requirements and success metrics, working with engineering and design who decide how.
+**Usage:** "Ask the PM whether bulk export is in scope; I'd rather not build it if nobody asked for it."
+**Related:** product owner, roadmap, user story, requirements
+**Plain:** The person who decides what a product should do and which features come first, based on what users need.
+**Simple:** A film's producer decides which story to tell and the budget; the crew decides how to shoot it.
+
+### spike (technical spike)
+**Meaning:** A short, time-boxed investigation to answer a technical or design question or reduce risk, such as testing a library or approach, producing knowledge or a prototype rather than shippable code.
+**Usage:** "Let's do a two-day spike on the new search engine before we estimate the migration."
+**Related:** proof of concept (PoC), prototype, sprint (iteration, timebox), story points (estimation)
+**Plain:** A short, fixed-length experiment to learn whether an idea or tool will work, before committing to building with it.
+**Simple:** Testing a paint sample on one wall patch before buying paint for the whole house.
+
+### story points
+**Meaning:** A relative unit teams use to estimate the effort, complexity and uncertainty of work items compared with each other, rather than in hours. Velocity, the points completed per sprint, is then used for planning.
+**Usage:** "It's a three-pointer at most; it's like the profile page change but without the migration."
+**Related:** velocity, planning poker, sprint (iteration, timebox), user story
+**Plain:** A team's way of scoring how big a task is compared with other tasks, instead of guessing exact hours.
+**Simple:** Calling chores small, medium or large instead of timing them: washing up is small, painting a fence is large.
+
+### Brooks's law
+**Meaning:** The observation from The Mythical Man-Month that adding people to a late software project makes it later, because newcomers need ramp-up time and communication overhead grows with team size.
+**Usage:** "Throwing four more engineers at it two weeks before launch is Brooks's law waiting to happen."
+**Related:** bus factor (truck factor), communication overhead, onboarding, project management
+**Plain:** Adding more people to a project that is already late usually delays it more, because they need training and more people means more coordination.
+**Simple:** Nine people can't make a baby in one month; some jobs can't be split up.
+
+### contributor guide (CONTRIBUTING file)
+**Meaning:** A document, usually CONTRIBUTING.md in a repository, explaining how to contribute: setup, coding conventions, tests, commit and pull request rules, and the review process. Hosting platforms link it when people open issues or pull requests.
+**Usage:** "Read the contributor guide first; they require a changelog entry and signed commits on every PR."
+**Related:** maintainer (project maintainer), pull request (PR, merge request), code style guide (coding conventions), open source software (OSS, open source)
+**Plain:** A document that tells newcomers how to help with a project: how to set it up, what rules to follow and how changes get accepted.
+**Simple:** A volunteer handbook for a charity shop: where to sort donations, how to price items, who to ask.
+
+### yak shaving
+**Meaning:** A chain of seemingly unrelated, nested tasks you must complete before you can do the task you actually set out to do, like fixing a build tool to upgrade a library to fix the bug.
+**Usage:** "I meant to fix one typo, but I've been yak shaving all day: the docs build needed a new Node version."
+**Related:** rabbit hole, scope creep, dependency hell, toolchain
+**Plain:** When doing one small job first requires another job, which requires another, until you're far from what you meant to do.
+**Simple:** To hang a picture you need a nail, so you go to the shop, but the car needs fuel, and so on.

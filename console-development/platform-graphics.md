@@ -517,3 +517,38 @@
 **Related:** texture compression format, bandwidth, GPU memory pools, streaming
 **Plain:** Using the console's built-in data-shrinking formats for images and other data, so less data moves through memory and less space is used. These choices often decide how fast a console game runs.
 **Simple:** Vacuum-sealing clothes lets you fit more in a suitcase and carry it through a narrow door more easily.
+
+### 120 Hz mode (high frame rate mode)
+**Meaning:** An optional game mode on consoles that outputs up to 120 frames per second to displays that support it, usually lowering resolution or effects to fit an 8.3 ms frame budget, often combined with variable refresh rate.
+**Usage:** "The 120 Hz mode drops to dynamic 1080p so we can hold the 8.3 millisecond budget."
+**Related:** variable refresh rate (VRR, G-Sync / FreeSync style), performance mode vs quality mode (graphics modes), frame budget, dynamic resolution
+**Plain:** A game setting that shows up to 120 pictures per second on a compatible TV for smoother motion, usually with slightly less detail.
+**Simple:** Like a flipbook with twice as many pages for the same scene, so the movement looks smoother.
+
+### compute unit and wavefront (console GPU execution terms)
+**Meaning:** GPU architecture terms: a compute unit is a block of SIMD lanes, caches and schedulers that runs shader work; a wavefront (or wave, warp) is a group of threads, typically 32 or 64, executing the same instruction together on it.
+**Usage:** "The shader uses too many registers, so only four wavefronts fit per compute unit and occupancy tanks."
+**Related:** occupancy, SIMD (single instruction, multiple data), wave intrinsics (wave operations, subgroup operations), GPU architecture (vendor GPU design)
+**Plain:** Names for parts of a graphics chip: compute units are its worker groups, and a wavefront is a batch of tasks they all do in lockstep.
+**Simple:** Like a rowing team: each boat is a unit, and all rowers pull together on the same stroke.
+
+### GPU crash dump analysis
+**Meaning:** Investigating a GPU hang or crash by capturing the GPU's state at failure, such as in-flight command buffers, shader positions, page faults and breadcrumb markers, then using platform tools to find the draw or dispatch that caused it.
+**Usage:** "The GPU crash dump points at a page fault in the shadow pass, so check that descriptor's lifetime."
+**Related:** GPU crash (GPU hang, TDR), crash dump, GPU breadcrumbs, graphics debugger
+**Plain:** Working out why a graphics chip froze or crashed by saving what it was doing at that moment and studying it afterwards.
+**Simple:** Like checking a plane's black box after an incident to see exactly what happened just before.
+
+### HDR calibration screen (brightness calibration)
+**Meaning:** An in-game or system settings screen that lets players set peak brightness, paper-white level and black point for HDR (high dynamic range) output using test patterns, so the game's tone mapping matches their display.
+**Usage:** "Read the system HDR calibration values first, and only show our own calibration screen if they aren't available."
+**Related:** HDR (high dynamic range), tone mapping, HDR metadata (HDR signalling), gamma
+**Plain:** A setup screen where players adjust how bright and dark the image looks on a high-contrast TV, using test pictures, so the game looks right.
+**Simple:** Adjusting until a logo is barely visible against a dark background, like tuning a TV picture by eye.
+
+### wave intrinsics (wave operations, subgroup operations)
+**Meaning:** Shader instructions that let the threads in one GPU wave share data and vote directly, such as wave-wide sums, ballots and lane reads, avoiding shared memory and barriers for reductions and compaction.
+**Usage:** "Use a wave prefix sum for the compaction instead of round-tripping through group shared memory."
+**Related:** compute unit and wavefront (console GPU execution terms), compute shader, SIMD (single instruction, multiple data), occupancy
+**Plain:** Special graphics chip instructions that let a group of tasks running side by side quickly share results with each other.
+**Simple:** Like rowers in one boat shouting their counts across, instead of each writing a note and posting it.

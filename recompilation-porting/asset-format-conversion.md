@@ -302,3 +302,17 @@ Terms for moving game data (textures, models, audio, archives) between original 
 **Related:** asset pipeline, asset dependency graph, load-time cost
 **Plain:** The order in which game files are loaded is kept or deliberately changed in the new version. Order decides what is ready when needed and how things fail.
 **Simple:** If the level loads before its pictures, walls appear blank. Loading pictures first makes the level look right.
+
+### HD texture pack (texture replacement)
+**Meaning:** A set of higher-resolution images that an emulator or port loads in place of a game's original textures, usually matched by a hash of the original texture data. It improves visuals without modifying the original game files.
+**Usage:** "The emulator hashes each texture on upload and swaps in the HD texture pack version if one matches."
+**Related:** emulator (embedded sense, e.g. QEMU), emulator upscaling (internal resolution scaling), ROM hacking, asset pipeline (import pipeline)
+**Plain:** A bundle of sharper replacement pictures for an old game. The emulator recognises each original picture and quietly shows the sharper version instead.
+**Simple:** Like swapping a faded old poster for a crisp new print of the same image, without touching the frame or the wall.
+
+### ROM image (ROM dump, disc image, ISO)
+**Meaning:** A file containing a byte-for-byte copy of a game's original cartridge memory or optical disc. Emulators run it directly, and decompilation and recompilation projects extract code and assets from it, typically verifying it against a known checksum.
+**Usage:** "The build script checks the ROM image SHA-1 before splitting, so a bad dump fails fast."
+**Related:** ROM hacking, splat (binary splitter), checksum, emulation
+**Plain:** A single file holding an exact copy of everything stored on an old game cartridge or disc. Emulators can play it, and tools can pull the game's code and pictures out of it.
+**Simple:** Like photocopying every page of a book exactly, so you can read it, study it, or reprint it without the original.

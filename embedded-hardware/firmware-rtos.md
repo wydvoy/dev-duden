@@ -531,3 +531,52 @@
 **Related:** RTOS, deadline, worst-case execution time, jitter
 **Plain:** Hard real-time means being late is a failure, like a car's airbag. Soft real-time means being late just makes things worse, like a stutter in a video.
 **Simple:** An airbag one second late is useless; a video frame one second late is just annoying.
+
+### static memory allocation (no malloc)
+**Meaning:** Allocating all memory at compile time or during initialization rather than with a heap at runtime, so memory use is known, fragmentation is impossible and allocation cannot fail mid-operation. Common in safety-critical and long-running firmware.
+**Usage:** "No malloc after init; size the buffers and pools statically."
+**Related:** heap fragmentation (fragmentation handling), Memory pool (block pool), MISRA C, functional safety (FuSa)
+**Plain:** Setting aside all the memory a program will need up front, so it never runs out or gets messy while it is running.
+**Simple:** Like assigning every guest a seat before the party instead of finding chairs as they arrive.
+
+### SysTick timer
+**Meaning:** A simple 24-bit down-counting timer built into ARM Cortex-M cores, typically configured to interrupt at a fixed rate. It commonly provides the RTOS tick or a millisecond time base.
+**Usage:** "The RTOS tick comes from SysTick at 1 kHz, so delays are rounded to milliseconds."
+**Related:** RTOS (real-time operating system), prescaler (clock divider), CMSIS (Common Microcontroller Software Interface Standard)
+**Plain:** A small built-in timer on many chips that ticks at a steady rate, used to keep track of time in the software.
+**Simple:** Like a metronome clicking steadily so a musician keeps time.
+
+### wake-up source (wake on interrupt)
+**Meaning:** An event configured to bring an MCU out of a low-power mode, such as a pin edge, RTC alarm, comparator or radio interrupt. The deepest sleep modes allow only a few sources, so the choice affects hardware design.
+**Usage:** "Deep sleep only wakes on the RTC or pin PA0, so wire the button there."
+**Related:** Low-power sleep modes, interrupt (embedded sense), RTC (real-time clock)
+**Plain:** The specific signal, like a button press or an alarm, that is allowed to wake a sleeping device.
+**Simple:** Like an alarm clock or a doorbell, the only things that wake you from deep sleep.
+
+### WCET (worst-case execution time)
+**Meaning:** The longest time a task or code path can take on specific hardware, found by measurement or static analysis that accounts for caches and pipelines. Real-time schedulability analysis requires WCET bounds.
+**Usage:** "The control loop has a 1 ms deadline but its WCET is 1.2 ms with a cold cache."
+**Related:** RTOS (real-time operating system), Interrupt latency, hard real-time vs soft real-time
+**Plain:** The longest a piece of software could ever take to run, which matters when it must always finish on time.
+**Simple:** Like planning your commute for the worst traffic day, not the average one, when you must never be late.
+
+### CMSIS (Common Microcontroller Software Interface Standard)
+**Meaning:** ARM's vendor-independent standard for Cortex-M devices: core register headers, startup code, DSP and neural network libraries, an RTOS API and debug interface definitions. It gives firmware a common base across chip vendors.
+**Usage:** "Use the CMSIS NVIC functions instead of poking interrupt registers directly."
+**Related:** SysTick timer, ST-Link / J-Link / CMSIS-DAP, MCU (microcontroller unit)
+**Plain:** A shared set of basic software building blocks for a popular family of chips, so code works the same across different manufacturers.
+**Simple:** Like standard screw sizes: tools from any brand fit any brand's screws.
+
+### embedded Rust (no_std, embedded-hal)
+**Meaning:** Writing firmware in Rust without the standard library (no_std), using the core library, peripheral access crates and the embedded-hal traits so drivers work across chips. It brings memory safety and ownership checks to bare-metal code.
+**Usage:** "The sensor driver is generic over embedded-hal, so it runs on both MCU families unchanged."
+**Related:** Rust, MCU (microcontroller unit), static memory allocation (no malloc)
+**Plain:** Using the Rust programming language, known for preventing memory mistakes, to write software for tiny devices without an operating system.
+**Simple:** Like building a house with tools that physically refuse to cut where a pipe runs.
+
+### task stack size (RTOS stack sizing)
+**Meaning:** The fixed stack memory assigned to each RTOS task at creation, which must fit its deepest call chain, local variables and interrupt context. Too small causes silent corruption; too large wastes scarce RAM, so teams measure high-water marks.
+**Usage:** "The logging task overflowed its 512-byte stack; check the high-water mark after a stress run."
+**Related:** RTOS (real-time operating system), stack overflow (embedded sense), Stack watermark (high-water mark)
+**Plain:** The fixed amount of scratch memory each task on a small device gets. Too little crashes it; too much wastes memory.
+**Simple:** Like giving each cook a fixed-size workbench: too small and things fall off, too big and the kitchen fills up.

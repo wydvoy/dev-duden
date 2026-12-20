@@ -393,3 +393,24 @@ Same-origin policy, XSS, CSRF, CORS, CSP, clickjacking, cookies and embedding at
 **Related:** cookie (HTTP cookie), SameSite cookie, Cookie attributes, cross-site tracking
 **Plain:** A small note saved in your browser by a company other than the website you are visiting, often used to follow you across different sites.
 **Simple:** Like a shop letting another company slip a tracking card into your bag that every other shop can read.
+
+### rel="noopener" / rel="noreferrer"
+**Meaning:** Link attributes for target="_blank" links: noopener stops the new page from getting window.opener and redirecting the original tab (reverse tabnabbing); noreferrer also omits the Referer header. Modern browsers apply noopener by default for _blank links.
+**Usage:** "Add noreferrer to outbound links so partner sites don't see our internal URLs."
+**Related:** Same-origin policy (SOP), Header: Referer, Referrer-Policy
+**Plain:** Settings on a link that stop the newly opened page from secretly changing the page you came from, and optionally hide which page sent you.
+**Simple:** Like handing a visitor a map to another shop without giving them a key to your own back door.
+
+### sandboxed iframe (sandbox attribute)
+**Meaning:** An iframe with the sandbox attribute, which applies strict restrictions by default, blocking scripts, forms, popups, top-level navigation and same-origin access, then re-enables selected ones with tokens like allow-scripts. Combining allow-scripts and allow-same-origin on same-origin content defeats it.
+**Usage:** "Render user HTML in a sandboxed iframe with allow-scripts only, on a separate origin."
+**Related:** iframe (inline frame), Same-origin policy (SOP), CSP (Content Security Policy)
+**Plain:** A way to show content from someone else inside a web page while locking it in a box where it cannot do much harm.
+**Simple:** Like letting a guest's child play in a playpen instead of loose in the house.
+
+### CHIPS (partitioned cookies)
+**Meaning:** Cookies Having Independent Partitioned State: cookies set with the Partitioned attribute are stored separately for each top-level site, so an embedded third-party service keeps state per site but cannot track users across sites.
+**Usage:** "The embedded chat widget needs Partitioned on its cookie, since Safari and Firefox block unpartitioned third-party cookies."
+**Related:** cookie (HTTP cookie), third-party cookie, SameSite=None
+**Plain:** A kind of browser cookie that an embedded service can use on one website, but which is kept separate on every other website, so it cannot follow you around.
+**Simple:** Like a café loyalty card that only works at one branch, so no branch knows where else you go.

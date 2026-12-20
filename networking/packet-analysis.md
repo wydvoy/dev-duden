@@ -322,3 +322,108 @@
 **Related:** TTL, ICMP, ping, next hop
 **Plain:** A tool that shows each stop your data passes through on its way to another computer, and how long each step takes.
 **Simple:** Tracking a parcel and seeing every depot it passed through, so you can spot where it got stuck.
+
+### Ethernet frame (EtherType)
+**Meaning:** The layer 2 unit on Ethernet: destination and source MAC addresses, an optional 802.1Q VLAN tag, a two-byte EtherType identifying the payload protocol such as 0x0800 for IPv4, the payload, and a frame check sequence (CRC).
+**Usage:** "EtherType 0x86DD means the payload is IPv6, so the filter for 0x0800 missed it."
+**Related:** MAC address, VLAN, MTU, IP header fields
+**Plain:** The basic envelope used to carry data across a wired local network. It lists sender and receiver hardware addresses, says what kind of message is inside, and ends with an error check.
+**Simple:** A parcel label shows sender, recipient and a "fragile" or "food" sticker, plus a seal proving nobody damaged it.
+
+### ethtool
+**Meaning:** A Linux command-line tool for querying and changing network card settings: link speed and duplex, driver info, offloads like TSO and GRO, ring buffer sizes and per-NIC statistics.
+**Usage:** "ethtool -S shows rx_missed errors climbing, so bump the ring buffer size."
+**Related:** network interface card (NIC), ip / ifconfig (iproute2), TCP segmentation offload, MTU
+**Plain:** A Linux tool that shows and adjusts the settings of a computer's network card, such as its speed and error counts.
+**Simple:** Opening a car's dashboard menu to check tyre pressure and switch eco mode on or off.
+
+### ip / ifconfig (iproute2)
+**Meaning:** Linux tools for configuring and inspecting network interfaces, addresses, routes and neighbours. The ip command from iproute2 is the modern replacement for the older net-tools commands ifconfig, route and arp.
+**Usage:** "Run ip addr to see the interface, and ip route to check the default gateway."
+**Related:** ss / netstat, ethtool, routing table, network interface card (NIC)
+**Plain:** Commands on Linux that show and change a computer's network connections, its addresses and the paths its traffic takes.
+**Simple:** Checking your phone's settings screen to see which Wi-Fi you are on and what address it gave you.
+
+### IP header fields
+**Meaning:** The fields at the start of every IP packet: version, header length, DSCP and ECN, total length, identification, flags and fragment offset, TTL, protocol, header checksum, and source and destination addresses. IPv6 uses a simpler fixed header with hop limit and next header.
+**Usage:** "Look at the protocol field: 17 means UDP, so it's not the TCP flow you're chasing."
+**Related:** TTL / hop limit (IP), DSCP marking, IP fragmentation, TCP header fields (flags, window, options)
+**Plain:** The labelling information at the front of every piece of internet data, saying where it comes from, where it goes, how long it may travel and what kind of content it carries.
+**Simple:** The front of a postal envelope: addresses, postage class, a weight, and a "return if not delivered in 10 days" note.
+
+### iperf (iperf3)
+**Meaning:** A command-line tool that measures maximum achievable network throughput between two hosts by running a client against a server and generating TCP or UDP traffic, reporting bandwidth, jitter and loss.
+**Usage:** "iperf3 shows 9.4 Gbit/s between the nodes, so the network isn't the bottleneck."
+**Related:** bandwidth, throughput, jitter, mtr
+**Plain:** A testing tool that sends lots of data between two computers to find out how fast the connection between them really is.
+**Simple:** Filling a bucket from a hose for one minute to see how much water the pipe can really deliver.
+
+### LLDP / CDP (neighbor discovery)
+**Meaning:** Layer 2 protocols where network devices periodically announce their identity, port and capabilities to directly connected neighbours. LLDP is the vendor-neutral IEEE standard; CDP is Cisco's proprietary equivalent.
+**Usage:** "LLDP says this server port is plugged into switch two, port 14, not what the cable sheet claims."
+**Related:** switch, MAC address, network topology (star, mesh, ring), SNMP
+**Plain:** A way for network equipment to tell whatever is plugged directly into it "this is who I am and which socket you're in", helping map the cabling.
+**Simple:** Neighbours in a row of houses put name tags on their fences so you know who lives next door.
+
+### mtr (My Traceroute)
+**Meaning:** A network diagnostic tool combining ping and traceroute: it repeatedly probes every hop on the path and shows per-hop loss and latency over time, which helps locate where trouble starts.
+**Usage:** "mtr shows loss starting at hop 7 and persisting to the end, so it's the transit provider."
+**Related:** traceroute, ping, latency, packet loss
+**Plain:** A tool that checks every stop along the route to a website again and again, showing where delays or lost data begin.
+**Simple:** Phoning each station along a train line every minute to ask whether the train got through on time.
+
+### network tap
+**Meaning:** A hardware device inserted into a network link that copies all traffic, both directions, to a monitoring port without affecting the link. More complete and reliable than a switch's mirror port.
+**Usage:** "Use a tap rather than SPAN; the mirror port drops packets when the switch is busy."
+**Related:** port mirroring (SPAN), packet capture, Snort / Suricata, IDS / IPS
+**Plain:** A small box placed in a network cable that makes an exact copy of everything passing through, for monitoring, without slowing or changing the traffic.
+**Simple:** A clear section in a water pipe with a camera, so you watch every drop pass without stopping the flow.
+
+### PCAPNG (pcap next generation)
+**Meaning:** The capture file format Wireshark uses by default, extending classic pcap with multiple interfaces per file, per-packet comments, name resolution blocks and embedded TLS keys.
+**Usage:** "Save it as pcapng so the decryption secrets travel with the capture."
+**Related:** pcap, Wireshark, packet capture, tcpdump
+**Plain:** A file format for saving recorded network traffic, newer than the original one, that can also keep notes and extra details alongside the recording.
+**Simple:** A video file that also stores subtitles and chapter markers, not just the raw picture.
+
+### sFlow (sampled flow)
+**Meaning:** A monitoring protocol where switches and routers export a random sample of packet headers, for example one in 2,000, plus interface counters to a collector. Cheap enough for high-speed links, at the cost of statistical rather than exact data.
+**Usage:** "sFlow sampling showed one tenant producing 60 percent of the east-west traffic."
+**Related:** NetFlow / IPFIX, SNMP, network tap, telemetry
+**Plain:** A way for network equipment to report a small random sample of the traffic passing through, giving a good estimate of the whole without recording everything.
+**Simple:** A pollster asks 1,000 people instead of the whole country and still gets a decent picture.
+
+### SNMP (Simple Network Management Protocol)
+**Meaning:** A protocol for reading and setting management data on network devices through a tree of numbered variables (OIDs) described by MIBs, and for devices to send trap alerts. SNMPv3 adds authentication and encryption.
+**Usage:** "We poll interface counters over SNMP every minute and graph them."
+**Related:** MIB, sFlow (sampled flow), monitoring, telemetry
+**Plain:** A long-standing way for monitoring software to ask routers, switches and printers for status numbers, like traffic counts or errors, and to receive alerts.
+**Simple:** A building manager phoning each floor every minute: "How many people, any problems?"
+
+### ss / netstat
+**Meaning:** Command-line tools listing sockets and connections with their states, ports and owning processes. ss from iproute2 is the faster modern replacement for net-tools netstat on Linux.
+**Usage:** "ss -tlnp shows nothing on port 8080, so the app never bound."
+**Related:** ip / ifconfig (iproute2), socket, TIME_WAIT, listen backlog (accept queue)
+**Plain:** Tools that list every network connection a computer has open, which programs own them, and what state each is in.
+**Simple:** Looking at a hotel switchboard to see which rooms are on a call and who they are talking to.
+
+### TCP header fields (flags, window, options)
+**Meaning:** The fields of a TCP segment: source and destination ports, sequence and acknowledgement numbers, data offset, flags such as SYN, ACK, FIN, RST and PSH, receive window, checksum, urgent pointer, and options like MSS, window scale, SACK and timestamps.
+**Usage:** "The SYN-ACK has no window scale option, so throughput caps at 64 KB per round trip."
+**Related:** three-way handshake, IP header fields, TCP zero window, SACK
+**Plain:** The control information at the start of every TCP message, tracking which app it is for, which part of the stream it carries, and how much more the receiver can accept.
+**Simple:** Numbered pages in a long letter, each with a note like "got up to page 12, send at most 5 more".
+
+### TCP zero window
+**Meaning:** A receiver advertising a TCP window of zero because its buffer is full, which forces the sender to stop and send periodic window probes until space frees up. Usually means the receiving application reads too slowly.
+**Usage:** "The capture is full of zero windows from the client, so the consumer is the bottleneck, not the network."
+**Related:** flow control, TCP header fields (flags, window, options), backpressure, Wireshark display filter
+**Plain:** When the receiving computer says "stop, I have no room left", so the sender pauses until the receiver catches up.
+**Simple:** Your inbox tray is full, so you tell the courier to stop bringing letters until you've cleared some.
+
+### Wireshark display filter
+**Meaning:** The expression language used in Wireshark to show only matching packets from a capture, such as tcp.port == 443 && http.response.code >= 500. It differs from capture filters, which use BPF syntax and decide what gets recorded.
+**Usage:** "Apply tcp.analysis.retransmission as a display filter to see where it starts."
+**Related:** Wireshark, BPF (Berkeley Packet Filter), packet capture, tcpdump
+**Plain:** Search rules in the Wireshark network analyser that hide everything except the recorded traffic you care about.
+**Simple:** Filtering your email to show only messages from your boss with attachments.

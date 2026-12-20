@@ -419,3 +419,24 @@
 **Related:** kit pool, provisioning, system update handling, configuration management
 **Plain:** Looking after many test consoles across a studio so their system versions, settings, accounts and tools all match. This prevents bugs that only happen on one person's console.
 **Simple:** A studio keeps forty consoles on the same update and settings. When a bug appears, it shows up on everyone's console, not just one.
+
+### devkit extra memory (debug memory mode)
+**Meaning:** Additional RAM on development kits beyond what retail consoles have, usable for debug builds, tools and instrumentation. Teams must still verify the game fits the retail memory budget with the extra memory disabled.
+**Usage:** "It only runs because the devkit's extra memory is on; turn on retail memory mode before you call it fixed."
+**Related:** memory budget (RAM budget), devkit, memory certification (memory ceiling tests), debug build
+**Plain:** Test consoles for developers often have more memory than the ones sold in shops, which helps with debugging but can hide real memory problems.
+**Simple:** Practising a packing list with a bigger suitcase than you'll actually travel with; you must test with the real one too.
+
+### first-party, second-party, third-party developer
+**Meaning:** Labels for a studio's relationship to a platform holder: first-party studios are owned by it, second-party are independent but funded or published by it, often as exclusives, and third-party are independent developers releasing on the platform.
+**Usage:** "As a third-party studio we ship on every console, unlike the first-party teams."
+**Related:** platform holder, exclusive, publisher, porting studio (porting partner, co-development partner)
+**Plain:** Terms for how close a game studio is to a console maker: owned by them, working for them, or fully independent.
+**Simple:** Like a supermarket's own brand, a brand it pays to stock exclusively, and any other brand on the shelf.
+
+### platform developer portal and forums (licensed developer forums)
+**Meaning:** Private, access-controlled websites run by platform holders where licensed developers get SDKs, documentation, tools and support, and can discuss confidential technical details covered by non-disclosure agreements.
+**Usage:** "Don't post that on a public forum; ask on the platform developer forums, they're under NDA."
+**Related:** NDA (non-disclosure agreement), devkit, SDK (software development kit), platform holder
+**Plain:** Private websites where approved game makers get a console maker's tools and talk about secret technical details they're not allowed to share publicly.
+**Simple:** A members-only clubhouse where everyone has signed a promise not to repeat what is said inside.

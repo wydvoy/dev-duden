@@ -710,3 +710,136 @@
 **Related:** camera calibration, perception stack, feature detection, image processing
 **Plain:** A free collection of ready-made tools for programs that need to work with images and video, like finding edges or faces.
 **Simple:** Like a well-stocked photo lab that any program can use to crop, sharpen and spot things in pictures.
+
+### camera intrinsic matrix (K matrix)
+**Meaning:** The 3x3 matrix holding a camera's focal lengths in pixels, principal point and skew, mapping points in camera coordinates to pixel coordinates. Combined with extrinsic rotation and translation it forms the 3x4 projection matrix P = K[R|t].
+**Usage:** "Use the K matrix from calibration to back-project depth pixels into 3D points."
+**Related:** Pinhole Camera Model, Intrinsic Calibration, Extrinsic Calibration, Perspective-n-Point (PnP)
+**Plain:** A small table of numbers describing a camera's lens and sensor, used to work out where a 3D point will appear in the picture.
+**Simple:** Like knowing a projector's zoom and centering, so you can predict exactly where a slide will land on the wall.
+
+### ground segmentation (ground plane removal)
+**Meaning:** Separating ground points from obstacle points in a LiDAR or depth point cloud, often by plane fitting with RANSAC or by slope-based grid methods, so obstacle detection and mapping ignore the road or floor.
+**Usage:** "Ground segmentation fails on the ramp, so the costmap marks the slope as an obstacle."
+**Related:** Point Cloud, RANSAC, LiDAR, elevation map
+**Plain:** Separating out the floor or road in a 3D scan so the robot only pays attention to real obstacles.
+**Simple:** Like ignoring the tabletop in a photo so you can count the cups sitting on it.
+
+### infrared proximity sensor (IR sensor)
+**Meaning:** A low-cost sensor that emits infrared light and measures its reflection to detect nearby objects or estimate short distances, often by triangulation. It is sensitive to surface color and sunlight.
+**Usage:** "The IR proximity sensors stop the vacuum at the stairs, but black carpet fools them."
+**Related:** ultrasonic sensor, Time of Flight (ToF), bumper, mobile robot
+**Plain:** A cheap sensor that sends out invisible light and watches for it to bounce back, to tell if something is close.
+**Simple:** Like the sensor on a hand dryer or automatic tap that notices your hand underneath.
+
+### Point Cloud Library (PCL)
+**Meaning:** An open-source C++ library for 2D and 3D point cloud processing, providing filtering, downsampling, normal estimation, segmentation, feature extraction, registration such as ICP, and surface reconstruction.
+**Usage:** "Downsample with PCL's voxel grid filter before running ICP."
+**Related:** Point Cloud, ICP (Iterative Closest Point), Voxel Grid, OpenCV
+**Plain:** A free software toolkit for working with 3D scans made of millions of points: cleaning them, aligning them and finding shapes.
+**Simple:** Like a photo editor, but for 3D dot clouds instead of flat pictures.
+
+### radar (mmWave radar)
+**Meaning:** A sensor that emits radio waves and measures reflections to get range, angle and radial velocity through the Doppler effect. Automotive and robot radars use millimeter-wave bands and keep working in rain, fog, dust and darkness.
+**Usage:** "Radar gives us velocity directly and still works in fog when the LiDAR goes blind."
+**Related:** LiDAR, Sensor Fusion, bird's-eye view (BEV), Field of View (FOV)
+**Plain:** A sensor that sends out radio waves and listens for echoes to find objects and how fast they move, even in bad weather.
+**Simple:** Like the police speed gun pointed at passing cars, which works even in the dark.
+
+### RTK GNSS (real-time kinematic positioning)
+**Meaning:** A satellite positioning technique that uses carrier-phase measurements plus correction data from a nearby base station or network to reach centimeter-level accuracy in real time, instead of the meter-level accuracy of standalone GNSS.
+**Usage:** "The mower needs RTK; plain GPS wanders a meter and it cuts the flower bed."
+**Related:** GNSS / GPS, Sensor Fusion, Localization, INS (Inertial Navigation System)
+**Plain:** An upgraded satellite positioning method that uses correction signals from a nearby fixed station to pin down location to within a couple of centimeters.
+**Simple:** Normal phone GPS knows which house you're at; RTK knows which floor tile you're on.
+
+### ultrasonic sensor (sonar)
+**Meaning:** A sensor that sends an ultrasonic pulse and times its echo to measure distance to nearby objects. It is cheap and sees glass, but has a wide beam, low resolution and suffers from soft or angled surfaces.
+**Usage:** "Add ultrasonic sensors at the front; the LiDAR misses the glass doors."
+**Related:** infrared proximity sensor, Time of Flight (ToF), LiDAR, underwater robot
+**Plain:** A sensor that sends out a high-pitched sound you can't hear and times the echo to measure how far away something is.
+**Simple:** Like a bat finding walls in the dark, or a car's parking sensor beeping faster as you near the wall.
+
+### 6D object pose estimation
+**Meaning:** Estimating an object's 3D position and 3D orientation relative to a camera or robot from images, depth or point clouds, using model matching or learned networks, so a robot can grasp or place it.
+**Usage:** "6D pose estimation is off by ten degrees on the symmetric parts, so the grasp misses."
+**Related:** pose, bin picking, Perspective-n-Point (PnP), grasp pose
+**Plain:** Working out exactly where an object is and which way it's turned, from a camera image or 3D scan.
+**Simple:** Like glancing at a mug on a table and knowing where it is and which way its handle points.
+
+### barometer (barometric altimeter)
+**Meaning:** A pressure sensor that estimates altitude from atmospheric pressure, used in drones and flight controllers for height hold. It drifts with weather and is disturbed by propeller airflow, so it is fused with other sensors.
+**Usage:** "Cover the barometer with foam; prop wash makes the altitude hold bounce."
+**Related:** flight controller, Sensor Fusion, IMU (Inertial Measurement Unit), drone
+**Plain:** A sensor that measures air pressure to estimate how high a drone is flying.
+**Simple:** Like your ears popping in a lift: air pressure changes as you go up, and the sensor measures it.
+
+### battery management system (BMS, state of charge)
+**Meaning:** Electronics and software that monitor and protect a battery pack, tracking cell voltages, current and temperature, balancing cells and estimating state of charge (SoC) and health, so a robot can plan when to return to charge.
+**Usage:** "The BMS reports 15 percent state of charge, so the scheduler sends the robot to the dock."
+**Related:** Health Monitoring, Failsafe, mobile robot, Thermal Limit
+**Plain:** The part of a robot that watches over its battery, keeping it safe and estimating how much charge is left.
+**Simple:** Like a phone's battery percentage plus the circuit that stops it overheating or draining too far.
+
+### bird's-eye view (BEV)
+**Meaning:** A top-down 2D representation of the area around a vehicle or robot, into which camera, LiDAR and radar features are projected, making fusion, detection and planning easier in a single common frame.
+**Usage:** "The BEV network lifts all six camera views into one grid around the car."
+**Related:** Sensor Fusion, Occupancy Grid, Costmap, radar
+**Plain:** A view of the surroundings drawn as if seen from directly above, combining all the robot's sensors into one map.
+**Simple:** Like a parking camera showing your car from above, with everything around it on one screen.
+
+### bumper sensor (contact sensor)
+**Meaning:** A switch or pressure strip that triggers when the robot physically touches something, used as a last-resort collision detector that stops or reverses motion.
+**Usage:** "If the bumper sensor trips, cut motor power and back off ten centimeters."
+**Related:** infrared proximity sensor, Emergency Stop (E-Stop), Safety-Rated Stop, mobile robot
+**Plain:** A touch sensor on the edge of a robot that tells it when it has bumped into something.
+**Simple:** Like a robot vacuum gently hitting a chair leg, then turning away.
+
+### end-of-arm tooling (EOAT, end effector tool)
+**Meaning:** The tools mounted on a robot arm's flange to do the actual work, such as grippers, vacuum cups, welding torches, screwdrivers or sensors, often swapped automatically with tool changers.
+**Usage:** "Design the EOAT so one vacuum cup handles both box sizes."
+**Related:** End Effector, gripper, TCP (Tool Center Point), Tool Frame
+**Plain:** Whatever tool is attached to the end of a robot arm, like a grabber, suction cup or welding torch.
+**Simple:** Like swapping heads on a power drill: same drill, different bit for each job.
+
+### event camera (dynamic vision sensor, DVS)
+**Meaning:** A vision sensor whose pixels independently and asynchronously report brightness changes as timestamped events instead of full frames, giving microsecond latency, very high dynamic range and no motion blur.
+**Usage:** "The event camera tracks the spinning rotor without blur, where the normal camera smears."
+**Related:** Global Shutter, Frame Rate, Visual Odometry, Rolling Shutter
+**Plain:** A special camera that only reports pixels that change, rather than full pictures, so it reacts almost instantly to motion.
+**Simple:** Like a guard who only shouts when something moves, instead of describing the whole room every second.
+
+### gimbal (camera gimbal)
+**Meaning:** A motorized mount that rotates a camera or sensor around one to three axes, using an IMU and control loop to cancel vehicle motion and keep the view steady or pointed at a target.
+**Usage:** "The three-axis gimbal keeps the inspection camera level while the drone banks."
+**Related:** drone, IMU (Inertial Measurement Unit), gimbal lock, flight controller
+**Plain:** A motorized holder that keeps a camera steady and pointed in one direction even when whatever carries it shakes or tilts.
+**Simple:** Like a chicken's head staying perfectly still while its body is moved around.
+
+### lane detection
+**Meaning:** Detecting lane markings and lane boundaries from camera images, using classic edge and curve fitting or neural networks, to support lane keeping and localization in driving systems.
+**Usage:** "Lane detection loses the line in snow, so we fall back on the HD map."
+**Related:** HD map, OpenCV, bird's-eye view (BEV), Localization
+**Plain:** Software that finds the painted lines on a road in a camera image so a car knows where its lane is.
+**Simple:** Like a driver watching the painted lines to stay centered in their lane.
+
+### soft robotics
+**Meaning:** The design of robots from compliant, deformable materials such as silicone or fabric, often driven by air pressure, cables or smart materials. They adapt to object shapes and are safer around people but are harder to model and control.
+**Usage:** "The soft robotics gripper picks tomatoes without bruising them."
+**Related:** Pneumatic Actuator, gripper, Artificial Muscle, Variable Stiffness Actuator (VSA)
+**Plain:** Building robots out of bendy, squishy materials instead of rigid metal, so they can handle delicate things and work safely around people.
+**Simple:** Like a robot hand made of balloons that gently wraps around a ripe peach.
+
+### stereo rectification
+**Meaning:** Warping a pair of stereo images with their calibration so corresponding epipolar lines become horizontal and aligned row by row, which reduces stereo matching to a one-dimensional search along each row to compute disparity.
+**Usage:** "Rectify the stereo pair first, otherwise block matching searches the wrong rows."
+**Related:** Stereo Camera, Disparity, epipolar geometry, Camera Calibration
+**Plain:** Adjusting the two images from a pair of cameras so that matching points line up on the same row, making depth easier to compute.
+**Simple:** Like straightening two photos of the same scene so the horizons line up before comparing them.
+
+### thermal camera (infrared thermography)
+**Meaning:** A camera that images long-wave infrared radiation to show surface temperatures, working in darkness and smoke. Robots use it for inspection, search and rescue and detecting people or overheating equipment.
+**Usage:** "The inspection robot's thermal camera flags the transformer running 20 degrees hot."
+**Related:** infrared proximity sensor, Sensor Fusion, Camera Calibration, Field of View (FOV)
+**Plain:** A camera that sees heat instead of light, showing which things are warm or cold, even in the dark.
+**Simple:** Like the colorful heat pictures that show a person glowing orange against a cold blue wall.

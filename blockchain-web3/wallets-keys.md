@@ -291,3 +291,164 @@
 **Related:** crypto wallet, CEX (centralized exchange), Hot Wallet
 **Plain:** With a custodial wallet, a company holds your secret keys for you. With a non-custodial one, only you hold them, and losing them means losing access.
 **Simple:** Leaving your valuables in a hotel safe run by staff versus keeping them in your own lockbox.
+
+### chain ID (EIP-155)
+**Meaning:** A number identifying a specific EVM network, such as 1 for Ethereum mainnet. EIP-155 includes it in transaction signatures so a transaction signed for one chain cannot be replayed on another.
+**Usage:** "The wallet rejected the request because the dApp sent chain ID 1 while the user was on the testnet."
+**Related:** Hybrid / Cross-Chain Replay, account nonce (transaction nonce), EIP-712 (typed structured data signing)
+**Plain:** A number that tells which blockchain network something is meant for. Signing it in stops a payment for one network being copied onto another.
+**Simple:** Like a country code on a cheque, so a cheque written for one country's bank can't be cashed in another.
+
+### checksum address (EIP-55)
+**Meaning:** An Ethereum address written with mixed upper and lower case letters derived from its hash, so wallets can detect most typing or copying errors. Address bytes are unchanged; only the casing encodes the check.
+**Usage:** "The import failed checksum validation, so someone mistyped a character in that address."
+**Related:** crypto wallet (wallet), checksum (artifact checksum), Phishing / Address Poisoning
+**Plain:** A way of writing a crypto address with specific capital letters so software can spot if a character was typed wrong.
+**Simple:** Like the last digit of a bank card number, which lets the shop's machine catch a mistyped number.
+
+### connect wallet (wallet connection)
+**Meaning:** The dApp flow where the site asks the user's wallet for permission to read their accounts and current chain, usually via the injected provider or WalletConnect. Connecting grants visibility only; every transaction still needs separate approval.
+**Usage:** "Gate the mint button behind connect wallet, and re-check the chain ID whenever the wallet switches networks."
+**Related:** EIP-1193 provider (window.ethereum), WalletConnect, Sign-In with Ethereum (SIWE, EIP-4361), browser extension wallet (injected wallet)
+**Plain:** The step where a crypto website asks your wallet app to share your address. It lets the site see your account but cannot move funds without asking again.
+**Simple:** Like showing your library card at the desk: they know who you are, but still need your signature to lend anything.
+
+### EIP-1193 provider (window.ethereum)
+**Meaning:** The standard JavaScript interface that wallets expose to web pages, with a request({method, params}) call and events like accountsChanged and chainChanged. Libraries such as ethers and viem wrap it.
+**Usage:** "Don't call the wallet directly; go through the EIP-1193 provider so any compliant wallet works."
+**Related:** connect wallet (wallet connection), EIP-6963 (multi-wallet discovery), JSON-RPC, browser extension wallet (injected wallet)
+**Plain:** A standard way for a crypto wallet in your browser to talk to websites, so any site can work with any compatible wallet.
+**Simple:** Like a standard power socket: any plug that follows the shape works, whichever company made the appliance.
+
+### EIP-191 (personal_sign)
+**Meaning:** A standard for signing arbitrary messages by prefixing them with "\x19Ethereum Signed Message:\n" and the length before hashing. The prefix ensures a signed message can never be a valid transaction.
+**Usage:** "Login uses personal_sign on a nonce string, so a stolen signature can't be replayed as a transaction."
+**Related:** EIP-712 (typed structured data signing), Digital signature, Sign-In with Ethereum (SIWE, EIP-4361)
+**Plain:** A standard way for a wallet to sign a plain text message. A fixed label is added first so the signature can't be misused as a payment.
+**Simple:** Like stamping "for identification only" on a photocopy of your passport so nobody can use it for anything else.
+
+### EIP-712 (typed structured data signing)
+**Meaning:** A standard for signing structured data with named, typed fields and a domain separator (contract, chain ID, version). Wallets can show users readable fields instead of an opaque hash, and signatures cannot be reused across apps.
+**Usage:** "Switch the order signatures to EIP-712 so users see the token, amount and expiry in the wallet popup."
+**Related:** EIP-191 (personal_sign), ERC-2612 (Permit), chain ID (EIP-155), Wallet Drain / Signature Drain (Permit Phishing)
+**Plain:** A standard that lets wallets show you exactly what you are signing, field by field, and ties the signature to one app and network.
+**Simple:** Like signing a filled-in form with labelled boxes instead of a blank page of gibberish.
+
+### meta-transaction (gasless transaction)
+**Meaning:** A pattern where the user signs an intent off-chain and a relayer submits it on-chain and pays the gas, so users need no native token. Implemented via forwarders like ERC-2771, permit signatures or account abstraction paymasters.
+**Usage:** "Onboarding uses meta-transactions so new users can mint without first buying ETH for gas."
+**Related:** ERC-2771 (trusted forwarder), relayer, Paymaster (ERC-4337), ERC-2612 (Permit)
+**Plain:** A way to use a blockchain app without paying the network fee yourself. You sign what you want, and a service sends it and pays the fee.
+**Simple:** You sign a parcel form and the shop pays the postage for you.
+
+### JSON keystore (encrypted key file)
+**Meaning:** A JSON file holding a private key encrypted with a password through a key derivation function such as scrypt and AES. Tools like geth, Foundry and ethers can import and decrypt it.
+**Usage:** "Store the deployer as a JSON keystore and enter the password at deploy time, never as plaintext in .env."
+**Related:** Private Key, Seed Phrase, KDF (key derivation function), deployer key management (private key management)
+**Plain:** A file that stores a crypto private key locked with a password, so the file alone is useless to a thief.
+**Simple:** Like a safe you can carry around: having the box isn't enough without the combination.
+
+### deployer key management (private key management)
+**Meaning:** Practices for protecting keys that deploy and own smart contracts: hardware wallets, encrypted keystores, separate hot deployer and cold admin keys, and transferring ownership to a multisig after deployment.
+**Usage:** "After deploy, the script transfers ownership to the Safe so a leaked deployer key can't touch the protocol."
+**Related:** JSON keystore (encrypted key file), Multisig (Multi-signature), Hardware Wallet, Safe (Gnosis Safe)
+**Plain:** How teams keep the secret keys that control their blockchain programs safe, often by locking them in hardware and handing control to a group.
+**Simple:** Like a builder handing the master keys to the building's owners' committee instead of keeping them on a hook in the van.
+
+### relayer
+**Meaning:** An off-chain service that takes users' signed messages and submits them as on-chain transactions, paying gas and handling nonces and retries. Used for meta-transactions, bridges and account abstraction bundlers.
+**Usage:** "The relayer's hot wallet ran dry overnight, so every gasless claim was stuck in the queue."
+**Related:** meta-transaction (gasless transaction), ERC-2771 (trusted forwarder), Bundler (ERC-4337)
+**Plain:** A service that sends signed requests to the blockchain on someone else's behalf and pays the fees to do it.
+**Simple:** Like a messenger who carries your signed note to the office and pays the entry fee at the door.
+
+### Safe (Gnosis Safe)
+**Meaning:** The most widely used smart contract wallet for multisig, requiring M of N owner signatures to execute a transaction. Teams and DAOs use it to hold treasuries and admin rights, with modules and guards for extra rules.
+**Usage:** "Admin rights sit in a 3-of-5 Safe, so one compromised laptop can't upgrade the contract."
+**Related:** Multisig (Multi-signature), Smart Contract Wallet, DAO treasury, deployer key management (private key management)
+**Plain:** A popular crypto wallet that needs several people to approve a payment before it goes through.
+**Simple:** Like a bank account that needs three of five directors to sign every cheque.
+
+### self-custody
+**Meaning:** Holding your own private keys so only you control your crypto assets, instead of trusting an exchange or custodian. It removes counterparty risk but makes key backup and security your responsibility.
+**Usage:** "Move long-term holdings to self-custody on a hardware wallet; the exchange account is only for trading."
+**Related:** custodial vs non-custodial wallet, Seed Phrase, Hardware Wallet
+**Plain:** Keeping control of your crypto yourself instead of leaving it with a company. Nobody can freeze it, but nobody can recover it if you lose the key.
+**Simple:** Keeping cash in your own safe at home rather than in a bank: full control, but lose the key and it's gone.
+
+### Sign-In with Ethereum (SIWE, EIP-4361)
+**Meaning:** A standard login flow where the user signs a formatted message containing the domain, address, nonce and expiry with their wallet, and the server verifies the signature to create a session. It replaces passwords with wallet ownership.
+**Usage:** "We verify the SIWE message server-side and check the nonce and domain before issuing the session cookie."
+**Related:** EIP-191 (personal_sign), connect wallet (wallet connection), cookie-based authentication (session authentication), nonce
+**Plain:** A way to log into a website by signing a message with your crypto wallet, instead of using a password.
+**Simple:** Like getting into a members' club by signing a guestbook entry that only your pen can produce.
+
+### stuck transaction (speed up, cancel)
+**Meaning:** A pending transaction that won't confirm, usually because its fee is too low, and that blocks later transactions with higher nonces. It is fixed by resending with the same nonce and a higher fee: same payload to speed up, a zero-value self-transfer to cancel.
+**Usage:** "Your approve is stuck at nonce 41; send a cancel with the same nonce and higher priority fee."
+**Related:** account nonce (transaction nonce), Base Fee (EIP-1559), Mempool (Memory Pool)
+**Plain:** A blockchain payment that sits waiting because the fee offered was too low. You fix it by sending a replacement with a bigger fee.
+**Simple:** Like a letter with too little postage stuck at the sorting office; you send a new one with proper stamps to take its place.
+
+### WalletConnect
+**Meaning:** An open protocol that connects dApps to wallets on other devices through an encrypted relay, usually started by scanning a QR code or a deep link. The wallet keeps the keys and approves each request.
+**Usage:** "Desktop users without an extension can scan the WalletConnect QR with their phone wallet."
+**Related:** connect wallet (wallet connection), EIP-1193 provider (window.ethereum), Hot Wallet
+**Plain:** A standard that lets a crypto website on your computer talk to the wallet app on your phone, usually by scanning a QR code.
+**Simple:** Like pairing headphones: scan once, and your phone and the website can talk securely.
+
+### CoinJoin
+**Meaning:** A Bitcoin privacy technique where many users combine their inputs into one transaction with equal-value outputs, making it hard to link which input paid which output. No party takes custody of the coins.
+**Usage:** "The chain analysis flagged those UTXOs because they came out of a CoinJoin round."
+**Related:** UTXO (unspent transaction output), stealth address
+**Plain:** A way for several Bitcoin users to bundle their payments into one, so outsiders can't easily tell whose money went where.
+**Simple:** Ten people put identical banknotes into one hat and each takes one out; nobody can trace which note was whose.
+
+### EIP-6963 (multi-wallet discovery)
+**Meaning:** A standard where each browser wallet announces itself through window events with its name, icon and EIP-1193 provider, so dApps can list every installed wallet instead of fighting over the single window.ethereum slot.
+**Usage:** "With EIP-6963 the modal shows both installed wallets rather than whichever extension loaded last."
+**Related:** EIP-1193 provider (window.ethereum), browser extension wallet (injected wallet), connect wallet (wallet connection)
+**Plain:** A standard that lets a website see every crypto wallet installed in your browser, so you can pick one instead of the browser choosing for you.
+**Simple:** Like a hotel lobby where every taxi waits in line with its sign up, instead of the first one grabbing every guest.
+
+### embedded wallet (wallet-as-a-service)
+**Meaning:** A crypto wallet built into an app and created at sign-up with an email or social login, with keys split by MPC or held in secure enclaves. Users skip seed phrases and extensions, trading some control for convenience.
+**Usage:** "New players get an embedded wallet on email login and can export the key later if they want self-custody."
+**Related:** MPC Wallet (Multi-Party Computation), self-custody, Account Abstraction, custodial vs non-custodial wallet
+**Plain:** A crypto wallet that an app creates for you automatically when you sign up with your email, so you never deal with secret recovery words.
+**Simple:** Like a store card that comes with your account: no separate wallet to set up before you can pay.
+
+### PSBT (Partially Signed Bitcoin Transaction, BIP 174)
+**Meaning:** A standard format for a Bitcoin transaction that is not yet fully signed, carrying the inputs, scripts and signatures collected so far. It lets wallets, hardware signers and multisig participants pass a transaction around for signing.
+**Usage:** "Export the PSBT, sign it on the hardware wallet, then import it back to broadcast."
+**Related:** Multisig (Multi-signature), Hardware Wallet, UTXO (unspent transaction output)
+**Plain:** A file format for a Bitcoin payment that still needs one or more signatures, so it can be passed between devices or people to sign.
+**Simple:** Like a contract passed around the office for each person to sign before it's sent off.
+
+### approval revocation (revoke approvals)
+**Meaning:** Setting an old token allowance back to zero so a contract can no longer spend your tokens. It limits damage if an approved contract is later exploited or turns out to be malicious.
+**Usage:** "After the router exploit, tell users to revoke approvals for the old contract right away."
+**Related:** Allowance (Approval), Approval Phishing, ERC-2612 (Permit), Wallet Drain / Signature Drain (Permit Phishing)
+**Plain:** Cancelling the permission you once gave an app to spend your crypto tokens, so it can't take them later.
+**Simple:** Like cancelling a standing order at your bank for a gym you no longer use.
+
+### signature components (v, r, s)
+**Meaning:** The three values making up an Ethereum ECDSA signature: r and s from the elliptic curve math, and v, a recovery id that lets ecrecover derive the signer's public key. Contracts check s is in the lower half to prevent malleability.
+**Usage:** "Split the signature into v, r, s before calling ecrecover, and reject high-s values."
+**Related:** ECDSA (Elliptic Curve Digital Signature Algorithm), Selector / Signature Malleability (ECDSA), Digital signature
+**Plain:** The three numbers that make up a digital signature on Ethereum. Together they prove who signed and let anyone work out the signer's address.
+**Simple:** Like a signature, a date and a witness stamp on a document: together they prove who signed.
+
+### stealth address
+**Meaning:** A one-time receiving address derived from a recipient's published public key and a random value chosen by the sender, so payments cannot be linked to the recipient's known identity. Only the recipient can detect and spend them.
+**Usage:** "Donations go to stealth addresses, so observers can't total up what the main address received."
+**Related:** CoinJoin, zero-knowledge proof (ZKP, ZK proof), Private Key
+**Plain:** A fresh, single-use address created for each payment to you, so others can't see all your payments in one place.
+**Simple:** Like giving each sender a different PO box number that only you can open, all secretly yours.
+
+### vanity address
+**Meaning:** A crypto address with a chosen prefix or pattern, found by generating huge numbers of keys until one matches. Weak generators have been exploited to recover private keys, and look-alike addresses are used in address poisoning.
+**Usage:** "Don't trust that vanity address; the generator it used had a weak random seed."
+**Related:** Phishing / Address Poisoning, Private Key, CREATE / CREATE2
+**Plain:** A crypto address picked to contain a recognizable word or pattern, found by trying random keys until one fits.
+**Simple:** Like buying a personalised car number plate, except you get it by rolling dice millions of times.

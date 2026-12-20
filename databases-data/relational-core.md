@@ -521,3 +521,269 @@ Terminology of the relational model: structure, keys, constraints, normalization
 **Related:** aggregate function (COUNT, SUM, AVG), GROUP BY, CTE (common table expression, WITH clause)
 **Plain:** A database calculation that looks at neighboring or related records for each record, like a running total, while still keeping every record in the result.
 **Simple:** A bank statement showing each payment plus your balance after it, line by line.
+
+### Active Record pattern
+**Meaning:** An object-relational mapping pattern where each object wraps one database row and carries its own persistence methods such as save, update and delete. It is simple and fast to build with but couples domain logic to the table structure.
+**Usage:** "Active Record is fine for this CRUD admin, but the billing domain needs a cleaner separation."
+**Related:** ORM (object-relational mapper), Data Mapper pattern, repository pattern
+**Plain:** A way of writing code where each record in a database table becomes an object that knows how to save and load itself.
+**Simple:** Like a library card that can file itself back in the drawer when you tell it to.
+
+### audit columns (created_at, updated_at)
+**Meaning:** Standard bookkeeping columns on a table recording when a row was created and last modified, and sometimes by whom. They are usually filled by defaults, triggers or the ORM and help debugging, syncing and incremental exports.
+**Usage:** "Every new table gets audit columns, the incremental export filters on updated_at."
+**Related:** audit log, Trigger, soft delete
+**Plain:** Extra fields on each record that note when it was made and last changed, and sometimes who did it.
+**Simple:** Like the "date received" and "last edited" stamps on a paper file in an office.
+
+### CASE expression (SQL)
+**Meaning:** SQL's conditional expression that returns a value based on the first matching WHEN condition, falling back to ELSE. It is used for bucketing, conditional aggregation and computed labels inside queries.
+**Usage:** "Use a CASE expression inside SUM to count paid and unpaid orders in one pass."
+**Related:** SQL (Structured Query Language), COALESCE and NULLIF, PIVOT (crosstab)
+**Plain:** A way to say "if this, then show that" inside a database question, so results can be labeled or sorted into groups.
+**Simple:** Like grading tests: if score is over 90 write A, if over 80 write B, otherwise write C.
+
+### character set (encoding, utf8mb4)
+**Meaning:** The byte encoding a database uses to store text, such as UTF-8. In MySQL, the legacy utf8 charset covers only three bytes per character, so full Unicode including emoji needs utf8mb4.
+**Usage:** "The emoji got saved as question marks because that column is still utf8, not utf8mb4."
+**Related:** UTF-8, collation, Unicode
+**Plain:** The rule a database uses to turn letters and symbols into stored bytes. The wrong one can garble accents or emoji.
+**Simple:** Like a typewriter missing some keys: anything not on it comes out as a blank or a wrong symbol.
+
+### COALESCE and NULLIF
+**Meaning:** SQL functions for handling NULL: COALESCE returns its first non-NULL argument, often to supply defaults, while NULLIF returns NULL when two values are equal, commonly used to avoid division by zero.
+**Usage:** "Wrap the discount in COALESCE(discount, 0) so the total isn't NULL for customers without one."
+**Related:** NULL (SQL NULL, three-valued logic), CASE expression (SQL), SQL (Structured Query Language)
+**Plain:** Two small database tools for missing values: one picks the first value that isn't empty, the other turns a chosen value into "empty".
+**Simple:** Like saying "use my mobile number, or if none, my home number, or else the office."
+
+### collation
+**Meaning:** The rules a database uses to compare and sort text, covering alphabet order, case sensitivity and accent sensitivity. Mismatched collations can break joins, change uniqueness and stop indexes from being used.
+**Usage:** "The unique check passed both 'Anna' and 'anna' because the column uses a case-sensitive collation."
+**Related:** character set (encoding, utf8mb4), case sensitivity, index
+**Plain:** The rules that decide how text is sorted and whether things like capital letters or accents count as different.
+**Simple:** Like deciding if "Émile" goes under E with "Emma" or at the very end of the class list.
+
+### connection string (DSN)
+**Meaning:** A single string or URL holding everything needed to reach a database, such as driver, host, port, database name, user, password and options. DSN stands for data source name; it usually comes from configuration or secrets.
+**Usage:** "Read the connection string from the secret store, don't hardcode the password in the DSN."
+**Related:** database driver (JDBC, ODBC), environment variable, secrets management
+**Plain:** A line of text that tells a program where the database is and how to log in, like an address with a key attached.
+**Simple:** Like a full postal address plus door code written on one note so a courier can get in.
+
+### database cursor
+**Meaning:** A handle that iterates over a query's result set row by row or in batches, so a client or stored procedure can process large results without loading them all into memory. Server-side cursors keep state open on the database.
+**Usage:** "Use a server-side cursor to stream the export, loading ten million rows into memory will crash the job."
+**Related:** result set, Cursor pagination, stored procedure (proc, sproc)
+**Plain:** A pointer that walks through the answers to a database question a few at a time, instead of grabbing them all at once.
+**Simple:** Like reading a long list with your finger, one line at a time, instead of memorising the whole page.
+
+### Data Mapper pattern
+**Meaning:** An object-relational mapping pattern where a separate mapper layer moves data between domain objects and the database, so the objects know nothing about persistence. It suits rich domain models at the cost of more structure.
+**Usage:** "With a Data Mapper the Order class stays plain, the mapper handles the SQL."
+**Related:** Active Record pattern, ORM (object-relational mapper), repository pattern, unit of work
+**Plain:** A design where a separate helper is in charge of saving and loading data, so the objects in the program stay focused on their own rules.
+**Simple:** Like a librarian who files your books for you, so you never need to know the shelving system.
+
+### database driver (JDBC, ODBC)
+**Meaning:** A client library that implements a database's wire protocol behind a standard programming interface, such as JDBC for Java, ODBC for many languages, or language-native drivers. Applications and ORMs talk to the database through it.
+**Usage:** "Upgrade the Postgres driver, the old one doesn't support SCRAM authentication."
+**Related:** connection string (DSN), ORM (object-relational mapper), connection pool
+**Plain:** A small piece of software that lets a program talk to a specific database, translating its requests into the database's own language.
+**Simple:** Like a plug adapter that lets your laptop charger fit a foreign wall socket.
+
+### database role
+**Meaning:** A named set of privileges inside a database that can be granted to users or other roles, so permissions are managed per job function. In PostgreSQL, users themselves are roles that can log in.
+**Usage:** "Create a read-only database role for the analysts instead of granting each person table access."
+**Related:** GRANT and REVOKE (SQL privileges), RBAC (Role-Based Access Control), Least privilege
+**Plain:** A named bundle of permissions in a database, such as "read only", that can be given to people instead of setting rights one by one.
+**Simple:** Like a staff badge type: every "visitor" badge opens the same doors, whoever wears it.
+
+### DBA (database administrator)
+**Meaning:** The role responsible for operating databases: installation, backups and recovery, performance tuning, security, capacity and upgrades. Many teams now spread this work across platform engineers and managed services.
+**Usage:** "Ask the DBA to review the migration before we add an index to a billion-row table."
+**Related:** backup, database role, query plan
+**Plain:** The person who looks after a company's databases, keeping them running, fast, backed up and safe.
+**Simple:** Like the head librarian who keeps the archive organised, protected and quick to search.
+
+### EAV (entity-attribute-value)
+**Meaning:** A schema design that stores data as rows of entity, attribute name and value instead of fixed columns. It allows arbitrary attributes but makes queries, typing, constraints and performance hard; JSON columns are a common alternative.
+**Usage:** "The product specs table is EAV, so filtering by two attributes needs a self-join per attribute."
+**Related:** JSON / JSONB column, schemaless (schema-on-read), normalization
+**Plain:** A way of storing data as long lists of "thing, property, value" lines instead of neat columns. It is flexible but slow and messy to search.
+**Simple:** Like writing every fact about each car on separate sticky notes instead of filling in one form per car.
+
+### ENUM type
+**Meaning:** A column type restricted to a fixed, ordered list of allowed string values, such as 'pending', 'paid', 'shipped'. It stores compactly and rejects invalid values, but adding or renaming values needs a schema change.
+**Usage:** "Make status an ENUM type so a typo like 'shiped' can't get into the table."
+**Related:** check constraint, lookup table, SQL data types (VARCHAR, TEXT, INTEGER, DECIMAL)
+**Plain:** A field that may only hold one of a few preset words, so no other value can be stored by mistake.
+**Simple:** Like a drop-down menu with only Small, Medium and Large: you can't type "Huge".
+
+### foreign data wrapper (FDW, linked server)
+**Meaning:** A database feature that exposes external data, such as another database, files or an API, as tables you can query with normal SQL. PostgreSQL uses foreign data wrappers; SQL Server calls the idea linked servers.
+**Usage:** "Pull the legacy MySQL data in through a foreign data wrapper and join it directly in Postgres."
+**Related:** federated query, PostgreSQL (Postgres), ETL (extract, transform, load)
+**Plain:** A way to make data stored elsewhere look like a normal table in your own database, so you can search it without copying it.
+**Simple:** Like a library letting you borrow a book from another town as if it were on its own shelf.
+
+### fourth and fifth normal form (4NF, 5NF)
+**Meaning:** Higher normalization levels beyond BCNF: 4NF removes independent multivalued dependencies stored in one table, and 5NF removes redundancy that only disappears when a table is split into three or more joinable parts.
+**Usage:** "Splitting skills and languages into separate tables puts the employee schema in 4NF."
+**Related:** Boyce-Codd normal form (BCNF), third normal form (3NF), normalization
+**Plain:** Stricter rules for splitting tables so that unrelated lists about the same thing aren't mixed together and repeated.
+**Simple:** Keeping a person's hobbies and spoken languages on two separate lists, not one grid pairing every hobby with every language.
+
+### generated column (computed column)
+**Meaning:** A column whose value is computed from an expression over other columns in the same row, either stored on write or calculated on read. It can be indexed, making derived values cheap to filter on.
+**Usage:** "Add a generated column for lower(email) and index it instead of computing it in every query."
+**Related:** expression index (functional index), check constraint, SQL data types (VARCHAR, TEXT, INTEGER, DECIMAL)
+**Plain:** A field the database fills in automatically by calculating it from other fields in the same record.
+**Simple:** Like a spreadsheet total cell that updates itself whenever you change the price or quantity.
+
+### GRANT and REVOKE (SQL privileges)
+**Meaning:** SQL commands that give or remove privileges, such as SELECT, INSERT or EXECUTE, on database objects for users and roles. Together with roles, they implement least-privilege access inside the database.
+**Usage:** "GRANT SELECT on the reporting schema to the analyst role, and REVOKE the old direct grants."
+**Related:** database role, Least privilege, Row-level security (RLS)
+**Plain:** Commands that give someone permission to do something in a database, or take it away again.
+**Simple:** Like handing someone a key to the storeroom and later asking for it back.
+
+### hierarchical data in SQL (adjacency list, nested set, closure table)
+**Meaning:** Patterns for storing trees in relational tables: an adjacency list keeps a parent ID per row, a nested set stores left/right bounds, and a closure table stores every ancestor-descendant pair. Each trades read speed against write cost.
+**Usage:** "The category tree is an adjacency list, so we read the subtree with a recursive CTE."
+**Related:** recursive CTE, materialized path, tree
+**Plain:** Ways to store family-tree-like data, such as folders in folders, inside ordinary tables.
+**Simple:** Like a staff list where each person names their boss, so you can trace anyone up to the CEO.
+
+### INTERSECT and EXCEPT (SQL set operations)
+**Meaning:** SQL set operators that combine two query results: INTERSECT returns rows present in both, and EXCEPT (MINUS in Oracle) returns rows in the first but not the second, removing duplicates unless ALL is used.
+**Usage:** "Use EXCEPT to find customers in the import who aren't in the CRM table yet."
+**Related:** UNION and UNION ALL, anti-join, SQL (Structured Query Language)
+**Plain:** Ways to compare two lists of results: keep only items on both lists, or keep items on the first list that are missing from the second.
+**Simple:** Two guest lists: who's invited to both parties, and who's invited to the first but not the second.
+
+### JSON / JSONB column
+**Meaning:** A relational column type that stores semi-structured JSON documents, with JSONB in PostgreSQL storing a parsed binary form that supports indexing and fast operators. It mixes flexible attributes with normal relational columns.
+**Usage:** "Keep the core fields as columns and the vendor-specific options in a JSONB column."
+**Related:** GIN index (generalized inverted index), document store, EAV (entity-attribute-value)
+**Plain:** A field in a normal database table that can hold a whole bundle of labeled details in a flexible format, instead of one fixed value.
+**Simple:** Like a form with neat boxes plus one "notes" pocket where you can tuck any extra details.
+
+### LATERAL join (CROSS APPLY)
+**Meaning:** A join where the right-hand subquery can reference columns of rows from the left side, running once per left row. It enables per-row top-N and computed lookups; SQL Server calls it CROSS APPLY.
+**Usage:** "Use a LATERAL join to fetch the three latest orders for each customer in one query."
+**Related:** correlated subquery, subquery (nested query), window function (OVER, PARTITION BY)
+**Plain:** A way to join data where, for each row on one side, a small custom search runs using that row's values.
+**Simple:** Like going through your contacts and, for each person, looking up their three most recent messages.
+
+### MERGE statement (SQL MERGE)
+**Meaning:** A SQL statement that compares a source with a target table and, per matched or unmatched row, performs an INSERT, UPDATE or DELETE in one operation. It is standard SQL and widely used for syncing and upserts.
+**Usage:** "Load the staging table, then one MERGE statement applies inserts, updates and deletes to the dimension."
+**Related:** upsert, ETL (extract, transform, load), slowly changing dimension
+**Plain:** One database command that compares new data with existing data and adds, changes or removes records as needed, all at once.
+**Simple:** Like updating a class list from a new roster: add new pupils, fix changed names, remove those who left.
+
+### Oracle Database (PL/SQL)
+**Meaning:** A long-established commercial relational database known for enterprise features such as RAC clustering, partitioning and Data Guard. PL/SQL is its procedural extension of SQL for stored procedures, functions, packages and triggers.
+**Usage:** "The billing rules live in PL/SQL packages inside the Oracle Database, not in the app."
+**Related:** stored procedure (proc, sproc), SQL dialect, PostgreSQL (Postgres)
+**Plain:** A widely used business database product. Its own programming language, PL/SQL, lets developers write logic that runs inside the database.
+**Simple:** Like a big warehouse system that also lets staff program rules directly into its shelves.
+
+### PIVOT (crosstab)
+**Meaning:** Turning distinct row values into columns, for example one row per product with a column per month, via a PIVOT operator, crosstab function or conditional aggregation. UNPIVOT does the reverse.
+**Usage:** "Pivot the monthly sales so finance gets one column per month instead of twelve rows per product."
+**Related:** CASE expression (SQL), GROUP BY, aggregate function
+**Plain:** Rearranging results so values that were listed down the page become column headings across the top.
+**Simple:** Like turning a list of daily temperatures into a calendar grid with one column per weekday.
+
+### PL/pgSQL
+**Meaning:** PostgreSQL's built-in procedural language for writing functions, procedures and triggers with variables, loops, conditionals and exception handling around SQL statements.
+**Usage:** "Write the trigger in PL/pgSQL so it updates the counter table on every insert."
+**Related:** stored procedure (proc, sproc), Trigger, PostgreSQL (Postgres)
+**Plain:** A programming language built into the PostgreSQL database for writing small programs that run inside the database itself.
+**Simple:** Like a recipe card kept in the kitchen, so the cook can follow steps without calling the owner.
+
+### polymorphic association
+**Meaning:** A design where one table's foreign key can point to rows in several different parent tables, usually using a type column plus an ID column. It is convenient in ORMs but the database cannot enforce the reference.
+**Usage:** "Comments use a polymorphic association, so commentable_type says whether the ID is a post or a photo."
+**Related:** foreign key, ORM (object-relational mapper), referential integrity
+**Plain:** One record can be linked to different kinds of things, with a note saying which kind. The database can't check the link is valid.
+**Simple:** Like a sticky note saying "see item 12 (type: photo)": you need the type to know which drawer to open.
+
+### psql (database command-line client)
+**Meaning:** PostgreSQL's interactive terminal client for running SQL, inspecting schema with backslash commands like \d, and scripting. Other databases have equivalents such as mysql, sqlcmd and sqlite3.
+**Usage:** "Open psql against the replica and run \d orders to see the indexes."
+**Related:** PostgreSQL (Postgres), CLI (command-line interface), SQL (Structured Query Language)
+**Plain:** A text-based tool where you type questions to the PostgreSQL database and see the answers right away.
+**Simple:** Like texting the database directly instead of using an app with buttons.
+
+### query builder
+**Meaning:** A library that composes SQL programmatically through chained method calls, handling parameter binding and dialect differences without full ORM object mapping. Knex, jOOQ and Kysely are examples.
+**Usage:** "We use a query builder for the dynamic filters, string concatenation was asking for SQL injection."
+**Related:** ORM (object-relational mapper), prepared statement, SQL dialect
+**Plain:** A coding tool that builds database questions piece by piece from code, so they are correct and safe instead of hand-written text.
+**Simple:** Like building a sandwich order by ticking boxes instead of writing a free-form note to the cook.
+
+### recursive CTE (WITH RECURSIVE)
+**Meaning:** A common table expression that references itself, combining an anchor query with a recursive step until no new rows appear. It traverses hierarchies and graphs such as org charts, category trees and bill-of-materials.
+**Usage:** "A recursive CTE walks the reporting chain from any employee up to the CEO."
+**Related:** CTE (common table expression), hierarchical data in SQL (adjacency list, nested set, closure table), recursion (recursive function)
+**Plain:** A database question that repeats itself step by step, each time going one level deeper, to explore tree-like data.
+**Simple:** Like asking "who is your boss?" again and again until you reach the person with no boss.
+
+### relational algebra
+**Meaning:** The formal set of operators on relations, such as selection, projection, join, union, difference and rename, that underpins SQL semantics and query optimization. Optimizers rewrite queries using its equivalence rules.
+**Usage:** "In relational algebra terms, push the selection below the join so fewer rows get joined."
+**Related:** SQL (Structured Query Language), query planner (optimizer), join
+**Plain:** The math behind database tables: a small set of operations like filtering, picking columns and combining tables that all queries are built from.
+**Simple:** Like the four basic arithmetic operations from which every sum on a receipt is built.
+
+### result set
+**Meaning:** The rows and columns a query returns, often consumed by the client through a cursor or iterator. Its size and shape determine memory use and network transfer on the client side.
+**Usage:** "The result set is two million rows, so stream it instead of loading it into a list."
+**Related:** database cursor, Cursor pagination, SQL (Structured Query Language)
+**Plain:** The table of answers the database sends back after you ask it a question.
+**Simple:** Like the list of matching flights a booking site shows after you search.
+
+### SQL dialect
+**Meaning:** A vendor-specific variant of SQL, such as T-SQL, PL/SQL, PostgreSQL or MySQL syntax, that extends or deviates from the standard in functions, types, paging and procedural features. Dialects make queries less portable between databases.
+**Usage:** "LIMIT works in our dialect but SQL Server wants TOP or OFFSET FETCH."
+**Related:** SQL (Structured Query Language), query builder, ORM (object-relational mapper)
+**Plain:** Each database product speaks its own slightly different version of the common database language, so the same command may need tweaks.
+**Simple:** Like British and American English: mostly the same, but "lift" and "elevator" trip people up.
+
+### SQL Server (T-SQL)
+**Meaning:** Microsoft's relational database system, available on Windows, Linux and as managed cloud services. T-SQL (Transact-SQL) is its SQL dialect with procedural extensions for variables, control flow, error handling and stored procedures.
+**Usage:** "The report query uses T-SQL's CROSS APPLY, so it won't run unchanged on Postgres."
+**Related:** SQL dialect, stored procedure (proc, sproc), parameter sniffing
+**Plain:** A popular business database from Microsoft. T-SQL is its version of the database language, with extra commands for writing logic.
+**Simple:** Like a brand of filing system that comes with its own instruction language for clerks.
+
+### temporal table (system-versioned table)
+**Meaning:** A table where the database automatically keeps every previous version of each row with validity timestamps in a history table. Queries can then read data as of any past time with clauses like FOR SYSTEM_TIME AS OF.
+**Usage:** "Make prices a temporal table so we can show exactly what the price was on the invoice date."
+**Related:** audit log, slowly changing dimension, audit columns (created_at, updated_at)
+**Plain:** A table that remembers every earlier version of each record, so you can look up what the data said at any moment in the past.
+**Simple:** Like a document with full version history, letting you open it exactly as it was last Tuesday.
+
+### temporary table
+**Meaning:** A table that exists only for the current session or transaction and is dropped automatically afterwards, often stored apart from regular tables. It holds intermediate results during complex processing.
+**Usage:** "Load the IDs into a temporary table and join on it instead of a 50,000-item IN list."
+**Related:** CTE (common table expression), session, transaction
+**Plain:** A short-lived table the database creates for one task or visit and throws away when you're done.
+**Simple:** Like scrap paper for working out a sum, tossed in the bin once you have the answer.
+
+### timestamp with time zone (timestamptz)
+**Meaning:** A SQL type for points in time that are time-zone aware. In PostgreSQL, timestamptz stores the instant normalized to UTC and converts to the session's time zone on output, avoiding ambiguity of plain timestamps.
+**Usage:** "Use timestamptz for created_at, plain timestamp lost an hour for every daylight saving change."
+**Related:** UTC (Coordinated Universal Time), Time Zone Handling (Mobile), SQL data types (VARCHAR, TEXT, INTEGER, DECIMAL)
+**Plain:** A way to store dates and times as an exact moment that takes the time zone into account, so 9 a.m. in Tokyo isn't confused with 9 a.m. in Paris.
+**Simple:** Like a flight ticket showing departure in local time but tracking the exact moment worldwide.
+
+### UUID primary key (UUIDv7)
+**Meaning:** Using a 128-bit universally unique identifier as a table's primary key so IDs can be generated anywhere without coordination. Random UUIDv4 scatters index inserts; time-ordered UUIDv7 keeps them mostly sequential and index-friendly.
+**Usage:** "Switch new tables to UUIDv7 keys, the random v4 inserts were fragmenting the primary key index."
+**Related:** surrogate key, auto-increment column (identity column, sequence, SERIAL), B-tree index
+**Plain:** Giving each record a very long, practically unique code as its ID, which any computer can create without checking with others.
+**Simple:** Like stamping parcels with a code made from the time and random letters, so no two depots ever clash.

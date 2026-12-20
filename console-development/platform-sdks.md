@@ -356,3 +356,10 @@
 **Related:** platform SDK (software development kit), achievements (platform achievements), cloud saves (save sync, online save storage), Steamworks (Steamworks SDK)
 **Plain:** Microsoft's toolkit for making games that run on Xbox consoles and Windows PCs using mostly the same code.
 **Simple:** Like one recipe written so it works in two different kitchens, the console's and the PC's, with only small adjustments.
+
+### DirectStorage (low-overhead storage API)
+**Meaning:** A Windows and Xbox API for issuing large batches of small asset reads to fast NVMe storage with little CPU overhead, optionally decompressing data on the GPU or in hardware, so games can stream assets at SSD speeds.
+**Usage:** "With DirectStorage we queue thousands of tile reads per frame and decompress them on the GPU."
+**Related:** asset streaming, hardware decompression unit (decompression block), NVMe, I/O queue
+**Plain:** A system that lets games load lots of small pieces of data from a fast drive very quickly, without tying up the main processor.
+**Simple:** Like a conveyor belt from the warehouse straight to the shelves, instead of staff carrying boxes one at a time.

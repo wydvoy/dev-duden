@@ -440,3 +440,52 @@
 **Related:** privileged calls, sandboxing, kernel, game OS
 **Plain:** The restricted way game code runs, kept apart from the console's core and system services. If the game breaks or breaks a rule, this boundary keeps the damage inside the game.
 **Simple:** A kid drives a bumper car inside the rink. However hard they crash, the barrier keeps them away from the control booth.
+
+### console backward compatibility (back-compat)
+**Meaning:** A newer console's ability to run games made for earlier hardware, through compatible hardware, emulation or recompilation, sometimes with boost modes. Titles may need patches or testing on the new hardware.
+**Usage:** "Back-compat runs the old version fine, but the boost mode exposes a physics bug tied to frame rate."
+**Related:** console generation (current-gen, last-gen, next-gen), emulation, CPU and GPU clock profiles (performance profiles, boost mode), cross-gen development (last-gen and current-gen)
+**Plain:** A newer console being able to play games made for the older one.
+**Simple:** Like a new DVD player that can still play your old CDs.
+
+### save data mounting (save container)
+**Meaning:** On many consoles, save data lives in a per-user container that a title must explicitly mount or open before reading and writing, then commit and unmount, giving the platform atomic writes, quotas and cloud sync.
+**Usage:** "Mount the save container, write the slot, commit, then unmount, or the data won't sync to the cloud."
+**Related:** save data requirements, atomic save (safe save write), cloud saves (save sync, online save storage), user profiles (system user slots)
+**Plain:** Consoles keep each player's saved games in a locked box that a game must open before saving and close afterwards so nothing gets lost.
+**Simple:** Like a bank safe-deposit box: you open it, add your papers, and lock it again before leaving.
+
+### system dialogs (platform error UI)
+**Meaning:** Standard dialogs provided by the console OS, such as network errors, storage warnings, purchase and sign-in prompts, that titles invoke instead of drawing their own, so messages are consistent and localized. Certification often mandates them.
+**Usage:** "Don't draw our own 'no network' popup, call the system dialog with the error code."
+**Related:** insufficient storage handling (storage space checks), certification, error code, virtual keyboard (on-screen keyboard)
+**Plain:** Standard pop-up messages provided by the console itself, like 'no internet connection', that games use instead of making their own.
+**Simple:** Like every shop in a mall using the same official 'closed' signs, so customers always recognise them.
+
+### system overlay (guide button, home menu)
+**Meaning:** Console system UI drawn on top of a running game when the player presses the platform button or a notification appears. Titles must keep running or pause correctly, and handle input focus loss and constrained rendering while it is shown.
+**Usage:** "Pause gameplay when the system overlay takes input focus, but keep the network heartbeat going."
+**Related:** suspend (title suspension), activities and game help (deep-linked activity cards), input focus, certification
+**Plain:** The console's own menu that pops up over the game when you press the home button, which the game must handle without breaking.
+**Simple:** Like a TV's settings menu appearing over a film while it keeps playing or pauses behind it.
+
+### rest mode (console sleep mode)
+**Meaning:** A console low-power standby state where the system keeps memory powered so suspended games resume instantly, and may download updates. Titles must survive suspend and resume, including expired network sessions and changed time.
+**Usage:** "After rest mode the session token is stale, so reconnect on resume instead of assuming we're still online."
+**Related:** suspend (title suspension), quick resume (instant resume, suspended-state restore), background download (background install), suspend/resume semantics
+**Plain:** A sleep setting where a console uses little power but keeps your game paused in memory, so you can pick up instantly later.
+**Simple:** Like closing a laptop lid and opening it hours later to find everything where you left it.
+
+### virtual keyboard (on-screen keyboard)
+**Meaning:** The console system's text entry screen that titles call to let players type names, search terms or chat with a controller, returning the entered text. It handles localization, input methods and accessibility.
+**Usage:** "Use the system virtual keyboard for the clan name so we get IME support and the text filter for free."
+**Related:** system dialogs (platform error UI), platform text filtering (profanity filter, string validation), localization, input method editor (IME)
+**Plain:** A keyboard drawn on screen that players use with their controller to type things like names or messages.
+**Simple:** Picking letters one by one on a TV screen to search for a film, like on a smart TV.
+
+### battery level API (handheld power state)
+**Meaning:** Platform functions on handheld consoles that report battery charge, charging state and power mode, so a title can warn players, save before shutdown or lower power use when battery is low.
+**Usage:** "Hook the battery level API and trigger an autosave when the handheld drops under five percent."
+**Related:** docked vs handheld mode (hybrid console modes), CPU and GPU clock profiles (performance profiles, boost mode), autosave requirements, battery status integration
+**Plain:** A way for games on handheld consoles to check how much battery is left and react, for example by saving before it runs out.
+**Simple:** Like a phone warning you at 5% so you can save your document before it switches off.

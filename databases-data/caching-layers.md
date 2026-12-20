@@ -227,3 +227,66 @@ In-memory caches between clients and the database: patterns for loading, invalid
 **Related:** bloom filter, cache penetration, negative caching
 **Plain:** A quick membership check (a bloom filter) sits in front of the cache. When it says an item definitely doesn't exist, the request is stopped before reaching the database.
 **Simple:** A doorman holds the guest list. Anyone not on it is turned away at the door, so the host inside is never bothered.
+
+### big key (large value)
+**Meaning:** A cache or key-value entry whose value is unusually large, such as a multi-megabyte string or a huge list or hash. Reading, writing or deleting it blocks single-threaded servers, spikes latency and unbalances shards.
+**Usage:** "That 40 MB hash is a big key; split it, or every HGETALL stalls the whole Redis node."
+**Related:** hot key, Redis (usage pattern), cache partitioning / sharding (consistent hashing cache cluster)
+**Plain:** A single stored item that is far too large, slowing down everything else in a fast storage system each time it is used.
+**Simple:** One huge parcel at the post counter makes everyone behind it wait.
+
+### distributed cache
+**Meaning:** A cache spread across multiple nodes and shared by all application instances, such as a Redis or Memcached cluster. It keeps cached data consistent across servers and scales beyond one machine's memory.
+**Usage:** "Move sessions from local memory to the distributed cache so any pod can serve any user."
+**Related:** cache (in-memory cache), Redis (usage pattern), consistent hashing
+**Plain:** A shared store of quick-access data that many servers use together, instead of each keeping its own copy.
+**Simple:** One shared fridge for the whole office instead of a mini fridge under every desk.
+
+### maxmemory policy (Redis eviction policy)
+**Meaning:** The Redis setting that decides what happens when memory reaches maxmemory: reject writes (noeviction) or evict keys by LRU, LFU, random choice or nearest TTL, across all keys or only those with an expiry.
+**Usage:** "Set maxmemory-policy to allkeys-lru; with noeviction the cache started failing writes."
+**Related:** eviction policy (eviction algorithm), Redis (usage pattern), TTL (time to live, expiration)
+**Plain:** A setting that tells Redis, a fast in-memory store, what to throw away once it runs out of room.
+**Simple:** When the fridge is full, you choose to toss the oldest leftovers or refuse to put anything new in.
+
+### probabilistic early expiration (XFetch)
+**Meaning:** A cache stampede defense where each reader may recompute an entry slightly before its TTL ends, with probability rising as expiry nears and scaled by recompute cost. One request refreshes it early instead of many at expiry.
+**Usage:** "Use probabilistic early expiration on the leaderboard key so it never expires under full load."
+**Related:** Cache stampede (thundering herd, cache), stampede protection (request coalescing, single-flight), TTL jitter
+**Plain:** A trick where a cache entry is randomly refreshed a little before it expires, so many users do not all rebuild it at once.
+**Simple:** Someone refills the coffee pot when it looks almost empty, so the whole office does not find it empty together.
+
+### query result cache
+**Meaning:** Caching the results of database queries, usually in the application layer or a shared cache keyed by query and parameters, to avoid repeating expensive reads. It needs an invalidation strategy when underlying rows change.
+**Usage:** "Put the dashboard aggregates in the query result cache for five minutes; nobody needs them live."
+**Related:** cache-aside (lazy loading), cache invalidation, Read replica
+**Plain:** Saving answers to database questions so the same question can be answered instantly next time.
+**Simple:** Writing the answer to a hard sum on a sticky note so you do not redo it every time someone asks.
+
+### Redis Cluster / Redis Sentinel
+**Meaning:** Two Redis high-availability modes: Sentinel monitors a primary and its replicas and promotes one on failure, while Cluster shards keys across primaries using 16384 hash slots and adds per-shard failover.
+**Usage:** "We outgrew one node, so move from Sentinel to Redis Cluster and fix the multi-key commands."
+**Related:** Redis (usage pattern), Failover, Sharding
+**Plain:** Ways to run Redis on several machines: one watches for a failed main server and switches to a backup, the other splits data across servers.
+**Simple:** A spare goalkeeper ready to step in, versus splitting the field so several keepers each guard a zone.
+
+### Redis persistence (RDB, AOF)
+**Meaning:** Redis durability options: RDB writes periodic point-in-time snapshots, while AOF (append-only file) logs every write and replays it on restart. They can be combined, trading durability against performance.
+**Usage:** "Enable AOF with fsync every second; with RDB alone a crash loses up to five minutes of writes."
+**Related:** Redis (usage pattern), Snapshots vs Backups, Write-ahead log (WAL)
+**Plain:** Settings that save Redis's in-memory data to disk, either as regular snapshots or as a running log of every change, so it survives a restart.
+**Simple:** Saving your game every ten minutes versus writing down every single move as you make it.
+
+### Valkey
+**Meaning:** An open-source, BSD-licensed in-memory key-value store forked from Redis in 2024 after Redis changed its license. It is protocol-compatible with Redis, so existing clients and commands work unchanged.
+**Usage:** "The managed cache now runs Valkey; our Redis client library connects without changes."
+**Related:** Redis (usage pattern), key-value store, distributed cache
+**Plain:** A free, community-run copy of the popular Redis database that works the same way, created after Redis changed its license terms.
+**Simple:** Like a community cookbook copied from a famous one when its rules changed: same recipes, still free to share.
+
+### write-around cache
+**Meaning:** A caching pattern where writes go directly to the database and bypass the cache, so the cache fills only on reads. It avoids caching data that is rarely read back, at the cost of a miss on the first read.
+**Usage:** "Logs are written once and rarely read, so write-around keeps them from flushing hot data out of the cache."
+**Related:** cache-aside (lazy loading), write-through cache, write-back cache
+**Plain:** New data is saved straight to the main storage and only copied into the fast cache when someone actually reads it.
+**Simple:** Filing new papers straight in the archive and only putting one on your desk once someone asks for it.

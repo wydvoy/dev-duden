@@ -531,3 +531,31 @@
 **Related:** high-performance computing (HPC), FLOPS, interconnect, cluster / HPC cluster
 **Plain:** An extremely powerful computer, really many thousands of computers linked together, used for huge calculations like weather forecasting or simulating the universe.
 **Simple:** Like a stadium full of people solving one giant puzzle together, each working on their own piece at the same time.
+
+### exascale computing
+**Meaning:** Computing systems capable of at least 10^18 floating-point operations per second (one exaflop), first reached in 2022. Exascale brings challenges in power, parallelism, accelerators, resilience and data movement.
+**Usage:** "The code has to scale to tens of thousands of GPUs to be ready for exascale."
+**Related:** supercomputer, heterogeneous computing, performance portability, HPL / HPCG benchmarks (LINPACK vs conjugate gradient)
+**Plain:** The newest class of supercomputers, able to do a billion billion calculations every second.
+**Simple:** Like every person on Earth doing one calculation per second for nearly four years, all squeezed into a single second.
+
+### node / socket / core (HPC hardware hierarchy)
+**Meaning:** The physical levels of a cluster: a node is one server, containing one or more sockets each holding a CPU package, which has many cores. Job placement and binding across these levels affect memory locality and performance.
+**Usage:** "Bind one MPI rank per socket and use OpenMP threads across that socket's cores."
+**Related:** compute node / login node / data-transfer node (DTN), NUMA (non-uniform memory access), process binding (affinity), MPI (Message Passing Interface)
+**Plain:** The building blocks of a supercomputer: many separate computers, each with a few processor chips, each chip with many workers inside.
+**Simple:** Like an office park: buildings, floors in each building, and desks on each floor.
+
+### Spack / EasyBuild (HPC package managers)
+**Meaning:** Package managers that build scientific software from source with many variants of compilers, MPI and options, side by side on clusters. Spack uses a spec syntax and environments; EasyBuild uses easyconfig recipes and generates environment modules.
+**Usage:** "spack install petsc +cuda ^openmpi gives us a consistent stack without asking the admins."
+**Related:** software modules / environments (module load, Lmod concepts), Conda (environment and package manager), compiler toolchain, lockfile (reproducible deps)
+**Plain:** Tools that download and build scientific programs on supercomputers in many versions side by side, with all their needed parts.
+**Simple:** Like a meal kit service that can prepare the same dish with different ingredients for each customer's diet.
+
+### NVLink (GPU interconnect)
+**Meaning:** A high-bandwidth, low-latency point-to-point interconnect between NVIDIA GPUs, and to some CPUs, much faster than PCIe; NVSwitch extends it to all-to-all links. It speeds multi-GPU training and simulation communication.
+**Usage:** "The all-reduce is fast inside the node thanks to NVLink, but slows across InfiniBand."
+**Related:** GPU-aware MPI (CUDA-aware MPI), PCI Express (PCIe, PCI), InfiniBand (IB), collective communication
+**Plain:** A very fast direct cable connection between graphics chips so they can share data much quicker than over the usual path.
+**Simple:** Like a private hallway between two offices instead of going through the crowded main lobby.

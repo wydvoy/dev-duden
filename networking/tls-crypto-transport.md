@@ -315,3 +315,80 @@
 **Related:** certificate authority, SAN, TLS, certificate chain
 **Plain:** The standard layout for digital identity certificates, listing who it belongs to, who issued it, and when it expires.
 **Simple:** The fixed layout of a passport: name, photo, issuing country and expiry, always in the same places.
+
+### certificate expiry monitoring
+**Meaning:** Automatically tracking the expiry dates of TLS certificates across endpoints, internal services and client trust stores, and alerting well before they lapse. Expired certificates remain a common cause of avoidable outages, especially as lifetimes shorten.
+**Usage:** "Certificate expiry monitoring paged us 14 days out, but the renewal job had silently failed."
+**Related:** TLS certificate, ACME (Automatic Certificate Management Environment), monitoring, openssl s_client
+**Plain:** Keeping an automatic eye on when the security certificates websites rely on will run out, and warning people in time to renew them.
+**Simple:** A reminder that your passport expires in two months, before you're stuck at the airport.
+
+### hostname verification
+**Meaning:** The TLS client check that the server certificate's subject alternative names match the hostname being contacted, on top of validating the certificate chain. Disabling it allows anyone with any valid certificate to impersonate the server.
+**Usage:** "The client trusted the chain but skipped hostname verification, so any valid cert would do."
+**Related:** TLS certificate, Subject Alternative Name (SAN), man-in-the-middle attack, wildcard certificate
+**Plain:** Checking that a website's security certificate was really issued for the exact site name you meant to visit, not just for some site.
+**Simple:** A courier checks your ID not only looks real but also shows the name on the parcel.
+
+### known_hosts (SSH host key verification)
+**Meaning:** SSH's trust-on-first-use check: the client stores each server's public host key in ~/.ssh/known_hosts and warns loudly if it later changes, which may mean a rebuilt server or a man-in-the-middle attack.
+**Usage:** "The host key changed because we rebuilt the box, so remove the old line from known_hosts."
+**Related:** SSH, SSH key pair (authorized_keys), trust on first use (TOFU), fingerprint
+**Plain:** Your computer remembers the identity of each server you connect to securely, and warns you if that identity ever changes, which might mean someone is impersonating it.
+**Simple:** Recognising a friend's voice on the phone, and getting suspicious when "they" suddenly sound different.
+
+### openssl s_client
+**Meaning:** The OpenSSL command-line subcommand that opens a TLS connection to a server and prints the handshake, certificate chain, protocol version and cipher, used to debug TLS endpoints.
+**Usage:** "Run openssl s_client -connect host:443 -servername host to see which cert SNI returns."
+**Related:** TLS handshake, certificate chain, SNI (Server Name Indication), certificate expiry monitoring
+**Plain:** A command-line tool for testing a website's secure connection and seeing exactly which security certificate it presents.
+**Simple:** Knocking on a door and asking to see the occupant's ID card through the peephole before going in.
+
+### PEM / DER / PKCS#12 (certificate formats)
+**Meaning:** Common encodings for keys and certificates: DER is binary ASN.1, PEM is base64 DER between BEGIN and END lines, and PKCS#12 (.p12, .pfx) is a password-protected bundle holding a private key with its certificate chain.
+**Usage:** "The load balancer wants a PKCS#12 file, so bundle the PEM key and chain with openssl pkcs12."
+**Related:** X.509 certificate, certificate chain, private key, openssl s_client
+**Plain:** Different file formats for storing security certificates and keys: one is raw binary, one is text you can paste, and one is a locked bundle holding everything together.
+**Simple:** The same document saved as a PDF, a plain text file, or a password-protected zip.
+
+### TLS session ticket
+**Meaning:** An encrypted blob of resumption state that a TLS server hands the client, so the client can later resume a session in one round trip without the server storing per-session state. Ticket keys must be rotated to preserve forward secrecy.
+**Usage:** "Share and rotate the ticket keys across the fleet, or resumption fails whenever a client hits another node."
+**Related:** session resumption, TLS handshake, forward secrecy, 0-RTT
+**Plain:** A sealed note a website gives your browser after a secure connection, so next time the browser can reconnect quickly without repeating the full setup.
+**Simple:** A cloakroom ticket: you hand it back later and get your coat without describing it again.
+
+### SSH key pair (authorized_keys)
+**Meaning:** Public-key authentication for SSH: the user keeps a private key, and the matching public key is listed in the server's ~/.ssh/authorized_keys, so login proves possession of the key instead of sending a password. Ed25519 is the current default type.
+**Usage:** "Add your public key to authorized_keys on the box and turn off password login."
+**Related:** SSH, known_hosts (SSH host key verification), public-key cryptography, ssh-agent
+**Plain:** A matched pair of digital keys for logging into a server: you keep one secret, the server stores the other, and together they prove it's you without a password.
+**Simple:** A padlock you hand out freely and a single key only you hold; only you can open it.
+
+### SSL stripping
+**Meaning:** A man-in-the-middle attack that downgrades a victim's connection from HTTPS to plain HTTP by rewriting redirects and links, so the attacker can read and modify traffic. HSTS and HSTS preloading are the defence.
+**Usage:** "Without HSTS, the first plain-HTTP request is the window for SSL stripping."
+**Related:** HSTS (HTTP Strict Transport Security), man-in-the-middle attack, downgrade attack, HTTPS
+**Plain:** An attack where someone secretly sitting between you and a website quietly removes the secure connection, so your data travels unprotected without you noticing.
+**Simple:** A fake bank clerk swaps your sealed envelope for an open one before passing it on.
+
+### TLS inspection (TLS interception)
+**Meaning:** A middlebox, such as a corporate proxy or NGFW, decrypting TLS traffic by acting as the server to clients with certificates from a CA installed on managed devices, then re-encrypting to the real server. It enables scanning but weakens end-to-end security and breaks pinning.
+**Usage:** "The CLI fails on the office network because TLS inspection swaps in the corporate CA."
+**Related:** NGFW (next-generation firewall), man-in-the-middle attack, certificate pinning, root CA
+**Plain:** A company network device that opens and checks encrypted web traffic on work computers, then seals it again, so it can scan for threats.
+**Simple:** A mailroom that opens staff letters, checks them, and reseals them with its own official stamp.
+
+### TLS record layer
+**Meaning:** The lowest layer of TLS that splits application data into records of at most 16 KB, each with a content type, version and length, and protects them with the negotiated cipher. Handshake, alert and application messages all travel inside records.
+**Usage:** "Smaller TLS records at connection start get the first bytes to the browser sooner."
+**Related:** TLS handshake, AEAD, TCP, cipher suite
+**Plain:** The part of secure web connections that cuts data into small numbered chunks and locks each one before sending.
+**Simple:** Mailing a long manuscript in numbered sealed envelopes rather than one huge parcel.
+
+### wildcard certificate
+**Meaning:** A TLS certificate whose name is *.example.com, valid for any single-level subdomain such as api.example.com but not example.com itself or a.b.example.com. Convenient, but a leaked key compromises every subdomain.
+**Usage:** "The wildcard covers app.example.com but not eu.app.example.com, so that one needs its own cert."
+**Related:** TLS certificate, Subject Alternative Name (SAN), hostname verification, DNS Wildcard
+**Plain:** One security certificate that covers every direct sub-address of a website, like shop.example.com and blog.example.com, instead of one per name.
+**Simple:** A master key for every flat on one floor, but not for the floors above.

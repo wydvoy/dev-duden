@@ -657,3 +657,38 @@
 **Related:** beta channel, build pipeline (CI pipeline), patch, early access (beta access, pre-launch access)
 **Plain:** Steam's way of storing a game's files in groups and offering different versions, like a test version for some players before everyone gets it.
 **Simple:** Like a shop that keeps a test batch on a back shelf for a few customers before stocking the main shelf.
+
+### demo build (trial version, kiosk demo)
+**Meaning:** A restricted build of a game made for free trials, store kiosks or events, limited by content, time or features, often with idle timeouts and save restrictions, and submitted through certification as its own product.
+**Usage:** "The kiosk demo resets to the title screen after two minutes idle and never writes saves."
+**Related:** SKU (stock keeping unit, platform build variant), vertical slice, certification, build configuration
+**Plain:** A cut-down version of a game for people to try for free or play at shops and events.
+**Simple:** Like a free sample at the supermarket: a small taste of the real product.
+
+### install chunks (chunk layout for progressive install)
+**Meaning:** Dividing a console package into ordered chunks, with the launch-critical ones first, so the game can start once early chunks are installed while the rest downloads. The layout determines what players can do before the install finishes.
+**Usage:** "Move the tutorial assets into the first install chunk so players can start while the campaign downloads."
+**Related:** progressive install (play while installing), package format, background download (background install), patch-friendly packaging
+**Plain:** Splitting a game's files into ordered parts so the first part installs quickly and the game can start while the rest arrives.
+**Simple:** Moving into a house and unpacking the kitchen and beds first, then the rest of the boxes later.
+
+### patch-friendly packaging (patch size optimization)
+**Meaning:** Laying out package data so small content changes produce small download deltas, for example by aligning assets to fixed blocks, avoiding reordering, keeping compression local and not rebuilding unchanged archives.
+**Usage:** "One shader change produced a 10 GB patch; we need patch-friendly packaging so the archive doesn't reshuffle."
+**Related:** delta patch (binary patch, incremental update), install chunks (chunk layout for progressive install), patch (update patch, title update), compression
+**Plain:** Organizing a game's files so that small updates only change small pieces, keeping update downloads short.
+**Simple:** Keeping notes on separate cards instead of one long scroll, so fixing a typo means replacing one card, not the whole scroll.
+
+### SKU (stock keeping unit, platform build variant)
+**Meaning:** A distinct sellable product version of a game, defined per platform, region, edition or rating, each with its own product ID, package and sometimes content differences that must be built and certified separately.
+**Usage:** "That's another SKU: the European deluxe edition needs its own package and product ID."
+**Related:** product ID (title ID), age rating, entitlement bundle (content bundle), certification
+**Plain:** A separate version of a product for sale, such as one per console, country or edition, each with its own code.
+**Simple:** The same cereal sold in a small box and a family box: same food, but separate barcodes.
+
+### cross-buy and generation upgrade entitlement
+**Meaning:** Store arrangements where buying a game on one platform or generation grants the other version too, either automatically or through a paid upgrade, implemented with linked entitlements and careful save transfer.
+**Usage:** "Check the upgrade entitlement so last-gen owners get the current-gen version and their saves carry over."
+**Related:** entitlement (title entitlement), cross-gen development (last-gen and current-gen), cross-save (cross-device saves), SKU (stock keeping unit, platform build variant)
+**Plain:** Buying a game once and getting it for more than one console or for the newer console too, sometimes for a small fee.
+**Simple:** Buying a film and getting both the DVD and the digital copy in the same box.

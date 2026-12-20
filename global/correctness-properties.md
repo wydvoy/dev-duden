@@ -60,3 +60,17 @@
 **Related:** A/B capture, playtesting, golden set
 **Plain:** Judging results without knowing which version made them, so expectations cannot sway the verdict.
 **Simple:** A taste test hands you two unlabeled cups of cola, and you pick a favorite without knowing the brands.
+
+### loop invariant
+**Meaning:** A condition that is true before a loop starts and remains true after every iteration. Together with the loop's exit condition it proves the loop computes the right result, and it guides writing correct loops.
+**Usage:** "The loop invariant is that everything left of i is sorted; check it still holds after the swap."
+**Related:** invariant, formal verification, precondition, assertion
+**Plain:** A fact about a repeating step that stays true each time around. It helps prove the repetition gives the right answer.
+**Simple:** Sorting a hand of cards one at a time: the cards already picked up are always kept in order.
+
+### halting problem
+**Meaning:** The proof by Alan Turing that no general algorithm can decide, for every program and input, whether that program eventually stops or runs forever. It sets hard limits on what static analysis and verification tools can guarantee.
+**Usage:** "No linter can catch every infinite loop; that's the halting problem."
+**Related:** undecidability, Turing machine, static analysis, infinite loop
+**Plain:** A famous proof that no program can always correctly predict whether any other program will eventually finish or run forever.
+**Simple:** No one can write a rulebook that predicts, for every possible board game, whether a match will ever end.

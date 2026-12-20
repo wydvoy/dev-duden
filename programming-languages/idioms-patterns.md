@@ -522,3 +522,143 @@
 **Related:** reactive, functional, stream, event
 **Plain:** A way of programming that mixes functional programming (building with small, predictable functions) with reactive programming. It treats values that change over time and series of events as things you can transform.
 **Simple:** A music app's progress bar moves smoothly as the song plays, always matching the current time.
+
+### callback hell (pyramid of doom)
+**Meaning:** Deeply nested callbacks in asynchronous code, where each step is passed as a function into the previous one, producing rightward-drifting, hard-to-read code with scattered error handling. Promises and async/await largely solve it.
+**Usage:** "Convert that callback hell to async/await so the error handling sits in one try block."
+**Related:** callback (callback), promise (promise), async/await, continuation
+**Plain:** Code where each step waits inside the previous one, creating a tangled staircase that is hard to read and fix.
+**Simple:** Directions like 'after the bakery, and after the bridge, and after the church, and after…', nested until nobody can follow.
+
+### composite pattern
+**Meaning:** A structural design pattern that lets clients treat individual objects and groups of objects the same way by giving both a common interface, forming a tree. File systems, UI widget trees and scene graphs use it.
+**Usage:** "Use the composite pattern so a group of shapes can be moved just like a single shape."
+**Related:** design pattern, tree, Gang of Four (GoF design patterns), scene graph
+**Plain:** A design where a single item and a group of items can be handled in exactly the same way.
+**Simple:** Moving one folder moves every file inside it, just as moving a single file would.
+
+### context manager (with statement)
+**Meaning:** An object that defines setup and cleanup around a block of code, used with Python's with statement through __enter__ and __exit__. Cleanup runs even if the block raises, making it ideal for files, locks and transactions.
+**Usage:** "Open the file in a context manager so it's closed even if parsing throws."
+**Related:** RAII (Resource Acquisition Is Initialization), try-finally, defer statement, resource leak
+**Plain:** A helper that automatically prepares something before a task and tidies it up afterwards, even if the task goes wrong.
+**Simple:** A library that lends you a book and automatically checks it back in when you leave, whatever happens.
+
+### defer statement
+**Meaning:** A statement, as in Go, Swift and Zig, that schedules a call to run when the enclosing function or scope exits, regardless of how it exits. It keeps cleanup next to the acquisition that needs it.
+**Usage:** "Put defer f.Close() right after opening, so every return path closes the file."
+**Related:** context manager (with statement), RAII (Resource Acquisition Is Initialization), try-finally, Go (Golang)
+**Plain:** A way to say 'do this when we're done here' right at the start, so cleanup can't be forgotten.
+**Simple:** Writing 'switch off the lights' on a sticky note at the door when you arrive, so you see it whenever you leave.
+
+### event handler
+**Meaning:** A function registered to run when a specific event occurs, such as a click, a message arriving or a timer firing. The event source or dispatcher invokes it, often passing an event object with details.
+**Usage:** "The click event handler just validates the form and dispatches the save action."
+**Related:** event listener (addEventListener), callback (callback), event loop, observer pattern (observer pattern)
+**Plain:** A small piece of code that waits for something to happen, like a button press, and then runs in response.
+**Simple:** A doorbell wired to a chime: nothing happens until someone presses the button, then the chime responds.
+
+### extension method
+**Meaning:** A method defined outside a type that can be called as if it were a member of that type, without modifying or subclassing it. C#, Kotlin, Swift extensions and Dart support them; they cannot access private members.
+**Usage:** "Add an extension method so we can write date.IsWeekend() instead of a static helper call."
+**Related:** static member (static method, static field), mixin (mixin), monkey patching, trait (trait)
+**Plain:** Adding a new ability to an existing kind of thing from the outside, without changing the original.
+**Simple:** Clipping a bottle opener onto your keyring: the keys aren't changed, but now they can do more.
+
+### facade pattern
+**Meaning:** A structural design pattern that provides one simplified interface over a complex subsystem of classes or APIs, hiding their details from callers. It reduces coupling between client code and the subsystem.
+**Usage:** "Wrap the three billing SDK clients behind a facade so the rest of the app calls one service."
+**Related:** design pattern, adapter pattern (adapter pattern), Gang of Four (GoF design patterns), abstraction
+**Plain:** A simple front door that hides a complicated set of parts behind it.
+**Simple:** A hotel reception desk: you ask once, and they deal with housekeeping, kitchen and maintenance for you.
+
+### for-each loop (range-based for loop)
+**Meaning:** A loop construct that iterates directly over the elements of a collection without manual index management, such as for x in items in Python or for (auto& x : v) in C++. It relies on the collection's iterator protocol.
+**Usage:** "Use a for-each loop; the index counter was the source of the off-by-one bug."
+**Related:** iterator (iterator), loop (for, while, do-while), off-by-one error, generator
+**Plain:** A loop that simply goes through each item in a list, one by one, without counting positions.
+**Simple:** Handing out a flyer to everyone in line, one person at a time, without numbering them.
+
+### Gang of Four (GoF design patterns)
+**Meaning:** The four authors of the 1994 book Design Patterns: Elements of Reusable Object-Oriented Software, and by extension its catalog of 23 patterns in creational, structural and behavioral groups, such as singleton, observer and strategy.
+**Usage:** "That's just the GoF strategy pattern; pass the pricing rule in as an object."
+**Related:** design pattern, facade pattern, composite pattern, chain of responsibility
+**Plain:** A famous book from 1994 by four authors that named 23 standard solutions to common software design problems.
+**Simple:** Like a classic cookbook of basic recipes that cooks still refer to by name decades later.
+
+### magic methods (dunder methods)
+**Meaning:** Specially named methods, such as __init__, __len__ and __eq__ in Python, that the language calls implicitly to implement construction, operators, iteration and other built-in behavior. Dunder means double underscore.
+**Usage:** "Implement __eq__ and __hash__ so the objects work as dict keys."
+**Related:** operator overloading, protocol, Python, context manager (with statement)
+**Plain:** Specially named functions that let your own objects work with built-in features like adding, comparing or printing.
+**Simple:** Labeling your own container with a standard plug shape so any existing socket in the house accepts it.
+
+### monkey patching
+**Meaning:** Changing or extending the behavior of existing code at runtime by replacing its functions, methods or classes, typically in a dynamic language. It is handy for tests and hotfixes but makes behavior hard to trace.
+**Usage:** "The test monkey-patches time.now so the expiry logic sees a fixed date."
+**Related:** mocking, extension method, dynamic typing (dynamic type system), hotfix
+**Plain:** Swapping out part of a program's behavior while it runs, without editing the original source code.
+**Simple:** Taping a new label over a light switch so it now controls the fan; it works, but surprises the next person.
+
+### repository pattern
+**Meaning:** A pattern that puts a collection-like interface, such as findById, add and remove, in front of data storage, hiding queries and persistence details from domain code. It eases testing by swapping in an in-memory implementation.
+**Usage:** "The service depends on the UserRepository interface, so tests use an in-memory fake."
+**Related:** data access layer, ORM (object-relational mapping), dependency injection container (IoC container), unit of work
+**Plain:** A middle layer that lets the rest of the program fetch and save data as if from a simple list, without knowing how it's stored.
+**Simple:** A librarian who fetches and shelves books for you, so you never need to know how the storage room works.
+
+### chain of responsibility
+**Meaning:** A behavioral design pattern where a request passes along a chain of handlers, each deciding to handle it or pass it on. Middleware pipelines and event bubbling follow this idea.
+**Usage:** "Auth, rate limiting and logging are a chain of responsibility; any one can stop the request."
+**Related:** middleware, design pattern, Gang of Four (GoF design patterns), event bubbling
+**Plain:** A request is passed down a line of helpers, and each either deals with it or passes it to the next one.
+**Simple:** A support call goes from front desk to supervisor to manager until someone can solve it.
+
+### copy-and-swap idiom
+**Meaning:** A C++ technique for writing the copy assignment operator by taking the argument by value (making a copy) and swapping its contents with this. It reuses the copy constructor and gives the strong exception safety guarantee.
+**Usage:** "Implement operator= with copy-and-swap so a failed allocation leaves the object untouched."
+**Related:** copy constructor and copy assignment, exception safety guarantee (basic, strong, nothrow), rule of three / five / zero, RAII (Resource Acquisition Is Initialization)
+**Plain:** A safe way to overwrite an object: make a full new copy first, then swap it in, so a failure halfway changes nothing.
+**Simple:** Painting a new sign on a fresh board, then swapping it with the old one, rather than repainting the old sign on the wall.
+
+### CRTP (curiously recurring template pattern)
+**Meaning:** A C++ idiom where a class derives from a template base instantiated with the class itself, as in class Foo : Base<Foo>. The base can call derived methods without virtual functions, giving static polymorphism and reusable mixins.
+**Usage:** "Use CRTP for the shared vector-math operators so there's no vtable cost."
+**Related:** static dispatch (early binding), template metaprogramming (TMP), mixin (mixin), virtual method (virtual function)
+**Plain:** A C++ trick where a class hands its own name to its parent template, so shared code can call it directly and quickly.
+**Simple:** A form that asks for your own name up front so every later page can address you personally, without looking it up.
+
+### dependency injection container (IoC container)
+**Meaning:** A framework component that knows how to construct objects and their dependencies, wiring them together automatically from registrations and managing their lifetimes, such as singleton or per-request. Examples include Spring, .NET's service provider and Dagger.
+**Usage:** "Register the mailer in the DI container as a singleton and let it inject it into the controllers."
+**Related:** dependency injection, inversion of control, Dependency Injection (Mobile), service locator
+**Plain:** A tool that automatically builds the parts a program needs and hands each part the other parts it depends on.
+**Simple:** A wedding planner who books the caterer, band and florist and makes sure each knows who they're working with.
+
+### mediator pattern
+**Meaning:** A behavioral design pattern where objects communicate through a central mediator instead of referencing each other directly, reducing many-to-many coupling. Dialog controllers and message hubs are typical uses.
+**Usage:** "The form fields talk through a mediator, so the checkbox doesn't need to know about the submit button."
+**Related:** design pattern, observer pattern (observer pattern), event bus, Gang of Four (GoF design patterns)
+**Plain:** A central coordinator that passes messages between parts, so the parts don't have to know about each other.
+**Simple:** Air traffic control: planes talk to the tower, not to every other plane.
+
+### memento pattern
+**Meaning:** A behavioral design pattern that captures an object's internal state in a snapshot object so it can be restored later, without exposing its internals. It is the basis for undo and checkpoints.
+**Usage:** "Each edit stores a memento of the canvas so undo just restores the previous one."
+**Related:** undo/redo stack (command pattern), command pattern (command pattern), snapshot, design pattern
+**Plain:** Saving a snapshot of something's current state so you can return to exactly that state later.
+**Simple:** Taking a photo of how the furniture was arranged before moving it, so you can put everything back.
+
+### PIMPL (pointer to implementation)
+**Meaning:** A C++ idiom where a class holds only a pointer to a private, separately defined implementation class. It hides private members from the header, cutting rebuild times and keeping the ABI stable across changes.
+**Usage:** "Move the members into a PIMPL so adding a field doesn't recompile half the project."
+**Related:** ABI stability, opaque pointer, header file, compilation firewall
+**Plain:** A C++ technique that hides an object's inner details in a separate hidden part, so changes there don't ripple into other code.
+**Simple:** A shop front that stays the same while the back room is rearranged, so customers never notice.
+
+### pipe operator (pipeline operator, |>)
+**Meaning:** An operator that passes the value on its left as an argument to the function on its right, so data transformations read left to right, as in x |> f |> g. F#, Elixir, OCaml and R provide one.
+**Usage:** "With the pipe operator the transform reads in order: parse, filter, then sum."
+**Related:** function composition, method chaining, pipe (shell pipeline), functional programming (FP)
+**Plain:** A symbol that feeds the result of one step straight into the next step, so a chain of steps reads in order.
+**Simple:** An assembly line where each station passes the item straight to the next station.

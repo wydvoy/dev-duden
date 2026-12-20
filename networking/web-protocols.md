@@ -441,3 +441,129 @@
 **Related:** query string, percent-encoding, HTTP, DNS
 **Plain:** A web address: the text that names something on the internet and says how to get to it.
 **Simple:** A full postal address: country, city, street, house number, and "ring the second bell".
+
+### AMQP (Advanced Message Queuing Protocol)
+**Meaning:** An open wire protocol for message-oriented middleware that defines how clients publish to exchanges, how messages are routed to queues and how they are acknowledged. AMQP 0-9-1 is RabbitMQ's main protocol; AMQP 1.0 is a different, standardized version.
+**Usage:** "The consumer speaks AMQP to RabbitMQ and acks each message only after the database write succeeds."
+**Related:** message broker, message queue, MQTT (message queuing telemetry transport), publish-subscribe (pub/sub)
+**Plain:** A standard set of rules for how programs send messages to a message-handling server and receive them later, so different systems can exchange work reliably.
+**Simple:** A shared rulebook for a sorting office: how to drop letters off, which bin they go into and how to confirm pickup.
+
+### curl (cURL, libcurl)
+**Meaning:** A widely used command-line tool and library (libcurl) for transferring data with URLs over HTTP, HTTPS, FTP and many other protocols. Developers use it to test APIs, inspect headers and script downloads.
+**Usage:** "Send me the curl command that reproduces the 401 so I can see exactly which headers you're sending."
+**Related:** HTTP (Hypertext Transfer Protocol), Method: GET, Header: Authorization
+**Plain:** A program you type commands into to fetch or send data to web addresses without a browser. Developers use it to test websites and online services.
+**Simple:** Ordering from a restaurant by phone with a precise script instead of walking in and pointing at the menu.
+
+### Header: Origin
+**Meaning:** A request header that browsers send with cross-origin and POST requests, giving the scheme, host and port of the page that initiated it, without the path. Servers check it for CORS decisions and CSRF protection.
+**Usage:** "The CORS check failed because the Origin header was the staging domain, which isn't on the allow list."
+**Related:** CORS (Cross-Origin Resource Sharing), Access-Control-Allow-Origin (ACAO), Header: Referer
+**Plain:** Information the browser attaches to a request saying which website the request is coming from, so the server can decide whether to allow it.
+**Simple:** A visitor badge showing which company you come from, without saying which desk you sat at.
+
+### Header: Referer
+**Meaning:** A request header containing the URL of the page that led to the request, spelled with the historical misspelling. Browsers trim or omit it according to the Referrer-Policy, by default sending only the origin cross-site.
+**Usage:** "Analytics shows no Referer for those visits because the partner site sets Referrer-Policy to no-referrer."
+**Related:** Header: Origin, Referrer-Policy, HTTP (Hypertext Transfer Protocol)
+**Plain:** Information a browser sends saying which web page you were on when you clicked a link or loaded something, so the site knows where you came from.
+**Simple:** A shop asking "How did you hear about us?" and you naming the magazine that sent you.
+
+### Header: Retry-After
+**Meaning:** A response header telling the client how long to wait before retrying, as a number of seconds or an HTTP date. It is mostly sent with 429 Too Many Requests or 503 Service Unavailable so well-behaved clients back off for exactly that long.
+**Usage:** "Honor Retry-After on 429s instead of retrying every 100 ms and getting the key throttled."
+**Related:** 429 Too Many Requests, Status: 503 Service Unavailable, exponential backoff, Rate Limiting
+**Plain:** A note from a busy server telling the program how long to wait before trying again.
+**Simple:** A sign on a shop door saying "Back in 15 minutes."
+
+### HPACK / QPACK (HTTP header compression)
+**Meaning:** Header compression formats for HTTP/2 (HPACK) and HTTP/3 (QPACK) that replace repeated header fields with indexes into static and dynamic tables plus Huffman coding. QPACK adapts the scheme to QUIC's out-of-order streams.
+**Usage:** "Big cookies hurt less over HTTP/2 because HPACK only sends them once per connection."
+**Related:** HTTP/2, HTTP/3, QUIC
+**Plain:** A way to shrink the labels attached to web requests by remembering ones already sent and referring to them by a short number.
+**Simple:** Instead of rewriting your full address on every letter, you write "same as last time, number 3."
+
+### HTTP/1.0
+**Meaning:** The first widely deployed HTTP version with headers, status codes and methods beyond GET. By default it opens a new TCP connection for each request and has no required Host header, limits that HTTP/1.1 fixed.
+**Usage:** "That old health checker still speaks HTTP/1.0, so it closes the connection after every probe."
+**Related:** HTTP/1.1, Header: Host, Connection reuse / keep-alive
+**Plain:** An early version of the rules web browsers and servers use to talk. It opened a fresh connection for every single item a page needed.
+**Simple:** Hanging up and redialing the shop for every item on your shopping list.
+
+### HTTP/2 multiplexing (stream multiplexing)
+**Meaning:** HTTP/2 splits requests and responses into frames tagged with stream IDs and interleaves them on one TCP connection, so many requests run concurrently without opening extra connections or waiting in line. TCP-level packet loss can still stall all streams.
+**Usage:** "With HTTP/2 multiplexing, the hundred small asset requests share one connection instead of six."
+**Related:** HTTP/2, head-of-line blocking (HOL blocking), HTTP/3, Stream
+**Plain:** Many web requests travel over the same single connection at once, chopped into pieces that are labeled and put back together at the other end.
+**Simple:** Several conversations sharing one phone line, each sentence tagged with whose conversation it belongs to.
+
+### HTTP/2 server push
+**Meaning:** An HTTP/2 feature letting a server send resources the client has not requested yet, such as CSS for a page. It often wasted bandwidth on cached files and browsers have removed support; 103 Early Hints replaced it.
+**Usage:** "Drop the server push config: Chrome ignores it now, so use 103 Early Hints for the critical CSS."
+**Related:** HTTP/2, Early hints (103 Early Hints), HPACK / QPACK (HTTP header compression)
+**Plain:** A feature that let a web server send files to the browser before it asked for them, guessing what it would need. Browsers stopped supporting it.
+**Simple:** A waiter bringing bread before you order it, even when you already have some on the table.
+
+### L4 vs L7 load balancing
+**Meaning:** An L4 load balancer routes connections using transport-level information such as IP addresses and ports, without reading the content. An L7 load balancer understands the application protocol, such as HTTP, and can route by path, header or cookie.
+**Usage:** "We need an L7 load balancer here so /api and /static can go to different backends."
+**Related:** load balancing, Reverse Proxy, TLS termination (SSL offloading)
+**Plain:** Some traffic distributors only look at where a connection is going, like an address. Others open it and read the request to decide where it should go.
+**Simple:** A mail sorter routing by postcode only, versus one who reads each letter to pick the right department.
+
+### Status: 100 Continue / 101 Switching Protocols
+**Meaning:** Informational HTTP responses. 100 Continue tells a client that sent Expect: 100-continue to go ahead and send the request body; 101 Switching Protocols confirms an Upgrade, such as switching the connection to WebSocket.
+**Usage:** "The handshake returns 101 Switching Protocols, so the WebSocket upgrade itself is fine."
+**Related:** Upgrade, WebSocket, Status code
+**Plain:** Short interim replies from a web server: one says "go ahead and send the rest," the other says "OK, we'll now talk in a different way."
+**Simple:** Before you read out a long order, the waiter nods "go on"; or agrees to switch to your language.
+
+### Status: 206 Partial Content
+**Meaning:** HTTP success response returned when a server honors a Range request and sends only the requested bytes, described by a Content-Range header. It enables resumable downloads and media seeking.
+**Usage:** "The CDN answers 206 Partial Content, so video seeking works without downloading the whole file."
+**Related:** range requests (HTTP byte range), Status: 200 OK, resumable download
+**Plain:** A web server reply meaning "here is just the part of the file you asked for," not the whole thing.
+**Simple:** Asking a library to photocopy only chapter five and getting just those pages back.
+
+### Status: 307 Temporary Redirect / 308 Permanent Redirect
+**Meaning:** HTTP redirect responses that, unlike 302 and 301, require the client to repeat the request with the same method and body at the new URL. 307 is temporary; 308 is permanent and cacheable.
+**Usage:** "Use 308 for the API move so POST requests aren't silently turned into GETs."
+**Related:** Status: 301 Moved Permanently, Status: 302 Found, Header: Location
+**Plain:** Web server replies saying "send this exact same request to another address instead," either just for now or from now on.
+**Simple:** A clerk says "take this same form to the next window" rather than asking you to fill in a new one.
+
+### Status: 410 Gone
+**Meaning:** HTTP error response meaning the resource existed but has been intentionally and permanently removed, with no forwarding address. Unlike 404, it tells clients and search engines to stop asking.
+**Usage:** "Return 410 Gone for the retired v1 endpoints so crawlers drop them from the index."
+**Related:** Status: 404 Not Found, Status: 301 Moved Permanently, deprecation (API deprecation)
+**Plain:** A web server reply saying the page used to exist but was deliberately removed for good and is not coming back.
+**Simple:** A shop sign saying "Permanently closed," not just "We can't find that."
+
+### Status: 431 Request Header Fields Too Large
+**Meaning:** HTTP error response returned when the request's headers, often oversized cookies or tokens, exceed the server's limit, either in total or for a single field. The client must shrink the headers before retrying.
+**Usage:** "Users hit 431 after the auth cookie grew past 8 KB, so we moved the claims server-side."
+**Related:** Header: Cookie, Status: 400 Bad Request, JWT (JSON Web Token)
+**Plain:** A web server reply saying the extra information attached to the request, such as saved login data, is too big to accept.
+**Simple:** A post office refusing your envelope because the address label covers half the front.
+
+### sticky sessions (session affinity)
+**Meaning:** A load-balancer setting that sends all requests from one client to the same backend, usually via a cookie or source IP hash, so in-memory session state stays valid. It complicates scaling and failover.
+**Usage:** "The cart breaks when sticky sessions are off, so move session state to Redis."
+**Related:** load balancing, stateless vs stateful service, L4 vs L7 load balancing
+**Plain:** A setting that makes sure a visitor keeps talking to the same server each time, because that server remembers things about them.
+**Simple:** Always going to the same bank teller because only they have your paperwork on their desk.
+
+### TLS termination (SSL offloading)
+**Meaning:** Decrypting TLS traffic at a load balancer or reverse proxy instead of at each backend, which then receives plain or re-encrypted traffic. It centralizes certificates and lets the proxy inspect and route HTTP.
+**Usage:** "TLS termination happens at the ingress, so the pods only ever see plain HTTP on port 8080."
+**Related:** Reverse Proxy, TLS Handshake, L4 vs L7 load balancing
+**Plain:** The secure, scrambled connection from a visitor is unlocked at the front door server, which then passes the request inside to the other servers.
+**Simple:** A mailroom opens sealed envelopes on arrival and passes the letters to staff in internal folders.
+
+### virtual host (vhost, name-based hosting)
+**Meaning:** A web server configuration that serves several websites from one IP address by choosing the site from the request's Host header, or from SNI during the TLS handshake.
+**Usage:** "Add a virtual host for the new subdomain; it shares the same IP as the main site."
+**Related:** Header: Host, SNI (Server Name Indication), Reverse Proxy
+**Plain:** One web server hosting many different websites at the same address, telling them apart by the website name the visitor asked for.
+**Simple:** One building with many company names on the doorbell panel; the receptionist routes you by the name you give.

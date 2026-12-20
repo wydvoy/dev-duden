@@ -370,3 +370,17 @@
 **Related:** threat hunting, baseline, anomaly detection, long tail
 **Plain:** Counting how often something appears across all company computers and looking closely at the rare ones, because odd one-offs are often signs of an attack.
 **Simple:** Like sorting a bag of sweets by colour and noticing a single odd one that clearly came from another bag.
+
+### persistence hunting
+**Meaning:** Threat hunting focused on the places attackers use to survive reboots and keep access, such as run keys, services, scheduled tasks, WMI subscriptions, startup folders and cron jobs, usually by stacking entries across hosts and reviewing rare or unsigned ones.
+**Usage:** "Persistence hunting turned up a WMI event subscription on six hosts that EDR never alerted on."
+**Related:** autostart locations (ASEPs), stacking (frequency analysis, long-tail analysis), Autoruns, scheduled task
+**Plain:** Searching computers for the hidden settings attackers use to make their programs start again automatically after a restart.
+**Simple:** Checking every hiding spot in a house for a spare key a burglar might have left to come back.
+
+### TTP-based hunting (behaviour-based hunting)
+**Meaning:** Threat hunting that looks for attacker behaviours, the tactics, techniques and procedures, rather than specific indicators like hashes or IPs. Because attackers change tools more easily than methods, it finds novel activity that indicator matching misses.
+**Usage:** "Don't hunt for the hash; hunt for Office spawning PowerShell, which is TTP-based and survives a recompile."
+**Related:** Threat hunting, Pyramid of Pain, Hypothesis-driven hunting, MITRE ATT&CK framework
+**Plain:** Looking for the typical ways attackers behave, rather than specific known clues, so new attacks using old tricks are still caught.
+**Simple:** Catching a pickpocket by watching for the bump-and-grab move, not by checking faces against photos.

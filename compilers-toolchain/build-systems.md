@@ -1047,3 +1047,87 @@
 **Related:** target, Bazel, configuration
 **Plain:** An alias target is a name that points to another target. It can point to different variants depending on the build configuration.
 **Simple:** A label says 'sound library'. In a phone build it points to the phone version. In a laptop build it points to the laptop version.
+
+### C/C++ package manager (Conan, vcpkg)
+**Meaning:** Tools that fetch, build and cache native C and C++ libraries with consistent compiler settings and integrate them into CMake or MSBuild. Conan and vcpkg are the most widely used.
+**Usage:** "Pull zlib and fmt through vcpkg instead of vendoring the source into the repo."
+**Related:** Package manager, CMake, transitive dependency, ABI (Application Binary Interface)
+**Plain:** Tools that download and set up the ready-made code libraries a C or C++ project needs, built to match your setup.
+**Simple:** Like an app store for code libraries, which also adjusts each one to fit your particular machine.
+
+### Cargo (Rust build tool)
+**Meaning:** Rust's official build system and package manager: it resolves dependencies from crates.io via Cargo.toml and Cargo.lock, compiles crates, and runs tests, benchmarks and docs with commands like cargo build and cargo test.
+**Usage:** "Add the crate to Cargo.toml and run cargo update; the lockfile pins the exact version."
+**Related:** lockfile, Package manager, semantic versioning (semver)
+**Plain:** The standard tool Rust programmers use to download libraries, build their programs and run tests.
+**Simple:** Like a kitchen assistant who fetches all the ingredients, cooks the recipe and taste-tests it with one command.
+
+### header-only library
+**Meaning:** A C or C++ library shipped entirely as header files, with templates and inline functions, so users just include it with no separate build or linking. Easy to adopt but can increase compile times.
+**Usage:** "It's header-only, so drop the folder on the include path and you're done."
+**Related:** inline function (inline keyword), include path (-I), template instantiation, compile time vs runtime
+**Plain:** A code library that you use just by adding its files to your project, with no separate building step.
+**Simple:** Like a recipe you copy into your notebook, versus a ready meal you must collect and plug into your kitchen.
+
+### include path (-I)
+**Meaning:** The list of directories the compiler searches when resolving #include directives, set with -I or /I and project settings. Order matters: the first match wins, which can pick up the wrong header.
+**Usage:** "It's picking up the old header because /usr/include comes before our -I path."
+**Related:** header file, preprocessor, compilation database (compile_commands.json), pkg-config
+**Plain:** The list of folders the compiler looks in to find shared code files a program asks for.
+**Simple:** Like telling someone which shelves to search for a book, in order; they take the first copy they find.
+
+### pkg-config
+**Meaning:** A tool that reports the compiler and linker flags needed to use an installed library, read from .pc files, for example pkg-config --cflags --libs openssl. Build systems call it to locate system dependencies.
+**Usage:** "CMake couldn't find libpng; install the -dev package so pkg-config sees the .pc file."
+**Related:** include path (-I), compiler flags (CFLAGS, compiler options), CMake, shared library (dynamic library)
+**Plain:** A helper program that tells the build which settings it needs to use a library already installed on the computer.
+**Simple:** Like asking a librarian exactly which shelf and code a book is under, instead of guessing.
+
+### transitive dependency
+**Meaning:** A package your project depends on indirectly, because one of your direct dependencies needs it. Transitive dependencies often make up most of the tree and bring version conflicts and supply-chain risk.
+**Usage:** "We don't import that library ourselves; it's a transitive dependency of the HTTP client."
+**Related:** dependency graph (dep graph), diamond dependency, lockfile, supply chain security (software supply chain, SBOM)
+**Plain:** Code your project relies on without asking for it directly, because something you use needs it.
+**Simple:** You hire a caterer, and the caterer hires a bakery; you now rely on that bakery too.
+
+### version constraint (version range)
+**Meaning:** A rule in a manifest specifying which versions of a dependency are acceptable, such as ^1.2.0, ~1.2, >=2,<3 or an exact pin. The resolver picks a version satisfying all constraints, recorded in the lockfile.
+**Usage:** "The caret range let it pull 1.9, which broke us; pin it with a tighter version constraint."
+**Related:** semantic versioning (semver), lockfile, dependency resolution, diamond dependency
+**Plain:** A rule saying which versions of an outside library your project accepts, like 'any 1.x but not 2.0'.
+**Simple:** Like telling a shop 'any size 9 from this brand, but not the new model'.
+
+### Canadian cross
+**Meaning:** A cross-compilation setup involving three different machines: on machine A, build a compiler that runs on machine B and produces code for machine C. The name refers to Canada having three national political parties when the term was coined.
+**Usage:** "We're doing a Canadian cross: build on x86 Linux a GCC that runs on Windows and targets ARM."
+**Related:** cross-compilation, target triple, toolchain triple naming (arm-none-eabi), self-hosting compiler (bootstrapping)
+**Plain:** Building, on one kind of computer, a compiler that runs on a second kind and makes programs for a third kind.
+**Simple:** Like a workshop in one country making a machine for a factory in another that produces parts for a third.
+
+### diamond dependency
+**Meaning:** A dependency graph shape where two of your dependencies both depend on a shared library, possibly requiring incompatible versions of it. Depending on the ecosystem this causes resolution failures, duplicate copies or runtime breakage.
+**Usage:** "Both SDKs need protobuf but at different majors, a classic diamond dependency."
+**Related:** transitive dependency, version constraint (version range), Dependency resolution, dependency graph (dep graph)
+**Plain:** When two parts your project uses both need the same third part, but may want different versions of it.
+**Simple:** Two friends both bring you a phone charger cable, but they're different plug types and you have one socket.
+
+### multilib
+**Meaning:** A toolchain arrangement that ships several builds of the runtime libraries for different ABIs or word sizes, such as 32-bit and 64-bit, or soft- and hard-float, so one compiler can target them all.
+**Usage:** "Install gcc-multilib if you need -m32 builds on the 64-bit CI image."
+**Related:** ABI (Application Binary Interface), toolchain, cross-compilation
+**Plain:** Having several versions of the basic system libraries side by side, so one compiler can build programs for different processor variants.
+**Simple:** Like a toolbox holding both metric and imperial spanners, so one mechanic can fix either kind of car.
+
+### sccache (shared compiler cache)
+**Meaning:** A compiler cache that stores compilation results keyed by a hash of inputs and flags, locally or in cloud storage shared across machines and CI. It works for C, C++ and Rust and also supports distributed compilation.
+**Usage:** "With sccache backed by the bucket, CI hits cached objects and the Rust build dropped from 20 to 6 minutes."
+**Related:** compiler caching (ccache-style), distributed compilation (IncrediBuild, FASTBuild, distcc), build caching (incremental build), incremental build
+**Plain:** A tool that remembers compiled pieces of code and shares them between computers, so identical work isn't repeated.
+**Simple:** Like a shared freezer of pre-cooked meals: if someone already made that exact dish, you just reheat it.
+
+### toolchain triple naming (arm-none-eabi)
+**Meaning:** The convention of naming cross toolchains and targets by architecture, vendor, operating system and ABI, such as arm-none-eabi-gcc or x86_64-linux-gnu-gcc. 'none' means bare metal with no OS.
+**Usage:** "Use the arm-none-eabi toolchain for the microcontroller; the linux-gnueabihf one assumes an OS."
+**Related:** target triple, cross-compilation, ABI (Application Binary Interface)
+**Plain:** A naming pattern for compiler tools that spells out the processor, maker, operating system and data rules they build for.
+**Simple:** Like a shipping label stating country, city and street, so the parcel reaches exactly the right place.

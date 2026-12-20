@@ -1084,3 +1084,171 @@
 **Related:** computational fluid dynamics (CFD), partial differential equation (PDE), turbulence model, Reynolds number
 **Plain:** The basic equations that describe how liquids and gases flow, used by computers to predict things like airflow over a car or water in a pipe.
 **Simple:** They are the rulebook that tells you how smoke will curl from a candle or how a river swirls around a rock.
+
+### incompressible vs compressible flow
+**Meaning:** Whether a flow model treats fluid density as constant or lets it vary with pressure and temperature. Incompressible solvers enforce zero velocity divergence via a pressure equation, while compressible solvers track density, energy and shock waves, typically needed above about Mach 0.3.
+**Usage:** "The inlet is only Mach 0.1, so an incompressible solver is fine and much cheaper."
+**Related:** Mach number (Ma), Navier-Stokes equations, Euler equations (inviscid flow equations), computational fluid dynamics (CFD)
+**Plain:** A choice about whether a simulated liquid or gas can be squeezed. Slow water flows are treated as unsqueezable, while fast air near the speed of sound must be squeezable.
+**Simple:** Water in a garden hose barely squashes, so you ignore it; air around a jet plane squashes a lot, so you cannot.
+
+### Metropolis-Hastings and Gibbs sampling (MCMC samplers)
+**Meaning:** Markov chain Monte Carlo algorithms that draw samples from a hard-to-sample distribution. Metropolis-Hastings proposes a move and accepts it with a probability ratio; Gibbs sampling updates one variable at a time from its conditional distribution.
+**Usage:** "The Metropolis-Hastings chain mixes badly, so tune the proposal width or switch to Gibbs for the conjugate parameters."
+**Related:** Markov chain Monte Carlo (MCMC), Monte Carlo simulation, Ising model, random walk
+**Plain:** Methods that explore a complicated set of possibilities by taking random steps and keeping or rejecting each step by a rule, so that over time the visited points reflect how likely each one is.
+**Simple:** Wandering a city at night, you usually step toward busier streets but sometimes into quiet ones; your footprints end up mapping where people gather.
+
+### N-body simulation
+**Meaning:** Simulation of a system of many particles, such as stars, planets or molecules, where each particle feels forces from the others. Direct summation costs O(N²) per step, so large runs use tree or mesh methods to approximate distant interactions.
+**Usage:** "The galaxy N-body run uses a tree code; direct summation would never finish with ten million particles."
+**Related:** Barnes-Hut algorithm and fast multipole method (FMM), molecular dynamics (MD), particle mesh Ewald (PME), time integration
+**Plain:** A computer simulation of many objects that all pull or push on each other, like stars in a galaxy, stepping their motion forward in time.
+**Simple:** Like modelling every planet and moon in the solar system, where each one's gravity tugs on all the others.
+
+### OpenFOAM
+**Meaning:** An open-source C++ toolbox for computational fluid dynamics using the finite volume method on unstructured meshes. It ships many solvers for incompressible, compressible, multiphase and heat-transfer flows, configured through text dictionaries in a case directory.
+**Usage:** "Copy the pitzDaily tutorial case and swap in our mesh; OpenFOAM's simpleFoam handles steady incompressible flow."
+**Related:** computational fluid dynamics (CFD), finite volume method, mesh generation, turbulence modelling
+**Plain:** A free, open-source software package that engineers use to simulate how liquids and gases flow around and through objects.
+**Simple:** A free workshop full of tools for testing how air flows over a car or water through a pipe, all on a computer.
+
+### physics-informed neural network (PINN)
+**Meaning:** A neural network trained so its output satisfies a differential equation, by adding the equation's residual (computed with automatic differentiation) plus boundary conditions to the loss. It can solve PDEs or infer unknown parameters from sparse data.
+**Usage:** "The PINN fits the sparse sensor data while the PDE residual term keeps the flow field physically plausible."
+**Related:** scientific machine learning (SciML), neural operator (Fourier neural operator, FNO), automatic differentiation, partial differential equation (PDE)
+**Plain:** A neural network (a learning program) that is penalized during training whenever its answers break known laws of physics, so it learns solutions that obey them.
+**Simple:** A student graded both on matching the answer key and on showing work that follows the textbook formulas, so lucky guesses lose points.
+
+### Barnes-Hut algorithm and fast multipole method (FMM)
+**Meaning:** Hierarchical methods that cut the O(N²) cost of all-pairs particle interactions. Barnes-Hut groups distant particles in an octree and treats each group as one mass, giving O(N log N); FMM uses multipole expansions between cells to reach roughly O(N).
+**Usage:** "Switching the gravity kernel to Barnes-Hut with an opening angle of 0.5 cut the step time by fifty."
+**Related:** N-body simulation, octree, particle mesh Ewald (PME), spatial partitioning
+**Plain:** Shortcuts for simulating many interacting objects: faraway clusters are treated as a single lump instead of computing every object one by one.
+**Simple:** From far away a whole city pulls on you like one big weight; you only count individual buildings for the ones nearby.
+
+### cellular automaton (cellular automata)
+**Meaning:** A model made of a grid of cells, each with a discrete state updated in steps by a fixed rule that looks only at its neighbours. Simple rules like the Game of Life yield complex patterns; CAs model fire spread, traffic and crystal growth.
+**Usage:** "Model the forest fire as a cellular automaton: a tree cell ignites if any neighbour is burning."
+**Related:** agent-based modelling (ABM), lattice Boltzmann method, stencil computation
+**Plain:** A grid of squares where each square changes its state step by step, following a simple rule based only on the squares around it.
+**Simple:** A stadium wave: each person stands up only when the neighbour beside them does, and a huge pattern sweeps around.
+
+### compartmental model (SIR model)
+**Meaning:** An epidemiological model that splits a population into compartments such as Susceptible, Infected and Recovered, with ordinary differential equations governing flows between them. Variants like SEIR add an exposed stage; parameters set the infection and recovery rates.
+**Usage:** "Fit the SEIR compartmental model to the case counts to estimate the reproduction number."
+**Related:** ordinary differential equation (ODE), agent-based modelling (ABM), Gillespie algorithm (stochastic simulation algorithm, SSA)
+**Plain:** A way to model an outbreak by sorting people into groups, such as can still catch it, currently sick and recovered, and calculating how people move between groups.
+**Simple:** Three buckets labelled healthy, sick and recovered, with water flowing from one to the next at set speeds.
+
+### density functional theory (DFT)
+**Meaning:** A quantum-mechanical method that computes the ground-state electronic structure of atoms, molecules and solids from the electron density instead of the full many-electron wavefunction. Practical Kohn-Sham DFT depends on an approximate exchange-correlation functional and is the workhorse of materials and chemistry simulation.
+**Usage:** "Relax the structure with DFT using the PBE functional before running the phonon calculation."
+**Related:** force field (molecular mechanics), molecular dynamics (MD), ab initio method
+**Plain:** A way to calculate how electrons arrange themselves in atoms and materials, using their overall density instead of tracking every electron, which makes it practical on computers.
+**Simple:** Instead of tracking every person in a crowd, you study a heat map of where the crowd is densest and still predict its behaviour.
+
+### Euler equations (inviscid flow equations)
+**Meaning:** The conservation equations for mass, momentum and energy of a compressible fluid with viscosity and heat conduction neglected. They are hyperbolic, admit shock waves, and are the basis of many aerodynamics and gas-dynamics solvers.
+**Usage:** "Outside the boundary layer the Euler equations are good enough to capture the shock on the wing."
+**Related:** Navier-Stokes equations, incompressible vs compressible flow, Mach number (Ma), Riemann solver
+**Plain:** The basic equations for how a gas flows when you ignore friction inside it, useful for fast flows like air around aircraft.
+**Simple:** Imagining air as perfectly slippery, with no internal rubbing, to work out how it rushes past a plane's wing.
+
+### FEniCS / deal.II / MOOSE (finite element frameworks)
+**Meaning:** Open-source finite element frameworks: FEniCS generates solvers from variational forms written in Python (UFL), deal.II is a C++ library with adaptive mesh refinement, and MOOSE is a C++ multiphysics framework built on libMesh for coupled nuclear and materials simulations.
+**Usage:** "Prototype the weak form in FEniCS, then move to MOOSE when we need coupled thermal-mechanical physics."
+**Related:** finite element method (FEM), weak form, adaptive mesh refinement (AMR), multiphysics
+**Plain:** Free software kits that scientists use to build simulations that split an object into many small pieces and solve physics equations on each piece.
+**Simple:** Like construction kits with ready-made parts: you describe the physics, and the kit handles the heavy maths of solving it.
+
+### force field (molecular mechanics)
+**Meaning:** A parameterised potential energy function describing atomic interactions in classical simulations, made of bonded terms (bonds, angles, dihedrals) and non-bonded terms (van der Waals, electrostatics). Common families include AMBER, CHARMM and OPLS; accuracy depends on the parameter set.
+**Usage:** "Use the CHARMM36 force field for the membrane; the generic one gets lipid packing wrong."
+**Related:** molecular dynamics (MD), particle mesh Ewald (PME), LAMMPS / GROMACS (molecular dynamics codes), density functional theory (DFT)
+**Plain:** A set of formulas and numbers that tells a simulation how strongly atoms pull, push and bend each other, treating them like balls on springs.
+**Simple:** Modelling a molecule as balls joined by springs, with a rulebook saying how stiff each spring is.
+
+### neighbor list (Verlet list, cell list)
+**Meaning:** Data structures that let particle simulations find nearby pairs without checking every pair. Cell lists bin particles into a grid of cutoff-sized cells; Verlet lists store each particle's neighbours within cutoff plus a skin and are rebuilt periodically, giving roughly O(N) cost.
+**Usage:** "Most of the step was the pair search; adding a Verlet list with a 0.3 nm skin fixed it."
+**Related:** molecular dynamics (MD), N-body simulation, ghost cells (halo region), spatial hashing
+**Plain:** Bookkeeping that remembers which particles are close to each other, so a simulation only calculates forces between nearby ones instead of every possible pair.
+**Simple:** At a party you only talk with people in your corner of the room, not everyone in the building.
+
+### Gillespie algorithm (stochastic simulation algorithm, SSA)
+**Meaning:** An exact method for simulating well-mixed chemical or biological reaction systems with few molecules. Each step randomly draws the time to the next reaction and which reaction fires, weighted by current propensities, producing a statistically correct trajectory.
+**Usage:** "With only a dozen mRNA copies the ODE model is misleading, so run the Gillespie algorithm and average a thousand trajectories."
+**Related:** Monte Carlo simulation, compartmental model (SIR model), random walk
+**Plain:** A way to simulate chemical reactions one event at a time, using random draws to decide which reaction happens next and when, which matters when there are only a few molecules.
+**Simple:** Rolling dice to decide who in a small room sneezes next and how long until it happens, one sneeze at a time.
+
+### immersed boundary method (IBM)
+**Meaning:** A technique that simulates flow around complex or moving bodies on a fixed Cartesian grid by representing the body through forcing terms or modified stencils near its surface, avoiding a body-fitted mesh. Common for heart valves, swimming animals and moving parts.
+**Usage:** "The flapping wing moves too much to remesh every step, so use an immersed boundary method on a fixed grid."
+**Related:** mesh generation, computational fluid dynamics (CFD), fluid-structure interaction (FSI)
+**Plain:** A simulation trick where an object is placed inside a simple, regular grid and the flow is nudged to respect its surface, instead of building a grid shaped around it.
+**Simple:** Instead of cutting graph paper to a fish's outline, you draw the fish on the paper and mark which squares it blocks.
+
+### Ising model
+**Meaning:** A lattice model of magnetism where each site holds a spin of +1 or -1 and energy depends on neighbouring spin alignment and an external field. In 2D and higher it shows a phase transition, making it a classic Monte Carlo test case.
+**Usage:** "Validate the Metropolis code on the 2D Ising model; the critical temperature is known exactly."
+**Related:** Metropolis-Hastings and Gibbs sampling (MCMC samplers), Monte Carlo simulation, phase transition
+**Plain:** A simple grid model of a magnet in which each spot points up or down and prefers to match its neighbours. It shows how order suddenly appears as temperature drops.
+**Simple:** A crowd where each person copies neighbours' hand raising; when calm, everyone ends up matching, but when rowdy, it stays mixed.
+
+### LAMMPS / GROMACS (molecular dynamics codes)
+**Meaning:** Widely used open-source molecular dynamics packages. GROMACS is highly optimised for biomolecules such as proteins and membranes with strong GPU support; LAMMPS is a flexible, MPI-parallel code for materials, polymers and coarse-grained systems with many pluggable potentials.
+**Usage:** "For the protein in water use GROMACS; for the metal alloy with an EAM potential use LAMMPS."
+**Related:** molecular dynamics (MD), force field (molecular mechanics), particle mesh Ewald (PME)
+**Plain:** Two popular free programs for simulating how atoms and molecules move over time, one tuned for biology, the other for materials.
+**Simple:** Like two flight simulators: one specialised for airliners, the other a general one that can fly almost anything.
+
+### Mach number (Ma)
+**Meaning:** The ratio of a flow's speed to the local speed of sound. It sets the flow regime, roughly incompressible below 0.3, transonic near 1, supersonic above 1, and determines whether compressibility effects and shock waves must be modelled.
+**Usage:** "At Mach 0.8 parts of the wing go supersonic, so we need a compressible solver."
+**Related:** incompressible vs compressible flow, Euler equations (inviscid flow equations), Reynolds number
+**Plain:** A number comparing how fast something moves through air to the speed of sound. Mach 1 means exactly the speed of sound.
+**Simple:** A jet at Mach 2 flies twice as fast as sound, so you see it pass before hearing it.
+
+### neural operator (Fourier neural operator, FNO)
+**Meaning:** A neural network that learns a mapping between functions, such as from initial conditions to a PDE solution, rather than between fixed-size vectors. The Fourier neural operator applies learned filters in frequency space, giving fast surrogates that can evaluate at different resolutions.
+**Usage:** "Train an FNO on the solver runs and use it as a surrogate for the design sweep; inference takes milliseconds."
+**Related:** physics-informed neural network (PINN), scientific machine learning (SciML), surrogate model
+**Plain:** A learning program trained on many simulation results so it can predict new results almost instantly, without running the slow simulation again.
+**Simple:** After watching thousands of weather maps, you can sketch tomorrow's map in seconds instead of doing the full calculation.
+
+### particle mesh Ewald (PME)
+**Meaning:** A method for computing long-range electrostatic forces in periodic molecular simulations. It splits Ewald summation into a short-range real-space part and a long-range part solved on a grid with fast Fourier transforms, cutting cost to about O(N log N).
+**Usage:** "Never truncate the charges with a plain cutoff in a protein run; use PME for the long-range part."
+**Related:** molecular dynamics (MD), fast Fourier transform (FFT), force field (molecular mechanics), N-body simulation
+**Plain:** A fast method for adding up electric pulls and pushes between many charged atoms, even far-apart ones, by spreading charges onto a grid.
+**Simple:** Handle nearby neighbours one by one, but for distant crowds smudge them onto a map and read the overall pull from it.
+
+### quantum computing (qubit)
+**Meaning:** Computation using qubits, which can hold superpositions of 0 and 1 and become entangled, manipulated by quantum gates. Certain algorithms, such as Shor's factoring or quantum chemistry simulation, promise speedups, but current hardware is small and noisy, so error correction remains a central challenge.
+**Usage:** "Quantum computing is not replacing our cluster soon; current qubits are too noisy for this chemistry problem."
+**Related:** Quantum-Resistant Cryptography, density functional theory (DFT), high-performance computing (HPC)
+**Plain:** A kind of computing that uses quantum bits (qubits), which can be in a blend of 0 and 1 at once, to tackle some problems ordinary computers find very hard.
+**Simple:** A normal coin is heads or tails; a qubit is like a spinning coin that is a mix of both until it lands.
+
+### quasi-random sequence (low-discrepancy sequence, Sobol, Halton)
+**Meaning:** Deterministic point sequences, such as Sobol and Halton, that fill a space more evenly than random samples. Used in quasi-Monte Carlo integration, sampling and design of experiments, they often converge close to O(1/N) instead of O(1/√N).
+**Usage:** "Swap the random draws for a scrambled Sobol sequence; the integral converges with a tenth of the samples."
+**Related:** Monte Carlo simulation, Sobol indices, design of experiments (DOE)
+**Plain:** A way of picking sample points that spreads them out evenly instead of purely at random, so fewer samples give a good estimate.
+**Simple:** Planting seeds by hand in a tidy spread rather than throwing a handful, which leaves clumps and bare patches.
+
+### random walk
+**Meaning:** A stochastic process in which a position changes by a sequence of random steps. It models diffusion, Brownian motion and stock prices, underlies Markov chain Monte Carlo, and its spread grows with the square root of the number of steps.
+**Usage:** "Model the tracer as a random walk; the diffusion coefficient comes straight from the step size and rate."
+**Related:** Monte Carlo simulation, Metropolis-Hastings and Gibbs sampling (MCMC samplers), diffusion
+**Plain:** A path made of steps in random directions. It is used to model things like spreading smells, drifting particles and wandering prices.
+**Simple:** Someone flips a coin at each corner to choose left or right; after an hour they have drifted somewhere unpredictable.
+
+### scientific machine learning (SciML)
+**Meaning:** The field combining machine learning with scientific models and simulation, for example physics-informed networks, neural operators, learned surrogates and differentiable simulators. It aims for models that respect physical laws, need less data and run faster than traditional solvers.
+**Usage:** "The SciML approach embeds the conservation law in the model, so it extrapolates better than a plain network."
+**Related:** physics-informed neural network (PINN), neural operator (Fourier neural operator, FNO), surrogate model
+**Plain:** Mixing machine learning (programs that learn from data) with scientific knowledge and simulations, so the results are fast but still respect the laws of nature.
+**Simple:** Teaching an apprentice with both worked examples and the textbook rules, so they guess well and never break the rules.

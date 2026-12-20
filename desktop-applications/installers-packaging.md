@@ -489,3 +489,136 @@
 **Related:** package manager, installer, Winget
 **Plain:** A free tool for Mac computers that installs and updates programs by typing a short command.
 **Simple:** Typing "brew install" plus a program's name, and it downloads and sets it up for you.
+
+### ASAR archive
+**Meaning:** Electron's simple read-only archive format that concatenates an app's source files into one app.asar file, which Electron reads as if it were a directory. It speeds file access on Windows and enables integrity checking; native modules must be unpacked alongside it.
+**Usage:** "The native addon fails to load from inside the ASAR; add it to asarUnpack."
+**Related:** Electron, Electron Fuses, electron-builder / Electron Forge (Electron packaging tools), native module
+**Plain:** A single bundle file holding all the pieces of an Electron app, which the app reads like a folder.
+**Simple:** Packing all your loose papers into one binder so nothing gets lost in transit.
+
+### ClickOnce
+**Meaning:** A Microsoft deployment technology for .NET desktop apps that installs per user from a web page or file share without admin rights and checks for updates automatically on launch.
+**Usage:** "The internal tool still ships via ClickOnce; it updates itself when users start it."
+**Related:** MSIX, auto-updater, MSI (Microsoft Installer), Squirrel.Windows
+**Plain:** A Microsoft way to install a Windows business app from a link without needing admin rights, and keep it updated automatically.
+**Simple:** A magazine subscription where each new issue just appears in your mailbox.
+
+### electron-builder / Electron Forge (Electron packaging tools)
+**Meaning:** Tooling that turns an Electron project into distributable installers and packages, such as NSIS, DMG, MSIX, AppImage, deb and rpm, handling code signing, notarization and auto-update metadata. Forge is the officially maintained toolchain; electron-builder is a popular community alternative.
+**Usage:** "electron-builder signs, notarizes and uploads latest.yml for the auto-updater in one step."
+**Related:** Electron, ASAR archive, notarization, auto-updater
+**Plain:** Tools that take an Electron app and produce ready-to-install files for Windows, Mac and Linux.
+**Simple:** A packing service that boxes your product differently for each country's shipping rules.
+
+### Flathub
+**Meaning:** The main public repository for Flatpak applications, from which most Linux desktops install sandboxed apps. Apps are built from submitted manifests on its build infrastructure and can be marked verified by their developers.
+**Usage:** "Publish the Linux build on Flathub so it works on every distro."
+**Related:** Flatpak, portal (Flatpak portal), Snap, AppImage
+**Plain:** The main online store where Linux users get apps packaged in a safe, self-contained format that works across Linux versions.
+**Simple:** A central farmers' market where every stall follows the same packaging rules.
+
+### icon file (.ico / .icns)
+**Meaning:** Multi-resolution application icon containers: .ico on Windows and .icns on macOS bundle the same artwork at several sizes, so the system picks a sharp version for taskbar, Dock, file lists and HiDPI displays.
+**Usage:** "The taskbar icon is blurry; the .ico is missing the 256-pixel size."
+**Related:** HiDPI display (Retina display, high pixel density), app bundle, installer, asset pipeline
+**Plain:** A file holding an app's icon in several sizes, so it looks sharp whether shown big or tiny.
+**Simple:** One logo printed in several sizes for business cards, posters and signs.
+
+### Mac App Store
+**Meaning:** Apple's storefront for macOS apps, which requires App Sandbox, App Review approval and distribution signed by Apple, and handles purchases, updates and installs. Many pro tools ship outside it, notarized, to avoid sandbox limits.
+**Usage:** "The Mac App Store build can't install the plugin helper because of the sandbox."
+**Related:** App Store (Apple App Store), sandbox (macOS App Sandbox), notarization, Review Guidelines (App Store Review Guidelines)
+**Plain:** Apple's official shop for Mac apps. Apps there are checked by Apple and run with strict safety limits.
+**Simple:** A department store that inspects every product, but won't sell certain power tools.
+
+### Microsoft Store
+**Meaning:** The Windows app storefront that distributes MSIX-packaged apps, Win32 installers and PWAs with built-in updates, licensing and payments, after certification checks.
+**Usage:** "Listing in the Microsoft Store gets us silent updates and no SmartScreen warnings."
+**Related:** MSIX, SmartScreen, App Store (Apple App Store), auto-updater
+**Plain:** Microsoft's official app shop built into Windows, where you can install and update apps safely.
+**Simple:** A mall's own shop where items are checked and come with free delivery of updates.
+
+### portable app (no-install app)
+**Meaning:** An application that runs directly from its folder, archive or removable drive without an installer, keeping its settings beside the executable instead of in system locations like the registry or user profile.
+**Usage:** "Ship a portable zip too, so locked-down users can run it without admin rights."
+**Related:** installer, MSIX, AppImage, Program Files
+**Plain:** A program you can run straight from a folder or USB stick without installing it first. It keeps its settings with itself, not scattered around the computer.
+**Simple:** Like a board game in a box: carry it anywhere and play, no need to set anything up in the house.
+
+### PyInstaller
+**Meaning:** A tool that bundles a Python application with its interpreter and dependencies into a standalone folder or single executable, so end users do not need Python installed. It analyses imports, which can miss dynamically loaded modules that need hidden-import hints.
+**Usage:** "PyInstaller missed the plugin module, so add it as a hidden import in the spec file."
+**Related:** Python, single-file executable, code signing, installer
+**Plain:** A tool that packs a Python program and everything it needs into one runnable file or folder. People can then run it without installing Python.
+**Simple:** Like packing a meal kit with every ingredient and pan included, so the cook needs nothing from their own kitchen.
+
+### self-contained deployment (single-file publish)
+**Meaning:** A .NET publishing mode that bundles the app together with its own copy of the .NET runtime, so it runs on machines without .NET installed; single-file publish further packs everything into one executable.
+**Usage:** "Publish self-contained for win-x64 so customers don't have to install the runtime first."
+**Related:** framework-dependent deployment, Native AOT (.NET), trimming, .NET
+**Plain:** A way to ship a .NET program together with the support software it needs to run. The result can be one file that works on a computer that has nothing extra installed.
+**Simple:** Like a camping lamp that comes with its own batteries instead of needing you to buy the right ones.
+
+### Visual C++ Redistributable (VC++ runtime, vcredist)
+**Meaning:** Microsoft's installable package of the C and C++ runtime libraries, such as vcruntime and msvcp DLLs, that programs built with MSVC need at run time. Missing or mismatched versions cause startup errors about missing DLLs.
+**Usage:** "The crash on clean machines is just a missing VC++ Redistributable; chain it in the installer."
+**Related:** MSVC, DLL, side-by-side assemblies (WinSxS), installer
+**Plain:** A shared set of support files that many Windows programs written in C++ need to start. If it is missing, those programs refuse to open.
+**Simple:** Like a game console that needs the right power adapter: the game is fine, but without the adapter nothing turns on.
+
+### winget (Windows Package Manager)
+**Meaning:** Microsoft's command-line package manager for Windows that installs, upgrades and removes apps from a community manifest repository and the Microsoft Store. Publishers add an app by submitting a YAML manifest pointing to their installer.
+**Usage:** "Submit a winget manifest so people can just run winget install for our app."
+**Related:** package manager, MSIX, Chocolatey, installer
+**Plain:** A built-in Windows tool that installs and updates programs by typing a short command, instead of downloading installers from websites one by one.
+**Simple:** Like ordering from a catalogue by item number instead of visiting every shop yourself.
+
+### AppStream metadata (metainfo.xml)
+**Meaning:** A cross-distribution XML format, usually a .metainfo.xml file, that describes a Linux application's name, summary, screenshots, releases and content rating so software centers and Flathub can display and search it.
+**Usage:** "Flathub rejected the build because the metainfo.xml has no release notes or screenshots."
+**Related:** Flatpak, desktop entry (.desktop file), software center, Flathub
+**Plain:** A small description file that tells Linux app stores how to show a program: its name, pictures, summary and version history.
+**Simple:** Like the back cover of a book in a shop: title, blurb and pictures that help you decide to pick it up.
+
+### AUR (Arch User Repository, PKGBUILD)
+**Meaning:** A community repository of build recipes for Arch Linux; each package is a PKGBUILD shell script describing how to fetch, build and package software, which users build locally with makepkg, often through an AUR helper.
+**Usage:** "There's no official Arch package yet, but someone maintains a PKGBUILD on the AUR."
+**Related:** package manager, makepkg, Arch Linux, build recipe
+**Plain:** A shared collection of recipes that Arch Linux users write so others can build and install programs that are not in the official app list.
+**Simple:** Like a community cookbook: you get the recipe, then cook the dish yourself in your own kitchen.
+
+### Chocolatey (Scoop)
+**Meaning:** Community-driven command-line package managers for Windows. Chocolatey wraps installers in NuGet-based packages, often needing admin rights, while Scoop installs portable apps into the user's folder without elevation.
+**Usage:** "Our dev machines get set up with a Chocolatey script, but I use Scoop since it needs no admin."
+**Related:** winget (Windows Package Manager), NuGet, package manager, portable app (no-install app)
+**Plain:** Tools that let Windows users install and update programs by typing commands, using lists of packages that the community maintains.
+**Simple:** Like a neighbourhood tool library: ask by name and it hands you the right tool, already set up.
+
+### flatpak-builder (Flatpak manifest)
+**Meaning:** The tool that builds a Flatpak app from a JSON or YAML manifest listing the app ID, runtime, SDK, sandbox permissions and the modules to download and compile, producing a reproducible build inside the sandboxed SDK.
+**Usage:** "Add the libsecret module to the Flatpak manifest and rerun flatpak-builder."
+**Related:** Flatpak, Flatpak sandbox, portal (Flatpak portal), AppStream metadata (metainfo.xml)
+**Plain:** A tool that turns a recipe file into a Flatpak, a Linux app package that runs in its own protected space. The recipe lists what to download, build and allow.
+**Simple:** Like a bread machine with a recipe card: load the card and ingredients, and it produces the same loaf every time.
+
+### jpackage
+**Meaning:** A JDK command-line tool that packages a Java application with a trimmed Java runtime into a native installer or app image, such as MSI, DMG, PKG, DEB or RPM, so users do not need Java installed.
+**Usage:** "Use jlink plus jpackage so the Mac build ships as a normal DMG with its own runtime."
+**Related:** jlink, JVM, installer, DMG
+**Plain:** A Java tool that wraps a Java program and the Java engine it needs into a normal installer for Windows, Mac or Linux.
+**Simple:** Like a toy sold with batteries already inside, so it works the moment you unwrap it.
+
+### Native AOT (.NET)
+**Meaning:** A .NET publishing mode that compiles the app ahead of time into a self-contained native executable with no JIT compiler, giving fast startup and small memory use but limiting runtime reflection and dynamic code loading.
+**Usage:** "Native AOT cut startup to 30 ms, but the reflection-based serializer had to switch to source generators."
+**Related:** ahead-of-time compiler (AOT), JIT compiler, trimming, self-contained deployment (single-file publish)
+**Plain:** A way to turn a .NET program fully into machine code before shipping. It starts faster and uses less memory, but some flexible tricks no longer work.
+**Simple:** Like cooking a meal fully before the party instead of at the table: serving is instant, but no last-minute changes.
+
+### Snapcraft (snapcraft.yaml)
+**Meaning:** The tool that builds Snap packages from a snapcraft.yaml file declaring the app's parts, build steps, base, confinement level and interfaces, then publishes them to the Snap Store on chosen channels.
+**Usage:** "Switch the snapcraft.yaml to strict confinement and declare the home and network plugs."
+**Related:** Snap, confinement (Snap confinement), channels (Snap/Flatpak), Flatpak
+**Plain:** A tool that turns a recipe file into a Snap, a Linux app package that carries its own parts and runs in a protected space, and uploads it to the Snap store.
+**Simple:** Like a shipping form that lists what goes in the box, how to pack it, and which shelf it goes on in the warehouse.

@@ -398,3 +398,80 @@
 **Related:** vulnerability management, CVE (Common Vulnerabilities and Exposures), remediation
 **Plain:** The routine of keeping all of an organization's software updated with fixes, especially security fixes, in a careful and planned way.
 **Simple:** Like a building manager regularly replacing worn locks before burglars find them.
+
+### after-action report (AAR)
+**Meaning:** A written review produced after an incident or exercise that records what happened, what went well, what failed and the concrete improvements with owners and deadlines. It turns lessons learned into tracked work.
+**Usage:** "The AAR from the tabletop has six action items; two are logging gaps we still haven't closed."
+**Related:** Lessons learned phase, postmortem (post-incident review, retro), Tabletop exercise, Incident response plan
+**Plain:** A written summary made after an incident or practice drill, listing what went well, what went wrong and what to fix next.
+**Simple:** After a school fire drill, the teachers write down which exits jammed and who will fix them.
+
+### compromise assessment
+**Meaning:** A proactive investigation, usually combining endpoint sweeps, log review and threat hunting, to determine whether an environment is already breached or has been in the past. It is often run before an acquisition, after a near miss or when a threat is suspected but unconfirmed.
+**Usage:** "Before the merger closes, we want a compromise assessment on their domain controllers."
+**Related:** Threat hunting, Dwell time, Indicator of compromise (IOC), DFIR (digital forensics and incident response)
+**Plain:** A check-up to find out whether attackers are already hiding inside an organisation's systems, even if no alarm has gone off.
+**Simple:** Having a house inspected for termites before buying it, even though no damage is visible yet.
+
+### DKIM (DomainKeys Identified Mail)
+**Meaning:** An email authentication method where the sending server signs selected headers and the body, and receivers verify the signature with a public key published in the sender domain's DNS. It proves the domain authorised the message and that signed parts were not altered.
+**Usage:** "DKIM passed for the vendor's domain, so the invoice wasn't spoofed; their mailbox was compromised."
+**Related:** SPF (Sender Policy Framework), DMARC (Domain-based Message Authentication, Reporting and Conformance), business email compromise (BEC), Signature verification
+**Plain:** A way for email to carry a hidden digital seal from the sending organisation. The receiver checks the seal to confirm the email really came from that organisation and wasn't changed.
+**Simple:** A wax seal on a letter: if it's intact and matches the sender's stamp, nobody tampered with it.
+
+### DMARC (Domain-based Message Authentication, Reporting and Conformance)
+**Meaning:** A DNS-published email policy that requires SPF or DKIM to pass and align with the visible From domain, tells receivers whether to accept, quarantine or reject failing mail, and sends aggregate and failure reports back to the domain owner.
+**Usage:** "Move DMARC from p=none to p=reject once the reports show all our senders aligned."
+**Related:** SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), phishing (spear phishing), business email compromise (BEC)
+**Plain:** A rule an organisation publishes telling other email systems what to do with messages that pretend to come from it but fail checks, and asking for reports back.
+**Simple:** A company telling the post office: "if a letter claims to be from us without our seal, bin it and tell us."
+
+### NIST SP 800-61 (Computer Security Incident Handling Guide)
+**Meaning:** A US NIST special publication on building and running incident response. Its classic four-phase lifecycle (preparation; detection and analysis; containment, eradication and recovery; post-incident activity) is still widely used, while Revision 3 (2025) reorganises the guidance around NIST CSF 2.0.
+**Usage:** "Our IR plan follows the 800-61 lifecycle, so auditors map it straight to the controls."
+**Related:** Incident response plan, PICERL (SANS incident response model), Containment phase, Lessons learned phase
+**Plain:** A free US government guide on how organisations should prepare for, handle and learn from security incidents.
+**Simple:** The official first-aid manual that tells every workplace how to prepare, treat, and review an injury.
+
+### ransomware response
+**Meaning:** The incident response process specific to ransomware: isolating affected systems, scoping encryption and data theft, preserving evidence, checking backup integrity, handling legal, regulatory and extortion decisions, then rebuilding and restoring safely.
+**Usage:** "Ransomware response step one: pull the hypervisor hosts off the network before the backups get hit."
+**Related:** ransomware, immutable backup, Containment phase, Volume Shadow Copies (VSS, Volume Shadow Copy Service)
+**Plain:** The set of steps an organisation follows when ransomware locks its files: stop the spread, see what was hit or stolen, decide on next steps and restore from backups.
+**Simple:** After a flood, you shut off the water, check what's ruined, call insurance, then dry and rebuild room by room.
+
+### SPF (Sender Policy Framework)
+**Meaning:** An email authentication method where a domain publishes a DNS TXT record listing the servers allowed to send mail for it, which receivers check against the envelope sender. It does not protect the visible From address on its own, which is why DMARC alignment exists.
+**Usage:** "Add the new mail provider to the SPF record before the 10-lookup limit bites us."
+**Related:** DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and Conformance), phishing (spear phishing), business email compromise (BEC)
+**Plain:** A public list an organisation puts online naming which computers are allowed to send its email, so others can spot fakes.
+**Simple:** A company's official list of approved couriers; a parcel from anyone else is suspicious.
+
+### forensic readiness
+**Meaning:** Preparing an organisation before any incident so evidence can be collected quickly and reliably: enabling the right logs and retention, syncing clocks, deploying collection tools, and defining evidence-handling procedures. It lowers investigation cost and time.
+**Usage:** "Forensic readiness means command-line logging is on and kept for 90 days before we need it."
+**Related:** Incident response plan, Evidence handling, log time synchronization (NTP for logs), Log source
+**Plain:** Getting set up in advance so that, if something bad happens, the evidence you need already exists and can be gathered quickly.
+**Simple:** Installing security cameras before a break-in, not after it.
+
+### illicit consent grant (OAuth consent phishing)
+**Meaning:** An attack where a user is tricked into approving a malicious OAuth application's permission request, giving the attacker token-based access to mail, files or other data without stealing the password. Password resets do not remove it; the app grant must be revoked.
+**Usage:** "Resetting her password won't help; it's an illicit consent grant, so revoke the app's tokens."
+**Related:** OAuth 2.0, Consent screen, phishing (spear phishing), Identity provider (IdP)
+**Plain:** A scam where someone is fooled into clicking "Allow" for a fake app, which then gets access to their email or files without needing their password.
+**Simple:** Signing a form that lets a stranger collect your mail, thinking it was a delivery receipt.
+
+### IR retainer (incident response retainer)
+**Meaning:** A pre-arranged contract with an external incident response firm that guarantees fast engagement, agreed rates and response times when an incident happens. Unused hours are often converted into readiness services like tabletop exercises.
+**Usage:** "Call the IR retainer now; their SLA is four hours to have someone on the case."
+**Related:** Incident response plan, DFIR (digital forensics and incident response), Tabletop exercise, postmortem (post-incident review, retro)
+**Plain:** An agreement signed in advance with outside security experts so they can start helping straight away when an attack happens.
+**Simple:** Having a plumber on call with a signed deal, so they come at 2 a.m. without haggling.
+
+### PICERL (SANS incident response model)
+**Meaning:** The six-phase incident response model associated with SANS: Preparation, Identification, Containment, Eradication, Recovery and Lessons learned. It is a common alternative to the NIST SP 800-61 lifecycle, splitting the same work into finer steps.
+**Usage:** "In PICERL terms we're past containment; eradication means reimaging all three hosts."
+**Related:** NIST SP 800-61 (Computer Security Incident Handling Guide), Containment phase, Eradication phase, Lessons learned phase
+**Plain:** A six-step plan for handling security incidents: get ready, spot the problem, stop it spreading, remove it, get back to normal, and learn from it.
+**Simple:** Handling a kitchen fire: keep an extinguisher, notice smoke, close the door, put it out, clean up, then fix the faulty toaster.

@@ -594,3 +594,129 @@
 **Related:** process, PID 1, orphan process, signal
 **Plain:** A finished program that still takes up a slot in the system's list because the program that started it never checked how it ended.
 **Simple:** A returned rental car still listed as out because nobody at the desk has signed the return form yet.
+
+### Linux boot process (boot sequence)
+**Meaning:** The sequence that starts a Linux system: firmware (BIOS or UEFI) initializes hardware, a bootloader such as GRUB loads the kernel and initramfs, the kernel mounts the root filesystem and starts init (usually systemd) as PID 1.
+**Usage:** "It hangs after the bootloader, so check the kernel command line and initramfs."
+**Related:** UEFI (Unified Extensible Firmware Interface), Bootloader, initramfs (dracut), systemd
+**Plain:** The steps a Linux computer goes through when switched on, from basic hardware checks to loading the main system and starting services.
+**Simple:** Opening a shop: unlock the door, switch on lights, start the till, then let customers in.
+
+### CFS and EEVDF (Linux CPU scheduler)
+**Meaning:** The Linux kernel's fair-share CPU schedulers: CFS (Completely Fair Scheduler) gave runnable tasks CPU time weighted by nice values; since kernel 6.6 EEVDF (Earliest Eligible Virtual Deadline First) replaced it, improving latency fairness.
+**Usage:** "Raise the batch job's nice value so the scheduler gives the API threads a bigger share."
+**Related:** system scheduler (sched), nice / ionice, context switch
+**Plain:** The part of Linux that decides which program gets to use the processor next, sharing time fairly according to each program's priority.
+**Simple:** A teacher handing the microphone around so everyone gets fair turns, more often for those with priority.
+
+### bpftrace and BCC (eBPF tracing tools)
+**Meaning:** Toolkits for writing eBPF programs that trace kernel and user-space events on live systems: bpftrace offers a concise one-liner language, BCC provides ready-made tools and Python bindings.
+**Usage:** "A bpftrace one-liner showed which process was hammering open() calls."
+**Related:** eBPF (Extended Berkeley Packet Filter), tracing tool (strace, ltrace, dtrace, eBPF), Kprobes (Kernel Probes)
+**Plain:** Tools that let engineers safely watch what's happening deep inside a running Linux computer, without restarting or changing it.
+**Simple:** Placing small sensors in a running factory to count what passes, without stopping the machines.
+
+### ext4 and XFS (Linux filesystems)
+**Meaning:** The two mainstream journaling filesystems on Linux: ext4 is the long-standing general-purpose default, while XFS excels with large files and parallel I/O and is the default on Red Hat-family distributions.
+**Usage:** "Format the data volume as XFS; it handles these huge parallel writes better than ext4."
+**Related:** file system (filesystem), Journaling / copy-on-write, Inode
+**Plain:** The two most common ways Linux organizes files on a disk. Both keep a log of changes to recover safely after a crash.
+**Simple:** Two filing systems for an office: both keep records safe, one suits huge folders better.
+
+### hard link
+**Meaning:** An additional directory entry pointing to the same inode as an existing file, so both names share identical data and metadata; the data remains until every link is removed, and links cannot cross filesystems.
+**Usage:** "The backups use hard links, so unchanged files take no extra space."
+**Related:** Inode, Symlink (Symbolic Link), file system (filesystem)
+**Plain:** A second name for the same file on a disk. Both names lead to the same contents, which stay until every name is deleted.
+**Simple:** One house with two front doors on different streets: same rooms whichever door you use.
+
+### iowait (I/O wait)
+**Meaning:** CPU time reported as idle while at least one task is waiting for disk or other block I/O to complete; high iowait signals a storage bottleneck rather than CPU saturation.
+**Usage:** "Load is high but iowait is at 60%, so it's the disk, not the CPU."
+**Related:** load average, CPU time (user time, system time), I/O scheduler (mq-deadline, kyber, none)
+**Plain:** Time the processor spends doing nothing because it is waiting for the disk. A lot of it means the disk is slowing things down.
+**Simple:** A chef standing idle because the delivery of ingredients hasn't arrived.
+
+### kernel command line (boot parameters)
+**Meaning:** Parameters passed to the Linux kernel by the bootloader at startup, such as root device, console and feature switches, readable at /proc/cmdline.
+**Usage:** "Add a boot parameter to the kernel command line to disable that driver."
+**Related:** Linux boot process (boot sequence), Bootloader, sysctl
+**Plain:** Settings handed to the core of Linux at the moment it starts, which change how it behaves from the very beginning.
+**Simple:** Instructions given to a pilot before take-off that shape the whole flight.
+
+### orphan process
+**Meaning:** A process whose parent exited while it kept running; the kernel reparents it to init (PID 1) or a designated subreaper, which then waits on it so it does not become a lasting zombie.
+**Usage:** "The worker became an orphan when the shell died, and systemd adopted it."
+**Related:** zombie process (defunct process), PID 1 behaviour in containers, systemd
+**Plain:** A running program whose starting program has ended. The system hands it to a caretaker process that looks after it.
+**Simple:** A child whose guardian leaves; a foster carer steps in to look after them.
+
+### process states (R, S, D, Z, T)
+**Meaning:** Linux task states shown by ps and top: R running or runnable, S interruptible sleep, D uninterruptible sleep usually waiting on I/O, Z zombie, and T stopped or traced.
+**Usage:** "Those threads are stuck in D state, so the NFS mount is hung."
+**Related:** zombie process (defunct process), load average, iowait (I/O wait)
+**Plain:** Single-letter labels showing what each running program is doing: working, resting, stuck waiting for the disk, finished but not cleaned up, or paused.
+**Simple:** Status lights on taxis: driving, parked, waiting in traffic, off duty, or stopped by police.
+
+### PSI (pressure stall information)
+**Meaning:** Linux kernel metrics under /proc/pressure and cgroups that report the share of time tasks were stalled waiting for CPU, memory or I/O, giving a direct measure of resource contention.
+**Usage:** "Memory PSI hit 30% before the OOM, so it was thrashing long before it died."
+**Related:** cgroup v2 (unified hierarchy), memory pressure (OOM policy), load average
+**Plain:** Numbers from Linux that show how much time programs spent stuck waiting for processor, memory or disk. Higher numbers mean more struggle.
+**Simple:** Measuring how long shoppers queue at the tills, rather than just counting customers.
+
+### RSS and VSZ (resident set size, virtual size)
+**Meaning:** Process memory measures: RSS is the physical RAM currently mapped by the process including shared pages, while VSZ is its total virtual address space, mostly reserved and not actually in use.
+**Usage:** "VSZ is 30 GB but RSS is 800 MB, so the app isn't really using that much memory."
+**Related:** footprint (memory footprint), Page cache, OOM killer
+**Plain:** Two ways of measuring a program's memory: how much real memory it is actually holding, and how much it has reserved on paper.
+**Simple:** Flat space you're living in, versus all the rooms your lease lets you use.
+
+### sshd hardening
+**Meaning:** Configuring the SSH server to reduce attack surface: key-only authentication, no root login, limited users and ciphers, modern key exchange, rate limiting and, often, access only via a bastion or VPN.
+**Usage:** "sshd hardening is in the base image: no passwords, no root, keys only."
+**Related:** SSH (Secure Shell), Bastion host, Security group (SG)
+**Plain:** Tightening the settings of the remote login service on a server so attackers have fewer ways in, such as banning passwords and root login.
+**Simple:** Replacing a door's simple latch with a key-only lock and removing the spare under the mat.
+
+### steal time (CPU steal)
+**Meaning:** CPU time a virtual machine wanted to run but the hypervisor gave to other guests on the same host; high steal shows up as %st in top and indicates noisy neighbors or overcommitted hosts.
+**Usage:** "Latency spiked with 25% steal time, so a noisy neighbor took our CPU."
+**Related:** vCPU (virtual CPU), burstable instance (CPU credits), Hypervisor Type 1 (bare-metal)
+**Plain:** Processor time a rented cloud computer wanted but didn't get, because the shared physical machine was busy serving others.
+**Simple:** Waiting for the shared office printer because colleagues keep sending jobs ahead of you.
+
+### systemctl
+**Meaning:** The command-line tool for controlling systemd: starting, stopping, enabling and inspecting units such as services, timers and mounts. It talks to the systemd manager over D-Bus and reports unit state and recent logs.
+**Usage:** "Run systemctl status nginx to see why it failed, then systemctl enable it so it starts on boot."
+**Related:** systemd, unit file, journalctl, daemon
+**Plain:** A command that lets an administrator start, stop and check the background programs a Linux computer runs, and choose which ones start automatically.
+**Simple:** Like a building's control panel where you switch the lifts, lights and heating on or off and see which ones are broken.
+
+### udev (device manager)
+**Meaning:** The Linux user-space device manager that receives kernel events when hardware appears or disappears, creates and names device nodes under /dev, and runs matching rules to set permissions, symlinks or scripts.
+**Usage:** "Add a udev rule so the USB serial adapter always shows up as /dev/gps instead of a random ttyUSB number."
+**Related:** device file, kernel module, systemd, hotplug
+**Plain:** The part of Linux that notices when you plug in or remove hardware and sets it up, giving it a name and the right access settings.
+**Simple:** When you plug in a USB stick, a helper spots it, labels it and puts it where your programs can find it.
+
+### umask (file mode creation mask)
+**Meaning:** A per-process bit mask that removes permission bits from newly created files and directories. With the common umask 022, new files get 644 and directories 755, so group and others cannot write.
+**Usage:** "The deploy user had umask 077, so the web server couldn't read the files it uploaded."
+**Related:** file permissions, chmod, POSIX, process
+**Plain:** A setting that decides which access rights are automatically taken away from every new file a program creates, so files are not too open by default.
+**Simple:** Like a stamp that crosses out "others may edit" on every new form before anyone fills it in.
+
+### uninterruptible sleep (D state)
+**Meaning:** A Linux process state in which a task waits inside the kernel, usually for disk or network file system I/O, and does not respond to signals, including SIGKILL. Many D-state tasks raise load average and often point to stuck storage.
+**Usage:** "Half the workers are in D state on the NFS mount, so kill -9 won't help until the storage comes back."
+**Related:** load average, process state, NFS, I/O wait
+**Plain:** A state where a program is stuck waiting deep inside the system, usually for a slow disk, and cannot even be forced to quit until the wait ends.
+**Simple:** Like a customer frozen at a counter waiting for a slow clerk; security can't escort them out until the paperwork arrives.
+
+### vmstat, iostat and sar (sysstat tools)
+**Meaning:** Classic Unix command-line tools for system performance: vmstat shows memory, swapping, run queue and CPU, iostat shows per-disk throughput, latency and utilization, and sar records these counters over time for later analysis.
+**Usage:** "Run iostat -x 1 while the job is going; if await is high and util is near 100%, the disk is the bottleneck."
+**Related:** load average, I/O wait, swap, USE method
+**Plain:** Simple text tools that show how busy a server's processor, memory and disks are, either live or as a history of the past hours.
+**Simple:** Like a car dashboard showing speed, fuel and engine heat, plus a trip recorder you can replay later.

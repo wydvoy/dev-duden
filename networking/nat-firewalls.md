@@ -392,3 +392,101 @@
 **Related:** least privilege, mTLS, VPN, identity provider
 **Plain:** A security approach where nothing is trusted just because it is inside the company network. Every person and device has to prove who they are, every time.
 **Simple:** Every room in the office needs your badge, not just the front door.
+
+### fail2ban
+**Meaning:** An intrusion prevention daemon that watches log files for repeated failures, such as bad SSH logins, and temporarily bans the offending IP addresses by adding firewall rules.
+**Usage:** "fail2ban banned 300 IPs overnight for SSH brute-forcing, but key-only auth is the real fix."
+**Related:** brute-force attack, SSH, iptables, rate limiting
+**Plain:** A tool that watches a server's records for someone guessing passwords again and again, then blocks that address for a while.
+**Simple:** A building guard who sees the same stranger try ten wrong door codes and bars them from the lobby for an hour.
+
+### hairpin NAT (NAT loopback, NAT reflection)
+**Meaning:** A router feature that lets a host inside a NAT reach an internal server through the network's own public address, by translating and sending the traffic back into the same interface. Without it, internal clients must use split DNS.
+**Usage:** "The game server works from outside but not from the LAN because the router has no hairpin NAT."
+**Related:** NAT (Network Address Translation), port forwarding, split-horizon DNS (split DNS), SNAT / DNAT (source and destination NAT)
+**Plain:** A home or office router trick that lets a computer inside reach another inside device using the public internet address, with the router turning the traffic straight back in.
+**Simple:** Mailing a letter to your own flatmate at your own address, and the post office drops it back through your door.
+
+### implicit deny (default deny)
+**Meaning:** The firewall or access-control principle that anything not explicitly allowed by a rule is blocked, often enforced by an invisible final deny rule at the end of every rule list.
+**Usage:** "The new port is open on the host but implicit deny on the security group still drops it."
+**Related:** allowlist, least privilege, ACL (access control list), NACL (network ACL)
+**Plain:** A safety rule meaning everything is blocked unless someone specifically allowed it. If no rule mentions it, the answer is no.
+**Simple:** A party with a guest list: if your name is not on it, you do not get in.
+
+### masquerading (IP masquerade)
+**Meaning:** A form of source NAT where outgoing packets are rewritten to the current address of the outbound interface, chosen dynamically, so a whole private network shares one public address. Common on Linux with iptables or nftables and on home routers.
+**Usage:** "Enable masquerading on eth0 so the containers can reach the internet through the host address."
+**Related:** SNAT / DNAT (source and destination NAT), NAT (Network Address Translation), netfilter / conntrack, iptables
+**Plain:** A router setting that makes all devices on a private network appear to the internet as the router itself, using whatever public address the router has right now.
+**Simple:** Everyone in a house posts letters with the house's return address, and replies get sorted to the right person inside.
+
+### microsegmentation
+**Meaning:** Applying fine-grained network policy per workload, service or process, rather than per subnet, so each component can only talk to the specific peers it needs. A core zero-trust technique that limits lateral movement after a breach.
+**Usage:** "With microsegmentation the payments pods can reach the database, and nothing else in the cluster can."
+**Related:** zero trust, network segmentation, Kubernetes NetworkPolicy, lateral movement
+**Plain:** Splitting a network into many tiny walled areas so each program can only talk to the few others it really needs. An intruder in one spot cannot wander around.
+**Simple:** Each office has its own keycard rule, so a visitor badge opens the meeting room but not the server room.
+
+### NAC (network access control)
+**Meaning:** Systems that decide whether a device may join a network, and with what access, based on identity and posture such as patch level or antivirus status. Typically built on 802.1X, RADIUS and VLAN assignment.
+**Usage:** "Unpatched laptops fail the NAC posture check and land on the remediation VLAN."
+**Related:** 802.1X, RADIUS, VLAN, zero trust
+**Plain:** A gatekeeper for a company network that checks who you are and whether your device is healthy and up to date before letting it connect.
+**Simple:** A gym checks your membership card and that you have clean shoes before letting you onto the floor.
+
+### netfilter / conntrack
+**Meaning:** Netfilter is the Linux kernel packet-processing framework of hooks that iptables and nftables program; conntrack is its connection-tracking table that records flows so stateful rules and NAT work. A full conntrack table drops new connections.
+**Usage:** "The node dropped packets because the conntrack table hit nf_conntrack_max under load."
+**Related:** iptables, nftables, stateful firewall, masquerading (IP masquerade)
+**Plain:** The part of Linux that inspects every network packet and remembers ongoing conversations, so firewall rules can let replies back in and address rewriting works.
+**Simple:** A receptionist logs every visitor who goes in, so when someone comes back out they know who it was.
+
+### NGFW (next-generation firewall)
+**Meaning:** A firewall that adds application awareness, user identity, intrusion prevention and often TLS inspection on top of classic port and address filtering, so policy can say which applications and users may do what.
+**Usage:** "The NGFW identifies the traffic as file sharing even though it runs over port 443."
+**Related:** stateful firewall, IDS / IPS, TLS inspection (TLS interception), deep packet inspection
+**Plain:** A smarter network guard that looks at which app and which person a connection belongs to, not just its address, and can spot and block known attacks.
+**Simple:** An airport check that asks who you are and what is in your bag, not just which gate you are heading to.
+
+### port knocking
+**Meaning:** Keeping a service's port closed until a client sends a secret sequence of connection attempts to other ports, after which the firewall opens the real port for that source address. Seen as an obscurity layer, not a substitute for authentication.
+**Usage:** "SSH stays closed until you knock on 7000, 8000 and 9000 in order."
+**Related:** fail2ban, firewall, security through obscurity, SSH
+**Plain:** A hidden door trick: the server ignores you until you try a secret series of closed doors in the right order, then it opens the real one for you.
+**Simple:** A clubhouse door only opens after you knock twice, pause, then knock three times.
+
+### security zone (trust zone)
+**Meaning:** A group of interfaces or networks sharing a trust level, such as inside, DMZ and outside, so firewall policy is written between zones rather than per interface.
+**Usage:** "Add the new subnet to the DMZ security zone so the existing inter-zone rules apply."
+**Related:** DMZ (demilitarized zone), network segmentation, implicit deny (default deny), firewall
+**Plain:** Sorting parts of a network into areas by how much they are trusted, like internal, public-facing and internet, then writing rules about what may move between areas.
+**Simple:** A hotel has public lobby, guest floors and staff-only areas, with rules for who may pass between them.
+
+### SNAT / DNAT (source and destination NAT)
+**Meaning:** Two kinds of address translation: SNAT rewrites the source address of outgoing packets, for example to share a public IP; DNAT rewrites the destination of incoming packets, for example to forward a public port to an internal server.
+**Usage:** "We DNAT port 443 on the edge to the ingress controller and SNAT outbound traffic through the gateway."
+**Related:** NAT (Network Address Translation), port forwarding, masquerading (IP masquerade), netfilter / conntrack
+**Plain:** Two ways a router swaps addresses: one changes the sender's address on traffic going out, the other changes where incoming traffic is delivered inside.
+**Simple:** The mailroom stamps the company address on outgoing letters, and routes incoming letters to the right desk.
+
+### Snort / Suricata
+**Meaning:** Widely used open-source network intrusion detection and prevention engines that inspect traffic against signature rules, with Suricata adding multithreading and protocol logging. They can run passively as an IDS or inline as an IPS.
+**Usage:** "Suricata flagged the beaconing traffic with an emerging-threats rule."
+**Related:** IDS / IPS, deep packet inspection, network tap, NGFW (next-generation firewall)
+**Plain:** Free tools that watch network traffic for patterns matching known attacks, and can either raise an alarm or block the traffic.
+**Simple:** A security camera with a list of known shoplifter tricks that sounds an alarm, or locks the door, when it spots one.
+
+### ufw / firewalld
+**Meaning:** Front-end tools that simplify Linux firewall management: ufw (Uncomplicated Firewall) is the Ubuntu default with short allow and deny commands, firewalld is the Fedora and RHEL default organised around zones and services. Both write nftables or iptables rules underneath.
+**Usage:** "Just run ufw allow 22/tcp before you enable it, or you'll lock yourself out."
+**Related:** iptables, nftables, netfilter / conntrack, security zone (trust zone)
+**Plain:** Easy-to-use control panels for the firewall built into Linux, letting you open or close network doors with simple commands.
+**Simple:** A TV remote with big labelled buttons instead of opening the back of the set to adjust wires.
+
+### UPnP / NAT-PMP (automatic port mapping)
+**Meaning:** Protocols that let devices on a home network ask the router to open and forward ports automatically: UPnP IGD is widespread, NAT-PMP and its successor PCP come from Apple and the IETF. Convenient for games and calls, but a security risk.
+**Usage:** "The console's NAT type is strict because UPnP is disabled on the router."
+**Related:** port forwarding, NAT traversal, NAT (Network Address Translation), hairpin NAT (NAT loopback, NAT reflection)
+**Plain:** Features that let a game console or app ask your home router to open a door for incoming connections, without you changing router settings by hand.
+**Simple:** A guest texts the doorman "let my friend in at 8" and the doorman does it without asking you.

@@ -1224,3 +1224,31 @@
 **Related:** environment variable, shell, executable
 **Plain:** A setting that tells the computer which folders to look in when you type a program's name, so you don't have to give its full location.
 **Simple:** Like a list of drawers you always check, in order, when hunting for your keys.
+
+### WSL (Windows Subsystem for Linux)
+**Meaning:** A Windows feature that runs Linux distributions alongside Windows; WSL 2 uses a lightweight VM with a real Linux kernel, file sharing with Windows and support for Linux GUI apps.
+**Usage:** "Build the Linux package in WSL so you don't need a separate VM."
+**Related:** virtual machine, Linux, Docker, cross-platform
+**Plain:** A Windows feature that lets you run Linux and its programs on a Windows computer without a separate machine.
+**Simple:** Like having a second kitchen inside your house for a different cuisine, sharing the same front door.
+
+### Group Policy (ADMX templates)
+**Meaning:** The Windows mechanism for centrally configuring computers and users in a managed organisation; apps publish ADMX/ADML templates so administrators can set their options, which land in policy registry keys the app reads and enforces.
+**Usage:** "Ship an ADMX template so IT can disable auto-update through Group Policy."
+**Related:** registry, enterprise deployment, MDM, configuration management
+**Plain:** A way for company IT staff to set rules and settings for all work computers at once, including what a particular program may do.
+**Simple:** Like a school setting the rules for every classroom from the head office.
+
+### pen input (Windows Ink, stylus input)
+**Meaning:** Windows APIs for pen and stylus input that deliver pressure, tilt, eraser and barrel-button data via pointer messages, and offer ink rendering and recognition through Windows Ink controls.
+**Usage:** "Read pressure from the pointer events so brush width follows the stylus."
+**Related:** pointer events, touch input, digitizer, low-latency input
+**Plain:** Windows support for drawing with a digital pen, including how hard you press and how you tilt it.
+**Simple:** Like a pencil that draws darker when you press harder.
+
+### precision touchpad (high-resolution scrolling)
+**Meaning:** Touchpads that report raw multi-finger contacts to the OS, which handles gestures and sends fine-grained scroll deltas; apps must handle fractional or small wheel deltas instead of assuming fixed 120-unit notches.
+**Usage:** "Scrolling jumps on laptops because we round wheel deltas to whole notches."
+**Related:** pointer events, gesture recognition, inertial scrolling, mouse wheel
+**Plain:** Modern laptop touchpads that send smooth, small scrolling movements and multi-finger gestures, which programs must handle without jerky jumps.
+**Simple:** Like a dimmer that slides smoothly instead of a switch with three fixed settings.

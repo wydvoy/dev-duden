@@ -29,3 +29,31 @@ Terms for Linux display servers, desktop environments and app packaging.
 **Related:** Wayland, window manager (WM), desktop environment (DE, GNOME, KDE Plasma)
 **Plain:** The older system Linux and Unix computers used for decades to show program windows on screen and handle mouse and keyboard input.
 **Simple:** Like an old switchboard that connects every program to the screen and keyboard, now being replaced.
+
+### XWayland
+**Meaning:** An X11 server that runs as a client of a Wayland compositor, letting legacy X11 applications display on a Wayland desktop. Those apps work but miss Wayland features such as proper per-monitor fractional scaling.
+**Usage:** "The app is blurry on the laptop because it's running under XWayland, not native Wayland."
+**Related:** Wayland, X11 (X Window System, Xorg), compositor (desktop compositor, compositing window manager), HiDPI display (Retina display, high pixel density)
+**Plain:** A compatibility helper that lets older Linux programs built for the old display system run on the newer one.
+**Simple:** A travel adapter that lets an old plug work in a new kind of socket.
+
+### libadwaita
+**Meaning:** A GNOME library built on GTK 4 that provides widgets, styling and adaptive layouts following the GNOME Human Interface Guidelines, including dark mode and accent colours. It is the standard for new GNOME apps.
+**Usage:** "Build it with libadwaita so it matches GNOME and adapts to narrow windows."
+**Related:** GTK, GNOME, Human Interface Guidelines, dark mode integration
+**Plain:** A toolkit of ready-made buttons, panels and styles for Linux apps that should look and feel like the GNOME desktop.
+**Simple:** A furniture kit in a store's own house style, so your room matches the rest of the showroom.
+
+### PipeWire
+**Meaning:** A Linux multimedia server that handles audio and video streams between apps and devices, replacing PulseAudio and JACK. On Wayland, screen sharing works by a portal granting the app a PipeWire video stream of the screen.
+**Usage:** "Screen sharing is black on Wayland; check that the PipeWire portal is running."
+**Related:** Wayland, portal (Flatpak portal), screen capture, PulseAudio
+**Plain:** Linux software that moves sound and video between programs and devices. On newer Linux desktops it also delivers the picture when you share your screen.
+**Simple:** A building's central switchboard that routes every phone and video call to the right room.
+
+### xdg-open
+**Meaning:** A Linux command that opens a file or URL with the user's preferred application for its type, according to the desktop environment's settings. Apps call it, or a portal equivalent, instead of hard-coding a specific viewer or browser.
+**Usage:** "Don't spawn Firefox directly; call xdg-open on the link."
+**Related:** XDG directories (Linux), MIME type, portal (Flatpak portal), default app
+**Plain:** A Linux command that opens a file or web link in whatever app you normally use for it.
+**Simple:** Telling a receptionist "please pass this to whoever handles invoices" rather than naming a person.

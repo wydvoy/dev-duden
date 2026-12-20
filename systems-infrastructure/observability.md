@@ -223,3 +223,94 @@
 **Related:** profiling, profiler, flame graph, APM (application performance monitoring)
 **Plain:** Constantly measuring, in the live system, which parts of the code use the most processing power and memory, and keeping that history to compare over time.
 **Simple:** Like a store keeping all-day records of which aisles are busiest, instead of counting shoppers only on one afternoon.
+
+### trace context propagation (W3C traceparent)
+**Meaning:** Passing trace and span identifiers from one service to the next, usually in request headers, so a distributed trace stays connected across process boundaries. The W3C Trace Context standard defines the traceparent and tracestate headers for this.
+**Usage:** "The trace breaks at the queue because nobody propagates traceparent into the message headers."
+**Related:** distributed tracing, span, OpenTelemetry, correlation ID
+**Plain:** Handing a tracking number from one part of a system to the next, so a single user request can be followed through all the services it touches.
+**Simple:** Like a parcel label that stays on the box through every depot, so you can trace its whole journey.
+
+### monitoring agent (host agent)
+**Meaning:** A daemon installed on each host or node that collects local metrics, logs and sometimes traces, enriches them with host metadata and forwards them to a monitoring backend. It often runs as a DaemonSet on Kubernetes.
+**Usage:** "Roll the host agent out as a DaemonSet so every node ships its metrics and container logs."
+**Related:** observability, DaemonSet, telemetry, log shipper
+**Plain:** A small background program on each server that gathers health numbers and logs and sends them to a central monitoring service.
+**Simple:** Like a weather station on every rooftop that keeps reporting readings back to the central forecast office.
+
+### Fluentd and Fluent Bit (log shipper)
+**Meaning:** Open-source log collectors that read logs from files, containers or sockets, parse and filter them, and forward them to destinations such as Elasticsearch, Loki or object storage. Fluent Bit is the lightweight agent; Fluentd is the heavier aggregator with more plugins.
+**Usage:** "Fluent Bit tails the container logs on each node and forwards them to the central aggregator."
+**Related:** log aggregation, structured logging, monitoring agent, ELK stack
+**Plain:** Programs that pick up log messages from many machines, tidy them up and send them to one place where people can search them.
+**Simple:** Like a postal van that collects letters from every house, sorts them and delivers them to the central archive.
+
+### Jaeger and Zipkin (tracing backends)
+**Meaning:** Open-source distributed tracing systems that receive spans from instrumented services, store them and provide a UI to search traces and view request timelines. Jaeger ingests OpenTelemetry (OTLP) data natively, and OpenTelemetry can also export to Zipkin.
+**Usage:** "Open the trace in Jaeger and you'll see the payment call takes 800 ms of the 900."
+**Related:** distributed tracing, span, OpenTelemetry, trace context propagation
+**Plain:** Tools that collect and display the step-by-step path of requests through many services, showing where time is spent.
+**Simple:** Like a delivery-tracking website showing each stop a parcel made and how long it waited at each.
+
+### telemetry sampling (head-based and tail-based sampling)
+**Meaning:** Keeping only a subset of telemetry to control cost. Head-based sampling decides when a trace starts; tail-based sampling decides after the trace completes, so it can keep all errors and slow requests while dropping most normal ones.
+**Usage:** "Switch to tail-based sampling so we keep every trace with an error but only 1% of the healthy ones."
+**Related:** distributed tracing, OpenTelemetry Collector, telemetry, cardinality
+**Plain:** Saving only some of the records a system produces, and choosing which ones after seeing how each request ended, so the interesting ones are kept.
+**Simple:** Like keeping only the security footage where something happened, decided after watching it, instead of keeping every hour.
+
+### OpenMetrics (/metrics endpoint)
+**Meaning:** A text format, derived from the Prometheus exposition format, for publishing metrics over HTTP, usually at a /metrics endpoint. Each line holds a metric name, labels and a value, with type and help metadata.
+**Usage:** "Expose a /metrics endpoint in OpenMetrics format and Prometheus will scrape it automatically."
+**Related:** Prometheus, scrape, metric, label
+**Plain:** A standard way for a program to publish its health numbers as a simple text page that monitoring tools can read.
+**Simple:** Like a scoreboard posted at a fixed spot that anyone can walk by and read at any time.
+
+### OpenTelemetry Collector (OTel Collector)
+**Meaning:** A vendor-neutral service that receives telemetry (traces, metrics, logs), processes it through pipelines (batching, filtering, sampling, enrichment) and exports it to one or more backends. It runs as an agent on each host or as a central gateway.
+**Usage:** "Point the apps at the OTel Collector so we can switch backends without redeploying every service."
+**Related:** OpenTelemetry, telemetry, tail-based sampling, monitoring agent
+**Plain:** A middleman program that gathers monitoring data from many applications, cleans it up, and sends it to whichever monitoring tools you use.
+**Simple:** Like a mail sorting centre: letters arrive from everywhere, get sorted and bundled, then go to the right addresses.
+
+### push vs pull metrics (Pushgateway, StatsD)
+**Meaning:** Two ways to collect metrics: in pull, the server scrapes each target's endpoint on a schedule (Prometheus); in push, applications send metrics to a collector (StatsD, OTLP). Pushgateway lets short-lived jobs push to a pull-based system.
+**Usage:** "Batch jobs die before the next scrape, so they push their final counts to the Pushgateway."
+**Related:** scrape, Prometheus, metric, OpenTelemetry Collector
+**Plain:** Two ways of gathering health numbers: either the monitoring system asks each program regularly, or each program sends its numbers in by itself.
+**Simple:** Like a teacher collecting homework from every desk, versus students dropping theirs in a tray at the door.
+
+### recording rule and alerting rule (Prometheus rules)
+**Meaning:** Prometheus rule types evaluated on a schedule: a recording rule precomputes a PromQL expression and stores it as a new series for fast dashboards; an alerting rule fires an alert when an expression returns results, optionally only after they persist for a set duration.
+**Usage:** "Add a recording rule for the 5-minute error rate, then base the alerting rule on that."
+**Related:** PromQL, Prometheus, alerting, SLO
+**Plain:** Saved formulas in a monitoring system: some calculate and store common totals ahead of time, others raise an alarm when a condition holds for a while.
+**Simple:** Like a spreadsheet with a pre-filled totals column, plus a rule that turns a cell red when spending stays too high.
+
+### scrape (metrics scraping)
+**Meaning:** In pull-based monitoring such as Prometheus, a scrape is one periodic HTTP request to a target's metrics endpoint, whose current values are then stored with a timestamp. Scrape interval and timeout set how fresh and complete the data is.
+**Usage:** "The target shows as down because the scrape times out after ten seconds."
+**Related:** Prometheus, OpenMetrics, service discovery, push vs pull metrics
+**Plain:** The monitoring system visiting each program at regular times and reading its current health numbers.
+**Simple:** Like a meter reader visiting every house each month to note the electricity reading.
+
+### synthetic monitoring (synthetic checks)
+**Meaning:** Running scripted probes from outside a system, such as HTTP checks or headless browser journeys, on a schedule to verify availability and latency even when no real users are active. It complements real-user monitoring.
+**Usage:** "The synthetic check logs in every five minutes from three regions, so we know about the outage before customers do."
+**Related:** uptime monitoring, black-box monitoring, real user monitoring, headless browser
+**Plain:** Using robot visitors that regularly try out a website or app, so problems are found even when no real people are using it.
+**Simple:** Like a mystery shopper who visits the store every hour to check it's open and the tills work.
+
+### white-box monitoring
+**Meaning:** Monitoring based on metrics, logs and traces that a system exposes about its own internals, such as queue length, error counts or garbage collection time. It explains why something is failing, while black-box monitoring checks what users see from outside.
+**Usage:** "Black-box probes say the API is slow; the white-box metrics show the connection pool is exhausted."
+**Related:** black-box monitoring, observability, metric, synthetic monitoring
+**Plain:** Watching a system using the numbers it reports about its own inner workings, which helps find the cause of a problem.
+**Simple:** Like a car's engine sensors telling the mechanic exactly which part is overheating, not just that the car is slow.
+
+### exemplar (metric exemplar)
+**Meaning:** A sample trace ID, with its value and timestamp, attached to a metric data point such as a latency histogram bucket. It lets you jump from a spike on a metrics dashboard straight to a representative trace.
+**Usage:** "Click the exemplar on that p99 spike and it opens the slow trace in the tracing UI."
+**Related:** histogram, distributed tracing, OpenMetrics, span
+**Plain:** A link stored with a chart's data point to one real example request, so you can open that request to see what happened.
+**Simple:** Like a sales chart where clicking a peak shows one actual receipt from that busy hour.

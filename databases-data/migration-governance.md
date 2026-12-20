@@ -255,3 +255,73 @@ Changing schemas safely while the system runs, and the retention, classification
 **Related:** backward-compatible migration, schema, expand-contract migration
 **Plain:** A tool that applies changes to a database's structure step by step, in a fixed order, and remembers which steps are already done.
 **Simple:** Like numbered renovation instructions: each house gets the same steps in order, and a checklist shows which are finished.
+
+### Avro (Apache Avro)
+**Meaning:** A compact binary serialization format where data is written with a JSON-defined schema, and readers resolve differences between writer and reader schemas. It is common in Kafka pipelines with a schema registry.
+**Usage:** "Add the field with a default so the Avro schema stays backward compatible for old consumers."
+**Related:** Schema registry, Schema evolution, protobuf (Protocol Buffers)
+**Plain:** A compact way to save and send records along with a description of their fields, so systems can read data even as the format changes.
+**Simple:** Every shipping box carries a packing list, so the receiver knows what's inside even if box layouts change.
+
+### column-level encryption
+**Meaning:** Encrypting specific sensitive columns, such as national ID or card numbers, separately from the rest of the row, often in the application with keys held outside the database. Even database admins and backups see only ciphertext.
+**Usage:** "Encrypt the SSN column at the app layer so a leaked backup shows only ciphertext."
+**Related:** Encryption at rest, Column-level security (column masking), Envelope encryption
+**Plain:** Scrambling just the most sensitive fields in a database table, so they stay unreadable even to people who can see the rest.
+**Simple:** Locking only the drawer with passports while the rest of the filing cabinet stays open.
+
+### data migration (system-to-system migration)
+**Meaning:** Moving data from one storage system, schema or platform to another, including extraction, transformation, validation and cutover, often with a period of dual writes or backfill. Done badly, it causes data loss and long outages.
+**Usage:** "Run the data migration in batches with row-count checks, then switch reads to the new store."
+**Related:** Backfill, Dual writes, ETL (extract, transform, load)
+**Plain:** Moving data from an old system to a new one and checking that nothing got lost or changed on the way.
+**Simple:** Moving house: packing, labeling, unpacking and checking nothing broke or went missing.
+
+### database refactoring
+**Meaning:** Making small, behavior-preserving changes to a live database schema, such as renaming a column or splitting a table, in steps with transition periods so applications keep working throughout.
+**Usage:** "Do it as a database refactoring: add the new column, dual-write, backfill, then drop the old one."
+**Related:** expand/contract (parallel change), online schema change (online DDL), Schema migration
+**Plain:** Improving a database's structure in small, safe steps while apps keep using it.
+**Simple:** Renovating a shop one aisle at a time so customers can still shop during the work.
+
+### gh-ost / pt-online-schema-change
+**Meaning:** Tools for changing large MySQL tables without long locks by copying rows into a shadow table with the new schema, keeping it in sync via binlog (gh-ost) or triggers (pt-osc), then swapping tables.
+**Usage:** "ALTER on that table locks for an hour, so run it through gh-ost with throttling on replica lag."
+**Related:** online schema change (online DDL), Schema migration, Replication lag
+**Plain:** Tools that change the structure of a big MySQL table by building an updated copy in the background, then switching over, so the app stays online.
+**Simple:** Building a new bridge beside the old one, then switching traffic over in seconds.
+
+### concurrent index build (CREATE INDEX CONCURRENTLY)
+**Meaning:** Building an index without blocking writes to the table, as in PostgreSQL's CREATE INDEX CONCURRENTLY, at the cost of a slower build that cannot run inside a transaction and may leave an invalid index if it fails.
+**Usage:** "Use CREATE INDEX CONCURRENTLY in the migration, or every insert to orders blocks until it finishes."
+**Related:** Index, online schema change (online DDL), Lock contention
+**Plain:** Adding a speed-up index to a busy database table without stopping people from writing to it while it is built.
+**Simple:** Painting lane markings while traffic still flows, one lane at a time, instead of closing the road.
+
+### OLAP cube (data cube)
+**Meaning:** A multidimensional structure that pre-aggregates measures, such as revenue, across dimensions like time, product and region, enabling fast slice, dice, drill-down and roll-up queries for analytics.
+**Usage:** "The finance report reads from the OLAP cube, so new columns need a cube rebuild."
+**Related:** Dimension table (dim table), Data modeling (dimensional modeling), Data warehouse
+**Plain:** A pre-calculated summary of business numbers arranged by categories like month, product and region, so reports load instantly.
+**Simple:** A spreadsheet that already totals sales by every month, store and product, so any combination is instant.
+
+### ORM migrations (migration files)
+**Meaning:** Versioned schema change scripts generated or managed by an ORM or framework, such as Django makemigrations or Rails migrations, applied in order and tracked in a table so each environment's schema matches the code.
+**Usage:** "Run makemigrations and commit the file; the deploy applies pending ORM migrations before the app starts."
+**Related:** Schema migration, ORM (object-relational mapping), Schema diff
+**Plain:** Small change files that a coding framework creates for each database change, so every copy of the database gets updated the same way, in order.
+**Simple:** Numbered renovation instructions so every branch office gets the same changes, in the same order.
+
+### schema diff
+**Meaning:** Comparing two database schemas, such as the desired one and the live database, to list differences and often generate the migration SQL that turns one into the other. Used in declarative migration tools and drift checks.
+**Usage:** "The schema diff shows an extra index in prod that is not in any migration."
+**Related:** Schema drift (source drift), Schema migration, ORM migrations
+**Plain:** Comparing the structure of two databases to see what is different and what needs changing.
+**Simple:** Laying two floor plans on top of each other to spot the walls that were moved.
+
+### seed data (database seeding)
+**Meaning:** Initial or sample data loaded into a database by a script, such as reference tables, an admin account or realistic test records, so a fresh environment is usable and tests are repeatable.
+**Usage:** "Run the seed script after migrating so the local app has demo users and products."
+**Related:** test fixture, ORM migrations, Staging environment
+**Plain:** Starter data loaded into a new database so it is ready to use or test right away.
+**Simple:** A new board game comes with the pieces already set up for the first game.

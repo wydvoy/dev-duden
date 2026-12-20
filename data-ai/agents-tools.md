@@ -461,3 +461,108 @@
 **Related:** system prompt, Few-shot prompting, context window
 **Plain:** A prompt is the text you give an AI model to tell it what you want. How you phrase it changes the answer.
 **Simple:** Like the instructions you give a new assistant: clearer instructions get better results.
+
+### agentic workflow
+**Meaning:** A process in which a language model decides the steps, tool calls and branching itself in a loop toward a goal, rather than following a fixed, predefined sequence. It trades predictability for flexibility on open-ended tasks.
+**Usage:** "For a fixed three-step task use a plain pipeline; save the agentic workflow for tickets where we can't predict the steps."
+**Related:** Agent loop, Tool calling (function calling), Workflow, prompt chaining
+**Plain:** A way of using an AI system where it decides for itself which steps to take and which tools to use to reach a goal.
+**Simple:** Instead of following a fixed recipe card, the cook decides what to make next based on what's in the fridge.
+
+### AI coding assistant (AI code completion)
+**Meaning:** A tool in the editor or IDE that uses a language model to suggest code completions, explain code and answer questions in chat, while the developer stays in control of accepting each change.
+**Usage:** "The AI coding assistant writes most of the boilerplate, but we still review every suggestion."
+**Related:** code completion (autocomplete, IntelliSense), coding agent, Prompt engineering, code review
+**Plain:** A helper built into a programmer's editor that suggests code and answers questions, using AI.
+**Simple:** Like predictive text on your phone, but for writing programs, and it can also explain what code does.
+
+### coding agent
+**Meaning:** An AI agent that works on a codebase with tools: reading files, editing code, running commands and tests, and iterating on the results until a task is done, usually with permission controls and human review.
+**Usage:** "Hand the migration to the coding agent, but have it open a pull request rather than pushing to main."
+**Related:** Agent, AI coding assistant (AI code completion), Tool sandboxing, Human-in-the-loop (HITL)
+**Plain:** An AI program that can read, change and test code by itself to finish a programming task, with people checking its work.
+**Simple:** Like a junior helper who can open the toolbox, fix the shelf, test it and then ask you to check.
+
+### context engineering
+**Meaning:** Deliberately designing and managing everything placed in a model's context window, including instructions, retrieved documents, tool definitions, memory and conversation history, to maximise accuracy within token limits. It extends prompt engineering to whole systems.
+**Usage:** "Accuracy jumped once we did proper context engineering and stopped dumping the whole wiki into every request."
+**Related:** Prompt engineering, Context compaction, Token budget, RAG (retrieval-augmented generation)
+**Plain:** Carefully choosing what information an AI gets to see for each request, so it has what it needs without being swamped.
+**Simple:** Like packing a briefcase for a meeting: the right documents, not the whole filing cabinet.
+
+### extended thinking (reasoning tokens)
+**Meaning:** A model mode where the model generates intermediate reasoning before its final answer, using extra output tokens that may be shown, summarised or hidden. A thinking budget limits that reasoning, trading latency and cost for better answers on hard tasks.
+**Usage:** "Turn on extended thinking for the planning step, but keep it off for simple classification calls."
+**Related:** Reasoning model, Chain-of-thought (CoT), Token budget, test-time compute
+**Plain:** An AI setting where the model works through a problem step by step before answering, which takes longer but helps on hard questions.
+**Simple:** Like a student using scrap paper for working out before writing the final answer.
+
+### LLM API (chat completions, messages API)
+**Meaning:** An HTTP interface for sending a list of messages, plus settings such as model, max tokens and tools, to a hosted language model and receiving the generated reply, often streamed, along with token usage.
+**Usage:** "Wrap the LLM API call with retries and log token usage per request."
+**Related:** message roles (system, user, assistant), Tool calling (function calling), streaming, rate limiting
+**Plain:** A web connection that programs use to send text to an AI model and get its written reply back.
+**Simple:** Like texting a helpful expert: you send a message and get one back, but between computer programs.
+
+### message roles (system, user, assistant)
+**Meaning:** Labels on each message in a chat-format model conversation: system for instructions and setup, user for input from the person or application, and assistant for the model's replies. Some APIs add tool roles for tool results.
+**Usage:** "Put the policy in the system message, not in the user role, so it isn't treated as user input."
+**Related:** System prompt, LLM API (chat completions, messages API), Tool result, Prompt template
+**Plain:** Labels that mark who said each part of an AI conversation: the background rules, the person asking, or the AI answering.
+**Simple:** Like a play script where each line says who speaks it: the narrator, the guest or the host.
+
+### prompt chaining
+**Meaning:** Breaking a task into a fixed sequence of language model calls where each call's output feeds the next prompt, such as extract, then summarise, then format. Each step is simpler to test, and checks can run between steps.
+**Usage:** "We use prompt chaining: first extract the fields, then validate them in code, then draft the email."
+**Related:** Task decomposition, agentic workflow, Prompt template, Workflow
+**Plain:** Splitting a job for an AI into several smaller steps in a set order, where each step's result is passed on to the next.
+**Simple:** Like an assembly line: one person cuts, the next sews, the next irons, each doing one simple job.
+
+### text-to-SQL (NL2SQL)
+**Meaning:** Translating a natural-language question into an SQL query over a given database schema, usually with a language model given table definitions and examples. Production use needs schema grounding, read-only access and validation of generated queries.
+**Usage:** "Text-to-SQL works on simple questions, but joins across ten tables still need curated examples."
+**Related:** SQL, schema, Few-shot prompting, Prompt injection
+**Plain:** Turning an everyday question like 'what were sales last month?' into a database query automatically, usually with AI.
+**Simple:** Asking a librarian a question in plain words, and they know exactly which shelves and pages to pull.
+
+### agent handoff
+**Meaning:** In a multi-agent system, transferring control of a conversation or task from one specialised agent to another, along with the relevant context, for example from a triage agent to a billing agent.
+**Usage:** "The triage agent does a handoff to the refunds agent with the order ID and the summary so far."
+**Related:** multi-agent system (multi-agent setup), Subagent (delegation), Orchestration, Session state
+**Plain:** Passing a task from one AI helper to another that specialises in that kind of work, along with what has been learned so far.
+**Simple:** Like a receptionist transferring your call to the right department and telling them your issue first.
+
+### agent skill (skills)
+**Meaning:** A packaged set of instructions, scripts and resources, usually a folder with a description file, that an AI agent loads only when a task needs it, adding specialised capability without filling the context window up front.
+**Usage:** "Put the release checklist in an agent skill so it's only loaded when someone asks for a release."
+**Related:** Agent, context engineering, Tool registry, MCP (Model Context Protocol)
+**Plain:** A ready-made bundle of instructions and tools that an AI helper picks up only when it needs that particular ability.
+**Simple:** Like a manual on a shelf that a worker pulls down only when that specific job comes up.
+
+### A2A (Agent2Agent protocol)
+**Meaning:** An open protocol for AI agents built by different vendors or frameworks to discover each other's capabilities and exchange tasks and messages over HTTP, complementing MCP, which connects an agent to tools and data.
+**Usage:** "Expose our booking agent over A2A so partner agents can hand tasks to it."
+**Related:** MCP (Model Context Protocol), multi-agent system (multi-agent setup), agent handoff, interoperability
+**Plain:** An agreed set of rules that lets AI helpers made by different companies find each other and work together on tasks.
+**Simple:** Like a common language that lets travel agents from different agencies pass bookings to each other.
+
+### prompt versioning (prompt registry)
+**Meaning:** Managing prompts as versioned artifacts stored outside or alongside code, with history, review, evaluation results and the ability to roll back, so prompt changes are traceable and tested like code changes.
+**Usage:** "Bump the prompt version and run the eval suite before rolling it out."
+**Related:** Prompt template, Agent evaluation, version control, regression testing
+**Plain:** Keeping track of every change to the instructions given to an AI, so teams can test, compare and undo changes.
+**Simple:** Like saving numbered drafts of a letter, so you can always go back to the version that worked.
+
+### role prompting (persona prompting)
+**Meaning:** Instructing a model to act as a specific role or persona, such as an experienced reviewer or support agent, to steer tone, vocabulary and focus. It shapes style more reliably than it improves factual accuracy.
+**Usage:** "Role prompting as a strict security reviewer made the feedback sharper, but we still give it a checklist."
+**Related:** System prompt, Prompt engineering, message roles (system, user, assistant), Few-shot prompting
+**Plain:** Telling an AI to act like a particular kind of person, such as a teacher or editor, to shape how it answers.
+**Simple:** Like asking a friend to read your essay 'as a strict teacher would'.
+
+### vibe coding
+**Meaning:** Building software mainly by describing what you want to an AI and accepting its generated code with little reading or review, iterating by feel on whether the result works. Useful for prototypes, risky for production code.
+**Usage:** "That prototype was vibe coded over a weekend; it needs a real review before it goes anywhere near production."
+**Related:** AI coding assistant (AI code completion), coding agent, prototype, technical debt
+**Plain:** Making software by telling an AI what you want and mostly trusting what it writes, without checking the code closely.
+**Simple:** Like describing a meal to a cook and eating whatever comes out, without looking in the kitchen.

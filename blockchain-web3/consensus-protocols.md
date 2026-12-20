@@ -779,3 +779,59 @@
 **Related:** Proof of Stake (PoS), Staking Deposit, Liquid Staking, slashing
 **Plain:** Staking means locking up your coins to help run and secure a blockchain. You earn rewards, but can lose some if the validator cheats.
 **Simple:** Like putting down a deposit to be a referee: fair calls earn you a fee, cheating costs the deposit.
+
+### execution client and consensus client (EL and CL clients)
+**Meaning:** The two pieces of software a post-Merge Ethereum node runs together. The execution client (such as Geth, Nethermind, Reth) processes transactions and keeps state; the consensus client (such as Lighthouse, Prysm, Teku) follows proof-of-stake consensus. They talk via the Engine API.
+**Usage:** "The node is stuck syncing because the consensus client lost its connection to the execution client."
+**Related:** Engine API, The Merge, Validator, client diversity
+**Plain:** An Ethereum node runs two programs side by side: one processes transactions and balances, and the other agrees with the network on which blocks are official.
+**Simple:** Like a restaurant with a cook who makes the dishes and a manager who decides which orders are confirmed.
+
+### Merkle Patricia Trie (MPT, state trie)
+**Meaning:** Ethereum's authenticated key-value data structure combining a radix (Patricia) trie with Merkle hashing. It stores accounts, contract storage, transactions and receipts so a single root hash in the block header commits to all of it and supports inclusion proofs.
+**Usage:** "Storage proofs walk the Merkle Patricia Trie from the state root down to the slot."
+**Related:** Merkle Tree, Merkle Proof, world state (Ethereum state), Light Client
+**Plain:** A Merkle Patricia Trie is the special tree-shaped filing system Ethereum uses for all its data. One short fingerprint at the top proves the whole contents haven't been changed.
+**Simple:** Like a tamper seal on a filing cabinet: change any paper inside and the seal number on the front no longer matches.
+
+### network upgrade (Ethereum hard fork names)
+**Meaning:** A coordinated, named change to Ethereum's protocol rules, such as Shanghai, Dencun or Pectra, that bundles several EIPs and activates at a set epoch or block. Every node operator must update client software beforehand or fall off the chain.
+**Usage:** "The next fork activates next week, so upgrade both clients before the fork epoch."
+**Related:** Hard Fork, EIP (Ethereum Improvement Proposal), The Merge, execution client and consensus client (EL and CL clients)
+**Plain:** A network upgrade is a planned, named update to Ethereum's rules that switches on at a set time. Everyone running the network must update their software first.
+**Simple:** Like a country switching to new traffic rules on a fixed date; drivers who don't learn them get pulled over.
+
+### staking pool (stake delegation)
+**Meaning:** An arrangement where holders combine or delegate tokens to a validator operator who runs the node, sharing rewards minus a fee. It lets users stake without the minimum amount or the hardware, while concentrating stake and slashing risk with the operator.
+**Usage:** "Most users won't run a validator, so offer staking through a pool with a 10% fee."
+**Related:** Validator, Slashing, Liquid Staking, Proof of Stake (PoS)
+**Plain:** A staking pool lets many people combine their coins and hand them to an expert who runs the network computer. Everyone shares the rewards, minus a fee.
+**Simple:** Like joining a lottery syndicate: everyone chips in, one person handles the tickets, and winnings get split.
+
+### The Merge
+**Meaning:** Ethereum's September 2022 transition from proof of work to proof of stake, joining the original execution chain with the Beacon Chain consensus layer. It cut the network's energy use by over 99% and ended mining on Ethereum.
+**Usage:** "Since The Merge, block times are a fixed 12 seconds instead of random mining intervals."
+**Related:** Proof of Stake (PoS), Proof of Work (PoW), execution client and consensus client (EL and CL clients), network upgrade (Ethereum hard fork names)
+**Plain:** The Merge was Ethereum's 2022 switch from energy-hungry mining to staking, where people lock up coins to secure the network. It cut energy use by more than 99%.
+**Simple:** Like swapping a plane's jet engines for electric ones mid-flight, without the passengers landing.
+
+### world state (Ethereum state)
+**Meaning:** The full set of account data in Ethereum at a given block: every address's balance, nonce, contract code and storage. Each block's state root commits to it, and executing a block's transactions moves it from one state to the next.
+**Usage:** "Archive nodes keep every historical world state, so we can query balances at any old block."
+**Related:** Merkle Patricia Trie (MPT, state trie), Merkle Proof, EVM (Ethereum Virtual Machine), Light Client
+**Plain:** The world state is a complete snapshot of everything on Ethereum at one moment: every account's balance and every smart contract's data.
+**Simple:** Like the full balance sheet of every account at a bank at closing time each day.
+
+### client diversity
+**Meaning:** Spreading a blockchain's validators and nodes across several independent software implementations so a bug in one client cannot finalize an invalid chain or halt the network. On Ethereum, no client should hold more than one third of stake.
+**Usage:** "Over 70% of validators run the same client; one bug could finalize a bad block, so we're switching."
+**Related:** execution client and consensus client (EL and CL clients), Validator, Finality, Slashing
+**Plain:** Client diversity means making sure a blockchain's computers run several different software programs, so one program's bug can't break the whole network.
+**Simple:** Like a city getting water from several reservoirs, so one contaminated source doesn't leave everyone without water.
+
+### Engine API
+**Meaning:** The authenticated JSON-RPC interface between an Ethereum consensus client and its execution client, used to pass new blocks for validation, update the fork choice and build new block payloads. Communication is secured with a shared JWT secret.
+**Usage:** "The beacon node logs Engine API errors; check the JWT secret matches on both clients."
+**Related:** execution client and consensus client (EL and CL clients), JSON-RPC, Fork Choice Rule, JWT (JSON Web Token)
+**Plain:** The Engine API is the private channel two halves of an Ethereum node use to talk: one asks the other to check and build blocks.
+**Simple:** Like the intercom between a restaurant's front desk and its kitchen, with a password so nobody else can place orders.

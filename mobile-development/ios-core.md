@@ -783,3 +783,304 @@
 **Related:** ARC (Automatic Reference Counting), Swift, Retain Cycle, immutability
 **Plain:** Some data is copied when you pass it on, so changes don't affect the original; other data is shared, so everyone sees the same changes.
 **Simple:** Photocopying a document versus sharing one online document everyone edits.
+
+### SwiftUI object wrappers (@StateObject, @ObservedObject, @EnvironmentObject)
+**Meaning:** SwiftUI property wrappers for ObservableObject models: @StateObject creates and owns the model across view updates, @ObservedObject receives one owned elsewhere, and @EnvironmentObject reads one injected into the view hierarchy.
+**Usage:** "Use @StateObject here; with @ObservedObject the view model is recreated on every parent redraw."
+**Related:** property wrapper (@State, @Binding, @Published), ObservableObject and @Observable, SwiftUI, MVVM (Model-View-ViewModel)
+**Plain:** Three labels in Apple's SwiftUI that tell a screen whether it creates its own data helper, borrows one from its parent, or picks up a shared one.
+**Simple:** Owning a car, borrowing a friend's car, or using the family car parked in the shared garage.
+
+### actor isolation (Swift)
+**Meaning:** The Swift concurrency rule that an actor's mutable state can only be accessed from within the actor, so outside callers must await, letting the compiler prevent data races; MainActor isolates code to the main thread.
+**Usage:** "The compiler flags this because the cache is actor-isolated; you need to await the call."
+**Related:** Swift Concurrency (async/await, Actors), MainActor, Sendable, data race
+**Plain:** A Swift rule that only one piece of code at a time can touch an object's private data. Others must wait their turn, preventing mix-ups.
+**Simple:** A shop clerk is the only one allowed behind the counter; customers ask and wait instead of grabbing items themselves.
+
+### APNs auth key (.p8 token key, push certificate)
+**Meaning:** Credentials a server uses to authenticate with Apple Push Notification service: a .p8 signing key that creates JWT tokens valid for all apps in a team and never expires, or the older per-app TLS certificate that expires yearly.
+**Usage:** "Pushes stopped because the old certificate expired; switch to the .p8 auth key."
+**Related:** Push Notification (APNs), JWT (JSON Web Token), Team ID, Signing Identity / Certificate (Developer Certificate)
+**Plain:** The secret key a company's server needs to send alerts to iPhones through Apple's notification service (APNs). Without it, Apple won't deliver the alerts.
+**Simple:** A courier only accepts parcels from senders with a valid account card; no card, no deliveries.
+
+### ARKit and RealityKit
+**Meaning:** Apple's augmented reality frameworks: ARKit tracks the device's position and understands the scene, such as planes, faces and depth, while RealityKit renders and simulates 3D content anchored into that real-world view.
+**Usage:** "ARKit finds the floor plane, then RealityKit places the sofa model with proper lighting."
+**Related:** augmented reality (AR), Core Motion, Swift, Core ML
+**Plain:** Apple's tools for augmented reality: the phone understands the room around it and places 3D objects into the camera view so they look real.
+**Simple:** Pointing your phone at your living room and seeing a virtual sofa standing on the floor before you buy it.
+
+### asset catalog (.xcassets)
+**Meaning:** An Xcode folder format that organizes images, app icons, named colors and data assets with variants for screen scale, dark mode and device, compiled into an optimized Assets.car file in the app bundle.
+**Usage:** "Add the dark-mode variant of the logo to the asset catalog instead of switching images in code."
+**Related:** Xcode, App Thinning (Slicing), Bundle (App Bundle), SF Symbols
+**Plain:** A tidy folder in Apple's developer tool for an app's pictures, icons and colors, including versions for dark mode and different screen sizes.
+**Simple:** A wardrobe with labelled shelves where each outfit has a summer and winter version ready to grab.
+
+### AVFoundation
+**Meaning:** Apple's framework for working with time-based audiovisual media: playback, capture from camera and microphone, editing, composition and export, underpinning higher-level players and camera features.
+**Usage:** "The custom camera uses an AVFoundation capture session so we can control focus and exposure."
+**Related:** AVPlayer, HLS (HTTP Live Streaming), Core ML, Swift
+**Plain:** Apple's toolbox for apps that play, record or edit sound and video, like music players and camera apps.
+**Simple:** The control room of a TV studio, with switches for cameras, microphones, playback and editing.
+
+### background fetch (background app refresh)
+**Meaning:** An iOS mechanism, now via BGAppRefreshTask, letting the system briefly wake an app at times it chooses based on usage patterns to download fresh content; apps cannot control the exact timing and users can disable it.
+**Usage:** "Don't promise exact sync times: background refresh runs when iOS decides, not on our schedule."
+**Related:** BGTaskScheduler (BackgroundTasks), Background Modes, Silent Push (Background Remote Notification), WorkManager
+**Plain:** A way for an iPhone to briefly wake an app in the background to download new content, at times the phone chooses, so it's fresh when opened.
+**Simple:** A newspaper slipped under your door overnight at a time the paperboy chooses, ready when you wake.
+
+### build settings and build phases (Xcode)
+**Meaning:** Xcode target configuration: build settings are key-value options controlling compiling, linking and signing per configuration, while build phases are the ordered steps such as compile sources, link libraries, copy resources and run scripts.
+**Usage:** "Add a Run Script build phase to upload dSYMs, and set the deployment target in build settings."
+**Related:** Xcode, Target, Scheme, xcodebuild
+**Plain:** The options and steps that tell Apple's developer tool how to turn the code into an app: which switches to set and what to do in which order.
+**Simple:** A recipe's oven settings plus its numbered steps: what temperature to use, then mix, bake and decorate in order.
+
+### cell reuse (dequeueReusableCell)
+**Meaning:** A list performance technique where cells scrolled off screen are recycled for incoming rows instead of creating new ones, as with UIKit's dequeueReusableCell; stale content must be reset when a cell is reconfigured.
+**Usage:** "The wrong avatar flashes because the reused cell still shows the old image; clear it in prepareForReuse."
+**Related:** UITableView, UICollectionView, RecyclerView, image caching
+**Plain:** When scrolling a long list, the app reuses the same few row boxes and just changes their contents, instead of building new rows every time.
+**Simple:** A waiter reusing the same few plates: wash, refill and serve again, instead of buying a new plate for every guest.
+
+### CloudKit (iCloud database)
+**Meaning:** Apple's cloud database service for apps, storing records in public, private and shared databases tied to users' iCloud accounts, used directly or as the sync engine behind Core Data and SwiftData.
+**Usage:** "Turn on CloudKit sync for SwiftData so notes appear on the user's iPad too."
+**Related:** Core Data, SwiftData, Sync Engine, MBaaS (mobile backend as a service)
+**Plain:** Apple's online storage for app data, linked to each person's iCloud account, so their information syncs between their iPhone, iPad and Mac.
+**Simple:** A shared family notebook kept in the cloud: write on your phone, read it on your tablet.
+
+### Core Location
+**Meaning:** Apple's framework for determining a device's location, altitude, heading and region entry or exit using GPS, Wi-Fi and cellular data, gated by user authorization levels such as when-in-use or always.
+**Usage:** "Request when-in-use authorization first; ask for always only when geofencing is turned on."
+**Related:** geofencing, MapKit, Permission Prompt (System Authorization Dialog), device sensors
+**Plain:** Apple's tool that lets apps find where the phone is and which way it faces, using satellites, Wi-Fi and phone towers, with the user's permission.
+**Simple:** A map app's blue dot showing exactly where you are standing on the street.
+
+### Core ML
+**Meaning:** Apple's framework for running trained machine learning models on device, using the CPU, GPU and Neural Engine, with models converted into the .mlmodel or .mlpackage format.
+**Usage:** "Convert the classifier with coremltools so it runs on the Neural Engine without a network call."
+**Related:** on-device inference, model quantization, Vision framework, ARKit and RealityKit
+**Plain:** Apple's tool for running artificial intelligence models right on the phone, so features like photo recognition work fast and without sending data online.
+**Simple:** Like having a cookbook in your kitchen instead of phoning a chef each time you need a recipe.
+
+### iOS crash log (.ips crash report)
+**Meaning:** The crash report file iOS and macOS produce when an app terminates abnormally, now in JSON-based .ips format, containing the exception type, termination reason and thread backtraces that need symbolication with matching dSYMs.
+**Usage:** "Pull the .ips file from the device's Analytics Data and symbolicate it against the release dSYM."
+**Related:** dSYM (Debug Symbols), Crash Reporting (MetricKit / Symbolication), stack trace, symbolication
+**Plain:** A file an iPhone or Mac saves when an app crashes, recording what went wrong and which code was running at that moment.
+**Simple:** An airplane's black box: after something goes wrong, investigators read it to see what happened just before.
+
+### data source pattern (UIKit data source)
+**Meaning:** A UIKit delegation pattern where a view asks a separate object, conforming to a data source protocol, for its content: number of sections, rows and the cell for each index path.
+**Usage:** "The table crashes because the data source reports more rows than the array holds."
+**Related:** delegate pattern (delegation), UITableView, UICollectionView, Diffable data source
+**Plain:** A way of building iPhone lists where the list itself holds nothing and keeps asking a helper object: how many rows, and what goes in each?
+**Simple:** A quiz show host who reads every question off cards handed by a producer instead of memorising them.
+
+### diffable data source (UICollectionViewDiffableDataSource)
+**Meaning:** A UIKit data source driven by snapshots of section and item identifiers; applying a new snapshot makes the framework compute the differences and animate inserts, deletes and moves safely.
+**Usage:** "Switch to a diffable data source and the batch-update crashes go away."
+**Related:** data source pattern, UICollectionView, UITableView, Compositional layout
+**Plain:** A way for iPhone apps to update lists by handing over the complete new list; the system works out what changed and animates only those rows.
+**Simple:** Giving a new class photo to someone who spots who joined and who left, then updates the yearbook page.
+
+### force unwrap (!, Swift)
+**Meaning:** Using the ! operator to extract the value from a Swift optional while asserting it is not nil; if it is nil, the program traps and crashes immediately.
+**Usage:** "That crash is a force unwrap on a nil URL; use guard let and handle the failure."
+**Related:** Optional, optional binding (if let, guard let), null pointer exception, Swift
+**Plain:** In Swift, a way of saying "I'm sure this value is there, just use it". If it turns out to be missing, the app crashes.
+**Simple:** Grabbing a box off the shelf without checking it's empty, then dropping everything when it is.
+
+### Interface Builder (XIB / NIB)
+**Meaning:** Xcode's visual editor for designing UIKit and AppKit interfaces, saving single views in XIB files, compiled to NIBs, and multi-screen flows in storyboards, connected to code through outlets and actions.
+**Usage:** "Move this cell from the XIB to code so merge conflicts stop breaking it."
+**Related:** Storyboard, Auto Layout, Xcode, Target-action
+**Plain:** The drag-and-drop screen designer inside Apple's developer tool, where you place buttons and labels visually instead of writing code for each one.
+**Simple:** Arranging furniture on a floor plan by dragging shapes, instead of describing each position in words.
+
+### KVO (Key-Value Observing)
+**Meaning:** An Objective-C runtime mechanism, usable from Swift for @objc dynamic properties, that notifies observers when a named property of an object changes.
+**Usage:** "Observe the player's status with KVO to know when the video is ready to play."
+**Related:** Objective-C (Obj-C), Combine, observer pattern, NotificationCenter (iOS)
+**Plain:** KVO (Key-Value Observing) lets one piece of an Apple app watch a setting on another object and be told automatically whenever it changes.
+**Simple:** Asking a shop to text you the moment the price of one specific item changes.
+
+### launch screen (LaunchScreen.storyboard)
+**Meaning:** A static screen iOS shows instantly while an app starts, defined by a storyboard or Info.plist keys; it should resemble the first real screen rather than act as a branded splash with content.
+**Usage:** "Keep the launch screen to the plain background and nav bar so the transition to the first screen feels instant."
+**Related:** Startup Time (Cold Start), Storyboard, Info.plist, splash screen
+**Plain:** The simple picture an iPhone shows the moment you tap an app, while the app is still getting ready behind it.
+**Simple:** A theatre's closed curtain with the set's outline painted on it, shown while the stage is being prepared.
+
+### MapKit
+**Meaning:** Apple's framework for embedding interactive maps in apps, with annotations, overlays, user location, search, directions and Look Around, available in both UIKit and SwiftUI.
+**Usage:** "Show the stores as MapKit annotations and cluster them when zoomed out."
+**Related:** Core Location, geofencing, SwiftUI, UIKit
+**Plain:** Apple's tool for putting a map inside an app, with pins, routes and the user's own location shown on it.
+**Simple:** Pinning store locations on a paper map, except the map zooms, scrolls and shows where you're standing.
+
+### NavigationStack (SwiftUI navigation)
+**Meaning:** A SwiftUI container that presents a stack of views driven by a path of values, supporting programmatic push, pop and deep linking via navigationDestination, replacing the older NavigationView.
+**Usage:** "Store the NavigationStack path in the router so the deep link can push three screens at once."
+**Related:** SwiftUI, Navigation Controller, Deep Link / Universal Link, Coordinator Pattern
+**Plain:** The part of Apple's SwiftUI that handles moving forward to new screens and back again, keeping track of the order you came through.
+**Simple:** A stack of cards: each new screen goes on top, and going back takes the top card away.
+
+### NotificationCenter (Foundation)
+**Meaning:** A Foundation mechanism for in-process broadcast messaging: objects post named notifications and any number of observers receive them, used for system events like keyboard changes; unrelated to user-visible notifications.
+**Usage:** "Listen for the keyboard-will-show notification on NotificationCenter to adjust the bottom inset."
+**Related:** observer pattern, KVO (Key-Value Observing), Combine, UNUserNotificationCenter
+**Plain:** An internal message board inside an Apple app where one part announces an event and any other part that cares hears about it. Users never see it.
+**Simple:** A school loudspeaker: the office makes one announcement and every classroom that is listening hears it.
+
+### ObservableObject and @Observable (SwiftUI observation)
+**Meaning:** Ways to make model types observable by SwiftUI: the older ObservableObject protocol publishes changes through @Published properties, while the @Observable macro tracks exactly which properties a view reads, refreshing fewer views.
+**Usage:** "Migrate the view model to @Observable so editing the title no longer redraws the whole list."
+**Related:** property wrapper (@State, @Binding, @Published), SwiftUI, Swift Macros
+**Plain:** Ways of marking an app's data so Apple's SwiftUI screens automatically refresh when that data changes.
+**Simple:** A thermometer wired to a display: when the temperature changes, the display updates on its own.
+
+### protocol-oriented programming (POP)
+**Meaning:** A Swift design approach that models behaviour with protocols, default implementations in protocol extensions and value types, favouring composition of capabilities over class inheritance hierarchies.
+**Usage:** "Make it protocol-oriented: a Cacheable protocol with a default extension beats another base class."
+**Related:** Protocol, Extension, composition over inheritance, value type vs reference type (struct vs class)
+**Plain:** A style of programming in Swift where you describe what things can do, like skills, and mix those skills together instead of building family trees of types.
+**Simple:** Hiring by skills listed on badges, such as driver or cook, rather than by which family someone comes from.
+
+### Sendable (Swift strict concurrency)
+**Meaning:** A Swift protocol marking types whose values can be safely passed across concurrency domains such as tasks and actors; with strict concurrency checking, the compiler rejects sharing non-Sendable mutable state.
+**Usage:** "Make the config a struct so it's Sendable; the class with mutable fields can't cross into the actor."
+**Related:** actor isolation, Swift Concurrency (async/await, Actors), data race, value type vs reference type (struct vs class)
+**Plain:** A Swift label saying a piece of data is safe to hand between tasks running at the same time without them messing it up.
+**Simple:** A sealed letter can be passed between people safely; a shared whiteboard everyone scribbles on cannot.
+
+### SF Symbols
+**Meaning:** Apple's library of thousands of configurable vector icons designed to align with the San Francisco system font, supporting weights, scales, rendering modes and animations across Apple platforms.
+**Usage:** "Use the SF Symbol for the share icon so it matches the text weight and Dynamic Type."
+**Related:** asset catalog (.xcassets), Human Interface Guidelines (HIG), Dynamic Type, Accessibility (Cross-Platform)
+**Plain:** A huge free set of icons from Apple that match the system's lettering and grow or shrink with text size.
+**Simple:** A font made of pictures: a heart or a bin icon you type like a letter, matching the words around it.
+
+### String Catalog (.xcstrings, Localizable.strings)
+**Meaning:** Apple's localization resource formats: the older key-value Localizable.strings and .stringsdict files, and the newer .xcstrings String Catalog, which Xcode fills by extracting strings from code and tracks translation state per language.
+**Usage:** "Xcode added the new button text to the String Catalog; it's marked untranslated for German."
+**Related:** Localization (Cross-Platform), Plurals (Android / ICU), String Resources (Android res/values), Pseudolocalization
+**Plain:** The files where an Apple app keeps all its text in each language, so the app can show the right words for every user's language.
+**Simple:** A phrasebook with every sentence in English and its translation into each language side by side.
+
+### target-action (UIKit)
+**Meaning:** A UIKit and AppKit pattern where a control stores a target object and an action selector, and sends that message to the target when an event like a tap occurs.
+**Usage:** "Wire the button with addTarget for touchUpInside instead of a gesture recognizer."
+**Related:** UIKit, delegate pattern (delegation), Interface Builder (XIB / NIB), gesture recognizer
+**Plain:** In Apple's older app toolkit, a button is told whom to notify and what to say when it's pressed, then sends that message every time.
+**Simple:** A doorbell wired to one specific room: pressing it always rings there with the same chime.
+
+### Task and TaskGroup (Swift structured concurrency)
+**Meaning:** Swift's units of asynchronous work: Task starts concurrent work that can be awaited or cancelled, while TaskGroup runs a dynamic number of child tasks whose lifetimes are bound to the parent scope.
+**Usage:** "Fetch the thumbnails in a TaskGroup so cancelling the screen cancels every download."
+**Related:** Swift Concurrency (async/await, Actors), structured concurrency, cancellation, actor isolation
+**Plain:** Ways in Swift to run several jobs at the same time and wait for them, so they all stop together if the main job is cancelled.
+**Simple:** A team leader hands tasks to helpers; if the project is called off, every helper stops too.
+
+### view modifier (SwiftUI)
+**Meaning:** A SwiftUI method like padding, font or onTapGesture that wraps a view and returns a new modified view; order matters, and custom modifiers bundle reusable styling or behaviour.
+**Usage:** "Put the background modifier after padding, otherwise the color won't cover the inset."
+**Related:** SwiftUI, Result builder (@ViewBuilder), Previews (SwiftUI Previews), decorator pattern
+**Plain:** In Apple's SwiftUI, a small instruction added to a screen element to change it, such as adding space, color or a tap action.
+**Simple:** Wrapping a gift: paper first, then ribbon; swap the order and it looks different.
+
+### App Clips
+**Meaning:** Small, fast-loading parts of an iOS app, under a strict size limit, that users launch without installing the full app via NFC tags, QR codes, links or Maps, for a quick task like paying for parking.
+**Usage:** "The parking meter's NFC tag opens the App Clip; after paying it offers the full app."
+**Related:** NFC (Near Field Communication), Deep Link / Universal Link, Associated Domains (applinks), Instant Apps
+**Plain:** A tiny piece of an iPhone app you can use instantly, without installing the whole app, for one quick job like renting a scooter.
+**Simple:** Tasting a sample at a market stall instead of buying the whole cheese wheel.
+
+### App Intents (Siri Shortcuts)
+**Meaning:** Apple's framework for exposing app actions and data as intents that Siri, the Shortcuts app, Spotlight, widgets and the Action button can invoke, replacing the older SiriKit intent definitions.
+**Usage:** "Expose 'Start timer' as an App Intent so users can trigger it from Shortcuts and Siri."
+**Related:** app shortcuts (quick actions), Widget (WidgetKit), Siri, Deep Link / Universal Link
+**Plain:** A way for an iPhone app to tell the system what actions it can do, so you can trigger them by asking Siri or building a shortcut.
+**Simple:** Giving the receptionist a list of jobs you can do, so they can send callers straight to you.
+
+### AsyncSequence and AsyncStream (Swift)
+**Meaning:** Swift's protocol for sequences whose elements arrive asynchronously and are consumed with for await, with AsyncStream as a convenient way to bridge callbacks or delegates into one.
+**Usage:** "Wrap the location delegate in an AsyncStream and iterate it with for await."
+**Related:** Swift Concurrency (async/await, Actors), Combine, Kotlin Flow (Flow), Task and TaskGroup
+**Plain:** In Swift, a list of values that arrive one by one over time, like incoming messages, that code can wait for and handle in order.
+**Simple:** A conveyor belt delivering parcels one at a time; you handle each as it arrives.
+
+### compositional layout (UICollectionViewCompositionalLayout)
+**Meaning:** A declarative UIKit layout API that builds collection views from items, groups and sections, supporting grids, carousels with orthogonal scrolling and mixed layouts without subclassing a custom layout.
+**Usage:** "Use a compositional layout for the horizontally scrolling rows instead of nesting collection views."
+**Related:** UICollectionView, diffable data source, Auto Layout, UIKit
+**Plain:** An Apple tool for arranging items on a screen by describing building blocks, such as items inside groups inside sections, to make grids and sliding rows.
+**Simple:** Building a bookshelf from boxes: books go in boxes, boxes on shelves, and some shelves slide sideways.
+
+### HealthKit
+**Meaning:** Apple's framework and encrypted on-device store for health and fitness data such as steps, heart rate and workouts, with per-data-type read and write permissions controlled by the user.
+**Usage:** "Request HealthKit read access only for steps; asking for everything gets the app rejected."
+**Related:** device sensors, Health App Rules, watchOS, Privacy Manifest (Required Reason APIs)
+**Plain:** Apple's secure place on the iPhone for health and fitness information. Apps may read or add data only with the person's permission for each type.
+**Simple:** A medical folder kept at home where you decide which doctor may read or add which pages.
+
+### Live Activities (Dynamic Island)
+**Meaning:** An iOS feature showing real-time, glanceable updates for an ongoing event on the Lock Screen and in the Dynamic Island, built with ActivityKit and WidgetKit and updated locally or by push.
+**Usage:** "Start a Live Activity when the order ships so the courier's ETA shows on the Lock Screen."
+**Related:** Widget (WidgetKit), Push Notification (APNs), local notification, SwiftUI
+**Plain:** A small, constantly updating card on the iPhone lock screen or top of the screen showing something happening now, like a delivery or a match score.
+**Simple:** A scoreboard visible from the street, so you see the score without entering the stadium.
+
+### Mac Catalyst
+**Meaning:** Apple technology that lets an iPad app built with UIKit run natively on macOS, adding Mac-specific behaviours like menus, windows and keyboard shortcuts while sharing most of the codebase.
+**Usage:** "Enable Mac Catalyst and add a menu bar; the iPad code runs on the Mac almost unchanged."
+**Related:** UIKit, Cross-Platform Development, SwiftUI, Xcode
+**Plain:** A way to turn an iPad app into a Mac app using mostly the same code, with Mac touches like menus added.
+**Simple:** Moving into a new flat with the same furniture, just adding a few things that suit the new room.
+
+### Main Thread Checker
+**Meaning:** An Xcode runtime diagnostic that detects calls to UIKit, AppKit and other main-thread-only APIs from background threads and pauses or logs at the offending call.
+**Usage:** "Main Thread Checker caught us updating the label from the network callback."
+**Related:** Main Thread (UI Thread), MainActor, GCD (Grand Central Dispatch), Thread Sanitizer (TSan)
+**Plain:** A checking tool in Apple's developer software that warns when code tries to change the screen from the wrong part of the program.
+**Simple:** A stage manager stopping a stagehand who tries to move scenery while the actors are mid-scene.
+
+### result builder (@ViewBuilder)
+**Meaning:** A Swift language feature that turns a block of statements, including if and switch, into a combined value through static build methods; @ViewBuilder uses it to compose SwiftUI views declaratively.
+**Usage:** "Mark the helper with @ViewBuilder so it can return different views from each branch."
+**Related:** SwiftUI, view modifier, domain-specific language (DSL), Swift Macros
+**Plain:** A Swift feature that lets you list things one after another, and the language quietly combines them into one result, like a screen made of parts.
+**Simple:** Writing a shopping list line by line and having it automatically turned into one packed bag.
+
+### Swift Macros
+**Meaning:** Compile-time code generation in Swift 5.9 and later: macros, implemented with SwiftSyntax and run by the compiler, expand into ordinary Swift code, as with @Observable or #Preview.
+**Usage:** "Write a macro to generate the Codable boilerplate instead of hand-writing coding keys."
+**Related:** Swift, ObservableObject and @Observable, code generation, metaprogramming
+**Plain:** A Swift feature where short markers in code are expanded by the build tools into longer code automatically, saving programmers repetitive typing.
+**Simple:** A rubber stamp that prints a whole address block, so you don't handwrite it on every envelope.
+
+### Apple platform OSes (watchOS, tvOS, visionOS)
+**Meaning:** Apple's operating systems for Vision Pro headsets, Apple Watch and Apple TV, sharing much of the iOS SDK, Swift and SwiftUI, each with its own interaction model, constraints and App Store requirements.
+**Usage:** "Most of the SwiftUI views compile for watchOS, but the layout needs a separate glanceable design."
+**Related:** SwiftUI, Mac Catalyst, ARKit and RealityKit, Xcode
+**Plain:** The systems running Apple's headset, watch and TV box. Apps for them use the same tools as iPhone apps but are designed for each device.
+**Simple:** The same cook preparing a meal for a picnic, a dinner party and a cinema snack: same skills, different serving.
+
+### Xcode Cloud
+**Meaning:** Apple's hosted continuous integration and delivery service built into Xcode and App Store Connect, running workflows that build, test, archive and distribute apps to TestFlight on Apple-managed machines.
+**Usage:** "Xcode Cloud builds each pull request and pushes main to TestFlight automatically."
+**Related:** CI/CD (Continuous Integration / Continuous Delivery), TestFlight (Distribution), App Store Connect, Fastlane (xcodebuild / gym / match)
+**Plain:** Apple's online service that automatically builds, tests and sends out app versions to testers every time developers change the code.
+**Simple:** A bakery robot that bakes and taste-tests every new recipe version and ships good batches to testers.
+
+### zombie objects (NSZombie)
+**Meaning:** An Xcode debugging mode that keeps deallocated Objective-C objects as zombies, so any message sent to them is reported instead of crashing unpredictably, exposing use-after-free bugs.
+**Usage:** "Enable Zombie Objects in the scheme; it shows the delegate is called after deallocation."
+**Related:** ARC (Automatic Reference Counting), use-after-free, Memory Graph / Leaks, Instruments
+**Plain:** A debugging setting for Apple apps that leaves a marker where deleted data used to be, so the app reports anyone still trying to use it.
+**Simple:** Leaving a "moved out" sign on an old flat door, so anyone still knocking is noticed and redirected.

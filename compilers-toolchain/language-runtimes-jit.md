@@ -585,3 +585,31 @@
 **Related:** WASM modules (WebAssembly plugins), JavaScript, sandbox
 **Plain:** WebAssembly is a compact format that lets programs written in many languages run fast and safely inside web browsers and other hosts.
 **Simple:** Like a shipping container: any factory can pack goods into it and any port can handle it.
+
+### CLR (Common Language Runtime, .NET runtime)
+**Meaning:** The .NET virtual machine that loads assemblies containing CIL (Common Intermediate Language) bytecode, JIT- or ahead-of-time-compiles it to native code, and provides garbage collection, type safety, exceptions and interop. C#, F# and VB.NET all target it.
+**Usage:** "The CLR tiered JIT recompiles hot methods, so warm-up numbers look worse than steady state."
+**Related:** JIT compiler, bytecode, garbage collection (GC), JVM (Java Virtual Machine)
+**Plain:** The engine that runs .NET programs. It takes an in-between code form, turns it into instructions the computer understands, and manages memory automatically.
+**Simple:** Like a universal adapter that lets programs written in several languages all plug into the same socket and run.
+
+### stack machine vs register machine
+**Meaning:** Two virtual machine designs: a stack machine takes operands from and pushes results onto an operand stack, giving compact bytecode; a register machine names virtual registers in each instruction, needing fewer instructions and dispatches per operation.
+**Usage:** "Moving the interpreter from a stack machine to a register machine cut instruction dispatches by about a third."
+**Related:** bytecode, interpreter, virtual machine (VM), instruction dispatch
+**Plain:** Two ways to design a software engine that runs code: one keeps values in a pile and works on the top, the other keeps them in numbered slots.
+**Simple:** Doing sums with a stack of plates, always using the top ones, versus using labelled jars where you name which jars to add.
+
+### meta-compilation JIT (meta-tracing, partial evaluation; RPython, Truffle/Graal)
+**Meaning:** A technique for deriving a JIT compiler from an interpreter: RPython traces the interpreter as it runs a user program (meta-tracing), while Truffle/Graal partially evaluates it, both yielding optimized machine code. Language authors write only an interpreter.
+**Usage:** "We got a JIT for our DSL for free by writing the interpreter on Truffle and letting Graal partially evaluate it."
+**Related:** tracing JIT (trace compilation), partial evaluation, interpreter, JIT compiler
+**Plain:** A way to build a fast language engine by writing only a simple step-by-step runner; a framework then turns that runner into a fast compiler automatically.
+**Simple:** Like teaching someone a dance step by step, and a machine watches and produces a smooth, fast version of the routine.
+
+### tracing JIT (trace compilation)
+**Meaning:** A JIT that records the operations actually executed along a hot path, usually a loop iteration, and compiles that linear trace with guards that exit to the interpreter if assumptions such as types or branches change.
+**Usage:** "The tracing JIT bails out on that branch every time, so the loop never stays in compiled code."
+**Related:** JIT compiler, guard (deoptimization), hot loop, meta-compilation JIT (meta-tracing, partial evaluation; RPython, Truffle/Graal)
+**Plain:** A speed-up trick where the program watches the path it runs most often and turns exactly that path into fast machine code, with checks for when things change.
+**Simple:** Recording your usual commute and making it a fast lane; if a road is closed, you drop back to normal driving.

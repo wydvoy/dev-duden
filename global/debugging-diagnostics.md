@@ -677,3 +677,24 @@
 **Related:** symbol file, assertion failure, compiler optimization, build variant
 **Plain:** Programs are built in two styles: a slower one full of checks to help find mistakes, and a fast, slimmed-down one for real users.
 **Simple:** A practice car with dual controls and sensors versus the same model sold to customers.
+
+### infinite loop (endless loop)
+**Meaning:** A loop whose exit condition is never met, so it runs forever, typically burning CPU or hanging the program. Some are intentional, like event loops and server main loops, but accidental ones are a classic bug.
+**Usage:** "The worker is pegged at 100% CPU; looks like an infinite loop when the retry counter never increments."
+**Related:** loop, hang, event loop, halting problem
+**Plain:** A set of repeated steps that never stops because its stopping condition is never reached, often freezing the program.
+**Simple:** A shampoo bottle saying "lather, rinse, repeat" with no limit: followed literally, you'd never leave the shower.
+
+### printf debugging (print debugging, log debugging)
+**Meaning:** Debugging by inserting temporary print or log statements to show values and execution order, instead of using an interactive debugger. It is quick and works where debuggers are awkward, such as remote, concurrent or production-like environments.
+**Usage:** "I gave up on attaching the debugger and went printf debugging; the value is already null on the second call."
+**Related:** debugger, logging, breakpoint, tracing
+**Plain:** Finding mistakes in a program by making it print messages about what it is doing as it runs.
+**Simple:** Leaving sticky notes at each step of a recipe to see where the cake went wrong.
+
+### rubber duck debugging (rubber ducking)
+**Meaning:** Explaining code line by line, out loud or in writing, to someone or something that need not understand it, such as a rubber duck. Articulating each step forces you to notice where your assumptions differ from what the code really does.
+**Usage:** "Halfway through rubber ducking the bug to you I spotted it; the index starts at one."
+**Related:** debugging, pair programming, code review, printf debugging (print debugging, log debugging)
+**Plain:** Finding a mistake by explaining your work step by step to someone, or even a toy, until you notice the problem yourself.
+**Simple:** Reading your essay aloud to your cat and suddenly hearing the sentence that makes no sense.

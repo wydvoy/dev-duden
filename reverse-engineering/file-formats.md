@@ -673,3 +673,66 @@ How executables and libraries are laid out on disk and in memory: PE, ELF, Mach-
 **Related:** firmware, entry point, Cortex-M
 **Plain:** A list of addresses at the very start of a firmware image saying where to jump on reset and on each kind of error. On some small ARM chips, the first entry is the starting stack position instead.
 **Simple:** An apartment building's front directory: "Fire? Go to room 3. Power cut? Room 7." Everyone checks it first.
+
+### 010 Editor binary templates (BT templates)
+**Meaning:** Scripts for the 010 Editor hex editor, written in a C-like language, that parse a binary file into named, typed fields and structures, so a file's layout can be read and edited as a tree instead of raw bytes.
+**Usage:** "Load the PNG template in 010 Editor and you'll see the bad chunk length straight away."
+**Related:** hex editor, file format, Kaitai Struct, magic number
+**Plain:** Small recipes for a hex editor program that label the raw bytes of a file, so you see named parts instead of a wall of numbers.
+**Simple:** Like laying a stencil over a jumbled form so each box is labelled: name, date, address.
+
+### dyld shared cache
+**Meaning:** A single large prelinked file on Apple platforms that bundles most system frameworks and libraries for faster loading. Because individual library files are not shipped separately, analysts extract them from the cache to reverse system code.
+**Usage:** "UIKit isn't on disk as its own file; pull it out of the dyld shared cache first."
+**Related:** Mach-O, dynamic linker, prelinking, kernelcache
+**Plain:** On iPhones and Macs, most built-in system code is packed into one big file to load faster. To study one part, you first have to pull it out.
+**Simple:** Like a box set of books glued together; to read one, you first cut it out of the bundle.
+
+### Kaitai Struct
+**Meaning:** A declarative YAML-based language for describing binary file and protocol formats, from which parsers are generated for many programming languages and which a web IDE can use to visualise parsed data.
+**Usage:** "Write the format once in Kaitai Struct and we get a Python parser and a visual dump for free."
+**Related:** file format, parser generator, 010 Editor binary templates, protocol reverse engineering
+**Plain:** A way to write down how a file's bytes are laid out, once, and automatically get reading tools for many programming languages.
+**Simple:** Like writing one floor plan and having builders in every country use it to build the same house.
+
+### Mach-O code signature (LC_CODE_SIGNATURE)
+**Meaning:** The Mach-O load command pointing to a signature blob that holds the code directory of per-page hashes, requirements, entitlements and the CMS signature. The kernel checks these hashes as pages load, so patched binaries must be re-signed.
+**Usage:** "After patching the binary you have to re-sign it, or the page hashes in LC_CODE_SIGNATURE won't match."
+**Related:** load command (Mach-O), code signing, entitlements, Mach-O
+**Plain:** A section of an Apple program file holding fingerprints of every piece of the code plus its permissions, so the system can tell if anything was changed.
+**Simple:** Like a wax seal on each page of a letter; break one and the reader knows it was tampered with.
+
+### pefile
+**Meaning:** A widely used Python library for parsing and editing Windows PE files, exposing headers, sections, imports, exports, resources and other data directories for scripting and triage.
+**Usage:** "I wrote a quick pefile script to list every sample's imphash and section entropy."
+**Related:** PE (Portable Executable), import table, imphash, LIEF
+**Plain:** A free Python tool for reading the inside of Windows program files, such as which other code they use and how they are laid out.
+**Simple:** Like a librarian's scanner that reads a book's contents page, index and publisher details in one go.
+
+### auxiliary vector (auxv)
+**Meaning:** A list of key-value pairs the Linux kernel places on a new process's stack after the environment, telling the dynamic loader things like the program entry (AT_ENTRY), interpreter base (AT_BASE), page size and the vDSO address.
+**Usage:** "Read AT_BASE from the auxiliary vector to find where ld.so was mapped under ASLR."
+**Related:** ELF (Executable and Linkable Format), dynamic linker, ASLR (address space layout randomization), vDSO
+**Plain:** A short list of facts the Linux system hands to every program as it starts, such as where its code begins and where helper code was placed.
+**Simple:** Like a welcome note on a hotel bed listing your room's Wi-Fi password, breakfast time and fire exits.
+
+### kernelcache
+**Meaning:** A prelinked image on iOS and macOS containing the XNU kernel together with its kernel extensions, often compressed and wrapped in an IMG4 container. Reversing iOS kernel code starts by extracting and splitting it.
+**Usage:** "Decompress the kernelcache from the IPSW, then split out the kexts you care about."
+**Related:** XNU, kernel extension (kext), dyld shared cache, firmware extraction
+**Plain:** A single file on Apple devices that holds the core of the operating system plus its add-on drivers, packed together.
+**Simple:** Like a car engine shipped with all its parts already bolted on, in one crate.
+
+### LIEF (Library to Instrument Executable Formats)
+**Meaning:** An open-source library with C++, Python and Rust APIs that parses, modifies and rebuilds PE, ELF and Mach-O binaries, for example to add sections, change imports or edit headers.
+**Usage:** "Use LIEF to add a new import to the ELF instead of hand-editing the dynamic section."
+**Related:** pefile, ELF (Executable and Linkable Format), Mach-O, binary patching
+**Plain:** A free toolkit for reading and changing program files for Windows, Linux and Apple systems, then saving a working new copy.
+**Simple:** Like a tailor who can take in, extend or re-stitch any garment and hand it back still wearable.
+
+### TLS directory (PE TLS directory)
+**Meaning:** A data directory in a Windows PE file describing thread-local storage: the template data, index slot and an array of callback addresses that the loader calls before the entry point, which malware uses to run code early.
+**Usage:** "There's a callback in the TLS directory; that's where the anti-debug check runs before main."
+**Related:** TLS callbacks (thread-local storage callbacks), PE (Portable Executable), thread-local storage (TLS), break on entry (initial breakpoint, entry breakpoint)
+**Plain:** A section of a Windows program file that sets up per-thread storage and can list code to run even before the program's normal start.
+**Simple:** Like an opening act listed on the ticket that plays before the main band takes the stage.

@@ -473,3 +473,59 @@
 **Related:** runtime check, assert, debug
 **Plain:** A runtime assert checks if a condition is true during program execution. If it fails, the program stops or logs an error, depending on the build mode.
 **Simple:** You write a game where a character can't have negative health. In debug mode, if health drops below zero, the game crashes to show the mistake.
+
+### coverage instrumentation (gcov, llvm-cov)
+**Meaning:** Compiler-inserted counters that record which lines, branches or regions execute during a run, then tools like gcov or llvm-cov turn the counters into coverage reports. Instrumented builds run slower and are kept separate from release builds.
+**Usage:** "Build with coverage instrumentation in CI and publish the llvm-cov report on each pull request."
+**Related:** code coverage, instrumentation, unit test, SanitizerCoverage (coverage-guided fuzzing instrumentation)
+**Plain:** Extra counters a compiler adds to a program to note which parts ran during testing, so a report can show what was never tried.
+**Simple:** Putting a tally counter at every door of a building during a fire drill to see which exits nobody used.
+
+### GC tuning (heap size, pause targets)
+**Meaning:** Adjusting garbage collector settings such as heap and generation sizes, collector choice, pause-time goals and thread counts to balance throughput, latency and memory footprint for a workload, usually guided by GC logs.
+**Usage:** "After GC tuning, raising the young generation size cut p99 pauses in half."
+**Related:** garbage collection (GC), generational GC, stop-the-world pause, heap
+**Plain:** Changing the settings of automatic memory clean-up so a program pauses less or runs faster, depending on what matters most.
+**Simple:** Deciding how big the bin is and how often to empty it, so cleaning doesn't interrupt dinner but the kitchen stays tidy.
+
+### incremental garbage collection (incremental GC)
+**Meaning:** A garbage collection approach that splits marking and sweeping into small steps interleaved with program execution, keeping each pause short. It relies on barriers to track pointer changes the program makes between steps.
+**Usage:** "Turning on incremental GC spread the collection over frames, so we stopped seeing 30 ms hitches."
+**Related:** garbage collection (GC), write barrier, tri-color marking, stop-the-world pause
+**Plain:** Automatic memory clean-up done in many small bits while the program keeps running, instead of one long stop.
+**Simple:** Tidying the house for five minutes each evening instead of stopping everything for a whole Saturday clean.
+
+### mark-compact garbage collector
+**Meaning:** A garbage collector that marks all reachable objects, then slides them together into one contiguous region and updates references, eliminating fragmentation without needing a second copy space as a copying collector does.
+**Usage:** "The old generation uses mark-compact, so long-lived objects don't end up fragmenting the heap."
+**Related:** garbage collection (GC), fragmentation (memory fragmentation), copying collector, generational GC
+**Plain:** A memory clean-up method that first finds everything still in use, then moves it all together to close the gaps left by what was thrown away.
+**Simple:** Clearing old books off a shelf, then pushing the remaining books to one end so the free space is in one block.
+
+### read barrier (GC read barrier, load barrier)
+**Meaning:** A small piece of code the runtime runs whenever the program loads a reference, letting a concurrent or compacting collector check or fix pointers to objects that are being moved. It enables very short pauses at some throughput cost.
+**Usage:** "The load barrier heals the pointer on first access, so the collector can relocate objects while threads keep running."
+**Related:** write barrier, concurrent garbage collection, mark-compact garbage collector, garbage collection (GC)
+**Plain:** A tiny check the system runs every time a program reads a link to stored data, so the memory cleaner can move data safely while the program runs.
+**Simple:** Before you open a locker, a note tells you if its contents were moved and where, so you never open an empty one.
+
+### cycle collector (reference cycle collection)
+**Meaning:** A supplementary collector used alongside reference counting that periodically finds groups of objects referring only to each other, which never reach a zero count, and frees them. CPython's gc module is a common example.
+**Usage:** "Those parent-child objects leak under pure refcounting; only the cycle collector frees them."
+**Related:** reference counting, garbage collection (GC), weak reference, memory leak
+**Plain:** An extra clean-up pass that finds groups of stored items that only point to each other and nothing else uses, and removes them.
+**Simple:** Two friends each keep the other's spare key, so neither key ever gets returned; someone has to notice both are unused.
+
+### SanitizerCoverage (coverage-guided fuzzing instrumentation)
+**Meaning:** A Clang/LLVM instrumentation feature that inserts callbacks or counters at edges, blocks or comparisons so fuzzers like libFuzzer and AFL++ can see which code each input reaches and keep inputs that find new paths.
+**Usage:** "Build the fuzz target with -fsanitize=fuzzer so SanitizerCoverage feeds edge coverage to libFuzzer."
+**Related:** fuzzing, coverage-guided fuzzing, AddressSanitizer (ASan), coverage instrumentation (gcov, llvm-cov)
+**Plain:** A compiler feature that adds tiny markers into a program so a random-input testing tool can see which parts each test reached and aim for new ones.
+**Simple:** Like a treasure hunt where each room lights up when visited, so the hunter keeps trying doors that open unlit rooms.
+
+### tri-color marking
+**Meaning:** A garbage collection marking scheme that sorts objects into white (not yet seen), gray (seen, children not scanned) and black (fully scanned). Its invariant that black never points to white lets marking run incrementally or concurrently with barriers.
+**Usage:** "The write barrier shades the target gray so we never break the tri-color invariant."
+**Related:** incremental garbage collection (incremental GC), write barrier, mark and sweep, concurrent garbage collection
+**Plain:** A way for automatic memory clean-up to keep track of its progress by sorting items into three groups: not checked, being checked and done.
+**Simple:** Sorting mail into three trays: unopened, opened but not answered, and fully handled, so you can stop and resume any time.

@@ -336,3 +336,143 @@
 **Related:** 2.4 GHz / 5 GHz / 6 GHz Wi-Fi bands, switch, SSID, roaming
 **Plain:** The device that creates a Wi-Fi network and connects wireless gadgets to the wired network.
 **Simple:** A wireless phone base station: handsets talk to it by radio, and it plugs into the wall line.
+
+### 802.11n (Wi-Fi 4)
+**Meaning:** The 2009 Wi-Fi standard that introduced MIMO with multiple spatial streams, 40 MHz channels and frame aggregation, reaching up to 600 Mbit/s in theory. It works in both the 2.4 GHz and 5 GHz bands.
+**Usage:** "Those old scanners are 802.11n only, so keep the 2.4 GHz network up for them."
+**Related:** MIMO (multiple-input multiple-output, spatial streams), 802.11ac (Wi-Fi 5), HT (High Throughput)
+**Plain:** An older Wi-Fi version, from 2009, that first used several antennas at once to make wireless connections much faster.
+**Simple:** Widening a single-lane road into several lanes so more cars travel side by side.
+
+### band steering
+**Meaning:** A Wi-Fi access point feature that nudges dual-band clients onto the less crowded 5 GHz or 6 GHz band, typically by delaying or ignoring their 2.4 GHz probe responses.
+**Usage:** "Laptops kept sticking to 2.4 GHz until we enabled band steering on the APs."
+**Related:** 2.4 GHz / 5 GHz / 6 GHz Wi-Fi bands, access point (AP, wireless access point), Roaming
+**Plain:** A Wi-Fi router feature that gently pushes devices onto the faster, less busy radio channel instead of the slower crowded one.
+**Simple:** A host guiding guests to the quieter dining room when the main one is packed.
+
+### beacon frame
+**Meaning:** A management frame an 802.11 access point broadcasts periodically, about ten times a second by default, announcing its SSID, supported rates, security settings and timing so clients can discover and join the network.
+**Usage:** "Too many SSIDs on each AP means beacon frames eat a real share of airtime."
+**Related:** SSID (Service Set Identifier), access point (AP, wireless access point), hidden SSID (non-broadcast SSID)
+**Plain:** A short message a Wi-Fi router repeats several times a second saying "I'm here, this is my name and how to join."
+**Simple:** A lighthouse flashing its signal regularly so passing ships know it's there.
+
+### CSMA/CA (carrier-sense multiple access with collision avoidance)
+**Meaning:** The listen-before-talk access method used by Wi-Fi: a station senses whether the channel is busy, waits a random backoff, then transmits, relying on acknowledgments because it cannot detect collisions while sending.
+**Usage:** "Airtime drops fast with more clients because CSMA/CA makes everyone wait their turn on the channel."
+**Related:** hidden node problem, 802.11 Concepts, Co-Channel Interference
+**Plain:** Wi-Fi devices listen first and only talk when the air is quiet, waiting a random moment so they don't all start at once.
+**Simple:** People in a meeting waiting for silence, then pausing a random second before speaking, so two don't start together.
+
+### eSIM (embedded SIM)
+**Meaning:** A SIM built into a device as a chip whose mobile carrier profiles are downloaded and switched remotely, replacing the removable SIM card. It allows several profiles on one device and activation without a physical card.
+**Usage:** "The tracker uses an eSIM, so we can switch carriers in the field without opening the case."
+**Related:** LTE (4G), 5G Core Concepts
+**Plain:** A built-in phone chip that lets you set up a mobile plan by downloading it, instead of inserting a small plastic card.
+**Simple:** Getting your house key as a code for a smart lock instead of a metal key in the post.
+
+### hidden node problem
+**Meaning:** A wireless problem where two clients can both reach an access point but cannot hear each other, so carrier sensing fails and their transmissions collide at the AP. RTS/CTS handshakes are a common mitigation.
+**Usage:** "Retries spike at the far end of the warehouse: classic hidden node problem between the two scanner clusters."
+**Related:** CSMA/CA (carrier-sense multiple access with collision avoidance), access point (AP, wireless access point), Co-Channel Interference
+**Plain:** Two devices can each reach the Wi-Fi router but can't hear each other, so they talk at the same time and garble each other's messages.
+**Simple:** Two people on opposite sides of a pillar both shouting to the same person, unaware the other is talking.
+
+### hidden SSID (non-broadcast SSID)
+**Meaning:** A Wi-Fi network configured not to include its name in beacon frames, so clients must already know it. It offers no real security because the name still appears in probe and association frames.
+**Usage:** "Hiding the SSID isn't security; anyone with a sniffer sees it as soon as a client connects."
+**Related:** SSID (Service Set Identifier), beacon frame, WPA3 (Wi-Fi Protected Access 3)
+**Plain:** A Wi-Fi network that does not announce its name, so you must type it in to connect. It doesn't really keep anyone out.
+**Simple:** Taking your name off the doorbell: friends still find you, and anyone watching visitors learns it anyway.
+
+### LTE (4G)
+**Meaning:** Long Term Evolution, the fourth-generation cellular standard using OFDMA and an all-IP core network, offering mobile broadband with tens to hundreds of Mbit/s. Its LTE-M and NB-IoT variants serve low-power devices.
+**Usage:** "The kiosks fall back to LTE when the store's broadband goes down."
+**Related:** 4G Core Concepts, 5G Core Concepts, OFDMA (Orthogonal Frequency-Division Multiple Access)
+**Plain:** The common fourth-generation mobile network technology (LTE means Long Term Evolution) that gives phones fast internet over the cellular network.
+**Simple:** The mobile data that lets you stream a video on your phone on the bus.
+
+### mesh Wi-Fi (Wi-Fi mesh system)
+**Meaning:** A wireless network built from several cooperating nodes that relay traffic between each other, wirelessly or over a wired backhaul, and present one network name with coordinated roaming.
+**Usage:** "Put a mesh Wi-Fi node in the back office; the single router can't reach through those walls."
+**Related:** access point (AP, wireless access point), Roaming, band steering
+**Plain:** Several Wi-Fi boxes around a home or office that work together as one network, passing data between them to cover every corner.
+**Simple:** Relay runners spread across a big field, passing messages along so the whole area is covered.
+
+### MIMO (multiple-input multiple-output, spatial streams)
+**Meaning:** A radio technique using multiple antennas on both ends to send several independent data streams on the same channel at once, exploiting signal paths that bounce differently. Each stream is a spatial stream, multiplying throughput.
+**Usage:** "The laptop only has two antennas, so it tops out at two spatial streams even on a 4x4 AP."
+**Related:** MU-MIMO (Multi-User MIMO), Beamforming, 802.11n (Wi-Fi 4)
+**Plain:** Using several antennas on both devices to send multiple streams of data at the same time on the same channel, which makes the connection faster.
+**Simple:** Several people carrying boxes through different doors at once instead of one person through one door.
+
+### monitor mode (RFMON)
+**Meaning:** A wireless network card mode that captures all 802.11 frames on a channel, including management frames and other networks' traffic, without associating to an access point. It is used for packet analysis and wireless security testing.
+**Usage:** "Put the adapter in monitor mode and capture on channel 36 to see the deauth frames."
+**Related:** packet capture (pcap), Wireshark, beacon frame, promiscuous mode
+**Plain:** A special setting for a Wi-Fi card that lets it listen to all wireless traffic nearby, not just traffic meant for it.
+**Simple:** A radio scanner listening to every conversation on a channel, not just calls to your own number.
+
+### SAE (Simultaneous Authentication of Equals, Dragonfly)
+**Meaning:** The password-based key exchange used by WPA3-Personal, replacing WPA2's PSK handshake. It resists offline dictionary attacks on captured handshakes and gives forward secrecy, because each session derives a fresh key.
+**Usage:** "With SAE, capturing the handshake no longer lets an attacker brute-force the Wi-Fi password offline."
+**Related:** WPA3 (Wi-Fi Protected Access 3), WPA personal (PSK, 4-way handshake), Pre-Shared Key (PSK)
+**Plain:** The modern way Wi-Fi checks a shared password, done so that someone recording the exchange cannot later guess the password from it.
+**Simple:** Two people proving they know the same secret by solving puzzles together, without ever saying the secret aloud.
+
+### site survey (Wi-Fi heatmap)
+**Meaning:** Measuring radio signal strength, noise and interference across a building, often visualized as a heatmap, to plan or validate access point placement, channels and power levels. It can be predictive, passive or active.
+**Usage:** "Do a site survey before mounting the APs; that concrete wall will kill coverage in the lab."
+**Related:** RSSI (Received Signal Strength Indicator), Channel Plan, access point (AP, wireless access point)
+**Plain:** Walking around a building measuring Wi-Fi strength everywhere, often shown as a colored map, to decide where to put the Wi-Fi boxes.
+**Simple:** Testing water pressure in every room before deciding where to add pipes.
+
+### WEP / WPA (legacy Wi-Fi security)
+**Meaning:** The first Wi-Fi security protocols. WEP used RC4 with short IVs and can be cracked in minutes; WPA added TKIP as an interim fix but is also deprecated. Both should be replaced by WPA2 or WPA3.
+**Usage:** "The old barcode guns only support WEP, so they live on an isolated VLAN until we replace them."
+**Related:** WPA2 (Wi-Fi Protected Access 2), WPA3 (Wi-Fi Protected Access 3), WPA personal (PSK, 4-way handshake)
+**Plain:** Old ways of protecting Wi-Fi with a password that are now easy to break, so they should no longer be used.
+**Simple:** A cheap padlock that opens with any hairpin: it looks locked but stops nobody.
+
+### Wi-Fi 6E
+**Meaning:** Wi-Fi 6 (802.11ax) extended into the 6 GHz band, adding many wide, uncongested channels. Devices on 6 GHz must use WPA3 and protected management frames, and the higher frequency has shorter range.
+**Usage:** "Put the conference rooms on Wi-Fi 6E; the 6 GHz band is empty and 160 MHz channels actually fit."
+**Related:** 802.11ax (Wi-Fi 6), 2.4 GHz / 5 GHz / 6 GHz Wi-Fi bands, 802.11be (Wi-Fi 7)
+**Plain:** A version of Wi-Fi 6 that can also use a newer radio band with lots of free space, so connections are faster and less crowded, though they reach less far.
+**Simple:** A new express highway opening beside a busy road: fewer cars, faster trips, but fewer exits.
+
+### wireless LAN controller (WLC)
+**Meaning:** A central appliance or cloud service that configures and manages many access points, coordinating channels, power, roaming, authentication and policy. APs often tunnel client traffic or control messages to it.
+**Usage:** "Push the new SSID from the wireless controller instead of touching forty APs one by one."
+**Related:** access point (AP, wireless access point), Roaming, Channel Plan
+**Plain:** A central box or online service that manages all of a building's Wi-Fi access points together, so settings and roaming stay consistent.
+**Simple:** An air traffic control tower coordinating many runways instead of each pilot deciding alone.
+
+### WPA personal (PSK, 4-way handshake)
+**Meaning:** The Wi-Fi mode where all users share one passphrase from which a pre-shared key is derived. The 4-way handshake proves both sides know it and derives fresh session keys; captured handshakes allow offline password guessing in WPA2.
+**Usage:** "Guest Wi-Fi uses WPA personal, so rotate the passphrase whenever it's printed on a new sign."
+**Related:** Pre-Shared Key (PSK), WPA2 (Wi-Fi Protected Access 2), SAE (Simultaneous Authentication of Equals, Dragonfly)
+**Plain:** The home-style Wi-Fi setup where everyone uses the same password. When you join, your device and the router exchange four messages to agree on secret keys.
+**Simple:** Everyone in a club knows the same door code, and each visit gets a fresh one-time stamp.
+
+### WPA-Enterprise (802.1X, RADIUS)
+**Meaning:** Wi-Fi security mode where each user or device authenticates individually through 802.1X and EAP against a RADIUS server, often with certificates. Each session gets unique keys and access can be revoked per user.
+**Usage:** "Move the corporate SSID to WPA-Enterprise so leavers lose Wi-Fi access the moment their account is disabled."
+**Related:** 802.1X, EAP-TLS, WPA personal (PSK, 4-way handshake)
+**Plain:** Office Wi-Fi where everyone logs in with their own account instead of a shared password, checked by a central login server.
+**Simple:** Each employee swipes their own badge to enter, instead of everyone sharing one door code.
+
+### WPS (Wi-Fi Protected Setup)
+**Meaning:** A Wi-Fi pairing method using a push button or 8-digit PIN to connect devices without typing the passphrase. The PIN method is checked in two halves and can be brute-forced, so it should be disabled.
+**Usage:** "Turn off WPS on the branch routers; the PIN can be cracked in hours."
+**Related:** WPA2 (Wi-Fi Protected Access 2), Brute force (password guessing), Pre-Shared Key (PSK)
+**Plain:** A shortcut for joining Wi-Fi by pressing a button on the router or typing a short number. The number version is easy for attackers to guess.
+**Simple:** A door with a 4-digit code where the lock tells you if the first half is right.
+
+### Zigbee / Thread / Matter
+**Meaning:** Smart-home networking standards. Zigbee and Thread are low-power wireless mesh protocols on IEEE 802.15.4, with Thread being IPv6-based; Matter is an application-layer standard running over Thread, Wi-Fi or Ethernet so devices from different brands interoperate.
+**Usage:** "The new sensors are Matter over Thread, so they need a border router on the network."
+**Related:** Bluetooth / BLE, IPv6 (Internet Protocol version 6), mesh Wi-Fi (Wi-Fi mesh system)
+**Plain:** Common languages that smart-home gadgets like lights, plugs and sensors use to talk to each other using little power, so devices from different brands work together.
+**Simple:** A shared language at an international party so guests from different countries can chat.

@@ -365,3 +365,80 @@ Terms for test design, verification strategy and measuring how much a suite is w
 **Related:** test fixture, test isolation, unit test, test runner
 **Plain:** Steps run automatically before each test to get things ready, and after each test to tidy up.
 **Simple:** Laying out a board game before each round and packing the pieces away afterward.
+
+### arrange-act-assert (AAA)
+**Meaning:** A common structure for unit tests in three parts: arrange sets up objects and inputs, act calls the behaviour under test once, and assert checks the outcome. It keeps tests short, readable and focused on one behaviour.
+**Usage:** "Split the test into arrange-act-assert blocks; right now the asserts are mixed into the setup."
+**Related:** unit test, behavior-driven development (BDD, Given-When-Then), test fixture, assertion
+**Plain:** A simple pattern for writing tests: set things up, do the one action being tested, then check the result.
+**Simple:** Testing a toaster: put bread in, press the lever, then check if the toast came out brown.
+
+### behavior-driven development (BDD, Given-When-Then)
+**Meaning:** A development practice where behaviour is specified as concrete scenarios in a shared, readable format, typically Given (context), When (action), Then (outcome), which business and engineers agree on and which often run as automated acceptance tests.
+**Usage:** "Write the BDD scenario first: given an expired card, when the user checks out, then payment is declined."
+**Related:** test-driven development (TDD, red-green-refactor), acceptance criteria, arrange-act-assert (AAA), acceptance test
+**Plain:** Describing how software should behave through simple example stories that both business people and developers understand, then checking the software against them.
+**Simple:** "Given it's raining, when I go out, then I take an umbrella": a rule anyone can read and check.
+
+### user acceptance testing (UAT)
+**Meaning:** The final testing phase where end users or business stakeholders verify that the software meets their requirements in realistic scenarios before it is accepted for release. It checks fitness for purpose rather than technical correctness.
+**Usage:** "The release is blocked until finance signs off UAT on the new invoicing flow."
+**Related:** acceptance criteria, staging environment, end-to-end test (E2E test), manual testing
+**Plain:** The last check before launch, where the people who will actually use the software try it and confirm it does what they need.
+**Simple:** Test-driving a car before you agree to buy it.
+
+### manual testing
+**Meaning:** Testing performed by a person interacting with the software directly rather than by automated scripts, either following written test cases or exploring freely. It finds usability problems and unexpected issues automation misses, but is slow to repeat.
+**Usage:** "Automation covers the API; we still do manual testing of the onboarding flow on real phones before each release."
+**Related:** exploratory testing (ad hoc testing), test automation, user acceptance testing (UAT), regression testing
+**Plain:** Testing done by a person using the software by hand to look for problems, instead of by an automatic program.
+**Simple:** Tasting the soup yourself, instead of relying only on the thermometer.
+
+### parameterized test (data-driven test, table-driven test)
+**Meaning:** A test written once and run against many input and expected-output cases supplied as a list, table or data source. Each case reports separately, so adding coverage means adding a row, not copying a test.
+**Usage:** "Make it a table-driven test with one row per edge case instead of twelve near-identical functions."
+**Related:** unit test, test fixture, property-based testing, duplicate code (copy-paste programming)
+**Plain:** One test written once, then automatically run many times with different example inputs and expected answers.
+**Simple:** One checklist used to inspect every car in a lot, instead of writing a new checklist per car.
+
+### testability
+**Meaning:** How easily a piece of software can be tested: whether its behaviour can be triggered, isolated from dependencies and observed. Small units, injected dependencies and few hidden side effects make code more testable.
+**Usage:** "Testability is terrible here; the function reads the clock and calls the network directly."
+**Related:** dependency injection, seam (test seam), test double (mock, stub, fake, spy), unit test
+**Plain:** How easy it is to check that software works, by trying its parts separately and seeing clearly what they do.
+**Simple:** A car with an easy-to-reach dipstick is simple to check; one with a sealed engine isn't.
+
+### UI test (GUI test)
+**Meaning:** An automated test that drives an application through its user interface, clicking, typing and reading the screen like a user, to verify end-to-end behaviour. UI tests catch integration problems but are slower and more brittle than unit tests.
+**Usage:** "The UI test failed because the button moved; use a test ID instead of the CSS path."
+**Related:** end-to-end test (E2E test), Playwright, flaky test, test pyramid
+**Plain:** An automatic test that uses the app's screens like a person would, pressing buttons and checking what appears.
+**Simple:** A robot that sits at the cash machine, presses the buttons and checks the right money comes out.
+
+### characterization test (golden master test)
+**Meaning:** A test that records what existing, often legacy, code actually does today, whether correct or not, so you can refactor it and detect any unintended change in behaviour.
+**Usage:** "Before touching the pricing module, add characterization tests that pin its current outputs."
+**Related:** legacy code, refactoring (cleanup, improvement), snapshot testing, regression testing
+**Plain:** A test that writes down how old software currently behaves, so any change during a cleanup gets noticed straight away.
+**Simple:** Photographing a room before rearranging, so you can see exactly what moved.
+
+### seam (test seam)
+**Meaning:** A place in code where behaviour can be changed without editing that code, such as an injected interface, a constructor parameter or an overridable method. Seams let tests substitute fakes for real dependencies, especially in legacy code.
+**Usage:** "There's no seam around the payment client; pass it in through the constructor so tests can fake it."
+**Related:** dependency injection, test double (mock, stub, fake, spy), testability, legacy code
+**Plain:** A spot in a program where you can swap one part for another, such as a fake for testing, without rewriting the code.
+**Simple:** A lamp with a removable bulb: you can try a test bulb without rewiring the lamp.
+
+### coverage gap (untested code)
+**Meaning:** Code paths, branches or behaviours that no test exercises, typically revealed by coverage reports. Gaps in error handling and edge cases are where regressions most often slip through.
+**Usage:** "Coverage shows a gap in the retry branch; none of our tests ever simulate a timeout."
+**Related:** code coverage, test plan, regression testing, edge case
+**Plain:** Parts of a program that no test ever checks, so mistakes there can go unnoticed.
+**Simple:** A security guard's patrol route that never passes the back door.
+
+### white-box testing (glass-box testing)
+**Meaning:** Testing designed with knowledge of the code's internal structure, aiming to exercise specific paths, branches and conditions. It complements black-box testing, which checks behaviour through the external interface only.
+**Usage:** "For the parser we did white-box testing to hit every branch of the escape handling."
+**Related:** system test (black-box test), code coverage, unit test, branch coverage
+**Plain:** Testing software by looking at how it is built inside and making sure each internal path gets tried.
+**Simple:** A mechanic testing each engine part with the hood open, instead of just driving the car around the block.

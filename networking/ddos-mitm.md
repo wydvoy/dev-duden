@@ -413,3 +413,87 @@
 **Related:** Botnet, Volumetric DDoS, Amplification, Application DDoS
 **Plain:** DDoS (distributed denial of service) is flooding a website or service with fake traffic from many computers at once so real users can't get through.
 **Simple:** Thousands of people crowding a shop doorway so real customers can't get in.
+
+### bandwidth amplification factor (BAF, amplification factor)
+**Meaning:** The ratio between the size of the response a reflector sends to the victim and the size of the spoofed request the attacker sends, measuring how strongly a protocol multiplies attack traffic.
+**Usage:** "Memcached had an amplification factor in the tens of thousands, far worse than DNS."
+**Related:** Amplification, DrDoS (Distributed Reflection DDoS), DNS Amplification, IP spoofing
+**Plain:** A number saying how many times bigger the reply is than the request in an attack, showing how much an attacker's traffic can be multiplied.
+**Simple:** Whispering a question into a megaphone that answers someone else with a full shout.
+
+### BGP Flowspec
+**Meaning:** A BGP extension that distributes traffic flow specifications, matching fields like source, destination, ports and protocol, with actions such as drop, rate limit or redirect, letting operators push DDoS filters to routers quickly.
+**Usage:** "Push a Flowspec rule to rate-limit UDP from port 123 at the edge instead of blackholing the whole prefix."
+**Related:** BGP (Border Gateway Protocol), RTBH (remote triggered blackhole), scrubbing center, Access Control List (ACL)
+**Plain:** A way for network operators to send filtering rules to all their routers at once, telling them to block or slow specific harmful traffic.
+**Simple:** Radioing every security guard at once with a description of who not to let in, instead of visiting each door.
+
+### deauthentication attack (Wi-Fi deauth attack)
+**Meaning:** A wireless attack that sends forged 802.11 deauthentication frames to disconnect clients from an access point, used for denial of service or to capture handshakes; 802.11w protected management frames mitigate it.
+**Usage:** "Enable PMF on the SSID so forged deauth frames stop kicking laptops off."
+**Related:** 802.11w (PMF), evil twin, WPA3 (Wi-Fi Protected Access 3), PMKID (Pairwise Master Key Identifier)
+**Plain:** A Wi-Fi attack where someone sends fake "disconnect" messages that kick devices off a wireless network, often to trap them or break service.
+**Simple:** Someone shouting fake "party's over, everyone out!" at a door, so guests leave though the host never said it.
+
+### DHCP starvation and rogue DHCP server
+**Meaning:** LAN attacks on address assignment: starvation floods DHCP requests with fake MAC addresses to exhaust the address pool, and a rogue server then answers clients with attacker-chosen gateway or DNS settings; DHCP snooping mitigates both.
+**Usage:** "Turn on DHCP snooping so only the uplink port can answer with offers."
+**Related:** DHCP (Dynamic Host Configuration Protocol), MAC Flood, ARP Poisoning DDoS, man-in-the-middle attack (MITM)
+**Plain:** Attacks on a local network's address handout: one grabs all addresses so real devices get none, another hands out fake settings to spy on traffic.
+**Simple:** Taking every numbered ticket at the deli, then handing out your own tickets that send people to your counter.
+
+### evil twin (rogue access point)
+**Meaning:** A malicious Wi-Fi access point that imitates a legitimate network name to lure clients into connecting, letting the attacker intercept traffic or harvest credentials through fake login portals.
+**Usage:** "The 'Airport_Free_WiFi' was an evil twin with a stronger signal than the real one."
+**Related:** deauthentication attack, man-in-the-middle attack (MITM), SSID (Service Set Identifier), WPA3 (Wi-Fi Protected Access 3)
+**Plain:** A fake Wi-Fi network named like a real one, set up to trick people into connecting so the attacker can see what they send.
+**Simple:** A fake bus stop sign placed by a stranger who then offers rides in their own car.
+
+### HTTP flood (layer 7 flood)
+**Meaning:** An application-layer DDoS sending huge numbers of valid-looking HTTP GET or POST requests, often from botnets to expensive endpoints, exhausting server or database capacity while evading simple volumetric filters.
+**Usage:** "The HTTP flood targets the search endpoint; add a rate limit and a challenge for that path."
+**Related:** Application DDoS, rate limiting, Web Application Firewall (WAF), Botnet
+**Plain:** An attack where many computers send endless normal-looking requests to a website, overwhelming it so real visitors can't get through.
+**Simple:** Thousands of fake customers queueing at a shop asking for quotes, so real customers can't reach the counter.
+
+### HTTP/2 Rapid Reset (CVE-2023-44487)
+**Meaning:** A 2023 DDoS technique that opens HTTP/2 streams and immediately cancels them with RST_STREAM, bypassing concurrent stream limits so servers do work for far more requests per connection than intended.
+**Usage:** "Patch the proxy for Rapid Reset; it now closes connections that cancel too many streams."
+**Related:** HTTP/2, HTTP flood, Application DDoS, multiplexing
+**Plain:** An attack that opens and instantly cancels huge numbers of web requests on one connection, forcing the server into wasted work at enormous speed.
+**Simple:** Ordering meals and cancelling each one instantly, thousands of times, while the kitchen keeps starting dishes.
+
+### IP spoofing (source address spoofing)
+**Meaning:** Forging the source IP address in packets to hide the sender or impersonate another host; it enables reflection attacks and is mitigated by ingress filtering such as BCP 38 and reverse path checks.
+**Usage:** "Most of this flood is spoofed, so blocking source IPs won't help; filter at the provider."
+**Related:** DrDoS (Distributed Reflection DDoS), TCP SYN Flood, ingress filtering (BCP 38), Smurf Attack
+**Plain:** Faking the sender's address on network messages so they look like they come from someone else.
+**Simple:** Mailing a letter with someone else's return address, so any reply goes to them, not you.
+
+### LLMNR and NBT-NS poisoning
+**Meaning:** A local network attack where the attacker answers Windows fallback name-resolution broadcasts from LLMNR and NetBIOS Name Service, tricking hosts into connecting and sending NTLM authentication hashes; disabling these protocols mitigates it.
+**Usage:** "The pentest captured hashes via LLMNR poisoning; disable LLMNR and NBT-NS by group policy."
+**Related:** NTLM, man-in-the-middle attack (MITM), DNS spoofing, pass-the-hash
+**Plain:** When a Windows computer can't find a name and asks the whole local network, an attacker answers "that's me" and collects login secrets.
+**Simple:** Shouting "Is anyone here Sam?" in an office, and a stranger answers yes and takes the parcel.
+
+### RTBH (remote triggered blackhole)
+**Meaning:** A DDoS mitigation where an operator announces the attacked destination prefix with a BGP blackhole community, making upstream routers drop all its traffic; it protects the rest of the network but takes the target offline.
+**Usage:** "Trigger RTBH for the /32 under attack so the flood stops saturating the shared uplink."
+**Related:** BGP Flowspec, BGP (Border Gateway Protocol), scrubbing center, null route
+**Plain:** A last-resort defence where a network tells its providers to throw away all traffic to an address under attack, sacrificing that one address to protect the rest.
+**Simple:** Closing one flooded road completely so the water doesn't spread into the whole town.
+
+### scrubbing center (DDoS scrubbing)
+**Meaning:** A provider facility that receives a customer's traffic, rerouted by BGP or DNS during an attack, filters out malicious packets and forwards only clean traffic back to the origin.
+**Usage:** "Divert the prefix to the scrubbing center via BGP and return clean traffic through the GRE tunnel."
+**Related:** BGP Flowspec, RTBH (remote triggered blackhole), Volumetric DDoS, Anycast
+**Plain:** A security company's site that receives a website's traffic during an attack, throws away the harmful part and passes on only the genuine visitors.
+**Simple:** A water treatment plant: dirty river water goes in, only clean water comes out to your tap.
+
+### SYN cookies
+**Meaning:** A SYN flood defence where the server stores no state for half-open TCP connections and instead encodes connection details in the initial sequence number, rebuilding state only when a valid ACK returns.
+**Usage:** "SYN cookies kicked in under the flood, so the backlog never filled and real clients still connected."
+**Related:** TCP SYN Flood, TCP three-way handshake, Protocol DDoS, TCP Rate Limiting
+**Plain:** A trick that lets a server answer connection requests without remembering them, so a flood of fake requests can't fill up its memory.
+**Simple:** A coat check giving a ticket with your details encoded, so it needn't keep a list for people who never return.

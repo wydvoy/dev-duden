@@ -463,3 +463,143 @@
 **Related:** outlier rejection, point cloud, feature matching, least squares
 **Plain:** A method for finding the pattern that best fits most data points while ignoring the wild ones that don't belong.
 **Simple:** Guessing a road's line from random pairs of streetlights and keeping the guess most lights agree with, ignoring a few misplaced ones.
+
+### data association (Hungarian algorithm)
+**Meaning:** Deciding which measurement corresponds to which tracked object or map landmark. It is often posed as an assignment problem solved optimally by the Hungarian algorithm, with gating to reject unlikely pairs.
+**Usage:** "Bad data association merged two pedestrians into one track."
+**Related:** multi-object tracking, Correspondence, Landmark, SLAM front end
+**Plain:** Working out which new sensor reading belongs to which object the robot is already tracking.
+**Simple:** Like matching each person walking into the room to their name tag on the guest list.
+
+### elevation map (2.5D height map)
+**Meaning:** A grid map storing terrain height, and often uncertainty, per cell, built from depth or LiDAR data. Traversability analysis derives slope, roughness and step height from it to decide where a legged or wheeled robot can go.
+**Usage:** "The elevation map marks the curb as a step the quadruped can climb."
+**Related:** Occupancy Grid, Costmap, legged robot, ground segmentation
+**Plain:** A map that records how high the ground is at each spot, so the robot can judge where it can safely walk or drive.
+**Simple:** Like a hiking map with height lines that shows which slopes are too steep to climb.
+
+### factor graph (GTSAM)
+**Meaning:** A bipartite graph of variables, such as poses and landmarks, and factors, such as measurement and motion constraints, whose joint optimization gives the state estimate. It is the standard formulation for SLAM back ends, implemented in libraries like GTSAM.
+**Usage:** "Add the GNSS readings as unary factors in the factor graph."
+**Related:** Pose Graph, nonlinear least squares, Graph SLAM, IMU preintegration
+**Plain:** A way of writing down everything the robot measured as connections between unknowns, then solving for the most consistent answer.
+**Simple:** Like a puzzle where each clue links a few pieces, and you arrange all the pieces so every clue fits best.
+
+### feature detector and descriptor (ORB, SIFT)
+**Meaning:** A detector finds distinctive image keypoints such as corners or blobs; a descriptor encodes each keypoint's local appearance as a vector so it can be matched across images. SIFT is a scale-invariant classic; ORB is a fast binary alternative used in real-time SLAM.
+**Usage:** "Switch from SIFT to ORB descriptors; we need matching at 30 frames per second."
+**Related:** Feature, ORB-SLAM, Visual Odometry, RANSAC
+**Plain:** Methods that find distinctive spots in a picture and describe them in a way that lets the same spots be recognized in another picture.
+**Simple:** Like noticing a lamppost and a red door in two holiday photos and realizing they show the same street.
+
+### fiducial markers (AprilTag, ArUco)
+**Meaning:** Printed square markers with known binary patterns and IDs that cameras can detect robustly and use to compute the marker's full 6D pose. They are used for calibration, docking and ground-truth localization.
+**Usage:** "Stick an AprilTag on the dock so the robot can line up within a centimeter."
+**Related:** Perspective-n-Point (PnP), Camera Calibration, Hand-Eye Calibration, Landmark
+**Plain:** Printed black-and-white squares, like simple QR codes, that a camera can spot and use to tell exactly where it is relative to them.
+**Simple:** Like a sticker on a charging station that tells the robot exactly where to park.
+
+### SLAM front end and back end
+**Meaning:** The two halves of a SLAM system: the front end turns raw sensor data into constraints through feature extraction, tracking, data association and loop detection, and the back end optimizes the pose graph or factor graph from those constraints.
+**Usage:** "The back end is fine; the drift comes from bad matches in the front end."
+**Related:** SLAM, factor graph, Loop Closure, data association
+**Plain:** A mapping system's two parts: one reads the sensors and spots matches, the other does the math to make the whole map consistent.
+**Simple:** Like a detective team: one collects clues on the street, the other assembles them into one consistent story.
+
+### absolute trajectory error and relative pose error (ATE, RPE)
+**Meaning:** Standard metrics for evaluating odometry and SLAM against a ground truth trajectory: ATE measures global consistency after aligning the trajectories, while RPE measures local drift over fixed distances or time intervals.
+**Usage:** "ATE looks fine after loop closure, but RPE shows the odometry drifts 2 percent."
+**Related:** Drift, Odometry, SLAM, Loop Closure
+**Plain:** Scores that compare a robot's estimated path to its true path: one checks overall accuracy, the other checks small errors that build up.
+**Simple:** Like grading a hiker's GPS trace by checking both the whole route and each short stretch of it.
+
+### HD map (high-definition map)
+**Meaning:** A centimeter-accurate map for automated driving containing lane geometry, road markings, signs, traffic lights and semantic rules, used for localization, prediction and planning beyond what onboard sensors can see.
+**Usage:** "The HD map knows the right lane ends in 200 meters before any camera can see it."
+**Related:** lane detection, Localization, semantic mapping, Operational Design Domain (ODD)
+**Plain:** A super-detailed road map for self-driving cars, showing every lane, line and sign to within a few centimeters.
+**Simple:** Like a normal road map zoomed in so far it shows each painted arrow on the street.
+
+### homography (planar homography)
+**Meaning:** A 3x3 projective transformation mapping points between two images of the same plane, or between two views from a purely rotating camera. It is estimated from four or more point matches, often with RANSAC.
+**Usage:** "Compute the homography from the floor tiles to get a top-down view of the workspace."
+**Related:** RANSAC, epipolar geometry, camera intrinsic matrix, bird's-eye view (BEV)
+**Plain:** A mathematical way to warp one picture of a flat surface so it matches another picture of that same surface taken from a different angle.
+**Simple:** Like straightening a tilted photo of a poster so it looks as if taken head-on.
+
+### nonlinear least squares (Ceres, g2o)
+**Meaning:** Optimization that minimizes a sum of squared residuals that depend nonlinearly on the parameters, solved iteratively with Gauss-Newton or Levenberg-Marquardt. It powers bundle adjustment and SLAM back ends; Ceres Solver and g2o are common libraries.
+**Usage:** "Write the reprojection error as a Ceres cost function and let the solver handle the Jacobians."
+**Related:** Bundle Adjustment, factor graph, least-squares problem, Pose Graph
+**Plain:** A step-by-step method for tuning many unknown values until a model fits the measured data as closely as possible.
+**Simple:** Like adjusting tent ropes one by one until the whole tent stands as evenly as possible.
+
+### multi-object tracking (MOT)
+**Meaning:** Following many objects over time by associating each frame's detections with existing tracks, predicting motion with filters such as Kalman filters, and creating or deleting tracks, while keeping each object's identity stable.
+**Usage:** "Multi-object tracking keeps each pedestrian's ID through short occlusions."
+**Related:** data association, Kalman Filter, 6D object pose estimation, Sensor Fusion
+**Plain:** Keeping track of many moving things at once, like people or cars, and knowing which is which from moment to moment.
+**Simple:** Like a referee following every player on the field and never mixing up their numbers.
+
+### Perspective-n-Point (PnP)
+**Meaning:** Estimating a calibrated camera's 6D pose from n known 3D points and their 2D projections in an image. Solvers such as EPnP are typically wrapped in RANSAC to reject outliers.
+**Usage:** "Run PnP with RANSAC on the matched map points to relocalize the camera."
+**Related:** camera intrinsic matrix, fiducial markers, RANSAC, relocalization
+**Plain:** Working out where a camera is and which way it points, from a few points in the picture whose real 3D positions are known.
+**Simple:** Like knowing where you're standing in a city because you can see three landmarks you know.
+
+### relocalization
+**Meaning:** Recovering a robot's or camera's pose against an existing map after tracking is lost or at startup, usually through place recognition followed by geometric verification such as PnP or scan matching.
+**Usage:** "After the robot is picked up, relocalization finds it again within two seconds."
+**Related:** Kidnapped Robot Problem, Place Recognition, Global Localization, Perspective-n-Point (PnP)
+**Plain:** When a robot loses track of where it is, it looks around, recognizes the place from its map and works out its position again.
+**Simple:** Like waking up in a familiar room and instantly knowing where you are from the furniture.
+
+### epipolar geometry (essential and fundamental matrix)
+**Meaning:** The geometric relationship between two views of the same scene: a point in one image must lie on a corresponding epipolar line in the other. The essential matrix encodes it for calibrated cameras, the fundamental matrix for uncalibrated ones.
+**Usage:** "Estimate the essential matrix with RANSAC, then decompose it to get the relative pose."
+**Related:** Epipole, stereo rectification, homography, Visual Odometry
+**Plain:** The geometry linking two photos of the same scene, which narrows where a point in one photo can appear in the other.
+**Simple:** Like knowing that something seen by your left eye must appear somewhere along one line for your right eye.
+
+### inverse sensor model (log-odds occupancy update)
+**Meaning:** A model that gives the probability each map cell is occupied given a sensor reading, such as cells along a range beam being free and the endpoint occupied. Occupancy grids accumulate these updates as log-odds, turning Bayesian updates into additions.
+**Usage:** "Lower the free-space log-odds so one noisy scan doesn't erase the chair."
+**Related:** Occupancy Grid, OctoMap, LiDAR, Mapping
+**Plain:** A rule for turning each distance reading into a guess about which map squares are empty and which are blocked, built up over many readings.
+**Simple:** Like feeling your way through a dark room: each touch makes you more sure which spots are clear and which are walls.
+
+### multi-session SLAM (map merging)
+**Meaning:** Combining maps built in separate runs or by multiple robots into one consistent map, by finding overlaps through place recognition and aligning the maps' frames, so later sessions can extend or reuse earlier ones.
+**Usage:** "Map merging joined the morning and evening runs once they recognized the same loading bay."
+**Related:** SLAM, Place Recognition, Loop Closure, Submap
+**Plain:** Joining maps made at different times or by different robots into one big shared map.
+**Simple:** Like taping together hand-drawn maps from several friends who each explored part of the same park.
+
+### sliding window estimator (marginalization)
+**Meaning:** A state estimator that optimizes only the most recent states, such as the last few keyframes, and marginalizes older states into a prior that summarizes their information, keeping computation bounded for real-time visual-inertial odometry.
+**Usage:** "The VIO keeps a sliding window of ten keyframes and marginalizes the oldest one."
+**Related:** Visual-Inertial Odometry (VIO), Keyframe, factor graph, IMU preintegration
+**Plain:** An estimation method that only works on the latest stretch of data and squeezes older data into a short summary, so it stays fast.
+**Simple:** Like remembering today's details but keeping only a one-line summary of last week.
+
+### IMU preintegration
+**Meaning:** Combining the many IMU readings between two keyframes into a single relative motion constraint that can be re-linearized cheaply when bias estimates change, making IMU data efficient to use in optimization-based visual-inertial odometry.
+**Usage:** "With IMU preintegration we add one factor per keyframe instead of hundreds of raw readings."
+**Related:** IMU (Inertial Measurement Unit), Visual-Inertial Odometry (VIO), factor graph, IMU Bias
+**Plain:** Bundling hundreds of quick motion-sensor readings between two snapshots into one summary of how the robot moved.
+**Simple:** Like summarizing a day of step counts as one total distance, instead of listing every single step.
+
+### semantic mapping
+**Meaning:** Building maps that attach object or class labels, such as door, chair or road, to geometry, using object detection or segmentation, so robots can reason about and navigate to things by meaning.
+**Usage:** "Semantic mapping lets us send the robot to the nearest charging station instead of to coordinates."
+**Related:** Mapping, Occupancy Grid, HD map, Landmark
+**Plain:** A map that labels what things are, like doors, chairs or shelves, not just where there are obstacles.
+**Simple:** Like a floor plan that says kitchen and sofa, not just walls and lines.
+
+### TSDF / ESDF (truncated signed distance field, Euclidean signed distance field)
+**Meaning:** Voxel maps storing, per cell, the signed distance to the nearest surface. A TSDF keeps distances only in a narrow band around surfaces and fuses depth scans for 3D reconstruction; an ESDF stores full Euclidean distances, giving planners fast clearance and gradient lookups.
+**Usage:** "Fuse the depth frames into a TSDF for the mesh, then build an ESDF so the planner can query clearance."
+**Related:** Signed Distance Field (SDF), Voxel Grid, Occupancy Grid, marching cubes (isosurface extraction)
+**Plain:** A 3D map split into small cubes, where each cube remembers how far it is from the nearest wall or object, and on which side.
+**Simple:** Like a room where every floor tile has a sticker saying how many steps away the nearest wall is.

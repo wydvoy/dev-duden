@@ -211,3 +211,87 @@ Terms for technical debt, quality metrics and safe improvement.
 **Related:** lint, code review norms, readability, style guide
 **Plain:** Agreed rules for how to write the names of things in code, such as joining words with capitals or underscores, so everyone writes them the same way.
 **Simple:** Like a library agreeing all book labels start with the author's surname.
+
+### boilerplate code (boilerplate)
+**Meaning:** Repetitive, mostly fixed code that a language, framework or pattern requires in many places but that carries little unique logic, such as getters, setup and wiring. Generators, macros and language features exist largely to reduce it.
+**Usage:** "Records removed all the boilerplate: no more hand-written equals, hashCode and getters."
+**Related:** code generation, scaffolding, duplicate code (copy-paste programming), template
+**Plain:** Standard chunks of code you must write again and again that do little but satisfy the rules of the tool.
+**Simple:** The fixed small print at the bottom of every letter from a company, copied in each time.
+
+### code style guide (coding conventions)
+**Meaning:** A documented set of rules for how code in a project or language should look and be structured, covering naming, formatting, comments and preferred idioms. Linters and formatters enforce much of it automatically so reviews focus on substance.
+**Usage:** "The style guide says no abbreviations in public names, so rename usrCnt."
+**Related:** Linter, Formatter, idiomatic code, code review
+**Plain:** An agreed rulebook for how code should be written and laid out, so it looks consistent no matter who wrote it.
+**Simple:** A newspaper's style manual, so every article spells dates and names the same way.
+
+### dead code
+**Meaning:** Code that can never execute, or whose results are never used, such as unreachable branches, unused functions and leftover feature paths. It adds maintenance and reading cost, and compilers or linters can often detect and remove it.
+**Usage:** "That legacy exporter is dead code; nothing has called it since the API change, so delete it."
+**Related:** dead code elimination (DCE), code smell (smell, code rot), refactoring (cleanup, improvement), unused variable
+**Plain:** Parts of a program that never run or whose results nobody uses. They only make the program harder to read and maintain.
+**Simple:** Light switches in your house that aren't connected to any lamp.
+
+### duplicate code (copy-paste programming)
+**Meaning:** The same or nearly the same logic repeated in several places, usually by copying and pasting. Fixes and changes must then be made everywhere, and missed copies cause inconsistent bugs; extracting shared functions removes it.
+**Usage:** "The validation is duplicated in three handlers; one got the fix and the other two didn't."
+**Related:** DRY (don't repeat yourself), code smell (smell, code rot), refactoring (cleanup, improvement), boilerplate code (boilerplate)
+**Plain:** The same piece of code copied into several places. When it needs fixing, every copy must be found and fixed.
+**Simple:** Writing your address on ten forms by hand, then moving and having to correct all ten.
+
+### god object (god class)
+**Meaning:** An anti-pattern where one class or module knows too much or does too much, accumulating unrelated responsibilities and state that much of the system depends on. It becomes hard to test, change or understand.
+**Usage:** "The AppManager is a god object: it handles auth, caching, rendering and billing."
+**Related:** single responsibility principle (SRP), code smell (smell, code rot), cohesion (high cohesion, low cohesion), refactoring (cleanup, improvement)
+**Plain:** One part of a program that tries to do almost everything, so the whole program leans on it and it becomes impossible to manage.
+**Simple:** One employee who handles sales, payroll, IT and cleaning: when they're sick, everything stops.
+
+### hardcoding (hard-coded value)
+**Meaning:** Embedding values such as URLs, limits, paths or credentials directly in source code instead of reading them from configuration, parameters or data. Changing them then requires a code change and redeploy, and hardcoded secrets leak with the code.
+**Usage:** "The API endpoint is hardcoded to staging; move it into an environment variable."
+**Related:** configuration management, environment variable, magic number, hardcoded secrets
+**Plain:** Writing a fixed value straight into a program's code, so changing it later means changing and reshipping the program itself.
+**Simple:** A microwave that only ever heats for exactly two minutes because the time is built in, with no buttons.
+
+### idiomatic code
+**Meaning:** Code written in the way experienced users of a language or framework naturally expect, using its conventions, standard library and preferred constructs. It is easier for that community to read and maintain than technically correct but foreign-looking code.
+**Usage:** "It works, but it's not idiomatic Python; use a list comprehension instead of that index loop."
+**Related:** code style guide (coding conventions), readability, best practice, Linter
+**Plain:** Code written the natural way for its programming language, the way fluent users of that language would write it.
+**Simple:** Saying "it's raining cats and dogs" sounds natural in English; a word-for-word translation of another language's phrase sounds odd.
+
+### KISS (keep it simple, stupid)
+**Meaning:** A design principle favouring the simplest solution that meets the need over clever or elaborate ones. Simpler designs have fewer failure modes and are easier to understand, test and change.
+**Usage:** "KISS: a cron job and a table are enough, we don't need an event-streaming platform for this."
+**Related:** YAGNI (you aren't gonna need it), over-engineering, complexity, readability
+**Plain:** Choose the simplest solution that does the job, because simple things break less and are easier to fix.
+**Simple:** Using a paper clip to hold pages together instead of building a stapling machine.
+
+### principle of least astonishment (POLA, principle of least surprise)
+**Meaning:** The design rule that a function, API or interface should behave the way its users most likely expect from its name, context and conventions. Surprising behaviour causes misuse and bugs even when documented.
+**Usage:** "A getter that writes to the database violates least astonishment; rename it or remove the side effect."
+**Related:** API design, naming convention, side effect, usability
+**Plain:** Things should work the way people expect them to, so nobody gets an unpleasant surprise.
+**Simple:** A tap marked blue should give cold water; if it scalds you, the design failed.
+
+### spaghetti code
+**Meaning:** Code with tangled, unstructured control flow and dependencies, such as deep nesting, jumps, shared global state and functions calling each other unpredictably, so it is very hard to follow or change safely.
+**Usage:** "The import script is spaghetti code; every fix there breaks something three functions away."
+**Related:** code smell (smell, code rot), technical debt (tech debt), refactoring (cleanup, improvement), god object (god class)
+**Plain:** Messy program code whose paths twist and tangle so much that it is very hard to follow or safely change.
+**Simple:** A drawer of tangled cables where pulling one moves five others.
+
+### YAGNI (you aren't gonna need it)
+**Meaning:** The principle from Extreme Programming of not building functionality, configurability or abstraction until there is a concrete need for it. Speculative features cost effort now and complexity later, and are often never used.
+**Usage:** "YAGNI on the plugin system; we have exactly one exporter and no plans for a second."
+**Related:** KISS (keep it simple, stupid), over-engineering, premature optimization, extreme programming (XP)
+**Plain:** Don't build things just in case you might need them someday. Build them when you actually need them.
+**Simple:** Don't buy a ten-seat dinner table because you might host big parties someday.
+
+### Law of Demeter (principle of least knowledge)
+**Meaning:** The guideline that a method should only call methods of its own object, its parameters, objects it creates and its direct components, not reach through them to strangers. Long chains like a.getB().getC().do() signal coupling to internal structure.
+**Usage:** "order.getCustomer().getAddress().getZip() breaks the Law of Demeter; give Order a shippingZip method."
+**Related:** coupling (tight coupling, loose coupling), encapsulation, code smell (smell, code rot)
+**Plain:** A piece of code should only deal with its close neighbours, not reach deep into other parts' insides.
+**Simple:** You pay the cashier, you don't reach into their wallet to make change yourself.

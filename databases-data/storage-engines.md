@@ -234,3 +234,101 @@ How bytes are laid out, found, merged and made durable underneath the database: 
 **Related:** MySQL (MariaDB), clustered index, MVCC, storage engine
 **Plain:** The part of the MySQL database that actually stores data on disk, keeping it safe and consistent even when many users write at once or the server crashes.
 **Simple:** Like the engine under a car's hood: you drive MySQL, InnoDB does the real work.
+
+### ARIES (recovery algorithm)
+**Meaning:** A classic write-ahead-logging recovery algorithm that restarts a database in three passes: analysis finds dirty pages and active transactions, redo repeats history from the log, and undo rolls back unfinished transactions while writing compensation log records. Many engines follow its design.
+**Usage:** "Our recovery is ARIES-style: replay everything from the last checkpoint, then undo the losers."
+**Related:** WAL (write-ahead log, transaction log), crash recovery, checkpoint, steal/no-force
+**Plain:** A well-known method databases use to come back after a crash. It reads the change log, replays all recorded work, then cancels any work that was never finished.
+**Simple:** After a power cut you reread your to-do diary, redo everything written down, then cross out tasks you'd only half started.
+
+### copy-on-write B-tree (CoW B-tree, shadow-paging B-tree)
+**Meaning:** A B-tree that never overwrites a page: updates write new copies of the changed leaf and every ancestor up to a new root, then atomically switches the root pointer. Readers get lock-free snapshots and no recovery log is needed, at the cost of extra writes.
+**Usage:** "LMDB uses a copy-on-write B-tree, so a crash just leaves the old root in place."
+**Related:** B-tree (B+ tree), MVCC (multi-version concurrency control), write amplification, snapshot isolation
+**Plain:** A way of storing sorted data where changes are written to fresh pages instead of editing old ones. The switch to the new version happens in one step, so readers never see half a change.
+**Simple:** Editing a document by saving a new copy each time and only then updating the shortcut to point at it.
+
+### crash recovery (restart recovery)
+**Meaning:** The process a database runs on startup after an unclean shutdown to return to a consistent state, typically replaying the write-ahead log from the last checkpoint and discarding effects of uncommitted transactions. Its length depends on checkpoint frequency and log volume.
+**Usage:** "Crash recovery took four minutes because checkpoints were spaced too far apart."
+**Related:** WAL (write-ahead log, transaction log), checkpoint, ARIES (recovery algorithm), durability
+**Plain:** What a database does when it starts again after a crash or power loss. It uses its change log to finish saved work and throw away unfinished work.
+**Simple:** After a sudden blackout, a shop checks its receipt roll to rebuild the till total before opening again.
+
+### direct I/O (O_DIRECT)
+**Meaning:** File access that bypasses the operating system page cache, moving data straight between storage and the application's own aligned buffers. Databases use it to avoid double caching and to control flushing themselves, but it requires alignment and loses kernel readahead.
+**Usage:** "We open data files with O_DIRECT since the buffer pool already caches pages."
+**Related:** Page cache, buffer pool (page cache), fsync, io_uring
+**Plain:** A way for a program to read and write disk data without the operating system keeping its own extra copy in memory. Databases do this because they already manage their own memory copy.
+**Simple:** Shipping goods straight from the factory to your own shop instead of through a middleman warehouse that stores spares.
+
+### full page writes (full page images)
+**Meaning:** A safeguard where the first change to a page after each checkpoint logs the entire page image in the write-ahead log, so recovery can restore a page that was only partly written during a crash. It protects against torn pages but inflates WAL volume.
+**Usage:** "WAL volume spiked right after the checkpoint because of full page writes."
+**Related:** torn page (partial page write), WAL (write-ahead log, transaction log), checkpoint, doublewrite buffer
+**Plain:** A safety habit where the database saves a complete copy of a storage block the first time it changes after a save point. If a crash damages the block halfway, the copy fixes it.
+**Simple:** Photocopying a whole form before you start editing it, in case your pen leaks halfway through.
+
+### group commit
+**Meaning:** Batching the log flushes of many concurrently committing transactions into a single fsync, so each durable commit costs a fraction of a disk sync. It raises commit throughput greatly under load at the cost of slightly higher latency for individual commits.
+**Usage:** "Commit throughput tripled once group commit was batching fsyncs from all the workers."
+**Related:** fsync, WAL (write-ahead log, transaction log), durability, commit latency
+**Plain:** Saving many finished transactions to disk together in one go instead of one at a time. It lets the database handle far more saves per second.
+**Simple:** A lift waits a moment to take several people up together instead of making a trip for each person.
+
+### heap-only tuple (HOT)
+**Meaning:** A PostgreSQL optimization where an updated row version is stored in the same heap page and chained from the old one, so indexes need no new entries when no indexed column changed. Free space on the page, often reserved via fillfactor, makes it possible.
+**Usage:** "Lowering fillfactor got most of these updates onto the HOT path, so index bloat stopped growing."
+**Related:** MVCC (multi-version concurrency control), vacuum (cleanup), fillfactor, index bloat
+**Plain:** A PostgreSQL shortcut for updating a row without touching its indexes. It works when the new version fits on the same storage page and no indexed column changed.
+**Simple:** Updating a note on the same page of a binder, so the table of contents at the front still points to the right page.
+
+### RocksDB
+**Meaning:** An embedded, open-source key-value storage engine based on an LSM tree, tuned for fast storage and heavy write workloads. Many databases and stream processors use it underneath, with tunable compaction, bloom filters and column families.
+**Usage:** "The state store is RocksDB, so check compaction stats before blaming the network."
+**Related:** LSM tree (log-structured merge tree), compaction, bloom filter, write stall
+**Plain:** A storage library that programs build into themselves to save and look up data by key quickly. Many larger databases use it as their engine underneath.
+**Simple:** A ready-made filing cabinet that furniture makers build into their own desks.
+
+### space amplification
+**Meaning:** The ratio of physical storage a database consumes to the logical size of its live data, caused by obsolete versions, fragmentation, indexes and uncompacted files. It trades off against write and read amplification in storage engine design.
+**Usage:** "With universal compaction we cut write amplification but space amplification nearly doubled."
+**Related:** write amplification, compaction, LSM tree (log-structured merge tree), vacuum (cleanup)
+**Plain:** How much more disk space a database uses than the actual data it holds. Old copies and leftover gaps make up the difference.
+**Simple:** A closet that holds ten shirts but is stuffed with old boxes, so it takes up the space of thirty.
+
+### row format (tuple header)
+**Meaning:** The on-disk layout of a single row in a storage engine, including a header with metadata such as transaction IDs, null bitmap and length, followed by column values. It determines per-row overhead, alignment padding and how fast columns can be accessed.
+**Usage:** "Every Postgres row carries a 23-byte tuple header, so narrow tables are mostly overhead."
+**Related:** page, heap file, MVCC (multi-version concurrency control), null bitmap
+**Plain:** How a single row of data is laid out byte by byte when saved. A small label at the start records details like who wrote it and which fields are empty.
+**Simple:** A parcel with a shipping label on top saying sender and contents, followed by the items packed inside.
+
+### DuckDB (embedded analytical database)
+**Meaning:** An in-process SQL database built for analytics, using columnar storage and vectorized execution that processes batches of values per operator. It runs inside the application like SQLite and queries local files such as Parquet and CSV directly.
+**Usage:** "Skip the warehouse for this; DuckDB can query the Parquet files right on my laptop."
+**Related:** Columnar storage, vectorized execution, Parquet, OLAP vs OLTP
+**Plain:** A small database that runs inside your own program and is built for crunching large tables of numbers fast. It can read data files directly without a server.
+**Simple:** A pocket calculator for big spreadsheets that you carry along instead of visiting a computing centre.
+
+### write stall (write throttling)
+**Meaning:** A state in which an LSM-based engine slows or blocks incoming writes because flushing or compaction cannot keep up, for example too many level-0 files or pending compaction bytes. It shows up as sudden write latency spikes.
+**Usage:** "Those p99 spikes are write stalls; L0 keeps hitting the slowdown trigger."
+**Related:** compaction, LSM tree (log-structured merge tree), RocksDB, backpressure
+**Plain:** When a database slows down or pauses new saves because its background tidying work has fallen behind.
+**Simple:** A kitchen stops taking orders for a moment because the dishwasher can't keep up with dirty plates.
+
+### zone maps (min/max index, block range index)
+**Meaning:** Lightweight metadata storing the minimum and maximum value of each column per storage block or file. Queries skip any block whose range cannot match the filter, which is very effective when data is sorted or clustered on that column.
+**Usage:** "Sort by event time on write so the zone maps can skip most blocks."
+**Related:** predicate pushdown, Columnar storage, Parquet, data skipping
+**Plain:** Small summaries recording the lowest and highest value in each chunk of data. The database skips chunks that can't contain what you're looking for.
+**Simple:** Boxes labelled "invoices Jan–Mar" let you ignore every box that can't hold a June invoice.
+
+### ORC (Optimized Row Columnar)
+**Meaning:** An open columnar file format from the Hadoop and Hive ecosystem that stores data in stripes with per-column encoding, compression, lightweight indexes and statistics. It supports predicate pushdown and is used mainly with Hive, Spark and Trino.
+**Usage:** "The old Hive tables are ORC; new ones we write as Parquet."
+**Related:** Parquet, Columnar storage, predicate pushdown, zone maps (min/max index, block range index)
+**Plain:** A file format for big data tables that stores each column together and compressed. That makes reading only some columns fast.
+**Simple:** Storing a class register by subject column, so checking everyone's maths mark means reading one strip, not every row.

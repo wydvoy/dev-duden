@@ -1245,3 +1245,45 @@
 **Related:** breakpoint, PDB (program database), WinDbg, crash dump
 **Plain:** A tool inside Microsoft's Visual Studio programming software that lets developers pause a program, look inside it and step through it line by line to find bugs.
 **Simple:** Like a pause-and-replay remote for a program, with a magnifying glass to inspect every value.
+
+### ldd (otool -L)
+**Meaning:** Commands that list a binary's shared library dependencies: ldd on Linux shows each library and the path it resolves to, while otool -L on macOS prints the install names a Mach-O file links against.
+**Usage:** "Run ldd on the binary; libssl resolves to not found on the build box."
+**Related:** shared library, dynamic linker, rpath, dumpbin
+**Plain:** Commands that show which shared helper files a program needs to run, and whether the computer can find them.
+**Simple:** Like checking a recipe's ingredient list against your cupboard before cooking.
+
+### Sysinternals Suite
+**Meaning:** Microsoft's free collection of advanced Windows diagnostic utilities, including Process Explorer, Procmon, Autoruns, PsExec and Sigcheck, used for troubleshooting, performance analysis and incident investigation.
+**Usage:** "Grab Autoruns from Sysinternals and see what's launching at startup."
+**Related:** Process Explorer, Procmon (Process Monitor), Autoruns, PsExec
+**Plain:** A free toolbox of programs from Microsoft for looking deep inside Windows: what is running, what starts up, and what files programs touch.
+**Simple:** Like a mechanic's diagnostic kit that plugs into the car and shows what each part is doing.
+
+### Event Viewer (eventvwr.msc)
+**Meaning:** The built-in Windows console for browsing, filtering and exporting the Windows event logs, such as Application, System, Security and per-app channels, often the first stop when an app crashes or a service fails.
+**Usage:** "Check Event Viewer under Application; the crash logged a faulting module there."
+**Related:** Windows Event Logs, event logging, ETW, crash dump
+**Plain:** The Windows program that shows the system's diary of events, such as errors, crashes and sign-ins, so you can see what went wrong and when.
+**Simple:** Like a ship's logbook you read after a storm to see exactly what happened.
+
+### Accessibility Insights (Inspect.exe)
+**Meaning:** Windows tools for examining the UI Automation tree of a running app, showing each element's name, role, properties and patterns, and running automated accessibility checks; Inspect.exe ships with the Windows SDK.
+**Usage:** "Accessibility Insights shows the button has no name, so screen readers say just button."
+**Related:** UI Automation (UIA), screen reader, accessibility, automation ID
+**Plain:** Tools that show how a Windows app describes itself to screen readers and other assistive software, and flag missing labels or problems.
+**Simple:** Like checking a building with the eyes of a visitor who uses a wheelchair, spotting every missing ramp.
+
+### Console.app (unified logging)
+**Meaning:** The macOS app for viewing the unified logging system, live device logs and crash reports, with filtering by process, subsystem and category; the log command offers the same from the terminal.
+**Usage:** "Filter Console by our subsystem and you'll see the helper failing to launch."
+**Related:** os_log (unified logging), crash report, log levels, macOS
+**Plain:** The Mac's built-in log viewer, where you can watch messages from apps and the system and read crash reports.
+**Simple:** Like a security camera recording you rewind to see what happened just before something broke.
+
+### Spy++
+**Meaning:** A Visual Studio utility that shows the Win32 window hierarchy, window classes, styles, processes and threads, and can log the messages a window receives, useful for debugging native UI behaviour.
+**Usage:** "Spy++ shows the dialog is getting WM_CLOSE twice."
+**Related:** window procedure (WndProc), message loop, window class (RegisterClassEx), Win32 API (Windows API)
+**Plain:** A Windows developer tool that shows how windows on screen are built and what signals they receive, like clicks and key presses.
+**Simple:** Like a wiretap on a switchboard that lists every call each phone line receives.

@@ -979,3 +979,311 @@
 **Related:** numerical analysis, high-performance computing (HPC), simulation, numerical methods
 **Plain:** Using computers to solve science and engineering problems, such as predicting weather or testing a bridge design, by running calculations and simulations.
 **Simple:** Instead of building a hundred test aircraft wings, engineers simulate the airflow on a computer and only build the best one.
+
+### computer algebra system (CAS, SymPy, Mathematica)
+**Meaning:** Software that manipulates mathematical expressions symbolically: simplifying, differentiating, integrating and solving equations exactly. It is often used to derive formulas or generate code for numerical kernels.
+**Usage:** "Derive the Jacobian in SymPy and generate the C code instead of doing it by hand."
+**Related:** symbolic differentiation, automatic differentiation (AD, autodiff), code generation, Jacobian
+**Plain:** A program that does algebra with letters and formulas, not just numbers, like solving and simplifying equations exactly.
+**Simple:** Like a tutor who rearranges 'x + 2 = 5' into 'x = 3' instead of just guessing numbers.
+
+### constrained optimization (Lagrange multipliers, KKT conditions)
+**Meaning:** Minimizing an objective subject to equality or inequality constraints. Lagrange multipliers turn equality constraints into stationarity conditions, and the Karush-Kuhn-Tucker (KKT) conditions generalize them to inequalities for optimality checks.
+**Usage:** "The solver reports a small KKT residual, so the constrained optimum is converged."
+**Related:** convex optimization, quadratic programming (QP), linear programming (LP, simplex method), interior-point method
+**Plain:** Finding the best answer while obeying rules, such as the cheapest design that is still strong enough.
+**Simple:** Planning the tastiest meal you can make without going over a fixed grocery budget.
+
+### convex optimization
+**Meaning:** Minimizing a convex function over a convex set, where any local minimum is global. This makes problems like least squares, LP, QP and SDP reliably solvable with efficient algorithms such as interior-point methods.
+**Usage:** "If we can reformulate it as convex, CVXPY will give a certified global optimum."
+**Related:** linear programming (LP, simplex method), quadratic programming (QP), constrained optimization (Lagrange multipliers, KKT conditions), Gradient descent (SGD)
+**Plain:** A kind of optimization problem shaped so there is only one best answer, which makes it reliably solvable by computer.
+**Simple:** Like finding the lowest point of a single smooth bowl: walk downhill and you always reach it.
+
+### convolution (discrete convolution)
+**Meaning:** An operation that slides a kernel over a signal or array, computing weighted sums of neighboring values at each position. It underlies filtering and smoothing, and large convolutions are computed via FFT for O(n log n) cost.
+**Usage:** "Convolve with a Gaussian kernel to smooth the noise, and use FFT convolution for the big kernels."
+**Related:** FFT (fast Fourier transform), stencil (finite difference stencil), convolutional layer (convolution, kernel, stride), filter
+**Plain:** Sliding a small pattern of weights across data and, at each spot, mixing nearby values to blur, sharpen or detect features.
+**Simple:** Like a moving average of daily temperatures, where each day's value blends with its neighbors to smooth the chart.
+
+### Crank-Nicolson method
+**Meaning:** An implicit time-stepping scheme that averages explicit and implicit evaluations, equivalent to the trapezoidal rule. It is second-order accurate and unconditionally stable for diffusion problems but can produce oscillations with large steps.
+**Usage:** "Crank-Nicolson lets us take big time steps, but add a few implicit Euler steps to damp the startup wiggles."
+**Related:** heat equation (diffusion equation), explicit vs implicit time stepping, stiffness (stiff ODE/PDE), time stepping
+**Plain:** A way to advance a simulation in time that averages 'now' and 'next' to stay accurate and stable even with large steps.
+**Simple:** Like estimating a trip's distance by averaging your speed at the start and end of each hour.
+
+### curve fitting (nonlinear least squares, Levenberg-Marquardt)
+**Meaning:** Estimating a model's parameters so it best matches data, usually by minimizing the sum of squared residuals. Levenberg-Marquardt is the standard nonlinear least-squares algorithm, blending Gauss-Newton with gradient descent.
+**Usage:** "The fit only converged once we gave Levenberg-Marquardt sensible starting parameters."
+**Related:** least-squares problem (linear least squares), Newton method (Newton-Raphson), Gradient descent (SGD), regression
+**Plain:** Adjusting a formula's settings until its curve passes as close as possible to measured data points.
+**Simple:** Like bending a flexible ruler until it lines up as closely as possible with dots on graph paper.
+
+### Delaunay triangulation / Voronoi diagram
+**Meaning:** Dual computational-geometry structures over a point set. A Voronoi diagram partitions space into regions closest to each point; the Delaunay triangulation connects neighboring points so no point lies inside any triangle's circumcircle, avoiding thin triangles in meshing.
+**Usage:** "Generate the mesh with a constrained Delaunay triangulation so the triangles stay well-shaped."
+**Related:** mesh / grid, k-d tree (k-dimensional tree), convex hull, mesh quality (aspect ratio, skewness)
+**Plain:** Two related ways to organize scattered points: splitting space into zones nearest each point, and joining neighbors into well-shaped triangles.
+**Simple:** Like mapping which fire station is closest to each house, then drawing roads between neighboring stations.
+
+### quasi-Newton methods (BFGS, L-BFGS)
+**Meaning:** Gradient-based optimizers that build an approximation of the Hessian from successive gradient differences instead of computing it. L-BFGS stores only a few recent vector pairs, making it practical for problems with millions of variables.
+**Usage:** "Swap plain gradient descent for L-BFGS; it converges in a fraction of the iterations."
+**Related:** Newton method (Newton-Raphson), Gradient descent (SGD), Hessian, line search / damping
+**Plain:** Optimization methods that learn the shape of the problem from previous steps, so each new step heads more directly to the best answer.
+**Simple:** Like a hiker who notices how the slope changed on past steps and adjusts stride to reach the valley faster.
+
+### heat equation (diffusion equation)
+**Meaning:** The parabolic PDE u_t = α∇²u describing how heat or a concentration spreads and smooths over time. It is the standard test problem for time-stepping schemes and their stability limits.
+**Usage:** "Explicit Euler blows up on the heat equation unless dt stays under dx² over 2α."
+**Related:** Crank-Nicolson method, Laplace equation, finite difference method (FDM), elliptic / parabolic / hyperbolic PDE (PDE classification)
+**Plain:** An equation describing how heat or any spreading substance evens out over time, from hot spots toward cooler areas.
+**Simple:** Like a drop of ink in still water slowly spreading until the whole glass is evenly tinted.
+
+### initial value problem / boundary value problem (IVP, BVP)
+**Meaning:** Two classes of differential equation problems: an IVP fixes the solution's state at a starting time and marches forward; a BVP fixes conditions at both ends or on the domain boundary, requiring shooting, collocation or global solves.
+**Usage:** "This isn't an IVP, both ends are pinned, so solve_bvp, not solve_ivp."
+**Related:** ODE solver (ode45, solve_ivp), boundary conditions (BCs), shooting method, Runge-Kutta method (RK)
+**Plain:** Two kinds of change-over-time puzzles: one starts from a known beginning, the other must match known conditions at both ends.
+**Simple:** Throwing a ball from a known spot and speed, versus figuring out how to throw it so it lands in a cup.
+
+### Jacobi / Gauss-Seidel / SOR iterations (stationary iterative methods)
+**Meaning:** Classical iterative linear solvers that update each unknown from its equation using current neighbor values. Jacobi uses old values, Gauss-Seidel uses the newest ones, and SOR over-relaxes Gauss-Seidel; today they mostly serve as multigrid smoothers.
+**Usage:** "Use a couple of Gauss-Seidel sweeps as the smoother, not as the solver."
+**Related:** diagonal dominance (diagonally dominant matrix), smoother (multigrid smoother), multigrid method, preconditioner
+**Plain:** Simple repeated methods that solve big equation systems by improving each unknown a little at a time until the answers stop changing.
+**Simple:** Like neighbors each adjusting their thermostat toward the average of the houses around them until the street settles.
+
+### linear programming (LP, simplex method)
+**Meaning:** Optimizing a linear objective subject to linear equality and inequality constraints. Solved by the simplex method, which walks along vertices of the feasible region, or by interior-point methods for large problems.
+**Usage:** "The scheduling model is just an LP, so a simplex solver handles it in milliseconds."
+**Related:** mixed-integer programming (MIP, MILP), convex optimization, constrained optimization (Lagrange multipliers, KKT conditions), quadratic programming (QP)
+**Plain:** Finding the best plan when goals and limits are simple straight-line formulas, such as maximizing profit under resource limits.
+**Simple:** Deciding how many cakes and cookies to bake to earn the most, given limited flour, sugar and oven time.
+
+### MATLAB
+**Meaning:** A commercial numerical computing environment and language built around matrices, with toolboxes for signal processing, control, optimization and more. Popular in engineering and research; GNU Octave is a largely compatible open-source alternative.
+**Usage:** "The prototype is in MATLAB; we're porting the core loop to C++ for production."
+**Related:** Julia (programming language), NumPy (ndarray), Fortran, ODE solver (ode45, solve_ivp)
+**Plain:** A paid software program and language widely used by engineers and scientists to do math, analyze data and draw charts.
+**Simple:** Like a scientific calculator scaled up into a whole workshop with tools for nearly every math job.
+
+### mesh quality (aspect ratio, skewness)
+**Meaning:** Metrics describing how well-shaped mesh elements are, such as aspect ratio, skewness, orthogonality and Jacobian ratio. Poor-quality elements degrade accuracy, slow convergence or make solvers fail.
+**Usage:** "The divergence is coming from a few highly skewed cells near the inlet; fix the mesh quality first."
+**Related:** mesh / grid, Delaunay triangulation / Voronoi diagram, adaptive mesh refinement (AMR), condition number
+**Plain:** Measures of how neatly the small shapes in a simulation grid are formed. Stretched or squashed shapes make results less reliable.
+**Simple:** Like tiling a floor: square tiles lie flat, but slivers and wedges leave bumps and gaps.
+
+### Monte Carlo integration
+**Meaning:** Estimating an integral by averaging the integrand at random sample points. Its error falls as 1/√N regardless of dimension, making it the method of choice for high-dimensional integrals; importance sampling reduces variance.
+**Usage:** "In 20 dimensions quadrature is hopeless; Monte Carlo integration with importance sampling is the only option."
+**Related:** Monte Carlo simulation, importance sampling (variance reduction), quadrature (numerical integration), pseudo-random number generator (PRNG)
+**Plain:** Estimating a total area or volume by checking many random points and seeing what fraction land inside.
+**Simple:** Like guessing a pond's size by tossing pebbles randomly over a field and counting how many splash.
+
+### numerical differentiation (finite-difference derivative)
+**Meaning:** Approximating derivatives from function values at nearby points, e.g. (f(x+h) − f(x−h)) / 2h. Too large a step adds truncation error and too small amplifies round-off, so the step size must be chosen carefully.
+**Usage:** "The finite-difference gradient is noisy because h is too small; switch to automatic differentiation."
+**Related:** finite difference method (FDM), automatic differentiation (AD, autodiff), truncation error, round-off error
+**Plain:** Estimating how fast something changes by comparing its values at two points very close together.
+**Simple:** Estimating your speed by noting the odometer one second apart.
+
+### ODE solver (ode45, solve_ivp)
+**Meaning:** A library routine that integrates ordinary differential equations over time, typically with adaptive step-size control from embedded error estimates. MATLAB's ode45 and SciPy's solve_ivp are common examples, with separate methods for stiff problems.
+**Usage:** "solve_ivp with RK45 crawls here; the system is stiff, so switch to the BDF method."
+**Related:** Runge-Kutta method (RK), embedded Runge-Kutta (error estimation), stiffness (stiff ODE/PDE), initial value problem / boundary value problem (IVP, BVP)
+**Plain:** Ready-made software that predicts how a system changes over time from its rules, choosing its own step sizes for accuracy.
+**Simple:** Like a satnav that takes small steps on twisty roads and long strides on straight highways.
+
+### periodic boundary conditions (PBC)
+**Meaning:** Boundary conditions that wrap the simulation domain so anything leaving one side re-enters from the opposite side, mimicking an infinite repeating system. Common in molecular dynamics and turbulence simulations.
+**Usage:** "Use periodic boundary conditions in x so the channel behaves as if it were infinitely long."
+**Related:** boundary conditions (BCs), molecular dynamics (MD), spectral method, halo exchange (ghost-cell exchange)
+**Plain:** A simulation setting where the edges connect, so something leaving one side comes back in on the opposite side.
+**Simple:** Like old arcade games where the ship flies off the right edge and reappears on the left.
+
+### Nyquist-Shannon sampling theorem (Nyquist frequency)
+**Meaning:** A band-limited signal can be perfectly reconstructed if sampled at more than twice its highest frequency. Half the sampling rate is the Nyquist frequency; content above it aliases into lower frequencies.
+**Usage:** "We sample at 1 kHz, so anything above 500 Hz must be filtered out before the ADC."
+**Related:** aliasing (spectral aliasing), FFT (fast Fourier transform), anti-aliasing filter, spectral leakage
+**Plain:** To capture a signal faithfully, you must measure it more than twice as often as its fastest wiggle, or it gets distorted.
+**Simple:** Like filming a spinning wheel too slowly so it appears to turn backwards on video.
+
+### shape functions (FEM basis functions)
+**Meaning:** Element-local polynomial functions used in the finite element method to interpolate the solution from nodal values inside each element. Their order and type, such as linear or quadratic Lagrange, set accuracy and degrees of freedom.
+**Usage:** "Switching from linear to quadratic shape functions fixed the locking in the bending test."
+**Related:** finite element method (FEM), stiffness matrix / mass matrix (FEM system matrices), Gaussian quadrature (Gauss-Legendre), mesh / grid
+**Plain:** Simple formulas used inside each small piece of a simulation grid to fill in values between its corner points.
+**Simple:** Like estimating the temperature in the middle of a room by blending readings from thermometers in each corner.
+
+### spline interpolation (cubic spline)
+**Meaning:** Interpolation with piecewise polynomials joined smoothly at data points; cubic splines match values plus first and second derivatives at each knot. It avoids the wild oscillations of a single high-degree polynomial.
+**Usage:** "Resample the lookup table with a cubic spline instead of a degree-15 polynomial."
+**Related:** interpolation, B-spline, Runge's phenomenon, curve fitting (nonlinear least squares, Levenberg-Marquardt)
+**Plain:** Drawing a smooth curve through data points by joining small, gently bending pieces so there are no sharp corners.
+**Simple:** Like the bendy ruler draftsmen pinned at a few dots to trace a smooth curve between them.
+
+### stiffness matrix / mass matrix (FEM system matrices)
+**Meaning:** Global matrices assembled from element contributions in the finite element method. The stiffness matrix relates nodal displacements to forces or encodes the diffusion operator; the mass matrix weights time-derivative or inertia terms.
+**Usage:** "Assemble the stiffness and mass matrices once and reuse them for the modal analysis."
+**Related:** finite element method (FEM), shape functions (FEM basis functions), symmetric positive definite matrix (SPD), eigenvalue / modal analysis (frequency response)
+**Plain:** Big tables built in engineering simulations: one describes how stiff a structure is, the other how its weight is spread out.
+**Simple:** Like a spring catalog and a weight chart for every joint of a bridge model.
+
+### Taylor series (Taylor expansion)
+**Meaning:** A representation of a smooth function near a point as a polynomial in derivatives at that point. Truncated expansions derive finite-difference formulas and are the basis for analyzing truncation error and convergence order.
+**Usage:** "Expand both neighbors in a Taylor series and the second-order error term cancels."
+**Related:** truncation error, numerical differentiation (finite-difference derivative), Newton method (Newton-Raphson), convergence order
+**Plain:** A way to approximate a complicated curve near one spot using a simple formula built from how it changes at that spot.
+**Simple:** Like predicting where a car will be in a second from its current position, speed and acceleration.
+
+### trapezoidal rule / Simpson's rule
+**Meaning:** Basic Newton-Cotes quadrature rules for definite integrals. The trapezoidal rule approximates the function with straight segments (second order); Simpson's rule uses parabolas through point triples (fourth order).
+**Usage:** "For smooth tabulated data, composite Simpson's rule is plenty accurate."
+**Related:** quadrature (numerical integration), Gaussian quadrature (Gauss-Legendre), Crank-Nicolson method, Monte Carlo integration
+**Plain:** Simple ways to estimate the area under a curve by splitting it into strips shaped like trapezoids or gentle arches.
+**Simple:** Like estimating a garden's area by dividing it into strips and measuring each strip's ends.
+
+### wave equation
+**Meaning:** The hyperbolic PDE u_tt = c²∇²u describing waves traveling at speed c, such as sound, vibrations and electromagnetics. Explicit solvers must satisfy the CFL condition, and grid dispersion is a key accuracy concern.
+**Usage:** "Keep the time step under the CFL limit or the wave equation solver explodes."
+**Related:** CFL condition (Courant-Friedrichs-Lewy), elliptic / parabolic / hyperbolic PDE (PDE classification), heat equation (diffusion equation), finite difference method (FDM)
+**Plain:** An equation describing how waves, like sound or ripples, move through a material at a certain speed.
+**Simple:** Like ripples spreading from a stone dropped in a pond.
+
+### Adams-Bashforth / Adams-Moulton methods (linear multistep methods)
+**Meaning:** ODE integrators that reuse several previous steps to reach high order cheaply. Adams-Bashforth formulas are explicit, Adams-Moulton are implicit, and they are often paired as predictor and corrector.
+**Usage:** "AB2 needs just one function evaluation per step, but you need a Runge-Kutta step to start it."
+**Related:** Runge-Kutta method (RK), ODE solver (ode45, solve_ivp), predictor-corrector method, stiffness (stiff ODE/PDE)
+**Plain:** Methods for predicting how a system changes over time that use the last few steps, not just the latest one, to guess the next.
+**Simple:** Like predicting tomorrow's sales from the trend of the last three days rather than only today.
+
+### boundary element method (BEM)
+**Meaning:** A numerical method that reformulates certain PDEs as boundary integral equations, so only the domain's surface is discretized. Well suited to infinite domains in acoustics and electrostatics, but it produces dense matrices.
+**Usage:** "For exterior acoustics we use BEM, since meshing the surrounding air is impossible."
+**Related:** finite element method (FEM), fast multipole method (FMM), Laplace equation, mesh / grid
+**Plain:** A simulation method that only needs to divide up an object's outer surface, not its whole inside, to compute things like sound or electric fields.
+**Simple:** Like describing a balloon by its skin alone, without measuring the air inside.
+
+### Brent's method (root finding)
+**Meaning:** A robust one-dimensional root-finding algorithm that combines bisection with secant and inverse quadratic interpolation. It keeps a bracketing interval, so it always converges while usually being nearly as fast as interpolation.
+**Usage:** "Bracket the root and call brentq; it won't diverge like Newton does here."
+**Related:** root finding (bisection method, secant method), Newton method (Newton-Raphson), interpolation, convergence tolerance (stopping criterion)
+**Plain:** A dependable method for finding where a formula equals zero, mixing a safe halving approach with faster clever guesses.
+**Simple:** Like hunting for a lost item by halving the search area, but jumping straight to a likely spot when you spot a clue.
+
+### Chebyshev polynomials (Chebyshev nodes)
+**Meaning:** A family of orthogonal polynomials on [−1, 1] with minimal maximum deviation. Interpolating at their nodes, clustered toward the interval ends, avoids Runge's phenomenon and gives near-optimal polynomial approximation.
+**Usage:** "Sample at Chebyshev nodes instead of equispaced points and the interpolant stops oscillating."
+**Related:** Runge's phenomenon, spectral method, spline interpolation (cubic spline), Gaussian quadrature (Gauss-Legendre)
+**Plain:** A special family of formulas, and matching sample points bunched near the edges, used to approximate curves accurately without wiggles.
+**Simple:** Like placing more fence posts near the ends of a rope bridge where it sways most.
+
+### discontinuous Galerkin method (DG)
+**Meaning:** A finite element variant using polynomial bases that may jump between elements, coupled by numerical fluxes across element faces. It combines high order with local conservation and suits hyperbolic problems and parallel computing.
+**Usage:** "DG keeps the shocks crisp and each element's work stays local, so it scales well on GPUs."
+**Related:** finite element method (FEM), finite volume method (FVM), spectral element method (SEM), numerical flux
+**Plain:** A simulation method where each small piece of the grid gets its own formula, and neighbors trade information only across shared edges.
+**Simple:** Like each country setting its own prices, with border rules deciding how goods cross between them.
+
+### elliptic / parabolic / hyperbolic PDE (PDE classification)
+**Meaning:** Classification of second-order partial differential equations by their coefficients. Elliptic equations describe steady states, parabolic ones diffusion-like evolution, and hyperbolic ones wave propagation; the type guides boundary conditions and numerical methods.
+**Usage:** "It's hyperbolic, so use an upwind scheme rather than the central differences we use for the elliptic part."
+**Related:** Laplace equation, heat equation (diffusion equation), wave equation, boundary conditions (BCs)
+**Plain:** Three families of equations used in simulations: ones describing settled situations, spreading over time, or traveling waves.
+**Simple:** A calm lake's level, a spreading coffee stain, and ripples from a stone.
+
+### Gaussian quadrature (Gauss-Legendre)
+**Meaning:** A numerical integration rule that chooses both sample points and weights optimally, so n points integrate polynomials up to degree 2n−1 exactly. Gauss-Legendre is the standard form used inside finite elements.
+**Usage:** "Two Gauss points per direction integrate the bilinear element exactly."
+**Related:** quadrature (numerical integration), trapezoidal rule / Simpson's rule, shape functions (FEM basis functions), Chebyshev polynomials (Chebyshev nodes)
+**Plain:** A clever way to estimate the area under a curve by checking only a few carefully chosen points with specific weights.
+**Simple:** Like a taste tester who knows exactly which spoonfuls to sample to judge the whole pot.
+
+### Horner's method (Horner's scheme)
+**Meaning:** Evaluating a polynomial by nested multiplication, a0 + x(a1 + x(a2 + …)), using n multiplications and n additions. It is faster and usually more accurate than computing powers separately and maps well to fused multiply-add.
+**Usage:** "Rewrite the polynomial in Horner form so it compiles to a chain of FMAs."
+**Related:** fused multiply-add (FMA), Taylor series (Taylor expansion), round-off error, Chebyshev polynomials (Chebyshev nodes)
+**Plain:** A shortcut for calculating long formulas with powers of a number by nesting the steps, using fewer and safer operations.
+**Simple:** Like reading a number digit by digit, multiplying by ten each time, instead of working out each place value separately.
+
+### isogeometric analysis (IGA)
+**Meaning:** A finite element approach that uses the spline bases from CAD geometry, such as NURBS, directly as the analysis basis. It keeps the exact geometry and gives smooth, high-order solutions without separate mesh generation.
+**Usage:** "With IGA we analyze the NURBS surface directly instead of meshing it with facets."
+**Related:** finite element method (FEM), B-spline, NURBS, shape functions (FEM basis functions)
+**Plain:** An engineering simulation method that uses the same smooth curves designers draw in CAD, so the shape doesn't have to be re-approximated.
+**Simple:** Like testing a model car built from the designer's own blueprint curves, not from a blocky copy.
+
+### Laplace equation
+**Meaning:** The elliptic PDE ∇²u = 0, the source-free case of the Poisson equation, describing steady-state potentials, temperatures and ideal flows. Its solutions are smooth harmonic functions, and fast solvers such as multigrid and FFT methods target it.
+**Usage:** "Away from the charges the potential satisfies the Laplace equation, so a boundary element solver works well."
+**Related:** Poisson equation (discrete Poisson solver), elliptic / parabolic / hyperbolic PDE (PDE classification), multigrid method, boundary element method (BEM)
+**Plain:** An equation describing settled situations, such as the final temperature across a metal plate whose edges are held fixed.
+**Simple:** Like a stretched rubber sheet pinned at its edges, settling into the smoothest possible shape.
+
+### mixed-integer programming (MIP, MILP)
+**Meaning:** Optimization where some variables must take integer values, typically with a linear objective and constraints (MILP). It models yes/no decisions and is solved with branch-and-bound and cutting planes; it is NP-hard in general.
+**Usage:** "Facility selection is binary, so this has to be a MILP, not a plain LP."
+**Related:** linear programming (LP, simplex method), branch and bound, constrained optimization (Lagrange multipliers, KKT conditions), convex optimization
+**Plain:** Optimization where some choices must be whole numbers or yes/no decisions, like how many trucks to buy, which makes it much harder.
+**Simple:** Planning a party where you can't buy half a pizza, so you must pick whole pizzas to feed everyone cheaply.
+
+### Nelder-Mead method (downhill simplex)
+**Meaning:** A derivative-free optimization algorithm that moves a simplex of n+1 points through reflection, expansion and contraction toward a minimum. Useful for noisy or non-smooth low-dimensional problems, but it can stall and scales poorly.
+**Usage:** "The objective calls a black-box simulator with no gradients, so start with Nelder-Mead."
+**Related:** quasi-Newton methods (BFGS, L-BFGS), Bayesian optimization, Gradient descent (SGD), curve fitting (nonlinear least squares, Levenberg-Marquardt)
+**Plain:** A method that finds the best settings without needing slope information, by moving a small group of trial points downhill.
+**Simple:** Like three friends searching a dark valley: the one standing highest keeps jumping past the others to lower ground.
+
+### quadratic programming (QP)
+**Meaning:** Optimization of a quadratic objective subject to linear constraints. Convex QPs are solved efficiently by active-set or interior-point methods and appear in model predictive control, portfolio optimization and support vector machines.
+**Usage:** "The MPC step is a small convex QP solved every control cycle."
+**Related:** convex optimization, linear programming (LP, simplex method), constrained optimization (Lagrange multipliers, KKT conditions), Model Predictive Control (MPC)
+**Plain:** Finding the best choice when the cost grows like a curved bowl and the limits are simple straight-line rules.
+**Simple:** Picking a smooth driving speed that saves fuel while staying under the limit and arriving on time.
+
+### Robin boundary condition (mixed boundary condition)
+**Meaning:** A boundary condition specifying a linear combination of the solution value and its normal derivative, for example modeling convective heat transfer at a surface. It sits between Dirichlet and Neumann conditions.
+**Usage:** "Model the cooled wall with a Robin condition using the heat transfer coefficient."
+**Related:** boundary conditions (BCs), Dirichlet boundary condition, Neumann boundary condition, heat equation (diffusion equation)
+**Plain:** A rule at the edge of a simulation that links the value there to how fast it is flowing out, like heat escaping a wall into air.
+**Simple:** Like a window that loses more heat the warmer the room gets.
+
+### Runge's phenomenon
+**Meaning:** The large oscillations near interval ends when interpolating a smooth function with a high-degree polynomial at equally spaced points. It is avoided with Chebyshev nodes or piecewise methods like splines.
+**Usage:** "That's Runge's phenomenon; use a spline or Chebyshev nodes instead of one big polynomial."
+**Related:** Chebyshev polynomials (Chebyshev nodes), spline interpolation (cubic spline), interpolation, overfitting
+**Plain:** When forcing one complicated curve through many evenly spaced points makes it swing wildly near the ends.
+**Simple:** Like a rope pulled through many evenly spaced rings that whips around near the ends.
+
+### spectral element method (SEM)
+**Meaning:** A high-order finite element method using spectral polynomial bases, often Lagrange polynomials at Gauss-Lobatto-Legendre points, inside each element. It combines geometric flexibility with very fast convergence for smooth solutions.
+**Usage:** "The turbulence code uses spectral elements at order 7 for low numerical dissipation."
+**Related:** spectral method, finite element method (FEM), discontinuous Galerkin method (DG), Gaussian quadrature (Gauss-Legendre)
+**Plain:** A simulation method that splits space into chunks and uses very precise formulas inside each, giving high accuracy for smooth problems.
+**Simple:** Like a mosaic made of a few large, finely painted tiles instead of many plain small ones.
+
+### spectral leakage
+**Meaning:** Smearing of a signal's energy into neighboring FFT frequency bins when the sampled window doesn't contain a whole number of periods. Window functions such as Hann reduce it at the cost of resolution.
+**Usage:** "Those sidelobes are spectral leakage; apply a Hann window before the FFT."
+**Related:** FFT (fast Fourier transform), Nyquist-Shannon sampling theorem (Nyquist frequency), aliasing (spectral aliasing), FFTW / cuFFT (FFT libraries)
+**Plain:** When a frequency analysis shows a single tone spread over nearby frequencies because the recording was cut off mid-cycle.
+**Simple:** Like a photo of one bright light that shows a blurry glow around it because of how the picture was cropped.
+
+### stochastic differential equation (SDE, Euler-Maruyama)
+**Meaning:** A differential equation with a random noise term, typically driven by Brownian motion, modeling systems like asset prices or particle diffusion. Euler-Maruyama is the simplest integration scheme, adding scaled Gaussian increments each step.
+**Usage:** "Run 10,000 Euler-Maruyama paths of the SDE and average the payoff."
+**Related:** ODE solver (ode45, solve_ivp), Monte Carlo simulation, pseudo-random number generator (PRNG), Brownian motion
+**Plain:** An equation describing something that changes over time with built-in randomness, like a stock price wiggling unpredictably.
+**Simple:** Like a leaf drifting downstream: the current pushes it steadily while gusts nudge it randomly.
+
+### wavelet transform
+**Meaning:** A transform that decomposes a signal into scaled and shifted copies of a short wavelet, giving joint time and frequency information. It is used for multi-resolution analysis, denoising and compression.
+**Usage:** "The burst is short, so a wavelet transform localizes it far better than an FFT."
+**Related:** FFT (fast Fourier transform), spectral method, compression, a-trous filter (edge-avoiding wavelet filter)
+**Plain:** A way of analyzing a signal that shows both which frequencies are present and when they happen, at several levels of detail.
+**Simple:** Like sheet music, which shows which notes play and exactly when, instead of just listing all the notes used.

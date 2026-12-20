@@ -360,3 +360,150 @@ How storage layout, indexes, plans, statistics and connection behaviour decide h
 **Related:** index-only scan, vacuum, MVCC
 **Plain:** Flags kept for each storage page saying whether every row on it is visible to everyone. Queries and cleanup can then skip checking those pages row by row.
 **Simple:** A hotel board marks floors where every room is already cleaned, so housekeeping skips them entirely.
+
+### autovacuum (PostgreSQL)
+**Meaning:** PostgreSQL's background daemon that automatically runs VACUUM and ANALYZE on tables once enough rows have changed, reclaiming dead row space, preventing transaction ID wraparound and keeping planner statistics fresh.
+**Usage:** "Autovacuum can't keep up with that hot table, so tune its scale factor down."
+**Related:** vacuum (cleanup), ANALYZE, fragmentation (table bloat), PostgreSQL (Postgres)
+**Plain:** A built-in helper in the PostgreSQL database that tidies up tables in the background, clearing out deleted data and refreshing the notes used to plan queries.
+**Simple:** Like a cleaner who comes round automatically once the office bins are full enough.
+
+### bulk insert (batch insert, COPY)
+**Meaning:** Loading many rows in one operation, such as a multi-row INSERT or a dedicated loader like PostgreSQL COPY, instead of one statement per row. It cuts round trips, per-statement overhead and commit costs dramatically.
+**Usage:** "Switch the import to COPY, the row-by-row inserts take an hour and the bulk load takes a minute."
+**Related:** ETL (extract, transform, load), transaction, WAL (write-ahead log, transaction log)
+**Plain:** Putting lots of records into a database in one big go instead of one at a time, which is much faster.
+**Simple:** Like carrying all the shopping in one trolley trip instead of walking to the car for each item.
+
+### BRIN index (block range index)
+**Meaning:** A PostgreSQL index that stores only summary values, such as min and max, per range of table blocks. It is tiny and effective for very large tables whose column values follow physical order, like append-only timestamps.
+**Usage:** "A BRIN index on created_at is a few megabytes and still skips most of the event table."
+**Related:** index, B-tree index, partial index (filtered index), PostgreSQL (Postgres)
+**Plain:** A very small index that only remembers the lowest and highest value for each chunk of a table, so the database can skip chunks that can't match.
+**Simple:** Like boxes of old letters labeled "Jan to Mar 2020": you only open the box whose dates fit.
+
+### GIN index (generalized inverted index)
+**Meaning:** A PostgreSQL index type that maps each element inside a composite value, such as array items, JSONB keys or text lexemes, to the rows containing it. It speeds up containment and full-text queries at the cost of slower writes.
+**Usage:** "Add a GIN index on the tags array so the @> filter stops scanning the table."
+**Related:** inverted index, full-text search index, JSON / JSONB column, GiST index (generalized search tree)
+**Plain:** An index that lists every word or item found inside a field and which records contain it, so searches inside lists, documents or text become fast.
+**Simple:** Like the index at the back of a cookbook: look up "garlic" and see every recipe page that uses it.
+
+### GiST index (generalized search tree)
+**Meaning:** A PostgreSQL index framework for balanced trees over data that isn't simply ordered, such as geometric shapes, ranges and full-text. It supports overlap, containment and nearest-neighbour queries and underpins PostGIS and exclusion constraints.
+**Usage:** "Put a GiST index on the booking range so the overlap check and exclusion constraint stay fast."
+**Related:** GIN index (generalized inverted index), spatial index, index
+**Plain:** An index for data that can't simply be sorted, like map areas or time ranges, that quickly finds things that overlap or are nearby.
+**Simple:** Like grouping houses on a map into neighbourhoods, then streets, so finding houses near you skips the rest of the city.
+
+### query profiling (hot query analysis)
+**Meaning:** Measuring which queries consume the most total time, CPU or I/O across a workload, usually by aggregating statistics or slow logs, so tuning effort goes to the few hot-path queries that matter most.
+**Usage:** "Query profiling showed one lookup runs a million times an hour, that's where the CPU goes."
+**Related:** slow query log, pg_stat_statements (PostgreSQL query statistics), EXPLAIN ANALYZE
+**Plain:** Measuring which database requests take up the most time overall, so you fix the ones that really slow things down.
+**Simple:** Like checking which rooms burn the most electricity before deciding where to change the light bulbs.
+
+### index rebuild (REINDEX)
+**Meaning:** Recreating an index from scratch to remove bloat, fragmentation or corruption, using commands such as REINDEX or ALTER INDEX REBUILD, often concurrently or online to avoid blocking writes.
+**Usage:** "The index is three times its natural size, schedule a REINDEX CONCURRENTLY tonight."
+**Related:** index bloat, fragmentation (table bloat), index, autovacuum (PostgreSQL)
+**Plain:** Building an index again from the start so it becomes compact and tidy, after many changes left gaps and waste in it.
+**Simple:** Like rewriting a messy address book full of crossings-out into a fresh, neat one.
+
+### leading wildcard search (LIKE '%term')
+**Meaning:** A LIKE pattern that starts with a wildcard, such as '%smith', which a normal B-tree index cannot use because the matching rows are not grouped by prefix. Prefix patterns like 'smith%' can use the index; leading wildcards need trigram or full-text indexes.
+**Usage:** "The search box does LIKE '%term%', so every keystroke scans the whole customers table."
+**Related:** trigram index (pg_trgm), sargable predicate, B-tree index, full-text search index
+**Plain:** Searching for text that ends with or contains something, rather than starting with it, can't use the normal sorted list and forces a full search.
+**Simple:** A phone book finds names starting with "Sm" fast, but names ending in "son" means reading every page.
+
+### materialized view refresh (REFRESH MATERIALIZED VIEW)
+**Meaning:** Recomputing the stored result of a materialized view so it reflects current base data, either fully, concurrently without blocking readers, or incrementally where the database supports it. Refresh timing decides how stale the view can get.
+**Usage:** "Refresh the materialized view concurrently every ten minutes so the dashboard never blocks."
+**Related:** materialized view, staleness, cron job
+**Plain:** Recalculating a saved summary of data so it matches the latest numbers. Until it is refreshed, the summary shows older figures.
+**Simple:** Like reprinting the menu board each evening so it matches today's prices.
+
+### max_connections (connection limit)
+**Meaning:** The database server setting capping how many client connections can be open at once. Each connection costs memory and scheduling overhead, so high-traffic apps share a smaller number through a connection pooler instead of raising the limit.
+**Usage:** "We hit max_connections during the deploy because every new pod opened fifty connections."
+**Related:** connection pool, PgBouncer (connection pooler), connection pool exhaustion
+**Plain:** The most programs that can be connected to the database at the same time. Past that number, new ones are turned away.
+**Simple:** Like a restaurant with forty seats: the forty-first guest waits outside however hungry.
+
+### parallel query (parallel execution)
+**Meaning:** Executing parts of a single query, such as scans, joins and aggregates, in several worker processes or threads at once and combining the results. It speeds up large analytic queries on multi-core servers.
+**Usage:** "The report got four times faster once the planner used parallel query on the big scan."
+**Related:** query plan, OLAP vs OLTP, vectorized execution
+**Plain:** The database splits one big question into pieces and works on them at the same time with several helpers, then joins the answers.
+**Simple:** Like four friends each counting one quarter of a jar of coins, then adding their totals.
+
+### parameter sniffing
+**Meaning:** When a database compiles and caches a plan using the parameter values of the first execution, then reuses it for later values with very different data distributions, causing sudden slow queries. Common in SQL Server and other plan-caching engines.
+**Usage:** "Same procedure, same code, but it's slow today: classic parameter sniffing from a rare customer ID."
+**Related:** plan cache, query plan, prepared statement, statistics (table statistics)
+**Plain:** The database plans a query based on the first values it sees and keeps that plan, even when later values would need a very different approach.
+**Simple:** Like planning every trip by bike because the first one was next door, then cycling to another city.
+
+### pg_stat_statements (PostgreSQL query statistics)
+**Meaning:** A PostgreSQL extension that tracks normalized query text with aggregated execution counts, total and mean time, rows and buffer usage. It is the standard starting point for finding the most expensive queries.
+**Usage:** "Sort pg_stat_statements by total_exec_time and the top three queries explain most of the load."
+**Related:** query profiling (hot query analysis), slow query log, PostgreSQL (Postgres)
+**Plain:** An add-on for the PostgreSQL database that keeps running totals of how often each kind of query runs and how long it takes.
+**Simple:** Like a till report showing how many of each item sold and how long each took to make.
+
+### PgBouncer (connection pooler)
+**Meaning:** A lightweight proxy that sits in front of PostgreSQL and multiplexes many client connections onto a small pool of server connections, in session, transaction or statement pooling modes. It protects the database from connection storms.
+**Usage:** "Put PgBouncer in transaction mode in front of the database, the serverless functions open thousands of connections."
+**Related:** connection pool, max_connections (connection limit), database proxy (ProxySQL)
+**Plain:** A go-between program that lets many apps share a few connections to a PostgreSQL database, so the database isn't overwhelmed.
+**Simple:** Like a receptionist who takes everyone's questions and passes them to a few busy experts in turn.
+
+### query cache (result cache)
+**Meaning:** A cache that stores the full result of a query keyed by its text and parameters, returning it directly when the same query repeats. Invalidation on writes is hard, which is why MySQL removed its built-in query cache in 8.0.
+**Usage:** "Don't rely on the database query cache, any write to the table throws the whole entry away."
+**Related:** cache invalidation, cache, materialized view
+**Plain:** The database saves the answer to a question it just answered and hands it out again if the exact same question comes in.
+**Simple:** Like a teacher keeping the answer sheet for a quiz handy, but having to redo it if a question changes.
+
+### query hint (optimizer hint)
+**Meaning:** A directive embedded in SQL that tells the optimizer to use a specific index, join method, join order or degree of parallelism instead of its own choice. Hints fix plans quickly but can age badly as data changes.
+**Usage:** "We forced the index with a query hint until we can fix the stale statistics properly."
+**Related:** query planner (optimizer), query plan, statistics (table statistics)
+**Plain:** An instruction added to a database request that tells the database exactly how to do the work, instead of letting it decide.
+**Simple:** Like telling a taxi driver which route to take instead of trusting their navigation app.
+
+### sargable predicate (index-friendly condition)
+**Meaning:** A WHERE condition the engine can answer with an index seek, typically a bare indexed column compared to a value. Wrapping the column in a function or calculation, like YEAR(created_at) = 2024, usually makes it non-sargable.
+**Usage:** "Rewrite it as created_at >= '2024-01-01' so the predicate is sargable and uses the index."
+**Related:** index, expression index (functional index), index scan, leading wildcard search (LIKE '%term')
+**Plain:** A filter written so the database can jump straight to matching rows using its index. Changing the column inside the filter forces it to check every row.
+**Simple:** Asking for "surnames starting with B" uses the phone book order; asking for "surnames with five letters" does not.
+
+### statement timeout (query timeout)
+**Meaning:** A limit on how long a single SQL statement may run before the database cancels it, set per server, role, session or query. It stops runaway queries from holding locks and connections indefinitely.
+**Usage:** "Set a five-second statement timeout for the API role so one bad query can't pile up connections."
+**Related:** timeout, lock timeout, connection pool exhaustion
+**Plain:** A rule that stops any single database request that runs longer than a set time, so one slow request can't block everything.
+**Simple:** Like a kitchen timer that ends any phone call after five minutes so the line stays free.
+
+### trigram index (pg_trgm)
+**Meaning:** An index built on overlapping three-character sequences of text, provided in PostgreSQL by the pg_trgm extension with GIN or GiST. It accelerates LIKE/ILIKE with wildcards anywhere and fuzzy similarity searches.
+**Usage:** "A trigram index made the '%term%' search box go from seconds to milliseconds."
+**Related:** GIN index (generalized inverted index), leading wildcard search (LIKE '%term'), full-text search index
+**Plain:** An index that breaks text into small three-letter pieces so the database can quickly find words containing a fragment or words that are spelled similarly.
+**Simple:** "Smith" becomes "smi", "mit", "ith", so a search for "mit" quickly finds both Smith and Goldsmith.
+
+### unused index (duplicate index)
+**Meaning:** An index the workload never reads, or one that duplicates another index's leading columns. It still costs storage, memory and extra work on every insert and update, so it should be found via usage stats and dropped.
+**Usage:** "Index usage stats show six unused indexes on the orders table, each slowing every write."
+**Related:** index, write amplification, index bloat
+**Plain:** An index that nothing uses or that copies another one. It still takes space and slows down every change, so it is worth removing.
+**Simple:** Like keeping two identical maps in the car and updating both every time a road changes.
+
+### vectorized execution (batch execution)
+**Meaning:** A query execution model where operators process batches of column values per call instead of one row at a time, reducing interpretation overhead and enabling SIMD instructions. Most modern analytic engines use it.
+**Usage:** "The columnar engine uses vectorized execution, so the aggregate runs over 1,000 values per call."
+**Related:** Columnar storage, SIMD (single instruction multiple data), OLAP vs OLTP
+**Plain:** The database handles values in large groups at once instead of one record at a time, which makes big calculations much faster.
+**Simple:** Like a cashier scanning a whole tray of identical cans at once instead of beeping each one.

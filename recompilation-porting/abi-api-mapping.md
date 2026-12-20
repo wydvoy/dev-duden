@@ -428,3 +428,24 @@ Terms for the binary-interface and operating-system differences a port must brid
 **Related:** compatibility layer, DXVK, PE format, Proton
 **Plain:** A free tool that lets Windows programs run on Linux or Mac by imitating the parts of Windows those programs ask for.
 **Simple:** Like an interpreter at a meeting: the guest speaks their usual language and the hosts still understand them.
+
+### Win32-to-POSIX mapping
+**Meaning:** Translating Windows API concepts to POSIX equivalents when porting or emulating: HANDLEs to file descriptors, events and critical sections to condition variables and mutexes, backslash drive paths to slash paths, and wide UTF-16 strings to UTF-8.
+**Usage:** "Most of the port is Win32-to-POSIX mapping: CreateFile becomes open, WaitForSingleObject becomes a condvar wait."
+**Related:** Win32 API (Windows API), POSIX (Portable Operating System Interface), error code mapping (errno translation), Wine (Wine Is Not an Emulator)
+**Plain:** Working out which Linux or macOS feature does the job of each Windows feature when moving a program between them.
+**Simple:** Translating a recipe from cups and Fahrenheit to grams and Celsius: each step has an equivalent, but some need care.
+
+### Wine prefix (WINEPREFIX)
+**Meaning:** A self-contained directory holding a fake Windows drive_c, registry and configuration in which Wine runs programs, selected with the WINEPREFIX environment variable. Separate prefixes isolate apps with conflicting DLL overrides, Windows versions or architectures.
+**Usage:** "Give the old installer its own Wine prefix so its DLL overrides don't break the other app."
+**Related:** Wine (Wine Is Not an Emulator), DLL override, environment variable, sandbox
+**Plain:** A folder that acts like a separate pretend Windows computer, so a Windows program can run on Linux in its own space.
+**Simple:** Like giving each house guest their own room with its own furniture, so they don't rearrange each other's things.
+
+### ARM64EC (ARM64 Emulation Compatible)
+**Meaning:** A Windows application binary interface for ARM64 code that follows x64 calling and data conventions, so native ARM64 functions and emulated x64 code can call each other inside one process. It lets apps port to ARM incrementally while keeping x64-only plugins.
+**Usage:** "Build the host as ARM64EC so the old x64 plugin DLLs still load under emulation."
+**Related:** Windows on ARM x64 emulation, ABI (application binary interface), AArch64 (ARM64), calling convention
+**Plain:** A way for Windows programs on ARM-based PCs to mix new native ARM code with older Intel-style code in the same running app. Developers can convert parts of an app one at a time.
+**Simple:** Like renovating a house room by room while people keep living in it; the old rooms and new rooms still connect through the same doors.

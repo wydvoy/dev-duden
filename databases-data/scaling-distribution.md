@@ -297,3 +297,199 @@ Vocabulary for growing a database beyond one node: copying data, splitting it, r
 **Related:** rebalancing, consistent hashing, sharding
 **Plain:** Changing the rule for which slice holds which data. Most data must be copied into the new layout and then switched over, not just moved a bit at a time.
 **Simple:** Moving from four filing cabinets to eight means refiling nearly every folder, then swapping cabinets in one go.
+
+### anti-entropy repair (Merkle tree repair)
+**Meaning:** A background process where replicas compare compact summaries of their data, typically Merkle trees, to find and copy over differing ranges. It brings replicas back in sync after missed writes in eventually consistent databases like Cassandra.
+**Usage:** "Run anti-entropy repair weekly, or deleted data can come back from a replica that missed the tombstone."
+**Related:** Merkle Tree, read repair, hinted handoff, eventual consistency
+**Plain:** Copies of a database regularly compare fingerprints of their contents and fix any parts that don't match.
+**Simple:** Like two people comparing short fingerprints of each chapter of their notes, then recopying only the chapters that differ.
+
+### binlog (MySQL binary log)
+**Meaning:** MySQL's log of committed data changes, in statement, row or mixed format, used for replication to replicas, point-in-time recovery and change data capture tools such as Debezium.
+**Usage:** "Debezium reads the binlog in row format and streams every change to Kafka."
+**Related:** MySQL (MariaDB), Change data capture (CDC), GTID (global transaction identifier), WAL (write-ahead log, transaction log)
+**Plain:** A running record the MySQL database keeps of every saved change, used to copy data to other servers or rewind after a mistake.
+**Simple:** Like a shop's till roll recording every sale, so the books can be rebuilt or copied to another branch.
+
+### cascading replication (chained replication)
+**Meaning:** A topology where some replicas receive changes from another replica instead of directly from the primary, reducing load and network traffic on the primary at the cost of extra lag down the chain.
+**Usage:** "Use cascading replication for the far region, so its replicas stream from one local replica."
+**Related:** streaming replication, Read replica, replica lag (replication lag, replication delay)
+**Plain:** Instead of every copy getting updates straight from the main database, some copies pass the updates on to others.
+**Simple:** Like a phone tree where the coach calls three parents and each of them calls three more.
+
+### CockroachDB and YugabyteDB
+**Meaning:** Distributed SQL databases that shard data automatically across nodes, replicate it with Raft consensus and provide serializable or strong transactional guarantees with PostgreSQL-compatible interfaces, surviving node and zone failures.
+**Usage:** "We moved to CockroachDB so the ledger survives a zone outage without manual failover."
+**Related:** NewSQL (distributed SQL), Spanner and TrueTime, Raft / quorum
+**Plain:** Databases that spread data over many servers and keep working if some fail, while still behaving like a normal SQL database.
+**Simple:** Like one shared notebook copied across several offices that stays correct even if one office floods.
+
+### cross-shard query (cross-shard transaction)
+**Meaning:** A query or transaction touching data on more than one shard, requiring scatter-gather reads or distributed commit protocols. It is slower and more failure-prone than single-shard operations, so shard keys aim to avoid it.
+**Usage:** "Reporting by region is a cross-shard query, since we shard by customer ID."
+**Related:** sharding, shard key (partition key), two-phase commit (2PC), distributed transaction
+**Plain:** A request that needs data from several separate parts of a split-up database, which makes it slower and harder to do safely.
+**Simple:** Like needing signatures from three branch offices instead of just walking to one desk.
+
+### database proxy (ProxySQL)
+**Meaning:** Middleware between applications and database servers that pools connections, routes reads and writes, handles failover and can cache or rewrite queries. ProxySQL, PgBouncer and cloud RDS Proxy are examples.
+**Usage:** "Point the app at the database proxy, it sends writes to the primary and spreads reads over replicas."
+**Related:** PgBouncer (connection pooler), read/write splitting, connection pool
+**Plain:** A middleman between the app and the database that manages connections and decides which database server gets each request.
+**Simple:** Like a switchboard operator who connects each caller to whichever clerk is free.
+
+### delayed replica (time-delayed replica)
+**Meaning:** A replica configured to apply changes only after a fixed delay, such as one hour. It provides a quick way to recover data after a destructive mistake like a dropped table before it replicates.
+**Usage:** "Someone ran DELETE without WHERE, restore the rows from the one-hour delayed replica."
+**Related:** Read replica, point-in-time recovery (PITR), backup
+**Plain:** A copy of a database that purposely stays a bit behind, so if someone deletes data by mistake, the old data is still there.
+**Simple:** Like a newspaper archive that's always a day behind, handy when today's page got ruined.
+
+### directory-based sharding (lookup sharding)
+**Meaning:** A sharding scheme where a lookup service or table maps each key or tenant to its shard. It allows flexible placement and moving tenants, at the cost of an extra lookup and a component that must stay available.
+**Usage:** "With directory-based sharding we just move the big tenant to its own shard and update the lookup table."
+**Related:** hash sharding, range sharding, shard key (partition key)
+**Plain:** A split-up database uses a lookup list to know which part holds each customer's data.
+**Simple:** Like a hotel front desk list telling you which floor each guest is staying on.
+
+### gossip protocol (epidemic protocol)
+**Meaning:** A peer-to-peer communication method where nodes periodically exchange state with a few random peers, so information such as membership and failure detection spreads through the cluster in logarithmic rounds.
+**Usage:** "Cluster membership spreads via the gossip protocol, so a new node is known everywhere within seconds."
+**Related:** failure detector, consensus (distributed consensus, agreement protocol), cluster membership
+**Plain:** Computers in a group pass news to a few random neighbours, who pass it on, until everyone knows.
+**Simple:** Like office gossip: tell two people, they each tell two more, and soon the whole floor knows.
+
+### GTID (global transaction identifier)
+**Meaning:** A unique ID assigned to every committed transaction in MySQL or MariaDB replication, so replicas track exactly which transactions they have applied. It makes failover and repointing replicas much simpler than file-and-position tracking.
+**Usage:** "With GTID enabled, repointing the replicas to the new primary is one command."
+**Related:** binlog (MySQL binary log), failover, MySQL (MariaDB)
+**Plain:** A unique number stamped on every saved change in a MySQL database, so each copy knows exactly which changes it already has.
+**Simple:** Like numbered pages in a manuscript, so any copy can say "I'm up to page 512".
+
+### hinted handoff
+**Meaning:** A technique in Dynamo-style databases where a node temporarily stores writes meant for an unavailable replica, with a hint, and delivers them once that replica comes back. It improves write availability during short outages.
+**Usage:** "Hinted handoff covered the ten-minute node restart, but longer outages still need repair."
+**Related:** sloppy quorum, anti-entropy repair (Merkle tree repair), read repair
+**Plain:** If one database server is down, another server holds its updates and hands them over when it's back.
+**Simple:** Like a neighbour taking in your parcel while you're away and giving it to you when you return.
+
+### hot standby
+**Meaning:** A replica that continuously applies changes from the primary and also serves read-only queries, ready to be promoted quickly on failover. In PostgreSQL the term names exactly this read-while-replaying mode.
+**Usage:** "Send the reporting queries to the hot standby so they don't load the primary."
+**Related:** Read replica, streaming replication, failover, Multi-AZ database (standby)
+**Plain:** A backup copy of the database that stays up to date and can answer read requests, ready to take over if the main one fails.
+**Simple:** Like a stand-in actor who watches every show from the wings and can step on stage instantly.
+
+### Lamport timestamp (Lamport clock)
+**Meaning:** A logical clock where each process keeps a counter, increments it on every event and takes the maximum seen on message receipt. It yields an ordering consistent with causality, though it cannot detect concurrent events.
+**Usage:** "Order the log entries by Lamport timestamp, wall clocks on these nodes disagree by seconds."
+**Related:** vector clock, clock skew, happens-before
+**Plain:** A simple counter that computers pass around to agree on the order things happened, without trusting their real clocks.
+**Simple:** Like numbering letters in a chain: reply with a higher number than the one you received.
+
+### last-write-wins (LWW)
+**Meaning:** A conflict resolution rule where, among concurrent updates to the same value, the one with the latest timestamp is kept and others are discarded. It is simple but can silently lose writes when clocks skew.
+**Usage:** "The cart uses last-write-wins, so two devices editing at once can drop an item."
+**Related:** CRDT (Conflict-Free Replicated Data Type), clock skew, eventual consistency
+**Plain:** When two changes clash, the database keeps whichever one has the latest time and throws the other away.
+**Simple:** Like a shared whiteboard where the last person to write over a line wins.
+
+### leader election
+**Meaning:** The process by which nodes in a distributed system choose a single coordinator, typically via consensus protocols like Raft or a lock in a coordination service, and pick a new one when it fails.
+**Usage:** "The scheduler uses leader election, so only one instance runs the cron jobs at a time."
+**Related:** consensus (distributed consensus, agreement protocol), Raft / quorum, fencing (STONITH), primary (leader, write primary)
+**Plain:** A group of computers agrees on one of them to be in charge, and picks a new one if the leader stops responding.
+**Simple:** Like a team choosing a captain and voting again if the captain gets injured.
+
+### multi-tenancy (tenant isolation)
+**Meaning:** Serving many customers from shared infrastructure while keeping their data apart, using a database per tenant, a schema per tenant, or shared tables with a tenant ID column. Each choice trades isolation against cost and operational effort.
+**Usage:** "We're row-per-tenant with row-level security, but enterprise customers get their own database."
+**Related:** Row-level security (RLS), sharding, SaaS
+**Plain:** One system serves many customer companies at once while keeping each company's data separate.
+**Simple:** Like an apartment block: shared building and plumbing, but each family has its own locked flat.
+
+### NewSQL (distributed SQL)
+**Meaning:** A class of databases that scale out horizontally like NoSQL systems while keeping SQL and ACID transactions, using automatic sharding and consensus replication. Spanner, CockroachDB, YugabyteDB and TiDB are examples.
+**Usage:** "We outgrew a single Postgres node, so the shortlist is NewSQL options with Postgres compatibility."
+**Related:** CockroachDB and YugabyteDB, Spanner and TrueTime, NoSQL, sharding
+**Plain:** Databases that spread across many servers for growth but still use the familiar SQL language and keep strict correctness rules.
+**Simple:** Like a chain of shops using one shared, always-correct stock list.
+
+### oplog (MongoDB operations log)
+**Meaning:** A capped collection on MongoDB replica set members recording every data-changing operation in idempotent form. Secondaries replay it to stay in sync, and its size sets how long a member can be offline and still catch up.
+**Usage:** "The oplog window is only six hours, so a secondary down overnight needs a full resync."
+**Related:** MongoDB, replica set, change stream (DynamoDB Streams, MongoDB change streams)
+**Plain:** A rolling diary MongoDB keeps of every data change, which backup copies read to stay up to date.
+**Simple:** Like a ship's log that the second crew reads to repeat every course change exactly.
+
+### PACELC theorem
+**Meaning:** An extension of the CAP theorem: if there is a network Partition, a system trades Availability against Consistency; Else, during normal operation, it trades Latency against Consistency. It explains design choices that CAP alone ignores.
+**Usage:** "By PACELC, the store is PA/EL: it stays up in partitions and favours latency the rest of the time."
+**Related:** availability (in CAP), consistency (strong consistency, eventual consistency), latency
+**Plain:** A rule of thumb saying spread-out databases must choose: during network trouble, stay up or stay correct; otherwise, be fast or be perfectly up to date.
+**Simple:** Like a group chat: answer quickly with what you know, or wait until everyone confirms the latest plan.
+
+### Patroni (PostgreSQL high availability)
+**Meaning:** An open-source high-availability manager for PostgreSQL that uses a distributed store such as etcd or Consul for leader election, automatically promoting a replica and reconfiguring the cluster when the primary fails.
+**Usage:** "Patroni promoted the replica in twenty seconds when the primary's disk failed."
+**Related:** leader election, failover, streaming replication, PostgreSQL (Postgres)
+**Plain:** A tool that watches a group of PostgreSQL databases and automatically switches to a backup if the main one fails.
+**Simple:** Like an automatic generator that kicks in the moment the mains power cuts.
+
+### read repair
+**Meaning:** A replica-sync mechanism where a coordinator detects that replicas returned different versions during a read and writes the newest version back to the stale ones. It fixes divergence for data that is actually read.
+**Usage:** "Read repair fixed the hot keys, but rarely read rows still need a full anti-entropy repair."
+**Related:** anti-entropy repair (Merkle tree repair), hinted handoff, quorum (read/write quorum, R + W > N)
+**Plain:** While reading data, the database notices some copies are out of date and updates them on the spot.
+**Simple:** Like noticing a friend's calendar has the old meeting time while comparing, and correcting it right then.
+
+### read/write splitting
+**Meaning:** Routing writes to the primary database and reads to replicas, done by the application, driver or a proxy. It scales read-heavy workloads but means some reads may see replica lag.
+**Usage:** "Read/write splitting moved the dashboards to replicas, just pin reads after checkout to the primary."
+**Related:** Read replica, database proxy (ProxySQL), replica lag (replication lag, replication delay)
+**Plain:** Sending changes to the main database and lookups to its copies, so the main one has less work.
+**Simple:** Like a shop where one clerk takes new orders and others only answer customers' questions.
+
+### replica set
+**Meaning:** A group of database nodes holding copies of the same data, with one primary taking writes and secondaries replicating it; members elect a new primary automatically if the current one fails. The term is central in MongoDB.
+**Usage:** "Deploy a three-node replica set across zones so a primary failure triggers an automatic election."
+**Related:** oplog (MongoDB operations log), leader election, MongoDB, failover
+**Plain:** A small team of database servers keeping identical data, where one leads and the others take over if it fails.
+**Simple:** Like three copies of the house keys held by family members, with one designated as main.
+
+### replication slot (PostgreSQL)
+**Meaning:** A PostgreSQL object that tracks how far a replica or logical decoding consumer has read and makes the server retain WAL until it is consumed. An abandoned slot can fill the disk with retained WAL.
+**Usage:** "Disk filled up because a CDC connector's replication slot was idle for three days."
+**Related:** logical replication, WAL (write-ahead log, transaction log), Change data capture (CDC)
+**Plain:** A bookmark the PostgreSQL database keeps for each reader of its change log, keeping old log files until the reader catches up.
+**Simple:** Like a post office holding your mail until you pick it up: forget it and the shelf overflows.
+
+### sloppy quorum
+**Meaning:** A relaxed quorum in Dynamo-style systems where reads and writes may count acknowledgements from any reachable nodes, not just the key's designated replicas. It boosts availability during failures but weakens consistency guarantees.
+**Usage:** "With a sloppy quorum the write succeeded on fallback nodes, so an immediate read can still miss it."
+**Related:** quorum (read/write quorum, R + W > N), hinted handoff, eventual consistency
+**Plain:** When the usual servers are unavailable, the database accepts approvals from any available servers to keep working, accepting some risk of outdated reads.
+**Simple:** Like counting votes from whoever turns up, not the committee, so decisions continue but may change later.
+
+### Spanner and TrueTime
+**Meaning:** Google's globally distributed SQL database, which uses TrueTime, an API exposing clock time with bounded uncertainty from GPS and atomic clocks, to give externally consistent transactions across regions by waiting out the uncertainty.
+**Usage:** "Spanner waits out the TrueTime uncertainty on commit, so timestamps match real-world order."
+**Related:** NewSQL (distributed SQL), clock skew, strong consistency (linearizability), CockroachDB and YugabyteDB
+**Plain:** A worldwide database that uses very precise clocks, with known error margins, to keep transactions in a correct real-world order everywhere.
+**Simple:** Like everyone waiting a few seconds before announcing a race result, so no clock difference can mix up winners.
+
+### vector clock
+**Meaning:** A logical clock made of one counter per node, incremented on local events and merged by element-wise maximum on message receipt. Comparing two vectors shows whether events are causally ordered or concurrent, which is used to detect conflicting replica writes.
+**Usage:** "Both replicas updated the cart and the vector clocks are concurrent, so we have to merge the conflict."
+**Related:** logical clock, eventual consistency, conflict resolution, CRDT (conflict-free replicated data type)
+**Plain:** A list of counters, one per server, that records which changes each copy has seen. It tells whether one change came after another or both happened independently.
+**Simple:** Two people editing copies of a shared list each keep a tally of whose edits they've seen, so clashing edits are easy to spot.
+
+### Vitess / Citus (sharding middleware)
+**Meaning:** Open-source layers that shard a relational database across many nodes: Vitess routes queries for MySQL through a proxy tier, and Citus is a Postgres extension that distributes tables and parallelizes queries across worker nodes. Apps keep using SQL while data scales horizontally.
+**Usage:** "Instead of hand-rolling shard routing, let's put Vitess in front of MySQL."
+**Related:** hash sharding, range sharding, full resharding, read replica
+**Plain:** Tools that spread one big MySQL or Postgres database across many servers. The app still talks to it as if it were a single database.
+**Simple:** A mail sorting office that sends each letter to the right branch, so customers still use one address.

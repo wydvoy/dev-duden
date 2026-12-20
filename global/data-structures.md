@@ -127,3 +127,150 @@ Common data structures and what they are good for.
 **Related:** tree (data structure), depth-first search (DFS), breadth-first search (BFS), recursion
 **Plain:** Different set routes for visiting every item in a branching structure exactly once, such as parent first or children first.
 **Simple:** Touring a company: meet each manager before their team, or meet every team before its manager.
+
+### adjacency list
+**Meaning:** A graph representation that stores, for each vertex, a list of its neighboring vertices and optionally edge weights. It uses O(V+E) memory and is the usual choice for sparse graphs and traversals like BFS and DFS.
+**Usage:** "The graph is sparse, so store it as an adjacency list instead of a million-by-million matrix."
+**Related:** adjacency matrix, graph (data structure), breadth-first search (BFS)
+**Plain:** A way of storing a network where each point keeps a list of the points it connects to.
+**Simple:** An address book where each person lists only the friends they directly know.
+
+### adjacency matrix
+**Meaning:** A graph representation as a V-by-V matrix whose cell (i, j) holds 1 or a weight when an edge connects vertex i to j. It gives O(1) edge lookups but uses O(V^2) memory, so it suits small or dense graphs.
+**Usage:** "With only fifty nodes, an adjacency matrix makes the edge checks trivial."
+**Related:** adjacency list, graph (data structure), Floyd-Warshall algorithm
+**Plain:** A grid that records, for every pair of points in a network, whether they are connected.
+**Simple:** A distance chart in a road atlas, with every city listed along the top and side.
+
+### associative array (key-value map)
+**Meaning:** An abstract data type that stores key-value pairs with unique keys and supports insert, lookup and delete by key. It is usually implemented with a hash table or a balanced tree and is called a dict, map or object in different languages.
+**Usage:** "Just keep an associative array from user ID to session instead of scanning the list."
+**Related:** hash table (hash map, dictionary), sorted set (ordered map, TreeMap), set data structure (hash set)
+**Plain:** A collection where each item is stored under a unique label, so you can find it instantly by that label.
+**Simple:** A coat check: hand over your ticket number and get exactly your coat back.
+
+### bitset (bit array, bitmap)
+**Meaning:** A compact array of bits where each bit records a boolean for one index, using one bit per element. It supports fast set operations with bitwise AND, OR and XOR and is used for flags, set membership, bloom filters and allocation maps.
+**Usage:** "Track the 10 million seen IDs in a bitset; it fits in about 1.2 MB."
+**Related:** bit manipulation (bitwise operations, bitmask), bloom filter, set data structure (hash set)
+**Plain:** A long row of on-off switches packed tightly, where each switch records yes or no for one item.
+**Simple:** A wall of light switches, one per room, showing at a glance which rooms are lit.
+
+### deque (double-ended queue)
+**Meaning:** A sequence container that supports adding and removing elements at both the front and the back in constant time. It can serve as both a stack and a queue and is used in sliding-window algorithms and work-stealing schedulers.
+**Usage:** "Use a deque for the sliding window so we can pop expired items from the front cheaply."
+**Related:** FIFO queue (first in, first out), stack data structure (LIFO), work-stealing deque
+**Plain:** A line of items where you can add or remove from either end quickly.
+**Simple:** A queue at a bus where people can join or leave at both the front and the back.
+
+### directed vs undirected graph (weighted graph)
+**Meaning:** In a directed graph each edge has a direction, from one vertex to another; in an undirected graph edges are two-way. Either kind can be weighted, attaching a cost such as distance or latency to each edge.
+**Usage:** "Follower links are a directed graph; friendships are undirected."
+**Related:** graph (data structure), nodes and edges (graph elements), DAG (directed acyclic graph), shortest path problem
+**Plain:** Networks where connections are either one-way or two-way, and may carry a cost like distance or time.
+**Simple:** One-way streets versus two-way streets on a map, with each road labelled by its length.
+
+### load factor (hash table)
+**Meaning:** The ratio of stored entries to bucket slots in a hash table. As it rises, collisions increase, so implementations resize and rehash when it passes a threshold, often around 0.75 for chaining or lower for open addressing.
+**Usage:** "Pre-size the map for a million entries so it doesn't rehash repeatedly as the load factor climbs."
+**Related:** hash table (hash map, dictionary), hash collision, open addressing (linear probing), separate chaining
+**Plain:** How full a lookup table is, measured as items stored divided by available slots. Too full and it slows down, so it grows itself.
+**Simple:** A coat rack with ten hooks and eight coats is at 0.8; once it's that full, you add a second rack.
+
+### red-black tree
+**Meaning:** A self-balancing binary search tree that colors nodes red or black and enforces coloring rules, keeping height within about twice the minimum. It gives O(log n) insert, delete and lookup and backs many standard-library ordered maps and the Linux scheduler.
+**Usage:** "std::map is a red-black tree under the hood, so iteration comes out in key order."
+**Related:** self-balancing tree (balanced BST), AVL tree, binary search tree (BST)
+**Plain:** A sorted tree structure that labels each node red or black and follows rules about those labels to stay roughly balanced, so searches stay fast.
+**Simple:** Like a librarian with a few simple rules for reshelving that keep any book only a few steps away.
+
+### self-balancing tree (balanced BST)
+**Meaning:** A binary search tree that restructures itself, usually by rotations, after inserts and deletes to keep its height O(log n). This prevents degrading into a linked list on sorted input; AVL and red-black trees are common variants.
+**Usage:** "A plain BST went linear on the sorted IDs; switch to a self-balancing tree."
+**Related:** binary search tree (BST), red-black tree, AVL tree, B-tree (B+ tree)
+**Plain:** A sorted tree that rearranges itself as items are added or removed so no branch becomes too long, keeping searches fast.
+**Simple:** Like a mobile hanging from the ceiling that you rebalance whenever you add a piece, so it never tips over.
+
+### sorted set (ordered map, TreeMap)
+**Meaning:** A collection that keeps keys in sorted order, typically backed by a balanced tree or skip list, supporting O(log n) operations plus range queries and finding the nearest key. Examples include Java's TreeMap, C++'s std::map and Redis sorted sets.
+**Usage:** "Use a sorted set keyed by score so we can fetch the top 100 players with one range query."
+**Related:** associative array (key-value map), red-black tree, skip list, set data structure (hash set)
+**Plain:** A collection that always keeps its items in order, so you can quickly ask for the smallest, largest or everything between two values.
+**Simple:** A leaderboard that re-sorts itself every time a new score comes in.
+
+### trie (prefix tree)
+**Meaning:** A tree where each edge represents a character and each path from the root spells a key prefix, so all keys sharing a prefix share a subtree. It allows lookups in time proportional to key length and is used for autocomplete, spell checking and routing tables.
+**Usage:** "Load the product names into a trie so autocomplete can list matches as the user types."
+**Related:** tree (data structure), code completion (autocomplete, IntelliSense), string matching (KMP, Boyer-Moore)
+**Plain:** A tree for storing words where words that start the same share the same branch, making it fast to find all words with a given beginning.
+**Simple:** Like a phone's predictive text: type "ca" and it instantly offers car, cat and cake.
+
+### union-find (disjoint set union, DSU)
+**Meaning:** A data structure that tracks elements partitioned into disjoint sets, supporting merging two sets and finding which set an element belongs to. With path compression and union by rank, operations take nearly constant amortized time; Kruskal's algorithm relies on it.
+**Usage:** "Union-find tells us in constant time whether two pixels already belong to the same region."
+**Related:** minimum spanning tree (MST, Kruskal's and Prim's algorithms), graph (data structure), strongly connected components (SCC)
+**Plain:** A way of keeping track of which items belong to the same group, and quickly joining two groups together.
+**Simple:** Like tracking families at a reunion: when two people marry, their whole families merge into one.
+
+### AVL tree
+**Meaning:** A self-balancing binary search tree that keeps the heights of every node's two subtrees within one of each other, rebalancing with rotations. It is more strictly balanced than a red-black tree, so lookups are slightly faster but updates do more work.
+**Usage:** "The table is read-heavy, so an AVL tree's tighter balance pays off over a red-black tree."
+**Related:** self-balancing tree (balanced BST), red-black tree, binary search tree (BST)
+**Plain:** A sorted tree that keeps both sides of every branch almost exactly the same height, so finding anything stays quick.
+**Simple:** Like a balance scale that you nudge back level every time something is added to either side.
+
+### Fenwick tree (binary indexed tree, BIT)
+**Meaning:** An array-based structure that maintains prefix sums so that both updating an element and querying the sum of a prefix take O(log n) time. It uses bit tricks on indices and is more compact than a segment tree.
+**Usage:** "Use a Fenwick tree for the running totals; recomputing prefix sums after every update is too slow."
+**Related:** segment tree, bit manipulation (bitwise operations, bitmask), dynamic array (vector, ArrayList)
+**Plain:** A clever list that keeps running totals ready, so you can change a value and get the sum up to any point quickly.
+**Simple:** Like a scoreboard that updates its running total instantly whenever any earlier score is corrected.
+
+### gap buffer and rope (text buffer structures)
+**Meaning:** Data structures for editing large text efficiently. A gap buffer keeps an empty gap at the cursor so nearby inserts are cheap; a rope stores text as a balanced tree of string pieces so inserts and deletes anywhere cost O(log n).
+**Usage:** "The editor uses a rope, so pasting into the middle of a 100 MB file doesn't copy the whole thing."
+**Related:** persistent data structure (immutable data structure), dynamic array (vector, ArrayList), tree (data structure)
+**Plain:** Ways text editors store documents so that typing in the middle of a huge file stays quick, instead of shifting all the text each time.
+**Simple:** Like leaving blank space in your notebook where you're writing, or keeping a long letter as separate pages you can slot in.
+
+### interval tree
+**Meaning:** A tree that stores intervals and efficiently finds all intervals overlapping a given point or range, usually in O(log n + k) for k results. It is used for scheduling, genome ranges and collision queries.
+**Usage:** "Store the bookings in an interval tree so checking for overlaps doesn't scan every reservation."
+**Related:** segment tree, binary search tree (BST), self-balancing tree (balanced BST)
+**Plain:** A structure for storing time slots or ranges so you can quickly find every one that overlaps a given time.
+**Simple:** A meeting room calendar that instantly tells you which bookings clash with 2 to 3 pm.
+
+### open addressing (linear probing)
+**Meaning:** A hash table collision strategy that stores all entries in the bucket array itself and, on collision, probes other slots in a fixed sequence, such as the next slot (linear probing). It is cache-friendly but needs a lower load factor and careful deletion.
+**Usage:** "Our hash map uses open addressing with linear probing, so keep the load factor under 0.7."
+**Related:** separate chaining, hash collision, load factor (hash table), hash table (hash map, dictionary)
+**Plain:** A way a lookup table handles two items wanting the same slot: the newcomer simply tries the next free slot.
+**Simple:** Like a car park where if your numbered space is taken, you park in the next empty one along.
+
+### persistent data structure (immutable data structure)
+**Meaning:** A data structure that keeps previous versions available after updates by creating new versions rather than modifying in place, sharing unchanged parts between versions. Functional languages and state managers rely on it for cheap snapshots and safe sharing.
+**Usage:** "Because the state tree is a persistent data structure, undo is just keeping the old root."
+**Related:** immutable, functional programming (FP), gap buffer and rope (text buffer structures)
+**Plain:** A way of storing data where every change makes a new version while the old version stays intact, without copying everything.
+**Simple:** Like tracing paper layers: add changes on a new sheet while the original drawing underneath stays untouched.
+
+### segment tree
+**Meaning:** A binary tree over array ranges where each node stores an aggregate, such as sum, min or max, of its segment. It answers range queries and point updates in O(log n), and with lazy propagation it also handles range updates.
+**Usage:** "A segment tree gives us the minimum price over any time window in log time."
+**Related:** Fenwick tree (binary indexed tree, BIT), interval tree, tree (data structure)
+**Plain:** A structure that pre-computes summaries of chunks of a list, like totals or minimums, so questions about any stretch of the list are answered quickly.
+**Simple:** Like a sports league table with weekly, monthly and season totals already added up.
+
+### separate chaining
+**Meaning:** A hash table collision strategy in which each bucket holds a list, or small tree, of all entries whose keys hash to it. It handles high load factors gracefully and makes deletion simple, at the cost of extra pointers.
+**Usage:** "Java's HashMap uses separate chaining and turns long chains into trees."
+**Related:** open addressing (linear probing), hash collision, load factor (hash table), linked list (singly, doubly linked list)
+**Plain:** A way a lookup table handles several items wanting the same slot: the slot just keeps a small list of all of them.
+**Simple:** Like a coat hook where several coats can hang on top of each other instead of needing a hook each.
+
+### skip list
+**Meaning:** A probabilistic data structure made of layered sorted linked lists, where higher layers skip over many elements to speed up search. It provides expected O(log n) search, insert and delete and is simpler to make concurrent than balanced trees; Redis sorted sets use one.
+**Usage:** "The memtable is a skip list, so writes stay sorted and lock-free readers can scan it."
+**Related:** linked list (singly, doubly linked list), sorted set (ordered map, TreeMap), randomized algorithm (Monte Carlo and Las Vegas algorithms)
+**Plain:** A sorted list with extra shortcut lanes on top that let you jump far ahead, so finding an item takes only a few steps.
+**Simple:** Like express and local trains: take the express to get close, then switch to the local for the exact stop.

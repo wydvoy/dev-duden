@@ -372,3 +372,80 @@ Interactive debuggers, disassemblers and instrumentation frameworks used to reas
 **Related:** hex editor (hex editing), hex view, file type detection (magic / file command), endianness
 **Plain:** Commands that show the raw contents of a file as numbers, so you can see exactly what bytes are stored inside.
 **Simple:** Like looking at a photo's individual pixel values instead of the picture itself.
+
+### Capstone
+**Meaning:** An open-source, lightweight disassembly framework supporting many architectures, including x86, ARM, AArch64, MIPS, PowerPC and RISC-V, with bindings for many languages. Numerous reverse-engineering, debugging and binary analysis tools use it as their disassembly engine.
+**Usage:** "We use Capstone to disassemble the shellcode in the triage script instead of shelling out to objdump."
+**Related:** disassembler, Unicorn engine, objdump, instruction encoding
+**Plain:** A free building block that turns raw machine instructions into readable text, used inside many other analysis tools.
+**Simple:** Like a translation engine that many different apps quietly use behind the scenes.
+
+### IDA plugin (IDA SDK)
+**Meaning:** An extension for the IDA disassembler written in C++ against the IDA SDK or in Python via IDAPython, adding features such as new processor modules, loaders, analysis passes or UI views. Plugins automate repetitive reversing work.
+**Usage:** "Write it as an IDA plugin so it adds a menu item that renames every handler in one go."
+**Related:** IDA Pro, IDAPython, Ghidra extension, Hex-Rays decompiler (Hex-Rays)
+**Plain:** An add-on for a popular commercial tool that studies compiled programs, giving it new features or automating repeated tasks.
+**Simple:** Like adding an attachment to a kitchen mixer so it can also knead dough.
+
+### otool
+**Meaning:** A macOS command-line tool for inspecting Mach-O binaries, showing headers, load commands, linked libraries, Objective-C metadata and disassembly. Newer Xcode versions implement it on top of llvm-objdump.
+**Usage:** "otool -L shows the dylib still links against the old framework path."
+**Related:** Mach-O, load command (Mach-O), objdump, Hopper Disassembler
+**Plain:** A built-in Mac command that shows what is inside an app's program file, such as which other code libraries it needs.
+**Simple:** Like reading the ingredients label on a packaged food to see what went into it.
+
+### PE-bear / CFF Explorer / PEStudio
+**Meaning:** Free Windows tools for inspecting Portable Executable files during triage: PE-bear and CFF Explorer view and edit headers, sections, imports and resources, while PEStudio flags suspicious indicators like unusual imports, entropy and embedded strings.
+**Usage:** "Open it in PEStudio first; the high-entropy section and tiny import table scream packer."
+**Related:** PE format (Portable Executable), import table, Packer / Protector Detection, hex editor (hex editing)
+**Plain:** Free tools that show what is inside a Windows program file, such as its sections and the system features it uses, to quickly judge if it looks suspicious.
+**Simple:** Like an X-ray scanner at an airport giving a quick look inside a suitcase before deciding to open it.
+
+### System Informer (Process Hacker)
+**Meaning:** An open-source Windows tool, formerly Process Hacker, for viewing and managing processes, threads, handles, loaded modules, memory regions, services and network connections in detail. Reverse engineers use it to inspect and dump process memory.
+**Usage:** "Use System Informer to find which process holds the file handle and dump that memory region."
+**Related:** Process Explorer, x64dbg, Memory Dumping (Runtime Unpacking), WinDbg
+**Plain:** A free, detailed alternative to Windows Task Manager that shows everything each running program is doing and using.
+**Simple:** Like a building manager's master panel showing every room's lights, doors and water use at once.
+
+### pwndbg / GEF
+**Meaning:** Plugins for the GDB debugger that add a rich context display of registers, stack, code and memory, plus commands for heap inspection, searching memory and exploit development. They make GDB much more practical for reverse engineering and CTF work.
+**Usage:** "With pwndbg the heap bins show up in one command instead of walking the arena by hand."
+**Related:** GDB, heap exploitation, CTF (capture the flag), x64dbg
+**Plain:** Free add-ons that make a standard Linux debugging tool show much more useful information at once, especially for security work.
+**Simple:** Like adding a full dashboard to a car that only had a speedometer.
+
+### radare2 / rizin (Cutter)
+**Meaning:** Open-source reverse-engineering frameworks: radare2 is a scriptable command-line suite for disassembly, debugging, patching and binary analysis, rizin is a fork of it with a cleaner API, and Cutter is the graphical interface built on rizin.
+**Usage:** "On the headless box I just use radare2: aaa, then pdf on the function."
+**Related:** Ghidra, IDA Pro, disassembler, hex editor (hex editing)
+**Plain:** Free toolkits for taking apart and studying compiled programs, with a text command version and a point-and-click version.
+**Simple:** Like a mechanic's full toolkit, available both as loose tools and as a neatly organised workbench.
+
+### Ghidra extension
+**Meaning:** A packaged module that adds analyzers, loaders, processor definitions, scripts or UI features to Ghidra, typically written in Java and built with Gradle against a specific Ghidra version. Extensions are installed through Ghidra's extension manager.
+**Usage:** "Install the loader as a Ghidra extension so the console ROM format opens with the right memory map."
+**Related:** Ghidra, GhidraScript, IDA plugin (IDA SDK), Ghidra headless analyzer
+**Plain:** An add-on for a free program-analysis tool, giving it new abilities such as understanding a new file type.
+**Simple:** Like installing an app on a phone to teach it a new trick.
+
+### Hopper Disassembler
+**Meaning:** A commercial disassembler and decompiler for macOS and Linux that analyses Mach-O, ELF and PE binaries for x86-64 and ARM, with good Objective-C and Swift support. It is a popular lower-cost option for reversing Apple binaries.
+**Usage:** "Hopper reconstructs the Objective-C method names nicely, so start there for the macOS app."
+**Related:** IDA Pro, Ghidra, Mach-O format, decompiler
+**Plain:** A paid program, popular on Macs, that turns finished apps back into readable instruction listings and rough code.
+**Simple:** Like a magnifying glass made especially for reading the fine print in Apple apps.
+
+### ImHex
+**Meaning:** An open-source hex editor for reverse engineering with a pattern language that parses binary data into structured, highlighted fields, plus data inspection, diffing, disassembly and many visualisations. It is used for file format and firmware analysis.
+**Usage:** "Write an ImHex pattern for the header and every field gets coloured and named."
+**Related:** hex editor (hex editing), binary diffing (binary comparison), firmware
+**Plain:** A free tool for viewing and editing a file's raw bytes, which can colour and label the parts once you describe the file's layout.
+**Simple:** Like a highlighter set that marks each section of a dense contract once you tell it what to look for.
+
+### Keystone (Keystone Engine)
+**Meaning:** An open-source assembler framework that turns assembly text into machine code for many architectures, including x86, ARM, ARM64, MIPS and PowerPC, with bindings for Python and other languages. It is commonly paired with a disassembler and an emulator in scripts.
+**Usage:** "I used Keystone to assemble the patch bytes so I didn't have to hand-encode the ARM branch."
+**Related:** assembler, disassembler, Unicorn engine, binary patching
+**Plain:** A free toolkit that turns human-readable assembly commands into the raw number codes a processor runs, for many types of processors.
+**Simple:** Like typing a sentence and getting it back in Morse code, ready to send.

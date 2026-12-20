@@ -158,3 +158,45 @@
 **Related:** data race, race condition, happens-before, lock
 **Plain:** A tool that watches a program while it runs and reports bugs from things happening at the same time, such as unsafe shared data or misused locks.
 **Simple:** A referee watches two kids playing with one toy and blows the whistle the moment both grab it at once.
+
+### cancellation token (cooperative cancellation)
+**Meaning:** A shared object or signal passed to asynchronous work that it checks to stop early when the caller no longer needs the result. Cancellation is cooperative: the work must poll the token or pass it on, as with CancellationToken in .NET or AbortSignal in JavaScript.
+**Usage:** "Pass the cancellation token into the HTTP call so a closed page stops the request."
+**Related:** async/await, timeout, job cancellation, structured concurrency
+**Plain:** A signal handed to a running task so that, if the result is no longer wanted, the task notices and stops itself.
+**Simple:** A 'stop' card given to a cook; they glance at it between steps and quit if you've left the restaurant.
+
+### fork-join (fork/join parallelism)
+**Meaning:** A parallel pattern that splits a task into subtasks run concurrently (fork) and then waits for all of them to finish and combines their results (join), often recursively. Java's ForkJoinPool and parallel divide-and-conquer algorithms use it.
+**Usage:** "Use fork-join for the image filter: split into tiles, process in parallel, then merge."
+**Related:** divide and conquer, work stealing, thread pool, parallelism
+**Plain:** Splitting a big job into pieces that run at the same time, then waiting for all pieces and combining the results.
+**Simple:** A teacher splits a stack of exams among four helpers, waits for all to finish, then adds up the scores.
+
+### GIL (global interpreter lock)
+**Meaning:** A lock in some interpreters, notably CPython and Ruby's MRI, that lets only one thread execute interpreter code at a time. It simplifies memory management but prevents CPU-bound threads from running in parallel; CPython now offers an optional free-threaded build without it.
+**Usage:** "Threads won't speed up this number crunching because of the GIL; use multiprocessing."
+**Related:** Python, threading, multiprocessing, mutex (mutex)
+**Plain:** A rule inside some programming language engines that only one task can run the engine's code at any moment, even on multi-core machines.
+**Simple:** A kitchen with many cooks but only one knife: they can take turns, but never chop at the same time.
+
+### green thread (user-space thread)
+**Meaning:** A thread scheduled by a language runtime or library in user space instead of by the operating system, so many can be multiplexed onto few OS threads cheaply. Goroutines, Erlang processes and Java virtual threads are modern forms.
+**Usage:** "Java virtual threads are green threads, so blocking calls no longer tie up an OS thread each."
+**Related:** goroutine (goroutine), virtual thread, coroutine, M:N threading
+**Plain:** A lightweight task managed by the program itself rather than the computer's operating system, so thousands can run cheaply.
+**Simple:** A restaurant where one waiter juggles many tables, instead of hiring one waiter per table.
+
+### shared-memory concurrency
+**Meaning:** A concurrency model where threads communicate by reading and writing the same memory, coordinating with locks, atomics and memory barriers. It is fast but prone to data races and deadlocks, contrasting with message passing.
+**Usage:** "Shared-memory concurrency is fine here, but every access to the cache map must hold the lock."
+**Related:** message passing, data race, mutex (mutex), atomic operation
+**Plain:** Several tasks run at once and share the same stored data, so they must take turns carefully to avoid overwriting each other.
+**Simple:** Roommates sharing one whiteboard: fast to communicate, but two people writing at once makes a mess.
+
+### software transactional memory (STM)
+**Meaning:** A concurrency control mechanism where groups of memory reads and writes run as atomic transactions; conflicting transactions are detected and retried instead of using locks. Clojure and Haskell provide it as a composable alternative to manual locking.
+**Usage:** "With STM the two account updates commit together or retry, and there's no lock ordering to get wrong."
+**Related:** transaction, optimistic concurrency control, shared-memory concurrency, deadlock
+**Plain:** A way for simultaneous tasks to change shared data in all-or-nothing batches, automatically redoing a batch if another task got in the way.
+**Simple:** Editing a shared document draft: if someone saved first, your edit is rejected and you redo it on the new version.

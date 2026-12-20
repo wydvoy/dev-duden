@@ -636,3 +636,31 @@
 **Related:** storyboard, frame grab
 **Plain:** Thumbnail generation picks and creates representative still images from a video, for use in catalogues and video players.
 **Simple:** Scrolling a streaming app, every show has a small preview picture taken from inside its own video.
+
+### NDI (Network Device Interface)
+**Meaning:** A video-over-IP protocol and SDK for sending and receiving low-latency, compressed video, audio and control between devices and software on a local network, with automatic discovery of sources.
+**Usage:** "Send the slides as an NDI source and the vision mixer picks them up without any capture card."
+**Related:** SMPTE ST 2110 (professional media over IP), live production software (scenes and sources), video over IP
+**Plain:** A way to send live video and sound between cameras, computers and mixers over a normal office network, with very little delay.
+**Simple:** Like plugging every camera into the office Wi-Fi instead of running a separate video cable to each one.
+
+### live production software (scenes and sources)
+**Meaning:** Software that mixes cameras, screen captures, images and overlays into composed scenes and switches between them for recording or live streaming; open-source examples are widely used for streaming.
+**Usage:** "Build a 'starting soon' scene with the countdown source and switch to the camera scene at the top of the hour."
+**Related:** NDI (Network Device Interface), RTMP ingest, scene switching
+**Plain:** Programs that let you combine cameras, your screen and graphics into layouts, and switch between them while streaming live.
+**Simple:** Like a TV control desk on your laptop: pick the camera view, add a banner, and switch shots live.
+
+### master control (MCR) and playout automation
+**Meaning:** The broadcast facility and software that assemble a channel's final output, playing programmes, ads, graphics and live feeds to air on a schedule and monitoring it. Automation follows the playlist while operators handle exceptions.
+**Usage:** "Master control switched to the backup playout server when the primary froze mid-break."
+**Related:** playout (production sense), linear channel (24/7 stream, playout channel), EPG (electronic program guide)
+**Plain:** The central room and software that puts a TV channel on air, playing shows and ads in order and watching for problems.
+**Simple:** Like a railway control room making sure every train leaves on schedule and switching tracks when something breaks.
+
+### SMPTE ST 2110 (professional media over IP)
+**Meaning:** A suite of broadcast standards for carrying uncompressed or lightly compressed video, audio and ancillary data as separate, precisely timed IP streams synchronised with PTP. It replaces SDI cabling in IP-based studios.
+**Usage:** "In the 2110 plant audio is its own stream, so we can route it independently of the video."
+**Related:** NDI (Network Device Interface), PTP (Precision Time Protocol), SDI (serial digital interface)
+**Plain:** A professional TV standard for sending top-quality video and sound over computer networks, with each part sent separately but kept perfectly in time.
+**Simple:** Like sending a film's picture, music and subtitles on separate lanes of a highway, all arriving in perfect step.

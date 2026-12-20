@@ -482,3 +482,101 @@
 **Related:** Embedding (vector), Vector database, HNSW, IVF index (inverted file index)
 **Plain:** Searching by meaning rather than exact words: items are turned into lists of numbers, and the search finds the ones whose numbers are closest to the question's.
 **Simple:** Asking a shop for "something like this song" and getting tracks that feel similar, not ones with the same title.
+
+### Euclidean distance (L2 distance)
+**Meaning:** The straight-line distance between two vectors, the square root of the sum of squared differences. In vector search it is one of the main similarity metrics, equivalent to cosine ranking when vectors are normalized.
+**Usage:** "The index uses L2 distance, so normalize the embeddings or the rankings will not match cosine."
+**Related:** Cosine similarity, Dot product (inner product), Embedding normalization
+**Plain:** The as-the-crow-flies distance between two points, used to measure how similar two lists of numbers are.
+**Simple:** Measuring between two towns with a ruler on the map, ignoring the roads.
+
+### knowledge base (KB)
+**Meaning:** A curated collection of documents or facts, such as help articles, policies or wikis, that a system draws from. In RAG it is the corpus that is chunked, embedded and searched to ground answers.
+**Usage:** "The bot answered wrong because the knowledge base still has the old refund policy."
+**Related:** Retrieval-augmented generation (RAG), Chunking, Vector database
+**Plain:** An organized collection of information, like help articles, that a system looks things up in when answering questions.
+**Simple:** A company's binder of FAQs and procedures that the help desk checks before replying.
+
+### learning to rank (LTR)
+**Meaning:** Training models to order items by relevance for a query, using pointwise, pairwise or listwise objectives over labeled or click data. It powers search ranking and reranking stages.
+**Usage:** "Feed the click logs into a learning-to-rank model to replace the hand-tuned boosts."
+**Related:** Reranking, NDCG, BM25
+**Plain:** Teaching a model to sort search results so the most useful ones come first, based on examples of good orderings.
+**Simple:** A librarian who learns from which books people actually pick, and puts those at the front.
+
+### TF-IDF (term frequency–inverse document frequency)
+**Meaning:** A term weighting that multiplies how often a word appears in a document by how rare it is across the corpus. Rare, document-specific words get high weight; common words get little.
+**Usage:** "TF-IDF over the ticket titles was enough to find near-duplicate bugs."
+**Related:** BM25, Bag of words, Stop words
+**Plain:** A score for how important a word is to one document: frequent in it, but rare in others.
+**Simple:** In a cookbook, flour appears everywhere, but saffron in one recipe tells you what that recipe is about.
+
+### top-k retrieval
+**Meaning:** Returning the k highest-scoring documents or chunks for a query from a search index. Choosing k trades recall against context length, noise and cost in RAG pipelines.
+**Usage:** "Raise top-k from 5 to 20 and let the reranker pick the best 5."
+**Related:** Recall@k (retrieval recall), Reranking, Dense retrieval
+**Plain:** Fetching only the best few matches, such as the top five, for a search question.
+**Simple:** Asking a librarian for the five most relevant books instead of every book on the topic.
+
+### pgvector (vector search in PostgreSQL)
+**Meaning:** A PostgreSQL extension that adds a vector column type, distance operators and approximate nearest neighbor indexes (HNSW, IVFFlat). It lets teams store embeddings next to relational data without a separate vector database.
+**Usage:** "We already run Postgres, so pgvector with an HNSW index is simpler than adding another database."
+**Related:** Vector database, HNSW (hierarchical navigable small world), Embedding (vector)
+**Plain:** An add-on for a popular database that lets it store and search number lists that capture meaning, so similar items can be found.
+**Simple:** Adding a find similar drawer to the filing cabinet you already own instead of buying a new cabinet.
+
+### document loader (reader, data connector)
+**Meaning:** A component in RAG and LLM frameworks such as LangChain or LlamaIndex that reads sources like PDFs, web pages or databases into a common document format with text and metadata, ready for splitting and embedding.
+**Usage:** "The PDF loader drops the tables, so write a custom document loader for the invoices."
+**Related:** Chunking, Embedding pipeline, Knowledge base
+**Plain:** A piece of software that opens files or web pages and pulls out their text and details in a standard form, so an AI system can search them.
+**Simple:** A mailroom clerk opening letters, faxes and parcels and typing each into the same standard form.
+
+### image embedding (vision encoder)
+**Meaning:** A vector representation of an image produced by a vision encoder such as a ViT or CLIP model, capturing visual content so images can be searched, clustered or compared with text.
+**Usage:** "Store a CLIP image embedding per product photo so customers can search with their own pictures."
+**Related:** CLIP, Vision transformer (ViT), Embedding (vector)
+**Plain:** A list of numbers summarizing what a picture shows, so a computer can find visually or conceptually similar pictures.
+**Simple:** Every photo gets a fingerprint of what's in it, so beach sunset photos end up with similar fingerprints.
+
+### Matryoshka embeddings (MRL)
+**Meaning:** Embeddings trained so the first d dimensions form a useful smaller embedding on their own. The vectors can be truncated, say from 1024 to 256 dimensions, to save storage and speed search with little quality loss.
+**Usage:** "Truncate the Matryoshka embeddings to 256 dims for the first pass and rerank with the full 1024."
+**Related:** Embedding dimension, Embedding quantization, Reranking
+**Plain:** Number summaries built so the beginning part alone still works, letting you keep a shorter, cheaper version when needed.
+**Simple:** Like nesting dolls: the smallest doll is still a recognizable doll, just with less detail.
+
+### ColBERT (late interaction, multi-vector retrieval)
+**Meaning:** A retrieval approach that keeps one embedding per token for queries and documents and scores by summing each query token's best match (MaxSim). It is more precise than single-vector search but needs more storage.
+**Usage:** "ColBERT fixed the exact-term misses, but the index is ten times bigger than single-vector."
+**Related:** Dense retrieval, Bi-encoder, Cross-encoder
+**Plain:** A search method that compares the question and documents word by word instead of as single summaries, finding more precise matches.
+**Simple:** Checking each item on your shopping list against each store shelf, not just judging the store's sign.
+
+### multimodal RAG
+**Meaning:** Retrieval-augmented generation over mixed content such as images, tables, charts and text, using multimodal embeddings or parsed representations so a vision-language model can answer from all of them.
+**Usage:** "Half the answers live in diagrams, so we moved to multimodal RAG with page screenshots."
+**Related:** Retrieval-augmented generation (RAG), Vision-language model (VLM), Image embedding
+**Plain:** A question-answering system that searches through pictures, charts and tables, not just text, before an AI writes its answer.
+**Simple:** Asking about a manual and getting an answer that uses both the text and the wiring diagram.
+
+### hard negatives (hard negative mining)
+**Meaning:** Non-matching examples deliberately chosen to look similar to the positive, such as passages that share keywords but do not answer the query. Training on them sharpens contrastive and retrieval models.
+**Usage:** "Mine hard negatives with BM25; random negatives are too easy and the model stopped learning."
+**Related:** Contrastive learning, Dense retrieval, Embedding model
+**Plain:** Wrong examples that look almost right, used to train a model to spot subtle differences.
+**Simple:** Teaching someone to spot fake bills with very good fakes, not with Monopoly money.
+
+### stop words
+**Meaning:** Very common words such as the, is and of that carry little meaning on their own and are often removed before keyword indexing or bag-of-words modeling. Modern neural models usually keep them.
+**Usage:** "Removing stop words broke phrase search for to be or not to be."
+**Related:** TF-IDF, Bag of words, Full-text search
+**Plain:** Very common little words like the and of that are often ignored when searching text by keywords.
+**Simple:** Searching recipes for the best chocolate cake is really just chocolate and cake.
+
+### embedding quantization (scalar and binary quantization)
+**Meaning:** Compressing stored vectors by reducing each dimension's precision, to int8 (scalar) or a single bit (binary), cutting memory up to 32x and speeding search. Quality is usually recovered by rescoring top results with full vectors.
+**Usage:** "Binary quantization fits the index in RAM; rescore the top 100 with float vectors."
+**Related:** Product quantization (PQ), Matryoshka embeddings, Vector database
+**Plain:** Storing each number in the meaning summaries with fewer digits so the search index takes far less memory, at a small cost in accuracy.
+**Simple:** Rounding prices to the nearest dollar to fit the list on one page, then checking exact prices for finalists.

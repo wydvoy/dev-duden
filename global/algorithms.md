@@ -120,3 +120,206 @@ Classic algorithms and complexity terms every developer meets.
 **Related:** Big O notation (asymptotic complexity), time complexity, quicksort
 **Plain:** How fast a method runs when the data is lucky, ordinary, or as unlucky as possible.
 **Simple:** Finding your keys: in the first pocket you check (best), halfway through (average), or in the very last place (worst).
+
+### base case (recursion termination)
+**Meaning:** The condition in a recursive function or definition that returns a result directly without recursing further. Every recursive call must move toward a base case, or the recursion never ends and overflows the stack.
+**Usage:** "The function blows the stack on empty lists because the base case only checks for length one."
+**Related:** recursion (recursive function), stack overflow (crash), divide and conquer
+**Plain:** The simplest situation in a process that repeats itself, where the answer is known right away and the repetition stops.
+**Simple:** Counting down stairs: each step you go one lower, and when you reach the ground floor you stop.
+
+### bubble sort
+**Meaning:** A simple sorting algorithm that repeatedly walks through a list and swaps adjacent elements that are out of order until no swaps are needed. It runs in O(n^2) time and is used mainly for teaching.
+**Usage:** "Bubble sort is fine for the interview warm-up, but never ship it for real data."
+**Related:** sorting algorithm, insertion sort, quadratic time (O(n^2)), quicksort
+**Plain:** A basic way to sort a list by comparing neighbouring items and swapping them when they are in the wrong order, over and over. It is easy to understand but slow for long lists.
+**Simple:** Like lining up kids by height by letting any neighbours swap places until nobody needs to move.
+
+### comparator (comparison function)
+**Meaning:** A function that takes two elements and returns whether the first is less than, equal to or greater than the second, usually as a negative, zero or positive number. Sorting and ordered collections use it to define custom orderings.
+**Usage:** "Pass a comparator that sorts by last name, then by first name when last names match."
+**Related:** sorting algorithm, stable sort, sorted set (ordered map, TreeMap)
+**Plain:** A small rule you give a program that says which of two items should come first. The program uses it to put a whole list in order.
+**Simple:** Like telling a helper "put the older photo first" so they can sort a whole box of photos.
+
+### cycle detection (Floyd's tortoise and hare)
+**Meaning:** Determining whether a linked list, graph or iterated function contains a loop. Common methods are DFS with a recursion stack for graphs and Floyd's two-pointer tortoise-and-hare algorithm for linked lists, which uses constant memory.
+**Usage:** "Run cycle detection on the dependency graph before building, or the scheduler hangs."
+**Related:** depth-first search (DFS), linked list (singly, doubly linked list), topological sort, two pointers technique
+**Plain:** Checking whether following links or steps can bring you back to where you already were, going round in a circle forever.
+**Simple:** Two runners on a track, one fast and one slow: if the fast one ever laps the slow one, the track is a loop.
+
+### edit distance (Levenshtein distance)
+**Meaning:** The minimum number of single-character insertions, deletions and substitutions needed to turn one string into another, usually computed with dynamic programming in O(m*n) time. It powers spell checkers, fuzzy search and "did you mean" suggestions.
+**Usage:** "Suggest commands within an edit distance of two, so 'comit' maps to 'commit'."
+**Related:** dynamic programming (DP), longest common subsequence (LCS), code completion (autocomplete, IntelliSense)
+**Plain:** A count of how many single-letter changes it takes to turn one word into another. Small numbers mean the words are very similar.
+**Simple:** Turning "cat" into "cut" takes one change, so their distance is one; a spell checker suggests words that are close.
+
+### heapsort
+**Meaning:** A comparison sort that builds a binary heap from the array and repeatedly moves the largest element to the end. It runs in O(n log n) time in all cases and sorts in place, but it is not stable.
+**Usage:** "Introsort falls back to heapsort when quicksort recursion gets too deep, so the worst case stays n log n."
+**Related:** binary heap (min-heap, max-heap), sorting algorithm, stable sort, quicksort
+**Plain:** A way to sort a list by first arranging it into a special pile where the biggest item is always on top, then taking the top item off again and again.
+**Simple:** Like a contest where the winner of each round steps out, so the remaining players compete again until everyone is ranked.
+
+### insertion sort
+**Meaning:** A simple sort that builds a sorted prefix one element at a time, shifting larger elements right to insert each new one in place. It is O(n^2) in general but very fast on small or nearly sorted inputs, so hybrid sorts use it for short runs.
+**Usage:** "Below sixteen elements the library switches to insertion sort; it beats quicksort there."
+**Related:** sorting algorithm, bubble sort, stable sort, merge sort
+**Plain:** A way of sorting where you take items one at a time and slide each into its right place among the ones already sorted. It is quick for short or nearly sorted lists.
+**Simple:** Like sorting playing cards in your hand: pick up each new card and slip it into the right spot.
+
+### linear search (sequential search)
+**Meaning:** Checking each element of a collection in order until the target is found or the end is reached. It needs no sorting or index and takes O(n) time, which is fine for small collections.
+**Usage:** "The list never has more than twenty items, so a linear search is simpler than building a map."
+**Related:** binary search, time complexity, hash table (hash map, dictionary)
+**Plain:** Looking through items one by one, from start to finish, until you find what you want.
+**Simple:** Searching for your keys by checking every pocket in turn until you feel them.
+
+### logarithmic time (O(log n))
+**Meaning:** A cost that grows with the logarithm of input size, so doubling the input adds only one step. Binary search and balanced tree lookups are logarithmic because each step halves the remaining problem.
+**Usage:** "Lookups are logarithmic, so going from a million to a billion keys only adds about ten steps."
+**Related:** Big O notation (asymptotic complexity), binary search, time complexity, quadratic time (O(n^2))
+**Plain:** Work that barely grows when the data gets bigger, because each step throws away half of what is left to check.
+**Simple:** Guessing a number from one to a thousand by asking "higher or lower?" takes at most ten questions.
+
+### minimum spanning tree (MST, Kruskal's and Prim's algorithms)
+**Meaning:** A subset of edges that connects all vertices of a weighted, undirected graph with the smallest possible total weight and no cycles. Kruskal's algorithm adds cheapest edges using union-find; Prim's grows one tree from a start vertex using a priority queue.
+**Usage:** "Compute a minimum spanning tree over the sites to find the cheapest cable layout."
+**Related:** union-find (disjoint set union, DSU), greedy algorithm, graph (data structure), priority queue
+**Plain:** The cheapest set of connections that links every point in a network together, without any unnecessary loops.
+**Simple:** Connecting several villages with roads using the least total road length, so every village can reach every other.
+
+### modular arithmetic (modulo, mod)
+**Meaning:** Arithmetic in which numbers wrap around after reaching a fixed modulus, so the result is the remainder after division. It is used in hashing, ring buffers, checksums, cryptography and clock-style calculations; note that languages differ on the sign of negative remainders.
+**Usage:** "Index the ring buffer with i mod capacity so it wraps back to zero."
+**Related:** hash function, Ring buffer (circular buffer), Boolean logic (AND, OR, NOT, XOR)
+**Plain:** Counting that wraps back to zero after reaching a set number, keeping only the remainder after dividing.
+**Simple:** On a clock, three hours after eleven is two, not fourteen, because the count wraps around at twelve.
+
+### NP-complete and NP-hard (P vs NP)
+**Meaning:** Complexity classes of hard problems for which no polynomial-time algorithm is known. NP-complete problems, such as SAT, have quickly checkable solutions and every NP problem reduces to them; NP-hard problems are at least that hard. Whether P equals NP remains unsolved.
+**Usage:** "Optimal shift scheduling is NP-hard, so we use a heuristic that's good enough."
+**Related:** approximation algorithm, Big O notation (asymptotic complexity), time complexity
+**Plain:** Labels for very hard problems. For many of them a proposed answer is easy to check, but nobody knows a fast way to find the best answer as the problem gets big.
+**Simple:** Checking a finished jigsaw is quick, but solving a huge one takes ages, and nobody has found a reliably fast method.
+
+### quadratic time (O(n^2))
+**Meaning:** A cost that grows with the square of input size, so doubling the input quadruples the work. It typically comes from nested loops over the same data and becomes a performance problem as inputs grow.
+**Usage:** "The dedup step is quadratic because it compares every pair; a hash set makes it linear."
+**Related:** Big O notation (asymptotic complexity), time complexity, logarithmic time (O(log n)), bubble sort
+**Plain:** Work that grows very fast as data grows: twice as many items means about four times as much work.
+**Simple:** Everyone at a party shaking hands with everyone else: double the guests and you get roughly four times the handshakes.
+
+### radix sort and counting sort
+**Meaning:** Non-comparison sorts for integers or fixed-length keys. Counting sort tallies how often each key value occurs and places items by those counts; radix sort applies a stable counting pass digit by digit. They run in linear time when the key range or key length is small.
+**Usage:** "Radix sort the 32-bit keys in four byte-sized passes; it beats comparison sorts at this size."
+**Related:** sorting algorithm, stable sort, time complexity
+**Plain:** Ways to sort numbers without comparing them to each other, by putting them into buckets based on their digits or values.
+**Simple:** Sorting mail by postcode: first into piles by the last digit, then restack and repeat for each earlier digit.
+
+### shortest path problem
+**Meaning:** Finding the path of minimum total edge weight between nodes in a graph. BFS solves it for unweighted graphs, Dijkstra's algorithm for non-negative weights, Bellman-Ford with negative weights, and Floyd-Warshall for all pairs.
+**Usage:** "Routing is a shortest path problem over the road graph, with travel time as the edge weight."
+**Related:** Dijkstra's Algorithm, Bellman-Ford algorithm, breadth-first search (BFS), A* (A-star)
+**Plain:** Finding the cheapest or quickest way to get from one point to another through a network of connections.
+**Simple:** A map app finding the fastest route home from all the possible roads.
+
+### stable sort
+**Meaning:** A sort that preserves the original relative order of elements that compare equal. Stability lets you sort by one key and then another, as when sorting by date and then by customer keeps dates ordered within each customer.
+**Usage:** "Use a stable sort so rows with the same priority stay in arrival order."
+**Related:** sorting algorithm, merge sort, comparator (comparison function), insertion sort
+**Plain:** A way of sorting that keeps tied items in the same order they started in.
+**Simple:** Sorting a queue by ticket type while people with the same ticket keep their original places in line.
+
+### approximation algorithm
+**Meaning:** An algorithm for a hard optimization problem that runs in polynomial time and guarantees a result within a proven factor of optimal, such as at most twice the best cost. It trades exactness for speed on NP-hard problems.
+**Usage:** "Exact bin packing is too slow, so we use a greedy approximation algorithm within about 22 percent of optimal."
+**Related:** NP-complete and NP-hard (P vs NP), greedy algorithm, heuristic
+**Plain:** A fast method for a very hard problem that does not always find the best answer, but is proven never to be worse than a known amount.
+**Simple:** Packing a car quickly with a simple rule that is guaranteed never to need more than twice as many trips.
+
+### Bellman-Ford algorithm
+**Meaning:** A single-source shortest path algorithm that relaxes every edge V-1 times, running in O(V*E). Unlike Dijkstra's algorithm it handles negative edge weights and can detect negative cycles; distance-vector routing protocols build on the same idea.
+**Usage:** "Exchange rates give negative log weights, so run Bellman-Ford to find arbitrage cycles."
+**Related:** shortest path problem, Dijkstra's Algorithm, Floyd-Warshall algorithm
+**Plain:** A method for finding the cheapest routes from one starting point to every other point, even when some connections reduce the total cost.
+**Simple:** Like repeatedly asking every neighbour "do you know a cheaper way there?" until nobody can improve any route.
+
+### Big Theta and Big Omega (Θ, Ω notation)
+**Meaning:** Asymptotic notations complementing Big O: Big Omega gives a lower bound on growth, and Big Theta a tight bound where upper and lower bounds match. Saying merge sort is Θ(n log n) means it is never asymptotically faster or slower than that.
+**Usage:** "Technically comparison sorting is Omega of n log n, so no comparison sort can beat it."
+**Related:** Big O notation (asymptotic complexity), time complexity, worst-case complexity (best case, average case)
+**Plain:** Ways to describe how a program's work grows with data: one gives the least it will ever need, and one gives an exact match of growth from both sides.
+**Simple:** Saying a trip takes "at least an hour" is a lower bound; "exactly about an hour" is a tight bound.
+
+### diff algorithm (Myers diff)
+**Meaning:** An algorithm that computes a minimal set of insertions and deletions turning one sequence of lines into another. Myers' O(ND) algorithm is Git's default; patience and histogram variants often produce more readable diffs for code.
+**Usage:** "Switch Git to the histogram diff algorithm; Myers keeps matching stray closing braces."
+**Related:** diff (unified diff), longest common subsequence (LCS), edit distance (Levenshtein distance), hunk (diff hunk)
+**Plain:** The method a tool uses to work out the fewest changes that turn one version of a file into another, so it can show what was added and removed.
+**Simple:** Like comparing two versions of a recipe and marking only the lines that were crossed out or newly written in.
+
+### flood fill
+**Meaning:** An algorithm that finds or recolors all cells connected to a starting cell that share a property, such as the same color, using BFS, DFS or scanline methods. It drives paint-bucket tools, region labeling and game map logic.
+**Usage:** "Flood fill from the player's tile to find every room reachable without opening a door."
+**Related:** breadth-first search (BFS), depth-first search (DFS), strongly connected components (SCC)
+**Plain:** A method that starts at one spot and spreads to every neighbouring spot that matches, until the whole connected area is covered.
+**Simple:** The paint-bucket tool: click inside a shape and the colour spreads until it hits the outline.
+
+### Floyd-Warshall algorithm
+**Meaning:** A dynamic programming algorithm that computes shortest paths between all pairs of vertices in O(V^3) time by successively allowing each vertex as an intermediate stop. It handles negative edges but not negative cycles and suits small dense graphs.
+**Usage:** "With only 300 nodes, Floyd-Warshall precomputes the whole distance table in a blink."
+**Related:** shortest path problem, dynamic programming (DP), Bellman-Ford algorithm, adjacency matrix
+**Plain:** A method that works out the shortest route between every pair of points in a network at once.
+**Simple:** Like building the distance chart in a road atlas that lists how far every city is from every other city.
+
+### longest common subsequence (LCS)
+**Meaning:** The longest sequence of elements that appears in the same order, not necessarily contiguously, in two sequences. It is a classic dynamic programming problem solved in O(m*n) time and underlies line-based diff tools.
+**Usage:** "The diff keeps the longest common subsequence of lines and marks everything else as added or removed."
+**Related:** dynamic programming (DP), diff algorithm (Myers diff), edit distance (Levenshtein distance)
+**Plain:** The longest chain of items that both lists share in the same order, even if other items sit between them.
+**Simple:** "ABCDE" and "ACE-B" share "ACE": the letters appear in both, in the same order, with gaps allowed.
+
+### randomized algorithm (Monte Carlo and Las Vegas algorithms)
+**Meaning:** An algorithm that uses random choices during execution. Las Vegas algorithms, like randomized quicksort, always return a correct answer with random running time; Monte Carlo algorithms, like Miller-Rabin primality tests, run in bounded time but may be wrong with small probability.
+**Usage:** "Pick the pivot at random; it makes quicksort's worst case practically impossible on adversarial input."
+**Related:** pseudo-random number generator (PRNG), quicksort, reservoir sampling
+**Plain:** A method that makes some choices at random to work faster or more simply. Some versions are always right but vary in speed; others are fast but might rarely be wrong.
+**Simple:** Finding a free seat in a cinema by checking random rows instead of starting at the front every time.
+
+### reservoir sampling
+**Meaning:** A streaming algorithm that keeps a uniform random sample of k items from a sequence of unknown or huge length in one pass and O(k) memory. Each new item i replaces a random reservoir slot with probability k/i.
+**Usage:** "Use reservoir sampling to keep 1,000 representative log lines without knowing how many arrive today."
+**Related:** randomized algorithm (Monte Carlo and Las Vegas algorithms), Streaming (stream processing), pseudo-random number generator (PRNG)
+**Plain:** A way to pick a fair random handful from a long stream of items, when you do not know how many will come and cannot keep them all.
+**Simple:** Keeping ten raffle tickets from an endless queue, swapping one out at random as each new ticket arrives, so every ticket has an equal chance.
+
+### Fisher-Yates shuffle (Knuth shuffle)
+**Meaning:** An algorithm that produces an unbiased random permutation in place in O(n) by walking the array and swapping each element with a randomly chosen one from the not-yet-shuffled part. Naive shuffles that swap with any position are subtly biased.
+**Usage:** "Don't sort by a random comparator to shuffle; use Fisher-Yates so every order is equally likely."
+**Related:** pseudo-random number generator (PRNG), randomized algorithm (Monte Carlo and Las Vegas algorithms), shuffle bag (random bag, bag randomizer)
+**Plain:** A fair way to mix a list into random order, where every possible order is equally likely.
+**Simple:** Drawing names from a hat one at a time and lining them up in the order they come out.
+
+### string matching (KMP, Boyer-Moore)
+**Meaning:** Algorithms that find occurrences of a pattern inside a text faster than checking every position naively. Knuth-Morris-Pratt uses a prefix table to avoid re-scanning; Boyer-Moore compares from the pattern's end and skips ahead, which grep-like tools exploit.
+**Usage:** "Searching a gigabyte log for a long literal is quick because the tool uses Boyer-Moore-style skipping."
+**Related:** regular expression (regex), linear search (sequential search), trie (prefix tree)
+**Plain:** Methods for quickly finding a word or phrase inside a long piece of text, using tricks to skip parts that cannot match.
+**Simple:** Scanning a book for a word by jumping ahead whenever the letter you see can't be part of it.
+
+### strongly connected components (SCC)
+**Meaning:** Maximal groups of vertices in a directed graph where every vertex can reach every other. Tarjan's and Kosaraju's algorithms find them in linear time; collapsing them yields a DAG, useful for dependency cycles and compiler analysis.
+**Usage:** "Each strongly connected component in the import graph is a cycle of modules that must build together."
+**Related:** directed vs undirected graph (weighted graph), DAG (directed acyclic graph), depth-first search (DFS), cycle detection (Floyd's tortoise and hare)
+**Plain:** Groups of points in a one-way network where you can travel from any point in the group to any other and back again.
+**Simple:** A set of one-way streets where you can drive from any corner to any other corner in the set and return.
+
+### two pointers technique
+**Meaning:** An algorithmic pattern that walks a sequence with two indices, either from both ends toward each other or one trailing the other, to solve problems in O(n) that a nested loop would solve in O(n^2). Common uses are pair sums in sorted arrays and in-place deduplication.
+**Usage:** "The array is sorted, so use two pointers from each end to find the pair that sums to the target."
+**Related:** quadratic time (O(n^2)), cycle detection (Floyd's tortoise and hare), binary search
+**Plain:** A trick for scanning a list with two markers at once, moving them toward each other or one behind the other, so you check it in a single pass.
+**Simple:** Two people searching a long shelf from opposite ends, meeting in the middle.

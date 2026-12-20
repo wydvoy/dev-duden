@@ -384,3 +384,150 @@
 **Related:** transistor, Boolean logic, flip-flop, truth table
 **Plain:** A tiny circuit that takes on/off signals and gives a result by a simple rule, like 'on only if both inputs are on'. Computers are built from huge numbers of them.
 **Simple:** Like a room light that only turns on if both the door is closed AND the switch is up.
+
+### clock gating (peripheral clock enable)
+**Meaning:** Switching off the clock to unused logic blocks to cut dynamic power; on MCUs each peripheral's clock must be enabled before its registers respond. A forgotten enable is a classic reason a peripheral seems dead.
+**Usage:** "The timer registers read zero because its clock isn't enabled in the RCC."
+**Related:** Low-power sleep modes, prescaler (clock divider), MCU (microcontroller unit)
+**Plain:** Turning off the timing signal to parts of a chip that aren't in use to save power. Each part must be switched on before it works.
+**Simple:** Like turning off lights in empty rooms, and remembering to switch them on before you walk in.
+
+### combinational vs sequential logic
+**Meaning:** Combinational logic outputs depend only on current inputs, like adders and multiplexers; sequential logic also depends on stored state held in flip-flops, updated on clock edges. Digital designs combine both, with timing set by the paths between registers.
+**Usage:** "That path is pure combinational logic, too deep to settle in one clock cycle."
+**Related:** flip-flop and latch (bistable storage), RTL (register-transfer level), HDL (hardware description language)
+**Plain:** Some digital circuits give answers based only on what goes in right now; others also remember what happened before.
+**Simple:** A calculator's add button is combinational; a stopwatch that remembers elapsed time is sequential.
+
+### flip-flop and latch (bistable storage)
+**Meaning:** Basic one-bit storage elements: a latch passes its input while enabled and holds it otherwise, while a flip-flop captures input only on a clock edge. Flip-flops form registers and counters; unintended latches are a common HDL mistake.
+**Usage:** "Synthesis inferred a latch because the case statement has no default branch."
+**Related:** combinational vs sequential logic, synthesis (logic synthesis), HDL (hardware description language)
+**Plain:** The tiniest memory cells in a chip, each holding one on/off value until told to change.
+**Simple:** Like a light switch that stays where you left it until someone flips it again.
+
+### Harvard vs von Neumann architecture
+**Meaning:** Von Neumann designs share one memory and bus for instructions and data; Harvard designs use separate paths so both can be fetched at once. Many MCUs are modified Harvard, with separate buses but one address space.
+**Usage:** "On the AVR, constants in flash need special reads because it's a strict Harvard architecture."
+**Related:** MCU (microcontroller unit), AXI / AMBA (AHB, APB), SRAM vs DRAM
+**Plain:** Two ways of designing a computer: one keeps program and data in the same memory, the other keeps them apart so both can be read at once.
+**Simple:** Like one shared door for deliveries and guests, versus separate doors so both can enter together.
+
+### link register (LR)
+**Meaning:** A CPU register, used on ARM and other RISC architectures, that holds the return address when a function is called with a branch-and-link instruction. Non-leaf functions push it to the stack, and on Cortex-M special LR values signal exception returns.
+**Usage:** "The crash dump shows LR pointing into the UART driver, so that's the caller."
+**Related:** instruction pointer (program counter, RIP / PC), stack pointer (RSP / SP), call stack
+**Plain:** A spot inside the processor that remembers where to go back to after a small piece of the program finishes.
+**Simple:** Like a bookmark you leave in a novel before checking a footnote, so you know where to return.
+
+### SRAM vs DRAM
+**Meaning:** SRAM stores each bit in a flip-flop circuit, fast and needing no refresh but large and costly, used for caches and MCU RAM; DRAM stores bits as capacitor charge, dense and cheap but needing periodic refresh and a controller.
+**Usage:** "The MCU has 256 KB of on-chip SRAM; frame buffers go in external DRAM."
+**Related:** flip-flop and latch (bistable storage), Capacitor, MCU (microcontroller unit)
+**Plain:** Two kinds of working memory: one fast and expensive that holds data steadily, the other cheaper and denser that must be refreshed constantly.
+**Simple:** Like a notebook (keeps writing) versus a whiteboard in a warm room that needs rewriting every few seconds.
+
+### STM32
+**Meaning:** A broad family of 32-bit ARM Cortex-M microcontrollers, ranging from low-power to high-performance parts, with a common toolchain, HAL libraries and configuration tool. Its range and availability make it a common choice in commercial embedded products.
+**Usage:** "Prototype on an STM32 Nucleo board, then pick the smallest part in the same series for production."
+**Related:** MCU (microcontroller unit), CMSIS (Common Microcontroller Software Interface Standard), ST-Link / J-Link / CMSIS-DAP
+**Plain:** A popular family of small computer chips used inside many electronic products, from appliances to industrial equipment.
+**Simple:** Like a car model line with economy and sports versions that share the same controls.
+
+### synthesis (logic synthesis)
+**Meaning:** The tool step that converts RTL written in an HDL into a gate-level netlist for a target FPGA or chip library, optimizing for timing, area and power. It reports inferred hardware, timing results and constructs it could not map.
+**Usage:** "Synthesis trimmed the whole module because its output isn't connected to anything."
+**Related:** RTL (register-transfer level), HDL (hardware description language), FPGA (field-programmable gate array)
+**Plain:** The step where a written description of a chip's behaviour is automatically turned into an actual circuit design.
+**Simple:** Like a compiler for hardware: turning a recipe into the exact list of pots and steps.
+
+### testbench (HDL simulation)
+**Meaning:** Non-synthesizable HDL or verification code that drives inputs into a design under test, models its environment and checks outputs in simulation. Testbenches range from simple stimulus files to self-checking, randomized environments such as UVM.
+**Usage:** "The testbench caught the FIFO overflow before we wasted a day on the FPGA."
+**Related:** Verilog / SystemVerilog, VHDL, synthesis (logic synthesis)
+**Plain:** A simulated test setup that feeds signals into a chip design and checks the answers before the chip is ever built.
+**Simple:** Like a flight simulator for a new plane design before building the real thing.
+
+### Verilog / SystemVerilog
+**Meaning:** Widely used hardware description languages for modeling digital circuits at register-transfer level. SystemVerilog extends Verilog with stronger types, interfaces, assertions and object-oriented verification features.
+**Usage:** "Write the RTL in SystemVerilog and use assertions to check the handshake."
+**Related:** VHDL, HDL (hardware description language), RTL (register-transfer level), testbench (HDL simulation)
+**Plain:** Programming-like languages used to describe how a digital chip should behave, so tools can build or simulate it.
+**Simple:** Like an architect's blueprint language, but for circuits inside a chip.
+
+### VHDL
+**Meaning:** A strongly typed, verbose hardware description language used to model and synthesize digital designs, common in Europe, aerospace and defense. Its strict typing catches many errors at compile time.
+**Usage:** "The legacy FPGA design is VHDL, so the new block is VHDL too."
+**Related:** Verilog / SystemVerilog, HDL (hardware description language), FPGA (field-programmable gate array)
+**Plain:** A strict, wordy language for describing digital circuits, popular in aerospace and some industries.
+**Simple:** Like a formal legal contract language: wordier, but leaves less room for mistakes.
+
+### XIP (execute in place)
+**Meaning:** Running code directly from memory-mapped flash instead of copying it into RAM first. It saves RAM, but is slower than RAM unless cached, and code that erases or writes the same flash must run from RAM.
+**Usage:** "The flash-write routine must run from RAM; you can't erase flash you're executing in place."
+**Related:** QSPI / OSPI flash (quad/octal SPI), flash memory (sector, page, erase), Flash wear / endurance
+**Plain:** Running a program straight from its storage chip instead of first copying it into working memory, which saves memory.
+**Simple:** Like reading a recipe straight from the cookbook instead of copying it onto a card first.
+
+### AVR / PIC microcontrollers
+**Meaning:** Long-established microcontroller families, AVR (from Atmel) and PIC, now both under Microchip, mostly 8-bit with some 16- and 32-bit lines. AVR gained fame through early Arduino boards; both remain common in cost-sensitive designs.
+**Usage:** "A tiny 8-bit AVR is plenty for the button and LED; it costs less than a dollar."
+**Related:** MCU (microcontroller unit), Arduino, STM32
+**Plain:** Older, simple, inexpensive families of small computer chips still widely used in everyday electronics.
+**Simple:** Like a basic calculator that never goes out of style because it's cheap and does the job.
+
+### AXI / AMBA (AHB, APB)
+**Meaning:** ARM's AMBA family of on-chip bus protocols linking cores, memory and peripherals: AXI for high-performance, burst and out-of-order transfers, AHB for simpler high-speed buses, and APB for low-power register access to slow peripherals.
+**Usage:** "Wrap the accelerator with an AXI interface so the DMA can stream data into it."
+**Related:** SoC (system on chip), DMA (direct memory access), FPGA (field-programmable gate array)
+**Plain:** Standard rules for how the parts inside a chip pass data to each other, with fast routes for heavy traffic and simple ones for slow parts.
+**Simple:** Like a city with motorways for trucks and quiet side streets for local deliveries.
+
+### bit-banding
+**Meaning:** A Cortex-M3/M4 feature that maps each bit in selected SRAM and peripheral regions to its own word in an alias region, so one write sets or clears a single bit atomically without read-modify-write. Newer cores such as Cortex-M7 and M33 do not provide it.
+**Usage:** "Use the bit-band alias to set the flag so an interrupt can't race the read-modify-write."
+**Related:** atomic operation, race condition, MCU (microcontroller unit)
+**Plain:** A chip feature that lets software change a single on/off bit safely in one step, without disturbing its neighbours.
+**Simple:** Like a light panel where each switch has its own button, instead of resetting the whole row to change one.
+
+### CPLD (complex programmable logic device)
+**Meaning:** A programmable logic chip built from a few macrocells with an AND-OR array and non-volatile configuration, so it is ready instantly at power-up. It suits glue logic, address decoding and power sequencing too small for an FPGA.
+**Usage:** "Put the power-sequencing logic in the CPLD so it runs before the main FPGA has even loaded its bitstream."
+**Related:** FPGA (field-programmable gate array), logic gate (AND, OR, NOT, NAND, XOR), Bitstream (FPGA configuration)
+**Plain:** A small chip whose internal wiring can be set up to perform simple custom logic. It keeps its setup when power is off, so it works the moment the device turns on.
+**Simple:** Like a small switchboard you wire once that keeps its wiring forever, rather than a big one you must rewire every morning.
+
+### IP core (semiconductor intellectual property block)
+**Meaning:** A reusable, pre-designed hardware block, such as a CPU core, USB controller or DDR interface, licensed as RTL, netlist or hard layout for integration into an FPGA or chip design. It saves teams from designing standard functions themselves.
+**Usage:** "We licensed a PCIe IP core instead of writing the controller ourselves; it already passed compliance testing."
+**Related:** SoC (system on chip), FPGA (field-programmable gate array), Net / netlist
+**Plain:** A ready-made design for one part of a chip, like a processor or a USB connection, that companies license and drop into their own chip instead of designing it from scratch.
+**Simple:** Like a builder buying ready-made window frames instead of carpentering every window by hand for each new house.
+
+### metastability (clock domain crossing, CDC)
+**Meaning:** An unstable state where a flip-flop samples a signal that changes too close to its clock edge and settles to 0 or 1 only after an unpredictable delay. Signals crossing between unrelated clock domains need synchronizers, such as two flip-flops in series, to contain it.
+**Usage:** "That glitch was metastability on the button input; add a two-stage synchronizer where it crosses into the fast clock domain."
+**Related:** timing closure (setup and hold time), clock tree (clock configuration), FPGA (field-programmable gate array)
+**Plain:** When a chip reads a signal at the exact moment it is changing, the stored value can hover between 0 and 1 for a while. Extra circuits give it time to settle before it is used.
+**Simple:** Like a coin landing on its edge: it wobbles for a moment before falling to heads or tails, so you wait before reading it.
+
+### microcode (CPU microcode, microcode update)
+**Meaning:** A layer of low-level instructions inside a processor that implements complex machine instructions as sequences of simpler internal steps. Modern CPUs accept microcode updates at boot to fix bugs and security flaws without new silicon.
+**Usage:** "The BIOS update ships new microcode that mitigates the speculative execution bug."
+**Related:** firmware, instruction set architecture (ISA), secure boot
+**Plain:** Tiny built-in instructions inside a processor that tell it how to carry out its more complicated commands. Makers can send updates to fix problems without changing the chip.
+**Simple:** Like a chef's recipe card for a menu item: the menu says "lasagne", the card lists the actual steps, and the card can be rewritten.
+
+### place and route (P&R)
+**Meaning:** The design step that assigns each logic element of a synthesized netlist to a physical location on an FPGA or chip (placement) and then connects them through the available wiring (routing). Its result decides whether the design meets timing and fits.
+**Usage:** "Place and route takes forty minutes now that the design is at 85 percent utilization."
+**Related:** Net / netlist, timing closure (setup and hold time), FPGA (field-programmable gate array)
+**Plain:** The step in chip design where every small logic piece is given a spot on the chip and the wires between them are laid out. It decides whether everything fits and runs fast enough.
+**Simple:** Like planning a city: first decide where every building goes, then lay the roads between them so traffic flows quickly.
+
+### timing closure (setup and hold time)
+**Meaning:** The process of making a digital design meet all timing constraints, so every signal arrives a setup time before and stays stable a hold time after each clock edge. Engineers close timing by changing constraints, pipelining logic or adjusting place and route.
+**Usage:** "We can't hit 200 MHz yet; timing closure fails on the multiplier path, so we'll add a pipeline stage."
+**Related:** place and route (P&R), metastability (clock domain crossing, CDC), clock tree (clock configuration)
+**Plain:** Making sure every signal inside a chip reaches its destination in time for each tick of the clock, not too early or too late, so the chip works at its planned speed.
+**Simple:** Like a relay race: each runner must reach the next before the baton handover window closes, or the team is disqualified.

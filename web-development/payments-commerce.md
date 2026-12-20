@@ -673,3 +673,185 @@ Card compliance, tokenisation, strong customer authentication, payment lifecycle
 **Related:** checkout, session, payment gateway
 **Plain:** The online equivalent of a shopping trolley: a list of things you plan to buy that you can change before paying.
 **Simple:** Exactly like a supermarket trolley you fill up and wheel to the till.
+
+### authorization hold (pre-authorization, auth hold)
+**Meaning:** A temporary reservation of funds on a customer's card after an authorization succeeds, before the merchant captures the payment. Holds expire after a network-defined period and are used by hotels, car rentals and stores that charge only when goods ship.
+**Usage:** "Place an authorization hold at checkout and capture only when the order ships."
+**Related:** Capture (settlement capture), Payment intent, Issuer (card issuer), Settlement
+**Plain:** An authorization hold is when a shop reserves money on your card without actually taking it yet. The money is set aside until the shop finalizes or releases it.
+**Simple:** A hotel blocking a deposit on your card at check-in, then charging only what you actually spent when you leave.
+
+### billing cycle (billing period)
+**Meaning:** The recurring interval, such as monthly or yearly, at the end of which a subscription is charged and an invoice is generated. Its anchor date determines renewals, proration and when usage counters reset.
+**Usage:** "Align the upgrade to the next billing cycle so we don't have to prorate."
+**Related:** Recurring billing (subscription billing), Proration (prorated billing), Invoice (payment invoice)
+**Plain:** A billing cycle is the regular period, like a month, after which a service charges you again.
+**Simple:** Your phone plan charging you on the 5th of every month, no matter which day you signed up for extras.
+
+### BNPL (Buy Now, Pay Later)
+**Meaning:** A checkout payment method where a provider pays the merchant upfront and the customer repays in installments, often interest-free. The merchant pays a fee and the provider takes the credit and fraud risk.
+**Usage:** "Offering BNPL at checkout lifted average order value on the higher-priced items."
+**Related:** Payment method, Checkout session, PSP (Payment Service Provider)
+**Plain:** BNPL, short for Buy Now, Pay Later, lets you get something today and pay for it in a few smaller parts over the next weeks.
+**Simple:** Buying a 200-euro jacket and paying 50 euros now and 50 every two weeks after.
+
+### card network (card scheme)
+**Meaning:** The organization, such as Visa or Mastercard, that operates the rails and rules connecting card issuers and acquirers. It routes authorizations, clears and settles transactions, and sets interchange fees and dispute rules.
+**Usage:** "The decline came back from the card network, not our processor."
+**Related:** Issuer (card issuer), Acquirer (merchant acquirer), Settlement, Chargeback (dispute)
+**Plain:** A card network is the company behind the logo on your card, like Visa or Mastercard. It connects your bank and the shop's bank so card payments go through.
+**Simple:** A postal system between banks: it carries the payment request from the shop's bank to yours and brings the answer back.
+
+### card-not-present transaction (CNP)
+**Meaning:** A card payment where the card isn't physically shown to the merchant, such as online, in-app or phone orders. CNP payments carry higher fraud risk and liability, so they rely on checks like CVV, 3-D Secure and fraud screening.
+**Usage:** "Most of our chargebacks are CNP fraud, so turn on 3DS for risky orders."
+**Related:** 3DS (3-D Secure), Fraud screening (fraud checks), Chargeback (dispute), POS (point of sale)
+**Plain:** A card-not-present payment is when you pay with your card without handing it over, like shopping online. These are easier for fraudsters, so extra checks are common.
+**Simple:** Reading your card number to a pizza shop over the phone instead of tapping it at the counter.
+
+### cart abandonment (checkout abandonment)
+**Meaning:** When shoppers add items to a cart or start checkout but leave without buying. The abandonment rate is a key e-commerce metric, reduced through shorter checkout, more payment methods and reminder emails.
+**Usage:** "Cart abandonment spikes at the shipping step, so show delivery costs earlier."
+**Related:** Checkout session, conversion rate, A/B test
+**Plain:** Cart abandonment is when online shoppers put things in their basket but leave the site without paying.
+**Simple:** Filling a shopping trolley in a supermarket, seeing the long queue, and walking out leaving it in the aisle.
+
+### coupon (discount code, promo code)
+**Meaning:** A code or rule that reduces the price of an order or subscription, as a fixed amount or percentage, often with limits on duration, products or redemptions. Billing systems apply it before tax and record it on the invoice.
+**Usage:** "The coupon applies only to the first three billing cycles, then full price kicks in."
+**Related:** Pricing plan, Invoice (payment invoice), Checkout session
+**Plain:** A coupon is a code you enter when paying to get money off, like 10 percent off your first order.
+**Simple:** Typing SPRING10 at checkout and watching the total drop by ten percent.
+
+### free trial (trial period)
+**Meaning:** A period during which a customer can use a paid product without being charged, after which a subscription converts to paid or expires. Trials may require a payment method upfront and are tracked by trial-to-paid conversion.
+**Usage:** "Send the reminder three days before the free trial converts so we avoid surprise chargebacks."
+**Related:** Subscription (billing subscription), billing cycle, Recurring billing (subscription billing)
+**Plain:** A free trial lets you use a paid service for free for a limited time, after which you start paying or lose access.
+**Simple:** A gym letting you train free for two weeks before your monthly membership starts.
+
+### fulfillment (order fulfillment)
+**Meaning:** The process of getting a sold order to the customer: picking, packing, shipping and tracking for physical goods, or provisioning access for digital ones. It is triggered after payment and feeds order status and returns.
+**Usage:** "Kick off fulfillment only after the payment is captured, not on authorization."
+**Related:** order management system, inventory management, Capture (settlement capture)
+**Plain:** Fulfillment is everything that happens after you buy something online to get it to you: packing, shipping and tracking.
+**Simple:** The warehouse worker grabbing your shoes off the shelf, boxing them and handing them to the courier.
+
+### inventory management (stock management)
+**Meaning:** Tracking stock levels per product and location, reserving units for open orders and adjusting counts for sales, returns and restocks. It prevents overselling, often with reservations that expire if checkout isn't completed.
+**Usage:** "Reserve the stock when checkout starts and release it after 15 minutes, otherwise we oversell."
+**Related:** SKU (Stock Keeping Unit), order management system, fulfillment
+**Plain:** Inventory management is keeping count of how many of each item a shop has, so it doesn't sell things it doesn't actually have.
+**Simple:** Tickets for a concert: once a seat is held in someone's basket, no one else can grab it until it's released.
+
+### merchant of record (MoR)
+**Meaning:** The legal entity that sells to the end customer and is responsible for collecting payment, charging and remitting sales tax or VAT, handling refunds and chargebacks. Using a third-party MoR offloads global tax compliance from the product company.
+**Usage:** "Going through a merchant of record means we don't have to register for VAT in every country."
+**Related:** Tax on payments (VAT/GST handling), PSP (Payment Service Provider), Chargeback (dispute), Refund
+**Plain:** The merchant of record is the company officially selling you something. It's responsible for the payment, the taxes and any refunds, even if someone else made the product.
+**Simple:** A bookshop selling a publisher's novel: you pay the shop, and the shop handles receipts, tax and returns.
+
+### order management system (OMS)
+**Meaning:** The system that tracks orders through their lifecycle, from placement and payment to fulfillment, cancellation and returns. It coordinates inventory, payments and shipping, often across several sales channels.
+**Usage:** "The OMS marks the order shipped once the carrier label is created."
+**Related:** fulfillment, inventory management, Payment intent
+**Plain:** An order management system keeps track of every order a business receives, from the moment you buy to when it arrives or gets returned.
+**Simple:** The ticket rail in a restaurant kitchen showing each order, which ones are cooking and which have gone out.
+
+### POS (point of sale)
+**Meaning:** The place and system where an in-person sale is completed, including the terminal, software and card reader. Modern POS systems take card-present payments, print receipts and sync sales with inventory.
+**Usage:** "The POS syncs stock with the web shop, so the last unit can't sell twice."
+**Related:** card-not-present transaction, inventory management, Acquirer (merchant acquirer)
+**Plain:** A POS, or point of sale, is the till and card reader where you pay in a physical shop, along with the software behind it.
+**Simple:** The checkout counter at a café: the screen, the card machine and the receipt printer together.
+
+### pricing plan (pricing tier, plan)
+**Meaning:** A named package of features, limits and price, such as Free, Pro or Enterprise, that customers subscribe to. Plans drive feature entitlements, billing amounts and upgrade or downgrade logic.
+**Usage:** "Gate SSO behind the Enterprise pricing plan and show an upgrade prompt on Pro."
+**Related:** Subscription (billing subscription), feature entitlements, Proration (prorated billing), usage-based billing
+**Plain:** A pricing plan is one of the packages a service offers, each with its own price and features, like basic, standard and premium.
+**Simple:** Streaming service levels: basic with ads, standard in HD, premium with 4K and more screens.
+
+### product catalog
+**Meaning:** The structured collection of products a business sells, with variants, attributes, prices, images and availability. Storefronts, search, feeds and billing all read from it, so it is usually the source of truth for SKUs and prices.
+**Usage:** "Add the new sizes as variants in the product catalog, not as separate products."
+**Related:** SKU (Stock Keeping Unit), inventory management, pricing plan
+**Plain:** A product catalog is the organized list of everything a shop sells, with details like sizes, colors, prices and photos.
+**Simple:** A furniture store's printed catalog listing each sofa, its fabric options, dimensions and price.
+
+### PSP (payment service provider)
+**Meaning:** A company that lets merchants accept many payment methods through one integration, handling processing, acquiring connections, fraud tools and payouts. Examples include Stripe and Adyen.
+**Usage:** "We'd need a second PSP for local payment methods in that market."
+**Related:** payment gateway, Acquirer (merchant acquirer), payment orchestration, merchant of record
+**Plain:** A payment service provider is a company that handles taking payments for online shops, like cards and wallets, so each shop doesn't have to connect to banks itself.
+**Simple:** A ticket agent that sells seats for many theaters: the theaters plug in once and the agent handles the payments.
+
+### SKU (Stock Keeping Unit)
+**Meaning:** A unique code a seller assigns to each distinct sellable item, usually one per variant such as size and color. SKUs key inventory, pricing, orders and reporting, unlike barcodes, which are shared across sellers.
+**Usage:** "Each color and size combo gets its own SKU so stock counts stay accurate."
+**Related:** product catalog, inventory management, order management system
+**Plain:** A SKU, or Stock Keeping Unit, is a shop's own code for each exact product it sells, like a red T-shirt in size medium.
+**Simple:** A label reading TSHIRT-RED-M on a shelf, so staff know exactly which shirt is running out.
+
+### usage-based billing (metered billing, pay-as-you-go)
+**Meaning:** Charging customers based on measured consumption, such as API calls, active seats or gigabytes stored, over a billing period. Usage events are metered, aggregated and rated against prices, often alongside a base fee.
+**Usage:** "Usage-based billing means we have to make metering idempotent or customers get double-charged."
+**Related:** Recurring billing (subscription billing), billing cycle, idempotency, pricing plan
+**Plain:** Usage-based billing means you pay for how much you actually use, not a fixed price.
+**Simple:** An electricity bill: the meter counts what you used this month, and you pay for exactly that.
+
+### credit note (credit memo)
+**Meaning:** An accounting document issued against an existing invoice to reduce the amount owed, for refunds, discounts or billing errors. Invoices are not edited after issue, so credit notes keep the record auditable.
+**Usage:** "Don't edit the finalized invoice, issue a credit note for the overcharge."
+**Related:** Invoice (payment invoice), Refund, Partial refund
+**Plain:** A credit note is an official document saying a business owes you back some money from a bill it already sent, for example after a return.
+**Simple:** A shop slip saying 'you're owed 20 euros from receipt 1234' instead of rewriting the old receipt.
+
+### IBAN (International Bank Account Number)
+**Meaning:** A standardized account identifier of up to 34 characters containing a country code, check digits and the domestic bank and account number. It is required for SEPA transfers and its check digits catch most typing errors.
+**Usage:** "Validate the IBAN check digits client-side before we create the SEPA mandate."
+**Related:** SEPA (Single Euro Payments Area), Open banking (payment initiation), checksum
+**Plain:** An IBAN, or International Bank Account Number, is a standard bank account number that works across countries, starting with a country code.
+**Simple:** A full postal address with country and postcode, so a parcel from abroad reaches exactly the right door.
+
+### instant payments (real-time payments, RTP)
+**Meaning:** Account-to-account bank transfers that clear and settle within seconds, around the clock, through schemes such as SEPA Instant, FedNow, UPI or Pix. Funds are final immediately, which helps payouts but makes fraud recovery harder.
+**Usage:** "Pay out sellers via instant payments so they get the money before the weekend."
+**Related:** SEPA (Single Euro Payments Area), Open banking (payment initiation), Settlement, ACH (Automated Clearing House)
+**Plain:** Instant payments are bank transfers that arrive within seconds, any time of day, instead of taking a day or more.
+**Simple:** Sending a friend money for lunch and seeing it in their account before the bill arrives.
+
+### MCC (Merchant Category Code)
+**Meaning:** A four-digit code assigned to a merchant that classifies its type of business, such as 5812 for restaurants. Card networks and issuers use it for interchange fees, rewards, risk rules and spending restrictions.
+**Usage:** "Our MCC got classified as digital goods, which is why some corporate cards decline."
+**Related:** card network, Issuer (card issuer), Acquirer (merchant acquirer)
+**Plain:** An MCC, or Merchant Category Code, is a number that labels what kind of business a shop is, like restaurant or petrol station.
+**Simple:** Your bank app sorting a payment under 'Groceries' because the store's code says supermarket.
+
+### network tokenization (network tokens)
+**Meaning:** Replacing a card's primary account number with a token issued by the card network that is bound to one merchant or device. Network tokens update automatically when cards are reissued and improve approval rates and security.
+**Usage:** "Switching stored cards to network tokens cut our expired-card declines."
+**Related:** PAN (Primary Account Number), Tokenization (data tokenization, vaulting), Account updater (network token updater), card network
+**Plain:** Network tokenization swaps your real card number for a stand-in number that only works for one shop. If your card is replaced, the stand-in keeps working.
+**Simple:** A hotel key card that only opens your room and gets reprogrammed automatically, instead of handing out the master key.
+
+### payment link
+**Meaning:** A shareable URL that opens a hosted checkout page for a fixed amount or product, without the merchant building a checkout. It is sent by email, chat or QR code and is common for invoices and small sellers.
+**Usage:** "Just send the customer a payment link, we don't need a cart for one-off invoices."
+**Related:** Checkout session, PSP (Payment Service Provider), Invoice (payment invoice)
+**Plain:** A payment link is a web link that takes someone straight to a page where they can pay you, no online shop needed.
+**Simple:** Texting a friend a link to pay their share of the concert tickets with a card.
+
+### payment orchestration
+**Meaning:** A layer that connects a merchant to multiple payment providers and routes each transaction by rules such as cost, approval rate, currency or outage status. It adds failover and reduces dependence on a single provider.
+**Usage:** "With payment orchestration we can fail over to the second processor when the first one is down."
+**Related:** PSP (Payment Service Provider), Acquirer (merchant acquirer), failover
+**Plain:** Payment orchestration is a system that picks which payment company handles each payment, sending it to the best or cheapest option and switching if one fails.
+**Simple:** A travel app choosing the cheapest airline for each trip and rebooking you if a flight is cancelled.
+
+### smart retries (payment retry)
+**Meaning:** Automatically retrying failed recurring charges on a schedule chosen from decline codes and historical success patterns, such as after payday. It recovers revenue from soft declines and is a core part of dunning.
+**Usage:** "Smart retries recovered a third of the failed renewals without emailing anyone."
+**Related:** Dunning (dunning management), Recurring billing (subscription billing), retry policy (service retry)
+**Plain:** Smart retries means trying a failed subscription payment again later, at a time it's more likely to go through, instead of giving up.
+**Simple:** Calling a friend back in the evening instead of during work hours because they're more likely to pick up.

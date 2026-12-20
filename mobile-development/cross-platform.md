@@ -1322,3 +1322,164 @@
 **Related:** Flutter, BuildContext (Flutter), composable function, Recomposition (Compose)
 **Plain:** In Flutter apps, some screen pieces never change once drawn, while others remember information and redraw when it changes.
 **Simple:** A printed sign versus a scoreboard that updates every time someone scores.
+
+### background sync (mobile)
+**Meaning:** Synchronizing data between a mobile app and its server while the app is not in the foreground, using OS schedulers such as WorkManager, BackgroundTasks or push-triggered fetches that respect battery and network constraints.
+**Usage:** "Schedule background sync with WorkManager on unmetered networks so the offline cache is fresh when the app opens."
+**Related:** WorkManager, push notifications (remote notifications), offline-first, Doze
+**Plain:** A phone app quietly updates its data with the server while you are not using it, so things are up to date when you open it.
+**Simple:** Like the newspaper delivered overnight, so it's waiting on your doorstep when you wake up.
+
+### Firebase Crashlytics
+**Meaning:** A crash reporting service in Firebase that collects crashes and non-fatal errors from mobile apps, groups them by root cause, symbolicates stack traces and reports crash-free user rates per release.
+**Usage:** "Crashlytics shows the new release dropped to 98 percent crash-free users; it's the null in the checkout fragment."
+**Related:** Crash Reporting SDK (Mobile), Firebase, Crash-Free Rate / ANR Rate (Vitals), symbolication
+**Plain:** A service that automatically collects reports whenever a phone app crashes, groups similar crashes, and shows developers where in the code it broke.
+**Simple:** Like a black box flight recorder that reports every crash to the airline with the exact moment things went wrong.
+
+### foldables and large screens (adaptive layout for foldables and tablets)
+**Meaning:** Designing apps to adapt to foldable phones, tablets and resizable windows by reacting to window size classes, hinge posture and fold state instead of assuming one fixed phone screen.
+**Usage:** "When the device unfolds, switch to a two-pane list-detail layout instead of stretching the phone UI."
+**Related:** Size Classes, Configuration Change, Screen orientation, Device Category / Form Factor
+**Plain:** Making an app look right on phones that fold open, on tablets and in resizable windows. The layout changes to use the extra space well.
+**Simple:** A newspaper folded shows one column; opened flat, it shows two columns side by side instead of one giant stretched column.
+
+### gesture recognizer (gesture detector, gesture detection)
+**Meaning:** A component that interprets raw touch events into higher-level gestures such as tap, double tap, long press, swipe, pan, pinch and rotate, and resolves conflicts when several gestures compete for the same touches.
+**Usage:** "The swipe-to-delete fights the scroll view, so require the pan gesture recognizer to fail first."
+**Related:** UIKit, Jetpack Compose, Pull to refresh, Target-action
+**Plain:** Code that watches finger movements on a touchscreen and decides what the person meant: a tap, a swipe, a pinch to zoom or a long press.
+**Simple:** Like a friend reading your hand signals: a wave means hello, a thumbs-up means yes, even though both are just hand movements.
+
+### image caching (mobile image cache)
+**Meaning:** Storing downloaded or decoded images in an in-memory cache and an on-disk cache so lists can show them again without re-downloading or re-decoding, usually with size limits, eviction and request deduplication handled by an image-loading library.
+**Usage:** "Scrolling back up refetches every avatar; the image loader isn't hitting its disk cache."
+**Related:** Cache Eviction, LRU Cache, Cell reuse, Memory Footprint (Mobile)
+**Plain:** Keeping copies of pictures the app already downloaded, in memory and on the phone's storage, so they appear instantly next time without using the internet again.
+**Simple:** Keeping photos you look at often on your desk instead of fetching them from the attic every time.
+
+### local notification (scheduled notification)
+**Meaning:** A notification the app schedules on the device itself, triggered by a time, calendar date or location, without any server or push service involved.
+**Usage:** "Use a local notification for the workout reminder; it doesn't need the backend at all."
+**Related:** Push Notification (APNs), Android notification, UNUserNotificationCenter, Notification Channel
+**Plain:** A reminder an app sets up on the phone itself to pop up later, at a time or place, without needing any message from the internet.
+**Simple:** Setting an alarm on your own clock instead of asking someone to phone you at seven.
+
+### navigation drawer (side drawer, hamburger menu)
+**Meaning:** A panel that slides in from the screen edge, usually opened by a hamburger icon or an edge swipe, listing the app's top-level destinations; it saves space but hides navigation, so many apps prefer bottom navigation.
+**Usage:** "Move settings and help into the navigation drawer and keep the bottom bar for the four main tabs."
+**Related:** Tab Bar Controller, Material Design (Material 3, Material You), Navigation (React Navigation), gesture recognizer
+**Plain:** A menu that slides out from the side of the screen when you tap the three-line icon, listing the main sections of the app.
+**Simple:** Like a kitchen drawer: the utensils are hidden until you pull it open, which keeps the counter tidy but easy to forget.
+
+### NFC (Near Field Communication)
+**Meaning:** A short-range radio standard working within a few centimetres, used by phones to read and write tags, exchange small data and make contactless payments through card emulation, exposed via platform APIs like Core NFC and Android's NFC stack.
+**Usage:** "Tapping the poster's NFC tag opens the app link straight to the event page."
+**Related:** Bluetooth / BLE, RF (Radio Frequency), Deep Link, Secure Enclave
+**Plain:** NFC (Near Field Communication) is a radio that works only when two things almost touch. Phones use it to pay at a till or read small tags.
+**Simple:** Tapping your phone on the card reader to pay for coffee, which only works when they nearly touch.
+
+### permission priming (pre-permission prompt, soft ask)
+**Meaning:** Showing an app's own explanation screen before triggering the one-time system permission dialog, so users understand the benefit and the app can defer the real prompt until the user is likely to accept.
+**Usage:** "Add a priming screen before the camera prompt; a denied system dialog is hard to undo."
+**Related:** Permission Prompt (System Authorization Dialog), Runtime Permission, Usage Description (Privacy - Camera Usage Description), App Tracking Transparency (ATT)
+**Plain:** Before the phone's official "Allow access?" box appears, the app first explains in its own words why it needs the access, so people can decide calmly.
+**Simple:** A waiter explaining why they need your coat before asking for it, rather than just reaching for it.
+
+### pubspec.yaml (Dart package manifest)
+**Meaning:** The manifest file of a Dart or Flutter project declaring its name, version, SDK constraints, dependencies, dev dependencies and assets such as images and fonts; pub get resolves it into pubspec.lock.
+**Usage:** "Bump the http package in pubspec.yaml, run flutter pub get, and commit the updated lock file."
+**Related:** Flutter, Dart, Pub.dev, lockfile
+**Plain:** A settings file in a Flutter or Dart app that lists the project's name, version, the add-on libraries it needs and the pictures and fonts it ships.
+**Simple:** A recipe card's ingredient list at the top that says exactly which items and amounts to buy before cooking.
+
+### pull to refresh (swipe to refresh)
+**Meaning:** A gesture where the user drags a scrollable list down past its top to trigger a reload, shown with a spinner until the new data arrives.
+**Usage:** "Pull to refresh should bypass the cache, otherwise it just redraws the same stale feed."
+**Related:** gesture recognizer, Offline-First (Mobile Architecture), SWR, TanStack Query (React Query)
+**Plain:** Dragging a list down from the top and letting go to make the app check for new content, while a little spinner shows it is working.
+**Simple:** Like shaking a mailbox to check for new letters: you tug, wait a moment while it looks, then see anything new.
+
+### screen orientation (portrait and landscape, rotation handling)
+**Meaning:** Whether the device displays content upright (portrait) or sideways (landscape); apps can lock orientation or handle rotation by relayouting and preserving state, which on Android triggers a configuration change by default.
+**Usage:** "Rotating the phone resets the form because the activity is recreated; keep the input in a ViewModel."
+**Related:** Configuration Change, Size Classes, foldables and large screens, SavedState (Saved Instance State)
+**Plain:** Whether the phone is held upright or on its side. Apps either rearrange themselves when it turns or stay fixed one way.
+**Simple:** Turning a photo frame sideways: the picture should rotate to fit, not get squashed or lose what was in it.
+
+### setState (Flutter)
+**Meaning:** A method on a State object that runs a callback updating local fields and marks the widget dirty, so Flutter rebuilds it on the next frame; suited to local UI state, not app-wide state.
+**Usage:** "You changed the counter but never called setState, so the widget didn't rebuild."
+**Related:** StatefulWidget and StatelessWidget (Flutter), State Management (Cross-Platform), Provider (Flutter), BuildContext (Flutter)
+**Plain:** In Flutter apps, the instruction that says "this piece of the screen's data changed, please redraw it". Without it, the screen keeps showing old values.
+**Simple:** Updating the score on a scoreboard and then flipping the switch so the display actually shows the new number.
+
+### soft keyboard handling (on-screen keyboard, IME insets)
+**Meaning:** Managing the on-screen keyboard (input method) on mobile: resizing or scrolling layouts so focused fields stay visible, choosing keyboard types and return actions, and dismissing it, typically via window insets or keyboard-avoiding views.
+**Usage:** "The submit button is hidden behind the soft keyboard; apply the IME insets to the bottom padding."
+**Related:** Safe Area, Configuration Change, Jetpack Compose, Accessibility (Cross-Platform)
+**Plain:** Making sure the typing keyboard that pops up on a phone screen doesn't cover the box you are typing in, and shows the right keys.
+**Simple:** When a tablecloth gets laid over half the table, you slide your plate up so you can still see your food.
+
+### state hoisting
+**Meaning:** Moving a component's state up to its caller, which passes the value and change callbacks back down, so the child becomes stateless, reusable and testable while one owner remains the single source of truth.
+**Usage:** "Hoist the selected tab into the screen so both the header and the pager read the same state."
+**Related:** Jetpack Compose, composable function (@Composable), single source of truth, StatefulWidget and StatelessWidget (Flutter)
+**Plain:** Instead of each screen part remembering its own information, a parent keeps it and hands it down, so everything shows the same values.
+**Simple:** A thermostat on the wall decides the temperature, and each radiator just follows it instead of choosing its own.
+
+### app shortcuts (quick actions, home screen quick actions)
+**Meaning:** Menu items shown when the user long-presses an app icon that jump straight to a specific feature, defined statically in the app's configuration or added dynamically at runtime on iOS and Android.
+**Usage:** "Add a 'New note' quick action so people can skip the home screen entirely."
+**Related:** Deep Link, App Intents / Siri Shortcuts, Intent, Info.plist
+**Plain:** Extra options that pop up when you press and hold an app's icon, letting you jump straight to one task, like writing a new message.
+**Simple:** A speed-dial button on a phone: one press calls a chosen person without going through the contacts list.
+
+### Cupertino widgets and Material widgets (Flutter)
+**Meaning:** Flutter's two built-in widget libraries: Material implements Google's Material Design components, and Cupertino mimics Apple's iOS look; apps choose one or adapt per platform.
+**Usage:** "Use the adaptive switch so Android gets the Material toggle and iOS gets the Cupertino one."
+**Related:** Widgets (Flutter), Material Design (Material 3, Material You), Human Interface Guidelines (HIG), Flutter
+**Plain:** Two ready-made sets of buttons and screens in Flutter: one looks like Android apps, the other looks like iPhone apps.
+**Simple:** A clothing shop selling the same shirt in two styles, so each customer gets the look they're used to.
+
+### display cutout (notch, punch-hole camera)
+**Meaning:** An area of the screen that cannot show content because of camera or sensor hardware; apps read cutout or safe-area insets to keep important content and touch targets clear of it.
+**Usage:** "The toolbar title slides under the notch in landscape; respect the display cutout insets."
+**Related:** Safe Area, screen orientation, soft keyboard handling, foldables and large screens
+**Plain:** The part of a phone screen taken up by the front camera, like a notch or a small hole. Apps must avoid putting text or buttons there.
+**Simple:** Hanging a poster around a light switch: you leave that spot clear so nothing important is hidden behind it.
+
+### Ionic (Ionic Framework)
+**Meaning:** An open-source UI toolkit for building mobile and desktop apps with web technologies (HTML, CSS, JavaScript) and Angular, React or Vue, packaged as native apps through Capacitor or Cordova inside a WebView.
+**Usage:** "The Ionic app reuses our web components; Capacitor handles the camera plugin."
+**Related:** Capacitor, Hybrid App, Cordova (PhoneGap), WebView
+**Plain:** A toolkit for building phone apps out of website code. The app is really a web page wrapped inside a phone app shell.
+**Simple:** Putting a website inside a picture frame shaped like an app, so it sits on your phone's home screen like any other app.
+
+### MBaaS (mobile backend as a service)
+**Meaning:** A hosted backend platform giving mobile apps ready-made authentication, databases, file storage, push notifications and serverless functions through SDKs, so teams avoid building and running their own servers.
+**Usage:** "For the prototype we'll use an MBaaS for auth and sync instead of standing up our own API."
+**Related:** Firebase, Backend as a Service (BaaS), Firebase Cloud Messaging (FCM), Serverless
+**Plain:** MBaaS (mobile backend as a service) is a rented online service that handles logins, saved data and alerts for a phone app, so the team doesn't run its own servers.
+**Simple:** Renting a fully equipped kitchen instead of building your own restaurant kitchen before you can sell food.
+
+### NativeScript
+**Meaning:** An open-source framework for building iOS and Android apps in JavaScript or TypeScript, optionally with Angular or Vue, that renders real native UI components and gives direct access to native platform APIs from JavaScript.
+**Usage:** "With NativeScript we can call the iOS API directly from TypeScript without writing a plugin."
+**Related:** React Native, Cross-Platform Development, Native Bridge (React Native Bridge), Capacitor
+**Plain:** A tool for writing phone apps in JavaScript that still shows the phone's own real buttons and screens, not a web page.
+**Simple:** Writing a letter in English that a translator turns into each country's own language, so locals read it natively.
+
+### Realm (mobile object database)
+**Meaning:** An embedded object database for mobile apps where data is stored as live objects that update automatically when changed, with lazy loading, transactions and change notifications, available for Swift, Kotlin, React Native and Flutter.
+**Usage:** "The list observes a Realm query, so it updates itself when sync writes new rows."
+**Related:** Core Data, SQLite, Room, Offline-First (Mobile Architecture)
+**Plain:** A database that lives inside a phone app and stores information as ready-to-use objects, updating the screen automatically when data changes.
+**Simple:** A notebook that automatically rewrites every page mentioning your address when you update it in one place.
+
+### device sensors (SensorManager, Core Motion)
+**Meaning:** Hardware such as the accelerometer, gyroscope, magnetometer, barometer and step counter, read through platform APIs like Android's SensorManager and Apple's Core Motion, often fused into orientation or activity data.
+**Usage:** "Lower the sensor sampling rate when the screen is off; the gyroscope drains the battery."
+**Related:** Core Location, Battery Impact (Mobile Perf), screen orientation, HealthKit
+**Plain:** The tiny measuring parts inside a phone that notice movement, tilting, direction and air pressure. Apps read them to count steps or tilt a game.
+**Simple:** A spirit level in your pocket: the phone feels which way it's tilted, just like the bubble shows a level.

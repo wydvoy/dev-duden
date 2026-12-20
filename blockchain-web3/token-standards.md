@@ -345,3 +345,122 @@
 **Related:** ERC (Ethereum Request for Comments), cryptocurrency, NFT, smart contract
 **Plain:** A token is a digital asset created by a program on an existing blockchain, rather than the blockchain's own built-in currency.
 **Simple:** Like arcade tokens issued by one arcade, used inside a country that has its own official money.
+
+### allowlist mint (presale mint)
+**Meaning:** An NFT or token mint phase restricted to pre-approved addresses, usually enforced with a Merkle proof or a signature from the project, often at a lower price or before the public sale.
+**Usage:** "Allowlist addresses get a Merkle proof from the site and can mint two hours before public."
+**Related:** Minting (Token Mint), Merkle Proof, NFT (non-fungible token), Allowlist (whitelist)
+**Plain:** An allowlist mint is an early sale where only pre-approved wallets can create new NFTs or tokens, often before everyone else and sometimes cheaper.
+**Simple:** Like a concert presale where only people on the fan-club list can buy tickets first.
+
+### governance proposal (on-chain proposal)
+**Meaning:** A formal request in a DAO or protocol to change parameters, spend treasury funds or upgrade contracts, voted on by token holders. On-chain proposals carry executable calls that run automatically, usually after a timelock, if the vote passes quorum.
+**Usage:** "The fee change passed the governance proposal; it executes after the two-day timelock."
+**Related:** DAO (decentralized autonomous organization), Governance Token, Governance Attack, Timelock (Governance Delay)
+**Plain:** A governance proposal is a suggested change to a crypto project that token holders vote on. If it passes, the change can happen automatically.
+**Simple:** Like a motion at a members' club meeting: members vote, and if it passes the rule changes.
+
+### IPFS (InterPlanetary File System)
+**Meaning:** A peer-to-peer protocol that stores and retrieves files by content identifier (a hash of the content) instead of location. Content stays available only while some node pins it, so projects use pinning services; widely used for NFT metadata.
+**Usage:** "Put the metadata on IPFS and pin it with two providers, or it may vanish."
+**Related:** IPFS CID (IPFS content address), content-addressed storage (CAS), NFT Metadata, Arweave and Filecoin (decentralized storage networks)
+**Plain:** IPFS (InterPlanetary File System) is a shared network for storing files where each file is found by a fingerprint of its content, not by which server holds it.
+**Simple:** Like asking a library for a book by its exact contents; any branch with a matching copy can hand it over.
+
+### Merkle airdrop (Merkle distributor)
+**Meaning:** A token distribution where the eligible addresses and amounts are hashed into a Merkle tree and only the root is stored on-chain. Each recipient claims by submitting a Merkle proof, which is far cheaper than pushing tokens to everyone.
+**Usage:** "We only store the Merkle root; the claim page serves each user their proof."
+**Related:** airdrop (token airdrop), Merkle Proof, pull over push (withdrawal pattern), Merkle Tree
+**Plain:** A Merkle airdrop gives out free tokens by publishing one short fingerprint of the full recipient list. Each person then claims their share with a small proof they are on it.
+**Simple:** Like posting a sealed winners list; each winner brings a ticket that proves their name is on it to collect the prize.
+
+### native coin (native token, gas token)
+**Meaning:** A blockchain's built-in currency, like ETH on Ethereum or SOL on Solana, handled by the protocol itself rather than a token contract. It pays transaction fees and staking, and on EVM chains is sent via msg.value rather than ERC-20 transfers.
+**Usage:** "Handle the native coin separately; it's not an ERC-20, so transferFrom won't work."
+**Related:** ERC-20 (Fungible Token), Gas, Ethereum (ETH, ether), msg.sender and msg.value
+**Plain:** A native coin is the currency built into a blockchain itself, like ether on Ethereum. It is used to pay the network's fees.
+**Simple:** Like a country's own official money, compared with store gift cards that only work through a particular shop.
+
+### NFT marketplace
+**Meaning:** A platform where users list, buy, sell and bid on NFTs, typically settling trades through smart contracts that take signed off-chain orders, transfer tokens and pay creator royalties where enforced. Examples include OpenSea, Blur and Magic Eden.
+**Usage:** "Listings are signed off-chain; the marketplace contract only moves the NFT when someone fills the order."
+**Related:** NFT (non-fungible token), ERC-2981 (NFT Royalties), ERC-721 (Non-Fungible Token), Approval Phishing
+**Plain:** An NFT marketplace is a website where people buy and sell NFTs, which are unique digital items like art or collectibles recorded on a blockchain.
+**Simple:** Like an online auction site for one-of-a-kind trading cards, where ownership changes hands automatically when you pay.
+
+### on-chain vs off-chain metadata (NFT metadata storage)
+**Meaning:** The choice of where an NFT's attributes and media live: fully in contract storage or generated by contract code (on-chain), or at a URI pointing to IPFS, Arweave or a web server (off-chain). Off-chain is cheaper but can change or disappear.
+**Usage:** "The art is on-chain SVG, so even if the website dies the NFT still renders."
+**Related:** NFT Metadata, TokenURI (ERC-721 metadata pointer), IPFS (InterPlanetary File System), Arweave and Filecoin (decentralized storage networks)
+**Plain:** This is the choice between storing an NFT's picture and details directly on the blockchain, which is permanent but costly, or elsewhere online, which is cheaper but can vanish.
+**Simple:** Like engraving a name onto a trophy versus taping a paper label on it that could peel off.
+
+### RWA tokenization (real-world asset tokenization)
+**Meaning:** Representing off-chain assets such as treasury bills, bonds, real estate or invoices as blockchain tokens, backed by a legal structure and a custodian, so they can be traded, settled or used as collateral on-chain. Ownership rights depend on that off-chain structure.
+**Usage:** "The vault holds tokenized T-bills, so stablecoin reserves earn yield on-chain."
+**Related:** Security Token (Tokenized Security), tokenization, Stablecoin, KYC (Know Your Customer)
+**Plain:** RWA (real-world asset) tokenization turns ownership of physical or traditional things, like buildings or government bonds, into digital tokens that can be traded on a blockchain.
+**Simple:** Like a cloakroom ticket for your coat: the ticket is easy to pass around, but the real coat stays with the attendant.
+
+### Arweave and Filecoin (decentralized storage networks)
+**Meaning:** Two blockchain-based storage networks. Arweave sells permanent storage for a one-time fee funded by an endowment; Filecoin runs a marketplace where providers are paid to store data for set terms and prove storage cryptographically.
+**Usage:** "Store the final artwork on Arweave so it's paid for permanently, not on a pinning plan."
+**Related:** IPFS (InterPlanetary File System), on-chain vs off-chain metadata (NFT metadata storage), DePIN (Decentralized Physical Infrastructure Networks), content-addressed storage (CAS)
+**Plain:** Arweave and Filecoin are networks where independent computers store files for payment in crypto. Arweave aims for permanent storage; Filecoin rents storage for set periods.
+**Simple:** Arweave is like paying once for a storage locker you keep forever; Filecoin is like renting a storage unit by the year.
+
+### IPFS CID (IPFS content address)
+**Meaning:** A self-describing identifier for content in IPFS, built from a cryptographic hash of the data plus codec and hash-type information. The same content always gets the same CID, so any change produces a new one and content can be verified on retrieval.
+**Usage:** "We updated the image, so the CID changed; update the tokenURI to the new one."
+**Related:** IPFS (InterPlanetary File System), content-addressed storage (CAS), Content hash, TokenURI (ERC-721 metadata pointer)
+**Plain:** A CID (content identifier) is the unique fingerprint-style address of a file on IPFS. Change even one pixel and the file gets a completely different address.
+**Simple:** Like a fingerprint for a document: anyone can check a copy matches, and any edit gives a new fingerprint.
+
+### DAO treasury
+**Meaning:** The pool of tokens and assets held by a DAO's smart contracts or multisig, spent only through governance proposals and votes. Treasury management covers diversification, runway and grant budgets.
+**Usage:** "The grant passed, so the treasury will stream the funds over six months instead of paying it all upfront."
+**Related:** DAO (decentralized autonomous organization), Governance Token, Multisig (Multi-signature), Timelock (Governance Delay)
+**Plain:** The shared money of an online group that runs itself by voting. Funds move only when members approve a proposal.
+**Simple:** Like a club's bank account where any payment needs a member vote, and the rules are enforced by code.
+
+### ERC-2771 (trusted forwarder)
+**Meaning:** An Ethereum standard for meta-transactions where a trusted forwarder contract verifies a user's signed request and calls the target contract, appending the real sender's address. The recipient reads it via _msgSender() instead of msg.sender.
+**Usage:** "Our contract inherits ERC2771Context, so _msgSender() returns the user even when the relayer's forwarder makes the call."
+**Related:** meta-transaction (gasless transaction), relayer, EIP-712 (typed structured data signing)
+**Plain:** A standard that lets someone else submit a blockchain action for you while the app still knows the action really came from you.
+**Simple:** A courier delivers your signed letter; the office trusts the courier and treats the letter as coming from you, not the courier.
+
+### fee-on-transfer token (tax token)
+**Meaning:** A fungible token that deducts a fee from every transfer, so the recipient gets less than the amount sent. Contracts that assume the sent amount arrived break; they must measure balance changes instead.
+**Usage:** "The vault credited the full deposit, but it was a fee-on-transfer token, so we were short two percent on every deposit."
+**Related:** ERC-20 (Fungible Token), rebasing token (elastic supply token), integer overflow
+**Plain:** A digital token that keeps a small cut every time it is sent. Apps that expect the full amount to arrive can get their books wrong.
+**Simple:** You send someone 100 coins, but a toll booth on the way keeps 3, so only 97 arrive.
+
+### GameFi (play-to-earn, P2E)
+**Meaning:** Blockchain games whose in-game items and currencies are tokens or NFTs players can trade for real value. Designs must balance token emission against sinks, or the economy inflates and collapses.
+**Usage:** "The GameFi token crashed because emissions from quests far outpaced anything players could spend them on."
+**Related:** NFT (non-fungible token), tokenomics, economy balance, virtual currency sinks and faucets (economy sources and sinks)
+**Plain:** Video games where items and coins you earn are tradeable crypto assets with real money value.
+**Simple:** Like an arcade where prize tickets can be sold for cash, so the prize desk must not print tickets faster than people redeem them.
+
+### lazy minting
+**Meaning:** Deferring the creation of an NFT on-chain until it is first bought or claimed. The creator signs a voucher off-chain, and the buyer's transaction mints the token and pays the gas.
+**Usage:** "We use lazy minting so artists can list a thousand pieces without paying gas for ones that never sell."
+**Related:** NFT (non-fungible token), EIP-712 (typed structured data signing), Minting (Token Mint), gas
+**Plain:** Creating a digital collectible on the blockchain only when someone actually buys it, so the creator does not pay upfront fees.
+**Simple:** A bakery shows a cake in the catalog and only bakes it when someone orders, with the buyer covering the oven cost.
+
+### quadratic voting
+**Meaning:** A voting scheme where casting n votes on one option costs n squared credits, so voters can express strong preferences but at rising cost. It limits domination by large holders compared with one-token-one-vote.
+**Usage:** "Switch the grants round to quadratic voting so a single whale can't decide every allocation."
+**Related:** Governance Token, Governance Power / Voting Power, Sybil Attack, DAO (decentralized autonomous organization)
+**Plain:** A voting method where each extra vote for the same choice costs more than the last, so caring a lot is allowed but buying an election is hard.
+**Simple:** One vote costs 1 coin, two votes cost 4, three cost 9, so piling votes on one choice quickly gets expensive.
+
+### rebasing token (elastic supply token)
+**Meaning:** A token whose balances change automatically, by adjusting total supply or a shares-to-balance ratio, to track yield or a price target. Integrating contracts that cache balances can lose or misreport funds.
+**Usage:** "Wrap the rebasing token before depositing, because our pool snapshots balances and would miss the daily rebase."
+**Related:** ERC-20 (Fungible Token), fee-on-transfer token (tax token), liquid staking, Wrapped Token (Token Representation)
+**Plain:** A digital token where the amount in your wallet goes up or down by itself, without you sending or receiving anything.
+**Simple:** Like a savings jar that refills itself with interest overnight, so yesterday's count no longer matches today's.

@@ -533,3 +533,143 @@ Terms for converting guest machine code into host-executable code, whether offli
 **Related:** binary translation, ARM / AArch64, x86 / x86-64, ahead-of-time compiler (AOT)
 **Plain:** Built-in software on newer Macs that converts apps made for older Intel-chip Macs so they run on Apple's own chips.
 **Simple:** Like a translator who translates a whole book before you start, and only handles new notes as they come in.
+
+### cycle-accurate emulation (cycle-exact emulation)
+**Meaning:** Emulation that steps every hardware component, such as CPU, video and audio chips, in lockstep at clock-cycle granularity, so timing-sensitive behaviour matches the real machine exactly. It is very accurate but far slower than instruction-level or high-level emulation.
+**Usage:** "That demo only renders correctly under cycle-accurate emulation because it rewrites video registers mid-scanline."
+**Related:** LLE (low-level emulation), emulation versus recompilation tradeoff, scanline timing, test ROM
+**Plain:** An emulator that copies a machine's timing down to each tick of its internal clock. It is very faithful to the original, but needs a much faster computer.
+**Simple:** Like a re-enacted orchestra where every musician plays each note at exactly the original moment, not just roughly together.
+
+### fastmem (fast memory mapping)
+**Meaning:** An emulator technique that maps the guest's memory directly into a reserved region of the host address space, so translated loads and stores become plain host memory accesses. Accesses to device memory are caught through page faults and handled slowly.
+**Usage:** "With fastmem on, guest loads compile to a single host instruction instead of a call into the memory handler."
+**Related:** software MMU (softMMU), page fault, dynarec (dynamic recompiler), MMIO emulation
+**Plain:** A speed trick where an emulator lays out the old machine's memory so the real computer can read and write it directly. Only special cases need extra checking.
+**Simple:** Like putting a guest's belongings on your own shelves so you grab things instantly, instead of asking a clerk to fetch each item.
+
+### lazy flag evaluation (lazy condition codes)
+**Meaning:** An emulator and translator optimisation that records the operands and operation type of the last flag-setting instruction instead of computing guest condition flags immediately. Flags are derived only when a later instruction actually reads them, which most never do.
+**Usage:** "Lazy flag evaluation cut the interpreter cost almost in half because most ADD results are never tested."
+**Related:** flags register (EFLAGS / RFLAGS, NZCV), dynarec (dynamic recompiler), dynamic binary translation
+**Plain:** An emulator saves the inputs of a calculation and only works out the extra yes/no status results if something later asks for them. Usually nothing does, so time is saved.
+**Simple:** Like keeping the receipt but only adding up the tax when someone actually asks for it.
+
+### lifting to LLVM IR (LLVM lifting)
+**Meaning:** Translating machine code into LLVM intermediate representation that models each instruction's effect on registers, flags and memory. The lifted IR can then be analysed, optimised and compiled for another architecture with standard LLVM tooling.
+**Usage:** "After lifting to LLVM IR we can run the usual optimisation passes and emit ARM64 instead of x86."
+**Related:** instruction lifting (lifting), LLVM, remill, McSema
+**Plain:** Converting a finished program's raw machine instructions into a neutral in-between language used by a popular compiler toolkit. From there it can be cleaned up and rebuilt for a different processor.
+**Simple:** Like translating a recipe from French into a universal shorthand first, so it can then be rewritten in any language.
+
+### LLE (low-level emulation)
+**Meaning:** Emulation that reproduces the actual hardware components and runs the original firmware or microcode, rather than reimplementing their behaviour at a high level. It is more accurate and game-agnostic but slower and needs firmware dumps.
+**Usage:** "The audio DSP only sounds right with LLE, so we load the real microcode instead of the HLE shortcut."
+**Related:** HLE (high-level emulation), cycle-accurate emulation, emulation, firmware
+**Plain:** Copying an old machine by recreating its actual chips and running its original built-in software. It is more faithful but slower than imitating what the software does.
+**Simple:** Like building a working replica of an old engine part by part, instead of just making something that sounds like it.
+
+### MMIO emulation (hardware register emulation)
+**Meaning:** The emulator logic that intercepts guest reads and writes to memory-mapped I/O addresses and produces the side effects the real device would, such as starting a DMA transfer or returning a status bit. Accuracy here often decides whether games boot.
+**Usage:** "The game hangs on boot because our MMIO emulation never sets the DMA-done bit it polls."
+**Related:** MMIO (memory-mapped I/O), software MMU (softMMU), LLE (low-level emulation), fastmem
+**Plain:** Old hardware is controlled by writing to special memory addresses. The emulator watches those addresses and pretends to be the hardware, reacting the way the real chip would.
+**Simple:** Like a stage actor answering a prop phone with the right line whenever another actor dials it.
+
+### software MMU (softMMU, software TLB)
+**Meaning:** An emulator component that translates every guest virtual memory access in software, using a lookup table that caches recent page translations like a hardware TLB. It supports full guest paging and device memory at the cost of extra work per access.
+**Usage:** "The softMMU fast path is a TLB compare and an add; misses fall back to a full page-table walk."
+**Related:** TLB (translation lookaside buffer), fastmem, page fault, dynamic binary translation
+**Plain:** Inside an emulator, a piece of software looks up where each memory address really lives, keeping a small cheat sheet of recent answers to go faster.
+**Simple:** Like a receptionist with a short list of recent room numbers, checking a full directory only when a name is not on the list.
+
+### Windows on ARM x64 emulation (Prism)
+**Meaning:** The translator built into Windows on ARM64 that runs x86 and x64 applications by dynamically translating their code to ARM64 and caching the results. It works alongside ARM64EC so emulated and native code can share a process.
+**Usage:** "Our installer still runs under Prism, but the main app ships native ARM64 for battery life."
+**Related:** ARM64EC, Rosetta 2, dynamic binary translation, x86 TSO emulation
+**Plain:** A feature of Windows on ARM-based laptops that lets programs made for Intel and AMD chips run anyway, by converting their instructions on the fly.
+**Simple:** Like a live interpreter at a meeting, letting a speaker of another language be understood without rewriting their speech.
+
+### x86 TSO emulation (memory ordering emulation on ARM)
+**Meaning:** Preserving x86's strong total store ordering when running x86 code on ARM, whose memory model allows more reordering. Translators insert barriers or ordered load/store instructions, or switch the CPU into a hardware TSO mode where available.
+**Usage:** "Without x86 TSO emulation the lock-free queue sees stale data on ARM, so the translator emits acquire-release loads."
+**Related:** memory model mapping (memory ordering translation), memory ordering (acquire-release), Rosetta 2, box64 / box86
+**Plain:** Intel-style chips guarantee that memory changes are seen in a strict order; ARM chips are looser. Translators add extra steps so translated programs still see things in the expected order.
+**Simple:** Like making a relaxed post office deliver letters in the exact order they were sent, because the recipient expects that.
+
+### x87 FPU emulation (80-bit float emulation)
+**Meaning:** Reproducing the legacy x86 floating-point unit, with its register stack and 80-bit extended precision, on hosts that only have 64-bit doubles. Translators trade speed against exactness, often using doubles by default and software floats where precision matters.
+**Usage:** "Physics drifts because our x87 FPU emulation rounds to 64-bit, so we enabled the slow exact mode for this title."
+**Related:** IEEE 754 (floating-point standard), dynamic binary translation (DBT), box64 / box86, Rosetta 2
+**Plain:** Old Intel-style chips did maths with fractional numbers at extra precision that newer chips lack. Emulators must imitate that extra precision, or results can come out slightly different.
+**Simple:** Like copying a recipe measured to the gram using only cups; you need extra care or the cake turns out slightly different.
+
+### bank switching (memory bank controller, MBC)
+**Meaning:** A technique used by older consoles and cartridges in which a mapper chip swaps different ROM or RAM banks into a fixed window of the CPU's small address space. Emulators, decompilations and recompilers must track the active bank to resolve addresses correctly.
+**Usage:** "That pointer is ambiguous until you know which bank the mapper had switched in at that point."
+**Related:** MMIO emulation, MMIO (memory-mapped I/O), ROM image, code overlays
+**Plain:** Old game machines could only see a small amount of memory at once, so a chip swapped different chunks of the cartridge into view as needed.
+**Simple:** Like a small display window where a shopkeeper swaps which shelf of products is showing, since only one fits at a time.
+
+### box64 / box86
+**Meaning:** Open-source userspace emulators that run x86-64 and x86 Linux programs on ARM and other hosts using dynamic recompilation. They forward calls to common libraries such as libc, SDL and OpenGL to native host versions, which greatly improves speed.
+**Usage:** "Under box64 the game itself is translated, but its SDL and GL calls go straight to the native ARM libraries."
+**Related:** FEX-Emu, dynarec (dynamic recompiler), Wine (Wine Is Not an Emulator), Rosetta 2
+**Plain:** Free tools that let programs made for Intel-style Linux computers run on ARM devices like single-board computers, by translating them and handing common tasks to built-in parts.
+**Simple:** Like a traveller who uses a phrasebook for unusual requests but simply points at familiar signs everyone already understands.
+
+### cached interpreter (predecoding interpreter)
+**Meaning:** An emulator design that decodes each guest instruction once into a compact host-friendly form, such as a handler pointer plus operands, and caches it for later executions. It is faster than a plain interpreter and simpler and more portable than a JIT.
+**Usage:** "On platforms that forbid JIT we fall back to the cached interpreter instead of the plain one."
+**Related:** instruction interpreter (interpreter core), dynarec (dynamic recompiler), interpreter loop (dispatch loop), basic block
+**Plain:** An emulator that figures out what each instruction means once, writes down the answer, and reuses it every time, instead of working it out again.
+**Simple:** Like annotating a foreign-language song sheet once, so every later rehearsal reads your notes instead of the dictionary.
+
+### FEX-Emu (FEX)
+**Meaning:** An open-source userspace emulator that runs x86 and x86-64 Linux applications on ARM64 Linux using a JIT translator. It supports forwarding selected library calls, such as graphics drivers, to native host libraries and is used to run PC games on ARM devices.
+**Usage:** "We test the ARM handheld build with FEX-Emu running the x86-64 Steam client."
+**Related:** box64 / box86, dynamic binary translation, Rosetta 2, Proton (Steam Play)
+**Plain:** A free tool that lets Linux programs and games made for Intel-style chips run on Linux computers with ARM chips, translating instructions as they run.
+**Simple:** Like subtitles generated live, so a film made in one language plays to an audience that speaks another.
+
+### McSema
+**Meaning:** An open-source tool that lifts x86, x86-64 and AArch64 binaries into LLVM bitcode using a disassembler's control-flow recovery, so the result can be analysed, instrumented or recompiled. It builds on the remill instruction semantics library and is now largely unmaintained.
+**Usage:** "We used McSema to lift the legacy binary, then recompiled the bitcode with sanitizers enabled."
+**Related:** remill, lifting to LLVM IR, binary lifting (binary translation to IR), static recompilation
+**Plain:** A free tool that turns a finished program's machine code into a neutral form a compiler toolkit understands, so it can be studied or rebuilt.
+**Simple:** Like scanning a printed book back into an editable document so you can fix typos and print a new edition.
+
+### N64Recomp
+**Meaning:** An open-source static recompiler that converts Nintendo 64 MIPS machine code into C, which is then compiled natively with a runtime that reimplements the console's services. It underpins native PC ports with features like high frame rates and widescreen.
+**Usage:** "We ran N64Recomp over the overlays too, so every function has a C equivalent in the port."
+**Related:** static recompilation, MIPS, code overlays, XenonRecomp
+**Plain:** A free tool that turns the instructions of Nintendo 64 games into regular source code, so the games can be rebuilt to run natively on PCs.
+**Simple:** Like rewriting an old player-piano roll as sheet music so any modern pianist can play it.
+
+### remill
+**Meaning:** An open-source library that lifts individual machine instructions for x86, AArch64 and other architectures into LLVM bitcode with precise semantics for registers, flags and memory. Higher-level lifters and analysis tools are built on top of it.
+**Usage:** "Our lifter uses remill for instruction semantics and only handles control-flow recovery itself."
+**Related:** McSema, lifting to LLVM IR, instruction lifting (lifting), LLVM
+**Plain:** A free code library that describes exactly what each processor instruction does, in a neutral form a compiler toolkit understands. Other tools use it as a building block.
+**Simple:** Like a precise phrase-by-phrase dictionary that bigger translation tools rely on for each word.
+
+### rev.ng
+**Meaning:** An open-source binary analysis framework that uses QEMU's instruction translator to lift binaries for many architectures into LLVM IR, then recovers functions, types and C-like code. It supports decompilation and static recompilation workflows.
+**Usage:** "rev.ng recovered the function boundaries well, but we still had to fix the struct types by hand."
+**Related:** lifting to LLVM IR, decompiler, McSema, binary lifting (binary translation to IR)
+**Plain:** A free toolkit that reads finished programs for many kinds of processors and turns them back into readable code, using parts of an existing emulator to understand instructions.
+**Simple:** Like a translator who borrows an established dictionary to turn many foreign manuals back into plain readable notes.
+
+### trap-and-emulate
+**Meaning:** A virtualisation technique that runs guest code directly on the CPU in a less privileged mode, so sensitive or privileged instructions trap to the hypervisor, which emulates their effect and resumes the guest. It requires every sensitive instruction to cause a trap.
+**Usage:** "Classic x86 broke trap-and-emulate because some sensitive instructions ran silently in user mode."
+**Related:** Hypervisor Type 1 (bare-metal), dynamic binary translation (DBT), emulation, binary translation
+**Plain:** Software inside a virtual machine runs at full speed on the real chip, but whenever it tries something restricted, control jumps to a supervisor that safely fakes the result.
+**Simple:** Like letting a learner drive freely, but the instructor grabs the wheel only when they try a risky manoeuvre.
+
+### XenonRecomp
+**Meaning:** An open-source static recompiler that translates Xbox 360 PowerPC executables into C++ source, which is compiled natively alongside a runtime reimplementing the console's system services and graphics. It is used to build native PC ports of Xbox 360 games.
+**Usage:** "XenonRecomp handles the PowerPC code, but the port still needs its own GPU layer for the Xenos shaders."
+**Related:** static recompilation (recomp), N64Recomp, big-endian to little-endian port, endianness (byte order)
+**Plain:** A free tool that turns the instructions of Xbox 360 games into regular source code, so those games can be rebuilt to run directly on PCs.
+**Simple:** Like transcribing an old cassette recording into sheet music so a modern band can perform it live.

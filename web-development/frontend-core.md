@@ -561,3 +561,227 @@ Browser fundamentals: the DOM and BOM, the render tree, the event loop, workers,
 **Related:** percent-encoding (URL encoding), path parameter (route parameter), query string, DNS
 **Plain:** A web address, like the one in a browser's address bar, that says exactly where something is on the internet.
 **Simple:** Like a full postal address: country, city, street and flat number, each narrowing it down.
+
+### browser compatibility (Can I use)
+**Meaning:** Whether a web platform feature works in the browsers a product supports. Teams check support tables like Can I use or MDN, define targets with browserslist, and use feature detection, polyfills or progressive enhancement for gaps.
+**Usage:** "Can I use shows that API at 89 percent, so ship it behind feature detection."
+**Related:** Polyfill, feature detection (capability detection), Progressive enhancement
+**Plain:** Whether a website feature works in the different web browsers people use. Developers check online tables before relying on new features.
+**Simple:** Like checking that a new plug fits the sockets in every country you travel to.
+
+### browser engine (rendering engine, Blink, Gecko, WebKit)
+**Meaning:** The core of a browser that parses HTML and CSS, runs layout and paints pages, usually paired with a JavaScript engine. Blink powers Chromium-based browsers, Gecko powers Firefox and WebKit powers Safari, and their differences drive cross-browser bugs.
+**Usage:** "It renders fine in Blink but WebKit still lacks that CSS feature, so add a fallback."
+**Related:** DOM, CSSOM, browserslist, Event loop
+**Plain:** A browser engine is the part of a web browser that turns web page code into what you see on screen. A few engines power almost all browsers, and they behave slightly differently.
+**Simple:** Different car brands often share the same few engine makers; the body differs, but what makes it move comes from one of a handful of suppliers.
+
+### controlled component (controlled input)
+**Meaning:** A form input whose current value comes from component state and is changed only through an event handler that updates that state. The state is the single source of truth, which makes validation and formatting on each keystroke straightforward.
+**Usage:** "Make the email field a controlled component so we can trim spaces as the user types."
+**Related:** uncontrolled component, props, component state, form validation
+**Plain:** A controlled input is a form box whose content is held and managed by the app's code, not by the box itself. Every keystroke goes through the app first, which decides what shows.
+**Simple:** A typist who writes only what you dictate: the page shows exactly what you said, so you can correct anything before it lands.
+
+### data attributes (data-* attributes, dataset)
+**Meaning:** Custom HTML attributes whose names start with data-, used to attach extra values to elements without non-standard markup. Scripts read them through the element's dataset property and CSS can select or display them.
+**Usage:** "Put the product ID in a data attribute on the button so the click handler can read it."
+**Related:** Element, CSS selector, querySelector, DOM
+**Plain:** Data attributes let developers tuck small extra notes onto parts of a web page. The page doesn't show them, but the page's scripts can read them later.
+**Simple:** A sticky label on the back of a framed photo saying when it was taken; visitors don't see it, but you can check it anytime.
+
+### template directive (v-if, ngFor)
+**Meaning:** A special attribute in a framework template that attaches behavior to an element, such as conditional rendering, looping or binding. Vue directives start with v- and Angular uses structural and attribute directives like *ngFor or ngClass.
+**Usage:** "Swap the v-if for v-show, the panel toggles constantly and remounting is slow."
+**Related:** Vue (Vue.js), Angular, Virtual DOM, Component
+**Plain:** A directive is a special instruction added to a piece of a web page template. It tells the framework to show, hide, repeat or change that piece automatically.
+**Simple:** A note on a recipe step saying 'repeat for each guest' or 'skip if vegetarian', changing what you do without rewriting the step.
+
+### File API (FileReader, Blob, File)
+**Meaning:** Browser APIs for working with binary data and files the user has selected. Blob represents immutable raw data, File extends it with a name and type, and FileReader or the newer blob.text() and blob.arrayBuffer() methods read the contents in the page.
+**Usage:** "Read the CSV with the File API and preview it before we upload anything."
+**Related:** object URL, drag and drop, IndexedDB, Web worker
+**Plain:** The File API lets a web page read files you pick from your computer, like a photo or spreadsheet, without sending them anywhere first.
+**Simple:** Handing a document to a clerk at the counter so they can glance through it before deciding whether to file it.
+
+### infinite scroll (endless scrolling)
+**Meaning:** A UI pattern that loads and appends the next page of items automatically as the user nears the end of a list, typically triggered by an IntersectionObserver on a sentinel element. It trades easy browsing for harder footers, deep links and accessibility.
+**Usage:** "Infinite scroll needs list virtualization or the feed gets sluggish after a few hundred posts."
+**Related:** Pagination, IntersectionObserver, virtual scrolling, lazy loading
+**Plain:** Infinite scroll means a list keeps adding more items as you scroll down, instead of making you click to the next page.
+**Simple:** A conveyor belt sushi bar that keeps sending plates as long as you stay seated, with no menu pages to flip.
+
+### lifting state up
+**Meaning:** Moving state that several components need into their closest common parent and passing it down as props with callbacks to change it. It keeps sibling components in sync from one source of truth.
+**Usage:** "Both filters need the same date range, so lift the state up into the page component."
+**Related:** props, component state, prop drilling, Hooks (React / RN)
+**Plain:** When two parts of a screen need to share the same information, you store it in the part that contains both, and pass it down to each.
+**Simple:** Two kids fighting over a shared toy: a parent holds it and decides who plays with it, so there is one toy and no confusion.
+
+### offline support (offline-first, offline mode)
+**Meaning:** Designing a web app to keep working without a network by caching assets and data locally, usually with a service worker and IndexedDB, and syncing changes when connectivity returns. Offline-first treats the local copy as primary.
+**Usage:** "Drafts need offline support, so queue edits in IndexedDB and sync when we're back online."
+**Related:** Service worker, IndexedDB, PWA (progressive web app), Cache Storage
+**Plain:** Offline support means a website or app keeps working when the internet drops. It saves what it needs on your device and catches up once you're connected again.
+**Simple:** Writing letters on a plane without Wi-Fi and having them send automatically when you land.
+
+### pointer events (PointerEvent)
+**Meaning:** A unified browser event model that covers mouse, touch and pen input through one set of events like pointerdown, pointermove and pointerup. Each event carries a pointer ID, type, pressure and contact size, so one handler supports all input devices.
+**Usage:** "Switch the drawing canvas to pointer events and we get stylus pressure for free."
+**Related:** touch events, drag and drop, Touch target, Event delegation
+**Plain:** Pointer events let a web page react to a mouse, a finger or a stylus in the same way. Developers write one piece of code instead of one per device.
+**Simple:** One doorbell that works whether you press it with a finger, an elbow or an umbrella tip.
+
+### prop drilling
+**Meaning:** Passing data through several layers of components that don't use it, only so a deeply nested child can receive it. It makes components verbose and coupled, and is usually solved with context, composition or a state store.
+**Usage:** "We're prop drilling the user object through five levels, let's put it in context."
+**Related:** props, lifting state up, Redux (Mobile), Component
+**Plain:** Prop drilling is handing a piece of information down through many layers of screen parts that don't need it, just so the bottom one gets it.
+**Simple:** Passing a note along a row of ten people in a cinema when only the person at the end wants it.
+
+### Push API (web push)
+**Meaning:** A browser API that lets a service worker receive messages from a server through the browser vendor's push service, even when the site isn't open. Combined with the Notifications API it delivers web push notifications, and it requires user permission and a subscription.
+**Usage:** "Send the reminder through the Push API so it arrives even if the tab is closed."
+**Related:** Service worker, Notifications API, push notifications (remote notifications), PWA (progressive web app)
+**Plain:** The Push API lets a website send you messages even when you don't have it open, as long as you agreed to receive them.
+**Simple:** Signing up for a shop's text alerts: they can reach you about a restock without you visiting the shop.
+
+### querySelector (querySelectorAll)
+**Meaning:** DOM methods that return the first element, or a static NodeList of all elements, matching a CSS selector within a document or element. They replaced most uses of older lookups like getElementById and getElementsByClassName.
+**Usage:** "Scope the querySelector to the modal, otherwise it grabs the first button on the page."
+**Related:** CSS selector, NodeList, Element, DOM
+**Plain:** querySelector is a command scripts use to find parts of a web page by describing them, for example 'the first red button inside the menu'.
+**Simple:** Asking a librarian for 'the first blue book on the top shelf of the history section' instead of giving its exact catalog number.
+
+### reactivity (reactive state)
+**Meaning:** A model where the framework tracks which data each piece of UI or computed value depends on and automatically updates them when that data changes. It is implemented with proxies, signals or observables, as in Vue, Svelte and Solid.
+**Usage:** "Mutating the array in place broke reactivity, the view never updated."
+**Related:** observable, Virtual DOM, component state, Vue (Vue.js)
+**Plain:** Reactivity means the screen updates itself when the information behind it changes, without anyone telling it to redraw.
+**Simple:** A spreadsheet total that changes the moment you edit any of the numbers it adds up.
+
+### reducer (state reducer)
+**Meaning:** A pure function that takes the current state and an action and returns the next state without mutating the input. Reducers centralize update logic and power useReducer and Redux-style stores, which makes state changes predictable and testable.
+**Usage:** "Move the cart logic into a reducer, those six setState calls keep drifting out of sync."
+**Related:** Redux (Mobile), Hooks (React / RN), component state, State machine (FSM)
+**Plain:** A reducer is a small rule that says how information should change: given what it looks like now and what just happened, it returns the new version.
+**Simple:** A bank statement rule: old balance plus this deposit gives the new balance, and the old record is never scribbled over.
+
+### React Suspense (Suspense boundary)
+**Meaning:** A React component that shows fallback content while something inside it is still loading, such as lazily loaded code or data from a supporting framework. It lets loading states be declared at boundaries and enables streaming server rendering.
+**Usage:** "Wrap the chart in Suspense so the rest of the dashboard renders while it loads."
+**Related:** React, lazy loading, Code splitting, Hydration
+**Plain:** Suspense lets a web page show a placeholder, like a spinner, for a part that's still loading, while the rest of the page appears normally.
+**Simple:** A restaurant bringing bread while your main course cooks, so you're not left staring at an empty table.
+
+### URL fragment (hash, fragment identifier)
+**Meaning:** The part of a URL after the # sign, which identifies a location or state inside the page. Browsers never send it to the server; they use it to scroll to an element ID, and single-page apps once used it for routing.
+**Usage:** "The fragment never reaches the server, so the backend can't see #section-3."
+**Related:** URL (Uniform Resource Locator), client-side routing, percent-encoding (URL encoding)
+**Plain:** A URL fragment is the bit after the # in a web address. It points to a spot within the page and stays in your browser rather than being sent to the website.
+**Simple:** A page number scribbled on a sticky note in a book: it tells you where to open, but the library never needs to know.
+
+### web app manifest (manifest.json, manifest.webmanifest)
+**Meaning:** A JSON file linked from a page that describes a web app's name, icons, start URL, theme colors and display mode. Browsers use it to make the site installable and to present it like a native app as a PWA.
+**Usage:** "The install prompt isn't showing because the manifest is missing a 512-pixel icon."
+**Related:** PWA (progressive web app), Service worker, offline support
+**Plain:** A web app manifest is a small settings file that tells your phone or computer how to install a website like an app: its name, icon and colors.
+**Simple:** The label and photo on a packet of seeds, telling the store how to display it and the gardener what to expect.
+
+### BroadcastChannel API
+**Meaning:** A browser API that lets same-origin tabs, windows, iframes and workers send messages to each other by joining a named channel. It is commonly used to sync logout, theme or cache state across open tabs.
+**Usage:** "Post a logout on the BroadcastChannel so every open tab clears the session."
+**Related:** Web worker (dedicated worker), Service worker, localStorage
+**Plain:** BroadcastChannel lets several open tabs of the same website talk to each other, so a change in one can update the others.
+**Simple:** An office intercom: announce once and everyone in the same building hears it, but people in other buildings don't.
+
+### Clipboard API (navigator.clipboard)
+**Meaning:** The asynchronous browser API for reading and writing the system clipboard, with methods like writeText and read. It requires a secure context and typically user activation or permission, and replaced the older document.execCommand('copy').
+**Usage:** "Use navigator.clipboard.writeText for the copy button and drop the execCommand hack."
+**Related:** clipboard, clipboard privacy (sensitive content), Permissions-Policy (Feature-Policy)
+**Plain:** The Clipboard API lets a website copy text or images to your clipboard, or paste from it, usually only after you click something or give permission.
+**Simple:** A 'copy link' button that puts the address on your clipboard so you can paste it into a message.
+
+### HTML Drag and Drop API (HTML5 DnD)
+**Meaning:** The native browser API for dragging elements and files using draggable attributes and events like dragstart, dragover and drop, with data passed through a DataTransfer object. It handles dropping files from the desktop but is awkward on touch devices.
+**Usage:** "File drops work through the native DnD API, but we use pointer events for reordering cards on mobile."
+**Related:** drag and drop (drag-drop), File API, pointer events
+**Plain:** This is the browser's built-in way to let you drag things on a web page and drop them somewhere else, including dragging files in from your computer.
+**Simple:** Dragging a photo from your desktop onto an email to attach it.
+
+### Geolocation API
+**Meaning:** A browser API that returns the device's location through navigator.geolocation, using GPS, Wi-Fi or IP data depending on the device. It requires a secure context and explicit user permission, and accuracy varies widely.
+**Usage:** "Fall back to postcode search if the user denies the Geolocation API prompt."
+**Related:** Permissions, privacy, Mobile web
+**Plain:** The Geolocation API lets a website ask where you are. Your browser asks for your permission first, then shares your approximate location.
+**Simple:** A taxi app asking 'Use my current location?' before it fills in your pickup address.
+
+### higher-order component (HOC)
+**Meaning:** A function that takes a component and returns a new component wrapping it with extra props or behavior, such as data loading or authorization. It was a common React reuse pattern and has largely been replaced by hooks.
+**Usage:** "That withAuth HOC can become a useAuth hook and drop a layer of wrappers."
+**Related:** render props, Hooks (React / RN), Component, React
+**Plain:** A higher-order component is a helper that takes a piece of a screen and returns an upgraded version with extra abilities added around it.
+**Simple:** Putting a phone into a case that adds a battery: same phone, now with an extra feature wrapped around it.
+
+### Notifications API (web notifications)
+**Meaning:** A browser API for showing system-level notifications from a web page or service worker, with a title, body, icon and actions. The user must grant permission, and paired with the Push API it can notify even when the site is closed.
+**Usage:** "Only ask for notification permission after the user enables reminders, not on page load."
+**Related:** Push API, Service worker, Permissions
+**Plain:** The Notifications API lets a website pop up messages in your device's notification area, after you agree to allow them.
+**Simple:** Your calendar website showing 'Meeting in 5 minutes' in the corner of your screen while you're in another app.
+
+### object URL (blob URL, createObjectURL)
+**Meaning:** A temporary blob: URL created with URL.createObjectURL that points at an in-memory Blob or File, so it can be used as an image source or download link. It stays valid until revoked with revokeObjectURL or the page unloads.
+**Usage:** "Revoke the object URL after the preview loads or we leak every image the user picked."
+**Related:** File API, URL (Uniform Resource Locator), memory leak
+**Plain:** An object URL is a temporary web address that points to a file held in the browser's memory, so a page can show or download it without uploading it.
+**Simple:** A coat check ticket: it points to your coat for the evening and is useless once you hand it back.
+
+### render props
+**Meaning:** A React pattern where a component receives a function prop and calls it to decide what to render, passing in its internal state. It shares behavior like mouse tracking or data fetching between components; hooks replaced most uses.
+**Usage:** "The table takes a render prop for each row so callers control the cell layout."
+**Related:** higher-order component, Hooks (React / RN), props, React
+**Plain:** Render props is a way for one screen part to share its information with another by asking, 'tell me how you'd like this shown, and I'll fill in the details.'
+**Simple:** A photo booth that takes the pictures but lets you choose the frame design for the prints.
+
+### touch events (touchstart, touchmove, touchend)
+**Meaning:** The older browser event family for touchscreens, reporting lists of touch points through touchstart, touchmove, touchend and touchcancel. Pointer events now cover touch, mouse and pen together, but touch events still matter for multi-touch gestures and legacy code.
+**Usage:** "Mark the touchmove listener passive so scrolling doesn't stutter."
+**Related:** pointer events, Touch target, Main thread
+**Plain:** Touch events are the signals a web page receives when fingers touch, move on or leave a touchscreen.
+**Simple:** A piano that notes exactly when each finger presses, slides and lifts off the keys.
+
+### uncontrolled component (uncontrolled input)
+**Meaning:** A form input that keeps its own value in the DOM, with the code reading it only when needed through a ref or form submission. It needs less code and fewer re-renders than a controlled component but offers less control during typing.
+**Usage:** "The file input has to be an uncontrolled component, React can't set its value."
+**Related:** controlled component, DOM, form validation
+**Plain:** An uncontrolled input is a form box that keeps track of its own content. The app only looks at what's typed when it needs it, like when you press submit.
+**Simple:** Filling out a paper form yourself and handing it in at the end, rather than having a clerk check each line as you write.
+
+### user-agent sniffing (UA sniffing, browser sniffing)
+**Meaning:** Detecting a browser, device or OS by parsing the User-Agent header string and branching behavior on it. It is fragile because UA strings are spoofed, frozen and inconsistent; feature detection or User-Agent Client Hints are preferred.
+**Usage:** "Don't UA-sniff for Safari, just feature-detect the API and fall back."
+**Related:** Header: User-Agent, progressive enhancement, browserslist
+**Plain:** User-agent sniffing means a website guesses your browser or device from the name tag your browser sends. It's unreliable because that tag is often vague or faked.
+**Simple:** A shop guessing your age from your clothes instead of asking for ID; usually close, often wrong.
+
+### View Transitions API
+**Meaning:** A browser API that animates between two DOM states, or between pages in a multi-page app, by snapshotting the old and new views and cross-fading or morphing them with CSS. It enables app-like transitions with little script.
+**Usage:** "Use the View Transitions API so the thumbnail morphs into the hero image on navigation."
+**Related:** CSS animation (@keyframes rule), CSS transition, Web Animations API
+**Plain:** The View Transitions API lets a website animate smoothly from one screen to the next, like a picture growing into a full page, instead of jumping abruptly.
+**Simple:** A slideshow that fades and slides between photos instead of snapping straight from one to the next.
+
+### Web Animations API (WAAPI)
+**Meaning:** A browser API that creates and controls keyframe animations from JavaScript with element.animate(), using the same engine as CSS animations. It allows pausing, reversing, seeking and awaiting animations, which CSS alone can't easily do.
+**Usage:** "Use WAAPI for the drawer so we can reverse it mid-animation when the user taps again."
+**Related:** CSS animation (@keyframes rule), CSS transition, requestAnimationFrame
+**Plain:** The Web Animations API lets a page's code create and control animations directly, including pausing, rewinding or speeding them up.
+**Simple:** A video remote for page movements: play, pause, rewind or skip ahead instead of letting it just run once.
+
+### Web Audio API (AudioContext)
+**Meaning:** A browser API for generating, processing and analyzing audio through a graph of nodes such as sources, gains, filters and analysers inside an AudioContext. It is used for games, music apps and visualizers, and must be resumed after a user gesture.
+**Usage:** "The Web Audio context stays suspended until the first click, so start playback from the button handler."
+**Related:** DSP (Digital Signal Processing), audio bank (sound bank), WebRTC (Web Real-Time Communication)
+**Plain:** The Web Audio API lets a web page make, mix and change sound, such as adding echo or drawing a sound wave, right in the browser.
+**Simple:** A mixing desk inside the browser: plug in sounds, turn knobs for volume and effects, and send the result to the speakers.

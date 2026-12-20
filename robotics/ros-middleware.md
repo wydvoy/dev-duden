@@ -634,3 +634,115 @@
 **Related:** ROS 2, revolute joint / prismatic joint, MoveIt, Coordinate Frame
 **Plain:** A text file that describes a robot's body: its parts, how they connect and move, and what they look like.
 **Simple:** Like an assembly manual listing every part of a toy robot and how each piece joins the next.
+
+### ROS interface definition (.msg, .srv, .action files)
+**Meaning:** Text files that define ROS data types: .msg for topic messages, .srv for request-response services, and .action for goal, result and feedback actions. Build tools generate language bindings for C++ and Python from them.
+**Usage:** "Add the new field to the .msg file and rebuild so both nodes get the updated type."
+**Related:** Message, Service, Action, Robot Operating System (ROS)
+**Plain:** Small files that describe the exact shape of the data robot programs send to each other, so all parts agree on the format.
+**Simple:** Like a printed order form everyone uses, so the kitchen always knows where to find the table number.
+
+### REP 105 frames (map, odom, base_link)
+**Meaning:** The ROS convention for mobile robot coordinate frames: map is a fixed world frame that may jump on relocalization, odom is a smooth but drifting frame from odometry, and base_link is attached to the robot body, chained map to odom to base_link.
+**Usage:** "Localization should publish map to odom, not map to base_link, per REP 105."
+**Related:** Coordinate Frame, TF Tree, Odometry, Base Link
+**Plain:** Standard names for the three reference points a mobile robot uses: the world map, where it thinks it has traveled, and its own body.
+**Simple:** Like knowing your street address, your step count since leaving home, and where your own feet are.
+
+### MAVLink
+**Meaning:** A lightweight binary messaging protocol for communication between drones, flight controllers, companion computers and ground control stations, carrying telemetry, commands and mission data over serial links, radio or UDP.
+**Usage:** "The companion computer sends position setpoints to PX4 over MAVLink."
+**Related:** flight controller, drone, UART, Telemetry
+**Plain:** A compact language drones and their ground stations use to swap status updates and commands over a radio or cable.
+**Simple:** Like a short code language between a pilot and air traffic control: brief messages, both sides know the meaning.
+
+### MuJoCo (MJCF)
+**Meaning:** MuJoCo, short for Multi-Joint dynamics with Contact, is an open-source physics engine for fast, accurate simulation of articulated bodies with contact, widely used in robot learning. MJCF is its XML model format describing bodies, joints, actuators and sensors.
+**Usage:** "Train the policy in MuJoCo, then check the MJCF masses match the real robot."
+**Related:** Simulation, Simulation-to-Real Transfer (Sim2Real), Drake, URDF
+**Plain:** A free physics simulator popular for training robot behavior with machine learning, plus the file format that describes the simulated robots.
+**Simple:** A virtual playground where a robot can practice walking millions of times without breaking anything.
+
+### real-time Linux (PREEMPT_RT)
+**Meaning:** Linux built with PREEMPT_RT, real-time preemption support now merged into the mainline kernel, which makes most of the kernel preemptible and uses threaded interrupts so high-priority tasks get bounded latency, as needed by robot control loops.
+**Usage:** "Run the 1 kHz control loop on a PREEMPT_RT kernel with SCHED_FIFO priority."
+**Related:** Real-Time, Preemption, Latency, ros2_control
+**Plain:** A version of the Linux operating system tuned so urgent tasks always run on time, which robot motor control needs.
+**Simple:** Like a kitchen where the order for a waiting customer always jumps the queue, never delayed by prep work.
+
+### robot_state_publisher (joint_state_publisher)
+**Meaning:** ROS nodes that turn a robot's URDF and its current joint angles into the TF tree. joint_state_publisher provides joint states, often from a GUI or default values, and robot_state_publisher computes and broadcasts each link's transform.
+**Usage:** "The arm shows up broken in rviz because robot_state_publisher isn't getting joint states."
+**Related:** URDF, tf2, JointState, TF Tree
+**Plain:** Standard robot programs that take the robot's description and its current joint angles and work out where every part of its body is.
+**Simple:** Like reading a puppet's string positions to work out exactly where each limb is right now.
+
+### ros2 run and ros2 launch
+**Meaning:** ROS 2 command-line tools: ros2 run starts a single executable from a package, while ros2 launch runs a launch file that starts and configures many nodes together, with parameters, remappings and namespaces.
+**Usage:** "Use ros2 run while debugging the node, then add it to the launch file for the full system."
+**Related:** Launch File, Node, Package, Parameter
+**Plain:** Commands that start robot programs: one starts a single program, the other starts a whole set of them together with their settings.
+**Simple:** Like turning on one appliance by hand versus flipping a switch that powers the whole kitchen.
+
+### tf2 transform listener and broadcaster
+**Meaning:** The tf2 APIs for coordinate transforms: a broadcaster publishes how one frame relates to another over time, and a listener buffers those messages so code can look up the transform between any two frames at a given timestamp.
+**Usage:** "The lookup throws an extrapolation error because the listener hasn't buffered that timestamp yet."
+**Related:** tf2, TF Tree, Coordinate Frame, Transform
+**Plain:** Tools that let robot programs announce where things are relative to each other, and ask how to convert positions between viewpoints.
+**Simple:** Like a shared notice board where each part says where it is, and anyone can work out distances between them.
+
+### Xacro (XML macros)
+**Meaning:** An XML macro language used in ROS to generate URDF files, adding properties, math expressions, includes and parameterized macros so repeated links and joints are written once and reused.
+**Usage:** "Make the finger a Xacro macro and instantiate it three times instead of copying the URDF."
+**Related:** URDF, Robot Operating System (ROS), Launch File, robot_state_publisher
+**Plain:** A shorthand for writing robot description files, letting you define a part once and reuse it, instead of repeating long text.
+**Simple:** Like a cookie cutter: design the shape once and stamp out as many identical cookies as needed.
+
+### Isaac Sim (Isaac Lab)
+**Meaning:** NVIDIA's GPU-accelerated robotics simulation platform built on Omniverse, offering physically based rendering, sensor simulation and ROS integration. Isaac Lab is its framework for large-scale parallel robot learning, such as reinforcement learning with thousands of simulated environments.
+**Usage:** "We train the locomotion policy in Isaac Lab with four thousand robots in parallel."
+**Related:** Simulation, Simulation-to-Real Transfer (Sim2Real), Domain Randomization, MuJoCo
+**Plain:** A realistic robot simulator that runs on graphics cards, letting thousands of virtual robots practice at once.
+**Simple:** Like a giant video game world where thousands of practice robots learn to walk overnight.
+
+### map server (map_server, map saver)
+**Meaning:** The ROS node that loads a saved occupancy grid map from an image and YAML file and publishes it on the map topic for localization and planning, paired with a map saver that writes the current SLAM map to disk.
+**Usage:** "Save the map after the SLAM run, then load it with map_server for localization."
+**Related:** Occupancy Grid, Nav2, AMCL, SLAM
+**Plain:** The robot program that loads a saved floor map from a file and shares it with the rest of the robot's software.
+**Simple:** Like pulling out a printed floor plan so everyone in the building can use the same map.
+
+### micro-ROS
+**Meaning:** A ROS 2 implementation for microcontrollers that runs on a real-time OS and talks to the main ROS 2 system through an agent over serial, UDP or similar links, using a lightweight DDS-XRCE middleware.
+**Usage:** "The motor board runs micro-ROS, so its encoder ticks show up as a normal ROS 2 topic."
+**Related:** ROS 2, DDS, Real-Time, UART
+**Plain:** A slimmed-down version of the robot software framework that runs on tiny chips, so small boards can join the robot's network.
+**Simple:** Like giving a pocket radio to a small helper so they can join the main team's conversation.
+
+### robot simulators (PyBullet, Webots, CoppeliaSim)
+**Meaning:** Widely used general-purpose robot simulators besides Gazebo: PyBullet offers Python bindings to the Bullet physics engine for learning research, Webots is an open-source desktop simulator, and CoppeliaSim provides a scriptable scene-based simulator for education and prototyping.
+**Usage:** "PyBullet is enough for a quick RL test; switch to a full simulator for sensor realism."
+**Related:** Gazebo, MuJoCo, Isaac Sim, Simulation
+**Plain:** Popular programs for testing robots in a virtual world on a computer before using real hardware.
+**Simple:** Like a flight simulator for robots: crash as often as you like, no repair bill.
+
+### ROS bridge (rosbridge, ros1_bridge)
+**Meaning:** Tools that connect ROS to other systems: rosbridge exposes topics and services as JSON over WebSocket for web and non-ROS clients, while ros1_bridge relays messages between ROS 1 and ROS 2 nodes during migration.
+**Usage:** "The dashboard subscribes to the battery topic through rosbridge over WebSocket."
+**Related:** ROS 2, ROS 1, WebSocket, Topic
+**Plain:** Connectors that let robot software talk to web pages, other apps, or the older version of the robot framework.
+**Simple:** Like an interpreter standing between two people who speak different languages.
+
+### SDFormat (Simulation Description Format)
+**Meaning:** An XML format for describing robots and entire simulated worlds, including models, links, joints, sensors, lights and physics settings, used by Gazebo. Unlike URDF it supports closed kinematic loops and multiple models.
+**Usage:** "URDF can't describe the warehouse, so the world file is SDFormat."
+**Related:** Gazebo, URDF, Simulation, MuJoCo
+**Plain:** A file format that describes robots and their whole surroundings for a simulator, including lights, objects and physics settings.
+**Simple:** Like a stage script listing every actor, prop and light for a play, not just the lead.
+
+### Zenoh (rmw_zenoh)
+**Meaning:** An open-source pub/sub, query and storage protocol designed for low overhead across constrained networks. rmw_zenoh is a ROS 2 middleware layer that uses Zenoh instead of DDS, typically with a router for discovery.
+**Usage:** "Over the flaky Wi-Fi, switching to rmw_zenoh stopped the discovery storms."
+**Related:** RMW, DDS, Discovery, Middleware
+**Plain:** A lightweight communication system that robot programs can use instead of the default one, especially over slow or unreliable networks.
+**Simple:** Like switching from shouting across a room to passing notes through one reliable messenger.

@@ -643,3 +643,108 @@
 **Related:** live streaming, VOD encoding (file-based encoding), live vs VOD packaging, OTT (over-the-top streaming)
 **Plain:** VOD (video on demand) means videos stored ready for you to watch any time you like, rather than at a scheduled broadcast time.
 **Simple:** Picking a film from a streaming library tonight instead of waiting for it on TV.
+
+### audio track selection (multi-language audio, alternate audio)
+**Meaning:** Offering several audio renditions of the same content, such as dubbed languages, audio description or commentary, and letting the player or user choose. HLS uses EXT-X-MEDIA groups and DASH uses separate audio adaptation sets.
+**Usage:** "Add the Spanish dub as an alternate audio rendition and default the track from the device language."
+**Related:** HLS (HTTP Live Streaming), DASH (Dynamic Adaptive Streaming over HTTP), forced subtitles (forced narratives), audio description
+**Plain:** A video offers several soundtracks, such as different languages or a narrated version for blind viewers, and you pick which one to hear.
+**Simple:** On a DVD menu you pick English, French or a director's commentary; the picture stays the same, only the sound changes.
+
+### codecs string (RFC 6381 codec identifiers)
+**Meaning:** A precise text identifier for a codec, profile and level, such as avc1.64001f or mp4a.40.2, defined by RFC 6381. It appears in HLS and DASH manifests and MIME types so players can check support before downloading.
+**Usage:** "Fix the CODECS attribute in the master playlist; it says avc1.42e01e but the stream is High profile."
+**Related:** codec (coder-decoder), HLS (HTTP Live Streaming), Media Capabilities API (decoding support detection), MIME type
+**Plain:** A short code that names exactly which kind of compression a video uses, so a player can tell in advance whether it can play it.
+**Simple:** Like a battery label such as AA, 1.5 V; you check it before buying to know it fits your remote.
+
+### EXT-X-PROGRAM-DATE-TIME and EXT-X-DATERANGE (HLS timed metadata tags)
+**Meaning:** HLS playlist tags: PROGRAM-DATE-TIME maps a segment to absolute wall-clock time, and DATERANGE marks timed events such as ad breaks, SCTE-35 signals or chapters with start time, duration and attributes.
+**Usage:** "Use EXT-X-PROGRAM-DATE-TIME to sync the live score overlay and DATERANGE to mark the ad break."
+**Related:** HLS (HTTP Live Streaming), timed metadata (ID3 in HLS, emsg in DASH), SCTE-35 (ad cue markers, splice information), server-side ad insertion (SSAI) delivery
+**Plain:** Labels inside a streaming playlist that say what real-world time each piece of video was recorded, and mark special moments such as ad breaks.
+**Simple:** Like a recorded match where captions say what time it was live, plus sticky notes marking where the halftime ads go.
+
+### ingest server (ingest point)
+**Meaning:** The server that receives a broadcaster's contribution stream, typically over RTMP, SRT or WebRTC, authenticates it with a stream key, and hands it to transcoding and packaging. Platforms run ingest points in many regions close to broadcasters.
+**Usage:** "Point OBS at the nearest ingest server; the far one drops packets and causes encoder buffering."
+**Related:** ingest protocol (RTMP/SRT/WebRTC), stream key (ingest key), media server (streaming media server), transcoding
+**Plain:** The receiving computer that a live streamer sends their video to first, before it is processed and sent out to viewers.
+**Simple:** Like the post office counter where you hand in a parcel; from there it gets sorted and delivered to everyone.
+
+### media server (streaming media server)
+**Meaning:** Server software that ingests, transcodes, packages, records or relays live and on-demand audio and video over protocols such as RTMP, SRT, RTSP, WebRTC, HLS and DASH. It sits between sources and players or a CDN.
+**Usage:** "Run a media server next to the cameras to pull RTSP and repackage it as HLS for the browser."
+**Related:** ingest server (ingest point), RTSP (Real Time Streaming Protocol), HLS (HTTP Live Streaming), SFU (Selective Forwarding Unit)
+**Plain:** Software that receives video and sound, converts them into formats players understand, and sends them out to many viewers.
+**Simple:** Like a radio station's control room that takes in feeds from studios and phone lines and sends one clean broadcast out.
+
+### multistreaming (restreaming, simulcasting to platforms)
+**Meaning:** Sending one live broadcast to several streaming platforms at once, either by encoding multiple outputs locally or by pushing one stream to a relay service that fans it out to each platform's ingest server.
+**Usage:** "Use a restreaming relay so the creator uploads once and we fan out to all three platforms."
+**Related:** ingest server (ingest point), stream key (ingest key), RTMP (real-time messaging protocol)
+**Plain:** Broadcasting one live video to several streaming websites at the same time, so viewers on each site can watch.
+**Simple:** Like one speaker at a conference whose talk is relayed to three overflow rooms at once.
+
+### RTSP (Real Time Streaming Protocol)
+**Meaning:** A control protocol for starting, pausing and stopping media sessions, with the media itself usually carried over RTP. It is the standard way IP cameras, NVRs and many media servers expose live video.
+**Usage:** "The camera only speaks RTSP, so the media server pulls it and repackages it for browsers."
+**Related:** RTP (Real-time Transport Protocol), media server (streaming media server), IP camera
+**Plain:** A way for devices like security cameras to let other programs start, pause and stop watching their live video.
+**Simple:** Like a TV remote for a security camera: it tells the camera to play or stop, while the picture travels separately.
+
+### stream key (ingest key)
+**Meaning:** A secret token that identifies and authorizes a broadcaster's channel when pushing a live stream to an ingest server, usually appended to the RTMP URL. Anyone holding it can broadcast as that channel, so it must be kept private and be rotatable.
+**Usage:** "Rotate the stream key; it was visible in the screenshot of the encoder settings."
+**Related:** ingest server (ingest point), RTMP (real-time messaging protocol), secret rotation
+**Plain:** A secret code a streamer pastes into their broadcasting software so the platform knows which channel the video belongs to.
+**Simple:** Like the key to a radio studio: whoever has it can go on air under that station's name.
+
+### timed metadata (ID3 in HLS, emsg in DASH)
+**Meaning:** Data synchronized to the media timeline and carried in-band with the stream, such as ID3 tags in HLS segments or emsg boxes in DASH, used for ad markers, live scores, polls or quiz prompts. Players surface it as cue events at the right moment.
+**Usage:** "Inject the quiz question as timed metadata so every viewer sees it exactly when the host asks."
+**Related:** EXT-X-PROGRAM-DATE-TIME and EXT-X-DATERANGE (HLS timed metadata tags), SCTE-35 (ad cue markers, splice information), HLS (HTTP Live Streaming)
+**Plain:** Extra information packed inside a video stream at exact moments, so the app can show something, like a poll or an ad, in sync with the picture.
+**Simple:** During a live quiz show, the answer buttons pop up on your phone exactly when the host asks the question.
+
+### broadcast standards (ATSC 3.0, DVB)
+**Meaning:** Digital television transmission standards for terrestrial, cable and satellite delivery: ATSC is used mainly in North America and South Korea, DVB in Europe and much of the world. ATSC 3.0 is IP-based and supports HEVC, HDR and hybrid broadband delivery.
+**Usage:** "The ATSC 3.0 feed is IP-based, so we can reuse our DASH packager for the broadcast path."
+**Related:** MPEG-TS (transport stream), HEVC (High Efficiency Video Coding), DASH (Dynamic Adaptive Streaming over HTTP)
+**Plain:** The agreed technical rules for sending TV over the air, cable or satellite, which differ between regions of the world.
+**Simple:** Like different countries using different plug sockets; a TV built for one standard may not pick up channels in another.
+
+### FLV (Flash Video container)
+**Meaning:** A legacy container format from the Flash era that carries H.264 or older video with AAC or MP3 audio. Flash playback is gone, but FLV framing still lives on inside RTMP ingest.
+**Usage:** "The ingest server unwraps the FLV tags from RTMP and remuxes the H.264 into fMP4."
+**Related:** RTMP (real-time messaging protocol), transmuxing (remuxing light), MP4 (ISO base media file format, ISOBMFF)
+**Plain:** An old video file format from the days of Flash web video. It is rarely used for files now but still carries live streams behind the scenes.
+**Simple:** Like an old shipping crate design no store uses anymore, but the delivery trucks still load goods in it.
+
+### mdat and sidx boxes (MP4 boxes)
+**Meaning:** Structures in the ISO base media file format: mdat holds the raw media samples, while sidx is a segment index listing the byte offsets and durations of subsegments. Players use sidx to fetch DASH segments by HTTP byte range.
+**Usage:** "The player issues a range request for the sidx first, then fetches each segment's moof and mdat by offset."
+**Related:** MP4 (ISO base media file format, ISOBMFF), fragmented MP4 (fMP4), byte-range segments (DASH/HLS)
+**Plain:** Named sections inside a video file: one holds the actual picture and sound data, and another is a table of contents saying where each part starts.
+**Simple:** Like a book's chapters plus its contents page; the contents page lets you jump straight to page 214.
+
+### Media over QUIC (MoQ)
+**Meaning:** An emerging IETF protocol for live and interactive media delivered over QUIC or WebTransport using a publish-subscribe model with relays. It aims to combine near-WebRTC latency with CDN-style scale.
+**Usage:** "We're prototyping MoQ to see if we can get sub-second latency without running an SFU fleet."
+**Related:** QUIC, WebTransport, WebRTC (Web Real-Time Communication), low-latency streaming
+**Plain:** A new internet standard in development for sending live video with very little delay to huge numbers of viewers at once.
+**Simple:** Like upgrading from mailing match recordings to a live radio feed that still reaches a whole stadium of listeners.
+
+### MPEG-TS over UDP and RTP (broadcast IP transport)
+**Meaning:** Carrying MPEG transport stream packets over UDP, often multicast, or wrapped in RTP, for broadcast contribution, headends and IPTV. Forward error correction or SRT is often added because plain UDP has no retransmission.
+**Usage:** "The headend receives the channels as MPEG-TS over multicast UDP, with FEC for packet loss."
+**Related:** MPEG-TS (transport stream), RTP (Real-time Transport Protocol), SRT (Secure Reliable Transport), multicast streaming (IP multicast)
+**Plain:** Sending TV channels across a network as a steady stream of small packets, without waiting to check that each one arrived.
+**Simple:** Like broadcasting on a walkie-talkie: everyone tuned in hears it, but if a word is missed, nobody repeats it.
+
+### WebTransport
+**Meaning:** A browser API for low-latency, bidirectional communication with a server over HTTP/3 and QUIC, offering multiple reliable streams and unreliable datagrams without head-of-line blocking. It suits games, live media and real-time data.
+**Usage:** "Move the game state updates to WebTransport datagrams so a lost packet doesn't stall the whole connection."
+**Related:** HTTP/3, QUIC, WebSocket, Media over QUIC (MoQ)
+**Plain:** A modern way for web pages to exchange data with a server very quickly in both directions, where one lost message does not hold up the rest.
+**Simple:** Like several separate checkout lanes instead of one; if one customer's card fails, the other lanes keep moving.

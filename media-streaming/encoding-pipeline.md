@@ -650,3 +650,143 @@
 **Related:** sidecar subtitle track, closed captions, subtitle conversion, HLS (HTTP Live Streaming)
 **Plain:** WebVTT is a simple text file format that holds subtitles with timings, so web video players show the right words at the right moment.
 **Simple:** A script with timestamps: "0:05 to 0:08 — Where are you going?"
+
+### audio resampling (sample rate conversion)
+**Meaning:** Converting digital audio from one sample rate to another, such as 44.1 kHz to 48 kHz, using filtering to avoid aliasing and artefacts. Pipelines resample so all tracks match the rate the encoder or device expects.
+**Usage:** "The pops come from naive resampling; use a proper sinc resampler when converting to 48 kHz."
+**Related:** sample rate and bit depth, scaling (resampling), audio codec
+**Plain:** Changing how many sound snapshots per second an audio file has, so it matches what a device or format expects without sounding worse.
+**Simple:** Like converting a recipe for six people to one for eight while keeping the same taste.
+
+### filtergraph (FFmpeg filters)
+**Meaning:** A chain or graph of filters, such as scale, crop, overlay or audio mix, that FFmpeg applies to decoded frames, described as a text expression with labelled inputs and outputs. Complex filtergraphs combine several streams.
+**Usage:** "Do the logo overlay and scale in one filtergraph so we only decode once."
+**Related:** FFmpeg, pixel format (pix_fmt), GStreamer (pipeline-based media framework)
+**Plain:** A recipe of steps for a video tool to apply to video and sound, like resizing, cropping or adding a logo, written as one line.
+**Simple:** Like a photo app's chain of edits: crop, brighten, add a frame, all applied in order.
+
+### GStreamer (pipeline-based media framework)
+**Meaning:** An open-source, plugin-based multimedia framework where applications build pipelines of linked elements for sources, decoders, filters, encoders and sinks. It is widely used in Linux devices, embedded systems and streaming servers.
+**Usage:** "Prototype the pipeline with gst-launch, then move it into the app once the caps negotiate."
+**Related:** FFmpeg, filtergraph (FFmpeg filters), hardware video decode APIs (NVDEC, VA-API, MediaCodec)
+**Plain:** A free toolkit for building video and audio processing by connecting ready-made blocks: read, decode, change, encode, send.
+**Simple:** Like building a water system from pipe pieces: tap, filter, heater, shower, each snapped onto the next.
+
+### linear channel (24/7 stream, playout channel)
+**Meaning:** A continuous, scheduled stream that plays programmes, ads and live events in sequence like a traditional TV channel, assembled by playout from VOD files and live sources and delivered over streaming formats.
+**Usage:** "The FAST service runs 40 linear channels built from the VOD library with a cloud playout."
+**Related:** master control (MCR) and playout automation, EPG (electronic program guide), streaming business models (SVOD, AVOD, TVOD, FAST)
+**Plain:** A streaming channel that runs all day on a schedule, like regular TV, instead of letting you pick what to watch.
+**Simple:** Like a radio station that plays a set programme around the clock, rather than a playlist you choose.
+
+### live-to-VOD (live archive)
+**Meaning:** Turning a recorded live stream into an on-demand asset, usually by reusing or repackaging the live segments, trimming start and end, and replacing ads, so viewers can watch it after the event.
+**Usage:** "Live-to-VOD should publish within minutes of the final whistle using the live segments."
+**Related:** video on demand (VOD), cloud DVR (nDVR, network DVR), live vs VOD packaging
+**Plain:** Making a recording of a live broadcast available to watch any time afterwards.
+**Simple:** Like a concert that was streamed live and is then posted so people can watch it later.
+
+### MKV (Matroska)
+**Meaning:** An open, flexible media container format that can hold any number of video, audio and subtitle tracks, chapters and attachments. It is popular for archives and downloads; WebM is a restricted subset of it.
+**Usage:** "Remux the MKV to MP4 for streaming; the codecs are fine, the container isn't."
+**Related:** container format, WebM, MOV (QuickTime File Format)
+**Plain:** A file type for videos that can bundle the picture, several soundtracks, subtitles and chapters together in one file.
+**Simple:** Like a box set that holds the film, extra soundtracks and subtitle booklets in one case.
+
+### MOV (QuickTime File Format)
+**Meaning:** Apple's media container format, organised in atoms (boxes), and the basis for the ISO base media file format used by MP4. It is common for camera files and production masters such as ProRes.
+**Usage:** "The camera delivers ProRes in MOV; transcode to MP4 with H.264 for review copies."
+**Related:** MKV (Matroska), ISO BMFF (ISO base media file format), ProRes
+**Plain:** A video file type made by Apple, widely used by cameras and editing software, and the ancestor of the common MP4 format.
+**Simple:** Like the original recipe that a popular dish was later based on; both share the same basic structure.
+
+### planar and semi-planar pixel formats (NV12, I420, P010)
+**Meaning:** Common raw YUV 4:2:0 frame layouts: I420 stores Y, U and V in three separate planes; NV12 stores Y then interleaved UV (semi-planar); P010 is the 10-bit semi-planar form. Hardware decoders and encoders often require NV12 or P010.
+**Usage:** "The decoder outputs NV12 but the filter wants I420, so we're paying for a conversion every frame."
+**Related:** pixel format (pix_fmt), chroma subsampling, hardware video decode APIs (NVDEC, VA-API, MediaCodec)
+**Plain:** Different ways of arranging a video frame's brightness and colour data in memory. Tools must agree on the same arrangement or convert between them.
+**Simple:** Like storing a deck of cards either sorted into three piles by type or in one brightness pile plus one mixed colour pile.
+
+### SRT subtitles (SubRip text format)
+**Meaning:** A simple plain-text subtitle format of numbered cues, each with start and end timestamps and lines of text. It is widely supported in players but usually converted to WebVTT or other formats for streaming.
+**Usage:** "Convert the SRT to WebVTT for HLS; players won't load SRT sidecars directly."
+**Related:** sidecar subtitle track, subtitle conversion, WebVTT
+**Plain:** A simple text file listing subtitles with the times each line should appear and disappear.
+**Simple:** Like a script with stopwatch times next to each line saying when it should show on screen.
+
+### TTML and IMSC (Timed Text Markup Language, IMSC1)
+**Meaning:** TTML is a W3C XML format for timed subtitles and captions with styling and positioning; IMSC is its constrained profile for internet delivery. Both are common in DASH, CMAF and broadcast or studio deliveries.
+**Usage:** "The DASH packager wants IMSC1 text tracks, so convert the SRT files to TTML first."
+**Related:** WebVTT (Web Video Text Tracks), closed captions, sidecar subtitle track, DASH (Dynamic Adaptive Streaming over HTTP)
+**Plain:** A text file format that says which subtitle words to show, when, where on screen and in what style. IMSC is a stricter version made for online video.
+**Simple:** Like a theatre prompt script listing each line with the exact second it appears and where on the screen it sits.
+
+### WebM
+**Meaning:** An open media container based on a subset of Matroska, designed for the web. It carries VP8, VP9 or AV1 video with Vorbis or Opus audio and plays natively in major browsers.
+**Usage:** "Serve a WebM with AV1 as the first source and fall back to MP4 for older Safari."
+**Related:** VP9, AV1 (AOMedia Video 1), Opus, MP4 (ISO base media file format, ISOBMFF)
+**Plain:** An open, royalty-free file format for video on websites. It wraps the compressed picture and sound so browsers can play them directly.
+**Simple:** Like a standard lunchbox that fits in every school locker; what matters is the food packed inside, the box just makes it portable.
+
+### x264 / x265 / SVT-AV1 (open-source software encoders)
+**Meaning:** Widely used open-source encoders that compress video to H.264 (x264), HEVC (x265) and AV1 (SVT-AV1) on the CPU. They expose presets trading encoding speed against compression efficiency and are built into tools like FFmpeg.
+**Usage:** "Bump x264 from veryfast to medium for VOD; we have the CPU budget and it saves about ten percent bitrate."
+**Related:** H.264 (AVC, Advanced Video Coding), HEVC (High Efficiency Video Coding), AV1 (AOMedia Video 1), transcoding
+**Plain:** Free programs that shrink video files into common formats. You choose between finishing fast and making the file as small as possible.
+**Simple:** Like packing a suitcase: throw things in quickly, or take time folding carefully so more fits in the same bag.
+
+### 360-degree video (equirectangular projection, cubemap projection)
+**Meaning:** Spherical video that captures every viewing direction and stores it as flat 2D frames using a projection such as equirectangular or cubemap. The player unwraps the frame onto a sphere and shows the part the viewer looks at.
+**Usage:** "Switch the 360 encode to cubemap; equirectangular wastes bits stretching the poles."
+**Related:** cubemap sampling and seam handling, transcoding, video player (media player, player SDK)
+**Plain:** Video that records in every direction at once. It is saved as a flat stretched picture, and the player bends it back into a sphere you can look around.
+**Simple:** Like a world map that flattens the round globe; the player wraps it back into a globe and you look around inside it.
+
+### encoder overload (encoder falling behind real time)
+**Meaning:** A live encoding condition where the encoder cannot process frames as fast as they arrive, usually from too little CPU or GPU or too slow a preset. It causes dropped frames, rising latency or stuttering output.
+**Usage:** "The stream stutters because of encoder overload; drop the preset to veryfast or switch to the hardware encoder."
+**Related:** live streaming, frame drops, x264 / x265 / SVT-AV1 (open-source software encoders), rebuffering (stalling)
+**Plain:** The computer compressing a live video cannot keep up with the incoming pictures, so frames get skipped and viewers see stutter.
+**Simple:** Like a cashier scanning slower than customers arrive; the queue grows until some customers simply leave.
+
+### forced subtitles (forced narratives)
+**Meaning:** A subtitle track or flagged events shown even when the viewer has subtitles off, used to translate foreign-language dialogue, signs or on-screen text that the main audio does not explain. Players select them automatically to match the audio language.
+**Usage:** "Flag the Elvish lines as forced subtitles so English viewers see them without turning captions on."
+**Related:** closed captions, sidecar subtitle track, audio track selection (multi-language audio, alternate audio)
+**Plain:** Subtitles that appear even with subtitles switched off, only for moments the viewer could not otherwise understand, like a character speaking another language.
+**Simple:** In an English film, a character speaks Japanese for one scene, and the translation appears on screen automatically.
+
+### IMF (Interoperable Master Format)
+**Meaning:** A SMPTE standard for delivering high-quality masters as separate components, such as video, audio and subtitle files, plus composition playlists that describe each version. New versions reuse shared assets instead of duplicating full masters.
+**Usage:** "The studio delivered an IMF package, so the French cut is just a new CPL plus the dubbed audio."
+**Related:** MXF (Material Exchange Format), mezzanine codec, media asset management (MAM)
+**Plain:** A professional way to deliver a finished film as separate parts plus a list that says how to assemble each version, such as each language or edit.
+**Simple:** Like a LEGO set with one parts bag and several instruction booklets, each building a slightly different model from the same bricks.
+
+### live captioning (real-time ASR captions)
+**Meaning:** Generating captions for a live stream as it happens, typically with automatic speech recognition or a human stenographer. The text is inserted as embedded captions or a WebVTT track with only seconds of delay.
+**Usage:** "Turn on live captioning for the keynote; the ASR adds about three seconds of delay to the caption track."
+**Related:** closed captions, Speech-to-text (STT, ASR), WebVTT (Web Video Text Tracks), live streaming
+**Plain:** Writing out the spoken words of a live broadcast as text on screen within seconds, usually by software that recognises speech (automatic speech recognition).
+**Simple:** Like a fast typist at a conference turning every word into text on a screen just behind the speaker.
+
+### live clipping (highlight clips)
+**Meaning:** Creating short, shareable clips from a live stream or on-demand video by selecting start and end points, often while the event is still running. Clips are usually cut on segment boundaries or quickly re-encoded.
+**Usage:** "Live clipping lets the social team post the goal within a minute of it happening."
+**Related:** live-to-VOD, HLS (HTTP Live Streaming), transcoding, DVR window
+**Plain:** Cutting a short piece out of a live broadcast so it can be shared right away, often while the event is still going on.
+**Simple:** While a football match is still on, the winning goal already appears as a 20-second video you can share.
+
+### media asset management (MAM)
+**Meaning:** A system that stores, catalogues, versions and tracks media files such as video, audio and images along with rich metadata and rights information. It drives workflows like ingest, review, transcoding and delivery.
+**Usage:** "Register the new masters in the MAM so rights and subtitles are linked before we transcode."
+**Related:** IMF (Interoperable Master Format), mezzanine ingest, transcoding, metadata
+**Plain:** A system that keeps a company's video and audio files organised, labelled and searchable, including who may use them and which versions exist.
+**Simple:** Like a library catalogue for a TV station's videos, telling you where each one is, which edition, and who may borrow it.
+
+### MXF (Material Exchange Format)
+**Meaning:** A SMPTE container format used in professional broadcast and post-production for mezzanine, archive and delivery files. It wraps video, audio and rich metadata and is the basis of IMF packages.
+**Usage:** "The broadcaster wants XDCAM HD in MXF, not an MP4, for playout."
+**Related:** IMF (Interoperable Master Format), mezzanine codec, MP4 (ISO base media file format, ISOBMFF), container
+**Plain:** A professional file wrapper used by TV broadcasters and studios to store high-quality video, sound and descriptive information together.
+**Simple:** Like the sturdy shipping crate used between factories, rather than the gift box sold in shops.

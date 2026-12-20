@@ -505,3 +505,73 @@ Techniques programs use to detect debuggers, VMs and unpackers: and the concepts
 **Related:** obfuscation, string encryption, MBA obfuscation (mixed boolean-arithmetic), decompilation
 **Plain:** Cleaning up code that was deliberately scrambled so people can read and understand it again.
 **Simple:** Unscrambling a jigsaw puzzle that someone shuffled on purpose, until the picture is clear again.
+
+### crackme
+**Meaning:** A small program written as a reverse-engineering exercise that typically asks for a password, serial or key, which the solver must find or generate by analysing the binary. Crackmes are legally shared for practice and CTF-style learning.
+**Usage:** "Start with a few easy crackmes to get comfortable stepping through comparisons in a debugger."
+**Related:** keygen, serial key validation, x64dbg, CTF (capture the flag)
+**Plain:** A puzzle program built for practice, where the challenge is to study how it works to find the secret password it asks for.
+**Simple:** Like a puzzle box made to be opened; the fun is working out its hidden mechanism.
+
+### IAT rebuilding (import reconstruction)
+**Meaning:** Restoring the import address table and import directory of a Windows executable dumped from memory after unpacking, by resolving the API addresses it uses back to DLL and function names. Without it the dump will not run and analysis tools show no API names.
+**Usage:** "Dump at the OEP, then do IAT rebuilding so the imports resolve again."
+**Related:** import address table (IAT), OEP (original entry point), manual unpacking, Memory Dumping (Runtime Unpacking)
+**Plain:** After copying a protected program out of memory, its list of borrowed system functions is broken. Rebuilding that list lets it run and be studied normally.
+**Simple:** Like restoring a phone's contact names after a backup only kept the bare numbers.
+
+### keygen (key generator)
+**Meaning:** A program that produces valid licence or serial keys for software by reimplementing the key-checking algorithm recovered through reverse engineering. Writing them is a common crackme exercise; distributing them for commercial software is typically copyright infringement.
+**Usage:** "The crackme asks for a keygen, so you need to invert the checksum rather than patch the jump."
+**Related:** crackme, serial key validation, software licensing (license key, product key), binary patching
+**Plain:** A small program that creates working activation codes for software, made by figuring out how the software checks its codes.
+**Simple:** Like working out the rule behind valid ticket numbers and then printing your own.
+
+### OLLVM (Obfuscator-LLVM)
+**Meaning:** An open-source fork of the LLVM compiler that adds obfuscation passes such as control-flow flattening, bogus control flow and instruction substitution. It and its derivatives are widely used to protect mobile apps and native libraries, and frequently seen by reverse engineers.
+**Usage:** "The function is a giant switch dispatcher, classic OLLVM control-flow flattening."
+**Related:** control-flow flattening, code obfuscation (code protection), LLVM, deobfuscation
+**Plain:** A free modified compiler that scrambles programs while building them, so they still work but are much harder for people to understand.
+**Simple:** Like a recipe rewritten with steps shuffled and fake steps added, but a hidden numbering still gives the same dish.
+
+### serial key validation (licence key check)
+**Meaning:** The routine in software that decides whether a user-entered serial or licence key is valid, by checksum, algorithm or cryptographic signature, often with an online check. Weak offline checks are classic reverse-engineering targets and crackme subjects.
+**Usage:** "The serial key validation is a simple checksum, so move to a signed licence verified with a public key."
+**Related:** software licensing (license key, product key), keygen, crackme, digital signature
+**Plain:** The part of a program that checks whether the activation code you typed is real.
+**Simple:** Like a ticket inspector checking a ticket's number pattern or hologram before letting you in.
+
+### string decryption (string deobfuscation)
+**Meaning:** Recovering strings that malware or protected software stores encrypted or encoded and only decodes at runtime. Analysts locate the decrypt routine and reimplement, emulate or call it to reveal URLs, keys and messages, often annotating results back into the disassembly.
+**Usage:** "Script the string decryption over all call sites so the C2 domains show up as comments in the decompiler."
+**Related:** deobfuscation, code obfuscation (code protection), IDAPython, Unicorn engine
+**Plain:** Some programs hide their text, such as web addresses, in scrambled form. Analysts find the unscrambling step and use it to reveal the hidden text.
+**Simple:** Like finding a coded notebook's key and using it to read every hidden message inside.
+
+### TEB (thread environment block)
+**Meaning:** A per-thread Windows data structure, also called TIB, reachable through the FS segment register on 32-bit and GS on 64-bit, holding the stack limits, last error, thread-local storage and a pointer to the PEB. Malware and anti-debug code read it directly.
+**Usage:** "The code reads gs:[60h] to get the PEB pointer from the TEB without calling any API."
+**Related:** PEB (process environment block), anti-debug, thread-local storage (TLS), WinDbg
+**Plain:** A small record Windows keeps for every running thread of a program, with details like its memory limits and a link to information about the whole program.
+**Simple:** Like a worker's badge holding their shift details and a link to the company's main file.
+
+### ConfuserEx
+**Meaning:** An open-source obfuscator for .NET assemblies that renames symbols, encrypts constants and resources, flattens control flow and adds anti-debug and anti-tamper protections. Original development stopped, but forks and its output are still common in .NET malware and apps.
+**Usage:** "The assembly has ConfuserEx markers, so run it through de4dot before opening it in dnSpy."
+**Related:** de4dot, dnSpy / ILSpy (.NET decompilers), code obfuscation (code protection), .NET decompilation (IL decompilation)
+**Plain:** A free tool that scrambles programs built with Microsoft's .NET so they are hard for others to read or copy.
+**Simple:** Like shredding labels and shuffling drawers in a workshop so only the owner knows where tools are.
+
+### de4dot
+**Meaning:** An open-source .NET deobfuscator and unpacker that detects many common obfuscators, removes their protections, decrypts strings and restores readable names where possible. Its output is then studied in a .NET decompiler.
+**Usage:** "Clean it with de4dot first, otherwise every method in dnSpy is a wall of switch statements."
+**Related:** ConfuserEx, dnSpy / ILSpy (.NET decompilers), deobfuscation, .NET decompilation (IL decompilation)
+**Plain:** A free tool that undoes much of the scrambling applied to .NET programs, making them readable again for analysis.
+**Simple:** Like a tool that unshuffles a deliberately mixed-up deck back into order.
+
+### KUSER_SHARED_DATA
+**Meaning:** A read-only page that the Windows kernel maps at a fixed address into every process, exposing data such as system time, tick count, OS version and processor features. Code reads it to get time or version without system calls, including for anti-debug timing checks.
+**Usage:** "The sample reads tick counts from KUSER_SHARED_DATA, so hooking GetTickCount will not fool its timing check."
+**Related:** TEB (thread environment block), PEB (process environment block), anti-debug, timing check
+**Plain:** A small shared area of memory Windows places at the same spot in every program, holding facts like the current time and Windows version.
+**Simple:** Like a public clock and notice board in a town square that everyone can glance at without asking anyone.

@@ -426,3 +426,157 @@
 **Related:** GPU (graphics processing unit), GPU memory budget (VRAM budget), quantization
 **Plain:** VRAM is the graphics chip's own fast memory. The bigger it is, the larger the AI models and games it can handle.
 **Simple:** Like the size of a workbench: bigger projects need more space to lay out.
+
+### batch inference (offline inference)
+**Meaning:** Running a model over a large dataset as a scheduled or one-off job instead of per request, optimizing for throughput and cost rather than latency. Results are written to storage for later use.
+**Usage:** "Scoring all 40 million users is a nightly batch inference job, not an API call per user."
+**Related:** real-time inference (online prediction), Batch processing, Batch API (asynchronous batch requests)
+**Plain:** Running a prediction model over a big pile of data all at once, for example overnight, instead of answering requests one at a time.
+**Simple:** Like printing all the holiday cards in one big run overnight instead of printing each card when someone asks.
+
+### beam search
+**Meaning:** A decoding algorithm that keeps the k highest-scoring partial sequences at each step and expands each, returning the best complete sequence. It beats greedy decoding for translation-style tasks but tends toward bland text in open-ended generation.
+**Usage:** "Use beam size 4 for the translation model; sampling makes the output too loose."
+**Related:** Greedy decoding, Sampling, Softmax temperature
+**Plain:** A way for a text-writing AI to keep several of the most promising sentence drafts at each step and pick the best complete one at the end.
+**Simple:** Like a hiker exploring the four most promising trails at every fork, then choosing the route that reached the summit best.
+
+### on-device inference (edge inference, on-device ML)
+**Meaning:** Running a model directly on a phone, laptop, browser or embedded device instead of a server, usually after quantization or compression. It cuts latency and cost, works offline and keeps data local, within tight memory and power limits.
+**Usage:** "Keyword spotting runs on-device; only the full request goes to the cloud model."
+**Related:** Quantization, model compression, on-device runtimes (LiteRT, Core ML)
+**Plain:** Running an AI model on your own phone or gadget instead of sending data to a remote server, which is faster and more private.
+**Simple:** Like a pocket dictionary you can use anywhere, instead of phoning a library every time you need a word.
+
+### grouped-query attention (GQA, MQA)
+**Meaning:** An attention variant where several query heads share one key-value head; multi-query attention (MQA) is the extreme of a single shared head. It shrinks the KV cache and memory bandwidth during decoding with little quality loss.
+**Usage:** "With 64 query heads sharing 8 KV heads, GQA cuts the KV cache to an eighth, so we can double the batch."
+**Related:** multi-head attention, KV cache, PagedAttention
+**Plain:** A way to make language models use less memory when writing text, by letting several parts of the model share the same stored notes.
+**Simple:** Like eight students sharing one set of reference notes instead of each copying their own full set.
+
+### inference cost (cost per token)
+**Meaning:** The compute or price of running a model, usually quoted per million input and output tokens, with output tokens costing more. It drives choices like model size, prompt caching, batching and how much reasoning to allow.
+**Usage:** "Long system prompts dominate our inference cost; turn on prompt caching."
+**Related:** Tokenizer, KV cache, Batch API (asynchronous batch requests), test-time compute (inference-time scaling)
+**Plain:** How much it costs to get answers from an AI model, usually charged by the amount of text sent in and generated.
+**Simple:** Like a taxi meter that charges for every word you say and, at a higher rate, every word the driver says back.
+
+### logprobs (token log probabilities)
+**Meaning:** The log of the probability a model assigned to each generated token, and optionally to top alternative tokens, returned by an inference API. Used for confidence estimates, classification scoring, calibration and debugging.
+**Usage:** "Use the logprobs of 'yes' versus 'no' as the classifier score instead of parsing the text."
+**Related:** Logits, Softmax, Calibration (model calibration), Perplexity
+**Plain:** Numbers showing how confident a language model was about each word it chose, and which other words it nearly picked.
+**Simple:** Like a quiz contestant saying "I'm 90% sure it's Paris, maybe 5% Lyon" instead of just answering.
+
+### model compression
+**Meaning:** Techniques that make a trained model smaller and faster with limited accuracy loss, mainly quantization, pruning, distillation and low-rank factorization. Used to cut serving cost or fit on-device limits.
+**Usage:** "After compression the model fits in 4 GB and runs on the phone with almost the same accuracy."
+**Related:** Quantization, pruning (weight pruning, sparsity), Distillation, on-device inference (edge inference, on-device ML)
+**Plain:** Shrinking an AI model so it needs less memory and runs faster, while keeping its answers almost as good.
+**Simple:** Like packing a suitcase smarter: rolling clothes and dropping extras so it fits in carry-on, with nothing important left behind.
+
+### safetensors (safe weights file format)
+**Meaning:** A file format for storing model weights as raw tensors plus a small JSON header, which can be loaded quickly via memory mapping and cannot execute code on load, unlike pickle-based PyTorch checkpoints. It is now the default on model hubs.
+**Usage:** "Only accept safetensors from outside; a pickled .bin can run arbitrary code when you load it."
+**Related:** weights and biases (model weights), Checkpoint, Hugging Face (Transformers, Hugging Face Hub)
+**Plain:** A safe, fast file type for saving the learned numbers that make up an AI model, which cannot hide harmful programs.
+**Simple:** Like a sealed box of plain numbers instead of a parcel that might contain a hidden device that switches on when opened.
+
+### Ollama / llama.cpp (local LLM runtimes)
+**Meaning:** Tools for running open-weight language models on a local machine: llama.cpp is a C/C++ inference engine for quantized GGUF models on CPU and GPU, and Ollama wraps such engines with model downloads and a local HTTP API.
+**Usage:** "For offline dev, point the client at Ollama on localhost and pull a quantized 8B model."
+**Related:** Quantization, Inference engine (serving framework), on-device inference (edge inference, on-device ML)
+**Plain:** Free programs that let you download an AI chat model and run it on your own computer, with no internet service needed.
+**Simple:** Like keeping a cookbook at home instead of calling a restaurant each time you want a recipe.
+
+### ONNX (Open Neural Network Exchange)
+**Meaning:** An open format for representing trained models as a graph of standard operators, so a model exported from one framework, such as PyTorch, can run in other runtimes like ONNX Runtime or TensorRT.
+**Usage:** "Export the model to ONNX and serve it with ONNX Runtime; we don't need PyTorch in the container."
+**Related:** PyTorch, TensorRT (TensorRT-LLM), Inference engine (serving framework)
+**Plain:** A common file format for AI models, so a model built with one tool can run in many other programs.
+**Simple:** Like saving a document as PDF so anyone can open it, whatever program wrote it.
+
+### pruning (weight pruning, sparsity)
+**Meaning:** Removing weights, neurons, attention heads or whole layers that contribute little, producing a smaller or sparse model, usually followed by fine-tuning to recover accuracy. Structured pruning removes whole units for real speedups on standard hardware.
+**Usage:** "Unstructured 50% sparsity looked great on paper but didn't speed anything up; try structured pruning."
+**Related:** model compression, Quantization, Distillation
+**Plain:** Cutting away the parts of an AI model that do little work, making it smaller and sometimes faster.
+**Simple:** Like trimming dead branches from a tree so it stays healthy but takes up less space.
+
+### real-time inference (online prediction)
+**Meaning:** Serving model predictions per request with low latency, typically behind an API that must meet a latency budget under variable load. Contrasts with batch inference over stored data.
+**Usage:** "Fraud scoring has to be real-time inference under 50 ms, inside the checkout call."
+**Related:** batch inference (offline inference), Serving, Inference engine (serving framework)
+**Plain:** Getting an answer from an AI model instantly, the moment a request comes in, such as checking a payment while someone waits.
+**Simple:** Like a barista making each coffee as it's ordered, rather than brewing a big batch in the morning.
+
+### test-time compute (inference-time scaling)
+**Meaning:** Improving answers by spending more computation at inference rather than in training, for example longer reasoning chains, multiple samples with voting, or search with a verifier. Reasoning models are trained to use it.
+**Usage:** "For the hard math set, more test-time compute helps more than a bigger model."
+**Related:** Reasoning model, Chain-of-thought (CoT), inference cost (cost per token)
+**Plain:** Letting an AI model think longer or try several times before answering, which often gives better answers at a higher cost.
+**Simple:** Like giving a student extra time to work through a problem and double-check, rather than making them study more beforehand.
+
+### TPU (tensor processing unit)
+**Meaning:** Google's custom accelerator chip for machine learning, built around large matrix-multiply units and high-bandwidth memory, linked in pods for large training jobs. It is used through Google Cloud and programmed mainly via JAX or TensorFlow with the XLA compiler.
+**Usage:** "We trained on a TPU pod slice with JAX; the PyTorch path wasn't worth porting."
+**Related:** GPU (graphics processing unit), JAX, CUDA
+**Plain:** A computer chip made by Google specifically to run the heavy math behind AI, often faster than general chips for that job.
+**Simple:** Like a kitchen machine built only to slice bread: it can't do much else, but slices far faster than a knife.
+
+### CUDA graphs
+**Meaning:** A CUDA feature that records a sequence of GPU kernel launches and memory operations once, then replays the whole graph with one launch, removing per-kernel CPU launch overhead. It matters most for small-batch LLM decoding.
+**Usage:** "Decode was CPU-bound on launches; enabling CUDA graphs bumped tokens per second by 30%."
+**Related:** CUDA, kernel launch (GPU kernel), torch.compile (graph compilation)
+**Plain:** A way to record a series of instructions for a graphics chip once and replay them all at once, saving the time spent issuing each one.
+**Simple:** Like recording a playlist once instead of picking each song by hand every time.
+
+### Batch API (asynchronous batch requests)
+**Meaning:** A model provider API that accepts a file of many requests, processes them asynchronously within a time window such as 24 hours, and charges less than real-time calls. Suited to evals, embeddings and offline labeling.
+**Usage:** "Run the eval through the Batch API; it's half price and we don't need answers until tomorrow."
+**Related:** batch inference (offline inference), inference cost (cost per token), Rate limiting
+**Plain:** A way to send a big pile of AI requests at once and collect the answers later, in exchange for a lower price.
+**Simple:** Like dropping off film to be developed by tomorrow, which costs less than the one-hour service.
+
+### LLM gateway (model proxy)
+**Meaning:** A proxy between applications and model providers that offers one API across models and handles keys, routing, fallbacks, rate limits, caching, cost tracking and logging centrally.
+**Usage:** "All services call the LLM gateway, so we can switch providers or fail over without code changes."
+**Related:** API gateway, Rate limiting, Observability (tracing), inference cost (cost per token)
+**Plain:** A single middle point that all of a company's apps go through to reach different AI services, so access, costs and switching are managed in one place.
+**Simple:** Like a hotel concierge who books any taxi company for you, tracks the bills, and calls another if one doesn't show.
+
+### on-device runtimes (LiteRT, Core ML)
+**Meaning:** Inference runtimes for converted models on mobile and edge hardware: LiteRT, formerly TensorFlow Lite, on Android and embedded devices, and Core ML on Apple platforms. They use device NPUs and GPUs and support quantized models.
+**Usage:** "Convert the model to Core ML so it runs on the Neural Engine instead of draining the CPU."
+**Related:** on-device inference (edge inference, on-device ML), ONNX (Open Neural Network Exchange), Quantization
+**Plain:** The software built into phones and gadgets that runs AI models locally, using the device's special chips efficiently.
+**Simple:** Like a phone's built-in music player, made to play songs smoothly without draining the battery.
+
+### sliding window attention (local attention)
+**Meaning:** An attention pattern where each token attends only to a fixed number of preceding tokens rather than the whole sequence, making compute linear in length and capping the KV cache at the window size. Often interleaved with full-attention layers.
+**Usage:** "Half the layers use 4k sliding window attention, which keeps the KV cache small on long contexts."
+**Related:** Self-attention, KV cache, causal mask (causal attention)
+**Plain:** A shortcut that lets a language model look back only at the most recent stretch of text, rather than all of it, to save memory and time.
+**Simple:** Like reading a long book while only keeping the last few pages in mind at once.
+
+### TensorRT (TensorRT-LLM)
+**Meaning:** NVIDIA's SDK for optimizing trained models for inference on NVIDIA GPUs through layer fusion, precision reduction and kernel auto-tuning, producing a deployable engine. TensorRT-LLM adds LLM-specific serving features.
+**Usage:** "The TensorRT engine halved latency, but you must rebuild it for each GPU type."
+**Related:** ONNX (Open Neural Network Exchange), kernel fusion (operator fusion), Quantization
+**Plain:** A toolkit for making AI models run as fast as possible on NVIDIA graphics chips by tuning them for that hardware.
+**Simple:** Like a mechanic tuning a car for one specific racetrack, making it faster there but needing a retune for another.
+
+### torch.compile (graph compilation)
+**Meaning:** A PyTorch function that captures model code into a graph and compiles it, fusing operations into optimized kernels, often via Triton, to speed up training and inference with little code change. Graph breaks and recompiles limit the gains.
+**Usage:** "Wrapping the model in torch.compile gave 1.4x, once we removed the graph break in the loss."
+**Related:** PyTorch, kernel fusion (operator fusion), Triton (GPU kernel language), computational graph
+**Plain:** A one-line setting in a popular AI toolkit that rewrites a model's steps into faster combined steps for the computer's chips.
+**Simple:** Like planning all your errands into one efficient route instead of driving home between each stop.
+
+### Triton (GPU kernel language)
+**Meaning:** An open-source Python-based language and compiler for writing GPU kernels at the tile level, handling memory coalescing and scheduling automatically. Not to be confused with NVIDIA's Triton Inference Server, a separate model-serving system.
+**Usage:** "I wrote the fused softmax in Triton instead of raw CUDA; it took an afternoon."
+**Related:** CUDA, Kernel (CUDA kernel), torch.compile (graph compilation)
+**Plain:** A programming tool for writing fast code for graphics chips using a language close to Python, without the hardest low-level details.
+**Simple:** Like a power tool that lets a hobbyist build furniture that once needed a master carpenter's hand tools.

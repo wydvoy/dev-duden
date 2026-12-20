@@ -237,3 +237,122 @@
 **Related:** guest OS and host OS, Hypervisor Type 1 (bare-metal), container, snapshot
 **Plain:** A pretend computer created by software that runs inside a real computer. It behaves like a separate machine with its own operating system.
 **Simple:** Like a flat inside an apartment building: separate front door and rooms, but sharing the same building.
+
+### SLAT (EPT, NPT)
+**Meaning:** Second Level Address Translation: a CPU feature, called EPT on Intel and NPT/RVI on AMD, that translates guest physical addresses to host physical addresses in hardware, removing the need for slow shadow page tables in the hypervisor.
+**Usage:** "Without EPT the hypervisor falls back to shadow paging and memory-heavy guests crawl."
+**Related:** hardware-assisted virtualization, page table, hypervisor, MMU
+**Plain:** A processor feature that lets virtual computers find their memory quickly, without the host software translating every address by hand.
+**Simple:** Like a building directory that maps flat numbers directly to floors, instead of asking the caretaker each time.
+
+### hardware-assisted virtualization (Intel VT-x, AMD-V)
+**Meaning:** CPU extensions that add a special execution mode for guest operating systems, letting a hypervisor run unmodified guests efficiently and trap sensitive instructions in hardware instead of using binary translation. Most modern hypervisors require them.
+**Usage:** "KVM won't start VMs until you enable VT-x in the BIOS."
+**Related:** hypervisor, SLAT, KVM, paravirtualization
+**Plain:** Built-in processor features that make it much faster and easier to run virtual computers on one machine.
+**Simple:** Like a building with ready-made partition walls, so splitting it into flats is quick instead of building walls yourself.
+
+### Hyper-V
+**Meaning:** Microsoft's type-1 hypervisor, built into Windows Server and Windows Pro editions, that runs Windows and Linux virtual machines. It also underpins features like WSL2 and Windows sandboxing.
+**Usage:** "WSL2 runs inside a lightweight Hyper-V VM, which is why VirtualBox used to conflict with it."
+**Related:** Hypervisor Type 1 (bare-metal), virtual machine, VMware ESXi, WSL
+**Plain:** Software built into Windows that lets one computer run several separate virtual computers.
+**Simple:** Like a big house that comes with built-in partitions, letting you rent out several separate rooms.
+
+### system containers (LXC)
+**Meaning:** Containers that run a full Linux user space with its own init system and multiple services, behaving like a lightweight VM while sharing the host kernel. LXC and Incus/LXD are common implementations, unlike single-process application containers such as Docker.
+**Usage:** "Spin up an LXC container with systemd in it; it's cheaper than a full VM for this test box."
+**Related:** container, VM vs Container, namespaces, Proxmox VE
+**Plain:** Containers that act like a whole small computer with many programs, while still sharing the main system's core to stay light.
+**Simple:** Like a fully furnished studio inside a shared building, using the building's plumbing but feeling like a separate home.
+
+### microVM (Firecracker)
+**Meaning:** A minimal virtual machine with a stripped-down device model that boots in milliseconds and uses little memory, giving VM-level isolation with near-container speed. Firecracker, built on KVM, is used for serverless functions and sandboxes.
+**Usage:** "Each function invocation runs in its own Firecracker microVM, so tenants never share a kernel."
+**Related:** serverless, KVM, sandboxed container runtime, unikernel
+**Plain:** A tiny, very fast-starting virtual computer that keeps programs strongly separated while using few resources.
+**Simple:** Like a pop-up tent instead of a house: it goes up in seconds but still gives you private walls.
+
+### Proxmox VE (Proxmox Virtual Environment)
+**Meaning:** An open-source virtualization platform based on Debian that manages KVM virtual machines and LXC containers through a web UI, with clustering, live migration, backups and storage integrations such as Ceph and ZFS.
+**Usage:** "The homelab runs on a three-node Proxmox cluster with Ceph for shared storage."
+**Related:** KVM, system containers (LXC), Ceph, hypervisor
+**Plain:** Free software you install on servers to create and manage many virtual computers and containers from a web page.
+**Simple:** Like a property manager's app for renting out rooms across several buildings from one screen.
+
+### thin vs thick provisioned disk (qcow2, VMDK)
+**Meaning:** Virtual disk images, such as qcow2 for KVM or VMDK for VMware, can be thin (grow as the guest writes) or thick (all space allocated up front). Thin saves space but risks running out on overcommitted storage; thick guarantees space and avoids growth overhead.
+**Usage:** "Convert the VMDK to qcow2 and keep it thin so the template only takes 4 GB."
+**Related:** thin provisioning, virtual machine, snapshot, block storage
+**Plain:** A virtual computer's disk can either grow as it fills up or reserve its full size from the start.
+**Simple:** Like an expandable suitcase versus a hard case that always takes the same space in the boot.
+
+### Vagrant
+**Meaning:** A command-line tool for creating reproducible development environments from a Vagrantfile that describes a base box, provider (VirtualBox, VMware, Hyper-V, libvirt) and provisioning scripts. It is now often replaced by containers or dev containers.
+**Usage:** "Run vagrant up and you get the same Ubuntu VM with the database preinstalled as everyone else."
+**Related:** VirtualBox, dev container, infrastructure as code, provisioning
+**Plain:** A tool that builds an identical virtual computer for every developer to work in, from a short recipe file.
+**Simple:** Like a flat-pack furniture kit with instructions, so everyone ends up with an identical bookshelf.
+
+### VDI (virtual desktop infrastructure)
+**Meaning:** Hosting user desktops as virtual machines on central servers and delivering them over the network through remote display protocols, so users work from thin clients or any device while data stays in the data centre.
+**Usage:** "Contractors get a VDI session, so no source code ever lands on their laptops."
+**Related:** virtual machine, remote desktop, thin client, hypervisor
+**Plain:** Running people's work computers as virtual computers in a data centre, which they use remotely from any device.
+**Simple:** Like streaming a TV channel: the show lives at the station and your screen only displays it.
+
+### virtual NIC (vNIC)
+**Meaning:** A software network interface presented to a virtual machine or container, either emulated (such as e1000) or paravirtualized (such as virtio-net or vmxnet3), and connected to a virtual switch or bridge on the host.
+**Usage:** "Switch the guest's vNIC from e1000 to virtio and throughput doubles."
+**Related:** virtual switch, paravirtualization, network interface, bridge
+**Plain:** A pretend network card that a virtual computer uses to connect to the network, handled by software on the host.
+**Simple:** Like a phone extension that works like a real line but is routed through the office switchboard.
+
+### virtual switch (vSwitch)
+**Meaning:** A software switch inside a hypervisor host that connects virtual NICs of VMs to each other and to physical network adapters, with features such as VLAN tagging and port policies. Examples include Linux bridge, Open vSwitch and VMware vSwitch.
+**Usage:** "Put the database VMs on a separate port group on the vSwitch, tagged with VLAN 30."
+**Related:** virtual NIC, VLAN, Open vSwitch, bridge
+**Plain:** Software inside a host machine that connects its virtual computers to each other and to the real network.
+**Simple:** Like a building's internal mail room that passes notes between flats and to the outside post.
+
+### VirtualBox (Oracle VM VirtualBox)
+**Meaning:** A free, cross-platform type-2 hypervisor that runs on Windows, macOS, Linux and Solaris hosts and runs guest operating systems in windows on the desktop. It is common for development, testing and learning.
+**Usage:** "Spin up a Linux guest in VirtualBox to test the installer before you touch the real server."
+**Related:** Hypervisor Type 2 (hosted), Vagrant, virtual machine, snapshot
+**Plain:** A free app that lets you run another operating system in a window on your own computer.
+**Simple:** Like having a second computer inside a window on your laptop, which you can reset any time.
+
+### VM sprawl
+**Meaning:** Uncontrolled growth in the number of virtual machines, often forgotten test or orphaned VMs, that waste compute, storage and licences and create unpatched security risks. Tagging, ownership, expiry policies and automation help contain it.
+**Usage:** "Half the cluster is VM sprawl; nobody knows who owns those test boxes from two years ago."
+**Related:** virtual machine, cloud cost, asset inventory, tagging
+**Plain:** When too many forgotten virtual computers pile up, wasting money and becoming security risks because nobody looks after them.
+**Simple:** Like a fridge full of old leftovers no one claims, taking up space and slowly going bad.
+
+### VMware ESXi and vSphere
+**Meaning:** ESXi is VMware's type-1 hypervisor installed directly on servers; vSphere is the wider platform that combines ESXi hosts with vCenter management for clusters, live migration (vMotion), high availability and distributed switching.
+**Usage:** "vMotion the VM to another ESXi host before we patch this one."
+**Related:** Hypervisor Type 1 (bare-metal), live migration, virtual switch, Proxmox VE
+**Plain:** Widely used business software for running many virtual computers on servers and managing them all centrally.
+**Simple:** Like a fleet manager controlling many delivery vans, moving loads between them without stopping deliveries.
+
+### Xen (Xen Project hypervisor)
+**Meaning:** An open-source type-1 hypervisor that runs a privileged control domain (dom0) alongside guest domains, supporting both paravirtualized and hardware-assisted guests. It powered early public clouds and is still used in some security-focused systems.
+**Usage:** "The older instances ran on Xen; the newer ones moved to a KVM-based hypervisor."
+**Related:** hypervisor, paravirtualization, KVM, Hypervisor Type 1 (bare-metal)
+**Plain:** Free software that runs directly on a server and splits it into several separate virtual computers.
+**Simple:** Like a landlord's office in one flat that manages all the other flats in the building.
+
+### sandboxed container runtime (gVisor, Kata Containers)
+**Meaning:** A container runtime that adds an extra isolation layer between containers and the host kernel: gVisor intercepts system calls in a user-space kernel, while Kata Containers runs each pod in a lightweight VM. Both trade some performance for stronger security.
+**Usage:** "Untrusted customer code runs with the gVisor runtime class so a kernel exploit can't reach the node."
+**Related:** container runtime, microVM (Firecracker), container escape, sandbox
+**Plain:** A way of running containers with an extra protective wall so that harmful code inside cannot reach the main machine.
+**Simple:** Like putting a visitor in a glass room inside the shop, so they can browse but can't touch the safe.
+
+### unikernel
+**Meaning:** A single-purpose machine image that compiles an application together with only the operating system libraries it needs into one address space, running directly on a hypervisor. It boots fast and has a small attack surface but is harder to debug.
+**Usage:** "The unikernel image is a few megabytes and boots in under 50 milliseconds."
+**Related:** microVM (Firecracker), hypervisor, library OS, container
+**Plain:** A program packaged with just the bare minimum of operating system it needs, so it runs as a tiny, fast, single-purpose virtual computer.
+**Simple:** Like a food truck carrying only what one dish needs, instead of a full restaurant kitchen.

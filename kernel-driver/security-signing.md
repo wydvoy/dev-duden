@@ -186,3 +186,38 @@
 **Related:** Smart Card, TPM, Windows Hello for Business
 **Plain:** Windows pretends to have a physical smart card, keeping its secret keys in a security chip built into the computer. Microsoft now recommends newer login methods instead.
 **Simple:** Instead of carrying a key card to the office door, your phone holds a copy locked inside it and opens the door the same way.
+
+### kernel-mode shadow stacks (kernel CET, Kernel-mode Hardware-enforced Stack Protection)
+**Meaning:** Use of the CPU's Control-flow Enforcement Technology (CET) shadow stack in kernel mode: the processor keeps a protected copy of return addresses and faults if a return address on the normal stack was changed. It blocks return-oriented programming attacks against the kernel.
+**Usage:** "Our old driver patches its own return address, so it crashes once kernel shadow stacks are turned on."
+**Related:** KASLR (Kernel Address Space Layout Randomization), VBS (virtualization-based security), Secure Kernel (VTL1)
+**Plain:** A processor feature that keeps a protected second copy of where each function should return to. If an attacker tampers with the normal copy, the system stops.
+**Simple:** Like keeping a sealed duplicate of your house key list; if someone swaps a key on the hook, the mismatch is noticed immediately.
+
+### kernel exploit mitigations (SMEP, SMAP, kCFG)
+**Meaning:** Hardware and OS features that make kernel bugs harder to exploit, such as SMEP and SMAP (blocking the kernel from executing or touching user memory), kernel address randomization and kernel control-flow guard. Drivers must avoid patterns these features forbid.
+**Usage:** "The exploit chain needed an info leak plus a SMEP bypass, so the mitigations bought us time to patch."
+**Related:** KASLR (Kernel Address Space Layout Randomization), kernel-mode shadow stacks (kernel CET, Kernel-mode Hardware-enforced Stack Protection), SMEP bypass
+**Plain:** Safety features in the processor and operating system core that make it much harder for attackers to turn a bug into a full takeover.
+**Simple:** Like a bank with alarms, randomly moved safes and locked inner doors: a broken window alone is not enough to rob it.
+
+### shim and MOK (Machine Owner Key)
+**Meaning:** Linux Secure Boot pieces: shim is a small Microsoft-signed bootloader that verifies the next boot stage, and MOK is a user-enrolled key list it trusts, letting owners sign their own kernels and modules such as out-of-tree drivers.
+**Usage:** "Sign the DKMS module and enroll the key with mokutil, or Secure Boot will refuse to load it."
+**Related:** Secure Boot, kernel module, Test Signing
+**Plain:** Parts of safe start-up on Linux. A small trusted loader checks what starts next, and owners can add their own approved keys so their drivers are allowed to load.
+**Simple:** Like a guest list at a door where the owner may add their own friends' names, not only those approved by the venue.
+
+### driver submission (Hardware Dev Center, Partner Center for hardware)
+**Meaning:** The Microsoft web portal and API where vendors upload signed driver packages for attestation signing or certified (WHQL) signing and publish them through Windows Update. It requires an EV code-signing certificate on the account.
+**Usage:** "Upload the CAB to Partner Center for attestation signing tonight so QA gets a Microsoft-signed build."
+**Related:** Attestation Signing, WHQL (Windows Hardware Quality Labs), catalog file (.cat)
+**Plain:** The website where hardware makers send their Windows drivers to be signed by Microsoft and possibly offered through Windows Update.
+**Simple:** Like sending a document to a notary office so it gets an official stamp before others will accept it.
+
+### Secure Kernel (VTL1, Virtual Trust Level 1)
+**Meaning:** A small, isolated Windows kernel that runs in a higher virtual trust level created by the hypervisor, separate from the normal kernel in VTL0. It enforces code integrity and protects secrets even if the normal kernel is compromised.
+**Usage:** "HVCI decisions happen in the Secure Kernel in VTL1, so a VTL0 driver can't just flip page protections."
+**Related:** VBS (virtualization-based security), HVCI (hypervisor-protected code integrity), hypervisor
+**Plain:** A tiny protected core of Windows that runs walled off from the regular core. It checks and guards important things even if the regular core is hacked.
+**Simple:** Like a vault inside a bank, with its own guards who don't take orders from the main lobby staff.

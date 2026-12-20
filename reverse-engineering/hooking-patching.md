@@ -573,3 +573,24 @@ Redirecting execution, intercepting calls and changing bytes: in memory and on d
 **Related:** context hijack, suspended process
 **Plain:** ResumeThread is the call that lets a paused thread continue running, after its saved state or code may have been changed.
 **Simple:** You press play on a paused video, and it continues from wherever the slider now points.
+
+### software cracking (cracking)
+**Meaning:** Modifying or analysing a program to remove or bypass copy protection, licence checks or trial limits, typically by patching conditional branches, emulating licence servers or generating valid keys. Illegal in many jurisdictions when used to pirate software.
+**Usage:** "The crack just flips the jump after the licence check, so the trial never expires."
+**Related:** patching a conditional branch (force branch), software licensing (license key, product key), keygen, DRM (digital rights management)
+**Plain:** Changing a program so it skips its own checks for a paid licence or a trial limit. Doing this to use software without paying is usually illegal.
+**Simple:** Like rewiring a parking barrier so it lifts even when no ticket is inserted.
+
+### Xposed / LSPosed (Android hooking framework)
+**Meaning:** Frameworks for rooted Android devices that inject into the Zygote process so modules can hook Java methods of any app or the system at runtime. LSPosed is the maintained successor that runs via Zygisk.
+**Usage:** "Write an LSPosed module that hooks the cert check so the app trusts our proxy."
+**Related:** API hook, Frida, root (rooting), Zygote
+**Plain:** Tools for Android phones with full owner access that let add-ons change how any app behaves while it runs, without editing the app itself.
+**Simple:** Like a stagehand who can feed any actor different lines mid-play without rewriting the script.
+
+### trainer (game trainer)
+**Meaning:** A standalone program that attaches to a running game and reads or writes its memory, or patches code, to provide cheats such as infinite health, ammo or money, usually toggled with hotkeys.
+**Usage:** "The trainer finds the ammo counter via a pointer chain, so it still works after the level reloads."
+**Related:** game hacking, Cheat Engine, pointer scan, binary patching
+**Plain:** A small helper program you run next to a game that changes numbers inside it, like lives or money, while you play.
+**Simple:** Like a hidden dial on a board game's bank that lets you print extra money whenever you like.

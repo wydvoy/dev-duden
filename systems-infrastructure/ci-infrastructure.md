@@ -370,3 +370,73 @@
 **Related:** continuous integration (CI), pipeline, Agent, build server
 **Plain:** A free tool a team runs on its own servers that automatically builds, tests and releases software, following steps written in a file called a Jenkinsfile.
 **Simple:** A tireless factory foreman who follows the written checklist every time a new batch of parts arrives.
+
+### dark launch
+**Meaning:** Deploying new code to production and running it on real traffic while its results are hidden from users, often via feature flags or shadow requests. It tests performance and correctness at scale before the visible release.
+**Usage:** "We dark launched the new ranking service, so it scores real queries but users still see the old results."
+**Related:** feature flag (feature toggle, flipper, flip), canary release, shadow traffic
+**Plain:** Putting a new feature live but hidden, so it runs on real usage behind the scenes before anyone sees it.
+**Simple:** A new chef cooks every order in the back for a week, but customers still get the old chef's plates.
+
+### deploy key
+**Meaning:** An SSH key granted access to a single repository, usually read-only, so a server or automation can clone or pull it without using a personal account's credentials.
+**Usage:** "Give the build box a read-only deploy key instead of someone's personal SSH key."
+**Related:** SSH (Secure Shell), Client secret, Service Account / Workload Identity
+**Plain:** A digital key that opens just one code project, often only for reading. Machines use it so they don't borrow a person's login.
+**Simple:** A spare key that opens only the garden shed, handed to the gardener instead of your house keys.
+
+### DORA metrics (four key metrics)
+**Meaning:** Four delivery measures from the DevOps Research and Assessment program: deployment frequency, lead time for changes, change failure rate and time to restore service. Together they gauge both speed and stability of software delivery.
+**Usage:** "Our DORA metrics show we deploy daily, but the change failure rate is creeping up."
+**Related:** MTTR (mean time to repair/recovery), CI/CD pipeline (pipeline, delivery pipeline), Error Budget
+**Plain:** Four numbers teams track to see how fast and how safely they ship software: how often, how quickly, how often it breaks, and how fast they fix it.
+**Simple:** A bakery tracking how often it bakes, how long an order takes, how many loaves burn and how fast it recovers.
+
+### ephemeral runner (just-in-time runner)
+**Meaning:** A CI runner created fresh for a single job and destroyed when the job ends, so no files, credentials or caches leak between builds and every job starts from a clean state.
+**Usage:** "Switch the release jobs to ephemeral runners so a compromised build can't poison the next one."
+**Related:** Runners / Agents, Runner Pool, immutable infrastructure
+**Plain:** A temporary build machine made for one task and thrown away afterwards. Each task gets a clean machine with nothing left over from before.
+**Simple:** A fresh paper cup for every customer instead of rinsing and reusing the same mug.
+
+### GitLab CI/CD (.gitlab-ci.yml)
+**Meaning:** GitLab's built-in continuous integration and delivery system, configured by a .gitlab-ci.yml file in the repository that defines stages and jobs executed by GitLab runners on each push or merge request.
+**Usage:** "Add a lint job to the test stage in .gitlab-ci.yml so it runs on every merge request."
+**Related:** GitHub Actions, CI/CD pipeline (pipeline, delivery pipeline), Runners / Agents
+**Plain:** The automatic build-and-test system that comes with GitLab. A settings file in the project tells it which steps to run every time code changes.
+**Simple:** A recipe card taped inside the kitchen that tells the staff exactly what to cook whenever a new order arrives.
+
+### CI/CD variables (pipeline secrets)
+**Meaning:** Named values, often secrets such as tokens and passwords, stored in the CI system's settings and injected into jobs as environment variables, with masking to hide them from logs and protection to limit them to trusted branches.
+**Usage:** "Store the registry token as a masked, protected CI variable, not in the YAML."
+**Related:** Environment variable (secret handling), hardcoded secrets, Dynamic secrets
+**Plain:** Passwords and settings kept safely by the build system and handed to each build step when it runs. They are hidden in logs so nobody sees them.
+**Simple:** A hotel safe that opens only for staff on duty, instead of a key taped under the doormat.
+
+### preview environment (ephemeral environment, review app)
+**Meaning:** A short-lived deployment created automatically for a pull request so reviewers can test the change on a real URL, then torn down when the request is merged or closed.
+**Usage:** "Check the preview environment link on the PR before approving the checkout redesign."
+**Related:** staging environment (staging, pre-production, preprod), CI/CD pipeline (pipeline, delivery pipeline), feature flags
+**Plain:** A temporary copy of the website or app built just for one proposed change, so people can try it before it goes live. It is deleted afterwards.
+**Simple:** A show home built to let buyers walk through a design before the real houses are built.
+
+### progressive delivery
+**Meaning:** Releasing a change to a growing share of users in controlled steps, using canaries, feature flags or traffic splitting, with automated metric checks that promote or roll back the release.
+**Usage:** "With progressive delivery the rollout stops itself at 5% if error rates jump."
+**Related:** canary release, feature flags, Canary analysis, Blue-Green Deployment
+**Plain:** Rolling out a new version to a few users first, then more and more, while watching for problems. If something goes wrong, it stops and undoes the change.
+**Simple:** Opening a new road one lane at a time, watching traffic before opening the next.
+
+### self-hosted runner
+**Meaning:** A CI runner that executes jobs on machines you operate, rather than the vendor's hosted fleet, used for special hardware, private network access or cost control, at the price of maintaining and securing it.
+**Usage:** "GPU tests run on a self-hosted runner because the hosted ones have no GPUs."
+**Related:** Runners / Agents, ephemeral runner (just-in-time runner), Runner Pool
+**Plain:** A build machine that your team owns and runs, instead of borrowing one from the build service. You get more control but must look after it.
+**Simple:** Cooking in your own kitchen instead of a rented one: your tools, your rules, your cleaning.
+
+### SLSA (Supply-chain Levels for Software Artifacts)
+**Meaning:** A security framework defining increasing levels of build integrity, based on verifiable provenance, hardened build platforms and tamper resistance, so consumers can check that an artifact was built from the expected source by the expected process.
+**Usage:** "We hit SLSA level 3 once the build ran on an isolated runner and signed its provenance."
+**Related:** provenance (build provenance), SBOM (software bill of materials), supply chain security (software supply chain, SBOM)
+**Plain:** A graded checklist that proves software was built honestly from the right source code. Higher levels mean it is harder for anyone to tamper with the build.
+**Simple:** Food safety grades on a restaurant door: higher grades mean stricter checks on how meals are made.

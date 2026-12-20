@@ -356,3 +356,122 @@
 **Related:** privileged helper tool, launch daemon, deprecated API
 **Plain:** An older, now-retired Apple method for installing helper programs with full system rights, using a settings file for system background jobs.
 **Simple:** An old app installed its trusted helper the old way; newer apps use a simpler official request instead.
+
+### Apple Silicon (arm64 Mac)
+**Meaning:** Apple's ARM-based M-series chips used in Macs since 2020; apps need an arm64 or universal build to run natively, while x86_64-only builds run through Rosetta 2 translation with some performance cost.
+**Usage:** "The plugin only ships x86_64, so on Apple Silicon the whole app falls back to Rosetta."
+**Related:** Rosetta 2, Universal Binary (fat binary), ARM64, macOS
+**Plain:** The chips Apple has put in Macs since 2020. Programs built for older Intel Macs still run through a translator, but programs built for these chips run faster.
+**Simple:** Like a film dubbed into your language versus one with live interpreting: both work, but the dubbed one runs smoother.
+
+### AppleScript (osascript)
+**Meaning:** Apple's English-like scripting language for automating macOS apps by sending them Apple Events; scripts run from Script Editor, Shortcuts or the osascript command, and controlling another app needs the user's Automation permission.
+**Usage:** "Just call osascript to tell Finder to reveal the file instead of writing Objective-C."
+**Related:** Apple Events / Automation permission, Shortcuts, automation, launchd
+**Plain:** A simple scripting language on Macs that lets you tell apps what to do, like opening files or sending emails, so repetitive tasks run by themselves.
+**Simple:** Like leaving a note for a helpful assistant: open Mail, write to Sam, attach the report.
+
+### Application Support folder (~/Library/Application Support)
+**Meaning:** The standard per-user macOS directory where apps store data files, databases and state they create, while preferences go in ~/Library/Preferences and disposable data in ~/Library/Caches. Sandboxed apps get an equivalent path inside their container.
+**Usage:** "Store the database under Application Support, not in Documents, so users don't see it."
+**Related:** UserDefaults, App Sandbox, macOS, cache directory
+**Plain:** The usual hidden folder on a Mac where programs keep their own working files, like saved data and databases, separate from your documents.
+**Simple:** Like the staff room in a shop: the shop keeps its supplies there, out of the customers' way.
+
+### Core Graphics (Quartz 2D)
+**Meaning:** Apple's low-level C drawing API for paths, gradients, images, transforms and PDF output, using a CGContext with a bottom-left origin; it underlies higher-level drawing in AppKit and UIKit.
+**Usage:** "Render the chart with Core Graphics into a CGContext and cache the bitmap."
+**Related:** Core Animation, AppKit, UIKit, 2D rendering
+**Plain:** Apple's basic toolkit for drawing shapes, lines, pictures and text onto the screen or into a PDF.
+**Simple:** Like a set of pens, rulers and stencils that every Mac app can borrow to draw what it needs.
+
+### document-based app (NSDocument)
+**Meaning:** A macOS app architecture where each window edits one document, with NSDocument handling reading, writing, autosave, versions, undo and dirty-state tracking, and NSDocumentController managing open documents and recent files.
+**Usage:** "Make it a document-based app and NSDocument gives us autosave and Revert To for free."
+**Related:** AppKit, autosave, undo manager, NSWindowController / NSViewController
+**Plain:** A way of building Mac apps where every window shows one file. The system then handles saving, autosave and file history automatically.
+**Simple:** Like a word processor where each open letter gets its own window and saves itself in the background.
+
+### kernel extension (kext)
+**Meaning:** A loadable macOS kernel module bundle, used for drivers and low-level hooks, that runs with full kernel privileges; Apple has deprecated kexts in favour of user-space system extensions and requires explicit user approval to load them.
+**Usage:** "The old VPN client still installs a kext, so it needs reduced security on Apple Silicon."
+**Related:** system extension (DriverKit, Network Extension), kernel module, device driver, macOS
+**Plain:** An add-on that plugs directly into the core of macOS with full control. Apple is phasing these out because a buggy one can crash or endanger the whole machine.
+**Simple:** Like letting a contractor work inside the building's engine room instead of at a service window outside.
+
+### NSApplication (NSApp)
+**Meaning:** The AppKit singleton, reachable as NSApp, that runs a macOS app's main event loop, dispatches events to windows, manages the menu bar, activation and termination, and forwards lifecycle callbacks to its delegate.
+**Usage:** "Call NSApp.activate before showing the window or it opens behind everything."
+**Related:** AppKit, message loop, NSMenu (NSMenuItem), app delegate
+**Plain:** The single object in every Mac app that runs the app: it receives clicks and key presses, manages the menu bar and tells the app when to start or quit.
+**Simple:** Like a receptionist who answers every call and sends each to the right desk.
+
+### NSMenu (NSMenuItem)
+**Meaning:** The AppKit class for menus; the app's main menu is an NSMenu shown in the global macOS menu bar, with NSMenuItems wired to actions through the responder chain and validated before display.
+**Usage:** "The menu item stays grey because nothing in the responder chain implements its action."
+**Related:** NSApplication (NSApp), responder chain, keyboard shortcut, AppKit
+**Plain:** The part of a Mac app that builds menus, including the menu bar at the top of the screen that changes with the app in front.
+**Simple:** Like the specials board at a café that changes depending on which café you walk into.
+
+### NSWindowController (NSViewController)
+**Meaning:** AppKit controller classes: NSWindowController owns and manages a window's lifecycle and loading, while NSViewController manages one view hierarchy within it, enabling modular screens and storyboard-based layouts.
+**Usage:** "Split the inspector into its own NSViewController instead of stuffing it into the window controller."
+**Related:** AppKit, view controller, document-based app (NSDocument), MVC
+**Plain:** Helper pieces in Mac apps: one looks after a whole window, another looks after one section inside it, keeping the code tidy.
+**Simple:** Like a building manager for the whole flat and separate room keepers for each room.
+
+### system extension (DriverKit, Network Extension)
+**Meaning:** A macOS extension that runs in user space instead of the kernel, such as DriverKit drivers, Network Extension filters and VPNs, and Endpoint Security clients, installed from an app bundle with user approval as the replacement for kexts.
+**Usage:** "Port the USB driver to DriverKit so it ships as a system extension, not a kext."
+**Related:** kernel extension (kext), Endpoint Security framework, device driver, macOS
+**Plain:** A safer kind of Mac add-on for drivers, VPNs and security tools that runs outside the system's core, so a bug cannot bring down the whole computer.
+**Simple:** Like serving customers through a hatch instead of letting them into the kitchen.
+
+### Cocoa Bindings
+**Meaning:** An AppKit technology that connects view properties to model values declaratively via key-value coding and observing, often through NSController objects, so UI and data stay in sync with little glue code.
+**Usage:** "The table updates by itself because it's wired up with Cocoa Bindings to the array controller."
+**Related:** data binding (XAML binding), KVO (key-value observing), AppKit, MVVM (Model-View-ViewModel)
+**Plain:** A Mac feature that links what's on screen to the app's data, so changing one automatically updates the other without extra code.
+**Simple:** Like a thermostat display that changes the moment the heating setting does, and the other way round.
+
+### defaults (macOS defaults command)
+**Meaning:** A macOS command-line tool that reads, writes and deletes user preference values stored in plist domains, such as defaults write com.example.app Key -bool true, often used to set hidden settings.
+**Usage:** "Run defaults delete on the app's domain to reset its preferences."
+**Related:** UserDefaults, plist, Info.plist, Terminal
+**Plain:** A Mac command that lets you see or change an app's saved settings, including hidden ones, by typing in the terminal.
+**Simple:** Like opening the back panel of a TV to flip switches that the remote doesn't show.
+
+### key window (main window)
+**Meaning:** On macOS the key window is the one receiving keyboard input, while the main window is the frontmost document window that menu commands act on; they differ when a panel like an inspector has focus.
+**Usage:** "The find panel is key, but Save still targets the main window behind it."
+**Related:** NSPanel (NSPopover), responder chain, focus, AppKit
+**Plain:** On a Mac, the key window is where your typing goes, and the main window is the document that menu commands work on. Usually the same, sometimes not.
+**Simple:** Like talking to a cashier while your shopping basket stays at the main counter.
+
+### LSUIElement (agent app)
+**Meaning:** An Info.plist key that marks a macOS app as an agent: it runs without a Dock icon or main menu bar, typical for menu bar utilities and background helpers, while still able to show windows.
+**Usage:** "Set LSUIElement so the menu bar app doesn't put an icon in the Dock."
+**Related:** Info.plist, menu bar extra (status item), launchd, background app
+**Plain:** A setting that hides a Mac app from the Dock, so it lives quietly as a small icon in the top menu bar or works in the background.
+**Simple:** Like a doorman who stays outside the main hall but is always there when you need help.
+
+### NSPanel (NSPopover)
+**Meaning:** AppKit classes for auxiliary UI: NSPanel is a window subclass for floating utility windows like inspectors and palettes, and NSPopover shows transient content anchored to a view with an arrow.
+**Usage:** "Show the colour picker in an NSPopover anchored to the swatch instead of a separate window."
+**Related:** key window (main window), sheet (macOS sheet dialog), AppKit, tooltip
+**Plain:** Small helper windows in Mac apps: floating tool palettes, and pop-up bubbles that point at a button and disappear when you click elsewhere.
+**Simple:** Like a sticky note attached to a page, pointing at a word, removed when you're done.
+
+### sheet (macOS sheet dialog)
+**Meaning:** A document-modal dialog that slides from a window's title bar and blocks only that window, not the whole app, commonly used for save panels and confirmations; it is presented with beginSheet and ends with a completion handler.
+**Usage:** "Show the save dialog as a sheet so the other documents stay usable."
+**Related:** modal dialog, NSPanel (NSPopover), document-based app (NSDocument), AppKit
+**Plain:** A pop-up question that drops down from the top of one Mac window and only blocks that window, so the rest of the app keeps working.
+**Simple:** Like a note clipped to one folder that you must answer before working on that folder, while other folders stay open.
+
+### vibrancy (NSVisualEffectView)
+**Meaning:** The macOS translucent material effect that blurs and tints content behind a window or sidebar, provided by NSVisualEffectView with materials such as sidebar or menu, and adjusting text contrast to stay legible.
+**Usage:** "Put the sidebar in an NSVisualEffectView so it gets the standard vibrancy."
+**Related:** Mica (Acrylic, Windows materials), dark mode integration, AppKit, blur
+**Plain:** The frosted-glass look on Mac sidebars and menus, where whatever is behind shows through softly blurred.
+**Simple:** Like looking through a frosted bathroom window: you see colours and shapes but not details.

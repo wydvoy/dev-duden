@@ -248,3 +248,38 @@ Keeping a database restorable: backup shapes, log shipping, point-in-time recove
 **Related:** snapshot, restore drill, shadow table
 **Plain:** A throwaway copy of a database made from a disk picture or backup, used for testing, practice runs or moving data.
 **Simple:** You copy a game save to try a risky move, then delete the copy afterwards.
+
+### cross-region backup copy
+**Meaning:** Automatically copying backups or snapshots to a second geographic region, so data can be restored if the primary region fails. It is a core disaster recovery control, separate from live replication.
+**Usage:** "Enable cross-region backup copy; a regional outage should not take the backups with it."
+**Related:** cross-region replication, Off-site / Offline Backup, Backup Strategies (3-2-1)
+**Plain:** Sending copies of backups to a data center far away, so a disaster in one place cannot destroy both.
+**Simple:** Keeping copies of family photos at a relative's house in another city.
+
+### flashback query (AS OF query, time-travel query)
+**Meaning:** A query that reads data as it was at an earlier time or version, using retained undo data or versioned storage, for example with AS OF TIMESTAMP. It recovers from mistakes without a full restore.
+**Usage:** "Use a flashback query AS OF ten minutes ago to recover the rows the bad update overwrote."
+**Related:** point-in-time recovery (PITR, time travel recovery), MVCC (multi-version concurrency control), undo log
+**Plain:** Asking the database to show the data as it looked at a past moment, without restoring the whole thing from backup.
+**Simple:** Opening a document's version history to read what a paragraph said this morning.
+
+### pg_basebackup / Percona XtraBackup
+**Meaning:** Physical backup tools that copy a running database's data files: pg_basebackup for PostgreSQL via the replication protocol, and XtraBackup for MySQL/InnoDB with hot, non-blocking copies. They are used for full backups and seeding replicas.
+**Usage:** "Seed the new replica with pg_basebackup instead of a logical dump; it is much faster."
+**Related:** physical backup, base backup (full backup), hot backup (online backup)
+**Plain:** Tools that copy a database's actual storage files while it keeps running, for quick full backups or cloning.
+**Simple:** Photocopying every page of a ledger while the accountant keeps writing in it.
+
+### pg_dump / mysqldump
+**Meaning:** Standard command-line tools that export a PostgreSQL or MySQL database as SQL statements or an archive file. They produce portable logical backups and are slower than physical backups for large data.
+**Usage:** "Take a pg_dump of just the billing schema before running the migration."
+**Related:** logical backup (logical dump), physical backup, Seed data
+**Plain:** Basic tools that save a database's contents as a file of instructions that can recreate it on another server.
+**Simple:** Writing out the whole recipe book by hand so anyone can rebuild it in another kitchen.
+
+### pgBackRest / WAL-G
+**Meaning:** Backup tools for PostgreSQL that combine full and incremental physical backups with continuous WAL archiving to object storage, enabling point-in-time recovery, compression, encryption and parallel restore.
+**Usage:** "pgBackRest pushes WAL to S3 every minute, so we can restore to any point in the last two weeks."
+**Related:** continuous archiving (WAL archiving), point-in-time recovery (PITR, time travel recovery), incremental backup
+**Plain:** Tools that regularly back up a PostgreSQL database and keep a running log of changes, so it can be restored to almost any moment.
+**Simple:** A full photo of your desk each night plus a video of every change during the day.

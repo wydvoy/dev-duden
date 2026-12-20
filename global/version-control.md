@@ -127,3 +127,185 @@ Terms for Git and everyday version control workflows.
 **Related:** Git, Git repository (code repository), branch (Git branch)
 **Plain:** A system that keeps a history of every change to a project's files, so people can work together and go back to any earlier version.
 **Simple:** A document's full edit history, where you can see who changed what and restore any older copy.
+
+### amend (git commit --amend)
+**Meaning:** Replacing the most recent commit with a new one that includes staged changes or an edited message. Because it creates a new commit hash, amending a commit that was already pushed requires a force push.
+**Usage:** "I forgot a file; I'll amend the commit before opening the PR."
+**Related:** Git commit (changeset), force push (git push --force), interactive rebase (git rebase -i), commit message
+**Plain:** Fixing your last saved change in version control, for example adding a forgotten file or correcting the message, instead of making a new save.
+**Simple:** Like reopening an envelope you just sealed to add a forgotten page before posting it.
+
+### blame (git blame, annotate)
+**Meaning:** A version control command that shows, for each line of a file, the commit, author and date that last changed it. It helps find why and when code changed, not who to fault, and can ignore formatting-only commits.
+**Usage:** "Run blame on that line to find the commit that added the timeout and read its PR."
+**Related:** Git commit (changeset), commit hash (commit SHA, commit ID), bisection (git bisect)
+**Plain:** A tool that shows, line by line, which change last touched each part of a file and when, so you can find out why it was written.
+**Simple:** Like a shared document's edit history that tells you who last changed each sentence and when.
+
+### commit hash (commit SHA, commit ID)
+**Meaning:** The unique identifier of a Git commit, a cryptographic hash (SHA-1, or SHA-256 in repositories that opt in) of its content, parents and metadata. Any change to history produces different hashes, and a short prefix is usually enough to reference a commit.
+**Usage:** "Which commit hash is deployed? Paste the first seven characters."
+**Related:** Git commit (changeset), Git object model (blob, tree, commit object), HEAD (detached HEAD)
+**Plain:** A long, unique code that names one saved change in a project's history. It changes if anything in that change or its past is altered.
+**Simple:** Like a fingerprint for a saved version: unique, and different the moment anything about it changes.
+
+### conflict marker
+**Meaning:** The lines Git inserts into a file during a merge conflict, <<<<<<<, ======= and >>>>>>>, to separate your version from the incoming version. They must be resolved and removed before committing, and leftover markers break builds.
+**Usage:** "The build failed because a conflict marker slipped into the config during the rebase."
+**Related:** merge conflict (conflict, three-way merge), merge (git merge), rebase (git rebase)
+**Plain:** Special lines placed in a file when two people's changes clash, showing both versions so someone can choose what to keep.
+**Simple:** Like a teacher writing both students' answers side by side with arrows, asking you to decide which stays.
+
+### conventional commits
+**Meaning:** A commit message convention with a structured prefix such as feat:, fix: or chore:, an optional scope and a breaking-change marker. Tools read it to generate changelogs and determine semantic version bumps automatically.
+**Usage:** "Write it as 'fix(auth): handle expired tokens' so the release tool bumps the patch version."
+**Related:** commit message, semantic versioning (semver), release notes (changelog, what's new)
+**Plain:** A shared rule for writing change notes with a short label at the start, like "fix" or "feat", so tools can sort and summarize them automatically.
+**Simple:** Like labelling every receipt "food", "travel" or "rent" so an app can total your spending by category.
+
+### fast-forward merge
+**Meaning:** A merge where the target branch has no new commits of its own, so Git simply moves its pointer forward to the source branch's tip without creating a merge commit. It keeps history linear.
+**Usage:** "Main hasn't moved since you branched, so it'll be a fast-forward merge."
+**Related:** merge (git merge), merge commit, linear history, rebase (git rebase)
+**Plain:** Joining two lines of work when one simply continues the other, so the history just moves forward with no extra joining step.
+**Simple:** Like catching up on a TV series: no plot to reconcile, you just skip ahead to the latest episode.
+
+### force push (git push --force)
+**Meaning:** Pushing local history to a remote branch even when it does not contain the remote's commits, overwriting them. It is needed after rebasing or amending, but on shared branches it can destroy others' work; --force-with-lease is the safer variant.
+**Usage:** "I rebased my branch, so I'll force push with lease; nobody else works on it."
+**Related:** push (git push), rebase (git rebase), amend (git commit --amend), interactive rebase (git rebase -i)
+**Plain:** Making the shared copy of your project match your copy exactly, even if that erases changes others had added there.
+**Simple:** Like replacing a shared whiteboard with your own photo of it, wiping anything someone wrote since.
+
+### Git Flow (gitflow branching model)
+**Meaning:** A branching model with long-lived main and develop branches plus feature, release and hotfix branches, each with defined merge rules. It suits scheduled, versioned releases but is heavier than trunk-based development for continuous delivery.
+**Usage:** "We dropped Git Flow for trunk-based development once we started deploying daily."
+**Related:** trunk-based development, release branch, feature branch, hotfix (bugfix release, emergency patch)
+**Plain:** A set of rules for organizing parallel lines of work in a project, with separate lines for new features, releases and urgent fixes.
+**Simple:** Like a kitchen with separate stations for prep, plating and urgent orders, each passing dishes along in a set order.
+
+### git hooks (pre-commit hook)
+**Meaning:** Scripts Git runs automatically at events such as before a commit, before a push or after a merge, stored in .git/hooks or managed by tools. Teams use them to run linters, formatters and tests before code leaves a developer's machine.
+**Usage:** "The pre-commit hook runs the formatter, so the CI style check never fails."
+**Related:** Linter, Git commit (changeset), CI (continuous integration)
+**Plain:** Small scripts that run by themselves at certain moments, like just before you save a change, to check or tidy your work.
+**Simple:** Like a spell checker that pops up automatically before an email is sent.
+
+### HEAD (detached HEAD)
+**Meaning:** Git's pointer to the currently checked-out commit, normally via a branch name. In detached HEAD state it points directly at a commit, so new commits belong to no branch and can be lost unless a branch is created.
+**Usage:** "You're in detached HEAD after checking out the tag; create a branch before committing."
+**Related:** branch (Git branch), commit hash (commit SHA, commit ID), working tree (working directory)
+**Plain:** A marker showing which saved version of the project you are currently looking at. If it isn't attached to a named line of work, new changes can get lost.
+**Simple:** Like a bookmark: normally it follows the chapter you're reading; loose in the book, it's easy to lose your place.
+
+### interactive rebase (git rebase -i)
+**Meaning:** A rebase mode that opens a list of commits so you can reorder, edit, reword, squash, fix up or drop them before replaying them. It is used to clean up local history before review or merge.
+**Usage:** "Do an interactive rebase to squash the 'fix typo' commits before I review."
+**Related:** rebase (git rebase), squash (squash commits, squash merge), amend (git commit --amend), force push (git push --force)
+**Plain:** A way to tidy up your recent saved changes by reordering, combining, editing or removing them before sharing.
+**Simple:** Like editing a photo album before showing it: reorder pages, merge duplicates and remove blurry shots.
+
+### merge commit
+**Meaning:** A commit with two or more parents that records the joining of branches. It preserves the full branch history and when integration happened, unlike a fast-forward or squash merge.
+**Usage:** "Keep the merge commit so we can revert the whole feature in one step."
+**Related:** merge (git merge), fast-forward merge, squash (squash commits, squash merge), linear history
+**Plain:** A special saved change that marks the point where two lines of work were joined together.
+**Simple:** Like the spot on a map where two rivers meet and flow on as one.
+
+### release branch
+**Meaning:** A branch cut from the main line to stabilize a specific release: only fixes go in, while new features continue on main. Patches made there are tagged as releases and merged or cherry-picked back.
+**Usage:** "The 4.2 release branch is frozen; cherry-pick only the crash fix into it."
+**Related:** Git Flow (gitflow branching model), Cherry-Pick (Release Branching), hotfix (bugfix release, emergency patch), feature branch
+**Plain:** A separate copy of the project made to prepare one version for release, where only fixes are allowed while new work continues elsewhere.
+**Simple:** Like setting aside a finished cake for decorating while the kitchen keeps baking the next one.
+
+### reset (git reset, soft vs hard reset)
+**Meaning:** A Git command that moves the current branch to another commit. --soft keeps changes staged, --mixed unstages them, and --hard discards them from the working tree too, which can lose uncommitted work.
+**Usage:** "Do a soft reset to undo the last commit but keep the changes staged."
+**Related:** git revert (revert commit), Git index (staged changes), working tree (working directory), HEAD (detached HEAD)
+**Plain:** A command that moves your project back to an earlier saved point. Gentle versions keep your recent edits; the harsh version throws them away.
+**Simple:** Like rewinding a recording: you can keep the cut-out bits on the side or delete them for good.
+
+### git revert (revert commit)
+**Meaning:** Creating a new commit that applies the inverse of an earlier commit, undoing its changes without rewriting history. It is the safe way to undo something already pushed to a shared branch.
+**Usage:** "Don't force push main; revert the bad commit so history stays intact."
+**Related:** reset (git reset, soft vs hard reset), rollback (deploy rollback, revert), Git commit (changeset)
+**Plain:** Undoing an earlier change by adding a new change that cancels it out, so the history still shows both.
+**Simple:** Like a bank posting a refund rather than erasing the original charge from your statement.
+
+### stash (git stash)
+**Meaning:** Temporarily saving uncommitted changes onto a stack and restoring a clean working tree, so you can switch tasks or branches. Later git stash pop reapplies them.
+**Usage:** "Stash your changes, pull the hotfix branch, then pop them back."
+**Related:** working tree (working directory), Git index (staged changes), branch (Git branch)
+**Plain:** Setting aside unfinished work for a moment so you can do something else, then bringing it back later.
+**Simple:** Like sweeping a half-done puzzle into a box to clear the table for dinner, then tipping it back out.
+
+### submodule (git submodule)
+**Meaning:** A Git repository embedded inside another at a pinned commit, recorded by path and URL. It keeps external code versioned separately, but contributors must initialize and update submodules explicitly, which often causes confusion.
+**Usage:** "After cloning, run git submodule update --init or the vendored library folder will be empty."
+**Related:** Git repository (code repository), Monorepo, commit hash (commit SHA, commit ID)
+**Plain:** A separate project placed inside your project and locked to one specific version of it.
+**Simple:** Like a book that includes another author's chapter, always the exact edition you chose, until you swap it on purpose.
+
+### upstream branch (tracking branch)
+**Meaning:** The remote branch that a local branch is linked to, so git pull, git push and status commands know where to sync and can report ahead and behind counts. It is set with git push -u or --set-upstream.
+**Usage:** "Push with -u the first time so the branch tracks its upstream."
+**Related:** push (git push), pull (git pull), branch (Git branch)
+**Plain:** The shared online copy of a line of work that your local copy is linked to, so your tools know where to send and fetch changes.
+**Simple:** Like pairing your phone's notes with one cloud folder so it always knows where to sync.
+
+### working tree (working directory)
+**Meaning:** The checked-out files on disk that you actually edit, as distinct from the repository's history and the staging index. Git compares them to the index to report modified and untracked files.
+**Usage:** "Your working tree is dirty, so commit or stash before switching branches."
+**Related:** Git index (staged changes), Git repository (code repository), stash (git stash)
+**Plain:** The actual files you see and edit on your computer, as opposed to the saved history of the project.
+**Simple:** Like the papers spread on your desk, as opposed to the filed copies in the cabinet.
+
+### Git object model (blob, tree, commit object)
+**Meaning:** Git stores history as content-addressed objects: blobs hold file contents, trees map names to blobs and subtrees, commits point to a tree plus parent commits, and tags name objects. Identical content is stored once, keyed by its hash.
+**Usage:** "Renames are cheap because the blob is the same; only the tree object changes."
+**Related:** commit hash (commit SHA, commit ID), Git commit (changeset), Content hash
+**Plain:** The way Git stores a project internally: file contents, folder listings and saved versions are each kept as pieces named by a fingerprint of their content.
+**Simple:** Like a library storing each unique page once, with indexes listing which pages make each book edition.
+
+### hunk (diff hunk)
+**Meaning:** A contiguous block of changed lines in a diff, with surrounding context and a header like @@ -10,4 +10,6 @@ giving line positions. Tools let you stage, review or revert individual hunks.
+**Usage:** "Stage only the second hunk; the first one is debug logging."
+**Related:** diff (unified diff), Git index (staged changes), diff algorithm (Myers diff)
+**Plain:** One block of changed lines when comparing two versions of a file, shown with a few unchanged lines around it for context.
+**Simple:** Like a single highlighted paragraph in a marked-up essay, among other paragraphs left untouched.
+
+### linear history
+**Meaning:** A commit history that forms a single straight line with no merge commits, kept by rebasing or squash-merging. It makes logs, bisecting and reverting easier at the cost of hiding when branches were integrated.
+**Usage:** "The repo enforces linear history, so rebase onto main before merging."
+**Related:** rebase (git rebase), squash (squash commits, squash merge), merge commit, fast-forward merge
+**Plain:** A project history that reads as one straight line of changes, with no side branches joining in.
+**Simple:** Like a diary with one entry per day in order, rather than several notebooks stitched together.
+
+### reflog (reference log)
+**Meaning:** Git's local, per-repository record of every position HEAD and each branch tip has pointed to, including after resets, rebases and amends. It lets you find and restore commits that no branch references any more, until they expire.
+**Usage:** "Don't panic about the bad reset; grab the old commit hash from the reflog and branch off it."
+**Related:** commit, rebase (git rebase), branch (Git branch), git reset
+**Plain:** A private history Git keeps of where your work pointed over time. It lets you recover work that seems lost after an undo or rewrite.
+**Simple:** Like a browser's history: even after you close a tab, you can still find the page you visited earlier.
+
+### shallow clone (git clone --depth)
+**Meaning:** A Git clone that downloads only the most recent commits up to a given depth instead of the full history. It makes CI checkouts of large repositories much faster, but history-dependent commands like blame or bisect see only part of it.
+**Usage:** "Use a shallow clone in the pipeline; the build doesn't need ten years of history."
+**Related:** clone, sparse checkout, partial clone, CI pipeline
+**Plain:** Copying a project's code with only its latest changes instead of its whole history. It is faster and smaller, but older history is missing.
+**Simple:** Taking home only this week's newspapers instead of the library's entire archive.
+
+### signed commit (GPG-signed commit, SSH-signed commit)
+**Meaning:** A commit carrying a cryptographic signature made with the author's GPG, SSH or X.509 key, which hosts and tools can verify. It proves the commit came from the key holder and was not altered, since the author field alone is trivially forged.
+**Usage:** "Branch protection now requires signed commits, so set up your SSH signing key before pushing."
+**Related:** commit, branch protection rule (protected branch, branch rule), code signing, public-key cryptography
+**Plain:** A saved code change stamped with a digital signature that proves who made it and that nobody changed it afterwards.
+**Simple:** A letter sealed with your personal wax stamp: anyone can check the seal is yours and unbroken.
+
+### sparse checkout (git sparse-checkout)
+**Meaning:** A Git feature that populates the working tree with only selected directories or paths while the repository still tracks everything. It keeps checkouts of large monorepos small and fast, often combined with partial or shallow clones.
+**Usage:** "Set up a sparse checkout of just the payments service; the full monorepo takes forever to check out."
+**Related:** shallow clone (git clone --depth), monorepo, working tree, partial clone
+**Plain:** Getting only the folders you need from a huge shared code project, instead of every file in it.
+**Simple:** Borrowing just the two chapters you need from a giant encyclopedia set instead of carrying home all thirty volumes.

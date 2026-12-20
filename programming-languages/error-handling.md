@@ -452,3 +452,38 @@
 **Related:** exception, finally, error handling, stack unwinding
 **Plain:** A way of saying "try this, and if something goes wrong, do this instead" so the program can recover rather than crash.
 **Simple:** Try to pay by card; if the card is declined, pay with cash instead of walking out.
+
+### checked vs unchecked exceptions
+**Meaning:** In Java, checked exceptions must be declared in a method's signature or caught, enforced by the compiler, while unchecked exceptions (runtime exceptions and errors) need not be. Most other languages use only unchecked exceptions.
+**Usage:** "Wrap the IOException in an unchecked exception so every caller doesn't need a throws clause."
+**Related:** exception handling, exception hierarchy (custom exception), error handling, Java
+**Plain:** Some languages force programmers to handle certain kinds of errors in advance, while other errors are allowed to go unhandled.
+**Simple:** Some forms make the 'emergency contact' field mandatory, while others leave it optional and hope nothing goes wrong.
+
+### exception hierarchy (custom exception)
+**Meaning:** Organizing error types by inheritance so code can catch a broad category or a specific case, and defining custom exception classes for domain errors. Callers can then handle, for example, all NetworkError subtypes in one place.
+**Usage:** "Throw a PaymentDeclined that extends PaymentError so the checkout can catch the whole family."
+**Related:** exception handling, checked vs unchecked exceptions, inheritance (class inheritance), error handling
+**Plain:** Grouping kinds of errors into families, so a program can react to a whole family or just one specific problem.
+**Simple:** A hospital triage: some staff handle any injury, while a specialist is called only for broken bones.
+
+### errno
+**Meaning:** A thread-local integer in C and POSIX that library and system calls set to a code like ENOENT or EINTR when they fail. It must be read right after the failing call, since later calls may overwrite it.
+**Usage:** "open() returned -1; check errno before logging, or the printf may clobber it."
+**Related:** POSIX (Portable Operating System Interface), error code mapping (errno translation), return code, error handling
+**Plain:** A number set by the system that tells a C program why the last operation failed, such as 'file not found'.
+**Simple:** A note left on the counter saying why the delivery failed; read it now, because the next courier will replace it.
+
+### exception safety guarantee (basic, strong, nothrow)
+**Meaning:** Promises about program state after an exception: basic means no leaks and valid but unspecified state, strong means the operation rolls back completely, and nothrow means it never throws. They come from C++ but apply to any language with exceptions.
+**Usage:** "push_back gives the strong guarantee, so on failure the vector is unchanged."
+**Related:** exception handling, copy-and-swap idiom, RAII (Resource Acquisition Is Initialization), invariant
+**Plain:** A promise about what condition things are left in if an operation fails partway: still usable, fully undone, or guaranteed never to fail.
+**Simple:** A bank transfer that either completes fully or leaves both accounts exactly as before, never halfway.
+
+### null object pattern
+**Meaning:** A design pattern that replaces null with an object implementing the expected interface but doing nothing or returning neutral defaults. Callers can then call methods without null checks.
+**Usage:** "Return a NullLogger instead of null so the code can always call log() safely."
+**Related:** design pattern, null pointer dereference, option type (Option / Maybe), default value
+**Plain:** Instead of 'nothing', you hand over a stand-in that behaves politely and does nothing, so nobody trips over an empty value.
+**Simple:** A blank placeholder on a team roster who just says 'pass' every turn, so the game never stalls.

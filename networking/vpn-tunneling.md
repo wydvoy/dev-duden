@@ -451,3 +451,73 @@
 **Related:** VPN, OpenVPN, IPsec, public key cryptography
 **Plain:** A newer, simpler and faster way to build secure private connections between computers.
 **Simple:** A modern lock with one key type, replacing a complicated old lock with dozens of settings.
+
+### DMVPN (Dynamic Multipoint VPN)
+**Meaning:** A hub-and-spoke VPN design, mainly on Cisco routers, combining mGRE tunnels, NHRP address resolution and IPsec. Spokes register with the hub and can build direct spoke-to-spoke tunnels on demand without configuring each pair.
+**Usage:** "With DMVPN the branch offices talk directly once NHRP resolves the peer, so traffic stops hairpinning through headquarters."
+**Related:** GRE (Generic Routing Encapsulation), IPsec, site-to-site VPN
+**Plain:** A way to connect many branch office networks securely through a central site, where branches can also open direct private links to each other when needed.
+**Simple:** Branch offices all know headquarters' number, ask it for another branch's number, then call each other directly.
+
+### Geneve (Generic Network Virtualization Encapsulation)
+**Meaning:** A UDP-based overlay encapsulation protocol for network virtualization that carries a virtual network ID plus extensible type-length-value options. It was designed to unify and succeed earlier overlays such as VXLAN and NVGRE, and is used by cloud networks and SDN platforms.
+**Usage:** "The cloud's virtual network uses Geneve, so you'll see UDP 6081 between hypervisors in the capture."
+**Related:** tunnel / encapsulation, GRE (Generic Routing Encapsulation), overlay
+**Plain:** A method of wrapping network traffic from virtual machines inside ordinary packets so many separate virtual networks can share the same physical network, with room for extra labels.
+**Simple:** Putting each customer's letters in a labeled outer envelope so one courier can carry mail for many companies without mixing it.
+
+### GRE (Generic Routing Encapsulation)
+**Meaning:** A simple tunneling protocol that wraps packets of almost any network protocol inside IP packets, creating a virtual point-to-point link. GRE adds no encryption, so it is often combined with IPsec.
+**Usage:** "We run OSPF across a GRE tunnel because plain IPsec won't carry the multicast routing traffic."
+**Related:** GRE over IPsec, tunnel / encapsulation, IPsec, VPN (virtual private network)
+**Plain:** A basic way to wrap one network's traffic inside regular internet packets so two distant networks act as if directly connected. It does not hide or protect the contents.
+**Simple:** Putting a letter inside a second envelope addressed to a far office, which opens it and delivers the inner letter locally.
+
+### IP-in-IP tunnel (IPIP, 6in4)
+**Meaning:** Encapsulating one IP packet directly inside another IP header with minimal overhead. IPIP carries IPv4 in IPv4; 6in4 carries IPv6 inside IPv4 so IPv6 traffic can cross networks that only support IPv4.
+**Usage:** "The office has no native IPv6, so we use a 6in4 tunnel to a broker until the ISP catches up."
+**Related:** GRE (Generic Routing Encapsulation), tunnel / encapsulation, IPv6 (Internet Protocol version 6)
+**Plain:** Putting one internet packet inside another so it can travel across a network that could not carry it on its own, such as newer address types crossing older networks.
+**Simple:** Shipping a small parcel inside a bigger box with a label the local post office understands.
+
+### mesh VPN (overlay VPN, Tailscale, ZeroTier)
+**Meaning:** A VPN where devices connect directly peer to peer instead of through a central gateway, with a coordination service handling identity, key exchange and NAT traversal. Products such as Tailscale (built on WireGuard) and ZeroTier popularized it.
+**Usage:** "Put the build agents on the mesh VPN so we can SSH in without opening any inbound ports."
+**Related:** WireGuard, VPN (virtual private network), NAT traversal, zero trust (zero trust network, ZTNA)
+**Plain:** A private network where your devices link straight to each other wherever they are, with a central service only helping them find and trust each other.
+**Simple:** Friends exchange numbers through a shared contact list, then call each other directly instead of through a switchboard.
+
+### SD-WAN (software-defined wide area network)
+**Meaning:** An approach to connecting branch sites that uses central software to route traffic across several links, such as broadband, LTE and MPLS, choosing paths per application based on measured latency, loss and policy.
+**Usage:** "SD-WAN fails voice traffic over to the LTE link when the broadband loss spikes."
+**Related:** MPLS (Multiprotocol Label Switching), site-to-site VPN, LAN / WAN (local area network, wide area network)
+**Plain:** A way for companies to connect their offices over several internet connections at once, with central software deciding which connection each kind of traffic should use.
+**Simple:** A navigation app that picks the fastest road for each trip and reroutes you when one gets jammed.
+
+### SOCKS proxy (SOCKS5)
+**Meaning:** A general-purpose proxy protocol that relays TCP connections, and in SOCKS5 also UDP, between a client and any destination, without understanding the application protocol. SSH dynamic forwarding provides a local SOCKS proxy.
+**Usage:** "Run ssh -D 1080 and point the browser at that SOCKS proxy to reach the internal dashboards."
+**Related:** Forward Proxy, SSH tunneling (SSH local/remote/dynamic forwarding, -L/-R/-D), SOCKS pivoting
+**Plain:** A go-between computer that passes any kind of network connection on your behalf, so the destination sees the go-between instead of you.
+**Simple:** Asking a friend to place a phone call for you and relay everything both ways, whatever the topic.
+
+### split tunneling
+**Meaning:** A VPN configuration where only selected traffic, such as company subnets, goes through the tunnel while everything else uses the local internet connection. It saves bandwidth but means some traffic bypasses corporate security controls.
+**Usage:** "Turn on split tunneling so video calls don't hairpin through the office VPN concentrator."
+**Related:** VPN (virtual private network), remote access VPN (client VPN)
+**Plain:** With a VPN on, only work-related traffic goes through the secure company connection, while everything else goes straight to the internet as usual.
+**Simple:** Sending work mail through the company's courier but posting personal letters at the corner mailbox.
+
+### Tor (onion routing)
+**Meaning:** An anonymity network that routes traffic through three volunteer relays, wrapping it in layers of encryption that each relay peels off, so no single relay knows both the sender and the destination. It also hosts .onion services.
+**Usage:** "Requests from Tor exit nodes keep tripping the fraud rules, so we flag them separately."
+**Related:** Forward Proxy, SOCKS proxy (SOCKS5), VPN (virtual private network)
+**Plain:** A free network that hides who you are online by bouncing your traffic through several volunteer computers, each knowing only the step before and after.
+**Simple:** A letter in three sealed envelopes passed through three strangers; each opens one and none knows both sender and recipient.
+
+### TUN / TAP interface
+**Meaning:** Virtual network interfaces provided by the operating system kernel to user-space programs. TUN works at layer 3 with IP packets, TAP at layer 2 with Ethernet frames; VPN software reads and writes packets through them.
+**Usage:** "The VPN client creates a tun0 interface and adds routes pointing the office subnets at it."
+**Related:** VPN (virtual private network), WireGuard, OpenVPN
+**Plain:** Pretend network cards created by software. A VPN program uses them to catch the computer's network traffic and send it through its secure connection.
+**Simple:** A fake mailbox where a courier picks up and drops off your mail instead of the regular post office.

@@ -538,3 +538,87 @@
 **Related:** Explainability duty (right to explanation), feature importance, bias
 **Plain:** Explainability is about understanding why an AI model gave a particular answer, so people can check, trust or challenge it.
 **Simple:** Like a teacher asking a student to show their working, not just the final answer.
+
+### algorithmic bias (model bias)
+**Meaning:** Systematic error in a model's outputs that unfairly favors or disadvantages groups, usually inherited from skewed training data, proxy features or objective choices. It is measured with fairness metrics and reduced through data, training and evaluation changes.
+**Usage:** "The resume screener showed algorithmic bias: equal candidates from one group scored lower."
+**Related:** Bias evaluation, Fairness metric, Spurious correlation
+**Plain:** When a computer system's decisions are unfairly tilted for or against certain groups of people, often because of patterns in the data it learned from.
+**Simple:** Like a hiring checklist written from past hires only, which keeps favoring people who resemble the old staff.
+
+### BLEU / ROUGE (n-gram overlap metrics)
+**Meaning:** Automatic text metrics that score generated text by n-gram overlap with reference texts: BLEU, precision-oriented, for machine translation, and ROUGE, recall-oriented, for summarization. They are cheap but correlate weakly with human judgment for open-ended generation.
+**Usage:** "ROUGE went up two points, but the human raters still prefer the old summaries."
+**Related:** N-gram, Exact match (EM), Automated eval, LLM judge (judge model)
+**Plain:** Scores that rate machine-written text by counting how many word sequences it shares with human-written example answers.
+**Simple:** Like grading a translation by checking how many phrases match the teacher's version, even if other wordings are fine.
+
+### feature importance (SHAP)
+**Meaning:** Scores showing how much each input feature contributes to a model's predictions, globally or for one prediction. SHAP computes them as Shapley values from game theory, giving each feature an additive share of the gap from the average prediction.
+**Usage:** "SHAP says the loan was declined mostly because of debt-to-income, not age."
+**Related:** explainability (interpretability, XAI), Saliency map (Grad-CAM), Feature
+**Plain:** A way to see which pieces of information a model relied on most when making a prediction, and by how much.
+**Simple:** Like a judge explaining that a cake won mostly for taste, partly for looks, and barely for size.
+
+### mean average precision (mAP)
+**Meaning:** The standard metric for object detection and ranked retrieval: average precision is the area under the precision-recall curve for one class or query, and mAP averages it across classes or queries, often at several IoU thresholds for detection.
+**Usage:** "The new detector gains three points of mAP at IoU 0.5 but is slower."
+**Related:** precision-recall curve (PR-AUC), intersection over union (IoU, Jaccard index), object detection (bounding box detection)
+**Plain:** A single score, from 0 to 1, for how well a system finds and ranks the right items, averaged across all the kinds of things it looks for.
+**Simple:** Like a scavenger-hunt score that rewards finding the right objects and listing the surest finds first, averaged over every item type.
+
+### model monitoring (ML monitoring)
+**Meaning:** Continuously tracking a deployed model's inputs, outputs, latency, errors and, when labels arrive, accuracy, to catch drift, data quality problems and silent degradation. Alerts trigger investigation, retraining or rollback.
+**Usage:** "Model monitoring caught the null-heavy feed before the click-through rate tanked."
+**Related:** Drift monitoring, MLOps (machine learning operations), Training/serving skew, Rollback (model rollback)
+**Plain:** Keeping a constant eye on a prediction system after launch, checking that its answers stay accurate and that the data it receives still looks normal.
+**Simple:** Like a restaurant tasting its signature dish every day, so it notices when new ingredients quietly make it worse.
+
+### prompt leakage (system prompt extraction)
+**Meaning:** An attack or failure where a user gets a model to reveal its hidden system prompt or confidential instructions, often by asking it to repeat or translate its instructions. Secrets should never rely on prompt confidentiality.
+**Usage:** "Assume prompt leakage will happen: keep API keys and business rules out of the system prompt."
+**Related:** System prompt, Prompt injection, Jailbreak
+**Plain:** When someone tricks a chatbot into showing the hidden instructions its makers gave it, which may expose private details.
+**Simple:** Like a caller sweet-talking a receptionist into reading out the confidential notes taped under the desk.
+
+### win rate (pairwise win rate)
+**Meaning:** The share of head-to-head comparisons in which one model's output is preferred over a baseline's, judged by humans or an LLM judge, with ties split or excluded. It is a common headline metric for open-ended quality.
+**Usage:** "The new checkpoint has a 58% win rate against production on the helpfulness set."
+**Related:** Pairwise comparison (A/B judging), LLM judge (judge model), Elo rating (Bradley-Terry)
+**Plain:** How often one system's answer is picked as better than another's when people or judges compare them side by side.
+**Simple:** Like a blind taste test where the new cola is chosen 58 times out of 100 over the old one.
+
+### Constitutional AI (CAI)
+**Meaning:** A training method in which a model critiques and revises its own outputs against a written set of principles, the constitution, and AI-generated preference labels then replace most human labels in reinforcement learning for harmlessness.
+**Usage:** "Instead of collecting thousands of human harm labels, we used a Constitutional AI pass with our policy principles."
+**Related:** RLAIF (reinforcement learning from AI feedback), RLHF (reinforcement learning from human feedback), Alignment
+**Plain:** A way of training an AI system using a written list of rules: the system checks and improves its own answers against those rules.
+**Simple:** Like a student who rereads each essay against the school's code of conduct and rewrites anything that breaks it.
+
+### mechanistic interpretability
+**Meaning:** Research that reverse-engineers the internal computations of neural networks into human-understandable features and circuits, for example identifying which neurons and attention heads implement a behavior, rather than only explaining inputs and outputs.
+**Usage:** "Mechanistic interpretability found the attention heads that copy names from earlier in the prompt."
+**Related:** explainability (interpretability, XAI), sparse autoencoder (SAE features), Neuron (unit)
+**Plain:** Studying the inside of an AI model, piece by piece, to understand exactly how it works out its answers.
+**Simple:** Like opening a watch and tracing each gear to see exactly how it moves the hands, not just reading the time.
+
+### MMLU / SWE-bench (common LLM benchmarks)
+**Meaning:** Widely cited LLM benchmarks: MMLU is multiple-choice questions across 57 academic and professional subjects, testing broad knowledge; SWE-bench asks models to resolve real GitHub issues in Python repositories, verified by the projects' tests.
+**Usage:** "MMLU is basically saturated now; the coding comparison everyone quotes is SWE-bench Verified."
+**Related:** Benchmark, Leaderboard, Contamination (benchmark contamination)
+**Plain:** Well-known standard tests for AI language models: one checks general knowledge across many school subjects, the other checks fixing real software bugs.
+**Simple:** Like a general quiz exam and a practical repair exam, both used to compare which student is stronger.
+
+### saliency map (Grad-CAM)
+**Meaning:** An image-shaped heatmap showing which input regions most influenced a model's prediction, computed from gradients. Grad-CAM weights a convolutional layer's feature maps by their gradients to produce a coarse class-specific map.
+**Usage:** "The Grad-CAM saliency map shows the classifier looks at the hospital watermark, not the lung."
+**Related:** explainability (interpretability, XAI), feature importance (SHAP), Shortcut learning
+**Plain:** A colored overlay on a picture showing which parts a model paid most attention to when deciding what it sees.
+**Simple:** Like a heat map of where shoppers' eyes land on a poster, glowing brightest where they looked longest.
+
+### sparse autoencoder (SAE features)
+**Meaning:** An autoencoder trained to rewrite a model's internal activations as a sparse combination of many learned directions, called features, which are often more human-interpretable than individual neurons. Used in mechanistic interpretability and model steering.
+**Usage:** "The SAE found a feature that fires on code with SQL injection bugs."
+**Related:** mechanistic interpretability, autoencoder, Neuron (unit)
+**Plain:** A tool that breaks a model's jumbled internal signals into many separate, clearer ideas, only a few of which are active at once.
+**Simple:** Like separating a smoothie back into strawberry, banana and spinach, so you can tell what flavors are really in it.

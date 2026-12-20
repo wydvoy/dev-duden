@@ -568,3 +568,94 @@ Terms for observing a program while it runs: breakpoints, tracing, stepping, API
 **Related:** debugger, strace, system call, anti-debugging
 **Plain:** A built-in Linux feature that lets one program pause, inspect and control another running program, which is how debuggers work.
 **Simple:** Like a coach who can pause a player mid-game, check their pockets and tell them their next move.
+
+### angr
+**Meaning:** An open-source Python framework for binary analysis that lifts machine code to an intermediate representation and supports control-flow graph recovery, symbolic execution and constraint solving. It is widely used to find inputs that reach a target path.
+**Usage:** "I let angr solve for the serial that reaches the 'success' branch instead of reversing the check by hand."
+**Related:** symbolic execution, control-flow graph, intermediate representation (IR), SMT solver
+**Plain:** A free Python toolkit that studies compiled programs and can work out which inputs make the program take a particular path.
+**Simple:** Like working backwards through a maze from the exit to find which turns you must take at the start.
+
+### break on entry (initial breakpoint, entry breakpoint)
+**Meaning:** A debugger setting that pauses a newly started program at its entry point, or earlier at the loader's initial system breakpoint, so the analyst gains control before the main code runs. TLS callbacks run before the entry point, so they need their own breakpoint.
+**Usage:** "Break on entry isn't enough here; the TLS callback runs first, so enable the TLS callback breakpoint too."
+**Related:** entry point, breakpoint, TLS callbacks (thread-local storage callbacks), anti-debugging
+**Plain:** A debugger option that freezes a program right as it starts, before its main code runs, so you can watch every step from the beginning.
+**Simple:** Like pausing a film on the very first frame so you don't miss anything in the opening scene.
+
+### DynamoRIO
+**Meaning:** An open-source dynamic binary instrumentation framework that runs a program through a code cache, letting tools observe and rewrite each instruction as it executes. It powers memory checkers, profilers and coverage collectors such as drcov.
+**Usage:** "Grab drcov coverage with DynamoRIO and load it into the disassembler to see which functions the input hit."
+**Related:** dynamic binary instrumentation (DBI), code coverage, Intel Pin, Frida
+**Plain:** A free tool that runs another program while watching or changing each instruction as it happens, used to measure which code ran or to find bugs.
+**Simple:** Like a referee walking beside every player during a match, noting each move as it happens.
+
+### FakeNet-NG / INetSim (network simulation for malware)
+**Meaning:** Tools that impersonate network services such as DNS, HTTP, SMTP and TLS inside an isolated lab, so a malware sample believes it is online and reveals its command-and-control traffic without reaching the real internet.
+**Usage:** "Run the sample with FakeNet-NG up so we capture the C2 domain it resolves without letting it phone home."
+**Related:** sandbox (malware sandbox), command and control (C2), dynamic analysis, DNS sinkhole
+**Plain:** Programs that pretend to be the internet inside a sealed test computer, so harmful software shows who it tries to contact without actually reaching anyone.
+**Simple:** Like a stage set of a bank, so a suspected robber reveals their plan without touching real money.
+
+### game hacking
+**Meaning:** Reverse engineering and modifying games at runtime or on disk, typically by scanning and editing memory, hooking functions, patching code and reading game structures, to build cheats, trainers, mods or to study anti-cheat systems.
+**Usage:** "Most game hacking starts with finding the player struct in memory, then working out what writes to the health field."
+**Related:** Cheat Engine, trainer (game trainer), cheating / anti-cheat, API hook
+**Plain:** Taking apart a video game while it runs, or its files, to change how it behaves, for example to give unlimited lives or study its anti-cheat protection.
+**Simple:** Like finding the dial inside a pinball machine that sets how many balls you get, and turning it up.
+
+### Intel Pin
+**Meaning:** A dynamic binary instrumentation framework from Intel that injects analysis code, called Pintools, into a running program at instruction, basic block or function granularity using just-in-time recompilation. Used for tracing, profiling and taint analysis on x86 and x86-64.
+**Usage:** "I wrote a small Pintool that logs every indirect call target so we can rebuild the dispatch table."
+**Related:** dynamic binary instrumentation (DBI), DynamoRIO, instrumentation, taint analysis
+**Plain:** A tool from the chip maker Intel that slips extra recording code into a running program so you can see exactly what it does, step by step.
+**Simple:** Like fitting a step counter to someone's shoes so every step they take is logged automatically.
+
+### process dumping (process memory dump)
+**Meaning:** Writing a running process's memory, or a specific module image from it, to disk so it can be analysed statically. Often done after a packed program has unpacked itself, followed by fixing the dumped headers and import table.
+**Usage:** "Wait until it hits the original entry point, then dump the process and rebuild the imports with Scylla."
+**Related:** Memory Dumping (Runtime Unpacking), unpacking, import reconstruction, OEP (original entry point)
+**Plain:** Saving a copy of what a running program has in memory to a file, often to capture code that was hidden until the program ran.
+**Simple:** Like photographing a locked diary page the moment its owner opens it to write.
+
+### iOS app decryption (FairPlay decryption, decrypting IPAs)
+**Meaning:** Obtaining a readable copy of an App Store binary, whose code is encrypted with FairPlay DRM, by letting the system decrypt it into memory on a jailbroken device and dumping the decrypted pages back into the Mach-O file.
+**Usage:** "The class names are garbage because the binary is still encrypted; decrypt the IPA first, then run class-dump."
+**Related:** FairPlay, Mach-O, jailbreak, class-dump
+**Plain:** iPhone apps from the App Store are scrambled on disk. Decrypting means letting the phone unscramble the app in memory and saving that readable copy for study.
+**Simple:** Like a letter written in invisible ink: you wait until the owner warms it up, then photocopy the visible text.
+
+### Intel PT (Intel Processor Trace)
+**Meaning:** A CPU feature on modern Intel processors that records the program's control flow, such as taken branches and indirect jump targets, into a compressed hardware trace with low overhead. Used for full-path tracing, crash root-causing and fast fuzzing coverage.
+**Usage:** "With Intel PT on we can reconstruct the exact path to the crash without slowing the target down tenfold."
+**Related:** code coverage, branch tracing, fuzzing, instrumentation
+**Plain:** A feature built into some Intel processors that quietly records which way a program turned at each decision point, with very little slowdown.
+**Simple:** Like a car's built-in journey log that records every turn you took, so you can retrace the route later.
+
+### PANDA (Platform for Architecture-Neutral Dynamic Analysis)
+**Meaning:** An open-source whole-system dynamic analysis platform built on QEMU that records an execution once and replays it deterministically, so heavy analysis plugins such as taint tracking can run on the replay without disturbing the original run.
+**Usage:** "We recorded the infection in PANDA and ran taint analysis on the replay overnight."
+**Related:** record and replay debugging, QEMU, taint analysis, emulation
+**Plain:** A free tool that records everything a whole emulated computer does, then replays it exactly, so slow, detailed analysis can be done afterwards.
+**Simple:** Like filming a football match so you can rewatch one play frame by frame as often as you like.
+
+### Qiling (Qiling Framework)
+**Meaning:** An open-source binary emulation framework built on the Unicorn engine that adds operating system emulation, including loaders, system calls and file systems, so executables and firmware for Windows, Linux, macOS and others can run and be instrumented from Python.
+**Usage:** "Qiling handled the syscalls, so we could run the router's CGI binary on a laptop and hook its parser."
+**Related:** Unicorn engine, emulation, firmware rehosting, system call (syscall)
+**Plain:** A free tool that pretends to be a whole computer system so a program made for another device can run, and be watched, on your own machine.
+**Simple:** Like a flight simulator that lets a pilot fly a plane from another country without leaving the training room.
+
+### Regshot
+**Meaning:** A small Windows utility that takes a snapshot of the registry and chosen folders before and after running a program, then reports what was added, changed or deleted. A staple of basic malware behavioural analysis.
+**Usage:** "Regshot shows it added a Run key under HKCU, so that's the persistence mechanism."
+**Related:** Windows Registry, persistence, dynamic analysis, sandbox (malware sandbox)
+**Plain:** A Windows tool that records the computer's settings before and after a program runs, then lists exactly what the program changed.
+**Simple:** Like photographing a room before and after a guest visits, then comparing the photos to spot what moved.
+
+### Triton (dynamic binary analysis library)
+**Meaning:** An open-source C++ and Python library for dynamic binary analysis that provides an instruction semantics engine, taint tracking and symbolic execution with SMT solving, often used for deobfuscation and path exploration.
+**Usage:** "We fed the trace into Triton and simplified the opaque predicates with its symbolic engine."
+**Related:** symbolic execution, taint analysis, SMT solver, deobfuscation
+**Plain:** A free programming library that follows how data moves through a running program and can work out what inputs lead where.
+**Simple:** Like tracing a dye dropped in a river to see every stream it eventually reaches.

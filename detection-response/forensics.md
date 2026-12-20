@@ -419,3 +419,220 @@
 **Related:** Memory forensics, Fileless malware evidence, Order of volatility
 **Plain:** A free tool investigators use to examine a snapshot of a computer's memory, revealing running programs and hidden harmful code.
 **Simple:** Like freezing a busy room and examining everyone in it, including people who never left footprints.
+
+### auth.log / secure log
+**Meaning:** The Linux text log that records authentication events such as SSH logins, sudo use and PAM messages; Debian and Ubuntu write /var/log/auth.log, while Red Hat-family systems write /var/log/secure. On systemd hosts the same events also live in the journal.
+**Usage:** "Grep auth.log for 'Accepted publickey' around the incident window to see who really logged in."
+**Related:** Syslog, journalctl, Brute force (password guessing), wtmp / btmp / lastlog
+**Plain:** A file on Linux computers that records who logged in, who failed, and who used admin powers. Investigators read it to see who accessed a machine.
+**Simple:** A building's key-card log showing every door swipe, failed swipe and master-key use.
+
+### Autoruns
+**Meaning:** A free Sysinternals tool that lists every Windows autostart location, including run keys, services, scheduled tasks, drivers and shell extensions, with signature and reputation checks. Investigators use it to spot persistence mechanisms.
+**Usage:** "Hide signed Microsoft entries in Autoruns and the unsigned DLL in the Winlogon key jumps out."
+**Related:** autostart locations (ASEPs), registry run key, scheduled task, persistence hunting
+**Plain:** A free Windows tool that shows every program set to start automatically. It helps find malware hiding so it restarts each time the computer boots.
+**Simple:** Checking every alarm clock in a house to find one someone secretly set to go off every morning.
+
+### EVTX (Windows event log file format)
+**Meaning:** The binary XML-based file format Windows uses to store event logs, such as Security.evtx, under System32\winevt\Logs. Forensic tools parse EVTX files offline to rebuild activity, even recovering records from partially cleared or damaged logs.
+**Usage:** "Pull the EVTX files from the image and run them through a parser instead of trusting the live Event Viewer."
+**Related:** Windows Event Logs, Eric Zimmerman tools (EZ Tools), Timeline analysis (super timeline), Log clearing (event log tampering)
+**Plain:** The file type Windows uses to save its activity records. Investigators copy these files and read them with special tools to see what happened.
+**Simple:** The bound notebook a security guard writes in, which you can take away and read later.
+
+### EXIF and metadata analysis (document metadata analysis)
+**Meaning:** Examining embedded metadata in images and documents, such as EXIF camera data, GPS coordinates, author names, software versions and timestamps, to establish origin, authorship and timing. Metadata can be stripped or forged, so it is corroborated with other evidence.
+**Usage:** "The phishing PDF's metadata shows the same author name as last month's campaign."
+**Related:** Timestomping, Timeline analysis (super timeline), Attribution, Digital forensics
+**Plain:** Looking at hidden details saved inside photos and documents, like when, where and on what device they were made, to learn where a file came from.
+**Simple:** Reading the date stamp and shop name printed on the back of an old photo print.
+
+### file signature analysis (magic byte analysis)
+**Meaning:** Comparing a file's header bytes (its magic number) with its extension to find files whose real type is disguised, such as an executable renamed to .jpg. Forensic and email-security tools rely on it rather than trusting names.
+**Usage:** "File signature analysis flagged 'invoice.pdf' as a PE: MZ header, not %PDF."
+**Related:** magic number, carving (data carving), PE format (Portable Executable), Digital forensics
+**Plain:** Checking the first few bytes inside a file to learn what kind of file it really is, instead of trusting its name, which can be faked.
+**Simple:** A box labelled "books" that you open and find full of fireworks; the contents, not the label, tell the truth.
+
+### FTK Imager
+**Meaning:** A free Windows tool for creating forensic images of disks, partitions and memory, and for previewing evidence with hash verification. It is widely used for first-response acquisition.
+**Usage:** "Grab a RAM capture with FTK Imager first, then image the disk."
+**Related:** Forensic acquisition (imaging), Bit-by-bit image (disk image), Hash verification (forensic), memory acquisition (RAM capture, WinPmem, LiME, DumpIt)
+**Plain:** A free program investigators use to make exact copies of a computer's drives and memory, with checks that prove the copy matches the original.
+**Simple:** A photocopier for evidence that also stamps each copy with proof it matches the original.
+
+### KAPE (Kroll Artifact Parser and Extractor)
+**Meaning:** A free Windows triage tool that collects targeted forensic artefacts, such as registry hives, event logs and browser history, from live or mounted systems in minutes, then runs parsers over them. It trades full imaging for speed.
+**Usage:** "Run KAPE with the triage target on the twelve hosts tonight instead of waiting for full images."
+**Related:** Eric Zimmerman tools (EZ Tools), Forensic acquisition (imaging), Registry hive, DFIR (digital forensics and incident response)
+**Plain:** A free tool that quickly grabs the most useful evidence files from a computer and sorts them, so investigators can start without copying the whole drive.
+**Simple:** Grabbing the receipts, diary and phone from a desk rather than moving the whole office.
+
+### malfind (Volatility plugin)
+**Meaning:** A Volatility plugin that scans process memory for regions that are executable, writable and not backed by a file on disk, a pattern typical of injected code or shellcode. Results need review because some legitimate software, like JIT engines, looks similar.
+**Usage:** "malfind shows an RWX region with an MZ header inside svchost; that's injected."
+**Related:** Volatility (memory forensics framework), Code injection, process hollowing, VAD (Virtual Address Descriptor, VAD tree)
+**Plain:** A tool feature that searches a computer's memory for suspicious hidden code that was slipped into a running program instead of loaded from a file.
+**Simple:** Finding a page glued into a library book that isn't listed in its table of contents.
+
+### memory acquisition (RAM capture, WinPmem, LiME, DumpIt)
+**Meaning:** Capturing the contents of physical RAM from a live system into a file for later analysis, using tools such as WinPmem or DumpIt on Windows and LiME or AVML on Linux. It preserves evidence like running processes, network connections and keys that disappear on shutdown.
+**Usage:** "Do the memory acquisition before anyone reboots it, or the injected payload is gone."
+**Related:** Memory forensics, Order of volatility, Volatility (memory forensics framework), FTK Imager
+**Plain:** Copying everything in a computer's short-term memory to a file before it is switched off, because that information vanishes when power is lost.
+**Simple:** Photographing a whiteboard before the cleaner wipes it at the end of the day.
+
+### mobile forensics
+**Meaning:** The acquisition and analysis of data from phones and tablets, such as messages, app databases, location history and logs, using logical, file-system or physical extraction. Encryption, secure enclaves and frequent OS updates make access methods device- and version-specific.
+**Usage:** "Mobile forensics got a full file-system extraction, so we have the chat app's SQLite database."
+**Related:** Digital forensics, Forensic acquisition (imaging), KnowledgeC database (knowledgeC.db), Chain of custody
+**Plain:** Recovering and examining data from phones and tablets, like messages, photos and location history, for an investigation.
+**Simple:** Going through someone's diary, photo album and travel tickets, all packed into one pocket-sized device.
+
+### MRU lists (most recently used lists, RecentDocs, RunMRU)
+**Meaning:** Windows registry keys, mostly in a user's NTUSER.DAT hive, that record recently opened files, typed Run commands and dialog paths in order of use. They show what a specific user accessed and roughly when.
+**Usage:** "RunMRU has 'powershell -enc' typed by hand, so this wasn't just a script."
+**Related:** NTUSER.DAT (user registry hive), Registry hive, Shellbags, jump list (Windows)
+**Plain:** Lists Windows keeps of the files and commands a person used most recently. Investigators read them to see what someone opened or typed.
+**Simple:** The "recently played" list on a music app, showing exactly what someone listened to last.
+
+### NTUSER.DAT (user registry hive)
+**Meaning:** The per-user Windows registry hive file stored in each profile folder, holding that user's settings and many activity artefacts such as MRU lists, UserAssist, typed paths and run keys. It is one of the first files collected in a user-focused investigation.
+**Usage:** "Parse the suspect's NTUSER.DAT; UserAssist will show what they launched."
+**Related:** Registry hive, MRU lists (most recently used lists, RecentDocs, RunMRU), Windows Registry, KAPE (Kroll Artifact Parser and Extractor)
+**Plain:** A hidden file in each Windows user's folder that stores their personal settings and traces of what they did on the computer.
+**Simple:** A personal locker holding someone's settings, notes and a log of what they used each day.
+
+### plaso (log2timeline)
+**Meaning:** An open-source Python framework whose log2timeline tool extracts timestamps from many artefact types, such as file systems, registry, event logs and browser history, into a single storage file, which psort then filters and exports as a super timeline.
+**Usage:** "Run plaso over the image overnight and filter the super timeline to the two hours around the alert."
+**Related:** Timeline analysis (super timeline), The Sleuth Kit and Autopsy (TSK), Digital forensics, EVTX (Windows event log file format)
+**Plain:** A free tool that collects every dated event it can find on a computer and lines them up in one long timeline for investigators.
+**Simple:** Taping every receipt, ticket and diary entry from a week onto one long wall in time order.
+
+### pslist / psscan (Volatility process plugins)
+**Meaning:** Two Volatility plugins for listing processes in a memory image: pslist walks the kernel's active process list, while psscan scans memory for process structures. A process seen by psscan but not pslist may be hidden by a rootkit or recently exited.
+**Usage:** "psscan shows a process pslist doesn't; either it exited or someone unlinked it."
+**Related:** Volatility (memory forensics framework), DKOM (Direct Kernel Object Manipulation), rootkit, Memory forensics
+**Plain:** Two ways to list the programs that were running, from a saved copy of memory. Comparing them can reveal programs that were deliberately hidden.
+**Simple:** Checking both the guest list and the actual faces in the room; anyone present but not listed slipped in.
+
+### steganography
+**Meaning:** Hiding data inside ordinary-looking carrier files, such as images, audio or video, by subtly altering bits so the presence of the message is concealed, not just its content. Attackers use it to smuggle payloads or exfiltrate data past filters.
+**Usage:** "The PNG decoded fine, but the payload was hidden in the low bits via steganography."
+**Related:** Anti-forensics, exfiltration, file signature analysis (magic byte analysis), Digital forensics
+**Plain:** Hiding a secret message inside a normal-looking picture or sound file so nobody even suspects a message is there.
+**Simple:** Writing a note in invisible ink between the lines of an ordinary postcard.
+
+### The Sleuth Kit and Autopsy (TSK)
+**Meaning:** The Sleuth Kit is an open-source library and set of command-line tools for analysing disk images and file systems such as NTFS, FAT, ext and HFS+; Autopsy is its graphical front end adding case management, keyword search, timelines and modules.
+**Usage:** "Load the image into Autopsy and let keyword search run while you check the deleted files with fls."
+**Related:** Digital forensics, Bit-by-bit image (disk image), carving (data carving), plaso (log2timeline)
+**Plain:** Free tools for looking inside copies of hard drives, including deleted files. One part is typed commands; the other is a point-and-click program built on top.
+**Simple:** A magnifying glass set and an organised case binder for going through a drive's contents.
+
+### USN journal ($UsnJrnl, NTFS change journal)
+**Meaning:** An NTFS metadata file that records changes to files and folders, such as creation, rename, deletion and data overwrite, with timestamps and reason codes. It often reveals activity, like a dropped tool later deleted, that no longer exists on disk.
+**Usage:** "The USN journal shows mimi.exe created, renamed to svc.exe, then deleted within five minutes."
+**Related:** $MFT (Master File Table), NTFS artefacts (file-system metadata), $LogFile (NTFS transaction log), Timeline analysis (super timeline)
+**Plain:** A hidden running list Windows keeps of files being created, renamed or deleted. It can show files that existed even after they were removed.
+**Simple:** A library's returns ledger that still lists a book long after it was thrown away.
+
+### Velociraptor
+**Meaning:** An open-source endpoint agent and server for digital forensics and incident response that collects artefacts and runs hunts across many machines using its own query language, VQL. It suits remote triage at fleet scale.
+**Usage:** "Kick off a Velociraptor hunt for that scheduled task name across all 4,000 endpoints."
+**Related:** osquery, KAPE (Kroll Artifact Parser and Extractor), Threat hunting, DFIR (digital forensics and incident response)
+**Plain:** A free tool that lets investigators gather evidence from thousands of computers remotely and search them all at once for signs of an attack.
+**Simple:** Sending one detective's checklist to every branch office at once and getting all the answers back by lunch.
+
+### Volume Shadow Copies (VSS, Volume Shadow Copy Service)
+**Meaning:** Windows point-in-time snapshots of a volume made by the Volume Shadow Copy Service, used for backups and file restore. Investigators recover earlier file versions from them, and ransomware routinely deletes them, often with vssadmin, before encrypting.
+**Usage:** "'vssadmin delete shadows /all /quiet' on a file server is a ransomware alert, full stop."
+**Related:** ransomware, backup, immutable backup, Anti-forensics
+**Plain:** Automatic snapshots Windows takes of a drive so older versions of files can be brought back. Ransomware usually deletes them first so victims can't recover.
+**Simple:** Photos of your bookshelf taken each week; a thief who burns the photos stops you proving what was there.
+
+### wtmp / btmp / lastlog
+**Meaning:** Binary Linux and Unix login records: wtmp holds successful logins, logouts and reboots (read with last), btmp holds failed login attempts (lastb), and lastlog keeps each account's most recent login. They support timeline and brute-force analysis but are easily tampered with.
+**Usage:** "btmp has 40,000 failed root attempts, and wtmp shows one success from the same IP."
+**Related:** auth.log / secure log, Brute force (password guessing), Log clearing (event log tampering), Timeline analysis (super timeline)
+**Plain:** Records Linux computers keep of who logged in, who failed to log in, and when each person last signed in.
+**Simple:** A building's sign-in book, a list of people turned away at the door, and each tenant's last visit date.
+
+### $LogFile (NTFS transaction log)
+**Meaning:** An NTFS metadata file that journals pending changes to file system metadata so the volume can recover after a crash. It holds a short, rolling window of very recent operations, which forensic tools parse to recover detail beyond the USN journal.
+**Usage:** "$LogFile only covers a short recent window, so parse it before the box sees any more writes."
+**Related:** USN journal ($UsnJrnl, NTFS change journal), $MFT (Master File Table), NTFS artefacts (file-system metadata), Journaling / copy-on-write
+**Plain:** A small hidden file Windows uses to record file system changes it is about to make, so it can recover after a crash. It holds traces of very recent activity.
+**Simple:** A cook's scribbled to-do list beside the stove, wiped often but showing what was just done.
+
+### DKOM (Direct Kernel Object Manipulation)
+**Meaning:** A rootkit technique that edits kernel data structures in memory, for example unlinking a process from the active process list, to hide it from tools that walk those lists. Memory forensics detects it by cross-checking lists against scans of raw memory.
+**Usage:** "The process is missing from pslist but present in psscan, a classic DKOM unlink."
+**Related:** rootkit, pslist / psscan (Volatility process plugins), Memory forensics, kernel mode (ring 0, supervisor mode, privileged mode)
+**Plain:** A trick where malware changes the operating system's internal lists so a malicious program doesn't show up. Investigators catch it by comparing different ways of listing programs.
+**Simple:** Tearing your name out of a class register while still sitting in the classroom.
+
+### Eric Zimmerman tools (EZ Tools)
+**Meaning:** A widely used free suite of Windows forensic parsers, such as MFTECmd, PECmd, EvtxECmd, RECmd and Timeline Explorer, that turn raw artefacts like the MFT, prefetch, event logs and registry into CSV for analysis.
+**Usage:** "Run MFTECmd and PECmd on the triage collection and open both in Timeline Explorer."
+**Related:** KAPE (Kroll Artifact Parser and Extractor), $MFT (Master File Table), Prefetch, Registry hive
+**Plain:** A free set of tools that read hard-to-understand Windows evidence files and turn them into tables investigators can sort and search.
+**Simple:** Translators who turn notes in a dozen strange shorthands into one neat spreadsheet.
+
+### FSEvents (macOS file system events)
+**Meaning:** macOS records of file system changes, written by the FSEvents service to the .fseventsd folder on each volume, noting paths and change types such as created, renamed or deleted. Forensic parsers use them to build file activity timelines.
+**Usage:** "FSEvents shows the payload created in /tmp and the LaunchAgent plist written right after."
+**Related:** USN journal ($UsnJrnl, NTFS change journal), macOS Unified Logs (unified logging system), Timeline analysis (super timeline), Digital forensics
+**Plain:** Records a Mac keeps of files being created, changed or deleted. Investigators use them to see what happened to files and roughly when.
+**Simple:** A doorman's notebook noting every parcel arriving, moving rooms or being thrown out.
+
+### hiberfil.sys (hibernation file)
+**Meaning:** The Windows file that stores a compressed copy of RAM when the system hibernates; with fast startup it holds the kernel session instead. Converted and analysed with memory forensics tools, it can reveal processes, connections and injected code from an earlier point in time.
+**Usage:** "No live RAM capture, but hiberfil.sys from yesterday's hibernate gave us the process list."
+**Related:** Memory forensics, pagefile.sys (page file), Volatility (memory forensics framework), memory acquisition (RAM capture, WinPmem, LiME, DumpIt)
+**Plain:** A Windows file that saves everything in memory to disk when a laptop goes into deep sleep. Investigators can read it later to see what was running.
+**Simple:** A frozen snapshot of your desk, kept in a drawer, from the moment you last left the office.
+
+### KnowledgeC database (knowledgeC.db)
+**Meaning:** A SQLite database on macOS and older iOS versions that records device and app usage, such as app in focus, screen lock state, media playing and device plug-in events, with timestamps. It helps reconstruct what a user was doing on the device.
+**Usage:** "KnowledgeC shows the messaging app in focus at 22:14, matching the suspicious send."
+**Related:** mobile forensics, macOS Unified Logs (unified logging system), FSEvents (macOS file system events), Timeline analysis (super timeline)
+**Plain:** A hidden file on Apple devices that records which apps were used and when. Investigators use it to rebuild what someone did on the device.
+**Simple:** A diary the phone writes itself: "9:05 opened maps, 9:20 played music, 9:30 screen locked."
+
+### macOS Unified Logs (unified logging system)
+**Meaning:** Apple's consolidated logging system on macOS and iOS, storing system and app log messages in compressed tracev3 files instead of plain text. Analysts query them with the log show command or parse collected logarchive bundles offline.
+**Usage:** "Collect a logarchive and run 'log show --predicate' for the sudo process over the incident window."
+**Related:** Syslog, FSEvents (macOS file system events), Endpoint Security Framework (ESF, macOS), KnowledgeC database (knowledgeC.db)
+**Plain:** The single system Apple computers and phones use to store all their activity messages. Special commands are needed to read and search it.
+**Simple:** One giant shared notebook where every app and the system jot what they did, written in shorthand.
+
+### NSRL (National Software Reference Library)
+**Meaning:** A NIST-maintained collection of hashes of known, published software files. Investigators filter evidence against its reference data set to set aside known files and focus on unknown or modified ones; a match means known, not necessarily benign.
+**Usage:** "Filter against NSRL first; that drops 90 percent of the image and leaves the unknowns."
+**Related:** Hash (digest), Allowlist (whitelist), Digital forensics, Evidence hashing (integrity hash)
+**Plain:** A large public list of fingerprints of normal, known software files. Investigators use it to skip familiar files and focus on the unusual ones.
+**Simple:** Crossing off every item in a messy room that's on the shop's standard furniture list, leaving only the odd ones.
+
+### pagefile.sys (page file)
+**Meaning:** The Windows file on disk to which the memory manager writes memory pages that are swapped out of RAM. It can hold fragments of processes, commands, URLs and credentials, and is often examined with string searches and carving.
+**Usage:** "Strings in pagefile.sys turned up the attacker's full C2 URL long after the process died."
+**Related:** hiberfil.sys (hibernation file), Memory forensics, carving (data carving), virtual memory (address space)
+**Plain:** A Windows file used as overflow space when memory runs short. Bits of past activity can linger in it and help investigators.
+**Simple:** Scrap paper from a busy desk: notes moved there to free space are still readable later.
+
+### Recycle Bin artefacts ($I and $R files)
+**Meaning:** Files Windows creates when a user deletes something to the Recycle Bin: the $I file stores the original path, size and deletion time, and the matching $R file holds the content. They show what a user deleted and when.
+**Usage:** "The $I file says the spreadsheet was deleted at 17:58, two minutes before the badge-out."
+**Related:** Digital forensics, NTUSER.DAT (user registry hive), Timeline analysis (super timeline), Unallocated space
+**Plain:** Hidden files Windows keeps for each item in the Recycle Bin, recording where the file came from and when it was deleted.
+**Simple:** A note taped to each item in the bin saying which drawer it came from and when it was thrown away.
+
+### VAD (Virtual Address Descriptor, VAD tree)
+**Meaning:** A Windows kernel structure, organised as a tree per process, that describes each region of the process's virtual memory, including its protection and any mapped file. Memory forensics walks the VAD tree to spot unbacked executable regions typical of injection.
+**Usage:** "The VAD shows an executable private region with no mapped file, so start there."
+**Related:** malfind (Volatility plugin), Memory forensics, virtual memory (address space), Code injection
+**Plain:** A map Windows keeps for each running program describing every area of its memory, whether it holds code and where it came from. Odd areas can reveal hidden code.
+**Simple:** A building floor plan labelling each room's use; a room with no label and a locked door deserves a look.

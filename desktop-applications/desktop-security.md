@@ -832,3 +832,73 @@
 **Related:** timing side channels, HMAC, verification
 **Plain:** Comparing two values in a way that always takes the same time, no matter where they first differ, so timing reveals nothing.
 **Simple:** A doorman checks every letter of your password, even after spotting a mistake, so you can't tell how close you were.
+
+### Accessibility permission (macOS)
+**Meaning:** A macOS privacy permission, granted in System Settings, that lets an app use the accessibility APIs to read and control other apps' interfaces and post input events. Automation, window managers and remote-control tools need it.
+**Usage:** "The hotkey works only after the user grants Accessibility permission; detect that and guide them."
+**Related:** TCC (Transparency, Consent, and Control), Screen Recording permission (macOS), accessibility API, Full Disk Access
+**Plain:** A Mac setting where you allow an app to see and click on other apps' windows for you. Tools that automate tasks need it.
+**Simple:** Giving a helper a spare key so they can tidy every room, not just their own.
+
+### antivirus false positive (AV false detection)
+**Meaning:** A legitimate application wrongly flagged as malware by antivirus heuristics, common for new, unsigned, packed or self-updating binaries with little reputation. Mitigations include code signing, avoiding packers and submitting samples to vendors.
+**Usage:** "Three engines flag the installer; it's a false positive from the packer, submit it for review."
+**Related:** SmartScreen, Code Signing, packer, reputation
+**Plain:** When security software mistakenly calls a safe program a virus, often because it's new or unsigned.
+**Simple:** A shop alarm going off because someone's new jacket has an old security tag left on.
+
+### Full Disk Access (macOS)
+**Meaning:** A macOS privacy permission letting an app read protected locations such as Mail, Messages, Safari data, Time Machine and other apps' containers. Backup, security and search tools ask users to grant it manually in System Settings.
+**Usage:** "The backup skips the Mail folder until the user grants Full Disk Access."
+**Related:** TCC (Transparency, Consent, and Control), Accessibility permission (macOS), sandbox (macOS App Sandbox), Screen Recording permission (macOS)
+**Plain:** A Mac permission that lets an app look into private folders, like your mail or messages, which are normally off-limits.
+**Simple:** Giving a cleaner a master key to every room, including locked cupboards.
+
+### polkit (PolicyKit, pkexec)
+**Meaning:** A Linux authorization framework that lets unprivileged programs ask a privileged service to perform specific actions, applying policy rules and showing an authentication prompt when needed. pkexec runs a command as another user under polkit control.
+**Usage:** "Instead of running the whole app as root, define a polkit action for the one privileged call."
+**Related:** sudo / SUID abuse, D-Bus policy (Linux IPC), least privilege, UAC (User Account Control)
+**Plain:** A Linux system that decides when a normal program may do an admin task, and asks for your password if needed.
+**Simple:** A bank teller who handles a vault request only after checking your ID against the rules.
+
+### run as administrator (runas, elevated process)
+**Meaning:** Launching a Windows process with an elevated administrator token after a UAC consent or credentials prompt, granting full administrative rights. Apps should elevate only the specific helper that needs it, not the whole UI.
+**Usage:** "Only the driver installer needs run as administrator; the main app should stay unelevated."
+**Related:** UAC (User Account Control), elevation manifest, least privilege, UAC bypass
+**Plain:** Starting a Windows program with full admin rights after approving a security prompt, so it can change protected settings.
+**Simple:** Showing a manager's badge to unlock the staff-only room for one task.
+
+### Screen Recording permission (macOS)
+**Meaning:** A macOS privacy permission required before an app can capture screen contents or other apps' windows, as screen sharing, recorders and some automation tools do. Users grant it in System Settings, often followed by an app restart.
+**Usage:** "Shared screen shows only the wallpaper; the app is missing Screen Recording permission."
+**Related:** TCC (Transparency, Consent, and Control), Accessibility permission (macOS), Full Disk Access (macOS), screen capture
+**Plain:** A Mac permission you must give before an app can see or record what's on your screen, such as for video calls.
+**Simple:** Allowing a visitor to take photos inside your home only after you say so.
+
+### Authorization Services (macOS)
+**Meaning:** A macOS API for obtaining rights to perform privileged operations, showing the system administrator password prompt and returning an authorization reference. Modern apps pair it with privileged helper tools installed via SMAppService rather than running fully as root.
+**Usage:** "Request the right through Authorization Services, then let the helper do the privileged copy."
+**Related:** privileged helper tool, TCC (Transparency, Consent, and Control), polkit (PolicyKit, pkexec), run as administrator (runas, elevated process)
+**Plain:** The Mac system that pops up the admin password box when an app needs special rights for one task.
+**Simple:** Calling a supervisor to sign off before a cashier can process a big refund.
+
+### chrome-sandbox (SUID sandbox helper)
+**Meaning:** A small setuid-root helper binary shipped with Chromium and Electron apps on Linux that sets up the renderer sandbox when unprivileged user namespaces are unavailable. Packages must install it owned by root with mode 4755, or the app refuses to start without --no-sandbox.
+**Usage:** "The AppImage crashes on launch because chrome-sandbox isn't owned by root with the SUID bit."
+**Related:** sandbox, user namespaces, Electron, renderer process (Electron)
+**Plain:** A tiny helper program that Chrome-based apps on Linux use to lock web content in a safe box. It needs special system permissions to do its job.
+**Simple:** A security guard who needs the master key just to set up the locked visitor room.
+
+### Electron Fuses
+**Meaning:** Build-time switches flipped directly in the packaged Electron binary to disable risky features, such as running as plain Node via ELECTRON_RUN_AS_NODE, Node debugging flags, or loading app code without ASAR integrity checks. They cannot be changed at runtime.
+**Usage:** "Flip the RunAsNode fuse off so nobody can use our signed binary as a Node interpreter."
+**Related:** Electron, ASAR archive, code signing (installer), hardening
+**Plain:** Settings baked permanently into an Electron app's program file to turn off dangerous features that attackers could misuse.
+**Simple:** Welding shut a back door on a building so it can't be opened later, even from inside.
+
+### Windows Sandbox
+**Meaning:** A Windows feature that starts a lightweight, disposable virtual machine with a clean copy of Windows, discarding everything when closed. Developers and testers use it to try untrusted installers or test clean-machine installs.
+**Usage:** "Test the installer in Windows Sandbox so we see what a fresh machine is missing."
+**Related:** virtual machine (VM), Sandbox (App Sandboxing), clean install testing, Hyper-V
+**Plain:** A built-in Windows feature that opens a fresh, throwaway copy of Windows in a window. Anything you do there is erased when you close it.
+**Simple:** A sandbox at the beach: build anything, then the tide washes it all away.

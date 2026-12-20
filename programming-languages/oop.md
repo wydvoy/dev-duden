@@ -113,3 +113,115 @@ Terms for classes, objects, inheritance and other OOP concepts.
 **Related:** dynamic dispatch, method overriding, vtable, abstract class
 **Plain:** An action that child versions of a thing are allowed to replace, where the program picks the right version while running.
 **Simple:** A generic "start" button that runs a different startup routine depending on which machine is plugged in.
+
+### abstract method (pure virtual function)
+**Meaning:** A method declared in a base class or interface without an implementation, which concrete subclasses must override. A class containing one cannot be instantiated directly; in C++ it is written as a pure virtual function with = 0.
+**Usage:** "Make render() an abstract method so every new widget is forced to implement it."
+**Related:** abstract class, interface (public interface, contract), virtual method (virtual function), method overriding (override)
+**Plain:** A step a parent design names but leaves blank, so every specific version must fill it in itself.
+**Simple:** A job form says 'describe your experience' but leaves the box empty; each applicant must fill it in before it counts.
+
+### copy constructor and copy assignment
+**Meaning:** Special member functions that define how an object is created as a copy of another (copy constructor) or overwritten by one (copy assignment operator). In C++ the defaults copy member by member, which is wrong for classes owning raw resources.
+**Usage:** "The default copy constructor just copied the pointer, so both objects freed the same buffer."
+**Related:** rule of three / five / zero, deep copy, move semantics (move), copy-and-swap idiom
+**Plain:** The instructions a program follows when it makes a duplicate of an object, deciding what exactly gets copied.
+**Simple:** Photocopying a house key list copies the paper, not the keys; a proper copy rule decides whether to cut new keys too.
+
+### data class (record class)
+**Meaning:** A class whose main purpose is holding data, for which the language generates the constructor, equality, hashing and string form automatically, often immutable. Examples are Kotlin data classes, Java records, C# records and Python dataclasses.
+**Usage:** "Make the DTO a record so equality and toString come for free."
+**Related:** value object, mutable vs immutable (mutability), equals and hashCode contract, struct (structure, record type)
+**Plain:** A simple container for a few related pieces of information, where the language writes the routine parts, like comparing two of them, for you.
+**Simple:** A pre-printed address label: you just fill in name, street and city, and the format is already done.
+
+### getter and setter (accessor and mutator)
+**Meaning:** Methods that read (getter) or write (setter) an object's field instead of exposing it directly. They allow validation, lazy computation or change notification while keeping the internal representation private.
+**Usage:** "Add validation in the setter so the age can never go negative."
+**Related:** encapsulation (information hiding), property (computed property), mutable vs immutable (mutability), data class (record class)
+**Plain:** Small helper steps for reading or changing a stored value, so the object can check or control every change.
+**Simple:** A bank teller handles your deposit and withdrawal instead of letting you reach into the vault, checking each request first.
+
+### multiple inheritance (diamond problem)
+**Meaning:** A class inheriting from more than one base class. It enables combining behaviors but causes the diamond problem: when two bases share an ancestor, it is ambiguous which inherited member or which copy of the ancestor applies.
+**Usage:** "Avoid multiple inheritance here; the diamond problem made the override order impossible to follow."
+**Related:** method resolution order (MRO, C3 linearization), mixin (mixin), virtual inheritance, composition over inheritance
+**Plain:** A design where one kind of object takes traits from two or more parent kinds at once, which can be confusing when both parents disagree.
+**Simple:** A child told by two parents, who learned from the same grandparent, to do a chore two different ways: whose rule wins?
+
+### property (computed property)
+**Meaning:** A class member that looks like a field to callers but runs getter and setter code when read or assigned. Languages such as C#, Swift, Kotlin and Python support them, letting a plain field later gain logic without changing callers.
+**Usage:** "Make fullName a computed property so it always reflects the current first and last name."
+**Related:** getter and setter (accessor and mutator), encapsulation (information hiding), lazy initialization, field (member variable, instance variable, attribute)
+**Plain:** Something on an object that looks like a simple stored value but is actually worked out, or checked, every time you use it.
+**Simple:** A car's fuel gauge looks like a fixed number but is measured fresh each time you glance at it.
+
+### prototype-based inheritance (prototype chain)
+**Meaning:** An inheritance model where objects inherit directly from other objects: a missing property is looked up on the object's prototype, then that prototype's prototype, and so on. JavaScript works this way; its class syntax is built on top of prototypes.
+**Usage:** "The method isn't on the instance; it's found further up the prototype chain."
+**Related:** JavaScript (JS, ECMAScript), inheritance (class inheritance), Prototype pollution, delegation
+**Plain:** Objects learn behavior by copying from, or deferring to, another existing object, which may in turn defer to another.
+**Simple:** If you don't know a word, you ask your parent, who asks their parent, until someone in the family knows it.
+
+### static dispatch (early binding)
+**Meaning:** Choosing which function implementation to call at compile time, based on the static types involved. It allows inlining and avoids indirect calls, unlike dynamic dispatch through vtables; generics in Rust and C++ templates use it by default.
+**Usage:** "Use generics instead of a trait object so it's static dispatch and the call gets inlined."
+**Related:** dynamic dispatch (late binding, runtime dispatch), vtable (virtual method table), monomorphization, inlining
+**Plain:** The program decides which exact piece of code to run before it starts, rather than while it runs, which makes calls faster.
+**Simple:** Booking a fixed train seat in advance instead of choosing a seat when you board.
+
+### super (base class call)
+**Meaning:** A keyword that refers to the parent class, used to call its constructor or an overridden method from a subclass. Examples are super() in Java, Python and JavaScript, and base in C#.
+**Usage:** "Call super().__init__() first or the parent's fields never get set up."
+**Related:** base class and derived class (superclass, subclass, parent class, child class), method overriding (override), constructor, method resolution order (MRO, C3 linearization)
+**Plain:** A way for a specialized version of something to use the original version's behavior before or after adding its own.
+**Simple:** A chef following a family recipe, then adding their own twist on top of what grandma's version already does.
+
+### equals and hashCode contract
+**Meaning:** The rule that objects which compare equal must return the same hash code, and that both methods must stay consistent over the object's life. Breaking it makes hash maps and sets lose or duplicate entries.
+**Usage:** "You overrode equals but not hashCode, so the set treats identical users as different."
+**Related:** hash table, data class (record class), value object, hash function
+**Plain:** If two things count as the same, they must also get the same filing label, or lookup systems can't find them.
+**Simple:** Two copies of the same book must be shelved under the same number, or the library will think one is missing.
+
+### nested class (inner class, anonymous class)
+**Meaning:** A class defined inside another class, or inline without a name. In Java an inner class holds a reference to its outer instance, while static nested classes do not; anonymous classes are one-off implementations often used for callbacks.
+**Usage:** "Make it a static nested class; the inner class was keeping the whole activity alive."
+**Related:** closure, lambda (anonymous function, arrow function), encapsulation (information hiding), memory leak
+**Plain:** A class written inside another one because it is only useful there, sometimes without even giving it a name.
+**Simple:** A small pocket sewn inside a jacket, made only for that jacket and useless on its own.
+
+### method resolution order (MRO, C3 linearization)
+**Meaning:** The order in which a language searches a class and its base classes to find a method or attribute. Python computes it with C3 linearization, giving a consistent order even with multiple inheritance.
+**Usage:** "Check the MRO; the mixin listed first wins, so its save() runs before the base class's."
+**Related:** multiple inheritance (diamond problem), super (base class call), mixin (mixin), method overriding (override)
+**Plain:** The fixed order a program follows to decide which parent's version of a behavior to use when several could apply.
+**Simple:** A queue of relatives to ask for advice, always asked in the same order, so the answer is predictable.
+
+### multiple dispatch (multimethods)
+**Meaning:** Selecting which function implementation runs based on the runtime types of all its arguments, not just the receiver object. It is central to Julia and Common Lisp's CLOS and avoids double-dispatch workarounds like the visitor pattern.
+**Usage:** "With multiple dispatch, collide(ship, asteroid) and collide(asteroid, asteroid) are just separate methods."
+**Related:** dynamic dispatch (late binding, runtime dispatch), function overloading, visitor pattern (visitor pattern), Julia
+**Plain:** The program picks which version of an action to run by looking at the kinds of all the things involved, not just one.
+**Simple:** How you greet someone depends on both who you are and who they are: a child greeting a grandparent differs from two friends.
+
+### object lifecycle
+**Meaning:** The stages an object goes through: memory allocation, construction and initialization, use, then cleanup by a destructor, finalizer or dispose call, and deallocation. Managing it correctly prevents leaks, use-after-free and half-initialized objects.
+**Usage:** "Release the file handle in the destructor so it's tied to the object lifecycle."
+**Related:** constructor, finalizer / destructor, RAII (Resource Acquisition Is Initialization), garbage collection (GC)
+**Plain:** The life story of a piece of program data: it is created, set up, used, cleaned up and finally removed.
+**Simple:** Renting a flat: you sign in, move furniture in, live there, clean up and hand back the keys.
+
+### rule of three / five / zero
+**Meaning:** C++ guidelines: if a class defines a destructor, copy constructor or copy assignment, it likely needs all three; with move semantics, five. The rule of zero says prefer members like smart pointers so none need writing.
+**Usage:** "Follow the rule of zero: hold the buffer in a vector and delete the custom destructor."
+**Related:** copy constructor and copy assignment, move semantics (move), RAII (Resource Acquisition Is Initialization), smart pointer (smart pointer)
+**Plain:** A C++ rule of thumb: the special cleanup and copying steps of an object come as a set, so write all or, ideally, none.
+**Simple:** If you change a lock, you must also update every spare key; better yet, use a lock that manages its own keys.
+
+### sealed class (final class)
+**Meaning:** A class that cannot be subclassed (final in Java, sealed in C#) or, in Kotlin, Java and Scala sealed hierarchies, can only be subclassed by a known, fixed set of types. A closed set lets the compiler check that matches are exhaustive.
+**Usage:** "Make Result a sealed class so the compiler complains if a when branch misses a case."
+**Related:** algebraic data types (ADT), structural pattern matching (match expression), exhaustiveness checking, inheritance (class inheritance)
+**Plain:** A type that is locked against new variations, or allows only a fixed list of them, so the program knows every possible case.
+**Simple:** A menu with exactly three set meals: the kitchen knows every order it could possibly receive.

@@ -820,3 +820,66 @@ Extracting, identifying and debugging code that runs on embedded devices, bootlo
 **Related:** emulation, lifting, snippet execution
 **Plain:** A small library that pretends to be a processor, used inside analysis tools to run just one piece of code instead of a whole system.
 **Simple:** Instead of building a whole car, a mechanic tests just the engine on a stand to see how it runs.
+
+### firmware base address discovery (load address recovery)
+**Meaning:** Working out the memory address a raw firmware image expects to be loaded at, using clues such as absolute pointers, string references, vector tables and jump tables, so a disassembler resolves references correctly.
+**Usage:** "None of the string xrefs resolve; the base address is wrong, so let's check the vector table's reset pointer."
+**Related:** firmware analysis, vector table, rebasing (program rebase, image rebase), cross-reference (xref)
+**Plain:** Figuring out where in memory a device's software expects to sit, so that its internal references to other parts point to the right places.
+**Simple:** Like finding which street a set of house directions starts from, so "third door on the left" makes sense.
+
+### firmware rehosting (Firmadyne, FirmAE)
+**Meaning:** Running firmware extracted from a device inside an emulator instead of on the original hardware, usually by emulating or stubbing missing peripherals and NVRAM, to enable dynamic analysis and fuzzing at scale. Firmadyne and FirmAE automate this for Linux-based routers.
+**Usage:** "FirmAE got the router's web server up in QEMU, so we can fuzz the login page without bricking hardware."
+**Related:** emulation, QEMU, firmware analysis, fuzzing
+**Plain:** Running a device's built-in software on a normal computer that pretends to be that device, so it can be tested without the real hardware.
+**Simple:** Like rehearsing a play in a mock-up of the theatre instead of booking the real stage.
+
+### SVD file (CMSIS System View Description)
+**Meaning:** An XML file defined by Arm's CMSIS standard that lists a microcontroller's peripherals, registers, bit fields and addresses. Loaded into a disassembler or debugger, it labels memory-mapped I/O accesses with meaningful names.
+**Usage:** "Load the vendor's SVD file into Ghidra and the writes to 0x40021018 turn into RCC_APB2ENR."
+**Related:** memory-mapped I/O (MMIO), microcontroller (MCU), register, firmware analysis
+**Plain:** A file describing every control setting inside a small chip and where it lives, so tools can show names instead of bare numbers.
+**Simple:** Like a labelled diagram of a fuse box, so you know switch seven is the kitchen lights.
+
+### bootrom dump (mask ROM dump)
+**Meaning:** Extracting the boot ROM code that is burned into a chip at manufacture and runs first at power-on. Because it cannot be updated, a dump enables analysis of the root of trust and any flaw found is permanent.
+**Usage:** "Once we had a bootrom dump, the USB recovery handler bug was obvious."
+**Related:** Bootrom Exploit (checkm8), secure boot, root of trust, firmware analysis
+**Plain:** Copying out the very first software a chip runs when switched on. It is fixed in the chip forever, so any weakness found there can never be patched.
+**Simple:** Like copying the combination engraved inside a safe's door; it can never be changed afterwards.
+
+### CramFS (compressed ROM file system)
+**Meaning:** A simple compressed read-only Linux filesystem designed for small embedded devices, found in older firmware images and unpacked with tools such as cramfsck or binwalk.
+**Usage:** "binwalk found a CramFS image at 0x40000, so extract that to get the root filesystem."
+**Related:** SquashFS, JFFS2, binwalk, firmware extraction
+**Plain:** A compact, squeezed, read-only way of storing files on small gadgets like older routers.
+**Simple:** Like a vacuum-packed suitcase: everything fits in a tiny space, but you can't add anything once sealed.
+
+### firmware repacking (firmware modification kit)
+**Meaning:** Extracting a firmware image's filesystems, modifying files such as scripts or binaries, and rebuilding the image with correct headers, sizes and checksums so the device accepts and boots it. firmware-mod-kit is a classic toolset for this.
+**Usage:** "After adding telnetd we repacked the firmware and fixed the header CRC so the updater accepts it."
+**Related:** firmware extraction, binwalk, checksum, SquashFS
+**Plain:** Opening up a device's built-in software, changing something inside, and packing it back so the device will still accept and run it.
+**Simple:** Like unpacking a hamper, swapping one item, and re-wrapping it so neatly no one notices.
+
+### JFFS2 (Journalling Flash File System 2)
+**Meaning:** A log-structured Linux filesystem for raw NOR and NAND flash that writes nodes sequentially with wear levelling and compression, common in older embedded devices and mounted for analysis via an emulated MTD device or jefferson.
+**Usage:** "The config partition is JFFS2, so use jefferson to extract it rather than trying to mount it directly."
+**Related:** YAFFS2, SquashFS, NAND vs NOR flash, firmware extraction
+**Plain:** A way of storing files on the memory chips inside small gadgets that spreads writes around so the chip wears out evenly.
+**Simple:** Like writing in a notebook page by page instead of rubbing out the same line until it tears.
+
+### NAND OOB / ECC stripping (spare-area removal)
+**Meaning:** Processing a raw NAND flash dump by removing each page's out-of-band spare bytes, which hold error-correcting codes and bad-block markers, and applying ECC, so the remaining data forms a contiguous image that extraction tools can parse.
+**Usage:** "binwalk finds nothing because the dump still has OOB interleaved every 2048 bytes; strip it first."
+**Related:** NAND vs NOR flash, ECC (error-correcting code), flash dump, bad block
+**Plain:** Raw copies of some memory chips mix the real data with extra checking bytes after every small chunk. You remove those extras before the data makes sense.
+**Simple:** Like removing the page numbers and footnotes printed between every paragraph before reading a story straight through.
+
+### YAFFS2 (Yet Another Flash File System 2)
+**Meaning:** A log-structured filesystem designed for NAND flash that stores file data with metadata tags in the spare area of each page. It was used in older Android devices and embedded systems and needs OOB-aware tools to extract.
+**Usage:** "The old Android system image is YAFFS2, so dump it with the spare area intact or unyaffs will fail."
+**Related:** JFFS2, NAND OOB / ECC stripping (spare-area removal), NAND vs NOR flash, firmware extraction
+**Plain:** A way of storing files on a common type of memory chip, used in older Android phones, that keeps labels for each piece in a hidden side area.
+**Simple:** Like storing photos with a sticky note on the back of each one saying which album it belongs to.

@@ -608,3 +608,52 @@
 **Related:** floating-point arithmetic, machine epsilon, rounding error, ULP
 **Plain:** Computers store decimal numbers with tiny rounding errors, so instead of checking whether two results are exactly equal, you check whether they are close enough.
 **Simple:** Two kitchen scales show 499.9 g and 500.1 g for the same bag of flour; you treat them as agreeing.
+
+### array programming (whole-array operations)
+**Meaning:** A style where computations are expressed as operations on entire arrays rather than explicit element loops, as in NumPy, MATLAB, Julia and APL. Libraries then run optimized compiled or SIMD kernels.
+**Usage:** "Replace the Python loop with array operations and it runs a hundred times faster."
+**Related:** NumPy (ndarray), broadcasting (array broadcasting), vectorisation (vectorization), MATLAB
+**Plain:** Writing calculations that act on whole lists or tables at once, instead of telling the computer to handle each item one by one.
+**Simple:** Like telling a class 'everyone add five points' instead of walking to each desk.
+
+### floating-point non-associativity
+**Meaning:** In floating-point arithmetic (a + b) + c may differ from a + (b + c) because each operation rounds. Changing the order of a sum, as parallel reductions and vectorization do, therefore changes results in the last bits.
+**Usage:** "The totals differ between 8 and 16 threads because of floating-point non-associativity, not a bug."
+**Related:** floating-point determinism (FP reproducibility), deterministic reduction (reproducible parallel reduction), round-off error, compensated summation (Kahan summation)
+**Plain:** With computer decimals, adding the same numbers in a different order can give slightly different answers, because each step is rounded.
+**Simple:** Like rounding each receipt to the nearest dollar as you add them: a different order can give a different total.
+
+### loop-carried dependency (loop-carried dependence)
+**Meaning:** A dependency where one loop iteration uses a value produced by an earlier iteration, such as a running sum. It prevents straightforward parallelization or vectorization unless the loop is restructured, for example into a reduction or scan.
+**Usage:** "The compiler won't vectorize it because a[i] depends on a[i-1], a loop-carried dependency."
+**Related:** dependence analysis, vectorizer (auto-vectorization), parallel prefix sum (scan), parallel reduction
+**Plain:** When each step of a repeated calculation needs the answer from the step before, so the steps can't be done at the same time.
+**Simple:** Like a bucket brigade: nobody can pass a bucket until the person before them hands it over.
+
+### Numba / Cython
+**Meaning:** Tools that compile performance-critical Python code to native machine code. Numba JIT-compiles decorated numeric functions via LLVM; Cython translates a typed superset of Python to C extensions compiled ahead of time.
+**Usage:** "Add @njit to the inner loop and Numba gets it close to C speed."
+**Related:** just-in-time compiler (JIT), NumPy (ndarray), pybind11 / f2py (Python language bindings), array programming (whole-array operations)
+**Plain:** Tools that turn slow parts of Python programs into fast machine code without rewriting them in another language.
+**Simple:** Like translating a recipe into the chef's native language so they stop pausing to look up words.
+
+### arbitrary-precision arithmetic (bignum, MPFR)
+**Meaning:** Arithmetic where numbers have as many digits as needed or a user-chosen precision, limited only by memory. Libraries such as GMP and MPFR provide it, used for exact integers, cryptography and checking numerical results.
+**Usage:** "Verify the reference value with MPFR at 200 bits before trusting the double-precision run."
+**Related:** floating-point number, interval arithmetic, round-off error, ulp (unit in the last place)
+**Plain:** Doing math with numbers that can have as many digits as you want, instead of the fixed size computers normally use.
+**Simple:** Like a calculator whose screen keeps growing so it never has to round off digits.
+
+### interval arithmetic
+**Meaning:** Computing with intervals instead of single numbers, rounding bounds outward so the true result is guaranteed to lie within the output interval. It gives rigorous error bounds but intervals can widen pessimistically.
+**Usage:** "Interval arithmetic proves the root lies in this range despite round-off."
+**Related:** arbitrary-precision arithmetic (bignum, MPFR), round-off error, floating-point number, verified computing
+**Plain:** Doing math with ranges, like 'between 2.9 and 3.1', so the answer is a range guaranteed to contain the true value.
+**Simple:** Like saying a trip takes 'between 20 and 30 minutes' and being certain the real time falls inside.
+
+### pybind11 / f2py (Python language bindings)
+**Meaning:** Tools that expose compiled code to Python: pybind11 is a header-only C++ library for writing bindings, and f2py, part of NumPy, generates wrappers for Fortran routines. Both pass NumPy arrays without copying where possible.
+**Usage:** "Wrap the C++ solver with pybind11 so the analysis notebooks can call it directly."
+**Related:** Numba / Cython, Fortran, NumPy (ndarray), FFI (foreign function interface)
+**Plain:** Tools that let Python programs call fast code written in C++ or Fortran as if it were ordinary Python.
+**Simple:** Like an adapter plug that lets a foreign appliance work in your wall socket.

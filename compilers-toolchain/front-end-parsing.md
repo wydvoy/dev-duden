@@ -354,3 +354,143 @@
 **Related:** AST, codegen, lowering
 **Plain:** A compiler translates code into a simplified form that's easier to process before turning it into the final output.
 **Simple:** You write a recipe in English. The compiler changes it into a numbered list before printing it as a cookbook.
+
+### associativity (left-associative, right-associative)
+**Meaning:** The rule deciding how operators of equal precedence group when chained: subtraction is left-associative, so a - b - c means (a - b) - c, while assignment and exponentiation are usually right-associative.
+**Usage:** "2 ** 3 ** 2 is 512 because exponentiation is right-associative."
+**Related:** precedence climbing, Pratt parser (top-down operator precedence), grammar (formal grammar)
+**Plain:** The rule for which side gets worked out first when the same kind of operation appears several times in a row.
+**Simple:** 10 - 5 - 2 means (10 - 5) - 2 = 3, not 10 - (5 - 2) = 7.
+
+### BNF (Backus-Naur form, EBNF)
+**Meaning:** A notation for context-free grammars, writing rules like <expr> ::= <term> "+" <expr>. Extended BNF adds repetition, optional parts and grouping, and is used in language specifications and parser generators.
+**Usage:** "The spec's EBNF says the trailing comma is optional, so the parser shouldn't reject it."
+**Related:** context-free grammar (CFG), grammar (formal grammar), parser generator (yacc, Bison, ANTLR), PEG (parsing expression grammar)
+**Plain:** A standard way of writing down the grammar rules of a language, saying exactly which pieces can follow which.
+**Simple:** Like a recipe template: 'a sandwich is bread, then filling, then bread', where each part has its own rule.
+
+### desugaring
+**Meaning:** Rewriting convenient surface syntax into simpler core constructs early in compilation, for example turning a for-each loop into an iterator loop or async/await into a state machine. Later phases only handle the core language.
+**Usage:** "The for...of loop gets desugared into explicit iterator calls before type checking."
+**Related:** IR lowering, AST (abstract syntax tree), compiler pipeline (front end, middle end, back end)
+**Plain:** When a compiler rewrites handy shortcuts in code into the plainer, longer form they stand for.
+**Simple:** Like expanding 'etc.' into the full list of items before handing a document to a machine.
+
+### finite automaton (NFA, DFA)
+**Meaning:** A state machine with finitely many states that reads input symbols and accepts or rejects strings, recognizing exactly the regular languages. Lexers and regex engines build NFAs from patterns and often convert them to faster DFAs.
+**Usage:** "The lexer generator turns the token regexes into one DFA, so scanning is a single table lookup per character."
+**Related:** regular expression (regex), Thompson's construction (regex to NFA), lexer generator (lex, flex), finite state machine (FSM)
+**Plain:** A simple machine with a fixed set of states that reads text one symbol at a time to decide if it matches a pattern.
+**Simple:** Like a turnstile: insert coin moves it to 'unlocked', push moves it back to 'locked'; it only remembers its current state.
+
+### name resolution (name lookup)
+**Meaning:** The compiler phase that binds each identifier use to the declaration it refers to, following scoping, import and shadowing rules. Errors such as undefined or ambiguous names are reported here.
+**Usage:** "Name resolution picks the local variable because it shadows the module-level one."
+**Related:** scope (lexical scope, block scope), symbol table, argument-dependent lookup (ADL, Koenig lookup)
+**Plain:** The step where the compiler works out which thing each name in the code refers to.
+**Simple:** In a class with two Sams, 'Sam' means the one in your group unless you add a surname.
+
+### overload resolution
+**Meaning:** The process by which a compiler picks the best function among several with the same name, ranking candidates by how well argument types convert to parameter types. Ambiguity or no viable match is a compile error.
+**Usage:** "Passing 0 picked the int overload over the pointer one; use nullptr to get overload resolution right."
+**Related:** name resolution (name lookup), integer promotion (usual arithmetic conversions), template instantiation, argument-dependent lookup (ADL, Koenig lookup)
+**Plain:** How the compiler chooses which of several same-named functions to call, based on the kinds of values you pass in.
+**Simple:** A receptionist routes 'call Alex' to Alex in sales or Alex in IT depending on whether you mention an invoice or a laptop.
+
+### parser combinator
+**Meaning:** A technique of building parsers by composing small parser functions with higher-order combinators like sequence, choice and many. Common in functional languages via libraries such as Parsec and nom.
+**Usage:** "We wrote the config parser with nom combinators instead of a grammar file."
+**Related:** parser (syntax analyzer), recursive descent parser, PEG (parsing expression grammar), higher-order function (higher-order)
+**Plain:** Building a text reader out of tiny reader pieces snapped together, each recognizing one small pattern.
+**Simple:** Like building a sentence checker from Lego bricks: one brick spots a word, another 'one or more', and you snap them together.
+
+### parser generator (yacc, Bison, ANTLR)
+**Meaning:** A tool that takes a grammar specification with actions and generates parser source code, for example LALR parsers from yacc and Bison or adaptive LL(*) parsers from ANTLR.
+**Usage:** "Rather than hand-writing the SQL parser, we generate it from the ANTLR grammar."
+**Related:** BNF (Backus-Naur form, EBNF), LR parser, lexer generator (lex, flex), context-free grammar (CFG)
+**Plain:** A tool that writes the code to read a language automatically, from a description of that language's grammar rules.
+**Simple:** Like a machine that builds a custom sorting robot from a list of rules you give it.
+
+### template instantiation
+**Meaning:** The compiler generating concrete code from a C++ template, or similar generic, for specific type or value arguments, either implicitly on use or explicitly. Each instantiation is separate code, which can bloat binaries and compile time.
+**Usage:** "Compile times exploded because every file instantiates the same giant template; add an extern template."
+**Related:** compile time vs runtime, header-only library, two-phase name lookup
+**Plain:** The compiler creating a specific, ready-to-use version of general-purpose code for the exact types you use it with.
+**Simple:** Like cutting cookies from one cutter: each cookie is a separate copy shaped from the same template.
+
+### tree-sitter (incremental parsing)
+**Meaning:** A parser generator and runtime that builds concrete syntax trees and updates them incrementally as text is edited, recovering from errors. Editors use it for fast highlighting, folding and structural navigation.
+**Usage:** "Highlighting is tree-sitter based now, so it stays correct even while the file has a syntax error."
+**Related:** syntax highlighting, parser generator (yacc, Bison, ANTLR), parse tree (concrete syntax tree), Language Server Protocol (LSP)
+**Plain:** A tool that lets code editors understand a file's structure and update that understanding instantly as you type, even mid-mistake.
+**Simple:** Like a librarian who re-files only the page you changed instead of re-sorting the whole book.
+
+### argument-dependent lookup (ADL, Koenig lookup)
+**Meaning:** A C++ rule that, for an unqualified function call, also searches the namespaces of the argument types. It lets operators and swap overloads be found without qualification, but can pick surprising functions.
+**Usage:** "std::cout << x finds our operator<< through ADL because it lives in the same namespace as x's type."
+**Related:** name resolution (name lookup), overload resolution, namespace, two-phase name lookup
+**Plain:** A C++ rule where the compiler also looks for a function next to the types of the values you pass in.
+**Simple:** If you ask for 'the manual' while holding a camera, the shop checks the camera aisle first.
+
+### attribute grammar
+**Meaning:** A context-free grammar extended with attributes on symbols and rules computing them, either synthesized from children or inherited from parents. Used to formally specify type checking and code generation over parse trees.
+**Usage:** "Type info flows down as inherited attributes and results flow up as synthesized ones in the attribute grammar."
+**Related:** context-free grammar (CFG), syntax-directed translation, AST (abstract syntax tree)
+**Plain:** Grammar rules that also say how to calculate extra information, like types or values, for each part of the code.
+**Simple:** Like a family tree where each person's inheritance is worked out from their parents and passed to children.
+
+### borrow checking (borrow checker)
+**Meaning:** Static analysis that enforces ownership and borrowing rules at compile time, as in Rust: many shared references or one mutable reference, never outliving the owner. It prevents use-after-free and data races without a garbage collector.
+**Usage:** "The borrow checker rejects it because you hold a reference into the vec while pushing to it."
+**Related:** borrowing (borrow), object lifetime (lifetime), use-after-free
+**Plain:** A compiler check that makes sure code never uses data after it's gone, or changes data while something else reads it.
+**Simple:** Like a library that lets many people read a book or one person annotate it, but never both at once.
+
+### dangling else
+**Meaning:** A grammar ambiguity in nested if statements where an else could belong to either if, as in if a then if b then x else y. Most languages bind else to the nearest if, resolved in parsers by a precedence rule.
+**Usage:** "The shift/reduce conflict is the dangling else; tell Bison to prefer shift."
+**Related:** grammar (formal grammar), parser generator (yacc, Bison, ANTLR)
+**Plain:** A classic puzzle where, with two nested 'if's and one 'else', it's unclear which 'if' the 'else' belongs to.
+**Simple:** 'If it's sunny, if it's warm, swim, otherwise read': does 'otherwise' mean not sunny or not warm?
+
+### definite assignment analysis
+**Meaning:** A compile-time flow analysis that proves every local variable is assigned before it is read on all paths, required by languages like Java, C# and Rust. Code that might read an unassigned variable is rejected.
+**Usage:** "It won't compile: definite assignment fails because the catch path never sets result."
+**Related:** data flow, control-flow graph (CFG), uninitialized memory
+**Plain:** A compiler check that every variable has been given a value before it's used, on every possible path through the code.
+**Simple:** Like a form checker that refuses submission until every required box is filled, whichever pages you skipped.
+
+### left recursion
+**Meaning:** A grammar rule whose right side starts with itself, such as expr -> expr '+' term. Top-down parsers like recursive descent loop forever on it, so it must be rewritten into iteration or handled by bottom-up parsing.
+**Usage:** "The recursive descent parser hangs because the expression rule is left-recursive."
+**Related:** LL parser, recursive descent parser, LR parser, grammar (formal grammar)
+**Plain:** A grammar rule that begins by referring to itself, which can trap some simple parsers in an endless loop.
+**Simple:** Like a dictionary defining 'word' as 'a word followed by letters': looking it up sends you straight back to 'word'.
+
+### lexer generator (lex, flex)
+**Meaning:** A tool that turns a list of regular-expression token rules with actions into lexer source code, usually by compiling them into a DFA. lex and flex generate C; similar tools exist for most languages.
+**Usage:** "Add the new keyword to the flex rules above the identifier pattern so it matches first."
+**Related:** lexer (lexical analyzer), finite automaton (NFA, DFA), parser generator (yacc, Bison, ANTLR), regular expression (regex)
+**Plain:** A tool that automatically writes the code that splits text into words and symbols, from a list of patterns.
+**Simple:** Like a label maker you program with patterns, and it sorts incoming words into labelled bins.
+
+### syntax-directed translation
+**Meaning:** Translating a program by attaching semantic actions to grammar productions that run as the parser recognizes them, building ASTs, checking types or emitting code. It is the basis of actions in yacc and Bison.
+**Usage:** "Each production's action builds the AST node, plain syntax-directed translation."
+**Related:** attribute grammar, parser generator (yacc, Bison, ANTLR), AST (abstract syntax tree)
+**Plain:** A way of translating code where each grammar rule carries a small task that runs when that pattern is recognized.
+**Simple:** Like a sorting line where each recognized item triggers its own action: bottles to recycling, cans to crushing.
+
+### Thompson's construction (regex to NFA)
+**Meaning:** An algorithm that converts a regular expression into an equivalent NFA by combining small fragments for characters, concatenation, alternation and Kleene star. Simulating the NFA gives linear-time matching without backtracking.
+**Usage:** "The engine uses Thompson's construction, so pathological patterns can't cause catastrophic backtracking."
+**Related:** finite automaton (NFA, DFA), regular expression (regex), Regex DoS (ReDoS)
+**Plain:** A step-by-step method that turns a search pattern into a simple matching machine built from small connected parts.
+**Simple:** Like building a maze from standard tile pieces, one per part of the pattern, then walking it with the text.
+
+### two-phase name lookup
+**Meaning:** The C++ template rule that names not depending on template parameters are looked up at definition, while dependent names are looked up at instantiation. It is why base-class members need this-> or typename in templates.
+**Usage:** "Two-phase lookup can't see the base member; write this->size() inside the template."
+**Related:** template instantiation, name resolution (name lookup), argument-dependent lookup (ADL, Koenig lookup)
+**Plain:** A C++ rule where some names in general-purpose code are checked when it's written, and others only when it's used with real types.
+**Simple:** Like a form letter: fixed words are checked when printed, blanks like the name only when filled in.

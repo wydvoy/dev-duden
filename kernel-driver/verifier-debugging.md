@@ -200,3 +200,45 @@
 **Related:** !verifier, Violation Details, Suggested Fix
 **Plain:** Add-on commands for the Windows debugger that show extra details about what Driver Verifier caught.
 **Simple:** A camera app adds a filter that zooms in and labels exactly which part of the photo is blurry.
+
+### bcdedit debug settings (bcdedit /debug, /dbgsettings, testsigning)
+**Meaning:** Windows Boot Configuration Data commands that turn on kernel debugging, choose the debug transport and enable test-signed drivers. They take effect on the next boot.
+**Usage:** "Run bcdedit /debug on and /dbgsettings net with the host IP, then reboot to attach WinDbg."
+**Related:** kernel debugger (KD), Test Signing, kernel debug transport (serial, USB, KDNET)
+**Plain:** Windows start-up settings that let developers connect a debugger to the system core or load drivers that are not officially signed yet.
+**Simple:** Like flipping a switch in the car's service menu so the mechanic's diagnostic tool can plug in at the next start.
+
+### Driver Verifier fault injection (low resources simulation, code integrity checks)
+**Meaning:** Driver Verifier options that deliberately fail memory allocations and other requests at random, or check that a driver's code and memory are compatible with code integrity rules. They expose error paths that rarely run in normal testing.
+**Usage:** "With low resources simulation on, the driver bugchecked on the first failed pool allocation it never checked."
+**Related:** Driver Verifier, chaos testing, Driver Verifier Violations
+**Plain:** Testing options that make Windows pretend to run out of memory at random or check strict rules, to see whether a driver copes or crashes.
+**Simple:** Like a fire drill where some exits are randomly blocked, to check people still find a way out.
+
+### DbgBreakPoint (kernel breakpoint, int 3)
+**Meaning:** A call or instruction that stops the system in the attached kernel debugger at that point in driver code. Without a debugger attached it usually causes a bugcheck, so it must not ship in release builds.
+**Usage:** "Leave a DbgBreakPoint in the error path for now so we catch it live under KD."
+**Related:** kernel debugger (KD), breakpoint, bugcheck (BSOD)
+**Plain:** A line in a driver that freezes the computer and hands control to a connected debugging tool, so developers can inspect what is happening.
+**Simple:** Like a referee's whistle that freezes the whole game so the replay crew can check the play.
+
+### printk and dynamic debug (pr_debug, dev_dbg)
+**Meaning:** Linux kernel logging: printk writes messages with a log level to the kernel ring buffer, and dynamic debug lets selected pr_debug and dev_dbg calls be switched on at runtime without rebuilding the kernel.
+**Usage:** "Enable dynamic debug for the driver file in debugfs and watch dmesg while you replug it."
+**Related:** kernel ring buffer (dmesg), bpf_trace_printk, logging levels
+**Plain:** The Linux core's way of writing log messages. Developers can switch on extra detailed messages for one driver while the system runs.
+**Simple:** Like a car's trip computer that can show extra engine messages when the mechanic turns them on.
+
+### QEMU gdbstub kernel debugging
+**Meaning:** Debugging a Linux kernel running inside QEMU by starting it with its built-in GDB server and attaching gdb to the vmlinux image. It allows breakpoints and stepping through boot and driver code without real hardware.
+**Usage:** "Boot the kernel in QEMU with -s -S, then attach gdb to vmlinux and break on the probe function."
+**Related:** QEMU, kernel debugger (KD), GDB (GNU Debugger)
+**Plain:** Running the Linux core inside a simulated computer and connecting a debugging tool to it, so developers can pause and inspect it step by step.
+**Simple:** Like testing a new engine on a test bench where you can stop it anywhere, instead of in a moving car.
+
+### kernel debug transport (serial, USB, KDNET)
+**Meaning:** The physical or network link that connects a kernel debugger host to the target machine, such as a serial cable, USB debug connection or network debugging over Ethernet. Choice affects speed and what can be debugged early in boot.
+**Usage:** "Serial is painfully slow, so switch the target to KDNET with the host key from bcdedit."
+**Related:** kernel debugger (KD), bcdedit debug settings (bcdedit /debug, /dbgsettings, testsigning), Live Kernel Debugging
+**Plain:** The cable or network connection used to link a debugging computer to the computer being tested.
+**Simple:** Like the phone line between a mechanic's laptop and a car: slow dial-up or fast cable, but it must be connected first.

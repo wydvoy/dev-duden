@@ -909,3 +909,73 @@
 **Related:** NumPy, Jupyter notebook, data visualization, pandas
 **Plain:** A popular free tool for the Python programming language that turns numbers into charts and graphs.
 **Simple:** Like graph paper and coloured pens that draw the chart for you once you hand over the numbers.
+
+### colormap (perceptually uniform colormap, viridis)
+**Meaning:** A mapping from data values to colors in plots and visualizations. Perceptually uniform colormaps like viridis change brightness evenly and stay readable for colorblind viewers, while rainbow maps like jet create false features.
+**Usage:** "Swap jet for viridis; the rainbow is inventing boundaries that aren't in the data."
+**Related:** scientific visualization (ParaView, VisIt), data visualization, heatmap, accessibility
+**Plain:** The color scale a chart uses to show numbers. A good one changes evenly, so the colors don't fake patterns that aren't there.
+**Simple:** Like a weather map shading cooler to warmer, where every equal step in temperature looks like an equal color step.
+
+### Conda (environment and package manager)
+**Meaning:** A cross-language package and environment manager, popular in science, that installs prebuilt binaries including non-Python libraries such as compilers, BLAS and CUDA. Packages come from channels like conda-forge; mamba is a faster compatible client.
+**Usage:** "Pin the environment in environment.yml so everyone gets the same conda-forge builds."
+**Related:** Spack / EasyBuild (HPC package managers), virtual environment (build venv), lockfile (reproducible deps), package manager
+**Plain:** A tool that installs scientific software and keeps separate setups for each project, so they don't interfere with each other.
+**Simple:** Like separate labeled toolboxes for each hobby, so your painting supplies never get mixed with your fishing gear.
+
+### R (statistical programming language)
+**Meaning:** An open-source language and environment for statistics, data analysis and graphics, with a large package ecosystem on CRAN and tools like the tidyverse and ggplot2. It is widely used in research and biostatistics.
+**Usage:** "The stats team prototypes the models in R, then we reimplement the scoring in the service."
+**Related:** Julia (programming language), MATLAB, data visualization, Jupyter notebook (notebook)
+**Plain:** A free programming language made for statistics and drawing charts, popular with researchers and data analysts.
+**Simple:** Like a calculator built for statisticians, with a huge library of ready-made methods and chart styles.
+
+### scientific visualization (ParaView, VisIt)
+**Meaning:** Turning simulation and measurement data into images and animations to understand it, using techniques like slicing, isosurfaces, volume rendering and streamlines. ParaView and VisIt are open-source tools that scale to huge parallel datasets.
+**Usage:** "Load the .vtu files in ParaView and add a slice filter to see the vortex."
+**Related:** VTK (Visualization Toolkit, .vtk / .vtu files), colormap (perceptually uniform colormap, viridis), marching cubes (isosurface extraction), in situ visualization
+**Plain:** Making pictures and animations from scientific data so people can see patterns, like air flowing around a wing.
+**Simple:** Like turning a spreadsheet of weather readings into the animated storm map shown on TV.
+
+### VTK (Visualization Toolkit, .vtk / .vtu files)
+**Meaning:** An open-source library for 3D graphics, image processing and scientific visualization, underlying ParaView. Its file formats, legacy .vtk and XML .vtu/.vti, are common interchange formats for mesh and field data.
+**Usage:** "Write the results as .vtu so we can open them in ParaView."
+**Related:** scientific visualization (ParaView, VisIt), mesh / grid, HDF5 (Hierarchical Data Format 5), marching cubes (isosurface extraction)
+**Plain:** Free software and file types used to turn simulation results into 3D pictures, widely shared between science tools.
+**Simple:** Like a common photo format that every viewer app can open, but for 3D simulation results.
+
+### bootstrap resampling (statistical bootstrapping)
+**Meaning:** A statistical method that estimates the uncertainty of a statistic by repeatedly resampling the data with replacement and recomputing it, giving standard errors and confidence intervals without strong distribution assumptions.
+**Usage:** "Bootstrap the benchmark runs to get a confidence interval on the speedup."
+**Related:** confidence interval, Monte Carlo simulation, pseudo-random number generator (PRNG), standard error
+**Plain:** A way to judge how certain a result is by redrawing many fake samples from your own data and seeing how much the answer changes.
+**Simple:** Like re-drawing marbles from a jar, putting each back, many times to see how much the average color varies.
+
+### FITS (Flexible Image Transport System)
+**Meaning:** The standard astronomy file format for images, data cubes and tables, consisting of ASCII header units with keyword metadata followed by binary data. It is read with libraries such as CFITSIO and astropy.io.fits.
+**Usage:** "The WCS keywords are in the FITS header, so astropy can map pixels to sky coordinates."
+**Related:** HDF5 (Hierarchical Data Format 5), NetCDF (Network Common Data Form), metadata, GRIB (GRIdded Binary, meteorological data format)
+**Plain:** The standard file type astronomers use to store telescope pictures and data tables, with readable notes at the start of each file.
+**Simple:** Like a photo with a detailed label taped to the front saying where and when it was taken.
+
+### GRIB (GRIdded Binary, meteorological data format)
+**Meaning:** A compact binary format standardized by the World Meteorological Organization for gridded weather and climate data such as forecasts. GRIB1 and GRIB2 messages are read with tools like ecCodes, wgrib2 or cfgrib.
+**Usage:** "Pull the GRIB2 forecast files and convert the fields we need to NetCDF."
+**Related:** NetCDF (Network Common Data Form), HDF5 (Hierarchical Data Format 5), FITS (Flexible Image Transport System), compression
+**Plain:** A compact file type weather services use worldwide to share forecast data laid out on a map grid.
+**Simple:** Like a zipped bundle of weather maps that forecast offices worldwide can open with the same tool.
+
+### Mersenne Twister / PCG / Philox (PRNG algorithms)
+**Meaning:** Common pseudo-random number generators. Mersenne Twister (MT19937) has a huge period but large state; PCG is small, fast and statistically strong; Philox is counter-based, so any stream position can be computed independently, ideal for GPUs.
+**Usage:** "Use Philox on the GPU so each thread derives its own stream from a counter, no shared state."
+**Related:** pseudo-random number generator (PRNG), RNG streams (parallel random number streams), Monte Carlo simulation, seed
+**Plain:** Well-known recipes computers use to produce long sequences of numbers that look random but can be repeated exactly.
+**Simple:** Like a shuffling machine that always produces the same card order when started with the same setting.
+
+### XDMF / Exodus II / CGNS (simulation mesh formats)
+**Meaning:** File formats for storing simulation meshes and field results: XDMF pairs an XML description with HDF5 heavy data, Exodus II is a netCDF-based finite element format, and CGNS is the standard for CFD grids and solutions.
+**Usage:** "Write the results as XDMF over HDF5 so ParaView can open each time step without a converter."
+**Related:** HDF5, mesh generation, finite element method (FEM), computational fluid dynamics (CFD)
+**Plain:** Standard file types that simulation programs use to save the shape they computed on (the mesh) and the results, so other tools can open them.
+**Simple:** Like PDF for documents: a shared format so a simulation saved by one program can be opened and viewed by another.

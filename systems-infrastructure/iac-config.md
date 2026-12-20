@@ -412,3 +412,115 @@
 **Related:** Terraform, AWS CloudFormation, GitOps, immutable infrastructure
 **Plain:** Describing computers, networks and other technical setup in text files that tools use to build it automatically, instead of setting everything up by hand.
 **Simple:** Like a recipe that lets anyone recreate the same cake exactly, instead of a cook who works from memory.
+
+### ARM templates and Bicep
+**Meaning:** Azure's native infrastructure-as-code formats: ARM templates are JSON documents describing resources to deploy, and Bicep is a more concise language that compiles to ARM templates.
+**Usage:** "Rewrite the ARM JSON in Bicep; it's half the lines and has real modules."
+**Related:** Infrastructure as Code (IaC), AWS CloudFormation, Terraform Module
+**Plain:** Azure's own ways of writing down, in files, which cloud resources to create. Bicep is a shorter, easier-to-read form of the older template format.
+**Simple:** Two ways to write the same recipe: a long formal version and a short card that says the same thing.
+
+### AWS CDK (Cloud Development Kit)
+**Meaning:** A framework for defining AWS infrastructure in general-purpose languages such as TypeScript or Python, using reusable constructs that synthesize into CloudFormation templates for deployment.
+**Usage:** "With CDK we loop over services in TypeScript instead of copying CloudFormation YAML."
+**Related:** AWS CloudFormation, Infrastructure as Code (IaC), Pulumi
+**Plain:** A tool that lets developers describe cloud setups in an ordinary programming language, which it then turns into the provider's deployment files.
+**Simple:** Describing a house in plain sentences and having software draw the detailed blueprints.
+
+### Chef, Puppet and Salt (configuration management tools)
+**Meaning:** Established configuration-management tools that keep servers in a declared state, typically via agents that pull configuration from a central server: Chef uses Ruby recipes, Puppet a declarative manifest language, Salt YAML states over a message bus.
+**Usage:** "The legacy fleet is still managed by Puppet; new hosts are baked images."
+**Related:** configuration management, Configuration drift, Ansible (playbook)
+**Plain:** Older tools that keep many servers set up the same way, automatically fixing any machine that has drifted from the agreed setup.
+**Simple:** A building manager who walks every floor daily, resetting each thermostat to the agreed temperature.
+
+### cloud-init (user data)
+**Meaning:** The standard first-boot initialization system for cloud VMs that reads user data and metadata to set hostnames, create users, install packages, write files and run scripts.
+**Usage:** "Pass the bootstrap script as user data and cloud-init runs it on first boot."
+**Related:** machine image (AMI, VM image), Cloud metadata service (IMDS), Launch template / launch configuration
+**Plain:** A setup helper that runs the first time a cloud computer starts, following instructions you supplied to install and configure things.
+**Simple:** A welcome note in a new flat telling the first tenant what to switch on and where things go.
+
+### Crossplane
+**Meaning:** An open-source Kubernetes add-on that provisions and manages cloud resources as Kubernetes custom resources, letting platform teams offer composed, self-service infrastructure APIs reconciled by controllers.
+**Usage:** "Teams request a database by applying a Crossplane claim; the composition creates the rest."
+**Related:** CRD (CustomResourceDefinition), Controller / reconciliation loop, Infrastructure as Code (IaC)
+**Plain:** A tool that lets teams order cloud services, like databases, the same way they request apps in Kubernetes, and keeps them matching the request.
+**Simple:** A vending machine for infrastructure: pick a database, and the machine fetches and maintains it.
+
+### declarative vs imperative infrastructure
+**Meaning:** Declarative tools take a description of the desired end state and compute the changes needed; imperative approaches script the exact steps. Declarative definitions are easier to diff and re-run; imperative scripts give finer control.
+**Usage:** "Terraform is declarative; the old bash scripts were imperative and broke on re-runs."
+**Related:** desired state (declarative configuration), Infrastructure as Code (IaC), idempotent provisioning
+**Plain:** Two styles of setting up systems: describe what the finished result should look like and let the tool work it out, or list every step yourself.
+**Simple:** Telling a taxi driver the address, versus giving them every turn.
+
+### configuration templating (Jinja, Go templates, Helmfile)
+**Meaning:** Generating configuration files from templates filled with variables and logic, such as Jinja in Ansible or Go templates in Helm and Helmfile, so one template serves many environments.
+**Usage:** "The prod and staging configs come from one Jinja template with different vars."
+**Related:** Helm values, Helm chart, Kustomize
+**Plain:** Making many settings files from one pattern with blanks, filled in differently for each setup, so they stay consistent.
+**Simple:** A form letter where only the name and address change for each recipient.
+
+### idempotent provisioning
+**Meaning:** Infrastructure automation designed so that running it repeatedly converges on the same state, changing only what differs and making no changes when the system already matches.
+**Usage:** "The playbook is idempotent, so we run it every hour to correct drift."
+**Related:** Idempotency, Configuration drift, declarative vs imperative infrastructure
+**Plain:** Setup automation that is safe to run again and again: it only fixes what is wrong and leaves correct things alone.
+**Simple:** Making the bed: if it's already made, doing it again changes nothing.
+
+### inventory (Ansible inventory)
+**Meaning:** The list of hosts Ansible manages, organized into groups with per-host and per-group variables; it can be a static file or a dynamic script or plugin that queries a cloud API.
+**Usage:** "Use the dynamic inventory so new web servers are picked up by their tags."
+**Related:** Ansible (playbook), configuration management, idempotent provisioning
+**Plain:** The list of machines an automation tool looks after, sorted into groups with their own settings.
+**Simple:** A teacher's class register, grouped by table, listing who sits where.
+
+### OpenTofu
+**Meaning:** An open-source, community-governed fork of Terraform created after Terraform's license change, compatible with Terraform configurations, providers and state while adding its own features.
+**Usage:** "We swapped the binary to OpenTofu; the modules and state worked unchanged."
+**Related:** Terraform Module, Terraform State, Infrastructure as Code (IaC)
+**Plain:** A free, community-run version of the popular Terraform tool for setting up cloud resources from files. Existing setups mostly work with it as they are.
+**Simple:** A community-run copy of a favorite recipe book after the publisher changed its rules.
+
+### policy as code (OPA, Sentinel)
+**Meaning:** Writing security, compliance and operational rules as version-controlled code, evaluated automatically against infrastructure plans, Kubernetes objects or API requests by engines such as Open Policy Agent or Sentinel.
+**Usage:** "Policy as code blocks any plan that opens port 22 to the internet."
+**Related:** Terraform Sentinel, Admission controller, Infrastructure as Code (IaC)
+**Plain:** Writing company rules, such as security requirements, as code that a computer checks automatically before changes are allowed.
+**Simple:** An automatic turnstile that only lets through tickets meeting the rules, instead of a guard checking by eye.
+
+### state locking (Terraform state lock)
+**Meaning:** Taking an exclusive lock on remote infrastructure-as-code state during plan or apply so concurrent runs cannot write conflicting updates and corrupt it.
+**Usage:** "Apply failed on a state lock; the other pipeline is still running."
+**Related:** Terraform State, Terraform Backend, Terraform remote state storage
+**Plain:** A safety catch that lets only one person or job change the shared record of cloud resources at a time.
+**Simple:** A shared document that locks while one person edits, so two people can't overwrite each other.
+
+### Terraform count and dynamic blocks
+**Meaning:** Terraform features for repetition: the count meta-argument creates a number of instances of a resource, and dynamic blocks generate repeated nested configuration blocks from a collection.
+**Usage:** "Use a dynamic block for the ingress rules instead of copying ten identical blocks."
+**Related:** Terraform for_each, Terraform Module, Terraform Configuration Language HCL
+**Plain:** Shortcuts in Terraform to create many similar things, or many similar settings inside one thing, without writing each one out.
+**Simple:** Telling a printer to print ten copies instead of sending the page ten times.
+
+### Terraform variables, outputs and locals
+**Meaning:** A Terraform module's interface and helpers: input variables receive values from callers, outputs expose values to callers or other configurations, and locals name computed expressions used inside the module.
+**Usage:** "Expose the bucket name as an output and pass the region in as a variable."
+**Related:** Terraform Module, Terraform State, Terraform Configuration Language HCL
+**Plain:** Settings you hand into a Terraform setup, results it hands back, and shortcuts it uses internally to avoid repeating itself.
+**Simple:** A coffee machine: you choose size and strength, it gives back a cup, and it keeps its own internal settings.
+
+### Terragrunt
+**Meaning:** A thin wrapper around Terraform and OpenTofu that keeps configurations DRY across many environments and modules, generating backend and provider settings and managing dependencies between stacks.
+**Usage:** "Each environment folder is just a terragrunt.hcl pointing at the shared module."
+**Related:** Terraform Module, OpenTofu, Terraform Backend
+**Plain:** A helper tool around Terraform that saves teams from copying the same settings into every environment folder.
+**Simple:** A master template for a wedding invitation where each guest's card just fills in the name.
+
+### Terraform moved and removed blocks
+**Meaning:** Configuration blocks for refactoring state safely: moved tells Terraform a resource changed address so it is renamed rather than destroyed and recreated, and removed drops a resource from state without destroying it.
+**Usage:** "Add a moved block when wrapping it in a module, or Terraform will recreate the database."
+**Related:** Terraform State, Terraform import, Terraform Plan
+**Plain:** Notes in Terraform files that say a resource was renamed or should be forgotten, so the tool doesn't delete and rebuild real things by mistake.
+**Simple:** Filing a change-of-address form so your post follows you instead of being returned to sender.

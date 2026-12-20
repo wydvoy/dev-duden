@@ -29,3 +29,10 @@ Terms for shipping one game across several consoles and PC.
 **Related:** console porting budgets (port budgets), hardware budgets (performance budgets), quality presets and scalability groups (low/medium/high scaling), performance mode vs quality mode (graphics modes)
 **Plain:** Making one game that runs on both an older and a newer console, so it must fit the old machine while looking better on the new one.
 **Simple:** Like writing a play that must work in a small village hall and a big modern theatre.
+
+### porting studio (porting partner, co-development partner)
+**Meaning:** An external studio contracted to bring an existing game to additional platforms or to co-develop a version, typically handling engine adaptation, performance work and certification while the original team keeps creative ownership.
+**Usage:** "The handheld version goes to a porting studio; we'll give them source access and a weekly build."
+**Related:** porting, outsourcing (art outsourcing, co-development), certification, cross-gen development (last-gen and current-gen)
+**Plain:** An outside game company hired to adapt an existing game so it runs on other consoles or devices.
+**Simple:** Like a publisher hiring a translator to turn a finished book into another language, while the author keeps control of the story.

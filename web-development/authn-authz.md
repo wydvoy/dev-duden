@@ -574,3 +574,108 @@ Identity, sessions, OAuth 2.0, OpenID Connect, tokens, MFA, passkeys, and access
 **Related:** Access token, Bearer token, JWT, cookie-based authentication (session authentication)
 **Plain:** A login method where, after you sign in, the app receives a digital pass and shows it with every request to prove who you are.
 **Simple:** Like a cinema ticket: staff check the ticket itself without looking you up on a list.
+
+### email verification (email confirmation)
+**Meaning:** Confirming that a user controls the email address they gave, usually by sending a single-use link or code that must be returned. It prevents typo accounts and abuse, and gates actions such as password resets.
+**Usage:** "Unverified accounts can browse but can't post until email verification completes."
+**Related:** sign-up flow (registration), magic link (email sign-in link), password reset flow (forgot password)
+**Plain:** Checking that an email address really belongs to the person signing up, by sending a link or code they must click or type in.
+**Simple:** Like a shop mailing a postcard with a code to prove you really live at the address you gave.
+
+### HTTP Basic authentication (Basic auth)
+**Meaning:** An HTTP authentication scheme in which the client sends 'username:password' base64-encoded in the Authorization header with every request. Base64 is not encryption, so it is only safe over HTTPS, and browsers offer no real logout.
+**Usage:** "Staging is behind Basic auth so search engines and random visitors stay out."
+**Related:** Header: Authorization, Bearer token, HTTPS (HTTP Secure)
+**Plain:** A simple way for a website to ask for a username and password, sent along with every request. It is only safe on encrypted connections.
+**Simple:** Like showing your ID card at the door every single time you walk into the same room.
+
+### log out everywhere (global session revocation)
+**Meaning:** Invalidating all of a user's active sessions and refresh tokens across devices at once, typically after a password change or suspected compromise. It needs server-side session state or a token version check, since stateless tokens remain valid until expiry.
+**Usage:** "Changing the password should trigger log out everywhere, including mobile refresh tokens."
+**Related:** Session management, JWT revocation (token denylist), refresh token
+**Plain:** A button or action that signs a person out on every phone, tablet and computer at once, for example after their password may have been stolen.
+**Simple:** Like changing the locks so every copy of the old key stops working at once.
+
+### magic link (email sign-in link)
+**Meaning:** A passwordless sign-in method that emails the user a short-lived, single-use link containing a token; opening it authenticates the session. Security depends on the email account, and links must expire quickly and be bound to one use.
+**Usage:** "Magic links expire after fifteen minutes and die after the first click."
+**Related:** passwordless authentication, email verification (email confirmation), one-time password (one-time code)
+**Plain:** A way to sign in without a password: the site emails you a special link, and clicking it logs you in.
+**Simple:** Like a hotel texting you a one-time door code instead of handing you a key.
+
+### passwordless authentication
+**Meaning:** Signing users in without a password, using possession or biometric factors such as passkeys, magic links, emailed or texted one-time codes, or push approvals. Passkeys are phishing-resistant; email and SMS methods are only as strong as those channels.
+**Usage:** "We're going passwordless: passkeys first, with an email code as fallback."
+**Related:** Passkey, magic link (email sign-in link), WebAuthn (Web Authentication API), MFA (Multi-Factor Authentication)
+**Plain:** Logging in without typing a password, for example with your fingerprint, a phone prompt or a link sent by email.
+**Simple:** Like unlocking your car with the key fob in your pocket instead of remembering a combination.
+
+### recovery codes (backup codes)
+**Meaning:** A set of single-use codes issued when a user enables multi-factor authentication, to be stored offline and used to sign in if the second factor is lost. They are stored hashed and each is burned on use.
+**Usage:** "Show the recovery codes once at MFA setup and make the user confirm they saved them."
+**Related:** MFA (Multi-Factor Authentication), TOTP (Time-based One-Time Password), Account recovery
+**Plain:** A short list of spare codes you keep somewhere safe, so you can still log in if you lose the phone you normally use for the second step.
+**Simple:** Like a spare house key left with a trusted neighbor for when you lose your own.
+
+### sliding session (sliding expiration)
+**Meaning:** A session timeout that resets on each user activity, so active users stay signed in while idle sessions expire; contrasted with absolute expiry, which ends a session at a fixed time regardless. Many apps combine both: a sliding idle timeout and an absolute cap.
+**Usage:** "Use a 30-minute sliding session but force re-login after 12 hours absolute."
+**Related:** Session management, refresh token, session fixation
+**Plain:** A login that stays active as long as you keep using the site, and ends after a period of not doing anything.
+**Simple:** Like a parking meter that adds time whenever you're seen nearby, but a ticket comes once you've walked away too long.
+
+### token storage (cookie vs web storage)
+**Meaning:** The choice of where a browser app keeps auth tokens. HttpOnly, Secure, SameSite cookies are unreadable by JavaScript and so survive XSS theft but need CSRF defenses; localStorage or sessionStorage is easy to use but readable by any injected script.
+**Usage:** "Move the refresh token out of localStorage into an HttpOnly cookie."
+**Related:** cookie (HTTP cookie), localStorage, CSRF (Cross-Site Request Forgery), Stored XSS (persistent XSS)
+**Plain:** Deciding where a website keeps the secret pass that proves you are logged in, with trade-offs between convenience and how easily attackers can steal it.
+**Simple:** Like choosing between a locked mailbox only the postman can open and a pinboard anyone in the hall can read.
+
+### sign-up flow (registration)
+**Meaning:** The process of creating a new user account: collecting identity details, validating them, creating credentials, and often verifying email and accepting terms. Its design affects conversion, abuse resistance and how accounts are later recovered.
+**Usage:** "Every extra field in the sign-up flow cost us about two percent conversion."
+**Related:** email verification (email confirmation), social login (federated sign-in), CAPTCHA (bot challenge)
+**Plain:** The steps a new person goes through to create an account on a website or app.
+**Simple:** Like filling in the form to get a library card before you can borrow books.
+
+### SMS 2FA (SMS one-time code)
+**Meaning:** A second authentication factor in which a one-time code is texted to the user's phone. It is better than a password alone but weak against SIM swapping, number porting and phishing, so standards treat it as a restricted factor.
+**Usage:** "Offer SMS 2FA only as fallback; push users to an authenticator app or passkey."
+**Related:** MFA (Multi-Factor Authentication), TOTP (Time-based One-Time Password), SIM swapping
+**Plain:** An extra login step where a code is sent to your phone by text message. Better than a password alone, but criminals can sometimes hijack phone numbers.
+**Simple:** Like a bank texting a code before a big withdrawal, unless a thief convinced the phone shop to move your number.
+
+### social login (federated sign-in)
+**Meaning:** Signing in with an existing account at an identity provider such as Google, Apple or GitHub, using OAuth 2.0 and OpenID Connect. The app receives a verified identity without handling a password, but must handle linking and providers' email privacy relays.
+**Usage:** "Social login doubled sign-ups, but we need account linking for users who already registered by email."
+**Related:** OAuth 2.0, OpenID Connect (OIDC), SSO (Single Sign-On)
+**Plain:** Logging in to a site by using an account you already have elsewhere, like a Google or Apple account, instead of creating a new password.
+**Simple:** Like entering a partner gym by showing your main gym membership card.
+
+### HOTP (HMAC-based One-Time Password)
+**Meaning:** A one-time password algorithm (RFC 4226) that derives each code from a shared secret and an incrementing counter using HMAC, then truncates it to a few digits. TOTP is HOTP with the counter replaced by the current time step.
+**Usage:** "The hardware tokens use HOTP, so the server tracks a counter window to handle skipped presses."
+**Related:** TOTP (Time-based One-Time Password), HMAC (Hash-based Message Authentication Code), MFA (Multi-Factor Authentication)
+**Plain:** A method for making one-time login codes from a shared secret and a counter that goes up each time a code is used.
+**Simple:** Like numbered raffle tickets that both you and the door attendant can predict, each one valid only once.
+
+### JWT revocation (token denylist)
+**Meaning:** Invalidating a JSON Web Token before its expiry, which stateless validation cannot do by itself. Common approaches are a denylist of revoked token IDs checked on each request, a per-user token version, or short-lived access tokens paired with revocable refresh tokens.
+**Usage:** "Keep access tokens at five minutes and use a denylist only for emergency revocation."
+**Related:** JWT (JSON Web Token), refresh token, log out everywhere (global session revocation)
+**Plain:** A way to cancel a digital login pass before it would normally run out, by keeping a list of cancelled passes and checking it.
+**Simple:** Like a bouncer with a list of cancelled wristbands, since the wristbands themselves still look valid.
+
+### ReBAC (Relationship-Based Access Control)
+**Meaning:** An authorization model in which permissions follow from relationships between subjects and objects, such as 'member of team that owns folder', evaluated as a graph. It was popularized by Google's Zanzibar paper and open-source systems such as OpenFGA and SpiceDB.
+**Usage:** "Sharing inherits through folders now, which is a natural fit for ReBAC."
+**Related:** RBAC (Role-Based Access Control), ABAC (Attribute-Based Access Control), Access control (authorization)
+**Plain:** Deciding who may do what based on how people and things are connected, such as 'you can edit this file because you're on the team that owns its folder'.
+**Simple:** Like a party where you get in because you're a friend of the host's sister, not because of a ticket.
+
+### user impersonation (admin impersonation)
+**Meaning:** A support feature letting authorized staff act in the application as a specific user to reproduce issues. Safe designs require explicit permission, show a visible banner, block sensitive actions, and record every impersonated action in an audit log under the staff member's identity.
+**Usage:** "Support can use impersonation to see the broken dashboard, but payouts are blocked and every click is logged."
+**Related:** audit log (audit trail), least privilege, RBAC (Role-Based Access Control)
+**Plain:** A tool that lets a support person see and use an app as if they were a particular customer, to find a problem, with everything they do recorded.
+**Simple:** Like a mechanic driving your car around the block to hear the strange noise, with a dashcam running.

@@ -384,3 +384,31 @@
 **Related:** recovery mode, disaster recovery, decommissioning
 **Plain:** Regularly proving that backups and recovery steps actually work using the real files and access, instead of assuming they do. Untested recovery can't be trusted.
 **Simple:** Actually restoring your phone from its backup onto a spare phone to make sure your photos come back.
+
+### manufacturing test (end-of-line test)
+**Meaning:** Automated tests run on every unit in production to catch assembly defects before shipping, such as checking rails, programming firmware, exercising peripherals and calibrating. Test time per unit directly affects factory cost.
+**Usage:** "End-of-line test caught the swapped crystal on 40 boards before they shipped."
+**Related:** bed-of-nails fixture (ICT fixture), board bring-up (hardware bring-up), calibration data
+**Plain:** Quick automatic checks done on every product as it comes off the production line, to catch faults before it leaves the factory.
+**Simple:** Like a bakery tasting a sample from each tray before it goes to the shop.
+
+### power profiling (current measurement)
+**Meaning:** Measuring a device's current draw over time, from sleep microamps to active bursts, with specialized analyzers or shunt-based tools. It reveals which states drain the battery and validates battery-life estimates.
+**Usage:** "Power profiling shows the sensor never sleeps because a floating pin keeps waking it."
+**Related:** Low-power sleep modes, duty cycling (radio duty cycle), battery (Li-ion, coin cell)
+**Plain:** Measuring how much electricity a device uses moment by moment, to find what is draining the battery.
+**Simple:** Like checking a smart electricity meter to see which appliance uses the most power each hour.
+
+### bed-of-nails fixture (ICT fixture)
+**Meaning:** A test fixture with spring-loaded pins that press onto test points on a PCB, letting automated equipment measure, power and program the board without connectors. Boards need designed-in test points to use one.
+**Usage:** "Add test pads for the programming lines so the bed-of-nails fixture can flash every board."
+**Related:** manufacturing test (end-of-line test), PCB (printed circuit board), JTAG
+**Plain:** A testing rig with many small spring pins that touch a circuit board in many spots at once to check it in seconds.
+**Simple:** Like a fakir's bed of nails, but each nail is a tiny probe checking one spot on the board.
+
+### on-target unit testing
+**Meaning:** Running unit tests on the actual microcontroller instead of only the development PC, catching compiler, endianness, alignment and peripheral-related issues. Results are reported over a debug or serial link, often driven by CI hardware.
+**Usage:** "Host tests passed, but on-target unit testing caught the unaligned access fault."
+**Related:** unit test, hardware-in-the-loop (HIL), printf retargeting (stdout redirection)
+**Plain:** Testing small pieces of device software on the real chip, not just on a computer, to catch problems that only show up on the hardware.
+**Simple:** Like test-driving a car on the real road, not only in the driving simulator.
