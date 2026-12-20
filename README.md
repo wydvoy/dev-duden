@@ -8,6 +8,10 @@ Dev Duden is a shareable vocabulary reference for developers. Each category fold
 **Meaning:** one or two precise sentences.
 **Usage:** one short realistic sentence in quotes, the way an engineer says it.
 **Related:** two to four related terms.
+**Plain:** the meaning in plain English, in one or two short sentences.
+**Simple:** one everyday example that makes it click.
+
+Plain and Simple power the "Make it simpler" button on dict.dev.
 
 ## Contributing
 
@@ -15,6 +19,7 @@ Contributions are welcome. I'm happy to take pull requests that:
 
 - add missing terms or whole new themed files
 - fix wrong, outdated or unclear meanings and usage examples
+- improve the Plain and Simple explanations
 - improve related terms, aliases or abbreviations
 - fill gaps in a category you know well
 

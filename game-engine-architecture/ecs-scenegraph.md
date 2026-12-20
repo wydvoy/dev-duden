@@ -2,298 +2,418 @@
 **Meaning:** A unique identifier (usually an integer ID) that groups zero or more components; carries no behavior or data of its own.
 **Usage:** "Spawn a new entity with ent = world.createEntity();"
 **Related:** component, archetype, world, system
+**Plain:** An entity is just a unique ID number that ties together some data pieces called components. It holds no data or behavior of its own.
+**Simple:** A coat-check ticket numbered 42 holds nothing itself, but it connects to your coat, scarf and umbrella.
 
 ### component (comp)
 **Meaning:** A plain data struct that adds a specific aspect (position, mesh, animation) to an entity; composed rather than inherited.
 **Usage:** "Add a Transform comp via world.addComponent<Transform>(ent, pos, rot);"
 **Related:** entity, archetype, system, pool
+**Plain:** A component is a plain bundle of data that gives an entity one trait, like position, shape or animation. Entities get their abilities by combining components, not by inheriting from a family tree.
+**Simple:** A toy figure gets a hat, then a sword, then wheels. Each snap-on part adds one trait, and any figure can wear any part.
 
 ### archetype (archetype, archt)
 **Meaning:** A grouping of component types that defines a dense layout; all entities of the same archetype share the same component layout for cache efficiency.
 **Usage:** "Create an archetype of Position+Velocity+Mesh for all moving objects."
 **Related:** component, entity, pool, system
+**Plain:** An archetype is one exact combination of component types. All entities with that same combination are stored together in the same tightly packed layout, which makes them faster to process.
+**Simple:** All the cars in a parking garage are grouped together on one floor, so the washer moves down a single row without detours.
 
 ### ECS world (world)
 **Meaning:** The container that owns all entities, archetypes, and systems; mediates component access and system scheduling.
 **Usage:** "The world processes all systems each frame via world.update(delta)."
 **Related:** entity, component, archetype, system
+**Plain:** The world is the container that owns every entity, its component groupings and the systems. It controls how data is accessed and when each system runs.
+**Simple:** A game board holds all the pieces and the rulebook. Every move goes through the board, which decides whose turn comes next.
 
 ### system (sys)
 **Meaning:** Code that operates on component groups; reads/writes components via the world without owning entities directly.
 **Usage:** "The position system queries world for all entities with Position and Velocity."
 **Related:** entity, component, archetype, scheduler
+**Plain:** A system is code that works on every entity having a certain set of components. It reads and changes their data through the world, without owning the entities.
+**Simple:** A sprinkler waters every plant tagged "needs water" each morning, whichever garden bed it sits in.
 
 ### system scheduler (sched)
 **Meaning:** Determines the order in which systems run each frame; respects archetype overlaps and read/write dependencies.
 **Usage:** "The scheduler serializes the physics system before the collision system."
 **Related:** system, archetype, dependency, job system
+**Plain:** The scheduler decides the order systems run each frame. It considers which systems read or change the same data, so they don't interfere.
+**Simple:** Painters wait until plasterers finish a wall, but the electricians in another room can work at the same time.
 
 ### component pool (pool)
 **Meaning:** A contiguous memory block per component type; avoids pointer chasing and cache misses by keeping data dense.
 **Usage:** "Each archetype holds a pool<Position> so the system can iterate linearly."
 **Related:** component, archetype, memory layout, cache
+**Plain:** Each component type gets its own continuous block of memory, with all values packed side by side. The computer reads them in one smooth pass instead of jumping around.
+**Simple:** All the eggs sit in one carton in a row. You grab them one after another, instead of hunting through the whole fridge.
 
 ### transform hierarchy (hierarchy)
 **Meaning:** A parent-child transform graph where child local transforms are resolved against parent world transforms; often stored as a scene graph.
 **Usage:** "Playback the skeleton hierarchy from root to leaf each animation frame."
 **Related:** component, entity, world, matrix
+**Plain:** Objects are linked as parents and children. A child's position and rotation are set relative to its parent, so moving the parent carries the children along.
+**Simple:** A character waves an arm, and the hand and the sword it holds swing along automatically.
 
 ### object lifetime (lifetime)
 **Meaning:** The model by which entities are created, marked for removal, and actually destroyed (e.g., deferred deletion, garbage collection).
 **Usage:** "Mark the entity for removal; the world frees it after the current system pass."
 **Related:** entity, world, garbage collection, deferred delete
+**Plain:** This describes how entities are created, marked for removal and actually destroyed. Removal is often delayed until a safe moment, rather than happening instantly.
+**Simple:** A defeated enemy gets a "remove" sticker. It vanishes only after everyone finishes their turn, so no one grabs it halfway.
 
 ### sparse set
 **Meaning:** A component storage structure pairing a sparse index array with a dense value array, giving O(1) add/remove and iteration in insertion order.
 **Usage:** "Use a sparse set when component order matters and adds/removes are frequent."
 **Related:** component, dense-sparse, archetype, entity
+**Plain:** A storage method pairs a large lookup list indexed by entity with a packed list of the actual values. Adding, removing and finding take the same quick time, and the packed list is easy to scan.
+**Simple:** A hotel's front desk book says guest 512 is in room 3. The rooms are numbered without gaps, so cleaners sweep straight down the hall.
 
 ### dense-sparse storage
 **Meaning:** The split layout (sparse per-entity index into dense per-component data) that decouples entity identity from data layout for fast lookup and iteration.
 **Usage:** "Dense-sparse storage keeps iteration tight even when most entities lack the component."
 **Related:** sparse set, struct of arrays, component, archetype
+**Plain:** Each entity's ID points into a packed list of component data, so where the data sits doesn't depend on the ID. Finding one entity and scanning all of them both stay fast.
+**Simple:** Club members have scattered ID numbers, but the club's lockers sit in one tidy row. A chart matches each ID to a locker.
 
 ### generational index (handle versioning)
 **Meaning:** An entity/reference encoding that bumps a generation counter on reuse, so stale handles fail safely instead of aliasing new objects.
 **Usage:** "A generational index turns a dangling reference into a clean assert instead of corruption."
 **Related:** entity handle, object lifetime, deferred destruction, free list
+**Plain:** When a slot is reused for a new object, a counter on it goes up. Old references still carry the old count, so they fail safely instead of pointing at the new object.
+**Simple:** An apartment's new tenant changes the lock. The old tenant's key no longer fits, so they can't walk in on the new person.
 
 ### entity handle (typed handle)
 **Meaning:** A lightweight reference to an entity or component that may carry a type tag, safe to store in other components without owning it.
 **Usage:** "Store the target as an entity handle so the combat component survives entity recycling."
 **Related:** generational index, entity, component, free list
+**Plain:** A handle is a lightweight reference to an entity or component, sometimes labeled with its type. It can be stored in other components without making them owners of it.
+**Simple:** A guard's notebook says "watch player 7." The guard doesn't own player 7, only remembers who to follow.
 
 ### component type registry (type id)
 **Meaning:** The table mapping component types to compact type IDs used in archetypes, queries and serialized data.
 **Usage:** "The component type registry assigns a stable id to every registered component struct."
 **Related:** archetype, component, serialization, ECS world
+**Plain:** A table gives each component type a short ID number. Those numbers are used to describe groupings, search for entities and save data.
+**Simple:** A library labels each kind of book with a short code like "FIC" or "BIO," so shelves, searches and records use the code.
 
 ### struct of arrays (SoA)
 **Meaning:** A layout storing each component field in its own contiguous array, maximizing cache line use when systems scan many entities.
 **Usage:** "SoA layout lets the movement system stream positions without touching rotation bytes."
 **Related:** array of structures, dense-sparse, chunked storage, data-oriented design
+**Plain:** Each field of a component is stored in its own continuous list, like all positions together and all rotations together. Code that scans one field across many entities reads memory efficiently.
+**Simple:** A teacher keeps one sheet of every student's height and a separate sheet of ages. Measuring heights means reading just one sheet.
 
 ### array of structures (AoS)
 **Meaning:** A layout storing each entity's components together in one record, convenient for few-component access but wasteful for bulk scans.
 **Usage:** "AoS is fine for the UI list; switch the hot paths to SoA."
 **Related:** struct of arrays, component, chunked storage
+**Plain:** All of one entity's data is stored together in a single record, one after another. It's handy for looking at one entity, but wasteful when scanning one field across many.
+**Simple:** Each student has a full profile card. To list everyone's height, you flip through every card, reading past names and birthdays.
 
 ### chunked storage (chunks)
 **Meaning:** Component data split into fixed-size blocks (chunks) so large datasets stream, resize and parallelize without one huge allocation.
 **Usage:** "Chunked storage lets the job system split component iteration across workers."
 **Related:** struct of arrays, archetype, parallel-for, memory pool
+**Plain:** Component data is split into fixed-size blocks instead of one giant block. Large amounts of data can then be loaded gradually, grown easily and handed to several workers in parallel.
+**Simple:** A huge stack of letters is split into bundles of a hundred, and several helpers each grab a bundle to sort.
 
 ### archetype switching (migration)
 **Meaning:** Moving an entity between archetypes when components are added or removed, copying its data into the new dense layout.
 **Usage:** "Archetype switching on addComponent keeps the Position+Velocity query dense."
 **Related:** archetype, component, ECS world, memory copy
+**Plain:** When a component is added to or removed from an entity, the entity moves to the group for its new set of components. Its data is copied into that group's packed layout.
+**Simple:** A student joins the choir, so they change classrooms and carry their books along to sit with the other singers.
 
 ### archetype hopping
 **Meaning:** The cost of following cross-archetype links during a query when matching entities are spread over several archetypes.
 **Usage:** "Merge the two similar archetypes to reduce archetype hopping in the render query."
 **Related:** archetype, systems scheduling, cache locality
+**Plain:** When a game looks for all objects with certain parts, those objects may be stored in several separate groups. Jumping from one group to the next during that search costs extra time.
+**Simple:** You need every red sock, but they sit in five different drawers. Opening each drawer slows you down.
 
 ### prefab
 **Meaning:** A reusable entity template (a saved set of components and hierarchy) instantiated many times with per-instance overrides.
 **Usage:** "Author the enemy prefab once, then place fifty instances in the level."
 **Related:** entity template, scene graph, asset pipeline, component factory
+**Plain:** A prefab is a saved game object (its parts and sub-objects) that you reuse many times. Each copy can change a few settings without changing the original.
+**Simple:** You design one goblin, then drop fifty goblins into a level. One goblin wears a red hat; the rest stay the same.
 
 ### entity template
 **Meaning:** A blueprint describing default components for spawned entities, often resolved from asset data at instantiation.
 **Usage:** "The spawner reads the entity template and fills in randomized components."
 **Related:** prefab, component factory, ECS world
+**Plain:** An entity template is a blueprint listing the default parts a new game object gets. The game reads it, often from saved files, whenever it creates that object.
+**Simple:** A cookie cutter shapes every gingerbread man the same way. Each new cookie starts with the same outline before you decorate it.
 
 ### component factory
 **Meaning:** The code that constructs default or data-driven components when an entity is created, often driven by templates or scripts.
 **Usage:** "The component factory fills default health and mesh values from the template."
 **Related:** entity template, prefab, ECS world, scripting
+**Plain:** A component factory is the code that builds a new object's parts when the object is created. It fills in default values, often taken from a template or script.
+**Simple:** A sandwich shop reads your order card and builds the sandwich: bread, cheese, lettuce, exactly as listed.
 
 ### read-write sets (system dependency declaration)
 **Meaning:** Declaring which components each system reads and writes so the scheduler can order and parallelize systems without manual sequencing.
 **Usage:** "Declare write access to Transform so the scheduler runs us before the cull system."
 **Related:** system scheduling, archetype, task graph, systems scheduling
+**Plain:** Each game routine states which kinds of data it only reads and which it changes. A scheduler (the part that decides run order) then orders routines and runs safe ones together automatically.
+**Simple:** You tell the kitchen manager what you touch. Cooks who only read the menu work together; the one changing the soup goes first.
 
 ### system ordering constraints
 **Meaning:** Rules that force certain systems to run before or after others (physics before particles, animation before skinning).
 **Usage:** "The ordering constraint keeps the animation system ahead of the render gather."
 **Related:** system scheduler, read-write sets, task graph
+**Plain:** Ordering rules say that some game routines must run before or after others. For example, physics runs before particles, so particles use the updated positions.
+**Simple:** You must put on socks before shoes. Swap the order and the shoes go on wrong.
 
 ### parallel system groups
 **Meaning:** Systems with no data conflicts grouped to run concurrently on worker threads within one frame.
 **Usage:** "The parallel system groups run lighting, audio and particles at the same time."
 **Related:** task graph, job system, read-write sets, systems scheduling
+**Plain:** Game routines that never touch the same data are grouped together. Within one frame (one redraw of the screen), the group runs at the same time on several processor cores.
+**Simple:** Three friends clean different rooms at once instead of one person doing every room in turn.
 
 ### reactive systems (event-driven triggers)
 **Meaning:** Systems that run only when their matching data or events change, rather than every frame, saving work on static content.
 **Usage:** "Reactive systems wake the audio listener only when the camera entity changes."
 **Related:** event bus, system scheduler, ECS world, dirty flag
+**Plain:** Reactive routines run only when the data or events they watch change, instead of every frame. Nothing gets recomputed for parts of the game that stay still.
+**Simple:** A doorbell rings only when someone presses it. Nobody checks the front door every minute.
 
 ### scene graph
 **Meaning:** A tree of nodes organizing scene objects by hierarchy and transform, supporting traversal, culling and inheritance of state.
 **Usage:** "The scene graph drives frustum culling by walking parents before children."
 **Related:** scene graph node, transform hierarchy, ECS world, spatial culling
+**Plain:** A scene graph is a tree that arranges everything in a game scene by parent and child. Children inherit position and settings from parents, and the game walks the tree to update or skip objects.
+**Simple:** A table holds a plate, the plate holds an apple. Slide the table and the plate and apple slide with it.
 
 ### scene graph node (scene node)
 **Meaning:** One element of the scene tree, holding a local transform plus children and optional renderable/audio components.
 **Usage:** "Each scene graph node caches its world matrix for the renderer."
 **Related:** scene graph, local-to-world transform, transform propagation, socket
+**Plain:** A scene node is one item in the scene tree. It stores its own position relative to its parent, a list of children, and optionally something to draw or play as sound.
+**Simple:** In a family tree, one person's box lists their children and where they live compared with their parents.
 
 ### scene graph traversal
 **Meaning:** Visiting nodes in order (typically depth-first) to update transforms, cull, or gather draw lists each frame.
 **Usage:** "Scene graph traversal recomputes world matrices before the render pass builds its list."
 **Related:** scene graph, local-to-world transform, frustum culling, dirty flag
+**Plain:** Each frame, the game visits every item in the scene tree in a set order, usually going deep into one branch before the next. Along the way it updates positions, skips hidden items or collects things to draw.
+**Simple:** You check a folder, then every folder inside it, before moving to the next folder on the desk.
 
 ### local-to-world transform
 **Meaning:** The matrix composition that converts an object's local space into world space by multiplying parent transforms down the hierarchy.
 **Usage:** "Compute the local-to-world transform once per node and cache it for all children."
 **Related:** scene graph node, transform propagation, transform hierarchy, dirty flag
+**Plain:** An object stores its position relative to its parent. To find where it really sits in the world, the game combines its own position with each parent's, from the top of the tree down.
+**Simple:** A cup sits on a tray carried by a waiter on a moving train. Its real spot combines all three movements.
 
 ### transform propagation
 **Meaning:** Updating descendant world transforms when a parent moves, usually cascading only through subtrees marked dirty.
 **Usage:** "Transform propagation stops at nodes whose cached matrices are still clean."
 **Related:** dirty flag, local-to-world transform, scene graph traversal
+**Plain:** When a parent object moves, the world positions of everything attached under it must be updated. Usually only branches marked as changed get recalculated.
+**Simple:** Move a shelf and every book on it moves too. Books on other shelves stay put.
 
 ### dirty flag
 **Meaning:** A boolean marking data as stale so dependent recomputation (world matrices, bounds, draw lists) happens lazily only when needed.
 **Usage:** "Setting the dirty flag on move defers matrix rebuild until the renderer asks."
 **Related:** transform propagation, scene graph, lazy evaluation, ECS world
+**Plain:** A dirty flag is a yes/no marker saying some saved result is out of date. The program recalculates it only when something actually needs it.
+**Simple:** You put a sticky note on a recipe: 'prices changed.' You redo the total only when someone asks for it.
 
 ### spatial culling
 **Meaning:** Reducing work by selecting only objects near the camera or inside the view volume using spatial structures like trees or grids.
 **Usage:** "Spatial culling keeps the draw call count flat as the world grows."
 **Related:** bounding volume, quadtree, octree, scene graph traversal
+**Plain:** Spatial culling skips work on objects far from the camera or outside its view. Map-like structures such as trees or grids help find the nearby objects quickly.
+**Simple:** A theater only lights the stage the audience can see. The empty backstage stays dark.
 
 ### bounding volume (BV)
 **Meaning:** A simple enclosing shape (sphere, AABB, OBB) used for fast overlap and culling tests before detailed checks.
 **Usage:** "Test the bounding volume first; only overlapping objects get the exact mesh test."
 **Related:** spatial culling, quadtree, AABB, scene graph
+**Plain:** A bounding volume is a simple shape, like a sphere or box, wrapped around a detailed object. The game checks this cheap shape first, and only does exact checks if the shapes touch.
+**Simple:** Before checking whether two sofas fit together, you see if their boxes even touch. If not, they clearly don't.
 
 ### quadtree
 **Meaning:** A 2D recursive subdivision of space into quadrants, used for spatial queries, culling and streaming of planar worlds.
 **Usage:** "The quadtree indexes map tiles so only visible cells stream in."
 **Related:** octree, spatial hashing, spatial culling, bounding volume
+**Plain:** A quadtree splits a flat area into four squares, then splits busy squares into four again, and so on. Finding what is near a point only searches a few small squares.
+**Simple:** You find a shop by splitting a city map into four quarters, then splitting the crowded downtown quarter again, searching only the small piece near you.
 
 ### octree
 **Meaning:** A 3D recursive subdivision into eight octants, the standard spatial index for 3D culling, collision broad-phase and LOD.
 **Usage:** "Build an octree over the level so physics queries touch only nearby leaves."
 **Related:** quadtree, spatial culling, level of detail, spatial hashing
+**Plain:** An octree splits 3D space into eight boxes, then splits crowded boxes into eight again. Searches for collisions, visibility or detail level only look in nearby boxes.
+**Simple:** A big storage cube has eight smaller cubes inside, each holding more cubes. You open only the cube near your toy.
 
 ### spatial hashing
 **Meaning:** Bucketing objects into hash-grid cells for O(1) neighbor lookup, ideal for uniformly distributed dynamic objects.
 **Usage:** "Spatial hashing answers 'what's near this point' without tree traversal."
 **Related:** quadtree, octree, broad phase, spatial culling
+**Plain:** Spatial hashing drops objects into the cells of an invisible grid. To find neighbors, you look only in the matching cell and its surrounding cells, taking about the same time however many objects exist.
+**Simple:** A schoolyard is chalked into squares. To find kids near you, just look in your square and the ones touching it.
 
 ### binary space partitioning (BSP)
 **Meaning:** Recursively splitting space with planes into cells, classically used for indoor level structure, portals and render ordering.
 **Usage:** "The BSP tree orders interior rooms for the portal renderer."
 **Related:** portal rendering, scene graph, spatial culling, quadtree
+**Plain:** Binary space partitioning cuts space in two with a flat plane, then cuts each half again, and so on. It was classically used to organize indoor levels and decide drawing order.
+**Simple:** You split a house with a wall, then split each side again, until every room is its own labeled space.
 
 ### zone-based streaming (cells, zones)
 **Meaning:** Dividing a world into named zones or cells loaded and unloaded as the player moves between them.
 **Usage:** "Zone-based streaming swaps interior cells as the player walks the station."
 **Related:** level streaming, quadtree, asset pipeline, scene graph
+**Plain:** The game world is divided into named zones or cells. As the player moves from one to another, nearby zones load and ones left behind unload.
+**Simple:** Walking through a museum, lights turn on in the room you enter and off in the room you left.
 
 ### level streaming
 **Meaning:** Loading level parts asynchronously as the player approaches and unloading them behind, keeping memory bounded in large worlds.
 **Usage:** "Level streaming prefetches the next district while the current one is visible."
 **Related:** zone-based streaming, asset pipeline, streaming memory, spatial culling
+**Plain:** Parts of a level load in the background as the player approaches and unload once left behind. Memory use stays limited even in a huge world.
+**Simple:** A train lays new track just ahead of itself and picks up the track behind it.
 
 ### persistent entity
 **Meaning:** An entity that survives level or scene transitions (player, settings, inventory), stored outside the streamed scene.
 **Usage:** "Keep the player a persistent entity so inventory carries across streaming loads."
 **Related:** transient entity, ECS world, scene graph, object lifetime
+**Plain:** A persistent entity is a game object, like the player or inventory, that survives when one level or scene is swapped for another. It is stored outside the scene being loaded.
+**Simple:** You move to a new house, but your backpack comes with you.
 
 ### transient entity
 **Meaning:** An entity scoped to a level or scene lifetime, destroyed automatically when that scene unloads.
 **Usage:** "Mark foliage transient so unloading the zone frees it without bookkeeping."
 **Related:** persistent entity, object lifetime, zone-based streaming, deferred destruction
+**Plain:** A transient entity belongs to one level or scene. When that scene unloads, the object is destroyed automatically.
+**Simple:** Sandcastles built on the beach wash away when the tide comes in. Nobody has to knock them down.
 
 ### object pooling (entity reuse)
 **Meaning:** Recycling entity/component memory instead of freeing and reallocating, avoiding allocator churn and handle invalidation for frequent spawn/destroy.
 **Usage:** "Object pooling reuses bullet entities instead of hammering the allocator."
 **Related:** free list, generational index, memory pool, deferred destruction
+**Plain:** Instead of deleting objects and creating new ones, the game keeps finished objects and reuses them. This avoids constant memory requests when things like bullets appear and vanish often.
+**Simple:** A bowling alley reuses the same balls. After one rolls back, the next player picks it up instead of buying a new one.
 
 ### deferred destruction (destroy queue)
 **Meaning:** Collecting destroy requests during a frame and actually freeing entities at a safe point, so systems can keep valid references mid-pass.
 **Usage:** "The deferred destruction queue frees marked entities after all systems finish."
 **Related:** object lifetime, generational index, ECS world, deferred commands
+**Plain:** During a frame, requests to remove objects are collected in a queue. The objects are actually removed later, at a safe moment, so other routines still holding them don't break mid-task.
+**Simple:** Guests leave dirty plates on a tray. Dishes get washed only after everyone finishes eating.
 
 ### entity-parent link
 **Meaning:** The stored parent-child relationship in the entity/scene data that defines transform and lifecycle inheritance.
 **Usage:** "The entity-parent link lets attaching a weapon to a hand inherit its motion."
 **Related:** transform hierarchy, scene graph node, socket, persistent entity
+**Plain:** The game stores which object is the parent of another. The child then follows the parent's movement and is removed along with it.
+**Simple:** A sword placed in a knight's hand swings whenever the arm swings.
 
 ### socket (attach point)
 **Meaning:** A named transform point on a skeleton or mesh used to attach other objects (weapons, effects) that follow animation.
 **Usage:** "Attach the muzzle flash to the weapon socket so it tracks the barrel bone."
 **Related:** skeletal hierarchy, entity-parent link, transform hierarchy, scene graph
+**Plain:** A socket is a named point on a character's skeleton or a model where other objects attach. Attached objects follow the animation automatically.
+**Simple:** A keychain ring on a backpack strap. Whatever you clip on bounces with the bag as you walk.
 
 ### skeletal hierarchy
 **Meaning:** The joint tree of a skinned mesh whose transforms drive vertex deformation each animation frame.
 **Usage:** "Update the skeletal hierarchy before skinning so poses render correctly."
 **Related:** socket, transform hierarchy, animation, scene graph node
+**Plain:** A skeletal hierarchy is the tree of joints inside an animated character. Each frame, how each joint moves bends the character's surface along with it.
+**Simple:** Move a puppet's shoulder and its elbow, wrist and hand follow, pulling the cloth sleeve with them.
 
 ### composition over inheritance
 **Meaning:** The ECS principle of building behavior from composed components rather than class hierarchies, avoiding deep inheritance trees.
 **Usage:** "Composition over inheritance means adding flight is one more component, not a subclass."
 **Related:** component, entity, prefab, hybrid ECS
+**Plain:** Instead of building behavior through family trees of classes (code types that inherit from others), objects get abilities by attaching small parts. Adding a new ability means adding a part.
+**Simple:** A toy robot gets wings by clipping on a wing piece, not by buying a whole new flying robot.
 
 ### hybrid ECS
 **Meaning:** An architecture mixing ECS components with optional inheritance or OOP objects where the data-oriented benefits matter less.
 **Usage:** "A hybrid ECS keeps UI widgets OOP but gameplay entities pure ECS."
 **Related:** ECS world, component, composition over inheritance, scene graph
+**Plain:** A hybrid design uses small attachable parts for most game objects but keeps traditional object-style code where speed matters less, such as menus.
+**Simple:** A kitchen uses a fast assembly line for burgers, but the chef still hand-makes the rare special dessert.
 
 ### data-oriented design (DOD)
 **Meaning:** Structuring data as contiguous, cache-friendly arrays processed by systems, optimizing for memory bandwidth over object elegance.
 **Usage:** "Data-oriented design put all transforms in one array and halved our update time."
 **Related:** struct of arrays, chunked storage, archetype, cache locality
+**Plain:** Data is laid out in long, tightly packed lists that routines sweep through in order. This favors fast memory access over neat code organized around individual objects.
+**Simple:** Instead of each student keeping their own grades, the teacher keeps one list. Averaging the class takes one quick pass.
 
 ### component query (query)
 **Meaning:** A request for all entities possessing a given set of components, the basic way systems find their working set.
 **Usage:** "Query the world for entities with Health and AIState to run combat logic."
 **Related:** view, archetype, ECS world, system
+**Plain:** A component query asks for every object that has a certain set of parts. This is the basic way game routines find the objects they work on.
+**Simple:** A teacher says, 'Everyone with a red shirt and glasses, stand up.' Only those kids stand.
 
 ### view
 **Meaning:** An iterable projection of query results giving typed access to each matched entity's components during iteration.
 **Usage:** "The view yields entity plus Position and Velocity refs for each match."
 **Related:** component query, archetype, system, chunked storage
+**Plain:** A view is a list built from a query's results that you can loop over. For each matching object, it gives direct access to the parts you asked for.
+**Simple:** A librarian hands you each matching book open to the two pages you wanted.
 
 ### tag component (marker component)
 **Meaning:** A zero-data component whose presence alone marks entities for queries, e.g., "isEnemy" or "needsUpdate".
 **Usage:** "Add a tag component so the cleanup system only touches stale entities."
 **Related:** component, component query, ECS world, prefab
+**Plain:** A tag component holds no data. Just having it marks an object, like 'is enemy' or 'needs update', so queries can find it.
+**Simple:** You stick a gold star on certain homework. The star says nothing else, but it lets you pick those out fast.
 
 ### singleton component
 **Meaning:** A component that exists exactly once per world, holding global state like game time, score or the spawn table.
 **Usage:** "Store the match clock in a singleton component every system can read."
 **Related:** ECS world, component, persistent entity, frame state
+**Plain:** A singleton component exists exactly once in the whole game world. It holds shared, global information like game time or score.
+**Simple:** A classroom has one wall clock that every student checks.
 
 ### entity spawning (spawn)
 **Meaning:** The API for creating entities with initial components, often from templates, scripts or level data.
 **Usage:** "Spawn the pickup from the template with a randomized rotation."
 **Related:** entity template, prefab, ECS world, component factory
+**Plain:** Spawning creates a new game object with its starting parts already set. The starting setup often comes from templates, scripts or level files.
+**Simple:** A vending machine drops out a fresh drink, already filled and labeled.
 
 ### scene instantiation
 **Meaning:** Building runtime entities from serialized scene or prefab data, resolving references and applying overrides.
 **Usage:** "Scene instantiation loads the level file and wires up all entity links."
 **Related:** prefab, entity spawning, scene serialization format, GUID
+**Plain:** Saved scene or prefab data is turned into live game objects. Links between objects get connected and per-copy changes get applied.
+**Simple:** A furniture kit becomes a real shelf as you follow the instructions, joining the pieces where the labels match.
 
 ### world partitioning (subworlds)
 **Meaning:** Splitting a world into independently updated or simulated regions so distant areas cost less per frame.
 **Usage:** "World partitioning simulates the streamed district at full rate and the rest at low rate."
 **Related:** zone-based streaming, ECS world, level streaming, LOD component
+**Plain:** The world is split into regions that update separately. Faraway regions can be simulated less often, so they cost less each frame.
+**Simple:** A city traffic control watches downtown closely and checks the quiet suburbs only now and then.
 
 ### LOD component
 **Meaning:** A component selecting an object's detail level from distance, screen size or importance, driving mesh and animation swaps.
 **Usage:** "The LOD component drops distant buildings to impostor meshes."
 **Related:** octree, level of detail, component, spatial culling
+**Plain:** An LOD (level of detail) component picks how detailed an object should look based on distance, screen size or importance. It then swaps in simpler models or animations.
+**Simple:** Close up, a tree shows every leaf. Far away, it becomes a simple green blob you can't tell apart.
 
 ### frame interpolation (interpolation)
 **Meaning:** Smoothing rendered transforms between fixed simulation steps so motion stays fluid at any render rate.
 **Usage:** "Frame interpolation blends between the last two physics poses for render."
 **Related:** fixed timestep, simulation clock, render clock, transform hierarchy
+**Plain:** The game simulates movement in fixed steps, but the screen may refresh at a different rate. Frame interpolation draws positions between the last two steps so movement looks smooth.
+**Simple:** A flipbook has few pages, but you sketch an in-between drawing for each gap so the running dog looks smooth.
 
 ### data ownership (write authority)
 **Meaning:** The rule that exactly one system writes each component, keeping parallel systems free of data races.
 **Usage:** "Data ownership gives the movement system sole write access to Transform."
 **Related:** read-write sets, system scheduler, thread safety contract, archetype
+**Plain:** Each kind of data has exactly one routine allowed to change it. Routines running at the same time then can't overwrite each other's work.
+**Simple:** Only the scorekeeper writes on the scoreboard. Players can look, but nobody else touches the chalk.

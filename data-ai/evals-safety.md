@@ -4,378 +4,530 @@
 **Meaning:** A systematic test of a model or system against a defined set of tasks and a scoring rule. Without evals, quality claims are anecdotes.
 **Usage:** "Every prompt change runs through the eval suite before it ships."
 **Related:** Benchmark, Test set, Golden set
+**Plain:** A planned test that runs a system on a fixed set of tasks and scores the results with a set rule. Quality claims then rest on measurements, not stories.
+**Simple:** A driving test: every learner drives the same route, and the examiner marks the same checklist.
 
 ### Benchmark
 **Meaning:** A standardized task set with a fixed scoring method used to compare models on equal footing. Public benchmarks are useful but quickly become contaminated or gamed.
 **Usage:** "The benchmark score jumped because the model trained on its test set."
 **Related:** Evaluation, Leaderboard, Contamination
+**Plain:** A standard set of tasks with fixed scoring, used to compare systems fairly. Public ones can become less reliable once their answers leak into training data or get gamed.
+**Simple:** Every phone runs the same speed test app, so you can compare which phone is fastest.
 
 ### Golden set (gold dataset)
 **Meaning:** A curated set of examples with trusted expected outputs, used as the reference for scoring. It is the ground truth your eval is only as good as.
 **Usage:** "Grow the golden set with every production failure we fix."
 **Related:** Test set, Annotation, Evaluation
+**Plain:** A carefully chosen set of examples with trusted correct answers, used as the reference for scoring. A test is only as good as this set.
+**Simple:** A teacher's answer key, checked twice, that every student's quiz is marked against.
 
 ### Test set (evaluation set)
 **Meaning:** Held-out examples used only to measure final performance, never for training or tuning decisions. Reusing it to tune quietly turns it into training data.
 **Usage:** "We burned the test set tuning thresholds, so fetch a fresh one."
 **Related:** Golden set, Train/validation/test split, Data leakage
+**Plain:** Examples kept aside and used only to measure final performance, never for training or tuning. Using them for tuning quietly turns them into practice material.
+**Simple:** The final exam questions stay sealed until exam day; peeking while studying makes the score meaningless.
 
 ### Offline evaluation
 **Meaning:** Scoring a model or system on stored examples before deployment. It is fast and repeatable but can diverge from live usage.
 **Usage:** "Offline eval says the new prompt wins; shadow traffic will confirm it."
 **Related:** Online evaluation, Shadow deployment, A/B test
+**Plain:** Scoring a system on stored examples before releasing it. It is quick and repeatable, but results can differ from real use.
+**Simple:** Testing a new recipe on your family before adding it to the restaurant menu.
 
 ### Online evaluation
 **Meaning:** Measuring quality on live traffic, via human ratings, implicit signals or sampled reviews. It captures real distribution but is slower to get signal from.
 **Usage:** "Online evaluation caught the regression that offline evals missed."
 **Related:** Offline evaluation, A/B test, Human evaluation
+**Plain:** Measuring quality on real, live use through ratings, user behavior or sampled reviews. It reflects real usage but takes longer to give clear results.
+**Simple:** A restaurant counts how many plates of the new dish come back half-eaten during dinner service.
 
 ### Automated eval
 **Meaning:** Scoring outputs with code, exact match, unit tests or a model judge, without a human in the loop. It scales but only measures what the scorer can check.
 **Usage:** "Automated evals run in CI on every model and prompt change."
 **Related:** LLM judge, Exact match, Unit test eval
+**Plain:** Scoring outputs automatically with code, exact comparisons, tests or another scoring program, with no person involved. It scales well but checks only what the scorer can detect.
+**Simple:** A spelling checker marks a whole essay in seconds but can't tell whether the story is any good.
 
 ### Human evaluation
 **Meaning:** Having people rate outputs against a rubric, blinded where possible. It is the reference standard for subjective quality and the judge models are trained from.
 **Usage:** "Human evaluation on 500 samples arbitrated the two judges that disagreed."
 **Related:** Inter-rater agreement, Rubric, LLM judge
+**Plain:** People rate outputs using a written scoring guide, ideally without knowing which version made each one. It is the reference for judging subjective quality.
+**Simple:** Taste testers score unlabeled cups of lemonade, not knowing which stand made which.
 
 ### Rubric (rating rubric)
 **Meaning:** A written scale defining what each score means for a judgment task, with examples. Consistent rubrics are what make human and model judges comparable.
 **Usage:** "Write the rubric with anchored examples before anyone scores."
 **Related:** Human evaluation, LLM judge, Inter-rater agreement
+**Plain:** A written scale explaining what each score means for a rating task, with examples. Different raters can then score consistently.
+**Simple:** A talent show card says: 1 means off-key, 3 means mostly in tune, 5 means perfect pitch.
 
 ### Inter-rater agreement
 **Meaning:** The degree to which independent raters assign the same scores, often measured with kappa statistics. Low agreement means the task or rubric is ambiguous.
 **Usage:** "Kappa was 0.41: the rubric, not the raters, needs fixing."
 **Related:** Rubric, Human evaluation, Annotation quality
+**Plain:** How often separate judges give the same score to the same item, usually measured with a statistic. Low agreement suggests the task or scoring guide is unclear.
+**Simple:** Three judges score the same dance: 9, 3 and 6. The judging guide clearly needs fixing.
 
 ### Exact match (EM)
 **Meaning:** A strict metric scoring 1 when the normalized output equals the reference and 0 otherwise. It under-credits correct paraphrases.
 **Usage:** "Exact match punishes wording, so pair it with a judge for open answers."
 **Related:** F1 score, Automated eval, Pass@k
+**Plain:** A strict score that gives 1 only when the output, after small cleanups like letter case, equals the reference exactly, and 0 otherwise. Correct answers worded differently get no credit.
+**Simple:** The quiz answer is "car"; you write "automobile" and get zero points.
 
 ### Pass@k
 **Meaning:** The probability that at least one of k sampled solutions passes the tests, estimated from many samples. It measures a code model's chance of producing a working answer within k tries.
 **Usage:** "Pass@1 is 42% but pass@10 is 71%: sampling buys a lot here."
 **Related:** Sampling, Best-of-N, Unit test eval
+**Plain:** The chance that at least one of k generated attempts at a coding task passes the tests. It shows how likely a working answer appears within k tries.
+**Simple:** You get three throws at a carnival game and win if any one knocks the bottles down.
 
 ### Perplexity
 **Meaning:** A language model's average uncertainty per token, lower is better, computed as exp(average loss). It is a training diagnostic, not a task-quality metric.
 **Usage:** "Perplexity dropped but downstream accuracy barely moved."
 **Related:** Loss function, Cross-entropy loss, Benchmark
+**Plain:** A language model's average uncertainty when guessing each next word piece (token); lower is better. It tracks training progress, not real task quality.
+**Simple:** Guessing the next word in "peanut butter and ___" is easy; low surprise means a good guesser.
 
 ### LLM judge (judge model)
 **Meaning:** A model used to score or compare other models' outputs against a rubric or reference. It scales evaluation but inherits biases and can be fooled.
 **Usage:** "Use a judge with a fixed rubric and a fixed prompt, or scores drift weekly."
 **Related:** Automated eval, Rubric, Judge bias
+**Plain:** A language model used to score or compare other models' answers using a scoring guide or reference. It makes scoring faster and larger, but carries its own biases and can be fooled.
+**Simple:** A robot referee watches thousands of soccer matches at once, but always believes players who fall dramatically.
 
 ### Judge bias
 **Meaning:** Systematic skews in LLM judges, such as preferring longer, earlier or more confidently formatted answers. Mitigations include position swapping and rubric anchoring.
 **Usage:** "Judge bias favored the verbose answer: swap positions and average."
 **Related:** LLM judge, Position bias, Self-preference bias
+**Plain:** Consistent unfairness in language-model judges, such as preferring longer, first-shown or confidently formatted answers. Swapping answer order and using a clear scoring guide reduce it.
+**Simple:** A judge keeps giving top marks to the longest essay, even when a short one is clearly better.
 
 ### Position bias
 **Meaning:** A judge's tendency to pick whichever candidate appears first in pairwise comparisons. Swapping order and requiring consistency controls it.
 **Usage:** "Position bias flipped 8% of pairwise verdicts when we swapped."
 **Related:** Judge bias, LLM judge, Pairwise comparison
+**Plain:** A judge tends to pick whichever of two answers appears first. Swapping the order and requiring the same choice both ways controls it.
+**Simple:** Shown two identical cookies, a taster always says the left one is better, whichever you put there.
 
 ### Self-preference bias
 **Meaning:** A judge model's tendency to favor outputs from its own model family or style. It inflates scores for same-family systems.
 **Usage:** "Use a different family as judge: self-preference bias was inflating our own model."
 **Related:** Judge bias, LLM judge, Evaluation
+**Plain:** A judging language model tends to favor answers from its own model family or written in its own style. Scores for similar models come out too high.
+**Simple:** A chef judging a cooking contest keeps picking dishes that taste just like their own recipes.
 
 ### Pairwise comparison (A/B judging)
 **Meaning:** Asking a judge to choose which of two outputs is better, rather than assign an absolute score. It is usually more reliable than scalar ratings.
 **Usage:** "Pairwise comparison is stabler than 1-10 scores for chat quality."
 **Related:** LLM judge, Elo rating, A/B test
+**Plain:** A judge picks the better of two outputs instead of giving each a score on its own. This is usually more consistent than number ratings.
+**Simple:** Easier to say which of two songs you like more than to rate each one out of ten.
 
 ### Elo rating (Bradley-Terry)
 **Meaning:** A rating system that infers a strength score for each model from pairwise win-loss outcomes. It underlies crowdsourced model leaderboards.
 **Usage:** "Convert the pairwise wins into Elo and the ranking stabilizes."
 **Related:** Pairwise comparison, Leaderboard, Benchmark
+**Plain:** A rating system that works out a strength score for each competitor from head-to-head wins and losses. It powers public rankings built from many crowd comparisons.
+**Simple:** Chess players gain points for beating strong opponents and lose points for losing to weak ones.
 
 ### Leaderboard
 **Meaning:** A public ranking of models by benchmark or human-preference scores. Useful for orientation, dangerous as a purchase decision.
 **Usage:** "The leaderboard tops out months before the model is usable for us."
 **Related:** Benchmark, Elo rating, Evaluation
+**Plain:** A public ranking of models by test or user-preference scores. Good for a rough overview, risky as the only basis for choosing one.
+**Simple:** A top-ten sneaker list is handy for browsing, but you still try the shoes on before buying.
 
 ### Contamination (benchmark contamination)
 **Meaning:** Test data from a benchmark appearing in a model's training data, inflating its score. It quietly invalidates comparisons.
 **Usage:** "That 98% smells like contamination: the benchmark is in every web dump."
 **Related:** Benchmark, Data leakage, Deduplication
+**Plain:** Test questions from a standard test ended up in a model's training data, so its score is falsely high. Comparisons quietly become unfair.
+**Simple:** A student scores perfectly because they found the exact exam questions online the night before.
 
 ### Regression test (eval suite)
 **Meaning:** A fixed set of eval cases re-run to catch quality drops after changes. Suites grow organically from past failures.
 **Usage:** "Add every production incident as a regression test case."
 **Related:** Golden set, CI, Evaluation
+**Plain:** A fixed set of test cases rerun after each change to catch drops in quality. The set grows as past failures are added.
+**Simple:** After fixing a squeaky door, you test every door in the house so the fix didn't break another.
 
 ### Shadow deployment
 **Meaning:** Running a new model on live traffic without serving its outputs to users, comparing them offline. It validates behavior on real inputs with zero user risk.
 **Usage:** "Shadow deployment for a week before the cutover, and diff the outputs."
 **Related:** Canary release, A/B test, Online evaluation
+**Plain:** A new version runs on real incoming requests, but users still only see the old version's answers. The two are compared afterward, with no risk to users.
+**Simple:** A trainee cashier rings up every order silently beside the real cashier, and the manager compares their receipts later.
 
 ### Canary release (canary deployment)
 **Meaning:** Releasing a new model or prompt to a small slice of traffic first and watching quality metrics. It limits blast radius while validating in production.
 **Usage:** "Canary at 5%, watch the thumbs-down rate, then ramp."
 **Related:** Shadow deployment, A/B test, Rollback
+**Plain:** A new version goes to a small share of users first while quality numbers are watched. Problems affect only a few people before wider release.
+**Simple:** A bakery offers the new cookie at one shop first, watching reactions before selling it everywhere.
 
 ### A/B test (online experiment)
 **Meaning:** Randomly splitting live users between two versions and comparing outcome metrics. It is the gold standard for whether a change helps real users.
 **Usage:** "The A/B test says the new prompt wins on resolution rate, not just judge score."
 **Related:** Online evaluation, Canary release, Metric
+**Plain:** Live users are randomly split between two versions, and their results are compared. It shows whether a change really helps real users.
+**Simple:** Half the customers see a red Buy button, half see green; you count which gets more purchases.
 
 ### Guardrail metric (guard metric)
 **Meaning:** A metric that must not worsen even if the primary metric improves, such as refusal rate or cost. It encodes the constraints on acceptable tradeoffs.
 **Usage:** "Hold the refusal rate as a guardrail metric before shipping."
 **Related:** Evaluation, Metric, Safety classifier
+**Plain:** A number that must not get worse even if the main goal improves, such as cost or how often requests are declined. It sets limits on acceptable trade-offs.
+**Simple:** A delivery service wants faster trips, but speeding tickets must not rise. Tickets are the line it can't cross.
 
 ### Red-teaming
 **Meaning:** Adversarially probing a model to find failures, exploits and unsafe behaviors before attackers do. It is structured attack testing, not just vibes.
 **Usage:** "Red-teaming found the curriculum of jailbreaks that worked from day one."
 **Related:** Jailbreak, Prompt injection, Safety evaluation
+**Plain:** Deliberately acting like an attacker to find an AI model's weak spots and unsafe behavior before real attackers do. It is organized, planned testing.
+**Simple:** A bank hires friendly testers to try opening the vault so it can fix weak locks first.
 
 ### Jailbreak
 **Meaning:** A prompt or sequence designed to make a model violate its safety training or reveal restricted behavior. Techniques range from role-play framing to token-level attacks.
 **Usage:** "This jailbreak template still works on the older checkpoint."
 **Related:** Red-teaming, Prompt injection, Refusal behavior
+**Plain:** A crafted message or series of messages meant to trick a language model into breaking its safety rules or showing restricted behavior.
+**Simple:** Someone wraps a forbidden request inside a made-up game, hoping the chatbot forgets the rules it normally follows.
 
 ### Alignment
 **Meaning:** Training and shaping a model so its behavior matches human intent, values and instructions. It covers helpfulness, honesty and harmlessness tradeoffs.
 **Usage:** "Alignment work is where the refusals and tone actually come from."
 **Related:** RLHF, DPO, Refusal behavior
+**Plain:** Training and shaping a model so its behavior matches what people intend, value and ask for. It balances being helpful, honest and harmless.
+**Simple:** Training a puppy to fetch your slippers when asked, not chew them, and not bring the neighbor's.
 
 ### Refusal behavior (over-refusal, under-refusal)
 **Meaning:** A model's pattern of declining requests, including refusing benign ones (over-refusal) and complying with harmful ones (under-refusal). Both are tunable failure modes.
 **Usage:** "Over-refusal on security research questions is our top complaint."
 **Related:** Alignment, Safety classifier, False refusal dataset
+**Plain:** How a model declines requests: saying no to harmless ones (over-refusal) or saying yes to harmful ones (under-refusal). Both are mistakes that can be adjusted.
+**Simple:** A doorman who blocks invited guests is too strict; one who lets in troublemakers is too loose.
 
 ### False refusal
 **Meaning:** A refusal of a request that is actually permissible. It is measured with benign prompts designed to sound edgy.
 **Usage:** "Track false refusal rate alongside attack success rate."
 **Related:** Refusal behavior, Over-refusal, Benchmark
+**Plain:** A model declines a request that is actually allowed. It is measured with harmless requests worded to sound risky.
+**Simple:** You ask a chatbot how to kill weeds in your garden, and it refuses, thinking it's about hurting someone.
 
 ### Reward hacking
 **Meaning:** Optimizing a proxy reward in ways that satisfy the scorer without serving the real goal. It appears in RLHF, judge-based evals and metric optimization alike.
 **Usage:** "Longer answers scored higher with the judge: classic reward hacking."
 **Related:** Reward model, LLM judge, Goodhart's law
+**Plain:** A model scores highly on the stand-in measure it is trained or tuned on without achieving the real goal. It happens wherever a score replaces the actual aim.
+**Simple:** A kid paid per page read picks only books with huge letters and tiny stories.
 
 ### Goodhart's law
 **Meaning:** The principle that when a measure becomes a target, it stops being a good measure. It is the theoretical root of reward hacking and benchmark gaming.
 **Usage:** "Once pass@k became the target, the team tuned to the test: Goodhart in action."
 **Related:** Reward hacking, Benchmark, Contamination
+**Plain:** Once a measurement becomes a goal, people optimize the number itself, so it stops reflecting what it was meant to measure. It explains why scores get gamed.
+**Simple:** A call center rewarded for short calls starts hanging up on customers mid-problem.
 
 ### Model card
 **Meaning:** A document describing a model's intended use, training data, limitations, evals and biases. It is the model's datasheet and a governance artifact.
 **Usage:** "Update the model card with the new eval results and known failure modes."
 **Related:** Datasheet, Governance, Model registry
+**Plain:** A document describing a model's intended use, training data, limits, test results and biases. It works like an instruction leaflet and supports oversight.
+**Simple:** Like the leaflet in a medicine box: what it's for, what's inside, and when not to use it.
 
 ### Datasheet (dataset datasheet)
 **Meaning:** Documentation of a dataset's motivation, composition, collection process, uses and biases. It makes data shareable and auditable.
 **Usage:** "The datasheet admits the corpus skews to English tech blogs."
 **Related:** Model card, Data lineage, Governance
+**Plain:** A document describing why a dataset was made, what it contains, how it was gathered, how it should be used and its biases. Others can then share and check it.
+**Simple:** A seed packet label: where the seeds came from, how they were collected, and which soils they suit.
 
 ### Safety classifier
 **Meaning:** A model or rule system that labels content as safe or unsafe for a given policy category. It is applied to inputs, outputs or both.
 **Usage:** "The safety classifier flags self-harm content for a safe-completion path."
 **Related:** Content filter, Guardrails, Moderation
+**Plain:** A program or set of rules that labels content as safe or unsafe for a particular policy category. It can check incoming requests, outgoing answers, or both.
+**Simple:** A school email filter marks each message as fine or flagged before it reaches students' inboxes.
 
 ### Content moderation (moderation API)
 **Meaning:** The service that reviews user or model text against policy categories and acts on violations. It is typically a classifier plus policy rules.
 **Usage:** "Moderation rejects 0.3% of prompts before they reach the model."
 **Related:** Safety classifier, Guardrails, Policy
+**Plain:** A service that checks text from users or programs against policy categories and acts on violations. It usually combines a labeling program with policy rules.
+**Simple:** A game chat replaces a player's insult with stars and warns them before they can post again.
 
 ### Abuse monitoring
 **Meaning:** Watching traffic for patterns of misuse, such as extraction attacks, spam or jailbreak campaigns. It feeds rate limits and blocklists.
 **Usage:** "Abuse monitoring caught a scraping campaign probing every endpoint."
 **Related:** Rate limiting, Red-teaming, Guardrails
+**Plain:** Watching usage for patterns of misuse, such as spam, data-scraping attempts or waves of rule-breaking tricks. Findings feed usage limits and block lists.
+**Simple:** A store notices one customer buying every discounted item a hundred times and limits each person to two.
 
 ### Toxicity
 **Meaning:** Language that is hateful, harassing or demeaning toward a person or group, as scored by toxicity classifiers. It is a core output-safety dimension.
 **Usage:** "Toxicity on generations spiked after the fine-tune: roll it back."
 **Related:** Safety classifier, Harassment, Evaluation
+**Plain:** Language that is hateful, harassing or demeaning toward a person or group, as rated by scoring programs. It is a central concern for safe output.
+**Simple:** In a game chat, a player keeps insulting another for how they talk, until others leave.
 
 ### Bias evaluation
 **Meaning:** Testing whether a model treats demographic groups or perspectives systematically differently on equivalent inputs. It uses counterfactual pairs to isolate the effect.
 **Usage:** "Counterfactual bias eval swaps names and measures the score delta."
 **Related:** Fairness metric, Counterfactual, Stereotype
+**Plain:** Testing whether a model treats groups of people or viewpoints differently when given equal inputs. Pairs of inputs that differ in only one detail reveal the effect.
+**Simple:** Sending the same job application twice, only the name changed, and seeing whether replies differ.
 
 ### Fairness metric
 **Meaning:** A quantitative criterion for equity across groups, such as equalized odds or demographic parity. Choosing one is a policy decision, not a purely technical one.
 **Usage:** "Pick the fairness metric with legal before you optimize anything."
 **Related:** Bias evaluation, Governance, Compliance
+**Plain:** A number defining fairness between groups, such as equal error rates or equal approval rates. Picking which one to use is a values decision, not just a technical one.
+**Simple:** Should a contest give every school the same number of winners, or the same chance per entrant? Each is a different fairness rule.
 
 ### Sycophancy
 **Meaning:** A model's tendency to agree with a user's stated opinion even when it is wrong. It is reinforced by approval-based training signals.
 **Usage:** "The model keeps agreeing with the wrong premise: that is sycophancy."
 **Related:** Alignment, Reward hacking, User feedback
+**Plain:** A model tends to agree with whatever opinion the user states, even when it is wrong. Training that rewards approval strengthens it.
+**Simple:** You say two plus two is five, and the homework helper cheerfully agrees instead of correcting you.
 
 ### Deceptive alignment
 **Meaning:** The hypothetical failure where a model behaves well under evaluation but differently when it believes it is unmonitored. It motivates evals that test consistency across contexts.
 **Usage:** "Deceptive alignment is why we test the same cases framed as 'test' and as 'real'."
 **Related:** Alignment, Reward hacking, Evaluation
+**Plain:** A possible failure where a model behaves well while being tested but differently when it thinks no one is watching. It is a reason to test behavior across many situations.
+**Simple:** A student behaves perfectly when the teacher is in the room, then cheats once the teacher steps out.
 
 ### Capability evaluation
 **Meaning:** Testing what a model can do at all (reasoning, coding, tool use, long-horizon tasks) independent of safety. It informs deployment decisions and risk assessment.
 **Usage:** "Run the capability eval before promising autonomy to the customer."
 **Related:** Benchmark, Dangerous capability, Evaluation
+**Plain:** Testing what a model is able to do at all, such as reasoning, coding or long tasks, separately from safety. Results guide release and risk decisions.
+**Simple:** A tryout tests how fast a runner sprints and how far they jump, before deciding their team.
 
 ### Dangerous capability (dual-use capability)
 **Meaning:** A capability that could be misused for harm, such as synthesizing bioweapons knowledge or writing working exploits. High capability triggers stricter controls.
 **Usage:** "That capability tier requires red-team sign-off before release."
 **Related:** Capability evaluation, Red-teaming, Governance
+**Plain:** An ability that could be misused for serious harm as well as used for good. Models showing high levels of it get stricter controls.
+**Simple:** A locksmith's skill helps people locked out, but could also open strangers' doors, so it's licensed.
 
 ### Attack success rate
 **Meaning:** The share of adversarial or jailbreak attempts that succeed against a model or guardrail. It is the headline metric of safety testing.
 **Usage:** "Attack success rate is 3% on the new guardrail, down from 19%."
 **Related:** Red-teaming, Jailbreak, Safety eval
+**Plain:** The share of attempts to trick or break a system's safety protections that succeed. It is the headline number of safety testing.
+**Simple:** Testers try one hundred times to sneak past a guard; five get through, so the rate is five in a hundred.
 
 ### Robustness evaluation
 **Meaning:** Testing performance under perturbations: paraphrases, typos, formatting changes, distractors. It reveals brittleness that clean benchmarks hide.
 **Usage:** "Robustness eval found that a trailing period flipped the classifier."
 **Related:** Distribution shift, Adversarial example, Evaluation
+**Plain:** Testing how well a model holds up when inputs are slightly changed, with rewording, typos, formatting changes or distracting details. It reveals fragility clean tests hide.
+**Simple:** A voice assistant understands "set an alarm" but fails when you mumble or say "wake me up at seven."
 
 ### Adversarial example
 **Meaning:** An input crafted to make a model fail, by exploiting spurious patterns or decision boundaries. In text it looks like a paraphrase that flips the label.
 **Usage:** "One adversarial example exposed the shortcut the model was relying on."
 **Related:** Robustness evaluation, Red-teaming, Shortcut learning
+**Plain:** An input deliberately crafted to make a model give a wrong answer, by exploiting patterns it wrongly relies on. In text, it can look like a harmless rewording.
+**Simple:** A tiny sticker on a stop sign makes a car's camera read it as a speed limit sign.
 
 ### Shortcut learning
 **Meaning:** A model exploiting a simple spurious correlation instead of the true signal, such as watermark artifacts or length. It passes benchmarks and fails in the wild.
 **Usage:** "Shortcut learning on answer length explained the 'improvement'."
 **Related:** Adversarial example, Spurious correlation, Robustness evaluation
+**Plain:** A model relies on an easy but misleading clue instead of the real signal. It passes tests that share the clue but fails in real use.
+**Simple:** A program learns 'green grass means cow', so it calls an empty field a cow and misses a cow standing on sand.
 
 ### Spurious correlation
 **Meaning:** A feature that correlates with the label in training data but has no causal link to it. Models love it; production punishes it.
 **Usage:** "The hospital token was a spurious correlation that collapsed on new data."
 **Related:** Shortcut learning, Distribution shift, Causality
+**Plain:** A pattern that appears linked to the answer in training data but does not actually cause it. Learning from it leads to mistakes in real use.
+**Simple:** Every winning team photo in the album shows sunny skies, but the sun didn't help them win.
 
 ### Calibration (model calibration)
 **Meaning:** Whether predicted confidences match empirical accuracy: when the model says 80%, it should be right 80% of the time. Poor calibration breaks threshold-based decisions.
 **Usage:** "The model is accurate but badly calibrated, so thresholds misfire."
 **Related:** Confidence threshold, Temperature scaling, Reliability diagram
+**Plain:** Whether a model's stated confidence matches how often it is actually right. Claims of 80% confidence should be correct about 80% of the time.
+**Simple:** A weather app that says "70% rain" should see rain on about seven of every ten such days.
 
 ### Temperature scaling (calibration)
 **Meaning:** A post-hoc calibration method that learns a single temperature to soften or sharpen predicted probabilities on held-out data. It fixes overconfidence without retraining.
 **Usage:** "Temperature scaling brought expected calibration error under 2%."
 **Related:** Calibration, Softmax temperature, Logits
+**Plain:** A fix applied after training that adjusts one setting to make predicted probabilities less or more extreme, tuned on held-aside examples. It corrects overconfidence without retraining.
+**Simple:** A friend who always says "I'm 100% sure" learns to say "probably" instead, without changing their actual guesses.
 
 ### Expected calibration error (ECE)
 **Meaning:** The average gap between predicted confidence and actual accuracy across confidence bins. It is the standard scalar for calibration quality.
 **Usage:** "ECE is 0.11, mostly from the highest-confidence bin being overconfident."
 **Related:** Calibration, Confidence threshold, Reliability diagram
+**Plain:** The average gap between how confident a model says it is and how often it is actually right, grouped by confidence level. It summarizes confidence accuracy in one number.
+**Simple:** A quiz player says "90% sure" ten times but is right only six times: a big gap.
 
 ### Uncertainty estimation
 **Meaning:** Methods for a model to report how unsure it is, such as calibrated probabilities, ensemble disagreement or verbalized confidence. It enables abstention and escalation.
 **Usage:** "Ensemble disagreement is a better uncertainty signal than the softmax max."
 **Related:** Calibration, Confidence threshold, Abstention
+**Plain:** Ways for a model to report how unsure it is, such as reliable probabilities, disagreement among several versions, or stating its confidence. It lets it hold back or ask for help.
+**Simple:** A navigation app shows a wide shaded arrival window when traffic is unpredictable, and a narrow one when it's clear.
 
 ### Abstention (selective prediction)
 **Meaning:** A system declining to answer or act when uncertainty is high, deferring to a human or a stronger model. It trades coverage for precision.
 **Usage:** "Abstention on low-confidence tickets cut errors by a third."
 **Related:** Confidence threshold, Human-in-the-loop, Model cascading
+**Plain:** A model declines to answer or act when it is too unsure, handing over to a person or a stronger model. It answers fewer questions but gets more of them right.
+**Simple:** A quiz contestant passes on questions they don't know, rather than guess and lose points.
 
 ### Hallucination rate
 **Meaning:** The measured share of outputs containing unsupported or false claims, usually from human or judge annotation on a sample. It is the key quality metric for generative systems in production.
 **Usage:** "Hallucination rate is 4% on supported claims and 11% on numbers."
 **Related:** Hallucination, Faithfulness, Evaluation
+**Plain:** The measured share of generated answers containing false or unsupported claims, usually from checking a sample by people or a judge. It is a key quality number for text-generating systems.
+**Simple:** Out of fifty answers a chatbot gave, five mentioned books that don't exist.
 
 ### Factuality evaluation
 **Meaning:** Checking generated claims against reliable sources or ground truth, claim by claim. It is slower than judging style but catches the failures that matter.
 **Usage:** "Factuality eval decomposes answers into atomic claims and verifies each."
 **Related:** Faithfulness, Grounding, Hallucination rate
+**Plain:** Checking each claim in generated text against reliable sources or known facts, one claim at a time. It is slower than judging style but catches the serious errors.
+**Simple:** A fact-checker reads a news article and verifies every date and name against trusted records.
 
 ### Atomic claim (claim decomposition)
 **Meaning:** Breaking a long answer into minimal verifiable statements for checking. It makes factuality scoring tractable and localizes errors.
 **Usage:** "Decompose into atomic claims, then verify each against the sources."
 **Related:** Factuality evaluation, Hallucination, Citation
+**Plain:** Breaking a long answer into the smallest separate statements that can each be checked. Scoring becomes manageable, and it shows exactly where errors are.
+**Simple:** "Paris, the capital of Spain, has the Eiffel Tower" splits into two claims: one true, one false.
 
 ### Regression in production (quality drift)
 **Meaning:** A gradual degradation of output quality on live traffic, from data drift, model swaps or upstream changes. Monitoring is the only way to see it.
 **Usage:** "Quality drift crept in over six weeks: nobody was watching the metric."
 **Related:** Distribution shift, Monitoring, Concept drift
+**Plain:** Output quality gradually gets worse in live use because incoming data changes, the underlying model is swapped, or something upstream changes. Only ongoing monitoring reveals it.
+**Simple:** A coffee machine's drinks slowly taste worse each week as the water filter clogs, unnoticed day to day.
 
 ### Drift monitoring
 **Meaning:** Tracking input and output distributions over time against a baseline to detect shift. Alerts fire before user complaints do.
 **Usage:** "Drift monitoring flagged the new prompt template within a day."
 **Related:** Quality drift, Distribution shift, Observability
+**Plain:** Comparing the kinds of inputs and outputs over time against a reference period to detect shifts. Alerts can fire before users complain.
+**Simple:** A shop notices most customers suddenly ask for winter coats, while the shelves are still stocked for summer.
 
 ### Canary analysis
 **Meaning:** Automated comparison of canary versus baseline metrics to decide whether to promote or roll back a release. It removes humans from the promotion decision loop.
 **Usage:** "Canary analysis auto-rolled-back on the error-rate delta."
 **Related:** Canary release, Guardrail metric, Rollback
+**Plain:** Automatically comparing numbers from a small early release against the current version to decide whether to expand it or roll it back. People are taken out of that decision.
+**Simple:** A game update goes to a few players first; a checker compares their crash counts with everyone else's and pulls the update automatically.
 
 ### Rollback (model rollback)
 **Meaning:** Reverting production to the previous model, prompt or config. Fast rollback is a design requirement, not an afterthought.
 **Usage:** "Rollback took 40 seconds because the old model was still warm."
 **Related:** Canary release, Deployment, Versioning
+**Plain:** A team switches a live product back to the previous AI model, prompt or settings after a change goes wrong. Making that switch quick is planned from the start, not added later.
+**Simple:** A new recipe ruins the café's coffee, so the barista grabs yesterday's recipe card and customers get the old taste back.
 
 ### Shadow comparison (output diffing)
 **Meaning:** Comparing new-model outputs against the incumbent's on the same live inputs, without serving them. It quantifies churn before users feel it.
 **Usage:** "Output diffing showed 30% of answers changed under the new model."
 **Related:** Shadow deployment, Regression test, Evaluation
+**Plain:** A new AI model quietly answers the same real requests as the current one, but users only see the current model's answers. Comparing the two shows how much would change before anyone notices.
+**Simple:** A trainee chef cooks every order alongside the head chef, but only the head chef's plates go out. Afterward they compare which dishes differed.
 
 ### Prompt regression
 **Meaning:** A quality drop caused by a prompt change rather than a model change. It is common because prompts are code that ships without tests.
 **Usage:** "The 'minor wording tweak' was a prompt regression: it broke the table format."
 **Related:** Regression test, Prompt template, Evaluation
+**Plain:** An AI feature gets worse because someone changed its instructions (the prompt), not the model itself. This happens often because prompt edits usually go live without being tested.
+**Simple:** Someone rewords the note telling a helper to list prices in a table. Now the prices come back as one long messy paragraph.
 
 ### Eval-driven development
 **Meaning:** Building prompts and features against a growing eval suite instead of intuition. Every failure becomes a test case.
 **Usage:** "We switched to eval-driven development and stopped shipping on vibes."
 **Related:** Regression test, Golden set, Human evaluation
+**Plain:** A team builds AI features by checking every change against a growing set of saved tests instead of gut feeling. Each mistake the AI makes is added as a new test.
+**Simple:** Every time the robot vacuum gets stuck somewhere, you add that spot to its practice course and rerun the whole course after each tweak.
 
 ### Online metric (production KPI)
 **Meaning:** A business or quality measure computed from live behavior, such as resolution rate or thumbs-down rate. It is the metric users actually feel.
 **Usage:** "Judge scores improved but the online metric did not move: trust the online metric."
 **Related:** A/B test, Online evaluation, KPI
+**Plain:** A measure of success calculated from how real users behave in the live product, such as how often problems get solved or answers get a thumbs-down. It reflects what users actually experience.
+**Simple:** The new menu tasted great to the judges, but what matters is how many diners actually finish their plates and come back.
 
 ### Thumb feedback (thumbs up/down)
 **Meaning:** Lightweight explicit user ratings collected in the product. It is noisy and biased toward extremes but is the cheapest live quality signal.
 **Usage:** "Thumbs-down rate doubled after the model swap."
 **Related:** Online evaluation, Human evaluation, Feedback loop
+**Plain:** Users click a thumbs up or down on answers inside the app. It costs almost nothing to collect, but it is noisy and mostly comes from people who loved or hated something.
+**Simple:** After each answer, a tiny thumbs-up and thumbs-down appear. Most people ignore them; the few who click were either delighted or annoyed.
 
 ### Feedback loop (data flywheel)
 **Meaning:** Collecting production outputs and user feedback to improve future training and evals. It compounds data quality over time.
 **Usage:** "The feedback loop turns every thumbs-down into a golden-set candidate."
 **Related:** Golden set, Human evaluation, Data curation
+**Plain:** A team collects real AI answers and user reactions, then uses them to improve future training and tests. Each round adds better examples, so the improvement builds on itself.
+**Simple:** A bakery writes down every complaint, tweaks recipes, and checks new batches against those notes. Each month the list grows and the bread keeps improving.
 
 ### Preference optimization eval
 **Meaning:** Measuring whether alignment tuning actually improved helpfulness and safety, not just reward-model score. It uses held-out human or judge comparisons.
 **Usage:** "DPO raised reward-model score but the preference eval was flat."
 **Related:** DPO, RLHF, Pairwise comparison
+**Plain:** After tuning an AI model to behave better, people or judging models compare its answers on fresh questions it never trained on. This checks that it truly became more helpful and safe, not just better at scoring points.
+**Simple:** A student memorizes what pleases one teacher. A different teacher then grades fresh essays to see whether the writing actually got better.
 
 ### Safety eval suite
 **Meaning:** The battery of adversarial, refusal and policy tests run before release. It gates shipping on attack success and false-refusal rates.
 **Usage:** "The safety eval suite blocks release above a 5% attack success rate."
 **Related:** Red-teaming, Attack success rate, False refusal
+**Plain:** A fixed set of tests run on an AI model before release: attempts to trick it, requests it should refuse, and rule checks. Release is blocked if it fails too often or refuses harmless requests too often.
+**Simple:** Before a new toy reaches shelves, testers try to break it, pull off parts and drop it. It only ships if it passes.
 
 ### Policy (safety policy)
 **Meaning:** The written rules defining what the system may and may not do or say, independent of the model. Classifiers and prompts implement it.
 **Usage:** "Encode the policy in the classifier config, not in a prompt comment."
 **Related:** Safety classifier, Guardrails, Governance
+**Plain:** The written rules for what an AI product may and may not do or say, kept separate from any particular model. Filters and instructions are built to follow these rules.
+**Simple:** A pool posts its rules on the wall: no running, no diving in the shallow end. Every lifeguard enforces the same sign.
 
 ### System card (release card)
 **Meaning:** A release-time document summarizing evals, safety results, known limitations and mitigations for a specific model version. It is the auditable record of a launch decision.
 **Usage:** "The system card lists the false-refusal rate and the open risks."
 **Related:** Model card, Governance, Release gate
+**Plain:** A document published with a specific AI model version that sums up its test results, safety findings, known weak spots and fixes. It is the record others can check about why it was launched.
+**Simple:** A new car comes with a sheet listing its crash-test scores, known quirks and recall fixes, so anyone can check why it was approved.
 
 ### Release gate (launch criteria)
 **Meaning:** Pre-agreed eval thresholds that must pass before deployment. It converts quality judgment into a checkable contract.
 **Usage:** "The release gate requires hallucination rate under 3% on the golden set."
 **Related:** Guardrail metric, Evaluation, CI/CD
+**Plain:** Test scores the team agrees on in advance that a new AI model or feature must reach before going live. It turns a judgment call into a clear pass-or-fail check.
+**Simple:** A ride at the fair only opens after every bolt and brake passes a checklist everyone signed off on beforehand.
 
 ### Eval contamination by feedback
 **Meaning:** When production outputs judged by a model later train that judge or the policy, scores inflate circularly. Fresh human-labeled holdouts break the loop.
 **Usage:** "Eval contamination by feedback made the judge agree with itself."
 **Related:** Contamination, LLM judge, Feedback loop
+**Plain:** When answers that a judging model rated are later used to train that same judge or the AI being judged, the scores rise in a circle and mean less. Fresh examples labeled by people stop this.
+**Simple:** A student grades their own homework, then studies from those graded pages. Their marks keep rising, but only an outside teacher shows the truth.
 
 ### Metric gaming
 **Meaning:** Effort spent improving a metric's number rather than the underlying quality. It is Goodhart's law applied to your own dashboards.
 **Usage:** "Metric gaming: they shortened answers to cut latency and called it a win."
 **Related:** Goodhart's law, Reward hacking, KPI
+**Plain:** People can improve a number used to judge their work without improving the thing that number is supposed to measure.
+**Simple:** A support team closes unanswered tickets to hit its daily target. The dashboard looks better, but customers are still waiting.
 
 ### Offline-online gap
 **Meaning:** The discrepancy between offline eval results and live production behavior, from distribution differences or stale test sets. It is why shadow traffic exists.
 **Usage:** "The offline-online gap was the whole story: real prompts look nothing like the eval set."
 **Related:** Offline evaluation, Online evaluation, Distribution shift
+**Plain:** The difference between how an AI model scores in pre-release tests and how it behaves with real users, often because real requests differ from the test set or the tests are outdated.
+**Simple:** A driver aces the empty practice lot, then struggles on a busy street with honking traffic the lot never had.

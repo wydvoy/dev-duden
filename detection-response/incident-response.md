@@ -4,273 +4,383 @@
 **Meaning:** The organised process of preparing for, detecting, containing, eradicating, and learning from security incidents.
 **Usage:** "Incident response owns the host now; the SOC hands over evidence and steps back."
 **Related:** incident commander, CSIRT, PIR
+**Plain:** The organised way a team prepares for security problems, spots them, stops them spreading, removes them, and learns from them afterwards.
+**Simple:** A school's fire drill plan: practise exits, sound the alarm, close doors, put out the fire, then discuss what went wrong.
 
 ### Incident response plan
 **Meaning:** A documented plan defining roles, severity levels, communications, and procedures before an incident occurs.
 **Usage:** "The incident response plan names who can approve isolating a production server at 2 a.m."
 **Related:** IR playbook, tabletop exercise, escalation
+**Plain:** A written plan, made in advance, that sets who does what, how serious problems are ranked, who must be told and what steps to follow during a security problem.
+**Simple:** A family's emergency card on the fridge lists who calls whom, where to meet, and who grabs the pet.
 
 ### IR lifecycle (NIST phases)
 **Meaning:** The classic cycle of preparation, detection and analysis, containment, eradication, recovery, and lessons learned.
 **Usage:** "We skipped straight to containment, which the IR lifecycle allows when damage is live."
 **Related:** preparation, containment, lessons learned
+**Plain:** The standard stages of handling a security problem: prepare, detect and analyse, contain, remove the cause, recover, then learn lessons.
+**Simple:** Handling a flooded kitchen: keep towels ready, notice water, turn off the tap, fix the pipe, mop up, then talk about it.
 
 ### Preparation phase
 **Meaning:** Building plans, tooling, access, and training so responders can act immediately when an incident starts.
 **Usage:** "Preparation is why we already have EDR isolation rights negotiated with the cloud team."
 **Related:** IR plan, tabletop, tooling
+**Plain:** Getting plans, tools, access rights and training ready ahead of time, so responders can act at once when a problem starts.
+**Simple:** A goalkeeper studies past penalties, stretches and knows the team signals before the match, so they react instantly when the shot comes.
 
 ### Detection and analysis phase
 **Meaning:** Confirming an incident is real, scoping impact, and judging severity before containment decisions.
 **Usage:** "Detection and analysis confirmed finance data access, so severity went to one."
 **Related:** triage, scoping, severity
+**Plain:** Checking that a security problem is real, working out what it affects, and judging how serious it is before deciding how to stop it.
+**Simple:** A parent hears a crash, checks it was really a vase, sees which room has glass, then decides how worried to be.
 
 ### Containment phase
 **Meaning:** Limiting an incident's spread and damage while investigation continues, short- and long-term.
 **Usage:** "Containment phase starts now: isolate the VLAN, keep the host powered for memory capture."
 **Related:** short-term containment, eradication, isolation
+**Plain:** Limiting how far a security problem spreads and how much damage it does while the investigation continues, using quick fixes first and sturdier ones later.
+**Simple:** A leaking pipe: put a bucket under it now, then wrap the pipe properly until the plumber arrives.
 
 ### Eradication phase
 **Meaning:** Removing the attacker's presence (malware, accounts, persistence) from affected systems.
 **Usage:** "Eradication means rebuilding, not just deleting the one file we found."
 **Related:** recovery, persistence, reimage
+**Plain:** Removing everything the attacker left behind, such as harmful programs, accounts they created, and settings that let them come back.
+**Simple:** After finding ants, you clean every crumb, seal the cracks and toss the infested cereal, not just squash the ants you saw.
 
 ### Recovery phase
 **Meaning:** Restoring affected systems and services to normal operation with heightened monitoring.
 **Usage:** "Recovery phase includes watching for re-entry for thirty days after rebuild."
 **Related:** eradication, validation, return to service
+**Plain:** Bringing affected systems and services back to normal use, while watching them more closely than usual.
+**Simple:** After a broken arm heals, the cast comes off, but the doctor schedules extra check-ups for a while.
 
 ### Lessons learned phase
 **Meaning:** Reviewing what happened, what worked, and what must change to prevent recurrence and improve response.
 **Usage:** "The lessons learned phase produced four tracked action items, not a blame list."
 **Related:** PIR, postmortem, action items
+**Plain:** After a problem happens, people look at what went right and wrong. They decide what to change so it doesn't happen again.
+**Simple:** After a game, players talk about what went wrong and agree to practice passing better next time.
 
 ### Severity 1 (SEV-1, critical)
 **Meaning:** The highest incident severity: major impact, active damage, or imminent business-critical compromise.
 **Usage:** "Declare a severity 1 and page leadership; the domain controllers are being encrypted."
 **Related:** severity 2, incident commander, bridge
+**Plain:** The most serious level for a security problem: major harm, damage happening right now, or a break-in about to hit systems the business cannot run without.
+**Simple:** The whole school's power goes out during exams, so the principal is called at once and every teacher drops everything.
 
 ### Severity 2 (SEV-2, major)
 **Meaning:** A serious incident with significant impact or confirmed compromise of important systems.
 **Usage:** "Severity 2 keeps the normal bridge, with updates every two hours."
 **Related:** severity 1, severity 3, escalation
+**Plain:** A serious security problem with large effects, or one where important systems are confirmed to be broken into.
+**Simple:** A school's main printer is jammed on report-card day: serious and urgent, but classes still run.
 
 ### Severity 3 (SEV-3, minor)
 **Meaning:** A limited incident with contained impact handled by the responding team under standard process.
 **Usage:** "One workstation, no lateral movement: severity 3, one handler, no bridge."
 **Related:** severity 2, downgrade, closure criteria
+**Plain:** A limited security problem with contained effects, handled by the responding team using its normal routine.
+**Simple:** One classroom's projector stops working, so the usual tech helper fixes it without calling an assembly.
 
 ### Severity matrix (severity definitions)
 **Meaning:** A table mapping impact, spread, and data sensitivity to severity levels and required actions.
 **Usage:** "The severity matrix says any domain-admin compromise is automatically SEV-1."
 **Related:** severity 1, impact assessment, SLA
+**Plain:** A table that matches how much harm, how far a problem spread and how sensitive the data is to a severity level and the actions that level requires.
+**Simple:** A hospital chart: a scraped knee waits, a broken arm goes next, a stopped heart gets every doctor at once.
 
 ### Incident commander (IC)
 **Meaning:** The single owner of incident decisions, priorities, and communications during a major response.
 **Usage:** "The incident commander approved isolation over the business owner's objection."
 **Related:** comms lead, bridge, decision log
+**Plain:** The one person who makes the final calls on decisions, priorities and communication during a major security response.
+**Simple:** During a kitchen rush, the head chef alone decides which orders go first and what the servers tell customers.
 
 ### Incident handler (responder)
 **Meaning:** A practitioner executing investigation, containment, and eradication tasks under the commander.
 **Usage:** "Two handlers are on forensics; the third is resetting credentials fleet-wide."
 **Related:** Tier 3 analyst, CSIRT, scoping
+**Plain:** A team member who does the hands-on investigation, stopping and clean-up work, following the incident leader's direction.
+**Simple:** Firefighters holding hoses and searching rooms, while the captain outside decides where they go.
 
 ### CSIRT / CERT (response team)
 **Meaning:** The designated computer security incident response team accountable for incidents across an organisation.
 **Usage:** "CSIRT takes the incident; the SOC keeps hunting for related alerts."
 **Related:** IR team, incident handler, escalation
+**Plain:** The official team responsible for handling computer security problems across a whole organisation.
+**Simple:** A school's emergency team that steps in whenever any classroom has a crisis, no matter which building.
 
 ### Communications lead
 **Meaning:** The responder owning internal and external messaging, stakeholder updates, and holding statements.
 **Usage:** "The comms lead sent the first stakeholder update before rumours filled the gap."
 **Related:** incident commander, stakeholder notification, spokesperson
+**Plain:** The responder in charge of all messages during a security problem: updates for staff, leaders and outsiders, plus short prepared statements.
+**Simple:** During a delayed flight, one gate agent makes every announcement, so passengers hear one clear story instead of rumours.
 
 ### Stakeholder notification
 **Meaning:** Timed updates to executives, legal, affected teams, and regulators according to severity and law.
 **Usage:** "Stakeholder notification at declaration, then hourly until containment."
 **Related:** communications lead, regulatory notification, bridge
+**Plain:** Giving leaders, lawyers, affected teams and regulators updates at set times, depending on how serious the problem is and what the law requires.
+**Simple:** During a snowstorm, the school texts parents when buses stop, then every hour until roads reopen.
 
 ### Incident bridge (war room)
 **Meaning:** The live coordination call or room where responders, owners, and leaders align during a major incident.
 **Usage:** "Join the bridge now; decisions are being made on snapshot versus isolate."
 **Related:** incident commander, decision log, comms lead
+**Plain:** The live call or room where responders, system owners and leaders work together and agree on decisions during a major security problem.
+**Simple:** When the stage lights fail before a concert, everyone crowds into the control booth to decide what to do.
 
 ### Decision log
 **Meaning:** A timestamped record of key choices, who made them, and why, kept throughout the incident.
 **Usage:** "Log why we delayed isolation; the PIR will ask."
 **Related:** chain of custody, incident timeline, PIR
+**Plain:** A record, with times, of the key choices made during a security problem, who made each one and why.
+**Simple:** A ship's captain writes in a logbook: 3 p.m., turned north, my call, because the storm was building.
 
 ### Incident declaration
 **Meaning:** The formal decision that an event is an incident at a stated severity, triggering the response plan.
 **Usage:** "Incident declaration happened at 09:40 once exfiltration was confirmed."
 **Related:** severity matrix, triage, escalation
+**Plain:** The official decision that an event counts as a security problem at a stated seriousness level, which starts the response plan.
+**Simple:** A referee blows the whistle and calls a foul, and the set routine for a free kick begins.
 
 ### Scoping (determining incident scope)
 **Meaning:** Establishing which hosts, accounts, data, and time range the compromise actually touches.
 **Usage:** "Scoping expanded to twelve hosts once the token-replay hunt finished."
 **Related:** pivoting, impact assessment, containment
+**Plain:** Working out exactly which computers, accounts, data and time period a security break-in really affected.
+**Simple:** After a spilled drink, you check which papers, books and days of notes got wet before cleaning anything.
 
 ### Impact assessment
 **Meaning:** Judging operational, financial, data, and reputational harm to set severity and priorities.
 **Usage:** "Impact assessment found payroll data, which changed the legal notifications."
 **Related:** severity matrix, scoping, stakeholder notification
+**Plain:** Judging how much harm a security problem caused to operations, money, data and reputation, to set its seriousness and priorities.
+**Simple:** After a hailstorm, you check the car: dents cost money, a cracked windshield stops you driving, so that gets fixed first.
 
 ### Initial access (initial access vector)
 **Meaning:** How the attacker first entered (phishing, exposed service, valid account, or flaw) starting the incident clock.
 **Usage:** "Initial access was a phished VPN credential with no MFA push fatigue limit."
 **Related:** foothold, persistence, root cause
+**Plain:** How an attacker first got in, such as a fake email, an exposed service, a stolen working account or a software flaw. It marks the start of the incident.
+**Simple:** The thief got into the house through the unlocked back window, which tells you when and where the break-in started.
 
 ### Foothold
 **Meaning:** The attacker's first established presence inside the environment from which further actions proceed.
 **Usage:** "Burn the foothold only after capturing memory; it is our best evidence."
 **Related:** initial access, persistence, containment
+**Plain:** The attacker's first firm position inside the systems, from which they carry out further actions.
+**Simple:** A climber hammers in the first anchor on a cliff, then uses it to move higher.
 
 ### Root cause
 **Meaning:** The underlying condition or failure that allowed the incident, distinct from the attacker's immediate actions.
 **Usage:** "Root cause was an unpatched gateway, not the analyst who missed the first alert."
 **Related:** PIR, eradication, lessons learned
+**Plain:** The underlying weakness or failure that let the security problem happen, separate from what the attacker did directly.
+**Simple:** Rain soaked the carpet, but the real cause was a cracked roof tile that let it in.
 
 ### Host isolation (endpoint isolation)
 **Meaning:** Cutting a compromised endpoint off from the network while keeping it powered for investigation.
 **Usage:** "Host isolation went through EDR in seconds, and the beacon stopped."
 **Related:** containment, network isolation, memory capture
+**Plain:** Cutting one broken-into computer off from the network while leaving it switched on, so it can still be investigated.
+**Simple:** A sick child stays in the nurse's room, away from classmates, but awake so the nurse can ask questions.
 
 ### Network isolation (segmentation)
 **Meaning:** Firewall or VLAN changes that wall off affected segments from the rest of the environment.
 **Usage:** "Network isolation of the lab VLAN stopped the spread without touching production."
 **Related:** host isolation, containment, segmentation
+**Plain:** Changing firewall or network settings to wall off affected parts of the network from everything else.
+**Simple:** Closing the fire doors between hallways so smoke from one wing can't drift into the rest of the school.
 
 ### Short-term containment
 **Meaning:** Immediate, reversible steps (isolate, disable, block) that stop damage while evidence is gathered.
 **Usage:** "Short-term containment first; we can argue about rebuilds after the snapshot."
 **Related:** containment, long-term containment, isolation
+**Plain:** Quick, undoable steps, such as cutting a computer off, turning off an account or blocking an address, that stop damage while evidence is collected.
+**Simple:** Throw a lid on a pan fire right away; decide later whether the stove needs replacing.
 
 ### Long-term containment
 **Meaning:** Durable controls (new credentials, patched flaws, segmented access) keeping the attacker out during recovery.
 **Usage:** "Long-term containment meant forcing a password reset plus phishing-resistant MFA."
 **Related:** short-term containment, eradication, recovery
+**Plain:** Lasting protections, such as new passwords, fixed flaws and tighter access, that keep the attacker out while systems are being restored.
+**Simple:** After a break-in, you change all the locks and add a sturdier door while the house is being repaired.
 
 ### Account disablement
 **Meaning:** Disabling compromised user or service accounts to cut attacker access immediately.
 **Usage:** "Account disablement for the service account broke nothing except the attacker's tunnel."
 **Related:** credential reset, token revocation, containment
+**Plain:** Turning off user or program accounts that were broken into, to cut off the attacker's access immediately.
+**Simple:** A gym deactivates a stolen membership card, so it stops opening the front door.
 
 ### Credential reset (forced password reset)
 **Meaning:** Invalidating and reissuing credentials for accounts known or suspected compromised.
 **Usage:** "Credential reset ran before the host rebuild, in case the attacker had more accounts."
 **Related:** account disablement, session revocation, long-term containment
+**Plain:** Cancelling the current passwords or keys for accounts known or suspected to be broken into, and issuing new ones.
+**Simple:** After someone saw your locker code, the school gives you a new code and the old one stops working.
 
 ### Session and token revocation
 **Meaning:** Killing active sessions, refresh tokens, and cookies so stolen access cannot be replayed.
 **Usage:** "Session and token revocation mattered more than the password change for SSO."
 **Related:** credential reset, token theft, containment
+**Plain:** Ending all signed-in sessions and saved login passes so stolen access can't be reused, even if the password was already changed.
+**Simple:** Changing your house key doesn't help if the thief already has a guest wristband, so the hotel cancels every active wristband too.
 
 ### Indicator blocking (blocklisting)
 **Meaning:** Blocking known malicious domains, IPs, or hashes at proxy, DNS, firewall, or EDR layers.
 **Usage:** "Indicator blocking bought time, but the attacker rotated domains within an hour."
 **Related:** IOC, containment, short-term containment
+**Plain:** Blocking known harmful website names, network addresses or file fingerprints at the network and device protections.
+**Simple:** A school adds a known troublemaker's name and photo to the front desk's do-not-admit list.
 
 ### Evidence handling
 **Meaning:** Collecting, preserving, and documenting potential evidence so it stays reliable and admissible.
 **Usage:** "Evidence handling starts with the memory image before anyone reboots that server."
 **Related:** chain of custody, hashing, legal hold
+**Plain:** Collecting, protecting and recording possible evidence so it stays trustworthy and can be used in court.
+**Simple:** A referee bags the disputed ball, labels it, and locks it away so nobody can swap it before the hearing.
 
 ### Chain of custody
 **Meaning:** A documented record of who collected, handled, transformed, and stored evidence, and when.
 **Usage:** "Chain of custody has a gap for Friday night; legal will ask about it."
 **Related:** evidence handling, hashing, legal hold
+**Plain:** A written record of who collected, handled, changed and stored each piece of evidence, and when.
+**Simple:** A lost wallet passes from finder to guard to police, and each person signs and dates the form.
 
 ### Evidence hashing (integrity hash)
 **Meaning:** Computing cryptographic hashes of collected images and files to prove they were not altered.
 **Usage:** "Evidence hashing at acquisition let us prove the image matched the disk later."
 **Related:** chain of custody, forensic image, preservation
+**Plain:** Creating a unique fingerprint of collected copies and files, calculated from their contents, to prove later that they were not changed.
+**Simple:** You weigh a sealed jar of coins and write the exact weight on it, so any later difference shows tampering.
 
 ### Legal hold (litigation hold)
 **Meaning:** An instruction to preserve relevant data and suspend deletion for legal or regulatory reasons.
 **Usage:** "Legal hold covers mailboxes and logs touching the affected accounts."
 **Related:** evidence handling, retention, regulatory notification
+**Plain:** An instruction to keep all relevant data and stop any automatic deletion, because of legal or regulatory needs.
+**Simple:** A teacher tells everyone not to throw out any test papers because a parent is disputing a grade.
 
 ### Volatile evidence loss (reboot risk)
 **Meaning:** The destruction of memory-only evidence (processes, connections, keys) caused by reboot or shutdown.
 **Usage:** "Volatile evidence loss is why nobody touched that host until forensics arrived."
 **Related:** memory capture, order of volatility, evidence handling
+**Plain:** Losing evidence that exists only in a computer's working memory, such as running programs, open connections and keys, when the machine restarts or shuts down.
+**Simple:** Footprints in fresh snow vanish once someone shovels the path, so you photograph them before anyone touches a shovel.
 
 ### Memory capture (live response acquisition)
 **Meaning:** Collecting RAM contents from a live system before containment or reboot destroys them.
 **Usage:** "Memory capture first, host isolation second: the sequence is in the playbook."
 **Related:** volatile evidence, live response, forensics
+**Plain:** Copying the contents of a running computer's working memory before isolating it or restarting it destroys that information.
+**Simple:** Snap a photo of the whiteboard before the janitor wipes it clean at the end of the day.
 
 ### Reimage (rebuild from gold image)
 **Meaning:** Wiping and reinstalling a system from a known-good image to guarantee eradication.
 **Usage:** "Reimage, don't clean: cleaning leaves doubt about persistence we never saw."
 **Related:** eradication, recovery, gold image
+**Plain:** Erasing a system completely and reinstalling it from a known-good master copy, so nothing the attacker left can remain.
+**Simple:** Instead of picking mould out of a cake, you bin it and bake a new one from the trusted recipe.
 
 ### Eradication verification (clean check)
 **Meaning:** Confirming with hunts, scans, and log review that attacker presence is actually gone.
 **Usage:** "Eradication verification ran the full hunt suite on rebuilt hosts before reconnect."
 **Related:** eradication, recovery, validation
+**Plain:** Checking with searches, scans and log reviews that the attacker is truly gone from the systems.
+**Simple:** After clearing mice from a house, you set new traps and check for droppings for days before calling it done.
 
 ### Return to service (service restoration)
 **Meaning:** Putting recovered systems back into production under agreed criteria and monitoring.
 **Usage:** "Return to service needs the commander's sign-off and a rollback plan."
 **Related:** recovery phase, validation, monitoring
+**Plain:** Putting recovered systems back into everyday use once agreed conditions are met, while keeping watch on them.
+**Simple:** A repaired roller coaster reopens only after the inspector signs off, with staff watching the first few rides.
 
 ### Recovery validation
 **Meaning:** Testing that restored services function correctly and securely before users depend on them.
 **Usage:** "Recovery validation caught a broken trust relationship the rebuild introduced."
 **Related:** return to service, eradication verification, testing
+**Plain:** Testing that restored services work correctly and safely before people start relying on them again.
+**Simple:** After fixing your bike's brakes, you test them on a quiet street before riding to school.
 
 ### Post-incident review (PIR)
 **Meaning:** A structured review after closure examining timeline, decisions, impact, and improvements.
 **Usage:** "The PIR is scheduled within five days while memories are fresh."
 **Related:** lessons learned, root cause, action items
+**Plain:** A structured meeting after a security problem is closed, going over what happened when, the decisions made, the harm, and what to improve.
+**Simple:** After a lost football match, the team watches the replay together and lists three things to practise.
 
 ### Blameless postmortem
 **Meaning:** A review culture analysing system and process failures without attributing personal blame.
 **Usage:** "Blameless postmortem norms got us the honest timeline nobody volunteers otherwise."
 **Related:** PIR, root cause, safety culture
+**Plain:** A way of reviewing failures that looks at how systems and processes went wrong, without blaming individual people.
+**Simple:** After the class play's curtain falls early, everyone asks why the cue was unclear, not who pulled the rope.
 
 ### Action items (remediation tracking)
 **Meaning:** Owned, dated improvements arising from the PIR, tracked until verified complete.
 **Usage:** "Every action item needs an owner and a date, or it is just a wish."
 **Related:** PIR, lessons learned, backlog
+**Plain:** Specific improvements from the post-problem review, each with an owner and a due date, followed until they are confirmed done.
+**Simple:** A chore chart: fix the gate, Sam, by Friday; buy a new lock, Jo, by Monday. Each gets ticked only when finished.
 
 ### Incident timeline (response timeline)
 **Meaning:** The chronological reconstruction of attacker actions and defender decisions for the incident.
 **Usage:** "Build the incident timeline from four sources before the PIR, not during it."
 **Related:** decision log, forensics timeline, scoping
+**Plain:** A step-by-step reconstruction, in time order, of what the attacker did and what the defenders decided during the security problem.
+**Simple:** Retelling a lost-dog day: gate left open at 9, dog spotted at 10, family searched park at 11, dog found at noon.
 
 ### Tabletop exercise
 **Meaning:** A discussion-based simulation walking leaders and responders through a hypothetical incident and the plan.
 **Usage:** "The tabletop exposed that nobody knew who could approve a shutdown."
 **Related:** preparation, simulation, IR plan
+**Plain:** A discussion-based practice session where leaders and responders talk through a made-up security problem and how the plan would handle it.
+**Simple:** Families sit around a kitchen table and talk through what each person would do if a fire started tonight.
 
 ### IR simulation (drill, game day)
 **Meaning:** A live or semi-live rehearsal injecting realistic alerts and complications into the response process.
 **Usage:** "An IR simulation measured our isolation time without touching real production."
 **Related:** tabletop exercise, preparation, metrics
+**Plain:** A live or nearly live practice run that feeds realistic alerts and surprise complications into the team's real response process.
+**Simple:** A surprise fire drill where one exit is blocked on purpose, so everyone must find another way out.
 
 ### IR playbook
 **Meaning:** A scenario-specific response procedure (ransomware, account takeover) with steps, owners, and approvals.
 **Usage:** "Follow the IR playbook for account takeover: revoke tokens before resetting passwords."
 **Related:** runbook, SOAR playbook, preparation
+**Plain:** A step-by-step procedure for one specific kind of security problem, listing the actions, who does each one, and who must approve them.
+**Simple:** A recipe card just for a burnt dinner: open windows, Dad calls for pizza, Mum decides whether to cancel guests.
 
 ### Regulatory notification
 **Meaning:** Notifying regulators, and where required affected individuals, within legal deadlines after personal-data breaches.
 **Usage:** "Regulatory notification clock started at awareness, not at containment."
 **Related:** legal hold, stakeholder notification, communications lead
+**Plain:** Telling the authorities, and affected people where required, about a leak of personal information within the deadlines the law sets.
+**Simple:** A shop loses its customer list and must tell the authorities and each customer by the legal deadline.
 
 ### Attacker communications handling
 **Meaning:** Controlled handling of ransom or extortion messages through legal and leadership, preserving evidence and options.
 **Usage:** "Attacker communications go straight to legal; nobody replies from the SOC mailbox."
 **Related:** extortion, preservation, incident commander
+**Plain:** Handling ransom or threat messages from attackers carefully, through lawyers and leaders, while keeping the messages as evidence and keeping all choices open.
+**Simple:** A kidnapping note arrives in a film; the family hands it to the detective, keeps a copy, and doesn't reply alone.
 
 ### Severity downgrade (de-escalation)
 **Meaning:** Reducing incident severity as containment succeeds and impact is bounded.
 **Usage:** "Severity downgrade to three once scoping showed a single host and no exfiltration."
 **Related:** severity matrix, closure criteria, bridge
+**Plain:** Lowering a security problem's seriousness level once stopping it is working and its harm is known to have limits.
+**Simple:** A wildfire alert drops from evacuate to stay alert once firefighters have circled the blaze.
 
 ### Incident closure criteria
 **Meaning:** Agreed conditions (eradicated, recovered, monitored, actions owned) for formally closing an incident.
 **Usage:** "Closure criteria include thirty days of clean hunts, not just a rebuilt laptop."
 **Related:** downgrade, PIR, action items
+**Plain:** Agreed conditions, such as attacker removed, systems restored, monitoring in place and follow-up tasks owned, that must be met before a security problem is officially closed.
+**Simple:** A broken-leg patient leaves hospital only when the bone is set, they can walk, and a check-up is booked.

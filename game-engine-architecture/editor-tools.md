@@ -2,223 +2,313 @@
 **Meaning:** The tooling layer built on the engine that reuses engine systems to author, view and manipulate content, often with its own game-like loop.
 **Usage:** "The editor layer boots the same engine headless-with-UI and adds authoring tools."
 **Related:** immediate mode GUI, scene viewport, editor viewport, simulation modes
+**Plain:** The editor is a tool layer built on top of the game engine. It reuses the engine's systems to create, view and change game content, often running its own update loop.
+**Simple:** A movie set uses the real cameras and lights, plus extra stands and tape marks only the crew needs.
 
 ### immediate mode GUI (IMGUI)
 **Meaning:** A UI paradigm where panels are redrawn every frame from state, simple and flexible for tool UIs like editors and debug overlays.
 **Usage:** "Build the debug panel with immediate mode GUI: no widget lifetime bookkeeping."
 **Related:** retained mode UI, property grid, debug visualizers, editor architecture
+**Plain:** With immediate mode GUI, the interface is redrawn from scratch every frame using current data. It is simple and flexible, so it suits tool panels and debugging screens.
+**Simple:** A whiteboard you wipe and rewrite every second, always showing the latest numbers.
 
 ### retained mode UI
 **Meaning:** A UI paradigm with persistent widget objects and event-driven updates, used for polished editor chrome and end-user menus.
 **Usage:** "The main menu uses retained mode UI; tool panels stay immediate mode."
 **Related:** immediate mode GUI, property grid, panel layout, editor architecture
+**Plain:** With retained mode UI, buttons and panels exist as lasting objects that update only when events happen. It suits polished menus and editor frames.
+**Simple:** A store window display stays set up all day. Staff change one sign only when a price changes.
 
 ### property grid (inspector)
 **Meaning:** The panel listing an object's properties with type-appropriate editors, driven by reflection or declared metadata.
 **Usage:** "The property grid edits every reflected field on the selected entity."
 **Related:** reflection-based serialization, property binding, custom attribute, editor architecture
+**Plain:** An inspector panel lists the settings of the selected object, each with a fitting control like a checkbox or number box. The list is built automatically from information about the object's fields.
+**Simple:** Tap a photo and a side panel shows its brightness slider, date field and favorite toggle.
 
 ### custom attribute (property metadata)
 **Meaning:** Decorators or annotations on fields declaring editor behavior (ranges, sliders, categories) consumed by the property grid.
 **Usage:** "Tag the field with a range attribute and the inspector draws a slider."
 **Related:** property grid, reflection-based serialization, property binding, editor extensibility
+**Plain:** Labels attached to fields in code tell the editor how to show them, such as a slider with a range or a grouping. The inspector panel reads these labels.
+**Simple:** Writing '1 to 10' on a form box makes the app show a slider stopping at those numbers.
 
 ### property binding (live editing)
 **Meaning:** Connecting editor controls to live objects so edits apply immediately and changes reflect back into the UI.
 **Usage:** "Property binding updates the viewport the moment we drag the slider."
 **Related:** property grid, simulation modes, dirty flag, hot reload
+**Plain:** Editor controls are linked directly to live game objects. Changing a control updates the object right away, and changes to the object show back in the control.
+**Simple:** Drag a volume slider and the music gets louder instantly; press the volume key and the slider moves too.
 
 ### undo/redo stack (command pattern)
 **Meaning:** Recording editing actions as invertible commands so users can step backward and forward through their session.
 **Usage:** "Every editor action pushes an undo command onto the stack."
 **Related:** transactional editing, command pattern, editor architecture, deferred commands
+**Plain:** Each editing action is saved as a command that knows how to reverse itself. The user can step back and forward through their recent actions.
+**Simple:** You paint a wall blue, then add a door. Undo removes the door; redo puts it back.
 
 ### transactional editing
 **Meaning:** Grouping related changes into one atomic undo unit so multi-property edits undo together.
 **Usage:** "Transactional editing makes the duplicate-plus-rename a single undo step."
 **Related:** undo/redo stack, property binding, editor architecture
+**Plain:** Several related changes are bundled into one unit, so a single undo reverses all of them together.
+**Simple:** You copy a file and rename it in one move. One Undo removes the copy and its new name together.
 
 ### asset browser
 **Meaning:** The tool for navigating, previewing and placing content assets, backed by the asset database with filters and thumbnails.
 **Usage:** "Drag the texture from the asset browser onto the material slot."
 **Related:** asset database, asset thumbnails, content drawer, GUID
+**Plain:** An asset browser is the editor tool for finding, previewing and placing game content like images, models and sounds. It reads from the project's content list and offers filters and pictures.
+**Simple:** A photo gallery app with folders and a search bar, where you drag a picture straight into your document.
 
 ### asset thumbnails (preview rendering)
 **Meaning:** Small rendered previews generated for assets so browsers show visuals instead of bare filenames.
 **Usage:** "Asset thumbnails render offline during import and cache alongside the asset."
 **Related:** asset browser, derived data, asset import, content drawer
+**Plain:** Small preview pictures are created for each piece of content so the browser shows images instead of bare file names.
+**Simple:** In a music app, each album shows its cover picture instead of just a file name.
 
 ### content drawer (picker)
 **Meaning:** A popup for choosing assets (meshes, materials, sounds) from the database with search and favorites.
 **Usage:** "Open the content drawer to pick a replacement material."
 **Related:** asset browser, asset database, property grid, drag-and-drop editing
+**Plain:** A content drawer is a pop-up window for picking a piece of content, such as a model, material or sound, with search and favorites.
+**Simple:** Choosing a sticker in a chat app: a little tray pops up with a search box and starred favorites.
 
 ### gizmo
 **Meaning:** An on-screen visual handle for manipulating selected objects directly in the viewport: move, rotate, scale widgets.
 **Usage:** "The gizmo snaps to the grid while you drag the selected prop."
 **Related:** manipulator, snapping, selection model, editor viewport
+**Plain:** A gizmo is an on-screen handle you grab to move, rotate or resize the selected object directly in the editor's 3D view.
+**Simple:** In a slideshow app, you drag the little corner dots to stretch a picture or the round arrow to spin it.
 
 ### manipulator (transform gizmo)
 **Meaning:** The interaction logic behind gizmos, translating mouse input into transform deltas with constraints and feedback.
 **Usage:** "The manipulator constrains rotation to the selected axis while dragging."
 **Related:** gizmo, snapping, selection model, property binding
+**Plain:** A manipulator is the logic behind a gizmo. It turns mouse movement into position, rotation or size changes, respecting limits like a locked direction.
+**Simple:** You drag a picture sideways while holding Shift, and it slides only left and right, never up.
 
 ### snapping (grid snap)
 **Meaning:** Constraining manipulated objects to discrete positions, rotations or scales for aligned, tidy placement.
 **Usage:** "Hold the snap key and the manipulator locks to 0.25-meter steps."
 **Related:** gizmo, manipulator, editor viewport, grid
+**Plain:** Snapping limits moved, rotated or resized objects to fixed steps. Objects land in neat, aligned spots instead of anywhere in between.
+**Simple:** Dragging app icons on a phone home screen, they click into neat rows instead of floating anywhere.
 
 ### selection model
 **Meaning:** How selected objects are tracked, queried and rendered (single, multi, hierarchical) feeding gizmos and the property grid.
 **Usage:** "The selection model highlights selected nodes in the outliner and viewport."
 **Related:** selection sets, gizmo, property grid, scene outliner
+**Plain:** The selection model tracks which objects are selected, whether one, several or a whole branch. It shares that with the handles, inspector and highlighting.
+**Simple:** Tap a photo and it gets a blue outline; the share and delete buttons now apply to it.
 
 ### selection sets (multi-select)
 **Meaning:** Grouping multiple selected objects so operations and property edits apply to all of them at once.
 **Usage:** "Selection sets let us move fifty props as one group."
 **Related:** selection model, gizmo, property binding, scene outliner
+**Plain:** Several selected objects are grouped so moves and setting changes apply to all of them at once.
+**Simple:** Shift-click five files, drag once, and all five move into the folder together.
 
 ### debug visualizers (debug draw)
 **Meaning:** Lightweight overlays drawing engine internals (bounds, rays, paths, timings) over the viewport for inspection.
 **Usage:** "Enable debug visualizers to see the physics bounds as wireframes."
 **Related:** overlay rendering, debug rendering layer, editor viewport, profiling
+**Plain:** Debug visualizers draw simple overlays showing the engine's hidden workings, like collision boxes, paths or timings, on top of the 3D view.
+**Simple:** A football broadcast draws a yellow line on the field that only viewers at home can see.
 
 ### overlay rendering (editor overlay pass)
 **Meaning:** A render pass drawn after the scene pass for editor-only graphics (gizmos, selection outlines, grids) without affecting the frame.
 **Usage:** "The overlay pass draws gizmos depth-tested but unlit."
 **Related:** render pass, debug visualizers, editor viewport, gizmo
+**Plain:** After the scene is drawn, a separate drawing pass adds editor-only graphics like handles, selection outlines and grids. They don't change the actual game image.
+**Simple:** A teacher lays a clear plastic sheet over a map and draws arrows on it. The map underneath stays unchanged.
 
 ### in-game editor (runtime editing)
 **Meaning:** Editing content while the game runs, using the same systems as the offline editor for immediate feedback.
 **Usage:** "The in-game editor lets us tweak lighting during a live playtest."
 **Related:** simulation modes, editor architecture, property binding, hot reload
+**Plain:** You can change game content while the game is running, using the same tools as the regular editor, and see the result immediately.
+**Simple:** A chef tastes the soup and adds salt while it's still cooking, instead of starting a new pot.
 
 ### editor viewport (scene viewport)
 **Meaning:** The interactive 3D window showing the scene with its own camera, lighting and gizmo overlays.
 **Usage:** "The editor viewport renders the level with real-time shadows."
 **Related:** camera manipulation, overlay rendering, gizmo, editor architecture
+**Plain:** The editor viewport is the interactive 3D window showing the scene. It has its own camera, lighting and on-screen handles.
+**Simple:** A dollhouse with one open wall you can peek into, move furniture in, and view from any side.
 
 ### camera manipulation (fly camera)
 **Meaning:** Editor camera controls (orbit, pan, fly, look-at-selection) for navigating large scenes.
 **Usage:** "Double-click a node and the camera manipulator frames it."
 **Related:** editor viewport, selection model, gizmo, simulation modes
+**Plain:** Editor camera controls let you orbit, slide, fly through or jump to a selected object to move around big scenes.
+**Simple:** In a map app, you pinch, drag and spin the map, or tap a pin to zoom right to it.
 
 ### scene serialization format
 **Meaning:** The on-disk representation of scenes and levels (object graphs, transforms, component data) editable both by tools and by hand.
 **Usage:** "The scene serialization format keeps hierarchy paths stable for diffing."
 **Related:** type-tagged serialization, reflection-based serialization, GUID, scene outliner
+**Plain:** This is how scenes and levels are saved to disk: objects, positions and their settings. Both tools and people can read and edit the files.
+**Simple:** A recipe card lists every ingredient and step, so a machine or a person can follow it.
 
 ### editor state persistence (session restore)
 **Meaning:** Saving layout, open panels, camera and selection so the editor reopens as the user left it.
 **Usage:** "Editor state persistence restores my four-panel layout on relaunch."
 **Related:** panel layout, keybinding, engine configuration, graceful shutdown
+**Plain:** The editor saves your panel arrangement, open windows, camera position and selection, so it reopens exactly as you left it.
+**Simple:** Close a web browser and reopen it, and all your tabs come back in the same order.
 
 ### command-line build tooling (batch mode)
 **Meaning:** Running editor/engine functions headlessly from the CLI (cook, package, validate) for automation and build servers.
 **Usage:** "The nightly runs command-line build tooling to cook and package every map."
 **Related:** build automation, asset cook, batch cooking, headless build
+**Plain:** Editor or engine jobs, like preparing and packaging game content or checking it for errors, run from typed commands with no window. Build servers and automated scripts use this.
+**Simple:** A dishwasher runs on a timer overnight. Nobody stands there pressing buttons.
 
 ### headless build
 **Meaning:** Executing engine functionality without a window or user interface, driven purely by scripts and arguments.
 **Usage:** "A headless build validates all assets before the packaging step."
 **Related:** command-line build tooling, build automation, asset validation, batch cooking
+**Plain:** A headless build runs engine features without any window or interface. Scripts and typed settings control everything.
+**Simple:** A washing machine set on a timer runs a full cycle at night while you're asleep.
 
 ### build automation (build graphs)
 **Meaning:** Orchestrating build steps (compile, cook, package, sign) as a dependency graph run locally or on CI.
 **Usage:** "Build automation runs cook and package in parallel where dependencies allow."
 **Related:** command-line build tooling, incremental cooking, task graph, build variants
+**Plain:** Build steps like compiling, preparing content, packaging and signing are arranged by what depends on what. The steps then run automatically, on a local machine or a build server.
+**Simple:** Bake the cake, then frost it, while the drinks get poured at the same time since they don't depend on the cake.
 
 ### build caching (incremental build)
 **Meaning:** Reusing previous build outputs when inputs are unchanged, skipping recompiles and recooks for untouched areas.
 **Usage:** "Build caching turned the full rebuild into a ninety-second incremental."
 **Related:** incremental cooking, cook cache, build automation, deterministic cooking
+**Plain:** If a step's inputs haven't changed, the previous result is reused. Only changed parts get rebuilt.
+**Simple:** You edit one chapter of a printed book. The printer reprints only that chapter, not the whole book.
 
 ### error list (diagnostics)
 **Meaning:** A panel aggregating warnings and errors from compile, cook and validation with source links for one-click navigation.
 **Usage:** "The error list jumps straight to the mesh failing validation."
 **Related:** asset validation, logging, build automation, editor architecture
+**Plain:** An error list panel collects warnings and errors from building and checking content. Each entry links to its source, so one click jumps there.
+**Simple:** A spell checker lists every mistake; clicking one jumps straight to that word in your essay.
 
 ### logging sinks (log capture)
 **Meaning:** Configurable output targets for engine logs (console, file, remote, on-screen) with levels and filters.
 **Usage:** "Add a logging sink that mirrors editor logs to the build server."
 **Related:** error list, crash handler, profiling, engine configuration
+**Plain:** Logging sinks are the places where the engine's log messages get sent, like the screen, a file or another computer. Each can choose which importance levels and messages to keep.
+**Simple:** Your doorbell sends alerts to your phone, but only important ones also go to your watch.
 
 ### scene outliner (hierarchy view)
 **Meaning:** A tree view of scene objects showing hierarchy, names and components, driving selection and organization.
 **Usage:** "Drag the light under the room node in the scene outliner."
 **Related:** selection model, scene serialization format, scene graph, property grid
+**Plain:** A scene outliner is a tree list of every object in the scene, showing names, nesting and parts. Clicking it selects objects and lets you rearrange them.
+**Simple:** A file explorer sidebar where you drag a folder into another folder to tidy things up.
 
 ### simulation modes (edit vs play)
 **Meaning:** Distinct editor states (edit mode for authoring, play mode for simulating) with separate state and transitions between them.
 **Usage:** "Switching to play mode snapshots the scene so edit changes don't leak in."
 **Related:** in-game editor, property binding, editor architecture, hot reload
+**Plain:** The editor has separate modes: edit mode for building content and play mode for running the game. Each keeps its own state, with defined steps for switching.
+**Simple:** A model train set: you arrange tracks, then flip the switch to run trains. Flip back and the track layout is untouched.
 
 ### panel layout (docking)
 **Meaning:** Arranging editor panels (viewport, outliner, property grid) in dockable, resumable regions.
 **Usage:** "Save the panel layout with the viewport docked left and tools right."
 **Related:** editor state persistence, immediate mode GUI, retained mode UI, editor architecture
+**Plain:** Editor panels like the 3D view, object list and inspector can be docked into regions, rearranged and restored later.
+**Simple:** You drag a chat window to the side of your screen and it snaps into place next to your browser.
 
 ### keybinding (shortcut system)
 **Meaning:** Configurable keyboard/mouse shortcuts mapping commands to editor actions, per user or context.
 **Usage:** "Rebind the keybinding for duplicate to Ctrl+D in our preset."
 **Related:** panel layout, command palette extensions, editor state persistence, editor extensibility
+**Plain:** Keyboard and mouse shortcuts are linked to editor commands. Users can change them, and the same key can mean different things in different places.
+**Simple:** In a drawing app, you change the eraser key from E to X, and now X erases.
 
 ### command palette extensions
 **Meaning:** Extensible command lists invoked by name, letting plugins and scripts add editor commands discoverably.
 **Usage:** "The plugin adds a command palette extension for batch renaming."
 **Related:** editor extensibility, keybinding, plugin architecture, command-line build tooling
+**Plain:** A command palette is a searchable list of commands you run by typing their name. Plugins and scripts can add their own commands to it.
+**Simple:** Type 'dark' into a search box and 'Switch to dark mode' appears; click it and the screen darkens.
 
 ### drag-and-drop editing
 **Meaning:** Dropping assets, objects or panels onto editors and viewports to create or assign content directly.
 **Usage:** "Drag-and-drop editing places the prefab where you release it."
 **Related:** content drawer, asset browser, gizmo, selection model
+**Plain:** You drop content, objects or panels onto parts of the editor to create something or assign it directly.
+**Simple:** Drag a photo onto a contact's profile, and it becomes their picture.
 
 ### procedural placement tools
 **Meaning:** Tools generating content by rules (scatter, spline-based placement, rule-driven layouts) instead of manual placement.
 **Usage:** "Procedural placement tools scattered the foliage along the spline."
 **Related:** asset pipeline, scene outliner, gizmo, data-driven design
+**Plain:** These tools create content by following rules, like scattering objects or placing them along a curved line, instead of placing each by hand.
+**Simple:** Shake a salt shaker over a table and grains land everywhere; trees get sprinkled over a hill the same way.
 
 ### editor profiling hooks (timing markers)
 **Meaning:** Instrumenting editor operations with timing marks so slow panels and commands are measurable.
 **Usage:** "Editor profiling hooks show the outliner rebuild takes 30 ms on big scenes."
 **Related:** profiling, job profiling, frame timing budget, error list
+**Plain:** Editor actions are wrapped with timing markers that record how long each takes. Slow panels and commands can then be measured.
+**Simple:** A runner's stopwatch records each lap, showing exactly which lap was slow.
 
 ### grid (editor grid)
 **Meaning:** A visual reference grid in the viewport supporting alignment, snapping and spatial understanding during placement.
 **Usage:** "Toggle the grid to align the props on half-meter spacing."
 **Related:** snapping, gizmo, editor viewport, camera manipulation
+**Plain:** A grid is a visual pattern of lines in the 3D view. It helps you line objects up, snap them in place and judge distances.
+**Simple:** Graph paper helps you draw straight boxes the same size.
 
 ### viewport display modes
 **Meaning:** Viewport shading options (lit, unlit, wireframe, depth, lightmap-only) for inspecting content under different conditions.
 **Usage:** "Switch the viewport display mode to wireframe to check the topology."
 **Related:** editor viewport, overlay rendering, camera manipulation, editor architecture
+**Plain:** Display modes change how the 3D view is shaded, such as with lighting, without lighting, as a wire outline, or by depth. Each helps check content under different conditions.
+**Simple:** Switch a photo to black and white, then to an outline sketch, to spot different problems.
 
 ### editor scalability
 **Meaning:** Keeping the editor responsive on large scenes through LODs, culling, async loading and deferred panel updates.
 **Usage:** "Editor scalability keeps a million-object scene navigable at interactive framerates."
 **Related:** spatial culling, level streaming, editor viewport, scene outliner
+**Plain:** Editor scalability keeps the editor quick on huge scenes. It shows simpler versions of distant objects, skips hidden ones, loads in the background and delays panel updates.
+**Simple:** A huge map app stays smooth by showing only rough shapes when zoomed out and loading streets as you zoom in.
 
 ### multi-viewport
 **Meaning:** Multiple simultaneous viewports with independent cameras for comparing angles, LODs or lighting setups side by side.
 **Usage:** "Open a multi-viewport layout to compare the day and night lighting rigs."
 **Related:** editor viewport, camera manipulation, panel layout, screenshot and capture tools
+**Plain:** Several 3D views are shown at once, each with its own camera. You compare angles, detail levels or lighting side by side.
+**Simple:** A security guard watches four screens at once, each showing a different camera in the same building.
 
 ### screenshot and capture tools
 **Meaning:** Editor tools capturing viewport images, turntables and frame captures for review, docs and marketing.
 **Usage:** "The capture tool renders a 4K turnaround of the selected prop."
 **Related:** editor viewport, render capture, asset thumbnails, viewport display modes
+**Plain:** Editor tools capture images from the 3D view, spinning views of objects, or recordings of a frame, for reviews, documentation and marketing.
+**Simple:** You put a toy on a spinning plate and snap photos all the way around for an online shop.
 
 ### context menus
 **Meaning:** Right-click action lists on objects, assets and panels exposing commands relevant to the click target.
 **Usage:** "The context menu on the asset offers rename, duplicate and cook options."
 **Related:** selection model, command palette extensions, asset browser, keybinding
+**Plain:** Right-clicking an object, file or panel opens a short list of actions that make sense for that thing.
+**Simple:** Right-click a photo and see 'Rotate', 'Copy' and 'Delete'; right-click a folder and see 'Open' and 'Rename'.
 
 ### editor plugins (tool plugins)
 **Meaning:** Extending the editor with custom tools, panels, importers and commands through the plugin or scripting layer.
 **Usage:** "An editor plugin adds a batch-rename tool to the asset browser."
 **Related:** editor extensibility, plugin architecture, command palette extensions, scripting-plugins
+**Plain:** Plugins extend the editor with custom tools, panels, file importers and commands, using the editor's plugin or scripting system.
+**Simple:** Adding a new filter pack to a photo app gives you a new menu of effects.
 
 ### batch property editing
 **Meaning:** Editing shared properties across a whole selection set at once, applying changes to every selected object.
 **Usage:** "Batch property editing sets the same material on all twenty selected props."
 **Related:** selection sets, property grid, property binding, transactional editing
+**Plain:** Shared settings are changed across every selected object at once, so each one receives the same change.
+**Simple:** Select ten text boxes, pick blue, and all ten turn blue together.

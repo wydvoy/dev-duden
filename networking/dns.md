@@ -2,86 +2,120 @@
 **Meaning:** Address record mapping a domain name to an IPv4 address, the most common DNS record type.
 **Usage:** "The A record points www.example.com to 192.0.2.1."
 **Related:** AAAA, CNAME, MX, NS
+**Plain:** An entry in the internet's name directory (DNS) linking a website name to its numeric address in the older format (IPv4). It's the most common entry type.
+**Simple:** A phone contact saves "Pizza Place" with its number. You tap the name and the phone dials the digits.
 
 ### AAAA Record
 **Meaning:** IPv6 address record mapping a domain name to a 128-bit IPv6 address.
 **Usage:** "The AAAA record returns the IPv6 address for the service."
 **Related:** A, IPv6, DNS64, glue record
+**Plain:** An entry in the internet's name directory (DNS) linking a website name to its address in the newer, much longer format (IPv6).
+**Simple:** Your contact card for a friend lists a long new number alongside the old one. Tapping the name can reach either.
 
 ### CNAME Record
 **Meaning:** Canonical name record aliasing one domain name to another, creating an alternate name.
 **Usage:** "blog.example.com is a CNAME to the CDN's domain."
 **Related:** A record, alias, canonical name, DNAME
+**Plain:** An entry in the internet's name directory (DNS) saying one name is just another name for a different one. Looking up the alias leads to the real name's address.
+**Simple:** Your contacts list "Mom" as "see Jane Smith". Tapping "Mom" opens Jane Smith's number.
 
 ### MX Record
 **Meaning:** Mail Exchanger record directing email to a mail server with priority weighting.
 **Usage:** "The MX record has priority 10 for mail.example.com."
 **Related:** SMTP, mail routing, preference, DNS
+**Plain:** An entry in the internet's name directory (DNS) naming which server receives email for a domain. Each entry has a priority number, so senders try the preferred server first.
+**Simple:** A company says "mail to the front desk; if closed, use the back office". Letters go to the front desk first.
 
 ### TXT Record
 **Meaning:** Text record originally for human-readable notes, now used for SPF, DKIM, and verification.
 **Usage:** "The TXT record contains the v=spf1 include for our domain."
 **Related:** SPF, DKIM, verification, DMARC
+**Plain:** An entry in the internet's name directory (DNS) that holds free text. Once used for notes, it now mostly proves who owns a domain and which servers may send its email.
+**Simple:** A shop tapes a note to its door: "Our only delivery van is blue." Anyone can check before trusting a delivery.
 
 ### NS Record
 **Meaning:** Name Server record delegating a zone to authoritative name servers.
 **Usage:** "The NS record delegates example.com to ns1.provider.net."
 **Related:** Delegation, authoritative, zone cut
+**Plain:** An entry in the internet's name directory (DNS) saying which servers hold the official records for a domain. Lookups are handed to those servers.
+**Simple:** A mall map says "for Store 12's hours, ask their own front desk". You go there for the real answer.
 
 ### SRV Record
 **Meaning:** Service locator record specifying the hostname and port for specific services.
 **Usage:** "_sip._tcp.example.com SRV 10 60 5060 pbx.example.com."
 **Related:** Weight, priority, port, service discovery
+**Plain:** An entry in the internet's name directory (DNS) saying which machine and which numbered door (port) offer a particular service, like calling or chat, for a domain.
+**Simple:** A building directory says "Dentist: third floor, room 305". You know the floor and the exact door.
 
 ### DNS Resolver
 **Meaning:** Server that resolves domain names by querying other nameservers on behalf of clients.
 **Usage:** "Google's DNS resolver at 8.8.8.8 answers queries quickly."
 **Related:** Recursive, authoritative, forwarder, uncached
+**Plain:** A DNS resolver is a server that finds website addresses by asking other servers for help. It does this for devices that need to connect to the internet.
+**Simple:** When you type a website's name, the resolver asks other servers until it finds the correct address for your device to use.
 
 ### Authoritative Server
 **Meaning:** Nameserver holding the original zone data for a domain, answering with certainty.
 **Usage:** "Our production NS1 is the authoritative server for example.com."
 **Related:** Primary, secondary, zone transfer, priming query
+**Plain:** A name server that holds the original records for a domain. Its answers come straight from the source, unlike servers that pass along saved copies.
+**Simple:** Ask the school office for your class schedule, not a classmate's old photo of it. The office has the official version.
 
 ### TTL (Time to Live)
 **Meaning:** Header field in DNS responses specifying how long a resolver should cache the record.
 **Usage:** "The TTL of 300 seconds means frequent lookups for this record."
 **Related:** Caching, expire, resolver cache, negative TTL
+**Plain:** A number in a name-lookup (DNS) answer saying how long other servers may keep a saved copy before asking again. Short values mean changes spread faster but lookups happen more often.
+**Simple:** A milk carton says "use within five days". After that, you buy a fresh one instead of trusting the old carton.
 
 ### DNSSEC
 **Meaning:** DNS Security Extensions providing origin authentication and data integrity via digital signatures.
 **Usage:** "Enable DNSSEC to prevent cache poisoning and spoofing."
 **Related:** RRSIG, NSEC, validation, chain of trust
+**Plain:** Extensions to the internet's name directory (DNS) that add digital signatures to answers. A resolver can check that an answer came from the real owner and wasn't changed.
+**Simple:** A letter arrives with a wax seal only the sender owns. If the seal is broken or wrong, you know not to trust it.
 
 ### DoH (DNS over HTTPS)
 **Meaning:** Transport of DNS queries over HTTPS to prevent eavesdropping and censorship.
 **Usage:** "Configure the client to use Cloudflare's DoH at https://1.1.1.1/dns-query."
 **Related:** DoT, encrypted DNS, privacy, resolvers
+**Plain:** Sending name lookups (DNS) inside the same encrypted connection websites use (HTTPS). Others on the network can't easily read or tamper with which sites you look up.
+**Simple:** You ask a librarian for a book's shelf number by sealed note, not out loud. People nearby can't hear what you wanted.
 
 ### DoT (DNS over TLS)
 **Meaning:** Transport of DNS queries over TLS to encrypt the protocol transaction.
 **Usage:** "The Unbound setup uses DoT on port 853 for privacy."
 **Related:** DoH, TLS, port 853, encrypted DNS
+**Plain:** Sending name lookups (DNS) through a dedicated encrypted connection (TLS), so others on the network can't read or change them.
+**Simple:** You call the directory hotline on a private scrambled line. Anyone tapping in hears only noise.
 
 ### Zone Transfer
 **Meaning:** Replication of the full zone file from primary to secondary nameservers.
 **Usage:** "The AXFR zone transfer moved the updated records to ns2."
 **Related:** AXFR, AXFR-Push, secondary, primary
+**Plain:** Copying a domain's complete set of name records from the main name server to backup servers, so they all give the same answers.
+**Simple:** The head office sends the full updated staff phone list to each branch, so every branch answers calls the same way.
 
 ### DNS Amplification
 **Meaning:** DDoS attack sending small queries with spoofed source IPs to generate large responses.
 **Usage:** "The attacker used DNS amplification with a 50x amplification factor."
 **Related:** NXDOMAIN, UDP, botnet, reflection
+**Plain:** An attack sending small name-lookup questions with the victim faked as sender. The servers' much larger answers all go to the victim, flooding its connection.
+**Simple:** A prankster sends postcards asking for encyclopedias, signed with your address. Heavy books pile up at your door.
 
 ### DNS Tunneling
 **Meaning:** Exfiltrating data by encoding it within DNS queries or responses.
 **Usage:** "The malware used DNS tunneling to bypass the firewall."
 **Related:** TXT encoding, base64, out-of-band channel, port 53
+**Plain:** Hiding data inside name-lookup (DNS) questions or answers so it can slip out of a network that blocks other traffic but still allows lookups.
+**Simple:** A prisoner hides a message in the letters of an ordinary grocery list. The guards check the list and wave it through.
 
 ### DNS over QUIC (DoQ)
 **Meaning:** Transport of DNS queries over QUIC protocol, providing encrypted and transport-efficient resolution.
 **Usage:** "The latest DNS client config enables DoQ: reduced latency and UDP transport."
 **Related:** QUIC, transport, DoH, DoT
+**Plain:** Sending name lookups (DNS) over QUIC, a newer fast connection method with encryption built in, so lookups stay private and can get answers quickly.
+**Simple:** You pass sealed notes through a speedy pneumatic tube. Nobody can peek, and answers come back quickly.
 
 ### DNS over DNS (DoD)
 **Meaning:** Less common abbreviation for DNS over DNS: sometimes used experimentally for DNS encapsulation within DNS queries.
@@ -92,76 +126,106 @@
 **Meaning:** Caching of negative responses (e.g., NXDOMAIN) based on a minimum TTL, preventing repeated queries for non-existent names.
 **Usage:** "The resolver caches the NXDOMAIN response for the minimum TTL: avoids re-querying."
 **Related:** Caching, NXDOMAIN, authoritative, resolution
+**Plain:** A lookup server remembers for a while that a name doesn't exist. During that time it answers "no such name" itself instead of asking again.
+**Simple:** You check a shop for a sold-out toy. For the next day you just remember "they don't have it" instead of driving back.
 
 ### ANY Query
 **Meaning:** Query requesting all available record types for a domain, often used for debugging or reconnaissance.
 **Usage:** "The security team sent an ANY query: enumerate all records for the domain."
 **Related:** ALL, query type, enumeration, DNS info
+**Plain:** A name lookup (DNS) asking a server for every type of record it has for a domain at once. People use it for troubleshooting or to survey a domain.
+**Simple:** Instead of asking a shop for just its phone number, you ask for every detail they have: hours, address, email, everything.
 
 ### AXFR (Full Zone Transfer)
 **Meaning:** Type of zone transfer that replicates the entire zone file from primary to secondary server.
 **Usage:** "The secondary uses AXFR to sync its copy of the zone: incremental is IXFR."
 **Related:** IXFR, primary, secondary, replication
+**Plain:** A way of copying name records where the backup server receives the whole list of a domain's records, not just the parts that changed.
+**Simple:** The branch office gets the complete staff phone book reprinted, even if only one number changed.
 
 ### IXFR (Incremental Zone Transfer)
 **Meaning:** Zone transfer that only sends changed resource records since the last transfer, reducing bandwidth.
 **Usage:** "The delta transfer uses IXFR: only modified records since the serial number changed."
 **Related:** AXFR, serial, bandwidth, efficiency
+**Plain:** A way of copying name records where the backup server receives only the records that changed since its last copy, saving data compared with sending everything.
+**Simple:** Instead of reprinting the phone book, head office sends a slip: "Anna's number changed." The branch updates one line.
 
 ### DNS Cookie (COOKIE option)
 **Meaning:** Extension providing cryptographic authentication of DNS responses to prevent response spoofing.
 **Usage:** "The COOKIE option in the ClientHello lets the server verify the client's authenticity."
 **Related:** EDNS0, authentication, response integrity, attack mitigation
+**Plain:** An add-on to name lookups (DNS) where client and server exchange small secret tokens. Each side can check a message really came from the other, making faked replies harder.
+**Simple:** You and a shop clerk agree on a code word. When a call claims to be from the shop, you ask for the word first.
 
 ### EDNS0 (Extension Mechanisms for DNS)
 **Meaning:** Extension to DNS that allows larger payloads and additional options beyond the original 512-byte limit.
 **Usage:** "EDNS0 enables DNS responses larger than 512 bytes: avoids truncation."
 **Related:** OPT pseudo-record, buffer size, fragmentation
+**Plain:** An extension to name lookups (DNS) letting answers exceed the original 512-byte size limit and carry extra options, so large answers aren't cut short.
+**Simple:** A post office that only took postcards starts accepting larger envelopes, so long letters arrive whole instead of trimmed.
 
 ### DNS Name Minimization
 **Meaning:** Technique sending only the minimum necessary name label resolution to reduce the attack surface and bandwidth.
 **Usage:** "Name minimization reduces the query size: only the needed prefix is sent."
 **Related:** Label, query reduction, privacy, authoritative
+**Plain:** When looking up a name, each server along the way is asked only about the part of the name it handles, not the full name. Servers learn less about what you're looking up.
+**Simple:** Asking for directions, you tell the first person only "which city?", and save the street name for someone local.
 
 ### DNS Wildcard
 **Meaning:** A DNS record at a wildcard name can supply an answer for a missing name when the wildcard is immediately below the closest existing ancestor. This does not itself redirect a browser.
 **Usage:** "We added a wildcard A record so new demo names under example.org can resolve to the test server."
 **Related:** DNS zone, A record, name resolution, closest encloser
+**Plain:** DNS helps computers find addresses for names. A wildcard lets a domain owner supply a default answer for certain names that have no entry of their own.
+**Simple:** You set *.example.org to your server’s address. A lookup for a new name, art.example.org, can now return that address without changing the browser’s URL.
 
 ### DNS Security
 **Meaning:** Overall practice of protecting DNS infrastructure from attacks like cache poisoning, DDoS, and hijacking.
 **Usage:** "Deploy DNSSEC and rate limiting to harden the DNS layer."
 **Related:** DNSSEC, DoH, DoT, amplification
+**Plain:** The overall practice of protecting the internet's naming system from attacks such as fake answers, traffic floods and hijacked records.
+**Simple:** A town guards its street signs: checking none were swapped, nobody blocks the sign office, and no one steals the master map.
 
 ### DNS-based Service Discovery
 **Meaning:** Using DNS records (particularly SRV) to locate services and endpoints dynamically.
 **Usage:** "The client queries SRV records to find the nearest XMPP server."
 **Related:** SRV, service locator, endpoint, dynamic
+**Plain:** Programs find where a service runs by looking up name-directory (DNS) entries, often service entries listing the machine and port, instead of having addresses written in.
+**Simple:** Your game console asks "where is the nearest game server?" and a directory answers with an address, so nothing is hard-coded.
 
 ### DNS Zone
 **Meaning:** Contiguous portion of the domain namespace delegated to a specific administrative entity, containing resource records.
 **Usage:** "The example.com zone is managed by the internal team: the NS records delegate it."
 **Related:** Namespace, delegation, records, administration
+**Plain:** A DNS zone is a section of the internet's address book managed by one group. It holds records that connect domain names to their digital locations.
+**Simple:** The team in charge of example.com keeps a list that tells the internet where to find their website.
 
 ### DNS Referral
 **Meaning:** Response from a nameserver directing the resolver to another nameserver closer to the queried name.
 **Usage:** "The .com TLD server sends a referral to the example.com authoritative NS."
 **Related:** Referral, resolution, TLD, NS
+**Plain:** A name server's reply saying "I don't have that answer, ask this other server", pointing the lookup closer to the server that owns the name.
+**Simple:** At a mall info desk you ask for a shoe's price. They say, "Ask the shoe store on floor two."
 
 ### DNS Conditional Forwarding
 **Meaning:** Forwarding of DNS queries to a specific nameserver based on the domain name suffix.
 **Usage:** "Conditional forwarding sends .internal queries to the Active Directory DNS server."
 **Related:** Forwarder, suffix, specific NS, resolution
+**Plain:** A lookup server sends questions about names ending in a certain suffix to one chosen name server, while handling other lookups normally.
+**Simple:** A receptionist sends every question about "payroll" to the payroll office and answers everything else directly.
 
 ### DNS Cache Poisoning
 **Meaning:** Attack injecting false DNS data into a resolver's cache, redirecting future queries to malicious hosts.
 **Usage:** "The attacker attempted cache poisoning: the resolver now returns bogus NS records."
 **Related:** Cache, spoofing, resolver, validation
+**Plain:** An attack slipping false entries into a lookup server's saved answers. Later lookups get the fake address and are sent to the wrong, possibly harmful, server.
+**Simple:** Someone swaps a number in the office's shared phone list. Everyone calling "the bank" now reaches a stranger.
 
 ### DNS Response Rate Limiting
 **Meaning:** Limiting the rate of DNS responses to mitigate amplification and flood attacks.
 **Usage:** "RRL on the authoritative server reduces the impact of DDoS: controlled rate."
 **Related:** Rate limit, response, amplification, mitigation
+**Plain:** A name server caps how many answers it sends to the same destination in a given time, limiting how much it can be misused in amplification or flood attacks.
+**Simple:** A help line answers the same caller only a few times a minute, so pranksters can't use it to flood someone.
 
 ---
 (continues on next page)

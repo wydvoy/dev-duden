@@ -6,363 +6,509 @@ Terms for converting guest machine code into host-executable code, whether offli
 **Meaning:** Offline conversion of an entire guest binary into equivalent host code before it runs. The output is a native executable or library that needs no translator at runtime.
 **Usage:** "We chose static binary translation so the shipped build runs at native speed with no translation overhead."
 **Related:** dynamic binary translation, static recompilation, binary translator, ahead-of-time translation
+**Plain:** An entire program written for one machine is converted into code for another machine before it ever runs. The result runs directly, without a translator running alongside.
+**Simple:** An old console game is converted once into a regular computer program. Players just double-click it; no converter runs while they play.
 
 ### dynamic binary translation (DBT)
 **Meaning:** Runtime translation of guest code blocks as they are first executed, with translated blocks cached for reuse. It adapts to code that is generated or patched at runtime.
 **Usage:** "Dynamic binary translation lets us handle self-modifying code that a purely offline pass would miss."
 **Related:** static binary translation, code cache, translation block, just-in-time recompilation
+**Plain:** Pieces of a program written for one machine are converted for another machine the first time they run, and the results are saved for reuse. It copes with code created or changed while running.
+**Simple:** The game runs a new section, which gets converted on the spot and saved. Next time that section runs, the saved version is used.
 
 ### static recompilation (recomp)
 **Meaning:** A synonymous term for translating a whole binary ahead of time into host machine code or a host binary format. It emphasises the build-time nature of the conversion.
 **Usage:** "Static recompilation gives us a clean PC binary we can profile like any native build."
 **Related:** static binary translation, ahead-of-time translation, relocatable recompiled binary
+**Plain:** Another name for converting a whole program for a different machine ahead of time, before it runs. The name stresses that the work happens while building, not while playing.
+**Simple:** Before release, the whole old console game is converted into a computer program. Nothing is converted while you play.
 
 ### ahead-of-time translation (AOT translation)
 **Meaning:** Converting code into a target representation before it runs, typically during a build or packaging step. A system can combine this with translation at runtime for other code paths.
 **Usage:** "We translated the main program ahead of time and left the optional modules for runtime translation."
 **Related:** static binary translation, just-in-time recompilation, eager translation
+**Plain:** A tool converts a program’s instructions into a form another system can run before the program starts. This can happen when the software is built or packaged.
+**Simple:** You convert an older game’s instructions for a new console while building the game. The console receives the already translated code.
 
 ### just-in-time recompilation (JIT recompilation)
 **Meaning:** Compilation of guest instructions into host code at the moment they are needed during execution. Early executions pay a translation cost that later executions amortise.
 **Usage:** "Just-in-time recompilation means the first level load stutters, then everything runs fast."
 **Related:** dynamic binary translation, code cache, hot block promotion, tiered translation
+**Plain:** Code written for one machine is converted for another right when it is about to run. The first runs are slower because of the conversion; later runs reuse the result.
+**Simple:** Entering a level for the first time stutters briefly. Come back later and it runs smoothly, because the conversion is already done.
 
 ### instruction lifting (lifting)
 **Meaning:** Raising guest machine instructions into a higher-level intermediate representation that preserves their semantics. Lifting is the front half of most translators.
 **Usage:** "Instruction lifting to our IR lets the optimiser work without knowing the guest encoding."
 **Related:** IR lifter, intermediate representation, binary lifting, decompiler lifting
+**Plain:** Raw machine instructions are rewritten into a more general in-between form that keeps their exact meaning. This is the first half of most program converters.
+**Simple:** "Add 2 to box A" in a console's code becomes a neutral note anyone can read, before being written for the new computer.
 
 ### IR lifter (lifter)
 **Meaning:** The component that decodes guest instructions and emits intermediate representation operations for them. Its correctness bounds the correctness of everything downstream.
 **Usage:** "The IR lifter mishandles one flag-setting instruction, so every block using it is suspect."
 **Related:** instruction lifting, intermediate representation, instruction decoder, semantic translation
+**Plain:** The part of a converter that reads each original machine instruction and writes it out in the in-between form. If it gets something wrong, everything after it can be wrong too.
+**Simple:** The reader misreads one kind of instruction. Every piece of the converted game that uses that instruction may now behave oddly.
 
 ### binary lifting (binary translation to IR)
 **Meaning:** The practice of converting binary code into a compiler intermediate representation such as LLVM IR or a register-transfer form. It enables reuse of existing optimisers and backends.
 **Usage:** "Binary lifting to LLVM IR lets us reuse the host optimiser instead of writing our own."
 **Related:** instruction lifting, IR lifter, intermediate representation, static recompilation
+**Plain:** Turning finished machine code into the in-between form used by existing compiler tools (programs that turn code into machine instructions). This lets those tools improve and finish the job.
+**Simple:** Old game code is rewritten into a common format, so ready-made tools can speed it up instead of the team writing their own.
 
 ### intermediate representation (IR)
 **Meaning:** A language-neutral form between guest instructions and host code, exposing explicit semantics for registers, flags, memory and control flow. Good IRs make translation correct by construction.
 **Usage:** "Our IR models condition flags explicitly because the host CPU has no direct equivalent."
 **Related:** IR lifter, instruction selection, register allocation, translation validation
+**Plain:** An in-between form of code, not tied to the original or new machine, that spells out exactly what happens to stored values, checks, memory and jumps.
+**Simple:** Instead of a console's shorthand, each step is written plainly: put 5 here, compare these two, jump there if equal.
 
 ### ISA-to-ISA translation (cross-architecture translation)
 **Meaning:** Translation from one instruction set architecture directly to another, instruction set to instruction set. Register widths, flags, endianness and calling conventions all change at once.
 **Usage:** "ISA-to-ISA translation is the whole job: the guest ISA and the host ISA share almost nothing."
 **Related:** binary translator, instruction mapping, architecture shim, guest-to-host mapping
+**Plain:** Converting code from one kind of processor's instruction set straight to another's. Storage sizes, result checks, byte order and how functions pass values all change together.
+**Simple:** A game made for an old console's chip must run on a phone's chip. Almost every instruction has to be rewritten differently.
 
 ### binary translator (translator)
 **Meaning:** A program or runtime component that converts guest binary code into host-executable code. It may work offline, at runtime, or in a hybrid of both.
 **Usage:** "The binary translator handles the common integer instructions natively and traps the rest."
 **Related:** static binary translation, dynamic binary translation, IR lifter, code cache
+**Plain:** A program or part of a program that converts code built for one machine into code another machine can run. It can work ahead of time, while running, or both.
+**Simple:** A tool takes a game built for an old console and turns it into something a laptop can run.
 
 ### translation block (TB, translated block)
 **Meaning:** A unit of guest code, usually a basic block or a traced region, translated as one piece of host code. Blocks are the unit of caching, chaining and invalidation.
 **Usage:** "Each translation block ends at a branch so we can chain directly to the next block."
 **Related:** basic block, code cache, block chaining, trace-based translation
+**Plain:** A small piece of original code, often a run of steps with no jumps, converted as one piece for the new machine. These pieces are saved, linked and thrown away as units.
+**Simple:** The converter handles the game a few lines at a time, stopping at each jump, and saves each converted chunk separately.
 
 ### basic block translation (block translation)
 **Meaning:** Translation of a straight-line sequence of guest instructions with single entry and single exit. It is the simplest correctness anchor for any translator.
 **Usage:** "Basic block translation keeps the control flow trivial while we validate the instruction semantics."
 **Related:** translation block, basic block, instruction lifting, block chaining
+**Plain:** Converting a short run of instructions that is always entered at the start and left at the end. It is the simplest reliable starting point for checking a converter.
+**Simple:** The converter handles just one straight run of steps with no jumps, checking that each step works before tackling jumps.
 
 ### basic block (BB)
 **Meaning:** A maximal straight-line instruction sequence with one entry point and no internal branches. Translators split guest code into basic blocks before reassembling it.
 **Usage:** "We split the function into basic blocks at every jump target and fall-through."
 **Related:** basic block translation, translation block, control-flow graph
+**Plain:** The longest run of instructions with one way in and no jumps inside. Converters chop code into these runs before putting it back together.
+**Simple:** Steps: add, multiply, store, then jump. Those four steps form one piece; the next piece starts wherever a jump can land.
 
 ### control-flow graph recovery (CFG recovery)
 **Meaning:** Reconstruction of a function's basic blocks and edges from raw guest code. Ambiguous indirect branches are the hard part of recovery.
 **Usage:** "CFG recovery stalls on that computed jump until we find the table it indexes."
 **Related:** basic block, function boundary recovery, indirect branch resolution, decompilation
+**Plain:** Rebuilding a map of a function's straight runs of steps and the jumps between them, from raw machine code. Jumps whose target is calculated while running are the hard part.
+**Simple:** Like drawing a road map from tire tracks: straight roads are easy, but a sign saying "go to the number in your pocket" is not.
 
 ### code cache (translation cache)
 **Meaning:** Storage for translated host code blocks, keyed by guest address, so hot code is translated once. It must be invalidated when guest code changes underneath it.
 **Usage:** "The code cache fills during the first minute, then hit rate climbs above ninety percent."
 **Related:** translation block, cache invalidation, dynamic binary translation, lookup cache
+**Plain:** A store of already converted code pieces, looked up by their original location, so busy code is converted only once. It must be cleared when the original code changes.
+**Simple:** A level's code is converted the first time it runs and kept. Each later visit reuses the stored version instead of converting again.
 
 ### translation cache (translated code cache)
 **Meaning:** A cache indexed by guest program counter that maps to host code entry points. Lookup caches trade a hash or table probe on every block entry for simplicity.
 **Usage:** "The translation cache lookup is clear once we enable direct block chaining on hot edges."
 **Related:** code cache, direct block chaining, lookup block, block chaining
+**Plain:** A lookup that maps a location in the original program to the start of its converted code. Checking it on every piece run is simple but costs a little each time.
+**Simple:** Each time the game reaches a new spot, it checks a list: original spot 100, converted code over here. Then it jumps there.
 
 ### cache invalidation (translated block invalidation)
 **Meaning:** Discarding cached translations whose guest source bytes have changed, typically because of self-modifying code. Failing to invalidate runs stale host code.
 **Usage:** "Cache invalidation on that code patch is why the self-modifying routine works at all."
 **Related:** code cache, self-modifying code, translation block, write-watch protection
+**Plain:** Throwing away saved converted code whose original bytes have changed, usually because the program rewrote itself. Without this, old outdated code keeps running.
+**Simple:** The game patches its own code mid-level. The saved converted copy is thrown out, so the new version runs instead of the old.
 
 ### block chaining (block linkage)
 **Meaning:** Directly patching the end of one translated block to jump to the next translated block, avoiding a return to the dispatcher. It removes per-block dispatch overhead.
 **Usage:** "Block chaining turned our dispatcher-bound loop into near-native straight-line code."
 **Related:** direct block chaining, translation block, dispatcher, code cache
+**Plain:** The end of one converted piece is changed to jump straight to the next converted piece, skipping the central lookup loop. This removes a lookup between pieces.
+**Simple:** Instead of returning to the front desk after each room, a door is added straight into the next room.
 
 ### direct block chaining (direct chaining)
 **Meaning:** Block chaining where the host branch target is patched in place once the successor block exists. It is faster but harder to undo on invalidation.
 **Usage:** "Direct block chaining needs a patch list so invalidation can safely unhook every edge."
 **Related:** block chaining, cache invalidation, patch list, translation block
+**Plain:** A form of linking converted pieces where the jump target is written directly into the code once the next piece exists. It is faster but harder to undo when pieces are thrown away.
+**Simple:** Room A's door is bricked straight into room B. Quick to walk through, but if room B is torn down, someone must remove that door.
 
 ### dispatcher (dispatch loop)
 **Meaning:** The runtime loop that looks up the translation for the current guest address and transfers control to it. Simple translators dispatch on every block.
 **Usage:** "The dispatcher costs us a hash lookup per block until chaining is enabled."
 **Related:** translation cache, block chaining, interpreter loop, dynamic binary translation
+**Plain:** The running loop that finds the converted code for the current location in the original program and jumps to it. Simple converters go through it after every piece.
+**Simple:** Like a front desk: after each room, you return and ask where to go next, and the desk sends you to the right room.
 
 ### indirect branch resolution (computed jump resolution)
 **Meaning:** Determining the actual target of a guest indirect branch, jump table, or return so translation can continue. Unresolved targets force a dispatch or a runtime check.
 **Usage:** "Indirect branch resolution is blocked on that function pointer stored in the save data."
 **Related:** control-flow graph recovery, jump table recovery, return address prediction, thunk
+**Plain:** Working out where a jump goes when its destination is calculated or looked up while the program runs. Unknown destinations need a lookup or a check while running.
+**Simple:** A note says "go to the room number written on the card". Until someone reads the card, nobody knows which room comes next.
 
 ### jump table recovery (switch table recovery)
 **Meaning:** Identifying tables of addresses or offsets used by guest switch and computed-branch instructions. Recovered tables restore accurate control flow.
 **Usage:** "Jump table recovery cleaned up half the false fall-through blocks in this translation."
 **Related:** indirect branch resolution, control-flow graph recovery, basic block
+**Plain:** Finding the lists of addresses that the original program uses to pick where to jump, such as for a menu of choices. Recovering them restores the program's true flow.
+**Simple:** A game picks walk, run or jump from a hidden list of locations. Finding that list shows where each choice really goes.
 
 ### return address handling (return translation)
 **Meaning:** Mapping guest return addresses to host return addresses, often through a shadow stack or a mapping table. It must survive callbacks and nested translation.
 **Usage:** "Return address handling breaks when guest code pushes a fake return address for a tail call."
 **Related:** thunk, shadow stack, block chaining, callback thunk
+**Plain:** Matching where the original program expects to return after a function with where the converted code returns. It must keep working through calls back and forth and nested conversions.
+**Simple:** A function finishes and says "go back to step 40". The converter must know which converted spot step 40 became.
 
 ### shadow stack (guest return stack)
 **Meaning:** A runtime stack mirroring the guest call stack, used to resolve returns to the right translated blocks. It decouples guest returns from host call/return pairs.
 **Usage:** "The shadow stack lets translated code return correctly even when blocks are chained directly."
 **Related:** return address handling, thunk, trampoline, context state
+**Plain:** A separate list, kept while running, that copies the original program's record of who called whom, so returns go to the right converted code.
+**Simple:** Each time the game calls a helper, a sticky note records where to come back. Finishing the helper, it reads the top note.
 
 ### thunk (thunk function)
 **Meaning:** A small piece of generated code that bridges mismatched calling conventions, addresses, or execution modes. Thunks adjust registers, stack, or machine state and jump onward.
 **Usage:** "A thunk translates the guest calling convention into the host one at every boundary."
 **Related:** trampoline, callback thunk, calling convention shim, foreign function thunk
+**Plain:** A small piece of generated code that bridges two pieces of code which expect things differently. It adjusts values or memory and then passes control on.
+**Simple:** Like a travel plug adapter: one side expects round pins, the other flat. The adapter reshapes the connection and passes power on.
 
 ### trampoline (trampoline stub)
 **Meaning:** Generated code that redirects execution from one address or mode to another, often via a register or memory cell. Trampolines also implement lazy binding and cross-mode entry.
 **Usage:** "The trampoline saves guest registers, switches mode, and jumps to the host entry point."
 **Related:** thunk, entry trampoline, exit trampoline, lazy binding trampoline
+**Plain:** Generated code that redirects running from one location or mode to another. It is also used to link things up only when first needed, and to enter a different mode.
+**Simple:** Calling the old address lands on a tiny springboard that instantly sends the program to the right place in the converted code.
 
 ### trampoline generation (stub generation)
 **Meaning:** Automatic creation of trampoline code for calls, callbacks, entries and exits that cannot be made directly. Generated stubs are patched as targets become known.
 **Usage:** "Trampoline generation runs at load time once every imported entry point is resolved."
 **Related:** trampoline, thunk, lazy binding, patch list
+**Plain:** Automatically making redirecting code for calls and entry and exit points that cannot be linked directly. These pieces are updated as their real targets become known.
+**Simple:** When the game starts, the tool writes a small signpost for each outside feature. Once a feature's location is known, its signpost points there.
 
 ### entry trampoline (entry stub)
 **Meaning:** Trampoline code placed at a guest entry point that transfers control into translated or host code. It is the front door between the two worlds.
 **Usage:** "The entry trampoline at the guest start address initialises the translation runtime."
 **Related:** exit trampoline, thunk, hand-off point, context switch trampoline
+**Plain:** Redirecting code placed where the original program starts or is called into, passing control to the converted or new machine's code. It is the front door between the two.
+**Simple:** The old game begins at its usual starting point, but a small doorway there sends it into the converted version instead.
 
 ### exit trampoline (exit stub)
 **Meaning:** Trampoline code that leaves translated code cleanly, restoring guest state before returning to the dispatcher or interpreter. It is the mirror of the entry trampoline.
 **Usage:** "The exit trampoline materialises guest flags before we fall back to the interpreter."
 **Related:** entry trampoline, deoptimization, fallback interpreter, context state
+**Plain:** Redirecting code that leaves converted code cleanly, restoring the original machine's saved values before handing back to the lookup loop or step-by-step runner. It mirrors the entry one.
+**Simple:** Before leaving the converted section, every value is tidied back where the old game expects it, so the slow runner can carry on.
 
 ### callback thunk (callback bridge)
 **Meaning:** A thunk that lets host code call back into guest code while preserving the guest execution context. Callbacks are where mode-switching bugs usually hide.
 **Usage:** "The callback thunk rebuilds the guest stack frame so the original code sees a coherent world."
 **Related:** thunk, foreign function thunk, shadow stack, context switch trampoline
+**Plain:** A bridge that lets new-machine code call back into the original program's code while keeping that program's own saved values intact. Bugs often hide at these crossings.
+**Simple:** The new system asks the old game, "what happens on button press?" The bridge sets up the game's world so it answers correctly.
 
 ### foreign function thunk (FFI thunk)
 **Meaning:** Generated bridging code for calling between translated code and native host libraries. It marshals arguments, registers and stack layout across the boundary.
 **Usage:** "Foreign function thunks generated the wrong float register for every second argument."
 **Related:** thunk, calling convention shim, ABI translation, callback thunk
+**Plain:** Generated bridging code for calling between converted code and ready-made libraries on the new machine. It rearranges values and memory so each side reads them correctly.
+**Simple:** The converted game asks the computer's sound library to play a song. The bridge repacks the request into the shape the library expects.
 
 ### calling convention shim (convention adapter)
 **Meaning:** Code that rearranges arguments, return values and stack discipline between guest and host conventions. Shims sit at every translation boundary.
 **Usage:** "The calling convention shim moves the fifth argument from a register to the stack."
 **Related:** thunk, ABI differences, register mapping, foreign function thunk
+**Plain:** Code that rearranges how values are passed in and returned between the original and the new machine's rules. These adapters sit wherever the two sides meet.
+**Simple:** The old game hands over five items in its hands; the new machine wants the fifth one on a shelf. The adapter moves it.
 
 ### register mapping (register translation)
 **Meaning:** Assignment of guest registers to host registers, stack slots, or memory throughout translated code. Good mapping is most of the performance in a translator.
 **Usage:** "Register mapping keeps the guest frame pointer in a callee-saved host register across calls."
 **Related:** instruction selection, context state, guest-to-host mapping, register allocation
+**Plain:** Deciding where each of the original processor's small fast storage slots lives in converted code: in a fast slot on the new machine, or in slower memory. Good choices matter most for speed.
+**Simple:** The old game uses eight quick pockets. The converter decides which go in the new machine's quick pockets and which go in a backpack.
 
 ### context state (guest CPU state)
 **Meaning:** The complete register, flag and program-counter state of the guest machine as the runtime sees it. Context state must be materialised whenever execution leaves translated code.
 **Usage:** "We materialise context state on every trap so the debugger sees accurate guest registers."
 **Related:** register mapping, exit trampoline, deoptimization, guest-to-host mapping
+**Plain:** The full set of the original machine's processor values, check results and current position, as the converter sees them. This must be written out fully whenever running leaves converted code.
+**Simple:** Before pausing the converted game, every value and the current step are written on a card, so anyone inspecting it sees the true state.
 
 ### guest-to-host mapping (host mapping)
 **Meaning:** The correspondence between guest addresses, registers and semantics and their host equivalents. Mapping decisions drive both correctness and speed.
 **Usage:** "Guest-to-host mapping is one-to-one for memory but many-to-one for condition flags."
 **Related:** register mapping, address mapping, host-to-guest mapping, instruction selection
+**Plain:** How the original machine's memory locations, storage slots and behaviours correspond to the new machine's. These choices affect both correctness and speed.
+**Simple:** Each memory spot in the old console matches one in the new machine, but several old result flags share a single new one.
 
 ### address mapping (memory mapping guest to host)
 **Meaning:** Translation of guest virtual addresses, sections and segments onto host memory regions. It includes relocation, rebasing and region permissions.
 **Usage:** "Address mapping puts the guest data segment at a fixed host base so pointers stay stable."
 **Related:** guest-to-host mapping, relocatable recompiled binary, memory remapping, section mapping
+**Plain:** Placing the original program's memory locations and sections onto memory areas of the new machine, including shifting them and setting what each area allows.
+**Simple:** The old game's data always lived at house number 1000. On the new machine it is placed at a fixed new street, so links still work.
 
 ### memory remapping (address space remapping)
 **Meaning:** Rebasing guest memory onto a host-chosen base address while preserving relative layout. Remapping is essential when the host loader will not honour guest addresses.
 **Usage:** "Memory remapping shifts every guest pointer by the load bias in the recompiled binary."
 **Related:** address mapping, relocatable recompiled binary, load bias, section mapping
+**Plain:** Moving the original program's memory to a starting point the new machine chooses, while keeping everything in the same relative positions.
+**Simple:** A whole street of houses is moved across town. Each house keeps its neighbours, so "three doors down" still works.
 
 ### relocatable recompiled binary (relocatable output)
 **Meaning:** Translated output that still embeds placeholders for addresses to be fixed up at load time. Relocation lets one translation run at any host load address.
 **Usage:** "A relocatable recompiled binary cannot use absolute guest addresses for host pointers."
 **Related:** static recompilation, memory remapping, load bias, position-independent code
+**Plain:** Converted output that still has blanks for addresses, filled in when it is loaded. This lets one converted program run wherever the new machine places it.
+**Simple:** The converted game is shipped with blank spots for locations. When it loads, those blanks are filled with wherever it landed.
 
 ### position-independent translated code (PIC translation)
 **Meaning:** Translated code that accesses its data and helpers through a base register rather than absolute addresses. It survives being loaded almost anywhere.
 **Usage:** "Position-independent translated code pays one extra dereference per helper call."
 **Related:** relocatable recompiled binary, address mapping, load bias
+**Plain:** Converted code that finds its data and helpers relative to a starting point kept in a processor slot, rather than at fixed addresses. It works almost wherever it is loaded.
+**Simple:** Directions say "two doors from where you stand" instead of a street address, so they work no matter where you start.
 
 ### load bias (rebase offset)
 **Meaning:** The constant added to guest-relative addresses to obtain host addresses after remapping. Every translated pointer computation must use it consistently.
 **Usage:** "The load bias is applied in the address-mapping layer, never scattered through generated code."
 **Related:** memory remapping, address mapping, relocatable recompiled binary
+**Plain:** The fixed amount added to the original program's addresses to get the new machine's addresses after its memory is moved. Every converted address calculation must use it the same way.
+**Simple:** Every house moved 500 numbers up the street. To find old house 20, always go to 520, never anywhere else.
 
 ### instruction selection (code selection)
 **Meaning:** Choosing host instructions that implement each IR operation efficiently. Selection quality decides whether translated code approaches native speed.
 **Usage:** "Instruction selection picks a single host compare-and-set where the lifter emitted five operations."
 **Related:** IR lifter, register mapping, peephole translation, superscalar translation
+**Plain:** Picking which new-machine instructions carry out each in-between step efficiently. Good picks decide whether converted code runs nearly as fast as code made for the machine.
+**Simple:** The converter's notes say five small steps; the new chip can do the same thing in one instruction, so it picks that one.
 
 ### instruction scheduling host side (host scheduling)
 **Meaning:** Reordering host instructions within a block to hide latency and fill delay slots or issue slots. It must not disturb guest-visible semantics.
 **Usage:** "Host scheduling helps the simple pipeline but the wide host machine barely notices."
 **Related:** instruction selection, delay slot filling, superscalar translation, VLIW translation
+**Plain:** Rearranging the new machine's instructions within a piece of code so slow steps overlap with others. The visible result must stay exactly as the original program expects.
+**Simple:** While waiting for the oven to heat, you chop the vegetables. Dinner is the same, just ready sooner.
 
 ### delay slot filling (branch delay slot handling)
 **Meaning:** Placing useful instructions into guest branch delay slots, or neutralising them when the host has no delay slots. Mishandling is a classic translation bug.
 **Usage:** "Delay slot filling in the lifter was copying the wrong instruction into the slot."
 **Related:** instruction scheduling host side, branch translation, ISA-to-ISA translation
+**Plain:** Some older processors run one extra instruction right after a jump, called a delay slot. The converter must put a useful step there, or handle it correctly when the new machine lacks it.
+**Simple:** The old chip always does one more step after deciding to jump. If the converter forgets that step, the converted game goes subtly wrong.
 
 ### branch translation (control transfer translation)
 **Meaning:** Converting guest branches, calls and returns into host control transfers with equivalent semantics. It covers delay slots, link registers and flag side effects.
 **Usage:** "Branch translation must set the link register before the call, exactly as the guest would."
 **Related:** delay slot filling, return address handling, block chaining, shadow stack
+**Plain:** Converting the original program's jumps, calls and returns into the new machine's equivalents with the same effects, including saving where to return and any side effects on result checks.
+**Simple:** Before calling a helper, the old game writes "come back here" in a special spot. The converted call must write it there too.
 
 ### privileged instruction trapping (trap translation)
 **Meaning:** Intercepting guest instructions that only a supervisor may execute and emulating or rejecting them in the runtime. User-mode translators trap and emulate what they can.
 **Usage:** "Privileged instruction trapping fires on the cache-control instruction in the boot path."
 **Related:** system call trapping, exception translation, faithful emulation, emulation mode
+**Plain:** Catching instructions that only the operating system's protected part may run, then imitating or refusing them. Converters for ordinary programs imitate what they can.
+**Simple:** The game tries a staff-only action. The converter stops it at the door and either does a safe imitation or refuses.
 
 ### exception translation (fault translation)
 **Meaning:** Converting guest exceptions and host faults into each other's model with matching priority and state. Precise faults are the hardest part of faithful translation.
 **Usage:** "Exception translation must stop the host block at the exact guest instruction that faulted."
 **Related:** precise exception, trap translation, signal translation, context state
+**Plain:** Turning errors on the original machine and crashes on the new machine into each other's terms, keeping the same priority and saved values. Stopping at exactly the right instruction is the hardest part.
+**Simple:** The old game divides by zero on step 12. The converted code must stop at step 12, not three steps later.
 
 ### precise exception (precise translation fault)
 **Meaning:** An exception model where all earlier instructions have completed and later ones have not begun when the fault is reported. Precise exceptions make translated code debuggable.
 **Usage:** "Precise exceptions mean we roll guest state back to the faulting instruction before trapping."
 **Related:** exception translation, context state, exit trampoline, deterministic translation
+**Plain:** A way of reporting errors where every earlier instruction has finished and no later one has started. This makes converted code possible to inspect and debug.
+**Simple:** When a mistake is reported on step 7, steps 1 to 6 are done and step 8 never began.
 
 ### signal translation (host signal mapping)
 **Meaning:** Mapping host signals such as segmentation faults onto guest faults, and guest signals onto host equivalents. The mapping must preserve the faulting guest address.
 **Usage:** "Signal translation recovers the guest address from the host fault and re-raises the right guest fault."
 **Related:** exception translation, system call trapping, crash parity
+**Plain:** Matching the new operating system's error alerts, such as a bad memory access, to the original program's errors, and the reverse, keeping the exact original address involved.
+**Simple:** The new computer shouts "bad memory access". The converter works out which old-game location caused it and raises the old game's matching error.
 
 ### system call trapping (syscall interception in translation)
 **Meaning:** Catching guest system calls from translated code and reissuing them, adapted, on the host. Arguments, buffers and error codes all need translation.
 **Usage:** "System call trapping is where the guest file API becomes host file calls."
 **Related:** syscall translation, OS API shim, exception translation
+**Plain:** Catching the original program's requests to the operating system from converted code and passing them, adjusted, to the new operating system. Values, buffers and error codes all need converting.
+**Simple:** The old game asks its console to save a file. The converter rewrites the request so the computer's system saves it instead.
 
 ### self-modifying code handling (SMC handling)
 **Meaning:** Detection and recompilation of guest code that rewrites itself at runtime. Techniques range from write-watching pages to verifiable checksums.
 **Usage:** "Self-modifying code handling invalidates the block before the guest jumps back into it."
 **Related:** cache invalidation, code cache, write-watch protection, dynamic binary translation
+**Plain:** Spotting when the original program rewrites its own code while running, and converting the new version. Methods range from watching memory for writes to checking fingerprints.
+**Simple:** The game edits one of its own instructions mid-level. The converter notices and re-converts that piece before it runs again.
 
 ### write-watch protection (page write watch)
 **Meaning:** Protecting translated code pages so guest writes fault and trigger invalidation. It is the reliable, if slow, way to catch self-modifying code.
 **Usage:** "Write-watch protection costs a fault per patched instruction but keeps semantics simple."
 **Related:** self-modifying code handling, cache invalidation, code cache
+**Plain:** Marking memory pages that hold converted code so any write by the original program raises an alert and throws away the stale code. Reliable but slow.
+**Simple:** Pages with converted code are made read-only. When the game writes there, an alarm goes off and the old conversion is discarded.
 
 ### trace-based translation (trace translation)
 **Meaning:** Translation of the actual dynamic path taken through several basic blocks as a single host block. Traces capture hot loops that block translation fragments.
 **Usage:** "Trace-based translation cut our block exits by half on the physics loop."
 **Related:** translation block, region-based translation, hot block promotion, block chaining
+**Plain:** Converting the actual path a program took through several short runs of code as one longer piece. This captures busy loops that piece-by-piece converting would chop up.
+**Simple:** Instead of converting each step of the jump-run-land loop separately, the converter records the path players take and converts it as one.
 
 ### region-based translation (region translation)
 **Meaning:** Translation of a whole region of guest code, such as a loop nest, as one optimisable unit. Larger regions optimise better but invalidate more coarsely.
 **Usage:** "Region-based translation spans the whole update loop, so the optimiser sees the full iteration."
 **Related:** trace-based translation, translation block, code cache
+**Plain:** Converting a whole area of the original code, such as a loop with its inner loops, as one unit that can be improved together. Bigger areas speed up better but must be thrown away in bigger chunks.
+**Simple:** The converter takes the whole game update loop at once, so it can tidy the entire round, not just bits.
 
 ### hot block promotion (hot path promotion)
 **Meaning:** Compiling frequently executed blocks at a higher optimisation tier after counting their executions. Promotion trades startup time for steady-state speed.
 **Usage:** "Hot block promotion kicks in after a block runs a thousand times in one frame."
 **Related:** tiered translation, profile-guided translation, just-in-time recompilation, code cache
+**Plain:** Counting how often each piece of code runs, then converting the busiest pieces again with more effort. Startup gets slower in exchange for faster steady running.
+**Simple:** A piece of code runs over and over. Once the count is high enough, the converter rebuilds it carefully to run faster.
 
 ### tiered translation (multi-tier recompilation)
 **Meaning:** A strategy that interprets first, translates cheaply next, and optimises hot code last. Tiers bound worst-case translation cost while keeping hot paths fast.
 **Usage:** "Tiered translation keeps menus instant and still gets the gameplay loop fully native."
 **Related:** hot block promotion, fallback interpreter, profile-guided translation
+**Plain:** A strategy that first runs code step by step, then converts it quickly, and finally converts busy code with full effort. This keeps conversion costs limited while busy parts run fast.
+**Simple:** Menus run right away step by step, while the main game loop, used constantly, gets fully tuned to run fast.
 
 ### profile-guided translation (profile-directed recompilation)
 **Meaning:** Translation guided by an execution profile collected from earlier runs, prioritising hot code for optimisation. Profiles make offline translation behave like a good JIT.
 **Usage:** "Profile-guided translation optimises the renderer loop we recorded during gameplay."
 **Related:** hot block promotion, tiered translation, ahead-of-time translation
+**Plain:** Conversion guided by a record of which code ran most in earlier runs, so that code gets the most improvement. This lets ahead-of-time conversion behave like a well-tuned live converter.
+**Simple:** The team plays the game once while recording which parts run most, then converts those parts with extra care.
 
 ### peephole translation (peephole optimisation in translation)
 **Meaning:** Local rewriting of short host-instruction windows emitted by the lifter, such as folding patterns the selector missed. It is cheap and safe because it stays local.
 **Usage:** "Peephole translation removes the redundant guest-flag reload after every compare."
 **Related:** instruction selection, dead instruction elimination, constant folding in translation
+**Plain:** Rewriting a few instructions at a time in the converter's output, such as merging steps that could be simpler. It is cheap and safe because it only looks at a tiny window.
+**Simple:** The converted code says "load score, load score again". A quick pass notices the repeat and removes the second load.
 
 ### dead instruction elimination in translation (dead code elimination guest side)
 **Meaning:** Removing translated instructions whose results are never observable in guest state. Care is needed with flags, which are often live across blocks.
 **Usage:** "Dead instruction elimination in translation must keep flag-setting ops until proved dead."
 **Related:** peephole translation, constant folding in translation, instruction selection
+**Plain:** Removing converted instructions whose results the original program can never see. Care is needed with result flags, which later code may still read.
+**Simple:** The game calculates a number nobody ever uses. The converter drops that step, but keeps any flag a later step still checks.
 
 ### constant folding in translation (constant propagation guest side)
 **Meaning:** Evaluating guest computations on known constants during translation instead of emitting host code for them. It also resolves many address computations at build time.
 **Usage:** "Constant folding in translation resolved the table base before the first block even ran."
 **Related:** dead instruction elimination in translation, peephole translation, instruction lifting
+**Plain:** Working out calculations on fixed, known values during conversion instead of writing code to do them while running. This also settles many address calculations ahead of time.
+**Simple:** The code says "start at 1000 plus 24". The converter writes 1024 directly, so the game never has to add it.
 
 ### vector instruction translation (SIMD translation)
 **Meaning:** Mapping guest vector and multimedia instructions onto host vector units, including lane width and saturation differences. Width mismatches need widening or widening-free fallbacks.
 **Usage:** "Vector instruction translation widens the 64-bit guest lanes to the host 128-bit registers."
 **Related:** instruction selection, superscalar translation, faithful emulation, register mapping
+**Plain:** Matching the original machine's instructions that work on several values at once to the new machine's equivalents, handling differences in size and how they cap results.
+**Simple:** The old chip updates four colours in one go. The new chip can do eight, so the converter widens the step to fit.
 
 ### superscalar translation (host issue translation)
 **Meaning:** Emitting host instructions organised for multiple-issue execution from guest code written for a narrower machine. The translator does the scheduling the guest compiler never needed.
 **Usage:** "Superscalar translation packs two guest operations per host bundle on this wide core."
 **Related:** vector instruction translation, instruction scheduling host side, VLIW translation
+**Plain:** Arranging converted instructions so a new processor that can run several at once gets steps it can do together, even though the original code was made for a simpler processor.
+**Simple:** The old chip did one chore at a time. The converter pairs chores that don't depend on each other so the new chip does two together.
 
 ### VLIW translation (very-long-instruction-word translation)
 **Meaning:** Translating guest code into explicit host instruction bundles for VLIW machines. Bundle formation must respect guest dependencies exactly.
 **Usage:** "VLIW translation stalls when a guest load's result feeds the next bundle slot."
 **Related:** superscalar translation, instruction scheduling host side, instruction selection
+**Plain:** Converting the original code into explicit bundles of instructions for processors that run a bundle's parts together. Each bundle must respect which steps depend on others.
+**Simple:** Steps are packed into trays that run together. A step needing another's answer must go in a later tray, or it gets the wrong value.
 
 ### cycle-approximate translation (timing translation)
 **Meaning:** Translated code annotated or padded so its timing roughly matches guest timing. It supports demos and timing-sensitive code that assumes a clock rate.
 **Usage:** "Cycle-approximate translation is why the raster effects still sync on the recompiled build."
 **Related:** deterministic translation, faithful emulation, timing model mapping
+**Plain:** Converted code adjusted or padded so its speed roughly matches the original machine's. This supports code that assumes the original machine's clock speed.
+**Simple:** An old effect changes screen colours at exact moments. The converted game waits just enough so the stripes still line up.
 
 ### deterministic translation (deterministic recompilation)
 **Meaning:** Translation whose host code and runtime behaviour are reproducible run to run, with no address or timing randomness. It is a prerequisite for replay-based testing.
 **Usage:** "Deterministic translation gives identical frame hashes across two runs of the same replay."
 **Related:** cycle-approximate translation, translation validation, golden-output tests
+**Plain:** Conversion whose output and running behaviour are the same every time, with no random addresses or timing. It is needed for testing by replaying recorded play.
+**Simple:** Replay the same recorded game twice, and every frame comes out exactly the same both times.
 
 ### translation validation (translated code verification)
 **Meaning:** Checking that translated host code preserves guest semantics, by proof, testing, or differential execution. Validation catches lifter bugs before they ship.
 **Usage:** "Translation validation runs the block against the interpreter on random inputs."
 **Related:** deterministic translation, behavioural equivalence testing, IR lifter
+**Plain:** Checking that converted code does exactly what the original did, by proof, tests, or running both and comparing. It catches converter mistakes before release.
+**Simple:** The same random numbers are fed to the converted piece and to the slow step-by-step runner. Their answers must match.
 
 ### fallback interpreter (interpretive fallback)
 **Meaning:** A plain guest interpreter kept alongside the translator for untranslatable or cold code. Fallback guarantees progress on odd instructions.
 **Usage:** "The fallback interpreter handles the one coprocessor instruction the translator refuses."
 **Related:** tiered translation, mixed-mode execution, exit trampoline, instruction interpreter
+**Plain:** A simple step-by-step runner kept next to the converter for code it cannot or need not convert. It ensures the program can always move forward on unusual instructions.
+**Simple:** The converter doesn't understand one rare instruction. The game hands that step to the slow runner, then continues normally.
 
 ### mixed-mode execution (hybrid execution)
 **Meaning:** Running some code translated, some interpreted, and some native, with smooth hand-offs between modes. Most practical translators are mixed-mode somewhere.
 **Usage:** "Mixed-mode execution interprets the boot code and translates the game loop once it is hot."
 **Related:** fallback interpreter, tiered translation, entry trampoline, exit trampoline
+**Plain:** Running some code converted, some step by step, and some made directly for the new machine, with smooth handovers between them. Most practical converters mix modes somewhere.
+**Simple:** Startup runs slowly step by step; once the main game loop gets busy, it switches to converted code without a hiccup.
 
 ### user-mode emulation (user-level translation)
 **Meaning:** Translation of application code only, with system calls handed to the host operating system. It is faster and simpler than emulating a whole machine.
 **Usage:** "User-mode emulation stops at the system call boundary and lets the host kernel do the rest."
 **Related:** full-system emulation, syscall emulation mode, system call trapping
+**Plain:** Converting only the application's own code and handing its requests to the operating system to the new machine's operating system. It is faster and simpler than imitating a whole machine.
+**Simple:** The converted game asks to open a file, and the laptop's own system does it, instead of a pretend console doing it.
 
 ### full-system emulation (whole-system translation)
 **Meaning:** Translation or emulation of the entire guest machine including devices and kernel. It is required to run bare-metal code with no guest OS calls to reuse.
 **Usage:** "Full-system emulation must model the guest interrupt controller, not just the CPU."
 **Related:** user-mode emulation, device emulation, faithful emulation, instruction interpreter
+**Plain:** Imitating the entire original machine, including its devices and operating system core. Needed to run programs that talk straight to the hardware with no operating system to borrow.
+**Simple:** To run an old cartridge, the emulator pretends to be the whole console: the controller ports, the screen chip and the timers.
 
 ### instruction interpreter (interpreter core)
 **Meaning:** A decoder-executor that runs guest instructions one by one without translating them into host code. It is slow but simple and maximally faithful.
 **Usage:** "The instruction interpreter is our oracle: translators must match it instruction for instruction."
 **Related:** fallback interpreter, full-system emulation, translation validation
+**Plain:** A reader-and-doer that runs the original machine's instructions one at a time without converting them. It is slow but simple and as faithful as possible.
+**Simple:** Like reading a recipe aloud and doing each step yourself as you go, rather than rewriting the recipe first.
 
 ### emulation versus recompilation tradeoff (accuracy versus speed tradeoff)
 **Meaning:** The standing choice between interpreting guest code faithfully and slowly, or translating it for speed with more risk. Ports pick a point on this spectrum per subsystem.
 **Usage:** "The emulation versus recompilation tradeoff lands differently for audio than for the CPU core."
 **Related:** faithful emulation, static binary translation, dynamic binary translation, accuracy budget
+**Plain:** The ongoing choice between imitating the original code slowly but faithfully, or converting it for speed with more risk. A port can choose differently for each part.
+**Simple:** A team imitates the sound chip exactly, so music sounds right, but converts the main game code so it runs fast.
 
 ### faithful emulation (cycle-faithful emulation)
 **Meaning:** Execution that reproduces guest behaviour, including quirks and timing, as closely as possible. Faithfulness is bought with speed and complexity.
 **Usage:** "Faithful emulation of the sound hardware matters more than raw CPU speed for this port."
 **Related:** emulation versus recompilation tradeoff, cycle-approximate translation, crash parity
+**Plain:** Running the original program so its behaviour, including odd quirks and timing, matches the original machine as closely as possible. This costs speed and effort.
+**Simple:** The old console's music has a slight crackle players love. Faithful imitation keeps the crackle, even though it runs slower.

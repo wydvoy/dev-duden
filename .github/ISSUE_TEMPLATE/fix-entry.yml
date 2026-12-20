@@ -1,5 +1,5 @@
 name: Report a wrong entry
-description: Point out an entry that is wrong, outdated, unclear or duplicated.
+description: Point out an entry or explanation that is wrong, outdated, unclear or duplicated.
 title: "Fix: "
 labels: ["entry fix"]
 body:
@@ -11,6 +11,18 @@ body:
       placeholder: "CAP theorem (global/architecture-design.md)"
     validations:
       required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      multiple: true
+      options:
+        - Meaning
+        - Usage
+        - Related
+        - Plain explanation
+        - Simple example
+        - Whole entry (duplicate or wrong category)
   - type: textarea
     id: problem
     attributes:

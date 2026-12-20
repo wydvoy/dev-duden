@@ -4,298 +4,418 @@
 **Meaning:** The team and facility responsible for continuously monitoring, triaging, and responding to security alerts across an organisation.
 **Usage:** "The SOC picked up the beaconing alert at 03:14 and escalated it within ten minutes."
 **Related:** SIEM, alert triage, escalation
+**Plain:** A team, and often its workplace, that watches an organisation's security warnings around the clock, sorts them, and responds to real problems.
+**Simple:** Guards at a security desk watch camera screens all night and send someone when a back door opens unexpectedly.
 
 ### Security Information and Event Management (SIEM)
 **Meaning:** A platform that collects, normalises, stores, and searches security logs and events, and generates alerts from correlation rules.
 **Usage:** "We search three days of logs in the SIEM before we call it a false positive."
 **Related:** log source, correlation, ingestion
+**Plain:** A platform that gathers security records from many systems, puts them in one format, stores them and lets people search them. It raises warnings when its rules spot matching patterns.
+**Simple:** A school office collects every classroom's sign-in sheet into one binder and flags any student marked present in two rooms at once.
 
 ### Security event
 **Meaning:** A single recorded occurrence in a system or log, such as a logon, a process start, or a firewall deny.
 **Usage:** "One failed logon is just an event; fifty in a minute is a pattern."
 **Related:** security incident, alert, log source
+**Plain:** One recorded thing that happened on a system, such as someone signing in, a program starting, or the firewall blocking a connection.
+**Simple:** The door log shows one line: 'Card 42 opened the side door at 9:02.'
 
 ### Security incident
 **Meaning:** A confirmed or suspected breach or disruption of policy that requires investigation and response, beyond a single alert.
 **Usage:** "It stopped being an alert and became an incident once the host showed credential dumping."
 **Related:** alert, escalation, incident response
+**Plain:** A confirmed or suspected break-in or rule violation that needs investigating and a response. It is bigger than a single warning.
+**Simple:** One beep from the car alarm is a warning; finding the window smashed and the radio gone is an incident.
 
 ### Alert
 **Meaning:** A notification generated when telemetry matches a detection rule, threshold, or analytic condition.
 **Usage:** "That alert fired on three hosts at once, so nobody treated it as noise."
 **Related:** correlation rule, severity, false positive
+**Plain:** A notice created when recorded activity matches a detection rule, crosses a set limit, or meets some other watch condition.
+**Simple:** Your bank app pings you because a card purchase in another country matched one of its rules.
 
 ### Alert triage
 **Meaning:** The first-pass review of an alert to decide whether it is real, benign, or needs deeper investigation.
 **Usage:** "Triage took four minutes: the process was the approved patch agent, so we closed it."
 **Related:** Tier 1 analyst, false positive, enrichment
+**Plain:** A quick first look at a warning to decide whether it is a real threat, harmless, or needs a deeper investigation.
+**Simple:** A school nurse quickly checks each student who walks in: back to class, rest and watch, or call a doctor.
 
 ### Tier 1 analyst
 **Meaning:** The entry-level SOC role that performs initial alert triage, gathers context, and escalates genuine findings.
 **Usage:** "Tier 1 confirmed the user was travelling, so the impossible-travel alert was expected."
 **Related:** alert triage, Tier 2 analyst, escalation
+**Plain:** The entry-level analyst in a security team who first reviews warnings, gathers background facts, and passes real problems up to more experienced colleagues.
+**Simple:** A help-desk worker answers your call, checks your account, then hands the tricky problem to a senior colleague.
 
 ### Tier 2 analyst
 **Meaning:** An experienced analyst who investigates escalated alerts, pivots across data sources, and determines scope.
 **Usage:** "Tier 2 found the same hash on two more hosts and opened an incident."
 **Related:** Tier 1 analyst, Tier 3 analyst, threat hunting
+**Plain:** An experienced analyst who digs into warnings passed up from the first level, follows leads across different records, and works out how far a problem has spread.
+**Simple:** A detective takes a case from the front desk, checks footage from three shops, and finds two more break-ins.
 
 ### Tier 3 analyst
 **Meaning:** A senior specialist brought in for complex incidents, deep forensic analysis, and detection improvement.
 **Usage:** "Tier 3 took over because the malware was fileless and lived only in memory."
 **Related:** Tier 2 analyst, forensics, detection engineering
+**Plain:** A senior specialist called in for the hardest incidents, deep evidence analysis of affected computers, and improving how attacks get detected.
+**Simple:** When regular mechanics are stumped by a strange engine noise, the garage calls its top expert, who then teaches everyone to spot it.
 
 ### SOC manager
 **Meaning:** The person accountable for staffing, metrics, tooling, and service levels of the operations center.
 **Usage:** "The SOC manager paused new rule deployments until the backlog was under an hour."
 **Related:** SLA, MTTD, shift handover
+**Plain:** The person responsible for a security team's staffing, performance numbers, tools and promised response times.
+**Simple:** The head chef schedules the cooks, buys the knives, and tracks how fast each dish leaves the kitchen.
 
 ### Escalation
 **Meaning:** Raising an alert or incident to a higher tier, team, or authority for deeper handling.
 **Usage:** "Escalation happened when triage found password-family actions on a domain controller."
 **Related:** escalation path, Tier 2 analyst, incident commander
+**Plain:** Passing a warning or incident up to a more experienced level, another team, or someone with more authority so it gets deeper handling.
+**Simple:** A shop clerk can't approve your refund, so they call the store manager over.
 
 ### Escalation path
 **Meaning:** The predefined chain of roles and teams an alert moves through as severity or complexity grows.
 **Usage:** "The escalation path for ransomware skips Tier 2 and pages the incident commander directly."
 **Related:** escalation, severity, on-call
+**Plain:** A planned chain of roles and teams that a warning moves through as it grows more serious or complicated.
+**Simple:** The school rule: tell your teacher first, then the principal; if it's serious, your parents get a call.
 
 ### On-call rotation
 **Meaning:** A scheduled roster of analysts who handle alerts and incidents outside normal hours.
 **Usage:** "I am on call this weekend, so severity-one alerts come straight to my phone."
 **Related:** shift work, escalation, SLA
+**Plain:** A schedule where analysts take turns handling warnings and incidents outside normal working hours.
+**Simple:** Roommates take turns, week by week, being the one who gets up when the dog barks at night.
 
 ### Follow-the-sun coverage
 **Meaning:** A staffing model handing monitoring between regional SOC teams around the clock.
 **Usage:** "With follow-the-sun coverage, the night shift in one region hands untriaged alerts to the next."
 **Related:** shift handover, on-call rotation, SOC
+**Plain:** Security teams in different parts of the world hand the monitoring work to each other in turn, so someone is always awake and watching.
+**Simple:** As Sydney's team heads home, they pass their open cases to London's team, who later pass them to New York.
 
 ### Shift handover
 **Meaning:** The transfer of open alerts, incidents, and watch items from one shift to the next, usually with notes.
 **Usage:** "The handover flagged a slow brute force we are watching but not yet escalating."
 **Related:** follow-the-sun coverage, case management, on-call rotation
+**Plain:** One shift passes its open warnings, incidents and things to keep watching to the next shift, usually with written notes.
+**Simple:** A night nurse tells the morning nurse: 'Room 4 needs medicine at eight, and keep an eye on Room 7's fever.'
 
 ### Log source
 **Meaning:** Any system or application that produces logs or telemetry for collection, such as a firewall, server, or cloud service.
 **Usage:** "The domain controllers are our highest-value log source for authentication events."
 **Related:** log forwarder, ingestion, parsing
+**Plain:** Any system or app that produces records of activity to be collected, such as a firewall, a server, or a cloud service.
+**Simple:** The front door camera, the alarm panel and the garage sensor each keep their own diary of what happened.
 
 ### Log forwarder (agent, shipper)
 **Meaning:** Software installed on a host or network device that collects logs and forwards them to a collector or SIEM.
 **Usage:** "The forwarder stopped after the reboot, which is why we have a gap."
 **Related:** log source, ingestion, syslog
+**Plain:** A small program on a computer or network device that gathers its activity records and sends them on to a collector or the central log system.
+**Simple:** A mail carrier picks up letters from every house and drops them all at the central post office.
 
 ### Syslog
 **Meaning:** A standard protocol and format for sending log messages from devices to a collector, commonly over UDP or TCP port 514.
 **Usage:** "The firewall sends denies via syslog, but timestamps arrive in UTC without a zone."
 **Related:** log forwarder, parsing, ingestion
+**Plain:** A standard way for devices to send log messages to a collector in a shared format, commonly through network port 514 (a numbered entry point on a machine).
+**Simple:** Every device writes its notes on the same style of postcard and mails them all to one shared mailbox.
 
 ### Ingestion
 **Meaning:** The process of receiving, transporting, and storing log data into the SIEM pipeline.
 **Usage:** "Ingestion lag spiked to twenty minutes, so fresh alerts were delayed."
 **Related:** log forwarder, parsing, retention
+**Plain:** Receiving activity records, moving them through the pipeline, and storing them in the central log system so they can be used.
+**Simple:** Delivery trucks unload boxes at the warehouse dock, and workers shelve them so anyone can find them.
 
 ### Parsing
 **Meaning:** Converting raw log text into structured fields according to a known format or pattern.
 **Usage:** "Parsing broke after the vendor changed the log format in the last upgrade."
 **Related:** normalization, field extraction, log source
+**Plain:** Turning raw log text into labeled pieces (fields) by following a known format or pattern.
+**Simple:** A receipt line 'MILK 2.49 10:05' gets split into item: milk, price: 2.49, time: 10:05.
 
 ### Normalization
 **Meaning:** Mapping differently named fields from many sources into a common schema so one query works everywhere.
 **Usage:** "Normalization maps source_ip, src_ip, and client_ip to the same field."
 **Related:** parsing, Common Information Model, field extraction
+**Plain:** Different sources name the same information differently. Normalization renames those fields to one shared set, so a single search works across every source.
+**Simple:** One form says 'Surname', another 'Family name'; both get filed under 'Last name' so one search finds everyone.
 
 ### Common Information Model (CIM)
 **Meaning:** A shared field and naming standard mandated by a SIEM vendor so normalised data behaves consistently.
 **Usage:** "We built the search to the CIM web schema, so it works across every normalised source."
 **Related:** normalization, field extraction, search
+**Plain:** A shared standard for field names, set by a log-system vendor, so cleaned-up data from different sources behaves the same way in searches.
+**Simple:** Every recipe in the cookbook lists 'Prep time' and 'Serves' in the same spot, so readers find them instantly.
 
 ### Field extraction
 **Meaning:** Pulling named values out of raw log text with patterns, so they become searchable fields.
 **Usage:** "Field extraction finally gave us a clean process name instead of a full command line blob."
 **Related:** parsing, normalization, indexed fields
+**Plain:** Using patterns to pull named values out of raw log text, so each one becomes something you can search on its own.
+**Simple:** From a long delivery text, your phone picks out the date and turns it into a tappable calendar entry.
 
 ### Correlation
 **Meaning:** Combining events from multiple sources over time or sequence to detect behaviour no single event reveals.
 **Usage:** "Correlation linked the password spray, the logon success, and the new mailbox rule."
 **Related:** correlation rule, aggregation, alert
+**Plain:** Combining events from several sources by timing or order to spot behaviour that no single event would reveal.
+**Simple:** A shop's back door opens, then the alarm goes quiet, then the safe opens: each normal alone, together a break-in.
 
 ### Correlation rule
 **Meaning:** A detection defined in the SIEM that fires when a sequence, threshold, or join of events matches.
 **Usage:** "The correlation rule needs five failed logons then a success from the same source."
 **Related:** correlation, threshold, alert
+**Plain:** A detection set up in the central log system that fires when events happen in a certain order, reach a count, or link up in a defined way.
+**Simple:** A bank flags your card when three failed payments are followed by one success at the same shop.
 
 ### Correlation search
 **Meaning:** A scheduled or real-time query that evaluates events against correlation logic and produces alerts or notable events.
 **Usage:** "The correlation search runs every five minutes and only pages on high severity."
 **Related:** correlation rule, saved search, threshold
+**Plain:** A query that runs on a schedule or continuously, checks events against correlation logic (rules linking events), and raises warnings when they match.
+**Simple:** Every few minutes, a store's camera system scans recent clips for anyone who entered but never left, and pings security if it finds one.
 
 ### Event enrichment
 **Meaning:** Adding context to an event (user, asset, reputation, or geography) at ingestion or triage time.
 **Usage:** "Enrichment told us the host was a test server, so we lowered the priority."
 **Related:** lookup table, asset inventory, triage
+**Plain:** Adding background details to an event, such as who the user is, what the computer is, an address's reputation, or the location, either when it arrives or during review.
+**Simple:** A missed call shows not just a number but 'Mom, Home, Chicago', so you instantly know who called.
 
 ### Lookup table (watchlist)
 **Meaning:** A curated reference list in the SIEM, such as known bad hashes or approved admin hosts, joined against events.
 **Usage:** "The hash landed on the watchlist yesterday, so this morning it fired immediately."
 **Related:** enrichment, IOC, suppression
+**Plain:** A maintained list stored in the log system, such as fingerprints of known bad files or approved admin computers, that incoming events are checked against.
+**Simple:** A bouncer checks each name at the door against the printed list of banned guests.
 
 ### Alert severity (priority)
 **Meaning:** A rating of urgency and impact assigned to an alert, controlling response time and escalation.
 **Usage:** "We raised severity because the account was a domain admin, not a normal user."
 **Related:** SLA, escalation, MTTD
+**Plain:** A rating of how urgent and damaging a warning might be. That rating decides how fast it must be handled and who gets involved.
+**Simple:** In the emergency room, a sprained ankle waits, but a stopped heart goes straight to the doctor.
 
 ### False positive (FP)
 **Meaning:** An alert that correctly matched a rule but reflects benign activity rather than an attack.
 **Usage:** "The vulnerability scanner caused the false positive; we suppressed its service account."
 **Related:** true positive, tuning, suppression
+**Plain:** A warning where the rule matched correctly, but the activity behind it turned out harmless rather than an attack.
+**Simple:** The smoke alarm goes off because of burnt toast. It sensed smoke correctly, but there's no fire.
 
 ### True positive (TP)
 **Meaning:** An alert that correctly identifies genuinely malicious or policy-violating activity.
 **Usage:** "That was a true positive: the callback domain was confirmed malicious."
 **Related:** false positive, fidelity, detection coverage
+**Plain:** A warning that correctly points to activity that really is harmful or breaks the rules.
+**Simple:** The smoke alarm beeps, you rush to the kitchen, and the pan really is on fire.
 
 ### False negative (FN)
 **Meaning:** Malicious activity that produced no alert because no rule matched or telemetry was missing.
 **Usage:** "The postmortem found a false negative: the attack used a tool we never log."
 **Related:** detection coverage, sensor gap, recall
+**Plain:** Harmful activity that produced no warning, because no rule matched it or the needed records were never collected.
+**Simple:** A burglar climbs in through the one window with no sensor, and the alarm stays silent.
 
 ### False positive rate (FPR)
 **Meaning:** The share of alerts that turn out benign, used to judge rule quality and analyst load.
 **Usage:** "At a 90 percent false positive rate, nobody trusts that rule any more."
 **Related:** precision, alert fidelity, tuning
+**Plain:** The share of warnings that turn out harmless. Teams use it to judge how good a rule is and how much needless work it creates.
+**Simple:** The smoke alarm beeped ten times this month, and nine of those were burnt toast.
 
 ### Precision
 **Meaning:** Of all alerts fired, the fraction that were true positives; high precision means little wasted triage.
 **Usage:** "Precision improved once we required two independent signals before firing."
 **Related:** false positive rate, recall, fidelity
+**Plain:** Of all the warnings that fired, the share that were real threats. High precision means little time wasted checking harmless ones.
+**Simple:** A metal detector beeps ten times at the beach: eight finds are real coins, two are bottle caps.
 
 ### Recall (sensitivity)
 **Meaning:** Of all real attacks present, the fraction the detection actually caught.
 **Usage:** "Recall matters more than precision for ransomware, even if it costs some noise."
 **Related:** false negative, precision, coverage
+**Plain:** Of all the real attacks that happened, the share the detection actually caught.
+**Simple:** Five foxes visited the garden overnight, and the night camera filmed four of them.
 
 ### Alert fidelity
 **Meaning:** How reliably an alert represents real risk, combining precision and context quality.
 **Usage:** "Low-fidelity alerts get auto-closed; high-fidelity ones page a human."
 **Related:** precision, enrichment, threshold
+**Plain:** How reliably a warning reflects real risk, combining how often it is right with how useful its background details are.
+**Simple:** A friend who calls only when something's truly wrong, and always says what happened, gets answered right away.
 
 ### Alert fatigue
 **Meaning:** Analyst desensitisation caused by handling excessive low-value alerts, leading to missed real attacks.
 **Usage:** "Alert fatigue is why we deleted forty noisy rules last quarter."
 **Related:** false positive rate, tuning, queue backlog
+**Plain:** Analysts grow numb after handling too many low-value warnings, which leads them to miss real attacks.
+**Simple:** A car alarm on your street wails every night for nothing, so when a thief really breaks in, nobody looks.
 
 ### Noisy alert
 **Meaning:** An alert that fires frequently on benign activity and dominates triage effort.
 **Usage:** "That port-scan rule is so noisy Tier 1 asked for it to be tuned or retired."
 **Related:** false positive, tuning, suppression
+**Plain:** A warning that fires often on harmless activity and eats up most of the team's review time.
+**Simple:** A doorbell camera pings every time a branch sways, burying the one ping for the actual delivery.
 
 ### Alert tuning
 **Meaning:** Adjusting a rule's logic, thresholds, or exceptions to cut false positives without losing true detection.
 **Usage:** "Tuning added a known-scanner exception and the alert volume dropped by half."
 **Related:** suppression, false positive, detection engineering
+**Plain:** Adjusting a rule's logic, limits or exceptions so it raises fewer false alarms while still catching real threats.
+**Simple:** You move the motion sensor away from the swaying curtain, so it still catches people but ignores the breeze.
 
 ### Suppression (exclusion)
 **Meaning:** A deliberate exception preventing a rule from firing for known benign activity in a defined scope.
 **Usage:** "We added a suppression for the backup window, scoped to that service account only."
 **Related:** tuning, allowlist, false positive
+**Plain:** A deliberate exception that stops a rule firing for known harmless activity, limited to a clearly defined situation.
+**Simple:** The office alarm ignores the cleaner's keycard, but only between ten and eleven at night.
 
 ### Deduplication (grouping)
 **Meaning:** Collapsing repeated alerts for the same host, user, or behaviour into one case.
 **Usage:** "Deduplication grouped 300 scan alerts into a single incident ticket."
 **Related:** aggregation, case management, alert
+**Plain:** Repeated warnings about the same computer, user or behaviour are merged into one case instead of many.
+**Simple:** Twenty texts saying 'Package delayed' collapse into one notification: '20 updates'.
 
 ### Aggregation
 **Meaning:** Summarising many events into counts or rates over a window before deciding to alert.
 **Usage:** "Aggregation turned ten thousand denies into one threshold breach."
 **Related:** aggregation window, threshold, correlation
+**Plain:** Many events are summed into counts or rates over a stretch of time, and the decision to warn is based on that summary.
+**Simple:** Instead of buzzing at every step, a fitness watch counts the whole day and celebrates once you pass ten thousand.
 
 ### Aggregation window
 **Meaning:** The time slice (such as five minutes) over which events are counted before a rule evaluates.
 **Usage:** "The window is five minutes; stretching it to an hour would dilute a fast spray."
 **Related:** aggregation, threshold, correlation
+**Plain:** The stretch of time, such as five minutes, over which events are counted before a rule checks whether to fire.
+**Simple:** A coach counts how many laps you run in each ten-minute block, then starts a fresh count.
 
 ### Threshold
 **Meaning:** The count or value an aggregated metric must reach before an alert fires.
 **Usage:** "The threshold is twenty failures in five minutes from one source address."
 **Related:** aggregation window, correlation rule, tuning
+**Plain:** The count or value that a summed-up measure must reach before a warning fires.
+**Simple:** The kettle clicks off only once the water reaches boiling, not a moment before.
 
 ### Retention policy
 **Meaning:** How long raw and normalised logs are kept, and in which storage tier, before deletion.
 **Usage:** "Retention is ninety days hot, then cold archive, to meet audit requirements."
 **Related:** hot storage, cold storage, ingestion
+**Plain:** Rules for how long raw and processed logs are kept, and on which kind of storage, before they are deleted.
+**Simple:** Receipts stay in the kitchen drawer for three months, then go to a box in the attic, then get shredded.
 
 ### Hot storage
 **Meaning:** Fast, expensive SIEM storage for recent logs that supports interactive search and live alerting.
 **Usage:** "Hot storage holds the last thirty days; older data moves to warm indexes."
 **Related:** warm storage, cold storage, retention policy
+**Plain:** Fast, costly storage that holds recent logs, so people can search them instantly and warnings can fire as things happen.
+**Simple:** This week's mail sits on the kitchen counter, where you can grab any letter instantly.
 
 ### Cold storage (archive)
 **Meaning:** Cheap, slow storage for aged logs kept for compliance and later forensic retrieval.
 **Usage:** "We restored the logs from cold storage for the audit, which took a day."
 **Related:** hot storage, retention policy, search
+**Plain:** Cheap, slow storage for older logs, kept to meet legal rules and for digging up later during investigations.
+**Simple:** Old tax papers sit in boxes at a storage unit; getting one back takes a drive and an afternoon.
 
 ### Indexing
 **Meaning:** Building searchable structures over ingested events so queries return quickly.
 **Usage:** "Indexing lagged after the burst, so searches missed the newest minutes."
 **Related:** ingestion, search, field extraction
+**Plain:** Building lookup structures over stored events so searches find matches quickly instead of reading through everything.
+**Simple:** A cookbook's index sends you straight to page 112 for pancakes instead of flipping through every page.
 
 ### Saved search
 **Meaning:** A named, reusable query stored in the SIEM, often on a schedule or dashboard.
 **Usage:** "Run the saved search for token replay before you open a new ticket."
 **Related:** correlation search, dashboard, query language
+**Plain:** A named, reusable query stored in the log system, often run on a schedule or shown on a dashboard.
+**Simple:** Your shopping app keeps 'red sneakers, size 9' saved and reruns it every morning.
 
 ### SIEM query language (SPL, KQL)
 **Meaning:** The platform-specific language used to search and correlate events, such as Splunk SPL or Microsoft KQL.
 **Usage:** "I will write the KQL first, then port it to the other SIEM."
 **Related:** saved search, correlation, parsing
+**Plain:** The search language a particular log platform uses to find and link events, such as Splunk's SPL or Microsoft's KQL.
+**Simple:** Each library's catalog computer expects searches typed its own way, so you relearn the style at every library.
 
 ### SOC dashboard
 **Meaning:** A live view of alert volumes, severity queues, service levels, and data-source health for operators.
 **Usage:** "The dashboard shows one source silent and the high-severity queue empty."
 **Related:** SLA, ingestion health, case management
+**Plain:** A live screen showing the team how many warnings are coming in, how serious they are, response-time targets, and whether each data source is working.
+**Simple:** An airport board shows every flight, which ones are delayed, and which gate's screen has gone blank.
 
 ### Case management
 **Meaning:** Tracking alerts and incidents as cases with owner, status, notes, and evidence through to closure.
 **Usage:** "Keep every pivot in the case notes, not in chat, so the next shift can follow."
 **Related:** ticketing, shift handover, incident
+**Plain:** Tracking each warning or incident as a case with an owner, status, notes and evidence, from opening until it is closed.
+**Simple:** A repair shop tags each broken phone with a card: who's fixing it, what's done, photos, and 'Ready for pickup'.
 
 ### Ticket (incident ticket)
 **Meaning:** The tracked work item created for an alert or incident, holding assignment and lifecycle state.
 **Usage:** "Open a ticket before you contain anything, so actions are auditable."
 **Related:** case management, SLA, escalation
+**Plain:** When something unexpected happens, a record is made. This record, called a ticket, shows who is working on it and what stage it's in.
+**Simple:** A phone freezes. Someone creates a note saying 'Phone frozen' and who is fixing it.
 
 ### Runbook
 **Meaning:** A step-by-step procedure an analyst follows for a named alert type or scenario.
 **Usage:** "The runbook says isolate only after confirming the process tree is malicious."
 **Related:** playbook, triage, containment
+**Plain:** A step-by-step procedure an analyst follows for a named type of warning or situation.
+**Simple:** The fire drill sheet by the door: stop work, take the stairs, gather at the flagpole, count heads.
 
 ### MTTD (mean time to detect)
 **Meaning:** Average elapsed time from an attack beginning to an alert or detection firing.
 **Usage:** "MTTD fell from two hours to six minutes after we onboarded DNS logs."
 **Related:** MTTR, SLA, detection coverage
+**Plain:** The average time that passes between an attack starting and a warning or detection going off.
+**Simple:** A pipe starts leaking Monday, and you notice the wet ceiling Thursday. Averaging that wait over many leaks gives the typical time to notice.
 
 ### MTTR (mean time to respond / resolve)
 **Meaning:** Average time from detection to containment or resolution, depending on the team's definition.
 **Usage:** "MTTR improved because containment is now one click from the case."
 **Related:** MTTD, SLA, containment
+**Plain:** The average time from detecting a problem to containing or fully fixing it. Each team decides which of those end points it measures.
+**Simple:** Each time the smoke alarm sounds, a stopwatch runs until the fire is out. The average of those times is the typical response time.
 
 ### Triage SLA
 **Meaning:** The target time within which an alert of a given severity must receive first review.
 **Usage:** "We breached the triage SLA on scans because three rules fired during the outage."
 **Related:** severity, MTTD, dashboard
+**Plain:** A promised maximum time within which a warning of a given seriousness must get its first review.
+**Simple:** A clinic promises every urgent patient a first look from a nurse within a set time, while minor coughs are allowed a longer wait.
 
 ### Log onboarding
 **Meaning:** The project of connecting a new log source to the SIEM: transport, parsing, normalisation, testing, and alerting.
 **Usage:** "Log onboarding for the cloud audit trail took a week, mostly on field mapping."
 **Related:** log source, parsing, normalization
+**Plain:** The project of connecting a new log source to the central log system: getting data there, reading and standardising it, testing it, and setting up warnings.
+**Simple:** A new store joins a delivery chain: plan truck routes, label boxes the standard way, test one shipment, then go live.
 
 ### Source health (ingestion health)
 **Meaning:** Checks that each log source is sending complete, timely, parseable data, with gap alerting.
 **Usage:** "Source health flagged the collector as silent before anyone noticed missing alerts."
 **Related:** ingestion, dashboard, sensor gap
+**Plain:** Checks that every log source keeps sending complete, on-time, readable data, with a warning raised when data stops or goes missing.
+**Simple:** The baby monitor beeps when its camera stops sending video, so you know the quiet screen isn't real calm.
 
 ### Null queue (unparsed events)
 **Meaning:** Events that arrived but failed parsing, landing in a holding area with reduced searchability.
 **Usage:** "Half the firewall logs sat in the null queue until we fixed the timestamp field."
 **Related:** parsing, field extraction, source health
+**Plain:** Events that arrived but couldn't be split into fields land in a holding area, where they are harder to search.
+**Simple:** Letters with smudged addresses pile up in a back bin at the post office, where nobody easily finds them.

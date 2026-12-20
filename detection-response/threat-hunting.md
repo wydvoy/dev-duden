@@ -4,258 +4,362 @@
 **Meaning:** Proactive, hypothesis-driven searching through telemetry for threats that automated alerts have not surfaced.
 **Usage:** "Threat hunting this week looked for token theft the alert rules never covered."
 **Related:** hypothesis, baselining, detection engineering
+**Plain:** People actively search activity records, guided by a guess they want to test, for threats that automatic warnings haven't caught.
+**Simple:** Instead of waiting for the smoke alarm, you check the attic for a hidden, smoldering wire.
 
 ### Threat hunter
 **Meaning:** An analyst who designs and runs hunts, combining data analysis, adversary knowledge, and creative pivoting.
 **Usage:** "The hunter found nothing malicious, but proved the dataset could answer the question."
 **Related:** Tier 3 analyst, hypothesis, hunt report
+**Plain:** An analyst who plans and runs hunts, mixing data analysis, knowledge of how attackers work, and creative leaps from one clue to the next.
+**Simple:** A park ranger reads the tracks, knows how poachers behave, and follows a broken twig to a hidden camp.
 
 ### Hypothesis (hunt hypothesis)
 **Meaning:** A testable statement (an actor is using technique X in our environment) that a hunt tries to prove or refute.
 **Usage:** "Our hypothesis: stolen tokens are replayed from unusual networks within an hour."
 **Related:** threat hunting, MITRE ATT&CK, validation
+**Plain:** A testable statement, such as 'an attacker is using this method on our network', that a hunt tries to prove or disprove.
+**Simple:** 'I think the cat eats the plant at night.' You set up a camera to find out.
 
 ### Hypothesis-driven hunting
 **Meaning:** Hunts structured around explicit hypotheses derived from intelligence, incidents, or observed anomalies.
 **Usage:** "Hypothesis-driven hunting beat random dashboard browsing by finding the dormant account."
 **Related:** hypothesis, intelligence-led hunting, ATT&CK
+**Plain:** Hunts built around a clear, stated guess that comes from threat reports, past incidents or strange activity someone noticed.
+**Simple:** Instead of searching the whole house for lost keys, you think 'I had them in the car' and check there.
 
 ### Intelligence-led hunt
 **Meaning:** A hunt triggered by threat intelligence about an actor, campaign, or technique relevant to the environment.
 **Usage:** "This intelligence-led hunt started from the new advisory on that ransomware group."
 **Related:** threat intelligence, retroactive search, hypothesis
+**Plain:** A hunt started because of news about an attacker group, campaign or method that matters to your own systems.
+**Simple:** After neighbors report a thief trying car doors, you check your own car camera's footage from last week.
 
 ### Incident-led hunt
 **Meaning:** A hunt spun off an incident to find related compromise beyond the confirmed hosts.
 **Usage:** "The incident-led hunt found a second foothold the first containment missed."
 **Related:** incident response, scoping, pivoting
+**Plain:** A hunt that grows out of an incident, looking for related break-ins beyond the computers already known to be affected.
+**Simple:** After finding one mouse in the kitchen, you check the garage and the attic for more.
 
 ### Baselining
 **Meaning:** Establishing normal patterns of behaviour per user, host, or application so deviations can be judged.
 **Usage:** "Baselining showed that server normally uploads two gigabytes on Sundays."
 **Related:** baseline, anomaly detection, outlier analysis
+**Plain:** Measuring what normal activity looks like for each user, computer or app, so unusual changes can be judged against it.
+**Simple:** You note how far your dog walks each day for a month, so a lazy day later stands out.
 
 ### Baseline
 **Meaning:** The measured normal range (counts, timing, destinations) against which current activity is compared.
 **Usage:** "Set the baseline per department; one global number flags back-office staff as anomalies."
 **Related:** baselining, peer group, statistical detection
+**Plain:** The measured normal range, such as counts, timing and destinations, that current activity is compared against.
+**Simple:** Your resting heart rate is usually around sixty, so ninety while lying on the couch catches your attention.
 
 ### Outlier analysis
 **Meaning:** Searching for entities or events lying far outside their baseline or peer group.
 **Usage:** "Outlier analysis surfaced the one laptop resolving the rare domain a thousand times."
 **Related:** baselining, peer-group analysis, anomaly
+**Plain:** Searching for users, computers or events that sit far outside their own normal pattern or that of similar ones.
+**Simple:** In a class photo, everyone wears uniform except one kid in a dinosaur costume, and your eye finds them instantly.
 
 ### Outlier
 **Meaning:** A data point unusually distant from the norm that may, after review, indicate compromise or a new business process.
 **Usage:** "Most outliers were the new backup agent; one was the real intrusion."
 **Related:** outlier analysis, triage, benign anomaly
+**Plain:** A data point unusually far from normal. After review, it might signal a break-in, or just a new, legitimate way of working.
+**Simple:** One water bill is triple the usual: maybe a leak, maybe the new pool.
 
 ### Benign anomaly
 **Meaning:** Statistically unusual but legitimate behaviour, such as a migration project moving unusual volumes.
 **Usage:** "Document the benign anomaly so the next hunter does not re-investigate it."
 **Related:** outlier, false positive, baselining
+**Plain:** Activity that looks statistically unusual but is legitimate, such as a planned project moving far more data than usual.
+**Simple:** Your card shows a huge furniture-store charge, which looks odd, but you really did just buy a sofa.
 
 ### Pivoting (pivot)
 **Meaning:** Following an indicator across datasets (hash to hosts, IP to DNS queries, user to logons) to expand scope.
 **Usage:** "Pivot from the hash to every host that touched it in ninety days."
 **Related:** indicator, scoping, entity
+**Plain:** Following one clue across different records, such as from a file's fingerprint to the computers that had it, to widen what you know.
+**Simple:** A lost dog's tag gives a phone number, the number gives an address, and the address leads to its owner.
 
 ### Pivot chain
 **Meaning:** A sequence of linked pivots expanding from an initial seed to the full set of related activity.
 **Usage:** "The pivot chain ended at the mailbox rule, which was the actual persistence."
 **Related:** pivoting, timeline, scoping
+**Plain:** A string of linked pivots that starts from one first clue and expands until all the related activity is found.
+**Simple:** A muddy footprint leads to a boot, the boot to a store receipt, the receipt to the buyer's name.
 
 ### Hunt scope
 **Meaning:** The defined boundaries of a hunt: data sources, time window, asset classes, and the hypothesis under test.
 **Usage:** "Hunt scope is endpoints plus identity logs for the last quarter, excluding test labs."
 **Related:** hypothesis, data availability, reporting
+**Plain:** The agreed limits of a hunt: which data sources, which time period, which kinds of machines, and the guess being tested.
+**Simple:** We search only the backyard and garage, only for the past week, to find where the cat hides.
 
 ### Hunt question (analytic question)
 **Meaning:** The concrete query or analysis the hunt must answer to resolve its hypothesis.
 **Usage:** "The hunt question is whether any host ever queried that domain outside the sandbox."
 **Related:** hypothesis, query, evidence
+**Plain:** The concrete question or analysis a hunt must answer to prove or disprove its guess.
+**Simple:** Not 'Is the house unsafe?' but 'Did anyone open the back door after midnight this week?'
 
 ### Structured analytic technique
 **Meaning:** A disciplined method (hypothesis testing, analysis of competing hypotheses) reducing bias in hunt conclusions.
 **Usage:** "Analysis of competing hypotheses kept us from locking onto the loudest explanation."
 **Related:** bias, blind spot, reporting
+**Plain:** A disciplined method, such as testing hypotheses or weighing several explanations side by side, that reduces bias in the conclusions a hunt reaches.
+**Simple:** Judges score every cake with the same checklist instead of picking whichever smells best first.
 
 ### Analysis of competing hypotheses (ACH)
 **Meaning:** Listing explanations and scoring evidence against each, instead of confirming a favoured theory.
 **Usage:** "ACH showed a service account bug explained the logons better than an attacker."
 **Related:** structured analytic technique, hypothesis, evidence
+**Plain:** Listing every possible explanation and scoring each piece of evidence against all of them, rather than only seeking support for a favourite theory.
+**Simple:** Wilting plant: too little water, too much sun, or bugs? You weigh each clue against all three before deciding.
 
 ### Confirmation bias (in hunting)
 **Meaning:** Seeking evidence that supports the initial hypothesis while discounting contradictory findings.
 **Usage:** "Confirmation bias nearly hid that the beacon was our own monitoring agent."
 **Related:** structured analytic technique, ACH, blind spot
+**Plain:** In a hunt, looking for evidence that supports your first guess while brushing aside findings that contradict it.
+**Simple:** Sure your brother ate the cookies, you notice crumbs on his shirt but ignore the dog licking the plate.
 
 ### Blind spot (hunt blind spot)
 **Meaning:** An area (data source, host class, technique) the hunt or programme cannot observe at all.
 **Usage:** "macOS unsigned processes are a blind spot until the new sensor lands."
 **Related:** telemetry gap, sensor coverage, coverage map
+**Plain:** A blind spot is a part of the setup that a hunt cannot see at all, such as a kind of computer or a record that is never collected.
+**Simple:** A guard watches every camera in a store, but the back storeroom has no camera, so nobody would ever see someone inside.
 
 ### Data availability check
 **Meaning:** Verifying required fields and history exist and are parseable before committing to a hunt.
 **Usage:** "The data availability check killed the hunt: command lines are not logged on servers."
 **Related:** telemetry requirement, hunt scope, baselining
+**Plain:** Before starting a hunt (a search for hidden attackers), the team confirms the records it needs actually exist, go back far enough, and can be read.
+**Simple:** Before baking, you check the cupboard for flour and eggs. No eggs means you pick a different recipe instead of starting.
 
 ### Hunting maturity model
 **Meaning:** A staged model (for example HM-0 ad hoc to HM-3 fully integrated) describing how institutionalised hunting is.
 **Usage:** "We sit at HM-2: repeatable hunts, but hypotheses still come from incidents."
 **Related:** maturity, automation, programme metrics
+**Plain:** A ladder of stages describing how established a team's hunting for hidden attackers is, from occasional and improvised up to fully built into daily work.
+**Simple:** Like belt colors in karate: a white belt tries moves at random, a black belt follows practiced routines every single day.
 
 ### HM-1 / ad hoc hunting (level 1)
 **Meaning:** The earliest maturity stage: infrequent, reactive hunts with no repeatable process or metrics.
 **Usage:** "At HM-1 the hunt lives in one analyst's head and dies when they change teams."
 **Related:** hunting maturity model, HM-2
+**Plain:** The first stage of hunting maturity: hunts happen rarely, usually in reaction to something, with no written steps to repeat and no measurements.
+**Simple:** One cook makes a great soup from memory, never writes it down, and only cooks it when guests suddenly show up.
 
 ### HM-2 / repeatable hunting (level 2)
 **Meaning:** Hunts are documented and repeatable with some automation, though mostly triggered by known events.
 **Usage:** "HM-2 means the next analyst can rerun last month's hunt exactly."
 **Related:** hunting maturity model, playbook, automation
+**Plain:** The second stage: hunts are written down so anyone can repeat them, with some steps automated, but they mostly start because of a known event.
+**Simple:** The soup recipe is now written on a card, so any cook can make it, but only when someone asks for it.
 
 ### HM-3 / fully integrated hunting (level 3)
 **Meaning:** The highest stage: hunting integrated with detection engineering, intel, and automation, with measured outcomes.
 **Usage:** "At HM-3, hunt findings become detections automatically through a promotion path."
 **Related:** hunting maturity model, promotion criteria, detection engineering
+**Plain:** The highest stage: hunting is tied into building alerts, outside threat information and automation, and its results are measured.
+**Simple:** The kitchen's best new dish automatically joins the menu, and staff track how often customers order it.
 
 ### Hunt metrics
 **Meaning:** Measures such as hunts run, hypotheses tested, findings, detections promoted, and time to answer.
 **Usage:** "Hunt metrics count hypotheses refuted too; a clean negative is still an answer."
 **Related:** maturity model, reporting, MTTD
+**Plain:** Numbers that track hunting work, such as how many hunts ran, which ideas were tested, what was found, how many became permanent alerts, and how long answers took.
+**Simple:** A detective's notebook counts cases opened, leads checked, culprits found and days each case took, including cases where nobody was guilty.
 
 ### Negative finding (clean hunt)
 **Meaning:** A hunt that completes without finding malicious activity, evidencing (within its scope) absence of that behaviour.
 **Usage:** "Report the negative finding with its scope, so nobody over-claims 'we are clean.'"
 **Related:** hunt report, hypothesis, blind spot
+**Plain:** A hunt that finishes without finding attacker activity. It shows that behavior was absent only within what the hunt actually searched.
+**Simple:** You search the kitchen and living room for lost keys and find nothing. They aren't in those rooms, but they could be elsewhere.
 
 ### Positive finding (hunt hit)
 **Meaning:** Evidence discovered by a hunt of previously undetected malicious activity, usually spawning an incident.
 **Usage:** "The hunt hit turned into a severity-two incident within the hour."
 **Related:** incident, escalation, scoping
+**Plain:** A hunt uncovers proof of attacker activity that nothing had noticed before, which usually starts a formal response to the incident.
+**Simple:** Checking the attic for no particular reason, you find a raccoon nest, and suddenly you're calling animal control.
 
 ### Hunt evidence
 **Meaning:** The queries, results, timestamps, and artefacts preserving how a finding was reached and can be reproduced.
 **Usage:** "Attach hunt evidence to the ticket: query, window, and the raw rows that matter."
 **Related:** chain of custody, reproducibility, report
+**Plain:** The saved searches, results, times and files that show how a finding was reached, so someone else can check it or repeat it.
+**Simple:** A math student writes every step of the solution, not just the answer, so the teacher can follow and check it.
 
 ### Reproducibility (in hunting)
 **Meaning:** Another analyst with the same query and window reaches the same result from the recorded evidence.
 **Usage:** "Reproducibility failed because the dashboard used a rolling window nobody recorded."
 **Related:** hunt evidence, saved search, reporting
+**Plain:** Another analyst uses the same recorded search and the same time range and gets the same result as the original hunter.
+**Simple:** You share a cake recipe with exact amounts and oven time, and your friend bakes the identical cake.
 
 ### Hunt report
 **Meaning:** A written record of hypothesis, scope, method, findings, limitations, and recommended detections or fixes.
 **Usage:** "The hunt report lists the telemetry gap as the main limitation, not a footnote."
 **Related:** negative finding, positive finding, backlog
+**Plain:** A written record of a hunt: the idea tested, what was covered, how it was done, what was found, what it couldn't check, and suggested fixes or new alerts.
+**Simple:** After searching the house for a leak, you write down which rooms you checked, what you found, and that the attic was locked.
 
 ### Hunt backlog (hunt ideas queue)
 **Meaning:** Prioritised list of future hypotheses from intel, incidents, and coverage gaps awaiting hunter capacity.
 **Usage:** "The hunt backlog is ranked by actor relevance, not by who shouted loudest."
 **Related:** detection backlog, prioritisation, intelligence-led hunt
+**Plain:** A ranked list of future hunt ideas, drawn from threat news, past incidents and unchecked areas, waiting until a hunter is free.
+**Simple:** A to-do list of rooms to search for a missing ring, ordered by where it most likely fell.
 
 ### Statistical hunting
 **Meaning:** Using distributions, clustering, and peer comparisons rather than known-bad lists to find anomalies.
 **Usage:** "Statistical hunting caught the slow exfiltration no indicator ever named."
 **Related:** outlier analysis, baselining, machine learning
+**Plain:** Finding unusual activity by comparing patterns, groupings and similar machines against each other, instead of checking against lists of known bad things.
+**Simple:** A teacher notices one student's homework scores look nothing like their classmates', even without any list of cheaters.
 
 ### Clustering (in hunts)
 **Meaning:** Grouping similar events or entities algorithmically to reveal campaigns hidden in volume.
 **Usage:** "Clustering by command-line fragments grouped forty hosts into one story."
 **Related:** statistical hunting, aggregation, campaign
+**Plain:** A program groups similar events or accounts together automatically, so an organized attack hidden among huge amounts of data shows up as one group.
+**Simple:** Sorting a giant pile of laundry by color reveals that ten matching red socks all came from the same set.
 
 ### Rare command hunting
 **Meaning:** Searching for commands, flags, or parents that almost never occur in the environment.
 **Usage:** "Rare command hunting found certutil downloads on exactly two workstations."
 **Related:** outlier analysis, command-line detection, baselining
+**Plain:** Looking for commands that rarely happen in a system helps find unusual activity. It checks for rare actions that might signal a security issue.
+**Simple:** A security tool notices that only two computers used a rarely seen command to download files, which might mean something is wrong.
 
 ### Rare process hunting
 **Meaning:** Ranking process names, parents, and paths by rarity to surface living-off-the-land abuse.
 **Usage:** "Rare process hunting put an unsigned rundll32 child at the top of the list."
 **Related:** process tree, peer group, behavioural detection
+**Plain:** Ranking running programs by how rarely their names, launchers and file locations appear, to spot attackers misusing normal built-in tools.
+**Simple:** Everyone in the office uses the shredder sometimes, but someone using it at midnight from the mailroom tops the list of oddities.
 
 ### DNS hunting
 **Meaning:** Analysing query names, lengths, volumes, and rarity to find tunnelling, DGA, or newly seen domains.
 **Usage:** "DNS hunting grouped the long subdomains by parent domain and found the tunnel."
 **Related:** DNS tunnelling detection, rare domain, pivoting
+**Plain:** Studying the website names computers look up (how long, how many, how rare) to find hidden data channels, automatically invented names, or never-before-seen sites.
+**Simple:** A phone bill shows one office calling a strange new number hundreds of times, each time dialing an oddly long extension.
 
 ### Rare domain (newly seen domain)
 **Meaning:** A domain seldom or never resolved in the environment, weighted more suspicious when paired with execution.
 **Usage:** "A rare domain plus a first-seen process is a hunt, not a blip."
 **Related:** DNS hunting, first-seen, indicator
+**Plain:** A web address that computers in the organization have rarely or never looked up before. It looks more suspicious when a newly run program appears alongside it.
+**Simple:** A stranger's car on your street is odd. A stranger's car plus someone trying your door handle is worth checking.
 
 ### First-seen analysis
 **Meaning:** Determining when an artefact (hash, process, domain, user behaviour) appeared for the first time.
 **Usage:** "First-seen analysis dated the persistence mechanism to the phishing email."
 **Related:** timeline, pivoting, rare domain
+**Plain:** Working out when something, like a file, program, website or user habit, appeared for the very first time.
+**Simple:** Flipping back through a guest book to find the very first day a mystery visitor signed in.
 
 ### Identity hunting (hunt for account misuse)
 **Meaning:** Hunting across identity logs for token theft, impossible travel, privilege abuse, and dormant-account use.
 **Usage:** "Identity hunting found the service account logging in interactively at night."
 **Related:** impossible travel, token theft, dormant account
+**Plain:** Searching login records for signs that accounts are misused, such as stolen sign-in passes, logins from impossibly distant places, extra powers abused, or long-unused accounts suddenly active.
+**Simple:** A hotel checks its key-card log and spots a cleaner's card opening the manager's office at three in the morning.
 
 ### Dormant account use
 **Meaning:** Logon or activity by an account inactive for an extended period, a classic persistence and access signal.
 **Usage:** "Dormant account use on a finance system paged us before any malware alert."
 **Related:** identity hunting, baseline, account lifecycle
+**Plain:** An account that sat unused for a long time suddenly logs in or acts. Attackers often use such accounts to keep or gain access.
+**Simple:** A key card belonging to someone who left the company last year suddenly opens the office door tonight.
 
 ### Impossible travel
 **Meaning:** Logons for one identity from distant locations faster than physical travel permits.
 **Usage:** "Impossible travel fired, but the second leg was our own VPN egress point."
 **Related:** identity hunting, anonymisation (VPN), risk score
+**Plain:** One account logs in from two distant places closer together in time than anyone could physically travel between them.
+**Simple:** Your streaming account shows a login in London and another in Tokyo ten minutes later. One of them isn't you.
 
 ### Beaconing hunt
 **Meaning:** Looking for regular-interval outbound connections with small, consistent payloads typical of C2 implants.
 **Usage:** "The beaconing hunt used jitter analysis, so fixed sixty-second timing was not required."
 **Related:** C2, statistical hunting, network telemetry
+**Plain:** Looking for a computer that contacts an outside server at regular intervals with small, similar messages, a pattern typical of hidden remote-control programs left by attackers.
+**Simple:** A walkie-talkie hidden in the office clicks every minute: still here. Spotting that steady rhythm reveals it.
 
 ### Jitter (timing variation in beacons)
 **Meaning:** Randomised delay added between beacons to defeat naive fixed-interval detection.
 **Usage:** "Jitter up to thirty percent still leaves a statistical heartbeat we can hunt."
 **Related:** beaconing hunt, anomaly detection, C2
+**Plain:** Attacker programs add random delays between their check-ins so the timing isn't perfectly regular, defeating simple detectors that only look for fixed intervals.
+**Simple:** A spy's hidden radio beeps roughly every minute but never exactly, so a listener waiting for perfect timing misses it.
 
 ### Long-dwell hunting
 **Meaning:** Hunting for low-and-slow intrusions present for weeks or months below alert thresholds.
 **Usage:** "Long-dwell hunting lowered thresholds and widened the window to six months."
 **Related:** dwell time, baseline, retroactive search
+**Plain:** Searching for quiet intrusions that have lasted weeks or months while staying under the levels that would trigger alerts.
+**Simple:** A mouse takes only one crumb a night for months, never enough for anyone to notice the missing food.
 
 ### Dwell time
 **Meaning:** The period an attacker remains undetected inside an environment before discovery or eviction.
 **Usage:** "Dwell time was ninety days because the technique had no telemetry at all."
 **Related:** long-dwell hunting, MTTD, discovery
+**Plain:** How long an attacker stays inside an organization unnoticed, from getting in until being found or removed.
+**Simple:** A mouse lives in the kitchen for three months before anyone spots it and calls the exterminator.
 
 ### Hunt-to-detection handoff
 **Meaning:** The formal transfer of a hunt finding into detection engineering with owner, test cases, and acceptance criteria.
 **Usage:** "The hunt-to-detection handoff includes the benign examples that nearly deduped it."
 **Related:** promotion criteria, detection backlog, validation
+**Plain:** A hunt's finding is formally passed to the team that builds automatic alerts, with a named owner, test examples and clear conditions for being accepted.
+**Simple:** A chef hands a new dish to the kitchen with a recipe card, a taste test, and rules for when it's ready to serve.
 
 ### Automated hunting (continuous hunt)
 **Meaning:** Scheduled analytic searches that run hunting-style queries continuously rather than as one-off projects.
 **Usage:** "Automated hunting runs the rare-command query hourly and only pages on a hit."
 **Related:** hunting maturity, saved search, SOAR
+**Plain:** Hunt-style searches are scheduled to run again and again automatically, instead of being done once as a separate project.
+**Simple:** Instead of searching for your keys once, a tracker checks every hour and only beeps if the keys leave the house.
 
 ### Embedded hunting (in SOC operations)
 **Meaning:** Hunters working shift operations so hunts start from daily anomalies, not a separate queue.
 **Usage:** "Embedded hunting turned yesterday's odd aggregate into this morning's scoped hunt."
 **Related:** SOC, outlier analysis, HM-3
+**Plain:** Hunters work regular monitoring shifts, so hunts begin from odd things noticed that day rather than from a separate list of ideas.
+**Simple:** A lifeguard on duty notices a swimmer acting oddly and checks right then, instead of noting it for next week.
 
 ### Hunt automation (query library)
 **Meaning:** A maintained library of versioned hunt queries with documented purpose, scope, and expected results.
 **Usage:** "Our hunt automation library has owners and review dates, like detection rules."
 **Related:** automated hunting, detection as code, reproducibility
+**Plain:** A kept-up collection of saved hunt searches, each with versions, a written purpose, what it covers and what results to expect.
+**Simple:** A shared recipe binder where each card says what the dish is for, who updated it last, and how it should taste.
 
 ### Exploratory analysis (discovery phase)
 **Meaning:** Unstructured first look at new data to learn its shape, quality, and interesting dimensions before hypothesing.
 **Usage:** "Two hours of exploratory analysis showed parent IDs were useless in that dataset."
 **Related:** data availability check, baselining, hunt scope
+**Plain:** A loose first look at new data to learn its layout, quality and interesting parts before forming a specific idea to test.
+**Simple:** Before cooking in a friend's kitchen, you open every drawer to see what tools and ingredients are actually there.
 
 ### Data profiling (dataset profiling)
 **Meaning:** Summarising a source's fields, cardinality, completeness, and time coverage before hunting in it.
 **Usage:** "Data profiling revealed the user field was empty on forty percent of events."
 **Related:** exploratory analysis, parsing, source health
+**Plain:** Summarizing a data source before hunting in it: which fields it has, how many different values each holds, how often they're empty, and what time span it covers.
+**Simple:** Before using a phone book, you notice half the entries have no address and it only covers last year.
 
 ### Hunt tooling (hunt platform)
 **Meaning:** The query, visualisation, and case tools hunters use to search across sources and record findings.
 **Usage:** "Hunt tooling matters less than having command-line history in the first place."
 **Related:** SIEM, query language, case management
+**Plain:** The search, chart and case-tracking tools hunters use to look across data sources and write down what they find.
+**Simple:** A detective's magnifying glass, map board and case notebook, used to search clues and record what turned up.

@@ -2,268 +2,376 @@
 **Meaning:** A hardware unit that provides isolation for DMA devices; prevents unauthorized memory access by peripherals.
 **Usage:** The IOMMU restricts which devices can DMA into which physical memory regions.
 **Related:** DMA, Device Isolation, VT-d
+**Plain:** A hardware part that controls which memory each device may reach directly, blocking devices from memory they were not allowed to use.
+**Simple:** A hotel key card opens only your own room, so guests can't wander into other rooms.
 
 ### MSI (Message Signaled Interrupt)
 **Meaning:** An interrupt mechanism where the device writes a message to a specific memory address to signal an interrupt.
 **Usage:** The network card uses MSI to signal receive completions to the CPU.
 **Related:** Interrupt, Device Driver, CPU Signal
+**Plain:** A way for a device to signal the processor that it needs attention by writing a message to a specific memory address.
+**Simple:** The kitchen slips a note saying 'order ready' into the waiter's mailbox to call them over.
 
 ### MSI-X
 **Meaning:** An extended version of MSI with up to 2048 vectors instead of 32; each vector has its own address and message data.
 **Usage:** The operating system writes the MSI-X vectors into a table in one of the device's memory BARs.
 **Related:** MSI, Multiple Vectors, PCIe
+**Plain:** An extended form of MSI (signaling by writing a message to memory) that allows up to 2048 separate signals instead of 32, each with its own address and message.
+**Simple:** Instead of one shared doorbell, every apartment gets its own buzzer with its own sound.
 
 ### BAR (Base Address Register)
 **Meaning:** A PCI/PCIe configuration space register that specifies the address and size of a device's memory or I/O region.
 **Usage:** The PCIe 64-bit BAR specifies the memory address range for the function's registers.
 **Related:** Configuration Space, PCIe, Memory Region
+**Plain:** A setting in a PCI or PCIe device (an expansion card) that records where its memory or input/output area sits in the address range, and how big it is.
+**Simple:** A sign at a storage building says which unit numbers belong to one tenant and how many units they rent.
 
 ### MMIO (Memory-Mapped I/O)
 **Meaning:** A method of accessing device registers by reading/writing to memory addresses; the CPU accesses device registers as if they were main memory.
 **Usage:** The driver writes to the control register via MMIO to enable the device.
 **Related:** Register Access, Device Enable, Configuration Space
+**Plain:** A way of controlling a device where the processor reads and writes the device's settings as if they were ordinary memory addresses.
+**Simple:** Writing 'on' in box 5 of a notebook makes the lamp turn on, as if the page were the switch.
 
 ### Configuration Space
 **Meaning:** The PCI configuration space that contains device information including BARs, interrupt lines, and capabilities.
 **Usage:** The first 64 bytes (0x00 to 0x3F) are the standard header; PCI has 256 bytes in all and PCIe 4096.
 **Related:** Device Enumeration, BARs, Interrupt Lines
+**Plain:** The block of information every PCI device provides, listing details such as its memory ranges, interrupt lines (attention signals) and extra features.
+**Simple:** A product's info label lists its model, which plug it needs and which extras it supports.
 
 ### Device Enumeration
 **Meaning:** The process by which the BIOS/OS discovers devices on a bus; PCI enumeration scans all possible device functions.
 **Usage:** The OS assigns system resources based on the enumeration results.
 **Related:** Bus Discovery, Resource Assignment, OS Assignment
+**Plain:** When a computer starts, its startup software or operating system checks each connection slot (bus) to find which devices are attached, so it can then hand each one the resources it needs.
+**Simple:** A teacher calls the roll on the first day, checking every seat to learn who is actually in class.
 
 ### Interrupt Controller
 **Meaning:** A hardware component that manages interrupt requests from devices; APIs include APIC and PIC.
 **Usage:** The APIC (Advanced Programmable Interrupt Controller) provides per-CPU interrupt routing.
 **Related:** APIC, PIC, Interrupt Routing
+**Plain:** A hardware part sits between devices and the processor, collecting their requests for attention and deciding which request reaches which processor and in what order.
+**Simple:** A receptionist takes calls from many phones and decides which manager gets each call, and who waits.
 
 ### IRQ (Interrupt Request)
 **Meaning:** A hardware request for CPU attention, sent over an interrupt line or as a message (MSI).
 **Usage:** Legacy interrupt lines can be shared between devices, which is one reason MSI replaced them.
 **Related:** Hardware Signal, CPU Attention, Unique Line
+**Plain:** A device sends the processor a signal asking for attention, either along a dedicated wire or as a short message, so the processor pauses to deal with it.
+**Simple:** Your washing machine beeps when the load finishes, pulling you away from the TV to handle it.
 
 ### Interrupt Vector
 **Meaning:** The index into the interrupt descriptor table; maps an IRQ to a specific handler function.
 **Usage:** The interrupt vector is programmed in the IDT; used by the kernel to dispatch handlers.
 **Related:** IDT, Handler Dispatch, IRQ Mapping
+**Plain:** Each incoming request for attention carries a number. The processor uses that number to look up a table and jump to the matching handler code.
+**Simple:** A hotel phone shows extension 12, so the front desk checks its list and sends room service.
 
 ### ISR (Interrupt Service Routine)
 **Meaning:** The handler function that executes when an interrupt is received; must complete quickly to avoid latency.
 **Usage:** The ISR typically acknowledges the interrupt and defers heavy processing to a bottom half.
 **Related:** Interrupt Acknowledgment, Bottom Half, Latency
+**Plain:** The ISR is the small piece of code that runs the moment an interrupt arrives. It must finish quickly so other work is not held up.
+**Simple:** The doorbell rings; you sign for the parcel at the door and leave unpacking it for later.
 
 ### Bottom Half
 **Meaning:** A deferred interrupt processing mechanism; in Linux, this includes softirqs and tasklets; in Windows, DPCs.
 **Usage:** Bottom halves run at a lower priority; ensure the ISR returns quickly.
 **Related:** ISR, Deferred Processing, Priority
+**Plain:** After the first quick response to an interrupt, the heavier remaining work is postponed and run later at lower priority, so the system can react to new interrupts sooner.
+**Simple:** You sign for a parcel quickly, then open and sort its contents after dinner.
 
 ### Hard IRQ Handler
 **Meaning:** The top-half interrupt handler; runs at the device's interrupt level; must be fast and minimal.
 **Usage:** The hard IRQ handler acknowledges the interrupt and queues a bottom half for processing.
 **Related:** ISR, Top Half, Device Level
+**Plain:** The first handler that runs when a device interrupts, at the device's own urgent priority. It does only the minimum, like acknowledging the signal, and schedules the rest for later.
+**Simple:** A waiter hears your wave, nods to show they noticed, and promises to come back with the menu.
 
 ### Soft IRQ Handler
 **Meaning:** The bottom-half interrupt handler; runs at a lower priority; processes the bulk of the interrupt work.
 **Usage:** Softirq handlers must not sleep; work that needs to sleep goes to a workqueue.
 **Related:** Bottom Half, Interrupt Context, Non-Real-Time
+**Plain:** The second, lower-priority part of handling a hardware signal (an interrupt). After a quick first response finishes, it does most of the remaining work.
+**Simple:** After noting your wave, the waiter returns and takes your whole order, staying at your table until it's finished.
 
 ### DMA Channel
 **Meaning:** A dedicated path for DMA transfers; older systems had multiple DMA channels; modern systems use DMA engines.
 **Usage:** The DMA controller allocates a channel for the device's exclusive use.
 **Related:** DMA Controller, Exclusive Use, Legacy
+**Plain:** A dedicated path a device uses to move data straight to or from memory without the processor copying it. Older computers had a fixed set; modern ones use more flexible engines.
+**Simple:** A private conveyor belt carries boxes from the truck to the warehouse shelves while the manager does other work.
 
 ### DMA Engine
 **Meaning:** A modern DMA controller that supports scatter-gather lists; more flexible than legacy DMA channels.
 **Usage:** DMA engines are managed by the kernel's DMA API; handle complex transfer patterns.
 **Related:** DMA Controller, Scatter-Gather, Complex Transfer
+**Plain:** A modern controller that moves data between devices and memory by itself. Unlike older fixed channels, it can follow a list of scattered memory pieces in one transfer.
+**Simple:** A delivery robot follows a list of five shelf spots, dropping parts at each without asking anyone.
 
 ### Scatter-Gather List
 **Meaning:** A list of physical memory segments that describe a DMA transfer; allows non-contiguous memory buffers.
 **Usage:** The DMA engine programs each segment in the scatter-gather list sequentially.
 **Related:** DMA Transfer, Non-Contiguous, Segments
+**Plain:** A list of separate memory pieces, each with a location and size, that together describe one transfer. A device can move data to or from them without them being side by side.
+**Simple:** A pizza driver gets one list of five houses on different streets and delivers to each in order.
 
 ### Coherent DMA
 **Meaning:** DMA memory that is kept coherent with the CPU cache; simplifies software management.
 **Usage:** Coherent DMA is suitable for buffers that the CPU and device access concurrently.
 **Related:** Cache Coherency, CPU/Device Access, Simplified
+**Plain:** Memory shared by the processor and a device is kept automatically in sync with the processor's fast local copy (cache), so software doesn't need to refresh it by hand.
+**Simple:** A shared online document updates instantly for you and your friend, so neither ever sees an old version.
 
 ### Non-Coherent DMA
 **Meaning:** DMA memory that is not automatically cache-coherent; requires explicit cache maintenance.
 **Usage:** Non-coherent DMA is used for large buffers; software must flush/invalidate the cache.
 **Related:** Large Buffers, Cache Maintenance, Explicit
+**Plain:** Memory shared with a device is not kept in sync with the processor's fast local copy (cache) automatically. Software must save or discard that copy at the right moments.
+**Simple:** You and a friend edit printed copies of a plan; you must swap pages yourselves or one works from old notes.
 
 ### Cache Flush
 **Meaning:** An operation that writes back and invalidates the CPU cache for a given address range; required before DMA transfers.
 **Usage:** Cache flush ensures the device sees the most recent data written by the CPU.
 **Related:** DMA Transfer, Data Consistency, Write Back
+**Plain:** The processor writes its recently changed fast-copy data (cache) back to main memory for a range of addresses and clears it, so a device reading memory gets the newest data.
+**Simple:** Before a friend borrows your notebook, you copy your sticky notes into it so they see your latest ideas.
 
 ### Cache Invalidate
 **Meaning:** An operation that invalidates the CPU cache for a given address range; required after DMA transfers.
 **Usage:** Cache invalidate ensures the CPU sees the data written by the device.
 **Related:** DMA Transfer, Data Consistency, Invalidate
+**Plain:** The processor throws away its fast local copies (cache) for a range of memory, so its next reads fetch the fresh data a device just wrote there.
+**Simple:** After a friend updates the shared calendar, you rip off your old sticky note and check the calendar again.
 
 ### TLB (Translation Lookaside Buffer)
 **Meaning:** A CPU cache of virtual-to-physical address translations; DMA does not use it, but an IOMMU has its own IOTLB.
 **Usage:** Unmapping a DMA buffer requires an IOTLB flush so the device loses access.
 **Related:** Page Tables, Mappings, Shootdown
+**Plain:** A small, fast memory inside the processor remembers recent translations from the addresses programs use to real memory locations. Devices using direct transfers bypass it, though an address translator for devices keeps its own similar memory.
+**Simple:** Your phone's contacts remember that “Mom” means a certain number, so you don't look it up every time.
 
 ### Page Table
 **Meaning:** The data structure that maps virtual addresses to physical addresses.
 **Usage:** With an IOMMU, mapping a DMA buffer adds entries to the IOMMU's own page tables, not the CPU's.
 **Related:** Virtual-to-Physical, DMA Mapping, Page Entries
+**Plain:** A page table keeps track of where data is stored in memory. It translates the addresses a program uses into the actual memory locations.
+**Simple:** A chef uses a map to find where each ingredient is stored in the kitchen, then goes there to get it.
 
 ### DMA Address
 **Meaning:** The address a device uses for DMA, returned by the DMA mapping API; with an IOMMU it is an I/O virtual address, not a physical address.
 **Usage:** The DMA address is often different from the CPU virtual address; used by the device.
 **Related:** Physical Address, CPU Virtual, Device Use
+**Plain:** The address a device uses to reach a memory buffer during a direct transfer. It comes from the system's mapping step and, with a device address translator, may not be the real memory location.
+**Simple:** The courier uses a locker number, while the building manager knows which actual room that locker sits in.
 
 ### CPU Address
 **Meaning:** The virtual or physical address that the CPU uses; may differ from the DMA address.
 **Usage:** The CPU address is used by the kernel to access the buffer; often mapped via kmap.
 **Related:** Virtual Address, Physical, Kernel Access
+**Plain:** The address the processor uses to reach a piece of memory. It can be different from the address a device uses for that same memory.
+**Simple:** You call the café “the corner spot,” while delivery drivers know it by its street number. Same café.
 
 ### DMA Window
 **Meaning:** A reserved region of physical memory that devices are allowed to DMA into; enforced by the IOMMU.
 **Usage:** The DMA window limits which devices can access which memory regions.
 **Related:** IOMMU, Device Isolation, Memory Regions
+**Plain:** A region of memory that devices are allowed to write into or read from directly, with the limits enforced by a hardware address checker (IOMMU) that blocks access outside it.
+**Simple:** A delivery driver may only leave parcels in the lobby; a guard stops them from walking into apartments.
 
 ### Programming Interface
 **Meaning:** The set of registers and commands used to configure the DMA controller or engine.
 **Usage:** The programming interface varies by DMA controller; include control registers, status registers, and descriptors.
 **Related:** DMA Controller, Registers, Descriptors
+**Plain:** The set of control slots (registers) and commands that software uses to set up and start a data-moving controller. Each controller has its own set.
+**Simple:** A washing machine's dials and buttons: you pick temperature and spin, press start, and watch the status light.
 
 ### Descriptor
 **Meaning:** A data structure that describes a DMA transfer; includes source, destination, size, and control fields.
 **Usage:** Descriptors are linked together to form a DMA transfer list.
 **Related:** DMA Transfer, Linked List, Transfer List
+**Plain:** A small record that tells a data-moving controller what to transfer: where from, where to, how much, plus settings. Several can be chained into a list.
+**Simple:** A shipping label says from, to, weight and “fragile,” so the courier knows exactly how to move the box.
 
 ### Ring Buffer
 **Meaning:** A circular buffer in DMA memory; used for streaming data between the device and system memory.
 **Usage:** The ring buffer uses a head and tail pointer; the device writes data at the tail, the CPU reads from the head.
 **Related:** Head/Tail, Streaming Data, Circular Buffer
+**Plain:** A fixed block of memory used in a loop: a device writes new data at one end while the processor reads from the other, wrapping back to the start when reaching the end.
+**Simple:** A sushi conveyor belt: the chef adds plates at one spot, diners take them farther along, and the belt keeps circling.
 
 ### Packet Descriptor
 **Meaning:** A descriptor that describes a network packet for DMA transfer; used in network drivers.
 **Usage:** Packet descriptors include the data buffer address, length, and status flags.
 **Related:** Network Driver, Data Buffer, Status Flags
+**Plain:** A descriptor for a single network message, used by network drivers. It records where the message data sits in memory, how long it is, and status markers.
+**Simple:** Each envelope in a mail tray gets a tag saying which shelf it's on, its size, and whether it's been sent.
 
 ### Queued DMA
 **Meaning:** DMA transfers that are queued; the controller processes them in order without CPU intervention.
 **Usage:** Queued DMA allows multiple concurrent transfers; improves throughput for storage and network devices.
 **Related:** Concurrent Transfers, Storage, Network
+**Plain:** Several direct memory transfers are lined up for the controller, which works through them in order by itself, without the processor stepping in between each one.
+**Simple:** You drop ten photos into a print queue and walk away; the printer prints them one after another.
 
 ### Synchronization
 **Meaning:** The coordination between CPU and device DMA operations; includes barriers and completion events.
 **Usage:** DMA synchronization ensures the CPU waits for the device to finish before accessing the buffer.
 **Related:** CPU/Device, Barriers, Completion
+**Plain:** The processor and a device coordinate their use of shared memory, using ordering rules and finish signals so neither reads data before the other has finished writing it.
+**Simple:** You wait for the oven timer to ding before taking out the cake, instead of opening it halfway through.
 
 ### Completion Event
 **Meaning:** A hardware or software event that signals the DMA transfer is complete; used for synchronization.
 **Usage:** Completion is signaled by a status bit in the descriptor, a register or an interrupt.
 **Related:** Register Bits, Interrupt, Doorbell
+**Plain:** A signal that a data transfer has finished, such as a status marker being set or an interrupt firing, so waiting software knows the data is ready.
+**Simple:** Your microwave beeps when the popcorn is done, so you know it's safe to open.
 
 ### Bus Mastering
 **Meaning:** A DMA capability where the device itself controls the bus; modern PCIe devices support bus mastering.
 **Usage:** Bus mastering devices can initiate DMA transfers without CPU involvement.
 **Related:** Device Initiation, CPU Involvement, PCIe
+**Plain:** A device takes control of the shared connection (bus) itself and moves data to or from memory on its own, instead of waiting for the processor to do it.
+**Simple:** A trusted delivery driver has a key and stocks the store shelves directly, without the manager unlocking the door.
 
 ### DMA Timeout
 **Meaning:** A time limit for a DMA transfer; if exceeded, the controller may abort the transfer and generate an error.
 **Usage:** DMA timeouts detect hung devices; often result in driver reset or device reinitialization.
 **Related:** Hung Device, Driver Reset, Reinitialization
+**Plain:** A time limit on a direct memory transfer. If the transfer takes longer, the controller may stop it and report an error, which can reveal a stuck device.
+**Simple:** Your food order hasn't arrived after the promised window, so the app cancels it and tells you.
 
 ### DMA Error
 **Meaning:** An condition where the DMA transfer fails; can be caused by invalid addresses, overflow, or hardware failure.
 **Usage:** DMA errors are reported via status registers or interrupt lines.
 **Related:** Status Registers, Interrupt Lines, Hardware Failure
+**Plain:** A direct memory transfer fails, for example because it pointed to a bad address, overflowed its space, or the hardware broke. The failure is reported through status markers or signals.
+**Simple:** A courier is handed a nonexistent address, can't deliver the box, and marks the package “failed” in the app.
 
 ### DMA Remapping
 **Meaning:** The IOMMU's translation of device DMA addresses to system physical addresses; provides isolation.
 **Usage:** DMA remapping ensures that a device can only access authorized memory regions.
 **Related:** IOMMU, Device Isolation, Authorized Regions
+**Plain:** A hardware address translator (IOMMU) converts the addresses a device uses into real memory locations, and only allows those it has been told about, keeping each device inside its permitted area.
+**Simple:** A hotel key card only opens your room; the lock checks it before letting you in anywhere.
 
 ### SVA (Shared Virtual Addressing)
 **Meaning:** A device uses a process's virtual addresses directly, translated by the IOMMU using a PASID.
 **Usage:** SVA simplifies DMA by providing a common virtual address space for CPU and device.
 **Related:** Heterogeneous Computing, Common VA, CPU/Device
+**Plain:** A device uses the same addresses a running program uses, and a hardware translator converts them using a tag that identifies the program, so both share one view of memory.
+**Simple:** You and a friend use the same street names on a shared map app, so directions work for both.
 
 ### VMD (Volume Management Device)
 **Meaning:** An Intel function in the CPU's root complex that groups NVMe drives behind it, mainly for RAID and hot plug.
 **Usage:** With VMD enabled, the operating system needs a VMD driver such as Intel RST to see the NVMe drives.
 **Related:** Virtualization, Device Bifurcation, Multiple VMs
+**Plain:** An Intel feature built into the processor's connection hub that groups fast storage drives behind it, mainly to combine drives and allow swapping them while running. The operating system then needs a special driver.
+**Simple:** Drives sit behind a locked hallway door; your computer needs a special key to see them.
 
 ### ACS (Access Control Services)
 **Meaning:** A PCIe capability that can force peer-to-peer traffic up to the root complex, so the IOMMU can check it.
 **Usage:** ACS provides isolation between virtual machines in a virtualized environment.
 **Related:** Virtualization, VM Isolation, Access Control
+**Plain:** Inside a PC, some devices can exchange data directly. An ACS setting can route that traffic through the computer’s central connection so hardware can check memory access permissions.
+**Simple:** A network card sends data toward a graphics card. The switch redirects it up to the computer for a permission check.
 
 ### SR-IOV (Single Root I/O Virtualization)
 **Meaning:** A PCIe standard that enables a single PCIe device to appear as multiple separate virtual devices.
 **Usage:** SR-IOV allows each virtual function to have its own BAR, interrupt, and DMA resources.
 **Related:** Virtual Functions, BAR, Interrupt, DMA Resources
+**Plain:** A standard that lets one physical expansion card present itself as several separate virtual cards, each of which can be handed to a different virtual computer.
+**Simple:** One fridge split into labeled shelves, so each roommate gets what looks like their own mini fridge.
 
 ### VF (Virtual Function)
 **Meaning:** A lightweight PCIe function created by SR-IOV; shares the physical device's resources but has independent configuration.
 **Usage:** Each VF has its own BARs, queues and MSI-X vectors and is usually passed directly to a virtual machine.
 **Related:** Physical Function, Independent Config, virtio-net
+**Plain:** A lightweight virtual copy of a device, created by splitting one physical card. It shares the card's hardware but has its own separate settings, often given directly to a virtual machine.
+**Simple:** One roommate's labeled shelf in a shared fridge: same fridge, but their own space and contents.
 
 ### PF (Physical Function)
 **Meaning:** The primary PCIe function that creates virtual functions via SR-IOV; has full control over the device.
 **Usage:** The PF configures the number of VFs; manages allocation of resources to each VF.
 **Related:** SR-IOV, VF Configuration, Resource Allocation
+**Plain:** The main, full-featured function of a splittable device. It creates the virtual copies, decides how many there are, and divides the device's resources among them.
+**Simple:** The fridge owner decides how many labeled shelves to create and which roommate gets which shelf.
 
 ### Power Budget
 **Meaning:** The maximum power a device can draw from the PCIe bus; enforced by the motherboard firmware.
 **Usage:** Exceeding the power budget can cause system instability or thermal throttling.
 **Related:** Power, Thermal, System Instability
+**Plain:** The most power an expansion card is allowed to draw from its slot. Drawing more than that limit can make the system unstable or force it to slow down from heat.
+**Simple:** A power strip rated for three gadgets; plug in a heater too and the whole strip trips off.
 
 ### Link Width
 **Meaning:** The number of PCIe lanes active between two devices; affects bandwidth available for DMA.
 **Usage:** Link width is negotiated during link training; x1, x4, x8, x16 are common configurations.
 **Related:** Link Training, x1/x4/x8/x16, Bandwidth
+**Plain:** The number of parallel data lanes connecting two devices. More lanes means more data can travel at once; both sides agree on the count when the connection starts.
+**Simple:** A highway with four lanes moves more cars at once than a one-lane road at the same speed.
 
 ### Link Speed
 **Meaning:** The data rate of the PCIe link; measured in GT/s (gigatransfers per second).
 **Usage:** Link speed is negotiated during link training; Gen1 (2.5 GT/s), Gen2 (5 GT/s), Gen3 (8 GT/s), Gen4 (16 GT/s).
 **Related:** Link Training, Gen1/Gen2/Gen3/Gen4, Data Rate
+**Plain:** How fast data moves along each lane of a connection between devices. Both ends agree on the speed when the link starts up.
+**Simple:** Same number of highway lanes, but raising the speed limit lets each car arrive sooner.
 
 ### Electrical Idle
 **Meaning:** A low-power link state; the PCIe link enters electrical idle when no data is being transmitted.
 **Usage:** Link enters electrical idle after a period of inactivity; reduces power consumption.
 **Related:** Power Consumption, Inactivity, Link State
+**Plain:** A low-power state a connection enters when no data is being sent, saving energy until traffic resumes.
+**Simple:** Your phone screen goes dark when you stop touching it, then lights up when a message arrives.
 
 ### Latency Tolerance Reporting (LTR)
 **Meaning:** A PCIe capability that reports the device's maximum latency tolerance; used for power management.
 **Usage:** LTR allows the link to enter low-power states based on the device's tolerance.
 **Related:** Power Management, Device Tolerance, Link States
+**Plain:** A device tells the system how long it can tolerate waiting for a response. The system uses that to decide how deeply the connection can sleep to save power.
+**Simple:** You tell a friend, “I can wait ten minutes,” so they take a short nap before answering.
 
 ### ASPM (Active State Power Management)
 **Meaning:** A PCIe power management feature that transitions the link to low-power states during inactivity.
 **Usage:** ASPM can reduce power consumption; aggressive ASPM may cause link instability.
 **Related:** Power Consumption, Link Instability, L0/L1 States
+**Plain:** A power-saving feature that puts the connection between devices into lower-power states when it is not busy. Aggressive settings save more energy but can make the connection unreliable.
+**Simple:** Hallway lights dim when nobody walks by; set too eager, they keep switching off while people pass.
 
 ### L0 State
 **Meaning:** The active state; the PCIe link is fully operational and transmitting data.
 **Usage:** L0 is the default link state; no power saving.
 **Related:** Active State, Full Operation, No Power Save
+**Plain:** The fully active state of a connection between devices: it is completely on and moving data, with no power saving.
+**Simple:** Shop lights all on, door open, staff at the counter serving customers.
 
 ### L1 State
 **Meaning:** A active power-saving state; the link is powered down but can resume quickly.
 **Usage:** L1 provides moderate power savings; exit latency is typically a few microseconds.
 **Related:** Power Save, Exit Latency, Microseconds
+**Plain:** A power-saving state where the connection is mostly switched off but can wake up again quickly when needed.
+**Simple:** A laptop with its lid closed sleeps, then springs back to life moments after you open it.
 
 ### L1ss (L1 Substates)
 **Meaning:** Refined power states within L1; L1ss provides deeper power savings with longer exit latencies.
 **Usage:** L1.1 and L1.2 save more power than L1 at the cost of longer exit times.
 **Related:** L1, Power Save, Longer Resume
+**Plain:** Deeper sub-levels of the power-saving state, which save more energy than the basic level but take longer to wake up.
+**Simple:** Napping on the couch versus deep sleep in bed: bed saves more energy, but waking takes longer.
 
 ### D0 Device Power State
 **Meaning:** The fully on state for a device; equivalent to D0 in the D-state system.
 **Usage:** The device is fully operational; consuming full power.
 **Related:** D3, Full On, Power On
+**Plain:** The fully on power state for a device: it is completely working and using its full power.
+**Simple:** A lamp switched on at full brightness.
 
 ### D3 Device Power State
 **Meaning:** The device power-off state; equivalent to D3 in the D-state system.
 **Usage:** The device consumes minimal power; some context may be retained.
 **Related:** D0, Power Off, Minimal Power
+**Plain:** The off power state for a device, where it uses minimal power; some of its settings may be kept.
+**Simple:** A TV on standby: screen dark, barely using power, still remembering your channel.

@@ -2,203 +2,285 @@
 **Meaning:** The unit measuring computational effort required to execute operations on Ethereum Virtual Machine, preventing infinite loops and allocating network resources proportionally to complexity.
 **Usage:** "This transaction requires 45,000 gas, which at current prices costs 0.00009 ETH."
 **Related:** Gas limit, gas price, out-of-gas, EVM opcode
+**Plain:** Gas is the unit that measures how much computing work an Ethereum operation needs. Users pay for gas, so bigger tasks cost more, and endless loops run out of gas and stop.
+**Simple:** A heavier package needs more stamps. Likewise, a bigger blockchain task burns more gas and costs more; if you run out, it stops.
 
 ### Opcodes
 **Meaning:** Low-level CPU-like instructions that the EVM executes directly (e.g., PUSH, POP, ADD, MUL, SSTORE, SLOAD), forming the basis of bytecode and smart contract logic.
 **Usage:** "The SOLIDITY compiler translates high-level code into EVM opcodes for deployment."
 **Related:** Bytecode, gas cost, assembly, stack operations
+**Plain:** Opcodes are the tiny built-in instructions, like adding numbers or saving data, that Ethereum's virtual machine (EVM) runs one at a time. Smart contract code is compiled into them.
+**Simple:** A cashier's till does one tiny step per button: add price, then save total. The EVM runs a contract by doing one opcode at a time.
 
 ### Contract Deployment
 **Meaning:** Creating a new smart contract on a blockchain and initializing its state. A direct Ethereum creation transaction contains initialization code and omits the destination address.
 **Usage:** "Deploying the new token contract required 2.1 million gas and 0.03 ETH."
 **Related:** Bytecode, constructor, factory pattern, init code
+**Plain:** Deploying a smart contract puts a new program on a blockchain and sets its starting values. On Ethereum, a direct creation request includes the program code and leaves the destination address blank.
+**Simple:** You publish a voting contract with zero votes. People can now send votes to its new address.
 
 ### ABI Encoding
 **Meaning:** The rules for packing function parameters, event data, and calldata into a binary format that contracts can decode, supporting dynamic arrays, structs, and nested types.
 **Usage:** "The wallet contract uses ABI encoding to parse the transfer call's to and value fields."
 **Related:** Calldata, pack(), encode(), event data
+**Plain:** ABI encoding converts function arguments and event data into a binary format that smart contracts can understand, handling complex data types like lists and nested structures.
+**Simple:** When you send money from a wallet, the app packs the recipient's address and amount into a code that the blockchain can read and process.
 
 ### Delegatecall
 **Meaning:** A mechanism where a contract executes another contract's code in its own context, modifying the caller's storage and inheriting the caller's address, msg.value, and balance.
 **Usage:** "The proxy uses delegatecall to delegate logic execution to the implementation contract."
 **Related:** Proxy pattern, storage layout collision, implementation, library
+**Plain:** With delegatecall, a contract borrows another contract's code but runs it using its own data, address, and balance. So the borrowed code changes the caller's storage, not its own.
+**Simple:** You borrow a friend's recipe but cook in your own kitchen. The recipe's steps use up and change your pantry, not your friend's.
 
 ### Proxies/Upgrades
 **Meaning:** A contract architecture where a minimal proxy holds address and forwards delegatecall to an upgradeable implementation, enabling contract logic changes without altering the proxy's state or address.
 **Usage:** "The ERC-1967 proxy pattern separates storage from logic for seamless upgrades."
 **Related:** Admin, implementation, fallback, storage gap
+**Plain:** A smart contract uses a proxy to forward requests to an upgradeable part. This lets the logic change without affecting the proxy's address or stored data.
+**Simple:** A vending machine's front panel (proxy) sends customer orders to its back (logic). When the back gets updated, the front stays the same, so customers don't notice.
 
 ### Storage Layout
 **Meaning:** The organization of state variables in a contract's storage, including slot ordering, packing, and the impact of inheritance and modifiers on slot positions.
 **Usage:** "Knowing the storage slot of a variable avoids unnecessary reads in library code."
 **Related:** Slot, packing, layout collision, layout probe
+**Plain:** A contract's saved variables sit in numbered storage slots, placed in the order they are declared. Small variables can share a slot, so their order affects cost and where data lives.
+**Simple:** A shelf has numbered cubbies. Two small toys share one cubby, so fetching both takes one trip. Order them badly and you waste cubbies.
 
 ### Reentrancy
 **Meaning:** A vulnerability where an external call to an untrusted contract recurs back into the calling contract before its state updates, potentially draining funds if checks-effects-interactions are not followed.
 **Usage:** "The DAO hack exploited reentrancy by recursively withdrawing before balance updates."
 **Related:** Checks-effects-interactions, reentrancy guard, snapshot, proxy
+**Plain:** A contract sends money to another contract, which calls back into the first one before its balance record is updated. It can repeat withdrawals and take more than it should.
+**Simple:** A cashier hands you cash before crossing your name off. You rush back and ask again before it's marked, getting paid twice.
 
 ### Access Control Patterns
 **Meaning:** Contract mechanisms (e.g., onlyOwner, role-based access, modifiers) that restrict who can execute privileged functions, often using RBAC or access control lists on-chain.
 **Usage:** "Only the admin can upgrade the proxy via the access-controlled owner function."
 **Related:** Ownable, Role, modifier, authorization
+**Plain:** Smart contracts use rules to decide who can do important actions. These rules might let only certain people or roles, like an admin, perform tasks like upgrading a contract.
+**Simple:** Imagine a treasure chest that only the captain can open. The contract acts like the chest, letting only the admin (captain) change its contents.
 
 ### SSTORE
 **Meaning:** An EVM opcode that writes a 32-byte word to persistent contract storage, with gas costs varying based on whether the slot was previously zero (expensive) or non-zero (cheaper), and refunds for clearing slots.
 **Usage:** "The SSTORE operation dominates gas costs, so we batch writes into a single slot when possible."
 **Related:** SLOAD, storage slot, gas cost, refund
+**Plain:** SSTORE writes a value into a smart contract's permanent storage. It costs the most when a slot goes from empty to filled, less when changing a filled slot, and clearing a slot earns a gas refund.
+**Simple:** You post a score on a permanent board. A blank spot costs more to fill, rewriting costs less, and wiping it refunds some.
 
 ### SLOAD
 **Meaning:** An EVM opcode that reads a 32-byte word from persistent contract storage, costlier than memory operations but cheaper than SSTORE writes.
 **Usage:** "Each SLOAD costs 2100 gas cold and 100 warm, adding up in loop-heavy functions."
 **Related:** SSTORE, storage, gas cost
+**Plain:** A smart contract reads a 32-byte data block from its storage, which is more expensive than using memory but less costly than writing new data.
+**Simple:** The contract checks a box labeled 'user123' to see if it has a secret message inside, paying a small fee each time it looks.
 
 ### Calldata
 **Meaning:** The read-only input data passed to a contract function call, containing the function selector and ABI-encoded arguments. Reading it directly saves the gas of copying it to memory. Rollups posted their batches as calldata before the much cheaper blobs existed.
 **Usage:** "Using calldata for external function parameters saves gas compared to memory copies."
 **Related:** ABI encoding, memory, gas optimization
+**Plain:** Calldata is the read-only input sent with a call to a smart contract function. It holds a short function ID and the arguments, and reading it directly avoids the gas cost of copying to memory.
+**Simple:** You hand a clerk a filled-out form. Reading it at the counter costs less than first copying it onto a notepad.
 
 ### Memory (EVM Memory)
 **Meaning:** Volatile, linear byte-addressed memory in the EVM that persists only for the duration of a call, used for temporary computation and return data.
 **Usage:** "Large arrays are built in memory first, then copied to storage in bulk to minimize SSTORE calls."
 **Related:** Stack, storage, calldata, transient storage
+**Plain:** The EVM uses a temporary, linear memory space for quick computations during a call. It disappears after the call ends, so data must be saved elsewhere if needed later.
+**Simple:** You build a list in a sandbox, then copy it to a safe place before the sandbox resets.
 
 ### Stack (EVM Stack)
 **Meaning:** The EVM's LIFO (last-in-first-out) operand stack, holding up to 1024 items of 32 bytes each, used for intermediate computation results.
 **Usage:** "The compiler generates stack operations to handle arithmetic like ADD and MUL."
 **Related:** Memory, opcode, PUSH, POP
+**Plain:** The EVM keeps temporary values in a stack, where the last item added is the first one taken out. It holds up to 1024 items.
+**Simple:** You stack plates while washing. You can only grab the top one, which is the last one you added.
 
 ### Transient Storage (EIP-1153)
 **Meaning:** Temporary storage that persists only for the duration of a transaction, enabling cheaper reentrancy guards and intermediate state without permanent SSTORE costs.
 **Usage:** "Transient storage provides a gas-efficient reentrancy lock that resets each transaction."
 **Related:** TSTORE, TLOAD, reentrancy guard, storage
+**Plain:** Transient storage holds data only until the current transaction ends, then erases it. It costs less than permanent storage, so it suits short-lived notes like a reentrancy lock (a flag that blocks repeat entry).
+**Simple:** While building a block house, you jot steps on a clipboard. When you finish, the clipboard is wiped, but the house stays.
 
 ### TSTORE/TLOAD
 **Meaning:** EVM opcodes (EIP-1153) for reading and writing transient storage slots, costing 100 gas like memory operations instead of thousands for persistent storage.
 **Usage:** "We migrated the reentrancy guard to TSTORE/TLOAD to cut 2000 gas per call."
 **Related:** Transient storage, SSTORE, gas
+**Plain:** TSTORE and TLOAD are commands in Ethereum's blockchain system that let smart contracts temporarily store and retrieve data. They use less gas than regular storage commands, making transactions cheaper.
+**Simple:** A smart contract uses TSTORE to save a number for a moment, then TLOAD to get it back, like leaving a note on a desk and picking it up later.
 
 ### Function Selector
 **Meaning:** The first 4 bytes of keccak256(function signature), used to identify which function is being called from calldata's starting bytes.
 **Usage:** "The fallback dispatcher reads the 4-byte function selector to route calls to implementations."
 **Related:** Calldata, ABI, dispatch, keccak256
+**Plain:** A function selector is a four-byte ID taken from a hash (a scrambled fingerprint) of a function's name and parameter types. A call's first bytes carry it, so the contract knows which function to run.
+**Simple:** A mailroom clerk reads the short code at the top of each letter, then sends the letter to the worker that code names.
 
 ### Fallback Function
 **Meaning:** A special function invoked when a contract receives Ether without calldata or when no function selector matches, enabling proxy forwarding and payable behavior.
 **Usage:** "The proxy's fallback function delegate-calls to the implementation for all unknown selectors."
 **Related:** Receive function, proxy, delegatecall, dispatch
+**Plain:** A fallback function is the default code a contract runs when a call matches no other function. Proxy contracts use it to pass unknown calls on to another contract.
+**Simple:** A front desk gets a request matching no listed service, so its default rule hands it to the back office to handle.
 
 ### Receive Function
 **Meaning:** A special payable function triggered when a contract receives plain Ether transfers (empty calldata), separate from the fallback function.
 **Usage:** "The receive function accepts direct ETH transfers and emits a Deposit event."
 **Related:** Fallback function, payable, Ether transfer
+**Plain:** A receive function is the special code a contract runs when it gets plain Ether with no data attached. Calls with data that match no function go to the fallback function instead.
+**Simple:** You send ETH to a contract's address with no message attached. The contract's receive function runs automatically and accepts the payment.
 
 ### Constructor
 **Meaning:** A special function executed once at contract deployment to initialize state variables and perform setup, with its code excluded from deployed bytecode.
 **Usage:** "The constructor sets the initial owner and mints the pre-mine to the deployer."
 **Related:** Deployment, init code, bytecode, immutable variables
+**Plain:** A constructor is a function that runs only when a smart contract is first created. It sets up initial values and prepares the contract for use, but its code isn't included in the final contract code.
+**Simple:** A shop owner copies prices and the manager's name into the shop's records on opening day. The instruction sheet is used once, then thrown away.
 
 ### Immutable Variables
 **Meaning:** State variables assigned only in the constructor and embedded directly in bytecode, allowing cheaper reads than storage slots since they're immutable after deployment.
 **Usage:** "Making the token address immutable saves an SLOAD on every function that reads it."
 **Related:** Storage, constant, bytecode, gas optimization
+**Plain:** An immutable variable is set once in the constructor, when the contract is deployed, and can never change afterward. Its value is copied into the contract's code, so reading it costs less than reading storage.
+**Simple:** A shop prints its tax rate on every receipt pad on opening day. Clerks read the pad instead of opening the ledger, saving effort.
 
 ### Bytecode
 **Meaning:** The compiled EVM machine code deployed on-chain, consisting of opcodes that the EVM executes, beginning with deployment code and runtime code.
 **Usage:** "The deployed bytecode is only 5KB, well under the 24KB contract size limit."
 **Related:** Opcodes, deployment, EIP-170, init code
+**Plain:** Bytecode is the compiled machine code the Ethereum Virtual Machine (EVM) runs, made of low-level instructions called opcodes. Compiling a smart contract produces it, and the deployed version is stored on the blockchain.
+**Simple:** A cook translates a recipe into numbered button presses for a machine. The machine only understands those presses, so it follows them exactly.
 
 ### Init Code (Creation Code)
 **Meaning:** The deployment bytecode that runs once during contract creation, constructing runtime code and returning it for storage on-chain.
 **Usage:** "Init code executes the constructor logic and returns the runtime bytecode to be stored."
 **Related:** Bytecode, constructor, deployment, runtime code
+**Plain:** Init code runs once when a smart contract is created. It builds the contract's main code and sends it to be stored on the blockchain.
+**Simple:** A setup crew (init code) builds the shop (runtime code) once, then leaves. Only the finished shop stays open for customers.
 
 ### Runtime Code (Deployed Bytecode)
 **Meaning:** The persistent bytecode stored at a contract address after deployment, executed on subsequent calls to the contract.
 **Usage:** "The runtime code size must stay under 24,576 bytes per EIP-170."
 **Related:** Bytecode, init code, contract size limit
+**Plain:** After a smart contract is deployed, its runtime code stays stored at the contract's address. Every later call to that address runs this code.
+**Simple:** A shop posts its instructions at a fixed address. Each time a customer arrives, staff follow those same posted steps.
 
 ### CREATE / CREATE2
 **Meaning:** EVM opcodes for deploying new contracts; CREATE derives address from sender+nonce, while CREATE2 uses deployer address, salt, and init-code hash for deterministic addresses.
 **Usage:** "CREATE2 lets us precompute the contract address before deployment using a salt."
 **Related:** Factory pattern, address prediction, salt, counterfactual
+**Plain:** CREATE and CREATE2 deploy new contracts. CREATE derives the address from the creator and its nonce (a running counter); CREATE2 uses the creator, a chosen salt, and a hash of the setup code.
+**Simple:** A builder combines their name, a chosen word, and the plan's fingerprint. Anyone repeating that math learns the shop's address before it opens.
 
 ### Contract Address (Deterministic)
 **Meaning:** An address computed deterministically from deployment parameters (CREATE2) or nonce sequence (CREATE), enabling pre-funding and counterfactual deployment patterns.
 **Usage:** "The deterministic CREATE2 address received funds before the contract was actually deployed."
 **Related:** CREATE2, salt, counterfactual, address prediction
+**Plain:** A deterministic contract address follows fixed rules: CREATE uses the creator and its nonce (a running counter); CREATE2 uses the creator, a salt, and a code hash. So it can be known, even funded, before deployment.
+**Simple:** A fixed formula gives the address of a shop not yet built. A friend mails a gift there, and it's waiting when the shop opens.
 
 ### Factory Pattern
 **Meaning:** A contract that deploys other contracts, often using CREATE2 for deterministic addresses and minimal proxies (clones) for gas-efficient replication.
 **Usage:** "The factory uses EIP-1167 clones to deploy thousands of wallets cheaply."
 **Related:** CREATE2, clone, minimal proxy
+**Plain:** A factory is a smart contract whose job is to deploy other contracts. It often uses CREATE2 for predictable addresses and small clone contracts to make each new copy cheap.
+**Simple:** A key-cutting machine makes a new key whenever a customer asks. A factory contract likewise creates a new contract each time someone requests one.
 
 ### Minimal Proxy (EIP-1167)
 **Meaning:** A tiny 45-byte proxy pattern that delegate-calls to a shared implementation, enabling gas-efficient contract cloning without redeploying full bytecode.
 **Usage:** "Each user vault is a minimal proxy pointing to the same implementation, saving deployment gas."
 **Related:** Proxy, clone, factory, delegatecall
+**Plain:** A minimal proxy is a tiny contract, about 45 bytes, that passes each call to one shared contract holding the real code. Many copies stay cheap because that full code is deployed only once.
+**Simple:** Fifty shop counters each have a sticky note saying 'ask the head office.' Staff there answer every question, so only one full manual exists.
 
 ### Diamond Proxy (EIP-2535)
 **Meaning:** A multi-facet proxy standard where one contract delegates different functions to multiple implementation contracts ("facets"), enabling modular upgrades beyond size limits.
 **Usage:** "The diamond proxy splits the lending logic across three facets to bypass the 24KB limit."
 **Related:** Proxy, facets, loupe, modularity
+**Plain:** A diamond proxy is one contract that sends each function call to a helper contract called a facet. Splitting logic this way allows piece-by-piece upgrades and gets past one contract's size limit.
+**Simple:** A front desk sends billing questions to the billing office and shipping questions to the shipping office. Replacing one office changes only that service.
 
 ### UUPS Proxy (Universal Upgradeable Proxy Standard)
 **Meaning:** An upgradeable proxy pattern (ERC-1822) where the upgrade logic lives in the implementation contract rather than the proxy, moving authority to the logic contract.
 **Usage:** "The UUPS proxy's implementation validates upgrades before allowing proxy pointer updates."
 **Related:** Proxy, upgrade, implementation, ERC-1822
+**Plain:** A UUPS proxy keeps its upgrade function in the logic contract, not in the proxy. Upgrading means calling that function through the proxy; it validates the request, then points the proxy to new code.
+**Simple:** A shop's counter passes requests to a back office. The steps for swapping in a new back office are written there, not at the counter.
 
 ### Transparent Proxy
 **Meaning:** An upgradeable proxy pattern where admin calls are distinguished from user calls by msg.sender checks, preventing admin from accidentally triggering implementation logic.
 **Usage:** "The transparent proxy prevents the admin address from calling user functions."
 **Related:** Proxy, admin, selector clash
+**Plain:** A transparent proxy checks who is calling. Admin calls go to its own management functions; everyone else's calls are forwarded to the contract's logic, so the admin can't accidentally trigger user functions.
+**Simple:** A receptionist checks each visitor's badge. Managers go to the management room; everyone else is sent to the service desk.
 
 ### Selector Clash (Function Selector Collision)
 **Meaning:** A vulnerability where a proxy admin function selector collides with an implementation function selector, causing unintended behavior in transparent proxies.
 **Usage:** "Selector clash protection ensures admin functions can't be shadowed by implementation functions."
 **Related:** Transparent proxy, function selector, collision
+**Plain:** Every function is called by a short ID called a selector. A selector clash happens when a proxy's admin function and a logic-contract function share the same ID, so a call may run the wrong one.
+**Simple:** Two offices share one room number. A visitor asking for that number is sent to the wrong office.
 
 ### Storage Gap (Reserved Slots)
 **Meaning:** Unused storage slots reserved in upgradeable contracts to prevent new variables from colliding with future implementations' storage layout during upgrades.
 **Usage:** "The contract reserves a 50-slot gap for future state variables without layout shifts."
 **Related:** Storage layout, upgrade safety, reserved slots
+**Plain:** A storage gap is a block of unused storage slots an upgradeable contract reserves. Later versions can add new variables there instead of shifting existing ones, which would scramble saved values.
+**Simple:** A bookshelf leaves a few empty slots after the first section. New books fill those slots, so every later section's books stay in place.
 
 ### Inheritance Linearization (C3)
 **Meaning:** Solidity's method of ordering base contracts via C3 linearization to resolve diamond inheritance, ensuring consistent storage layout and override resolution.
 **Usage:** "C3 linearization determines which base contract's function wins in multiple inheritance."
 **Related:** Solidity, inheritance, override, storage layout
+**Plain:** When a Solidity contract inherits from several parents, C3 linearization puts them into one fixed order. That order decides which parent's version of a function wins and keeps storage layout consistent.
+**Simple:** Three relatives each set a bedtime rule. A fixed ranking list says whose rule wins, so the house always follows one.
 
 ### Modifier
 **Meaning:** A reusable piece of code that wraps function execution, commonly used for access control (onlyOwner), reentrancy guards (nonReentrant), and validation.
 **Usage:** "The onlyOwner modifier reverts if msg.sender isn't the contract owner."
 **Related:** Access control, function behavior, reusability
+**Plain:** A modifier is a code snippet that runs before or after a function. It checks conditions like ownership or prevents certain actions to secure the code.
+**Simple:** A lock on a door only lets the owner enter. Before opening, it checks if the person has the key.
 
 ### Event / Log
 **Meaning:** A record emitted by a contract via the LOG opcode, stored in transaction receipts for off-chain indexing, significantly cheaper than storage writes.
 **Usage:** "Transfer events let indexers track token movements without scanning every balance slot."
 **Related:** LOG opcode, indexing, receipt, off-chain
+**Plain:** A contract creates a record when something happens, like a transfer. This record is stored separately from main data, making it cheaper to track changes later.
+**Simple:** When you send a token, the blockchain notes it in a list. This list helps others see who got the token without checking every account.
 
 ### Keccak256 (Hash Function)
 **Meaning:** The cryptographic hash function (often called SHA3) used throughout Ethereum for addresses, function selectors, storage slots, and Merkle trees.
 **Usage:** "The mapping slot is keccak256(key ++ slotNumber) for dynamic storage access."
 **Related:** Hash, address derivation, storage slot, selector
+**Plain:** Keccak256 is a hash function: it turns any input into a fixed-length code, and the same input always gives the same code. Ethereum uses it for addresses, function selectors, and storage locations.
+**Simple:** A scrambling machine turns any sentence into a short code. The same sentence always gives the same code; changing one letter gives a totally different one.
 
 ### Mapping (Solidity)
 **Meaning:** A key-value store in contract storage where each entry's slot is derived via keccak256(key, slot), providing gas-efficient lookup without iteration.
 **Usage:** "The balances mapping uses address as key, with slot values derived per-account."
 **Related:** Storage slot, hash, dictionary
+**Plain:** A mapping stores values under keys, like an address's balance. Solidity calculates each value's storage slot from the key and the mapping's own slot number, so lookups are direct with no searching.
+**Simple:** A locker room assigns each person a shelf by a formula using their name. Asking for a name goes straight to its shelf, no searching.
 
 ### Bytes32 Slot Packing
 **Meaning:** Storing multiple small values (uint128, bool, address) in a single 32-byte storage slot to reduce SSTORE costs via packing optimization.
 **Usage:** "Packing two uint128 values into one slot halves storage costs for paired counters."
 **Related:** Storage layout, SSTORE, optimization
+**Plain:** Packing stores several small values, such as two 16-byte numbers, together in one 32-byte storage slot. Fewer slots are used, so fewer costly storage writes are needed.
+**Simple:** Two small items share one rented locker instead of two lockers. You pay for one locker's rent, so the cost drops.
 
 ### Immutable / Constant
 **Meaning:** Constant and immutable variables are embedded in bytecode rather than stored, offering free reads but only settable at compile or deployment time respectively.
 **Usage:** "The immutable token address avoids SLOADs, unlike a regular storage variable."
 **Related:** Bytecode embedding, deployment, gas savings
+**Plain:** Constant values are fixed when the code is compiled, and immutable values are fixed once at deployment. Both are copied into the contract's code instead of storage, so reading them costs less.
+**Simple:** A shop's name is painted on its sign when built; its tax rate is printed on receipt pads at opening. Neither changes or needs ledger lookups.
 
 ### Assembly (Yul)
 **Meaning:** Solidity's low-level inline assembly language (Yul) providing direct EVM opcode access for gas optimizations and complex operations not exposed in Solidity.
 **Usage:** "Inline assembly optimized the library's math operations, cutting gas by 30%."
 **Related:** Yul, opcodes, gas optimization, low-level
+**Plain:** Inline assembly lets Solidity developers write low-level EVM instructions directly, using a language called Yul. It can lower gas fees and handle tasks plain Solidity doesn't expose.
+**Simple:** A developer rewrites a math step as direct low-level instructions. The contract may then need less gas, the fee paid for running code, each time.

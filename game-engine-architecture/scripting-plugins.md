@@ -2,208 +2,292 @@
 **Meaning:** A scripting interpreter or JIT embedded in the engine (Lua, Python, JS, custom bytecode) letting gameplay logic run without recompiling native code.
 **Usage:** "We run gameplay abilities on an embedded Lua VM for fast iteration."
 **Related:** script bindings, sandboxed scripts, script hot reload, bytecode compilation
+**Plain:** A built-in program inside the game engine that runs scripts in an easier language, so gameplay rules can change without rebuilding the engine's core code.
+**Simple:** A designer edits a text file to make a sword hit harder, restarts the level, and it works without rebuilding the whole game.
 
 ### script bindings (binding layer)
 **Meaning:** The generated or hand-written layer exposing engine types and functions to the script VM, marshalling values across the boundary.
 **Usage:** "The binding layer exposes the ECS world so scripts can spawn entities."
 **Related:** embedded scripting VM, binding generation, native-managed interop, opaque handles
+**Plain:** A connecting layer that lets scripts use the engine's objects and functions, converting values as they pass between the two sides.
+**Simple:** A translator at a meeting lets the designer ask the engine to "spawn a dragon," and passes the answer back.
 
 ### binding generation
 **Meaning:** Auto-producing binding glue from reflected type metadata or interface descriptions, keeping bindings in sync with engine APIs.
 **Usage:** "Binding generation rebuilds the Lua wrappers whenever a header changes."
 **Related:** script bindings, reflection-based bindings, reflection-based serialization, editor extensibility
+**Plain:** Automatically producing the connecting code between engine and scripts from descriptions of the engine's types, so the connection stays up to date when the engine changes.
+**Simple:** The engine adds a new "jump height" setting, and the script connection updates itself, so nobody types it by hand.
 
 ### reflection-based bindings
 **Meaning:** Deriving script bindings from runtime type information instead of manual wrappers, so new properties are exposed automatically.
 **Usage:** "Reflection-based bindings picked up the new component fields with no extra code."
 **Related:** binding generation, property grid, type-tagged serialization, script bindings
+**Plain:** Script connections built by reading the engine's own description of its types while running, instead of hand-written wrappers, so newly added properties appear in scripts automatically.
+**Simple:** Add a "color" setting to a lamp, and scripts can change the lamp's color right away, with no extra work.
 
 ### native-managed interop (interop marshalling)
 **Meaning:** Crossing the boundary between native engine code and managed/script objects, converting representations and managing lifetimes.
 **Usage:** "Interop marshalling copies the vector across the boundary once per call."
 **Related:** script bindings, script object lifetime, garbage collection bridging, value marshalling
+**Plain:** Passing data and objects between the engine's fast core code and code running in a managed or script language, converting the format each side uses and tracking how long objects stay alive.
+**Simple:** A list of numbers handed from the engine to a script gets rewritten in the script's format, like converting dollars to euros at a border.
 
 ### script object lifetime (GC bridging)
 **Meaning:** Keeping native objects alive while scripts reference them and collecting them when scripts drop references, via handles or reference counting.
 **Usage:** "Script object lifetime pins the entity until the script releases its handle."
 **Related:** garbage collection bridging, opaque handles, generational index, object lifetime
+**Plain:** Engine objects are kept alive while scripts still refer to them and cleaned up once scripts let go, tracked with stand-in tokens (handles) or by counting references.
+**Simple:** A library book can't be recycled while someone still has it checked out; once returned and unwanted, it's cleared away.
 
 ### garbage collection bridging (handle pinning)
 **Meaning:** Coordinating the script VM's collector with native memory so neither side frees an object the other still uses.
 **Usage:** "Garbage collection bridging pins native buffers the VM may still touch."
 **Related:** script object lifetime, opaque handles, free list, leak detection
+**Plain:** Coordinating the script side's automatic memory cleanup with the engine's own memory, so neither side frees something the other side is still using.
+**Simple:** Two roommates share a fridge: neither throws out the milk until both confirm they're done with it.
 
 ### opaque handles in scripts
 **Meaning:** Representing native objects in scripts as integer handles rather than wrapped objects, avoiding marshalling cost and lifetime ambiguity.
 **Usage:** "Pass the entity as an opaque handle; scripts never see the raw pointer."
 **Related:** script object lifetime, generational index, entity handle, script bindings
+**Plain:** Scripts refer to engine objects by plain numbers instead of wrapped copies of them. This avoids conversion costs and confusion over who owns the object.
+**Simple:** A coat check ticket: you hold number 17, not the coat, and hand the ticket over when you need it.
 
 ### value marshalling
 **Meaning:** Converting values between native and script representations (strings, arrays, structs) at the binding boundary.
 **Usage:** "Value marshalling converts the C++ vector into a script table per call."
 **Related:** native-managed interop, script bindings, binding generation, script memory management
+**Plain:** Converting values such as text, lists or grouped data between the engine's format and the script's format whenever they cross from one side to the other.
+**Simple:** Each time a shopping list goes from the engine to the script, it gets rewritten in the script's handwriting.
 
 ### sandboxed scripts
 **Meaning:** Running scripts with restricted capabilities (no raw file or network access unless granted) so untrusted content can't damage the host.
 **Usage:** "Sandboxed scripts get a limited API surface with explicit file grants."
 **Related:** capability model, mod loading, embedded scripting VM, plugin architecture
+**Plain:** Scripts run with limited powers, with no direct access to files or the network unless allowed, so untrusted content cannot harm the main program or computer.
+**Simple:** A downloaded game level can move doors and spawn enemies, but cannot open your photos folder.
 
 ### capability model (permissions)
 **Meaning:** Declaring what a script or plugin may do (files, network, UI) enforced at load time and shown to users.
 **Usage:** "The capability model asks permission before a mod opens a network socket."
 **Related:** sandboxed scripts, mod manifest, plugin architecture, mod loading
+**Plain:** A script or plugin states up front what it may do, such as using files, the network or the screen. The engine enforces this when loading it and shows the list to users.
+**Simple:** Installing a mod pops up: "This mod wants internet access. Allow?" Saying no keeps it offline.
 
 ### plugin architecture
 **Meaning:** Structuring the engine so features load as separate modules at runtime or link time, extending behavior without touching core code.
 **Usage:** "The plugin architecture lets audio vendors ship their mixer as a module."
 **Related:** dynamic loading, plugin API surface, plugin lifecycle, mod loading
+**Plain:** Designing an engine so features come as separate add-on pieces loaded while running or when built, adding behavior without changing the core code.
+**Simple:** Like adding a new lens to a camera body: the camera gains a feature without being taken apart.
 
 ### dynamic loading (shared library)
 **Meaning:** Loading code at runtime from DLLs/shared objects, resolved by symbol or registered factory, enabling plugins without relinking.
 **Usage:** "Dynamic loading scans the plugins folder and loads every DLL at startup."
 **Related:** plugin architecture, plugin ABI stability, plugin discovery, static linking
+**Plain:** Loading code from separate library files while the program runs, finding its functions by name or registration, so plugins work without rebuilding the main program.
+**Simple:** At startup, the game checks a folder, finds a new add-on file, and switches it on, no reinstall needed.
 
 ### plugin ABI stability
 **Meaning:** Keeping the binary interface between engine and plugins stable across versions so plugins don't need recompiling for every engine update.
 **Usage:** "Plugin ABI stability means third-party modules survive engine patch releases."
 **Related:** dynamic loading, plugin API surface, semantic versioning for plugins, C ABI
+**Plain:** Keeping the low-level, compiled connection between engine and plugins unchanged across versions, so existing plugins keep working without being rebuilt after each engine update.
+**Simple:** A phone charger keeps the same plug shape across new phone models, so old chargers still fit.
 
 ### plugin API surface
 **Meaning:** The documented interfaces and callbacks a plugin implements or uses; the contract between engine and extension.
 **Usage:** "Keep the plugin API surface small: everything else is internal."
 **Related:** plugin architecture, public API surface, plugin lifecycle, C ABI
+**Plain:** The documented set of functions and event hooks a plugin can use or must provide, acting as the agreement between the engine and its extensions.
+**Simple:** A wall socket's shape is the deal: any appliance with the right plug works, whatever is inside the wall.
 
 ### plugin lifecycle (load, init, unload)
 **Meaning:** The states a plugin passes through (discovered, loaded, initialized, active, unloaded) with defined callbacks at each transition.
 **Usage:** "The plugin lifecycle guarantees init runs after all dependencies load."
 **Related:** dynamic loading, plugin discovery, unload safety, module lifecycle
+**Plain:** The stages a plugin goes through, from found, to loaded, set up, running, and finally removed, with a defined function called at each change of stage.
+**Simple:** Like a hotel guest: checks in, unpacks, stays, then checks out, with front desk steps at each point.
 
 ### plugin discovery
 **Meaning:** Scanning folders or manifests at startup to find available plugins and read their metadata before loading.
 **Usage:** "Plugin discovery reads each DLL's metadata to check version compatibility."
 **Related:** plugin lifecycle, dynamic loading, mod manifest, semantic versioning for plugins
+**Plain:** At startup, the engine searches folders or description files to find available plugins and read their details before loading any of them.
+**Simple:** Before a party, you read every RSVP card to see who's coming and what they'll bring, before opening the door.
 
 ### mod loading
 **Meaning:** Loading user or third-party content modifications (assets, scripts, plugins) on top of the base game with conflict resolution.
 **Usage:** "Mod loading applies load-order rules so later mods override earlier ones."
 **Related:** mod manifest, mod dependency resolution, plugin architecture, sandboxed scripts
+**Plain:** Loading changes made by players or other creators, such as new art, scripts or add-ons, on top of the base game, and settling which wins when two clash.
+**Simple:** Two mods both change the knight's armor; the game follows the load order and uses the one loaded last.
 
 ### mod manifest
 **Meaning:** A metadata file describing a mod (name, version, dependencies, load order) used by the loader to validate and arrange content.
 **Usage:** "The mod manifest declares the mod's dependency on the base expansion."
 **Related:** mod loading, mod dependency resolution, capability model, GUID
+**Plain:** A small description file listing a mod's name, version, what it depends on and its load order, which the loader uses to check and arrange content.
+**Simple:** A label on a care package: who it's from, version two, and "open after package A."
 
 ### mod dependency resolution
 **Meaning:** Ordering and validating mods so dependencies load before dependents and conflicts are detected or resolved by priority.
 **Usage:** "Mod dependency resolution topologically sorts the load order at launch."
 **Related:** mod manifest, mod loading, dependency graph, semantic versioning for plugins
+**Plain:** Arranging and checking mods so each one loads after the mods it needs, and spotting clashes or settling them by priority.
+**Simple:** Putting on clothes: socks must go on before shoes. The game sorts mods the same way before starting.
 
 ### content mods vs code mods
 **Meaning:** Distinguishing mods that swap assets/data from those adding executable code, since they have different safety and loading models.
 **Usage:** "Content mods ship through the asset pipeline; code mods load as plugins."
 **Related:** mod loading, asset pipeline, plugin architecture, data-driven design
+**Plain:** Telling apart mods that only swap art or data from mods that add runnable code, because they need different safety checks and loading methods.
+**Simple:** A new hat picture is just swapped in; a mod that adds new enemy behavior gets stricter checks before it runs.
 
 ### script hot reload (live scripting)
 **Meaning:** Replacing script code in a running engine, re-binding changed functions while preserving state where possible.
 **Usage:** "Script hot reload swapped the ability logic without restarting the level."
 **Related:** hot reload, embedded scripting VM, editor extensibility, cvar
+**Plain:** Swapping in changed script code while the engine keeps running, reconnecting the updated functions and keeping current game data where possible.
+**Simple:** A designer fixes a jumping bug, saves, and the character jumps correctly at once, without restarting the level.
 
 ### editor extensibility
 **Meaning:** Letting tools and workflows be extended by scripts or plugins (custom properties, panels, importers) without editing editor core.
 **Usage:** "Editor extensibility lets designers add custom property editors as scripts."
 **Related:** script bindings, plugin architecture, property grid, command palette extensions
+**Plain:** Letting scripts or plugins add to the game editor, such as custom settings, panels or file importers, without changing the editor's own core.
+**Simple:** A designer adds a "weather" panel to the level editor, so teammates can set rain with a slider.
 
 ### async scripts (coroutine scripting)
 **Meaning:** Writing scripted logic as coroutines that yield while waiting, expressing async flows (wait, fade, spawn) linearly.
 **Usage:** "Async scripts let the dialogue sequence await voice lines naturally."
 **Related:** coroutine, fiber job, embedded scripting VM, event-driven architecture
+**Plain:** Script logic is written so it can pause while waiting, like for a fade or a sound, and continue later. Step-by-step timed sequences read top to bottom.
+**Simple:** A cutscene script: fade out, wait until the line is spoken, then show the hero, all written in simple order.
 
 ### script threading model
 **Meaning:** Deciding whether the VM runs on the main thread, a worker, or per-world threads, and how callbacks reenter engine state.
 **Usage:** "Our script threading model keeps the VM on the main thread for simplicity."
 **Related:** main-thread ownership, deferred commands, embedded scripting VM, job system
+**Plain:** The decision about where the script runner works, on the main game thread, a helper thread, or one per game world, and how its callbacks safely touch engine data.
+**Simple:** All script work happens on the main lane of a road, so two cars never try to grab the same parking spot.
 
 ### reentrancy guard
 **Meaning:** Preventing script callbacks from re-entering engine state at unsafe moments, e.g., queuing calls during iteration.
 **Usage:** "The reentrancy guard defers script spawns issued mid-update."
 **Related:** deferred commands, main-thread ownership, event bus, script callbacks
+**Plain:** A safety check that stops scripts from changing engine data at a risky moment, for example by queueing their requests while the engine is going through a list.
+**Simple:** While counting players in a room, new arrivals wait at the door until the count is finished.
 
 ### script error handling (exceptions across boundary)
 **Meaning:** Catching script-level errors and translating them into engine diagnostics without crashing the host.
 **Usage:** "Script error handling logs the Lua traceback and keeps the game running."
 **Related:** crash handler, embedded scripting VM, error list, logging
+**Plain:** Catching errors in scripts and turning them into engine error reports instead of letting them crash the whole program.
+**Simple:** A broken mod quest throws an error; the game logs it and keeps running instead of closing.
 
 ### bytecode compilation
 **Meaning:** Compiling script source to bytecode ahead of or at load time for faster startup and smaller parse work.
 **Usage:** "Bytecode compilation cuts script load time on cold start."
 **Related:** embedded scripting VM, tiered compilation, script hot reload, asset packaging
+**Plain:** Converting script text into a compact, pre-digested form before or during loading, so scripts start faster and need less reading work.
+**Simple:** Pre-chopped vegetables let dinner start right away, instead of chopping everything when guests arrive.
 
 ### tiered compilation (JIT tiers)
 **Meaning:** Starting scripts in a fast interpreter and upgrading hot paths to JIT-compiled code as they prove valuable.
 **Usage:** "Tiered compilation JITs the combat loop after it runs hot."
 **Related:** bytecode compilation, embedded scripting VM, profiling, throughput
+**Plain:** Scripts first run in a quick-start, slower mode. Parts that run very often are later converted into faster machine code while the game runs.
+**Simple:** A new worker follows the manual slowly at first; for tasks done all day, they learn shortcuts and speed up.
 
 ### data-driven design (tables as data)
 **Meaning:** Expressing content (items, abilities, dialogue) as data read by generic systems instead of hard-coded logic.
 **Usage:** "Data-driven design lets designers tune the whole economy from tables."
 **Related:** embedded scripting VM, asset pipeline, prefab, configuration scripting
+**Plain:** Game content such as items, abilities and dialogue is written as data that general-purpose code reads, instead of being built into the code itself.
+**Simple:** A designer changes a sword's price from 50 to 60 in a spreadsheet, and the shop updates with no code change.
 
 ### configuration scripting
 **Meaning:** Using small scripts or expressive data files for engine/game configuration that would be tedious as static config.
 **Usage:** "Configuration scripting generates variant loadouts from rules."
 **Related:** engine configuration, cvar, data-driven design, asset pipeline
+**Plain:** Using small scripts or flexible data files for engine or game settings that would be tedious to write out as fixed setting lists.
+**Simple:** Instead of listing a hundred outfit combos by hand, a short rule says "mix every hat with every coat."
 
 ### WASM modules (WebAssembly plugins)
 **Meaning:** Running sandboxed, portable plugins as WebAssembly modules with a defined host API, safe across platforms.
 **Usage:** "WASM modules let us ship gameplay mods that run identically everywhere."
 **Related:** sandboxed scripts, plugin architecture, capability model, dynamic loading
+**Plain:** Plugins packaged as WebAssembly, a portable code format that runs in a sealed-off space and can only use functions the engine offers, working the same across platforms.
+**Simple:** One mod file works on Windows, Mac and Linux alike, and can only touch what the game hands it.
 
 ### C ABI (cross-language interop)
 **Meaning:** A stable C-callable interface used as the lingua franca between engine, plugins and other languages.
 **Usage:** "Expose the plugin boundary over a C ABI so any language can link it."
 **Related:** plugin ABI stability, native-managed interop, dynamic loading, plugin API surface
+**Plain:** A stable way of calling functions that follows the C language's simple rules, used as the common meeting point so the engine, plugins and code in other languages can call each other.
+**Simple:** Travelers from many countries all speak simple English at the airport, so everyone can be understood.
 
 ### unload safety (unload dependencies)
 **Meaning:** Ensuring plugins and scripts can unload without dangling references: draining jobs, cancelling timers, releasing handles.
 **Usage:** "Unload safety waits for in-flight script jobs before unmapping the DLL."
 **Related:** plugin lifecycle, job cancellation, graceful shutdown, dynamic loading
+**Plain:** Making sure plugins and scripts can be removed without leaving anything pointing at them: finishing their running work, cancelling their timers and releasing what they hold.
+**Simple:** Before a food truck leaves the fair, it serves waiting customers, cancels future orders and returns its rented tables.
 
 ### plugin state persistence
 **Meaning:** Saving and restoring a plugin's or mod's user data across sessions in its own storage namespace.
 **Usage:** "Plugin state persistence keeps the mod's settings between launches."
 **Related:** engine configuration, mod manifest, graceful shutdown, cvar
+**Plain:** Saving a plugin's or mod's user data between sessions and loading it back later, kept in its own separate storage area.
+**Simple:** You set a mod's map to dark mode, close the game, and next time it's still dark.
 
 ### script callbacks (native to script)
 **Meaning:** The engine invoking script functions in response to events (collisions, timers, input) through the binding layer.
 **Usage:** "Register a script callback so the ability fires when the projectile hits."
 **Related:** script bindings, event bus, embedded scripting VM, reentrancy guard
+**Plain:** The engine calls functions in scripts when events happen, such as collisions, timers or button presses, through the connecting layer between them.
+**Simple:** An arrow hits a barrel and the game rings the script's doorbell: "something hit you," so the barrel explodes.
 
 ### script memory management
 **Meaning:** Budgeting and limiting the VM's heap so scripts cannot exhaust engine memory, with quotas per realm or mod.
 **Usage:** "Script memory management caps each mod's VM heap at 256 MB."
 **Related:** memory budget, embedded scripting VM, garbage collection bridging, sandboxed scripts
+**Plain:** Setting and enforcing a memory budget for scripts so they cannot use up all the engine's memory, with limits per mod or area.
+**Simple:** Each mod gets its own fixed-size shelf; one messy mod can't fill the whole storeroom.
 
 ### script profiling
 **Meaning:** Measuring script execution time and allocations per function or realm to find slow gameplay logic.
 **Usage:** "Script profiling shows the pathfinding callback dominates VM time."
 **Related:** profiling, job profiling, embedded scripting VM, script memory management
+**Plain:** Measuring how much time and memory each script function or area uses, to find gameplay logic that slows the game down.
+**Simple:** A stopwatch on every worker shows one person sorting mail takes most of the day.
 
 ### script debugging (breakpoints, REPL)
 **Meaning:** Tooling for stepping through, breakpointing and interactively evaluating script code inside the running engine.
 **Usage:** "Script debugging lets us pause the ability script and inspect its state."
 **Related:** embedded scripting VM, error list, script error handling, editor tools
+**Plain:** Tools for pausing script code inside the running engine, moving through it step by step, and typing commands to check or try things live.
+**Simple:** The game freezes right when the boss attacks, and you look at the boss's health and plans before resuming.
 
 ### bytecode vs tree-walking
 **Meaning:** The VM design choice between compiling source to bytecode for speed or interpreting a parse tree for simplicity and dynamic behavior.
 **Usage:** "Bytecode vs tree-walking decided our load time versus flexibility tradeoff."
 **Related:** bytecode compilation, embedded scripting VM, tiered compilation, script hot reload
+**Plain:** A design choice for a script runner: convert code into compact instructions for speed, or step through its sentence structure directly for simplicity and flexibility.
+**Simple:** Translate a cookbook once for fast cooking, or read the original and work out each sentence as you go.
 
 ### serialized script state
 **Meaning:** Persisting script-side data (variables, mod settings, runtime state) alongside saves with stable keys.
 **Usage:** "Serialized script state stores the mod's inventory in the save file."
 **Related:** plugin state persistence, type-tagged serialization, engine configuration, graceful shutdown
+**Plain:** Saving script data, such as variables, mod settings and current progress, with the game's save files, using names that stay the same so it loads back correctly.
+**Simple:** A mod's extra backpack holds three potions; after saving and reloading, the potions are still there.
 
 ### asset overrides (mod overrides)
 **Meaning:** Letting mods replace base assets by path or GUID, with fallback to the original when the override is absent.
 **Usage:** "Asset overrides let the mod swap the helmet texture without touching base files."
 **Related:** mod loading, GUID, redirectors, asset database
+**Plain:** Mods replace the game's original files, like images or sounds, by matching their name or ID. When no replacement exists, the original is used.
+**Simple:** A mod swaps the helmet picture for a pirate hat. Remove the mod and the normal helmet returns.

@@ -6,183 +6,257 @@ Terms for how engineers plan, review and work together across teams.
 **Meaning:** A document that proposes a change, design or new feature and invites feedback from stakeholders before implementation. RFCs are the standard way to reach consensus on architecture and process changes.
 **Usage:** "Open an RFC for the new caching layer; we need input from storage and ops before December."
 **Related:** ADR, design review, consensus, proposal
+**Plain:** A written proposal for a change, design or feature, shared so people can give feedback before anyone builds it. It is a common way to agree on major changes.
+**Simple:** Before repainting the shared hallway, a neighbor posts a note with color options and asks everyone for opinions.
 
 ### ADR (architecture decision record)
 **Meaning:** A markdown file that records a technical decision, its context, options considered, and the resulting consequence. ADRs are archived for future reference and audit.
 **Usage:** "The ADR for the database choice lives in docs/adr/001-database-choice.md."
 **Related:** RFC, decision, documentation, design
+**Plain:** A short document that records one technical decision: why it was needed, which options were considered and what follows from the choice. These are kept for later reference.
+**Simple:** A family writes down why they chose the blue car over the red one, so nobody wonders years later.
 
 ### design review (design critique, architecture review)
 **Meaning:** A scheduled meeting where a team reviews a proposed design, RFC or ADR to surface risks, trade-offs and missing requirements. Design reviews catch problems early.
 **Usage:** "The design review for the API versioning change surfaced the breaking-change risk; we added a deprecation plan."
 **Related:** RFC, ADR, consensus, feedback
+**Plain:** A planned meeting where a team looks over a proposed design to find risks, trade-offs and missing needs before building starts.
+**Simple:** Before building a treehouse, friends study the drawing and notice the ladder doesn't reach the door.
 
 ### code review norms (review culture, PR etiquette)
 **Meaning:** The shared expectations and conventions for writing and conducting code reviews, including checklist items, response time and merge criteria. Norms improve review speed and quality.
 **Usage:** "Our code review norm is to post inline comments within two hours and merge after all resolved."
 **Related:** code review, PR, feedback, merge
+**Plain:** A team's shared expectations for checking each other's code changes, such as what to look for, how fast to respond and when a change may be merged in.
+**Simple:** A book club agrees: give feedback within two days, be kind, and only finalize the chapter once all notes are addressed.
 
 ### threat model (security threat model, attack surface)
 **Meaning:** A structured analysis of potential security threats to a system, including attack vectors, assets and mitigations. Threat modeling is best done early in design.
 **Usage:** "The threat model identified that the admin API needs rate limiting and audit logging."
 **Related:** security, risk, attack surface, mitigation
+**Plain:** A structured look at how a system could be attacked: what is worth protecting, which ways in exist and what defenses apply. It works best early in design.
+**Simple:** Before moving in, you walk around the house listing every door and window and decide which need locks.
 
 ### RFC process (RFC workflow, proposal process)
 **Meaning:** The defined steps for submitting, reviewing and approving an RFC, typically including drafting, comment period, decision and ADR publication. A formal process ensures decisions are documented and visible.
 **Usage:** "The RFC process requires a two-week comment period and a champion to sponsor the change."
 **Related:** RFC, review, ADR, governance
+**Plain:** The agreed steps for writing, discussing, deciding on and recording a proposal for change. A set process makes sure decisions are written down and visible.
+**Simple:** Club rules: post your idea, wait two weeks for comments, then members vote and the result goes in the notebook.
 
 ### code review (pull-request review, PR review)
 **Meaning:** A structured examination of a change by one or more peers before merge. Code reviews catch bugs, enforce style and spread knowledge across the team.
 **Usage:** "The code review caught the off-by-one error; the author fixed it and we merged."
 **Related:** PR, merge, feedback, quality
+**Plain:** One or more teammates examine a proposed change before it is added to the shared code. It catches bugs, keeps the style consistent and spreads knowledge.
+**Simple:** Before an essay goes out, a classmate reads it and spots a missing word, which you fix.
 
 ### review checklist (review criteria, rubric)
 **Meaning:** A defined set of items to check during a code review, such as tests, documentation, complexity and style. A checklist makes reviews consistent and faster.
 **Usage:** "The review checklist requires: unit tests, no new CC > 30, and alignment with the design doc."
 **Related:** code review, criteria, quality, consistency
+**Plain:** A fixed list of things to check when reviewing a change, such as tests, notes and readability. It makes reviews consistent and quicker.
+**Simple:** Before takeoff, the pilot ticks through the same printed list every time: fuel, flaps, doors.
 
 ### pull request (PR, merge request)
 **Meaning:** A feature of hosting platforms such as GitHub to propose changes, discuss them and request review before they are merged into another branch. The PR is the unit of change and review.
 **Usage:** "Open a PR against main; the pipeline will run and the team will review."
 **Related:** merge, branch, review, CI
+**Plain:** A feature of code hosting sites where you propose changes, discuss them and ask for review before they are merged into another version of the code.
+**Simple:** You suggest an edit to a shared recipe; others comment, and the owner decides whether to add it to the cookbook.
 
 ### merge conflict (conflict, three-way merge)
 **Meaning:** A situation where two changes modify the same lines and the tool cannot automatically reconcile them. Must be resolved manually before merge.
 **Usage:** "There's a merge conflict in the config file; both sides added different defaults."
 **Related:** version control, git, resolve, rebase
+**Plain:** Two separate changes alter the same lines, and the tool can't decide how to combine them. A person must choose the right result before the changes can be merged.
+**Simple:** Two people edit the same sentence in a shared document differently. Someone has to decide which wording stays.
 
 ### branch protection rule (protected branch, branch rule)
 **Meaning:** A repository setting that requires status checks, reviews or other conditions before pushes to a branch are allowed. Common on main and release branches.
 **Usage:** "The main branch rule requires a passing CI check and at least two approvals before merge."
 **Related:** CI, review, protected branch, push
+**Plain:** A team can set rules for accepting changes into a shared line of code called a branch. The rules can require another person’s approval or successful tests.
+**Simple:** You save your changes on your own branch. The project blocks them from joining the main branch until a teammate approves.
 
 ### RFC champion (sponsor, owner)
 **Meaning:** The person who initiates an RFC, drives the discussion to consensus and ensures the decision is documented in an ADR. The champion is not necessarily the implementer.
 **Usage:** "Alice is the RFC champion for the new feature flag framework; she'll write the ADR."
 **Related:** RFC, ADR, decision, sponsor
+**Plain:** The person who starts a proposal, steers discussion until people agree and makes sure the decision is written down. They don't have to be the one who builds it.
+**Simple:** One neighbor gathers opinions about the new playground, settles the debate and records the choice, though builders do the work.
 
 ### decision log (decision registry, decisions file)
 **Meaning:** A file or database that records all significant design and process decisions, typically with context, rationale and date. A decision log prevents re-debating the same questions.
 **Usage:** "The decision log is in docs/decision-log.md; every ADR gets an entry there."
 **Related:** ADR, RFC, decision, registry
+**Plain:** A file or database listing all significant decisions with their reasons, context and date. It stops people from arguing over the same questions again.
+**Simple:** A household notebook records "no pets until 2027, because of allergies," ending the same dinner debate each month.
 
 ### onboarding (new hire, initiation)
 **Meaning:** The process of integrating a new engineer into a team, including environment setup, codebase orientation and first productive contribution. Good onboarding reduces time-to-productivity.
 **Usage:** "The onboarding guide walks through the repo structure, the CI pipeline and the first good first issue."
 **Related:** new hire, orientation, productivity, mentorship
+**Plain:** Bringing a new engineer into a team: setting up their tools, showing them around the code and helping them make a first useful contribution.
+**Simple:** On a new job's first day, a colleague shows you the desk, the coffee machine and gives you a simple first task.
 
 ### mentorship (guidance, buddy system)
 **Meaning:** Ongoing guidance from an experienced engineer to a less experienced one, typically involving code reviews, career advice and knowledge transfer. Mentorship accelerates growth and retention.
 **Usage:** "My mentor reviewed my first three PRs and gave feedback on both code and communication."
 **Related:** onboarding, growth, knowledge sharing, retention
+**Plain:** Ongoing guidance from an experienced engineer to a newer one, through feedback on their work, career advice and sharing know-how.
+**Simple:** An older chess player watches your games each week and explains which moves were smart and which weren't.
 
 ### knowledge sharing (knowledge transfer, guild)
 **Meaning:** Practices that spread know-how across a team or organization, such as tech talks, shared docs and guild meetings. Prevents information silos.
 **Usage:** "The weekly guild meeting is the primary venue for knowledge sharing on distributed tracing."
 **Related:** guild, tech talk, documentation, silo
+**Plain:** Habits that spread know-how across a team or company, such as talks, shared documents and regular group meetings. They prevent knowledge from being trapped with a few people.
+**Simple:** The family's best cook writes recipes on cards and shows everyone, so dinner doesn't depend on one person.
 
 ### guild (chapter, community of practice)
 **Meaning:** A cross-team group that meets regularly to share knowledge, standardize practices and discuss trends. Guilds are voluntary and focus on a topic or domain.
 **Usage:** "The data guild meets biweekly to discuss new storage technologies and share lessons learned."
 **Related:** knowledge sharing, community, topic, meetup
+**Plain:** A voluntary group of people from different teams who meet regularly around one topic to share what they've learned and agree on common practices.
+**Simple:** Gardeners from different streets meet monthly to swap tips about tomatoes and agree on the best compost.
 
 ### retro (post-mortem, post-incident review)
 **Meaning:** A structured reflection after a sprint or incident, focusing on what went well, what didn't and action items for improvement. Retros are a core agile practice.
 **Usage:** "The sprint retro produced three action items: improve the test setup, fix the flaky integration and update the docs."
 **Related:** incident, action item, agile, improvement
+**Plain:** A structured look back after a work period or a problem: what went well, what didn't and what to change next time.
+**Simple:** After a messy camping trip, the family lists what worked, what failed, and decides to pack the tent first next time.
 
 ### sprint (iteration, timebox)
 **Meaning:** A fixed-length iteration, typically two weeks, during which a team commits to delivering a set of features or fixes. Sprints provide a regular cadence for planning and review.
 **Usage:** "We're in sprint 43; the goal is to ship the new dashboard by the end of the iteration."
 **Related:** agile, iteration, planning, review
+**Plain:** A fixed stretch of time, often two weeks, in which a team commits to finishing a chosen set of tasks. It gives a regular rhythm for planning and reviewing.
+**Simple:** A family picks three chores for each two-week stretch, then checks off what got done before choosing the next three.
 
 ### agile (iterative, scrum)
 **Meaning:** A software development methodology based on iterative progress, collaboration and flexibility. Agile emphasizes working software over comprehensive documentation and responds to change over following a plan.
 **Usage:** "We're using agile with two-week sprints and weekly stakeholder demos."
 **Related:** sprint, scrum, iteration, flexibility
+**Plain:** A way of building software in small repeated steps, working closely together and adjusting as needs change. It values working results over heavy paperwork and change over rigid plans.
+**Simple:** Instead of planning a whole garden upfront, you plant one bed, see what grows, and adjust the next bed.
 
 ### scrum (framework, sprint framework)
 **Meaning:** An agile framework that structures work into sprints, with defined roles (product owner, scrum master) and ceremonies (planning, daily stand-up, review, retro). Scrum provides a process for managing complex product development.
 **Usage:** "We use scrum with a two-week sprint cycle and a dedicated scrum master."
 **Related:** agile, sprint, roles, ceremonies
+**Plain:** A specific way of working in short fixed periods, with set roles like the person deciding priorities and the person running the process, and regular meetings to plan, check in daily, show results and reflect.
+**Simple:** A school project team meets briefly each morning, has one captain choosing priorities, and shows progress every two weeks.
 
 ### daily stand-up (daily scrum, morning sync)
 **Meaning:** A short, time-boxed team meeting (usually fifteen minutes) where each member reports what they did yesterday, what they'll do today and any blockers. Stand-ups surface impediments early.
 **Usage:** "The daily stand-up revealed the CI pipeline is broken; the team fixes it before lunch."
 **Related:** agile, scrum, blockers, impediment
+**Plain:** A team meets briefly each day, usually for about fifteen minutes. Each person says what they did, what they plan next and what is stopping them, so problems come up early.
+**Simple:** Every morning a band huddles briefly: the drummer says a stick broke, so a bandmate brings a spare before practice starts.
 
 ### blockers (impediment, obstacle)
 **Meaning:** Anything that prevents a team member from making progress on their committed work. Blockers are raised in the daily stand-up and resolved by the team.
 **Usage:** "The missing database credential is a blocker for the feature branch; ops is fixing it."
 **Related:** stand-up, impediment, standup, resolve
+**Plain:** A blocker is anything that stops someone from moving forward on work they agreed to do. People mention it at the daily team meeting, and the team works to clear it.
+**Simple:** You want to bake a cake but the oven won't turn on. Until someone fixes it, the cake can't happen.
 
 ### CI/CD pipeline (pipeline, delivery pipeline)
 **Meaning:** The automated sequence that builds, tests and deploys code on every change. CI/CD pipelines are the backbone of modern software delivery, enabling fast and reliable releases.
 **Usage:** "The CI/CD pipeline runs unit tests, integration tests and then deploys to staging."
 **Related:** pipeline, CI, CD, deployment
+**Plain:** A chain of automatic steps runs every time code changes: it builds the program, tests it and puts it live. This lets teams release new versions quickly without doing each step by hand.
+**Simple:** Like a car wash line: every car rolls in, gets soaped, rinsed and dried automatically, then drives out ready.
 
 ### canary release (canary, incremental rollout)
 **Meaning:** Deploying a new version to a small subset of users or instances first, then expanding if no errors appear. Canary releases limit risk and provide real-world validation.
 **Usage:** "The canary is at 5 percent; monitor the error rate before expanding."
 **Related:** deployment, feature flag, blue-green, gradual rollout
+**Plain:** A new version goes to a small group of users or machines first. If no errors show up, more people gradually get it, which limits harm from a bad release.
+**Simple:** A café tries a new muffin recipe on just one table first. Everyone likes it, so the next day the whole café gets it.
 
 ### blue-green deployment (blue/green, dual deployment)
 **Meaning:** Running two identical production environments and switching traffic from one to the other. Blue is current, green is new; rollback is instant by reversing the switch.
 **Usage:** "Blue-green lets us roll back instantly if the new version has issues."
 **Related:** deployment, canary, rollback, traffic shaping
+**Plain:** Two identical live setups run side by side: one serves users now, the other holds the new version. Traffic is switched over, and switching back undoes the release instantly.
+**Simple:** A theater has two identical stages. The new show is set up on the second; if it flops, the curtain simply reopens on the first.
 
 ### release train (train, coordinated release)
 **Meaning:** A scheduled, coordinated release of multiple interrelated services or features, often aligned across teams. Release trains ensure consistency and reduce the risk of incompatibilities.
 **Usage:** "The release train is scheduled for Q4; all services must be ready by the freeze date."
 **Related:** release, coordination, freeze, compatibility
+**Plain:** Several connected services or features are released together on a planned schedule, often across many teams. Shipping them together helps make sure they work with each other.
+**Simple:** A train leaves at noon sharp. Every team's cargo must be loaded by then, or it waits for the next train.
 
 ### release freeze (code freeze, feature freeze)
 **Meaning:** A period before a release during which no new code or features are merged into the release branch. Freeze ensures stability and allows the team to focus on testing and bug fixes.
 **Usage:** "The release freeze starts on December 1; no new features after that date."
 **Related:** release, stability, testing, bug fixes
+**Plain:** Before a release, a period begins when no new code or features may be added to the version being shipped. The team uses that time to test and fix bugs.
+**Simple:** A week before the school play, no new scenes are added. Everyone just rehearses and fixes mistakes in what's already there.
 
 ### cherry-pick (selective commit)
 **Meaning:** The act of applying a specific commit from one branch to another, typically used to bring a hotfix or a bug fix from main to a release branch without merging the entire branch.
 **Usage:** "We'll cherry-pick the null-pointer fix from main to the 4.2 release branch."
 **Related:** commit, branch, hotfix, merge
+**Plain:** A developer copies one specific saved change from one line of work into another, without bringing along everything else. It's often used to move a single bug fix into a release version.
+**Simple:** Your friend's notebook has twenty recipes; you copy just the one for pancakes into your own notebook.
 
 ### versioning strategy (version scheme, release strategy)
 **Meaning:** The chosen approach for numbering and communicating releases, such as semantic versioning, calendar versioning or internal build numbers. The strategy guides consumers on when breaking changes are expected.
 **Usage:** "We follow semantic versioning; major versions have breaking API changes."
 **Related:** version, semver, release, communication
+**Plain:** A team chooses how to number its releases, for example by importance of change or by date. The numbers tell users when an update might break things they rely on.
+**Simple:** A board game's box says Edition 2 instead of 1.1, warning players the rules changed a lot since the last version.
 
 ### CI check (pipeline check, status check)
 **Meaning:** An automated check reported on a pull request, typically from the CI pipeline. Failing checks block merge until resolved.
 **Usage:** "The CI check failed on the lint step; fix the style violation and re-run."
 **Related:** pipeline, CI, merge, block
+**Plain:** An automatic test result shows up on a proposed code change, usually from the build-and-test pipeline. If a check fails, the change can't be merged until it's fixed.
+**Simple:** A spell-checker puts a red mark on your essay, and the teacher's submit button stays grey until you fix the misspelled word.
 
 ### status check (branch protection, merge gate)
 **Meaning:** A required condition, often a CI check or code review approval, that must pass before a branch merge is allowed. Status checks are a key part of branch protection rules.
 **Usage:** "The status check for the integration test suite is required before merge."
 **Related:** CI, merge, gate, branch protection
+**Plain:** A rule requires certain conditions, such as passing automatic tests or a reviewer's approval, before a change can be merged. These rules protect important lines of work from unchecked changes.
+**Simple:** A turnstile only opens after your ticket scans green and the guard nods. Missing either, you can't go through.
 
 ### code owners (OWNERS, approvers)
 **Meaning:** A file that designates which individuals or teams must approve changes to particular paths in the repository. Code owners are automatically requested for review.
 **Usage:** "The CODEOWNERS file says the auth module requires two approvals from the security team."
 **Related:** review, merge, approval, path
+**Plain:** A file lists which people or teams must approve changes to certain parts of a project. When someone changes those parts, the listed owners are automatically asked to review.
+**Simple:** Anyone can suggest changes to the house, but only the plumber can sign off on anything touching the pipes.
 
 ### approval (review approval, sign-off)
 **Meaning:** A formal go-ahead from a code owner or reviewer to merge a pull request. Approvals are tracked by the version control system and often required in minimum numbers.
 **Usage:** "The PR has two approvals; it meets the team's requirement of one from the author and one from a peer."
 **Related:** review, merge, CODEOWNERS, gate
+**Plain:** A reviewer or owner gives a formal go-ahead to merge a proposed code change. The approvals are recorded, and teams often require a minimum number before merging.
+**Simple:** Before a school trip, the permission slip needs two signatures. With both, you get on the bus.
 
 ### change log (changelog, what's new)
 **Meaning:** A chronological record of all notable changes between releases, including new features, bug fixes, deprecations and breaking changes. Change logs are typically consumer-facing and auto-generated from commit messages.
 **Usage:** "The change log lists the three bug fixes and the new dashboard widget since 3.4.0."
 **Related:** release, version, changelog, artifact
+**Plain:** A change log is a dated list of noticeable changes between releases: new features, fixes, features being phased out and changes that break things. It's written for users, often built from developer notes.
+**Simple:** A game's 'What's New' screen after an update says: fixed the jumping glitch, added a new map, removed the old shop.
 
 ### deprecation policy (sunset policy, retirement policy)
 **Meaning:** Documented rules for marking a feature, API or library as obsolete and planning its removal. Deprecation policies specify timelines, communication and migration support.
 **Usage:** "The deprecation policy gives clients six months' notice and provides a migration guide before removal."
 **Related:** deprecation, version, migration, sunset
+**Plain:** A written set of rules explains how a feature, interface or library gets marked as outdated and later removed. It sets timelines, how users are told and how they're helped to switch.
+**Simple:** A town library posts a notice: the old card catalog closes in six months, and a guide shows how to use the new search screen.
 
 ### sunset (retire, kill)
 **Meaning:** The deliberate act of removing a feature, API or service that is no longer needed. Sunset follows a deprecation period and includes communication to affected users.
 **Usage:** "We're sunsetting the v1 API on June 1; the deprecation period ended May 1."
 **Related:** deprecation, version, migration, removal
+**Plain:** A team deliberately removes a feature, interface or service that is no longer needed. This happens after a warning period, and affected users are told about it.
+**Simple:** After months of signs saying 'closing soon', the old playground is taken down and kids are pointed to the new one.

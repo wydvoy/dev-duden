@@ -2,373 +2,523 @@
 **Meaning:** An object that enables traversing over a container's elements one at a time; encapsulates iteration logic and state.
 **Usage:** "The for-each loop pulls the next element from the iterator until exhaustion."
 **Related:** generator, enumerable, fold, reduce
+**Plain:** An object that hands you the items of a collection one at a time and remembers where it is, so each request gives the next item.
+**Simple:** A ticket dispenser at a deli gives out number 41, then 42, then 43, always remembering the last one.
 
 ### generator (generator)
 **Meaning:** A function that can exit and resume, yielding a sequence of values rather than computing them all at once; language-supported in Python, JS, C#, etc.
 **Usage:** "A generator function uses yield to produce values lazily one at a time."
 **Related:** iterator, yield, lazy evaluation, coroutine
+**Plain:** A function that hands back values one at a time, pausing after each and picking up where it stopped when asked again, instead of making the whole list at once.
+**Simple:** A storyteller tells one chapter each night, then stops, and next night continues exactly where the story paused.
 
 ### select (select)
 **Meaning:** A Go statement that waits on multiple channel operations and proceeds when the first one is ready; provides non-blocking choice.
 **Usage:** "Select between the response channel and the timeout channel to handle either promptly."
 **Related:** channel, goroutine, default, non-blocking
+**Plain:** A Go statement (Go is a programming language) that waits on several message channels at once and continues with whichever one is ready first.
+**Simple:** You wait for either a text from your friend or the bus to arrive, and act on whichever happens first.
 
 ### promise (promise)
 **Meaning:** An object representing the eventual result of an asynchronous operation; a deferred value that may resolve or reject later.
 **Usage:** "The async function returns a promise that resolves with the fetched data."
 **Related:** future, deferred, thenable, async/await
+**Plain:** An object standing in for a result that isn't ready yet. Later it either delivers the value or reports that the work failed.
+**Simple:** A café hands you a buzzer. Later it buzzes when your coffee is ready, or the barista tells you they're out.
 
 ### future (future)
 **Meaning:** A read-only placeholder for a value that will be available at some point in the future; used to query or wait for async computation.
 **Usage:** "Await the future to get the result of the background database query."
 **Related:** promise, thenable, async/await, blocking
+**Plain:** A placeholder you can only read, holding a value that work running in the background will fill in later. You can check on it or wait for it.
+**Simple:** A photo printing kiosk gives you a receipt number; you check it or wait until your prints appear.
 
 ### async/await (async/await)
 **Meaning:** Syntactic sugar for promise-based asynchronous code that looks sequential; the compiler transforms it into a state machine.
 **Usage:** "Mark the function as async and use await to pause until the promise resolves."
 **Related:** promise, future, thenable, coroutine
+**Plain:** A way of writing code that waits for slow tasks while reading like simple step-by-step instructions. Behind the scenes, the language rewrites it into code that pauses and resumes.
+**Simple:** A recipe says 'put the cake in the oven, wait until it's done, then frost it' and you read it top to bottom.
 
 ### decorator (decorator)
 **Meaning:** A function that modifies the behavior of another function or method without changing its source code; often uses @ syntax.
 **Usage:** "@login_required checks authentication before the view function executes."
 **Related:** wrapper, higher-order function, meta-programming, aspect
+**Plain:** A function that wraps another function to change or add to what it does, without editing the original code. Often written with an @ sign above it.
+**Simple:** Before any door in a building opens, a guard checks your badge; the doors themselves were never changed.
 
 ### goroutine pattern (goroutine pattern)
 **Meaning:** Common Go idiom of launching concurrent work with goroutines and coordinating via channels and WaitGroups.
 **Usage:** "The worker pool dispatches tasks via goroutines and waits with WaitGroup for completion."
 **Related:** goroutine, channel, WaitGroup, worker
+**Plain:** In the Go programming language, a common approach: start many small tasks (goroutines) that run at once, pass results through channels (message pipes), and wait until every task finishes.
+**Simple:** A head chef hands orders to several cooks at once, they slide finished plates through a window, and the chef waits for all.
 
 ### smart pointer (smart pointer)
 **Meaning:** A type that wraps a raw pointer and overrides pointer semantics, providing automatic memory management, bounds checking, or other safety features.
 **Usage:** "Use RefCell-wrapped Rc for single-owner shared data with runtime borrowing checks."
 **Related:** RAII, ownership, move semantics, garbage collection
+**Plain:** A wrapper around a raw memory address that adds automatic care, such as freeing memory when it's no longer used or checking access is safe.
+**Simple:** A library book with a due-date tag automatically returns itself to the shelf once nobody is reading it anymore.
 
 ### package (package)
 **Meaning:** A namespace-organizing grouping of code and data; in Go, a directory of .go files; in Python, a directory with __init__.py; in Rust, a crate.
 **Usage:** "The github.com/dude/package provides utility functions for string manipulation."
 **Related:** module, library, namespace, dependency
+**Plain:** A named group of related code files kept together so their names don't clash with others. Each language defines it slightly differently, such as one folder of files.
+**Simple:** A toolbox labeled 'Garden' holds its own shovel, so it never gets mixed up with the shovel in the 'Beach' box.
 
 ### ecosystem (ecosystem)
 **Meaning:** The complete set of libraries, tools, conventions, and community practices surrounding a programming language; often language-specific.
 **Usage:** "The npm ecosystem offers millions of packages for JavaScript projects."
 **Related:** package manager, dependency, library, framework
+**Plain:** Everything that surrounds a programming language: its shared add-on code, tools, habits and community.
+**Simple:** A game console isn't just the box; it's also all the games, controllers, guides and players around it.
 
 ### module (module)
 **Meaning:** A portable, versioned unit of code distribution; in Node.js, a directory with package.json; in Python, a folder with __init__.py; in Rust, a crate.
 **Usage:** "Import the serde module to deserialize JSON into structs."
 **Related:** package, namespace, dependency, library
+**Plain:** A self-contained, versioned unit of code you can share and reuse in other projects. Each language packages it in its own way, often as a folder with a description file.
+**Simple:** You download version 2 of a recipe card set and add it to your cookbook without rewriting any recipes.
 
 ### framework (framework)
 **Meaning:** A reusable API or platform that provides a foundation for building applications; inverts control between the framework and user code.
 **Usage:** "Express is a minimal web framework for Node.js that handles routing and middleware."
 **Related:** library, opinionated, unopinionated, platform
+**Plain:** A ready-made foundation for building apps. Instead of your code calling it, the framework runs the show and calls the pieces of code you plug in.
+**Simple:** A cake shop's assembly line runs itself; you only decide the filling and topping it adds at each stop.
 
 ### library (library)
 **Meaning:** A collection of pre-written code and functions that can be linked into an application to provide specific functionality.
 **Usage:** "Link the math library to use sine, cosine, and square root functions."
 **Related:** module, package, dependency, header
+**Plain:** A collection of ready-made code that you add to your program and call whenever you need a particular job done.
+**Simple:** Instead of building a calculator, you borrow one from a drawer and press its buttons whenever you need math.
 
 ### aspect (aspect)
 **Meaning:** A cross-cutting concern that is applied modularly to multiple parts of a program; often implemented via AOP or decorators.
 **Usage:** "The timing aspect logs how long each business method takes without modifying the method body."
 **Related:** decorator, AOP, cross-cutting concern, interceptor
+**Plain:** A behavior needed in many places of a program, like timing or logging, written once and attached to all those places without editing each one.
+**Simple:** A stopwatch clips onto every runner automatically, timing each race without the runners doing anything differently.
 
 ### cross-cutting concern (cross-cutting concern)
 **Meaning:** A feature or requirement that spans multiple modules of an application, such as logging, security, or caching; cannot be cleanly separated into one section.
 **Usage:** "Error handling is a cross-cutting concern because every operation may raise an exception."
 **Related:** aspect, decorator, AOP, modularization
+**Plain:** A need that shows up across many parts of a program, such as logging, security or saving copies for speed, so it can't be neatly kept in one place.
+**Simple:** Every room in a house needs electricity, so wiring runs through all the walls instead of sitting in one room.
 
 ### unopinionated (unopinionated)
 **Meaning:** A framework or library that makes minimal assumptions about how code should be structured, leaving choices to the developer.
 **Usage:** "Flask is unopinionated so you choose the database, ORM, and templating engine."
 **Related:** framework, opinionated, scaffolding, choice
+**Plain:** Describes a framework or library that assumes little about how you organize your code, leaving most choices to you.
+**Simple:** An empty sketchbook: no lines or templates, so you decide what to draw and where.
 
 ### opinionated (opinionated)
 **Meaning:** A framework or library that makes strong assumptions about the "right" way to structure and build software, reducing decision fatigue.
 **Usage:** "Rails is opinionated about MVC structure, conventions, and tooling out of the box."
 **Related:** framework, unopinionated, convention, decision fatigue
+**Plain:** Describes a framework or library that comes with firm built-in ideas about how to organize and build things, so you make fewer decisions yourself.
+**Simple:** A paint-by-numbers kit tells you which color goes where; you just follow along.
 
 ### yield (yield)
 **Meaning:** A keyword in generator functions that produces a value and suspends execution; the function resumes on the next call.
 **Usage:** "The iterator yields the next prime number each time next() is called."
 **Related:** generator, iterator, lazy evaluation, coroutine
+**Plain:** A keyword inside a generator (a function that gives values one at a time) that hands out one value and pauses; the function continues from there on the next request.
+**Simple:** A card dealer deals you one card and waits; when you ask again, the dealer continues from the same deck.
 
 ### thenable (thenable)
 **Meaning:** An object implementing a `.then()` method thenable-based asynchronous flow; the foundation of promise-like interfaces.
 **Usage:** "Any thenable can be passed to Promise.resolve() and will honor its .then() callbacks."
 **Related:** promise, future, deferred, async/await
+**Plain:** Any object with a then method, which lets you say what to do once a delayed result arrives. Promises are built on this idea.
+**Simple:** Any restaurant that hands you a pager works the same way: when it buzzes, you go get your food.
 
 ### WaitGroup (WaitGroup)
 **Meaning:** A synchronization primitive in Go that waits for a collection of goroutines to finish; increments a counter and decrements as each completes.
 **Usage:** "Call wg.Add(1) before spawning each goroutine; defer wg.Done() inside and wg.Wait() after."
 **Related:** goroutine, channel, synchronization, counter
+**Plain:** A tool in Go (a programming language) that waits until a group of tasks running at the same time have all finished. Its counter goes up per task started, down as each ends.
+**Simple:** A teacher counts five kids out on a field trip and waits at the bus until the count of missing kids reaches zero.
 
 ### sentinel (sentinel)
 **Meaning:** A special value or constant used to mark the end of a list, stream, or search space; often -1 or null.
 **Usage:** "Use nil as a sentinel to indicate no more items in the channel."
 **Related:** terminator, marker, special value, signal
+**Plain:** A special agreed-upon value placed to signal 'this is the end', such as the end of a list or stream. Common choices are -1 or an empty value.
+**Simple:** A runner hands the last baton with a red ribbon tied on, so everyone knows no more runners are coming.
 
 ### pipeline (pipeline)
 **Meaning:** A chain of processing stages where the output of one becomes the input of the next; often constructed with function composition.
 **Usage:** "The data pipeline reads, validates, transforms, and persists each record in sequence."
 **Related:** chain, composition, stage, transformer
+**Plain:** A chain of steps where each step's output becomes the next step's input, so data moves through them in order.
+**Simple:** In a car wash, the car is soaped, then rinsed, then dried, each station taking what the last one finished.
 
 ### currying (currying)
 **Meaning:** The technique of transforming a function that takes multiple arguments into a sequence of functions that each take a single argument.
 **Usage:** "Curry the add function so that add(1)(2) returns 3."
 **Related:** partial application, higher-order function, function composition, point-free style
+**Plain:** Turning a function that takes several inputs at once into a chain of functions that each take just one input.
+**Simple:** Instead of ordering 'large latte with oat milk' at once, you say 'large', then 'latte', then 'oat milk', one answer at a time.
 
 ### partial application (partial application)
 **Meaning:** Fixing a number of arguments of a function, producing a new function of reduced arity.
 **Usage:** "Bind the base URL to create a partial application of the request function."
 **Related:** currying, higher-order function, reduce arity, bind
+**Plain:** Filling in some of a function's inputs ahead of time, which gives you a new function that needs fewer inputs.
+**Simple:** You save a coffee order with 'large, oat milk' already filled in, so next time you only pick the drink.
 
 ### monad (monad)
 **Meaning:** A design pattern from functional programming that encapsulates computation logic via wrap (return) and bind (>>=) operations; used for sequencing effectful computations.
 **Usage:** "The Option monad chains operations that may fail, short-circuiting on None."
 **Related:** functor, applicative, bind, return
+**Plain:** A pattern from functional programming that wraps a value with extra context and offers a way to chain steps on it. It handles side effects or failure so each step stays simple.
+**Simple:** A recipe chain: each step passes the dish on, but if a step fails, the whole chain stops and later steps are skipped.
 
 ### functor (functor)
 **Meaning:** A type constructor that implements map, allowing a function to be applied over or inside the context without unwrapping it.
 **Usage:** "List is a functor: map applies a function to each element and returns a new list."
 **Related:** map, type constructor, applicative, monad
+**Plain:** A container type that lets you apply a function to the values inside it without taking them out first, giving back a container of the same kind.
+**Simple:** A machine paints every egg inside a carton without removing them, and hands back the same carton with painted eggs.
 
 ### applicative (applicative)
 **Meaning:** A abstraction that generalizes functor's map and allows applying a function wrapped in a context to a value wrapped in the same context.
 **Usage:** "The list applicative applies each function in one list to each value in another, producing a cartesian product."
 **Related:** functor, monad, map, apply
+**Plain:** A step beyond a functor: lets you take a function that is itself inside a container and apply it to a value inside the same kind of container.
+**Simple:** One box holds cookie cutters, another holds dough; you use each cutter on each dough without unpacking either box.
 
 ### tail call (tail call)
 **Meaning:** A subroutine call performed as the final action of a function; if the language supports tail call optimization, the stack frame is reused.
 **Usage:** "Scheme guarantees tail-call optimization so recursive functions run in constant stack space."
 **Related:** recursion, stack overflow, optimization, continuation
+**Plain:** A function call made as the very last step of a function. Some languages then reuse the current call's memory slot instead of adding a new one, so long chains don't run out of room.
+**Simple:** A relay runner hands off the baton and leaves the track, so the track never gets crowded however many legs there are.
 
 ### continuation (continuation)
 **Meaning:** A representation of the "rest of the computation" at a given point; used in CPS transformation and coroutine implementation.
 **Usage:** "A continuation captures the remainder of the computation so the coroutine can resume later."
 **Related:** CPS, coroutine, control flow, Scheme
+**Plain:** A way to capture 'everything that is left to do' from a certain point in a program, so the work can be paused and resumed later.
+**Simple:** You put a bookmark in a cookbook mid-recipe, noting the remaining steps, then come back later and continue.
 
 ### lazy evaluation (lazy evaluation)
 **Meaning:** Expressions are not evaluated until their values are needed; supports infinite data structures and performance optimization.
 **Usage:** "Haskell uses lazy evaluation so `take 5 [1..]` produces the first five naturals without computing the rest."
 **Related:** generator, iterator, coroutine, thunk
+**Plain:** A program waits to calculate a value until something actually needs it. This makes it possible to describe endless lists and skip work that's never used.
+**Simple:** A pizza shop only bakes a pizza when someone orders it, even though its menu lists endless topping combinations.
 
 ### strict evaluation (strict)
 **Meaning:** Expressions are evaluated as soon as they are bound; the default evaluation strategy in most imperative languages.
 **Usage:** "OCaml uses strict evaluation by default; arguments are evaluated before the function call."
 **Related:** lazy evaluation, strict, evaluation strategy, argument
+**Plain:** A program calculates each value right away when it is assigned, before it is used. Most everyday languages work this way by default.
+**Simple:** A cook prepares every dish on the menu the moment the restaurant opens, before anyone orders.
 
 ### eager evaluation (eager)
 **Meaning:** Synonym for strict evaluation; expressions are evaluated immediately when bound.
 **Usage:** "Java uses eager evaluation; all arguments are evaluated before the function body runs."
 **Related:** strict evaluation, eager, strict, argument
+**Plain:** Another name for strict evaluation: the program works out each value immediately when it is assigned, rather than waiting until it is needed.
+**Simple:** You pack every outfit for a trip the night before, even ones you may never wear.
 
 ### point-free style (point-free)
 **Meaning:** A style of writing functions without explicitly mentioning their arguments; often uses function composition and point-free combinators.
 **Usage:** "The function `compose f g` is point-free because neither `f` nor `g` mentions their arguments explicitly."
 **Related:** currying, function composition, point-free, combine
+**Plain:** Writing a function by joining other functions together, without ever naming the inputs it works on.
+**Simple:** A recipe card says 'wash, then chop, then fry' without ever mentioning which vegetable goes in.
 
 ### tacit programming (tacit)
 **Meaning:** Programming style that avoids naming arguments; combinators and function composition are used instead.
 **Usage:** "Tacit programming point-free style: `((. ) . ()) f g x = f (g x)`."
 **Related:** point-free, function composition, combinator, combinators
+**Plain:** A way of programming that avoids naming function inputs, building new functions by joining existing ones together instead.
+**Simple:** A factory sign reads 'paint then box', describing the line's steps without naming any product that passes through.
 
 ### function composition (function composition)
 **Meaning:** Combining two or more functions such that the output of one becomes the input of the next; denoted (f . g) in mathematics.
 **Usage:** " `(f . g) x = f (g x)` composes `f` and `g` into a new function."
 **Related:** point-free, combine, (f . g), compose
+**Plain:** Joining two or more functions so the output of one feeds straight into the next, creating one new function.
+**Simple:** A juicer's pulp drops straight into a blender, so together they work as one machine making smoothies from whole fruit.
 
 ### higher-order function (higher-order)
 **Meaning:** A function that takes one or more functions as arguments or returns a function as its result.
 **Usage:** "Map is a higher-order function because it takes a function as its first argument."
 **Related:** first-class, map, filter, reduce
+**Plain:** A function that accepts other functions as inputs, or gives back a function as its result.
+**Simple:** A blender with swappable blades: you hand it a blade, and it uses that blade on whatever you put in.
 
 ### first-class (first-class)
 **Meaning:** Values that can be passed as arguments, returned from functions, and assigned to variables just like any other value.
 **Usage:** "In JavaScript, functions are first-class citizens; they can be stored in variables and passed around."
 **Related:** function, value, assign, pass
+**Plain:** Describes values a language treats like any other value: you can store them in variables, pass them into functions and get them back as results.
+**Simple:** Recipes in your house are treated like any item: you can hand one over, file it away or receive one back.
 
 ### callback (callback)
 **Meaning:** A function passed as an argument to another function, which is expected to call it at the appropriate time.
 **Usage:** "The event handler is a callback that the UI framework invokes on click."
 **Related:** higher-order, function, call, event
+**Plain:** A function you hand to another function, which runs it at the right moment, such as when a task finishes.
+**Simple:** You leave your phone number with a repair shop, and they call you when your bike is fixed.
 
 ### async callback (async callback)
 **Meaning:** A callback that is invoked asynchronously, typically after an operation completes; used in event-driven and promise-based code.
 **Usage:** "The `then` callback is invoked when the promise resolves with the result."
 **Related:** callback, promise, then, async
+**Plain:** A callback that runs later, after some slow task such as loading data has finished, rather than right away.
+**Simple:** You order online and leave a note: 'text me when it ships'. Days later, the text arrives.
 
 ### reduce (reduce)
 **Meaning:** A higher-order function that sequentially combines the elements of a collection into a single accumulator value.
 **Usage:** "Reduce the list of numbers to their sum using the + operator."
 **Related:** fold, accumulate, aggregate, iterator
+**Plain:** A function that goes through a collection item by item, combining each one into a running result until only one value is left.
+**Simple:** You drop coins into a jar one by one, and at the end the jar holds one total amount.
 
 ### fold (fold)
 **Meaning:** Similar to reduce; sequentially combines elements of a collection, but may have a base case and associate direction.
 **Usage:** "Fold the list from the right with the concatenation operator to produce a string."
 **Related:** reduce, accumulate, aggregate, list
+**Plain:** Like reduce: combines a collection's items one by one into a single result, but can start from a given starting value and work from either end.
+**Simple:** You stack plates starting on a tray, adding them from the left end of the shelf or the right.
 
 ### accumulate (accumulate)
 **Meaning:** To gather or collect results from a computation over a sequence; often used interchangeably with reduce or fold.
 **Usage:** "Accumulate the squares of a list into a new list of results."
 **Related:** reduce, fold, aggregate, collection
+**Plain:** To gather up results while working through a sequence of items, often used to mean the same as reduce or fold.
+**Simple:** You walk through a store dropping each item you pick into your shopping cart.
 
 ### aggregate (aggregate)
 **Meaning:** To combine multiple values into a single summary value; often used in database contexts or data analysis.
 **Usage:** "Aggregate the sales by region to produce total revenue per region."
 **Related:** reduce, fold, data, summary
+**Plain:** To combine many values into one summary value, such as a total or average, often for databases or data analysis.
+**Simple:** A teacher adds up every student's points to get one total score for each class.
 
 ### summary (summary)
 **Meaning:** A concise representation of the main points; in data analysis, the result of aggregation operations.
 **Usage:** "The summary statistics show count, mean, and standard deviation for each column."
 **Related:** aggregate, statistics, count, mean
+**Plain:** A short version that keeps only the main points. In data analysis, it means the result of combining many values, like totals or averages.
+**Simple:** A fitness app turns a week of workouts into one card: total steps and average sleep.
 
 ### map (map)
 **Meaning:** A higher-order function that applies a given function to each element of a collection, returning a new collection of results.
 **Usage:** "Map the function `x -> x + 1` over the list [1, 2, 3] to produce [2, 3, 4]."
 **Related:** functor, higher-order, element, transform
+**Plain:** A function that runs another function on every item in a collection and gives back a new collection of the results.
+**Simple:** A machine stamps a logo on every T-shirt passing by and hands you a new stack of logo shirts.
 
 ### filter (filter)
 **Meaning:** A higher-order function that selects elements from a collection that satisfy a predicate; returns a new collection.
 **Usage:** "Filter the list of numbers to keep only even values."
 **Related:** higher-order, list, predicate, select
+**Plain:** A function picks items from a list that match a rule and makes a new list with just those items.
+**Simple:** You sort mail by hand, keeping only letters with your name on them.
 
 ### map-filter-reduce (map-filter-reduce)
 **Meaning:** The three fundamental operations of data processing pipelines; each transforms, selects, or summarizes a collection.
 **Usage:** "Use map to transform, filter to select, and reduce to summarize the data."
 **Related:** map, filter, reduce, pipeline
+**Plain:** Three basic steps for working through data: map changes each item, filter keeps only the items you want, and reduce combines what's left into one result.
+**Simple:** Peel every apple, toss out the bruised ones, then blend the rest into one jug of juice.
 
 ### chain (chain)
 **Meaning:** A linked sequence of operations or functions where the output of one becomes the input of the next; common in fluent APIs.
 **Usage:** "The fluent API chains method calls: builder.setMode().setColor().build()."
 **Related:** composition, fluent, method chaining, link
+**Plain:** One function's result becomes the next function's starting point. This lets you do several things in a row, one after the other, without storing intermediate results.
+**Simple:** You add numbers: 2 plus 3, then that result plus 5. Each step uses the answer from the last.
 
 ### fluent API (fluent API)
 **Meaning:** An API designed for method chaining; each method returns an object that supports the next method call.
 **Usage:** "The builder pattern uses a fluent API so calls can be cascaded: configure().style().finish()."
 **Related:** chain, method chaining, builder, DSL
+**Plain:** A set of commands designed so each call returns something you can call the next command on right away, letting you chain them in one line.
+**Simple:** Ordering at a sandwich counter: 'bread, then turkey, then cheese, then toast it', one request leading straight into the next.
 
 ### method chaining (method chaining)
 **Meaning:** A style of calling multiple methods on the same object in a single expression; each method returns the object itself.
 **Usage:** "Set the options with method chaining: opt1().opt2().opt3().value()."
 **Related:** fluent API, configure, return this, builder
+**Plain:** Calling several actions on the same object one after another in a single line, because each action returns the object again.
+**Simple:** Telling a robot 'sit, then shake, then roll over' in one breath, and it does each in turn.
 
 ### builder pattern (builder pattern)
 **Meaning:** A creational design pattern that separates the construction of a complex object from its representation; often uses a fluent API.
 **Usage:** "Use a builder to construct the configuration step by step: builder.setTimeout(30).setRetries(5).create()."
 **Related:** pattern, creational, object, fluent API
+**Plain:** A design approach that builds a complicated object step by step through a helper, separating how it's put together from the finished result.
+**Simple:** At a burger kiosk you tap bun, patty, cheese and sauce, then press Finish to get your custom burger.
 
 ### strategy pattern (strategy pattern)
 **Meaning:** A behavioral design pattern that enables selecting an algorithm at runtime; encapsulates each algorithm in a separate class.
 **Usage:** "The sorting context uses the strategy pattern to switch between quicksort and mergesort at runtime."
 **Related:** pattern, behavioral, algorithm, runtime
+**Plain:** A design approach where each way of doing a task is packaged separately, so the program can swap which one it uses while running.
+**Simple:** A map app lets you switch between driving, walking or biking directions for the same trip.
 
 ### observer pattern (observer pattern)
 **Meaning:** A behavioral design pattern where an object (subject) maintains a list of dependents (observers) and notifies them of state changes.
 **Usage:** "The subject notifies all observers when its data changes; each observer updates its display."
 **Related:** pattern, behavioral, subject, dependency
+**Plain:** A design approach where one object keeps a list of others that want updates and notifies all of them whenever its state changes.
+**Simple:** You and friends follow a band's page; when the band posts a new show, everyone's phone gets notified.
 
 ### decorator pattern (decorator pattern)
 **Meaning:** A structural design pattern that adds behavior to objects dynamically without affecting other objects of the same class.
 **Usage:** "Wrap the core stream in a compression decorator to add transparent compression."
 **Related:** pattern, structural, dynamic, transparent
+**Plain:** A design approach that adds behavior to one particular object by wrapping it, without changing other objects of the same kind.
+**Simple:** You put a protective case with a kickstand on your phone; your friend's identical phone stays unchanged.
 
 ### singleton pattern (singleton pattern)
 **Meaning:** A creational design pattern that ensures a class has only one instance and provides a global point of access to it.
 **Usage:** "The database connection uses the singleton pattern so there is only one active connection."
 **Related:** pattern, creational, instance, global
+**Plain:** A design approach that makes sure only one copy of a certain object ever exists, and gives the whole program one shared way to reach it.
+**Simple:** An office has one shared printer; everyone sends jobs to that same printer, and nobody can add another.
 
 ### factory pattern (factory pattern)
 **Meaning:** A creational design pattern that provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created.
 **Usage:** "The factory method creates the appropriate logger subclass based on the configuration."
 **Related:** pattern, creational, interface, subclass
+**Plain:** A design approach where a shared method creates objects, but more specific versions of it can decide exactly which kind of object gets made.
+**Simple:** You order 'a vehicle' from a toy shop; the car branch sends a car, the boat branch sends a boat.
 
 ### adapter pattern (adapter pattern)
 **Meaning:** A structural design pattern that allows incompatible interfaces to work together; converts the interface of one class into another expected by clients.
 **Usage:** "The adapter makes the old API work with the new system by converting its interface."
 **Related:** pattern, structural, incompatible, interface
+**Plain:** A design approach that sits between two parts that don't fit together, translating one's way of talking into the form the other expects.
+**Simple:** A travel plug adapter lets your phone charger fit a foreign wall socket.
 
 ### proxy pattern (proxy pattern)
 **Meaning:** A structural design pattern that provides a surrogate or placeholder for another object to control access to it.
 **Usage:** "The proxy controls access to the remote service, handling connection and authentication."
 **Related:** pattern, structural, surrogate, remote
+**Plain:** A design approach where a stand-in object takes requests in place of the real one, controlling when and how the real object is reached.
+**Simple:** A receptionist takes your request, checks your appointment, then lets you see the doctor.
 
 ### mixin (mixin)
 **Meaning:** A class that provides methods that can be used by other classes without being their parent; supports multiple inheritance concepts.
 **Usage:** "The Mixin class provides `draw()` and `serialize()` that other classes can use."
 **Related:** class, inheritance, trait, capability
+**Plain:** A class (a blueprint for objects) that offers ready-made methods other classes can borrow without it being their parent, a way to mix in features from several sources.
+**Simple:** You add a 'can glow' sticker kit to a toy car and a toy robot; both glow, though they're unrelated toys.
 
 ### trait (trait)
 **Meaning:** A construct that provides reusable pieces of behavior; similar to a interface but can include method implementations.
 **Usage:** "In Rust, a trait defines shared functionality; types implement it with the `impl` block."
 **Related:** interface, capability, mixin, protocol
+**Plain:** A reusable bundle of behavior that types can adopt. Like an interface (a list of required abilities), but it can also include ready-made working code.
+**Simple:** Any toy marked 'Can Swim' must float and paddle; the kit includes a default paddle motor toys can use.
 
 ### mixin class (mixin class)
 **Meaning:** A class whose purpose is to be mixed into other classes; provides methods without being a base class.
 **Usage:** "The `JsonMixin` class adds `to_json()` and `from_json()` to any class that inherits from it."
 **Related:** class, mixin, trait, capability
+**Plain:** A class (a blueprint for objects) made only to be mixed into other classes, adding methods without serving as their main parent.
+**Simple:** A 'save to cloud' button kit you can add to a notes app or a drawing app, giving both a save button.
 
 ### strategy (strategy)
 **Meaning:** A reusable algorithm encapsulated in a class; interchangeable at runtime; part of the strategy pattern.
 **Usage:** "The pricing strategy calculates the price differently based on customer type."
 **Related:** pattern, algorithm, runtime, encapsulate
+**Plain:** One packaged way of doing a task, kept in its own class so it can be swapped for another while the program runs. Part of the strategy pattern.
+**Simple:** A ticket machine uses the 'student discount' rule for students and the 'senior discount' rule for seniors.
 
 ### command pattern (command pattern)
 **Meaning:** A behavioral design pattern that encapsulates a request as an object, thereby allowing for parameterization of clients with different requests.
 **Usage:** "The menu command is encapsulated as a command object that can be executed, undone, or queued."
 **Related:** pattern, behavioral, encapsulate, request
+**Plain:** A design approach that turns a request into an object holding the action and its details, so it can be passed around, run later, queued or undone.
+**Simple:** A waiter writes your order on a slip and pins it in the kitchen queue; it can be cooked later or cancelled.
 
 ### visitor pattern (visitor pattern)
 **Meaning:** A behavioral design pattern that represents an operation to be performed on the elements of an object structure; lets you define a new operation without changing the classes of the elements.
 **Usage:** "The visitor traverses the AST and performs type-checking or code generation."
 **Related:** pattern, behavioral, traverse, element
+**Plain:** A design approach that keeps a new operation in a separate visitor object that walks over a set of items, so you can add operations without changing the items.
+**Simple:** A health inspector visits every shop in a mall and checks each one; the shops don't change to allow the inspection.
 
 ### template method pattern (template method pattern)
 **Meaning:** A behavioral design pattern that defines the skeleton of an algorithm in an operation, deferring some steps to subclasses.
 **Usage:** "The abstract class defines the template method `execute()` with steps that subclasses implement."
 **Related:** pattern, behavioral, algorithm, skeleton
+**Plain:** A design approach where a parent class lays out the fixed steps of a task, while child classes fill in some of those steps their own way.
+**Simple:** Every pizza shop follows dough, sauce, toppings, bake; each shop picks its own toppings.
 
 ### state pattern (state pattern)
 **Meaning:** A behavioral design pattern that allows an object to alter its behavior when its internal state changes; the object appears to change its class.
 **Usage:** "The TCP connection uses the state pattern to handle different states: LISTEN, SYN_RECEIVED, ESTABLISHED."
 **Related:** pattern, behavioral, internal state, change
+**Plain:** A design approach where an object changes how it behaves when its internal condition changes, as if it had become a different kind of object.
+**Simple:** A traffic light's button does nothing when green but starts the walk signal countdown when red.
 
 ### command (command)
 **Meaning:** An object that represents an action to be taken; encapsulates the action and its parameters.
 **Usage:** "The menu command object knows how to execute and undo the action."
 **Related:** command pattern, encapsulate, object, execute
+**Plain:** An object that stands for an action to perform, bundling the action together with the details it needs.
+**Simple:** A TV remote's button stores 'channel 5'; pressing it sends that exact instruction.
 
 ### event (event)
 **Meaning:** A notification that something has happened; often handled by callbacks or listeners in an event-driven system.
 **Usage:** "The button click event triggers the registered handler function."
 **Related:** notification, handler, DOM, signal
+**Plain:** A message that something has happened, such as a click. The program usually responds by running code that was set up to listen for it.
+**Simple:** You tap 'Like' on a photo, and the heart turns red because the app was listening for that tap.
 
 ### event-driven (event-driven)
 **Meaning:** A programming paradigm where the flow of the program is determined by events such as user actions, sensor outputs, or message passing.
 **Usage:** "Node.js is event-driven; I/O callbacks fire when data arrives on the socket."
 **Related:** event, handler, paradigm, reactive
+**Plain:** A way of building programs where what runs next is decided by things that happen, like user clicks, sensor readings or incoming messages.
+**Simple:** A doorbell camera sits idle until someone walks up; then it records and pings your phone.
 
 ### reactive (reactive)
 **Meaning:** A programming paradigm oriented around data flows and the propagation of change; often used for asynchronous data streams.
 **Usage:** "RxJS provides reactive streams for composing asynchronous operations."
 **Related:** event-driven, data flow, observable, stream
+**Plain:** A way of programming built around flows of data, where changes automatically spread to everything that depends on them.
+**Simple:** In a spreadsheet, you change one cell's number and the total at the bottom updates by itself.
 
 ### observable (observable)
 **Meaning:** An object that sends out notifications to its subscribers when its value changes; central to reactive programming.
 **Usage:** "The observable emits a sequence of numbers; the subscriber receives each one."
 **Related:** reactive, data flow, notification, subscriber
+**Plain:** An object that notifies everyone subscribed to it whenever it has a new or changed value. It is central to reactive programming.
+**Simple:** A sports score app pushes each new goal to everyone following the match.
 
 ### subscriber (subscriber)
 **Meaning:** An entity that receives notifications from an observable; subscribes to the data stream and reacts to emitted values.
 **Usage:** "The subscriber prints each value emitted by the observable as it arrives."
 **Related:** reactive, observable, stream, react
+**Plain:** Something that signs up to receive updates from an observable and reacts to each value it sends out.
+**Simple:** You follow a cooking channel, and every new video shows up in your feed for you to watch.
 
 ### stream (stream)
 **Meaning:** A sequence of data elements made available over time; central to reactive and functional reactive programming.
 **Usage:** "The stream of user clicks fires events as the user interacts with the button."
 **Related:** reactive, observable, sequence, data flow
+**Plain:** A series of data items that arrive over time instead of all at once.
+**Simple:** Raindrops landing on a window one after another during a storm.
 
 ### functional reactive programming (FRP)
 **Meaning:** A programming paradigm combining functional programming and reactive programming; models time-varying values and event streams.
 **Usage:** "FRP combines observables and functional operators to build responsive UIs."
 **Related:** reactive, functional, stream, event
+**Plain:** A way of programming that mixes functional programming (building with small, predictable functions) with reactive programming. It treats values that change over time and series of events as things you can transform.
+**Simple:** A music app's progress bar moves smoothly as the song plays, always matching the current time.

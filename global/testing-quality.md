@@ -6,248 +6,348 @@ Terms for test design, verification strategy and measuring how much a suite is w
 **Meaning:** A test that exercises one function or class in isolation, with collaborators replaced by doubles. Fast, deterministic and free to run on every save.
 **Usage:** "The parser has unit tests for every escape sequence; the file reading is mocked."
 **Related:** integration test, test double, isolation, test pyramid
+**Plain:** A unit test checks one small piece of code on its own, with the parts it talks to swapped for simple stand-ins. Such tests are fast, give the same result every time and can run constantly.
+**Simple:** Before building the bike, you test just the bell by itself: ring it, and check it dings.
 
 ### integration test (e2e test)
 **Meaning:** A test that exercises several real components together, at minimum from a public interface through real persistence. End-to-end tests add the network, a browser or the deployed binary.
 **Usage:** "The integration test starts the database in a container and hits the real endpoint."
 **Related:** end-to-end test, test fixture, test pyramid, smoke test
+**Plain:** An integration test checks several real parts working together, such as a public entry point all the way through to real saved data. End-to-end tests go further, including the network or a browser.
+**Simple:** You test the whole coffee machine: pour water, add beans, press start, and check a hot cup comes out.
 
 ### system test (black-box test)
 **Meaning:** A test of a complete deployed artifact against its specification, with no access to internals. It validates the product, not the code structure.
 **Usage:** "The system test drives the released installer on a clean machine."
 **Related:** end-to-end test, acceptance test, contract
+**Plain:** A system test checks a complete, installed product against its written requirements, without looking inside it. It confirms the product works, not how the code is organized.
+**Simple:** A buyer tests a new washing machine at home: load clothes, press start, check they come out clean, never opening the panel.
 
 ### contract test
 **Meaning:** A test that verifies a consumer's assumptions about a provider's interface, usually against a recorded or shared schema. Catches breaking changes without running the whole system.
 **Usage:** "The consumer contract test fails because the response field was renamed."
 **Related:** consumer-driven contract, schema, integration test, mock
+**Plain:** A contract test checks that a program's expectations about another service's interface still match, usually by comparing against a recorded or shared description. It catches breaking changes without running everything together.
+**Simple:** Your phone charger expects a certain plug shape. A quick check shows the new phone's port changed, before you rely on it.
 
 ### test double (mock, stub, fake, spy)
 **Meaning:** A stand-in for a real dependency in a test. A stub returns canned values, a mock verifies calls, a fake is a working simplified implementation, a spy records calls to pass through.
 **Usage:** "Use a fake clock so the retry schedule can be tested in milliseconds."
 **Related:** unit test, mock, isolation, dependency injection
+**Plain:** A test double stands in for a real part during a test. A stub gives preset answers, a mock checks it was called correctly, a fake is a simplified working version and a spy records calls.
+**Simple:** A movie uses a stunt dummy instead of the real actor for the cliff fall.
 
 ### test fixture
 **Meaning:** The known state and data a test starts from, such as a seeded database or a sample file. Shared, mutated fixtures are a leading cause of order-dependent tests.
 **Usage:** "Each test builds its own fixture so they can run in any order."
 **Related:** test isolation, seed data, factory
+**Plain:** A test fixture is the known starting setup and data a test begins with, like a prepared database or sample file. When tests share and change the same setup, their results can depend on run order.
+**Simple:** Before each chess puzzle, the board is set up exactly the same way so everyone starts fairly.
 
 ### test isolation
 **Meaning:** Ensuring a test's result does not depend on other tests, execution order or shared external state. Usually achieved by fresh state per test or by transactional rollback.
 **Usage:** "The suite only fails in parallel: some test is leaking a modified global."
 **Related:** flaky test, test fixture, cleanup, idempotent test
+**Plain:** Each test's result must not depend on other tests, the order they run in or shared outside state. This is usually done by giving every test a fresh start or undoing its changes afterwards.
+**Simple:** Each cook gets a clean kitchen; nobody inherits the last person's spilled flour.
 
 ### test pyramid
 **Meaning:** A heuristic suggesting many fast unit tests, fewer integration tests and very few end-to-end tests. It is about cost and speed of feedback, not a law.
 **Usage:** "We're inverted: 200 end-to-end tests and almost no unit tests, so the suite takes an hour."
 **Related:** test trophy, unit test, integration test, feedback loop
+**Plain:** The test pyramid is a rule of thumb: write many fast tests of small pieces, fewer tests of combined parts and very few full end-to-end tests. It's about cost and speed, not a strict law.
+**Simple:** A restaurant tastes every sauce, checks a few full plates, and does only one complete dinner rehearsal before opening.
 
 ### test trophy
 **Meaning:** An alternative model that emphasizes integration tests and a smaller share of unit and end-to-end tests. Better suited to frontends and CRUD services.
 **Usage:** "For the UI layer we follow the test trophy: most tests render the component with its real store."
 **Related:** test pyramid, integration test, component test
+**Plain:** The test trophy is another approach that puts most effort into tests of parts working together, with fewer tests of tiny pieces or whole-product runs. It suits screen-based apps and simple data services.
+**Simple:** Instead of testing each Lego brick alone, you mostly test small built sections, like a working door on a house.
 
 ### assertion
 **Meaning:** The check inside a test that compares actual to expected and fails the test with a diff. One clear assertion per behaviour keeps failure messages meaningful.
 **Usage:** "The assertion compares the whole document; a field-level assertion hides what changed."
 **Related:** matcher, test case, snapshot
+**Plain:** An assertion is the check inside a test that compares the actual result with the expected one and fails, showing the difference, if they don't match. One clear check per behaviour keeps failures easy to read.
+**Simple:** A recipe test says the cake should weigh one kilo; the scale shows 800 grams, so the test fails.
 
 ### matcher
 **Meaning:** A predicate used in an assertion for partial or structural comparison, such as "contains" or "matches shape". Prefer over exact equality where irrelevant values change.
 **Usage:** "Use a matcher on the ID, don't hard-code the generated timestamp."
 **Related:** assertion, snapshot, golden file
+**Plain:** A matcher is a flexible rule used in a test check, like 'contains' or 'has this shape', instead of demanding an exact match. It's useful when some values change every run and don't matter.
+**Simple:** Checking a party list, you only confirm Sam's name is on it, not the exact order of everyone else.
 
 ### snapshot test (golden file, approval test)
 **Meaning:** A test that compares output against a stored reference produced by a previous run. Powerful for structured output, dangerous when the reference is blindly updated.
 **Usage:** "The snapshot changed in the diff; check it's the change we intended before updating."
 **Related:** golden file, assertion, brittleness, diff review
+**Plain:** A snapshot test compares new output with a saved copy from an earlier run. It's powerful for structured output, but risky if people replace the saved copy without checking what changed.
+**Simple:** You compare today's printed poster with yesterday's approved one; a logo moved, so you check whether that was intended.
 
 ### property-based testing
 **Meaning:** Generating many random inputs and asserting an invariant that must hold for all of them. Failures are shrunk to a minimal counterexample.
 **Usage:** "The property test asserts decode(encode(x)) equals x for any input, including invalid bytes."
 **Related:** fuzzing, shrinking, invariant, generative testing
+**Plain:** The computer creates many random inputs and checks that a rule which must always be true holds for each. When one fails, it's simplified to the smallest example that still breaks.
+**Simple:** Shuffle a deck a thousand ways and check the deck always still has fifty-two cards.
 
 ### shrinking
 **Meaning:** Automatically reducing a failing generated input to the smallest case that still fails. It turns a random failure into a usable reproducer.
 **Usage:** "The framework shrunk the failing case to a one-byte input."
 **Related:** property-based testing, minimal reproducer, fuzzing
+**Plain:** When a randomly generated input makes a test fail, the tool keeps cutting it down to the smallest version that still fails. This turns a random failure into a simple example someone can reproduce.
+**Simple:** A long recipe ruins the cake. You remove steps one at a time until only 'add salt instead of sugar' still ruins it.
 
 ### fuzzing (fuzz testing)
 **Meaning:** Feeding random or mutated input to a program to find crashes, hangs and invariant violations. Coverage-guided fuzzers evolve inputs toward unexplored code.
 **Usage:** "A week of fuzzing on the parser found three out-of-bounds reads."
 **Related:** coverage-guided, corpus, sanitizer, crash signature
+**Plain:** Fuzzing feeds random or slightly altered input into a program to find crashes, freezes and broken rules. Smarter fuzzers adjust their inputs to reach parts of the code not yet tried.
+**Simple:** A toddler mashes random buttons on a TV remote, and eventually the TV freezes on a weird menu.
 
 ### corpus
 **Meaning:** The seed inputs a fuzzer mutates and keeps, growing as new inputs discover new coverage. Persisting the corpus makes fuzzing cumulative rather than restarting daily.
 **Usage:** "Add the crashing file to the corpus so the fuzzer keeps exercising that path."
 **Related:** fuzzing, coverage, regression
+**Plain:** A corpus is the collection of starting inputs a fuzzer changes and keeps, growing whenever a new input reaches new code. Saving it means each fuzzing run builds on the last instead of starting over.
+**Simple:** A puzzle fan keeps a box of the trickiest puzzles so far and starts each session from them instead of from scratch.
 
 ### mutation testing
 **Meaning:** Deliberately introducing small faults into source and checking the suite catches each one. Measures the strength of assertions rather than lines executed.
 **Usage:** "Mutation testing says the suite kills 60 percent of mutants: our assertions are too weak."
 **Related:** mutant, coverage, assertion, survived mutant
+**Plain:** Mutation testing deliberately puts small mistakes into the code and checks whether the tests catch each one. It measures how strong the tests' checks are, not just how much code they run.
+**Simple:** A teacher sneaks a few wrong answers into the answer key to see if the grader spots them.
 
 ### mutant (killed, survived)
 **Meaning:** One generated fault in mutation testing. A mutant is killed when a test fails on it, survived when the suite still passes.
 **Usage:** "The survived mutant flips this comparison and no test notices."
 **Related:** mutation testing, assertion, coverage
+**Plain:** A mutant is one small deliberate mistake added during mutation testing. It's 'killed' when a test fails because of it, and 'survived' when all tests still pass.
+**Simple:** A chef swaps salt for sugar in one dish. A taster notices, so it's caught; if nobody notices, the swap slipped through.
 
 ### coverage (line, branch, path)
 **Meaning:** The proportion of code executed by the suite, measured at line or branch granularity. High coverage with weak assertions proves only that code ran.
 **Usage:** "Branch coverage dropped three percent because the new error path has no test."
 **Related:** mutation testing, assertion, uncovered path, threshold
+**Plain:** Coverage measures how much of the code the tests actually run, counted by lines or by decision branches. High coverage with weak checks only proves the code ran, not that it was correct.
+**Simple:** A tour visits every room in the house, but nobody checks if the lights work in each one.
 
 ### coverage threshold (quality gate)
 **Meaning:** A minimum coverage or quality value a change must meet to merge. Useful as a ratchet against regressions, harmful when it rewards meaningless tests.
 **Usage:** "The gate fails under 80 percent on changed lines, not on the whole repository."
 **Related:** coverage, quality gate, ratchet
+**Plain:** A rule requires a change to meet a minimum coverage or quality level before merging. It can stop things getting worse, but can backfire if it encourages pointless tests just to hit the number.
+**Simple:** A school needs every essay to be at least 500 words, so a student pads theirs with filler to pass.
 
 ### differential testing
 **Meaning:** Running two implementations of the same specification on identical inputs and comparing results. A fast route to finding semantic bugs, including in new optimizations.
 **Usage:** "Run the new code path against the old one on ten thousand random inputs as a differential test."
 **Related:** oracle, property-based testing, shadow mode
+**Plain:** Two separate versions built from the same specification get the same inputs, and their results are compared. Any difference points to a bug, including in new speed improvements.
+**Simple:** Two calculators get the same sums; whenever their answers differ, one of them has a mistake.
 
 ### oracle
 **Meaning:** The authority that decides whether a test outcome is correct, such as a reference implementation, a specification or a golden output. Without a trustworthy oracle a test proves nothing.
 **Usage:** "The old version is the oracle for this optimization; the outputs must match byte for byte."
 **Related:** differential testing, assertion, golden file
+**Plain:** An oracle is whatever decides if a test result is correct, such as a trusted older version, a specification or a saved expected output. Without a trustworthy one, a test proves nothing.
+**Simple:** Checking your math homework, the answer key at the back of the book decides whether each answer is right.
 
 ### smoke test (build verification test)
 **Meaning:** A shallow check that the system starts and the main path works. Its job is a quick signal after a build, not depth.
 **Usage:** "The post-deploy smoke test only logs in and fetches one page, and it catches most broken builds."
 **Related:** sanity check, tracer bullet, canary
+**Plain:** A smoke test is a quick, shallow check that the system starts and the main path works. It gives a fast signal after building, not a deep examination.
+**Simple:** After fixing the car, the mechanic turns the key, sees it start and drives around the block.
 
 ### sanity check
 **Meaning:** A quick manual or automated check that a specific thing is not obviously broken before deeper investigation.
 **Usage:** "Sanity check first: is the config file even present on the new host?"
 **Related:** smoke test, verification, baseline
+**Plain:** A sanity check is a quick look, by hand or automatic, that one specific thing isn't obviously broken before digging deeper.
+**Simple:** The lamp won't light. Before taking it apart, you check whether it's plugged in.
 
 ### regression
 **Meaning:** A behaviour that used to work and now does not, caused by a recent change. Every regression should leave a test behind. A performance regression makes speed or resource use worse than the baseline.
 **Usage:** "The search endpoint returns fewer results: that's a regression from yesterday's pagination work."
 **Related:** regression test, bisection, baseline
+**Plain:** A regression is something that used to work but broke after a recent change. Each one should get a test to stop it returning; a performance regression makes things slower or more resource-hungry than before.
+**Simple:** After a phone update, the flashlight button that always worked does nothing.
 
 ### baseline
 **Meaning:** A measured reference state used to detect change, in tests, performance or snapshots. Without a recorded baseline, "it feels slower" is not evidence. Workload and configuration must stay the same for both measurements.
 **Usage:** "Commit the baseline timing before touching the loop, then compare after."
 **Related:** benchmark, regression, acceptance criteria
+**Plain:** A baseline is a measured starting point you compare against to spot changes in tests, speed or output. Both measurements must use the same workload and settings, or the comparison means nothing.
+**Simple:** You weigh yourself before starting a diet, on the same scale each morning, so later weigh-ins actually show change.
 
 ### acceptance criteria
 **Meaning:** The concrete conditions that define a feature as done and correct. They should be checkable statements, not aspirations.
 **Usage:** "The acceptance criteria say p99 under 300 ms and no new alerts during a deploy."
 **Related:** test case, definition of done, requirement
+**Plain:** Acceptance criteria are the specific conditions that mark a feature as finished and working correctly. They should be statements someone can check, not vague hopes.
+**Simple:** The deal for painting the fence: both sides painted, no drips, done by Sunday. All three checked, job done.
 
 ### test case design (equivalence partitioning, boundary values)
 **Meaning:** Choosing a small set of representative inputs, including the edges where off-by-one errors live. Test the boundaries, not every point between them.
 **Usage:** "Add boundary values at zero, one and the maximum length."
 **Related:** boundary value, edge case, oracle
+**Plain:** Testers pick a small set of inputs that represent groups of similar cases, especially the edges where counting-by-one mistakes happen. They test the boundaries rather than every value in between.
+**Simple:** A ride says riders must be 120 cm or taller. You test a 119 cm kid and a 120 cm kid, not everyone.
 
 ### formal verification (model checking)
 **Meaning:** Proving properties of a design exhaustively by exploring all reachable states, usually on a simplified model. Finds concurrency bugs that no test samples.
 **Usage:** "Model checking found a state where both nodes believe they are leader."
 **Related:** invariant, property-based testing, specification, exhaustive search
+**Plain:** Formal verification proves a design always behaves correctly by checking every state it can possibly reach, usually on a simplified model. It finds timing bugs between parallel parts that tests can miss.
+**Simple:** Instead of playing tic-tac-toe a few times, you list every possible game and confirm none ends with two winners.
 
 ### specification
 **Meaning:** The written statement of required behaviour that tests and implementation both refer to. Ambiguous specifications produce conflicting "correct" implementations.
 **Usage:** "The spec says the field is optional until the order ships; the code treats it as required."
 **Related:** acceptance criteria, contract, oracle
+**Plain:** A specification is the written description of required behaviour that both the tests and the code follow. If it's unclear, different people can build different 'correct' versions.
+**Simple:** Two bakers read 'a small cake' in the order; one bakes a cupcake, the other a whole round cake.
 
 ### railroad diagram
 **Meaning:** A visual grammar chart showing the valid forms a sequence can take. Useful to explain a parser's accepted language to non-implementers.
 **Usage:** "The spec has a railroad diagram for the query syntax so clients can see what's allowed."
 **Related:** grammar, regular expression, specification
+**Plain:** A railroad diagram is a picture of the allowed ways to write something, drawn as tracks you can follow. It explains what input a program accepts to people who didn't build it.
+**Simple:** For a username, follow the tracks: start, then letters, maybe a number, then finish. Any route along the tracks is an allowed username.
 
 ### test-driven development (TDD, red-green-refactor)
 **Meaning:** Writing a failing test before the implementation, then making it pass and cleaning up. Its main benefit is a precise design conversation with the code.
 **Usage:** "Do it test first: write the failing test, then the smallest code that passes."
 **Related:** regression test, refactor, unit test
+**Plain:** Developers first write a test that fails, then write just enough code to pass it, then tidy up. The main benefit is thinking precisely about what the code should do before writing it.
+**Simple:** Before building a birdhouse, you write 'a bird must fit through the door', check it fails, then cut the hole.
 
 ### non-deterministic test (order dependency)
 **Meaning:** A test whose result changes with execution order, timing or shared state. Typical causes are reused identifiers, uncleaned files and parallel mutation.
 **Usage:** "It passes alone and fails in the suite, so the test has an order dependency."
 **Related:** test isolation, flaky test, seed
+**Plain:** A non-deterministic test gives different results depending on run order, timing or shared state. Common causes are reused names, leftover files and tests changing the same things at once.
+**Simple:** A game level is easy if you play it first, but impossible if the level before left a door locked.
 
 ### test data management
 **Meaning:** Producing and refreshing realistic data for tests without leaking personal or production data into test environments.
 **Usage:** "Use anonymised production-shaped data, not a hand-written row with an obvious name."
 **Related:** seed data, anonymisation, fixture
+**Plain:** Teams create and refresh realistic data for testing without copying personal or real customer data into test environments.
+**Simple:** A pharmacy training class practises with made-up patient cards that look real, never actual customers' records.
 
 ### production validation (progressive delivery validation)
 **Meaning:** Verifying a change against real traffic, using metrics and traces rather than tests. The only verification that reflects the real system.
 **Usage:** "Unit tests pass; the real proof is the error rate staying flat while the flag ramps."
 **Related:** canary, feature flag, SLO, observability
+**Plain:** A change is checked against real user traffic using live measurements and traces, not tests. It's the only check that reflects how the real system behaves.
+**Simple:** A restaurant adds a new dish for some diners and watches whether plates come back empty or full.
 
 ### A/B test (split test)
 **Meaning:** Comparing two versions against a measurable metric with random assignment to decide which to keep. Requires a pre-declared metric and enough traffic for a decision.
 **Usage:** "The A/B test is significant on conversion and flat on latency."
 **Related:** experiment, control group, statistical significance, feature flag
+**Plain:** An A/B test randomly shows people one of two versions and compares them on a chosen measurement to decide which to keep. The measurement must be decided beforehand, with enough visitors for a clear answer.
+**Simple:** Half the shop's visitors see a red Buy button, half see green; whichever gets more purchases stays.
 
 ### control group
 **Meaning:** The baseline population in an experiment that receives the current behaviour. Without it, seasonality and other changes get attributed to your feature.
 **Usage:** "Five percent stayed in the control group; without that we couldn't separate the release from the season."
 **Related:** A/B test, treatment, statistical significance
+**Plain:** A control group is the people in an experiment who keep the current version. Without them, changes caused by season or other updates could be wrongly credited to the new feature.
+**Simple:** In a plant experiment, some pots get the new fertilizer and some get plain water, so you can tell what the fertilizer did.
 
 ### statistical significance
 **Meaning:** The probability that an observed difference is not due to chance, given an assumed noise model. Significance is not relevance; a tiny effect can be significant at scale.
 **Usage:** "It's significant but only 0.3 percent better: not worth the added code path."
 **Related:** confidence interval, power, A/B test
+**Plain:** Statistical significance tells whether a measured difference is unlikely to be just random noise, based on assumptions about that noise. A significant result can still be too small to matter.
+**Simple:** A huge test shows a new button gets slightly more taps, far too steady to be luck, yet the gain is too small to matter.
 
 ### confidence interval
 **Meaning:** A range of plausible values for a measured effect at a stated confidence. More informative than a single number because it shows precision.
 **Usage:** "The interval for the speedup spans 5 to 30 percent: the sample is too small to promise anything."
 **Related:** statistical significance, variance, benchmark
+**Plain:** A confidence interval is a range of likely values for a measured effect, stated at a chosen confidence level. It's more informative than one number because its width shows how precise the measurement is.
+**Simple:** A weather app says tomorrow will be 18 to 24 degrees instead of just 21, so you know how unsure it is.
 
 ### smoke vs. happy path
 **Meaning:** The happy path is the main success flow; the term names what most tests cover and what most defects hide outside of. Error handling is the usual blind spot.
 **Usage:** "Every test covers the happy path; nothing tests what happens when the second call fails."
 **Related:** error path, edge case, coverage
+**Plain:** The happy path is the main flow where everything succeeds; most tests cover it, while many bugs hide outside it. Error handling is the part most often left untested.
+**Simple:** You test the vending machine only with exact change and never try a bent coin, which is when it jams.
 
 ### edge case
 **Meaning:** An input or condition at the extreme of the valid range, where behaviour commonly diverges from the normal path.
 **Usage:** "Empty list, single item and one million items are the edge cases to cover."
 **Related:** boundary value, happy path, fuzz input
+**Plain:** An edge case is an input or situation at the very limit of what's allowed, where a program often behaves differently from normal.
+**Simple:** A party game works for four players, but with zero players or a hundred, the score sheet breaks.
 
 ### error path (unhappy path)
 **Meaning:** The code that runs when something fails: retries, rollbacks, fallbacks and error messages. Rarely exercised, frequently fragile.
 **Usage:** "Fault injection is the only way we test the error path; nobody writes tests for the rollback."
 **Related:** fault injection, coverage, retry
+**Plain:** The error path is the code that runs when something fails, like retries, undoing changes, backup options and error messages. It rarely runs, so it often breaks.
+**Simple:** A car's spare tire sits unused for years; on the day of a flat, it turns out to be flat too.
 
 ### test fixture factory
 **Meaning:** A helper that builds valid domain objects with sensible defaults so tests state only the fields that matter. Makes the intent of a test obvious.
 **Usage:** "Use the user factory with one overridden field instead of constructing the whole object."
 **Related:** test fixture, test data, readability
+**Plain:** A test fixture factory is a helper that builds valid sample objects with sensible default values. Tests then set only the fields that matter, making their purpose clear.
+**Simple:** A pizza shop's default order is cheese pizza, medium; to test extra olives, you just add olives instead of describing the whole pizza.
 
 ### test suite health (suite time)
 **Meaning:** How fast and reliable the whole suite is as a signal. A slow or flaky suite gets bypassed, and bypassed gates protect nothing.
 **Usage:** "Suite time is up to 22 minutes, so people are pushing without running it."
 **Related:** flaky test, test quarantine, feedback loop, parallelism
+**Plain:** Suite health is how fast and reliable the whole set of tests is as a warning signal. If it's slow or randomly fails, people skip it, and skipped checks protect nothing.
+**Simple:** A smoke alarm that beeps falsely every day gets its battery pulled, and then it can't warn anyone.
 
 ### test parallelism (sharding)
 **Meaning:** Running test files or shards concurrently to reduce wall time. Demands isolation and a way to re-run a single shard on failure.
 **Usage:** "Shard the suite across eight runners; one flaky shard costs everybody a re-run."
 **Related:** test isolation, suite time, CI cache
+**Plain:** Test files or groups are run at the same time instead of one after another, so the whole set finishes sooner. This needs tests that don't interfere with each other and a way to rerun one failed group.
+**Simple:** Eight checkout lanes open at once so shoppers finish faster; if one lane's scanner breaks, only that line restarts.
 
 ### TAP (Test Anything Protocol)
 **Meaning:** A simple line-based text format for reporting test results, historically used by test harnesses. Its simplicity made it easy for any runner to emit results the same way.
 **Usage:** "The harness emits TAP, so the CI job can parse failures without a custom parser."
 **Related:** JUnit XML, test reporter, harness
+**Plain:** TAP is a simple text format for reporting test results line by line, long used by testing tools. Because it's so simple, any test tool can report results the same way.
+**Simple:** Every student writes results the same way, 'Question 1: right, Question 2: wrong', so any teacher can read them instantly.
 
 ### JUnit XML
 **Meaning:** The de facto XML report format consumed by CI systems to display test results. Nearly every framework can emit it.
 **Usage:** "Publish the JUnit XML so the pipeline shows which tests failed instead of a log blob."
 **Related:** test reporter, TAP, CI
+**Plain:** JUnit XML is a widely used file format for test results that automated build tools read to show which tests passed or failed. Nearly every testing tool can produce it.
+**Simple:** Every shop uses the same receipt layout, so your budgeting app can read any receipt you scan.
 
 ### test harness
 **Meaning:** The surrounding infrastructure that starts the environment, feeds cases and collects results for a test run.
 **Usage:** "The harness reuses one database per worker and resets tables between cases."
 **Related:** test fixture, test runner, CI
+**Plain:** A test harness is everything around the tests that sets up the environment, feeds in test cases and gathers the results for a test run.
+**Simple:** A wind tunnel holds the model plane, blows the air and records the readings, so engineers can test it.
 
 ### test runner
 **Meaning:** The program that discovers, schedules and reports tests. Configuration lives here: filters, parallelism, retries and reporters.
 **Usage:** "Run a single file through the runner with a name filter."
 **Related:** test harness, retry, reporter
+**Plain:** A test runner is the program that finds tests, decides when to run them and reports results. Settings like which tests to run, how many at once, retries and report style live here.
+**Simple:** A race official lines up the runners, fires the start, times each one and posts the results board.
 
 ### rerun-failures (retry on failure)
 **Meaning:** Automatically repeating failed tests to hide flakiness. Convenient, but it hides the bug you most need to see; always log the retried failures.
 **Usage:** "Retry is fine for the gate, but report the first-attempt results so we can see flakiness."
 **Related:** flaky test, test quarantine, gate
+**Plain:** Failed tests are automatically run again so that randomly flaky failures don't block work. It's convenient but hides real bugs, so the failures that were retried should always be recorded.
+**Simple:** A game lets you retry a level after falling, but a note keeps count of every fall so you know which jump is broken.

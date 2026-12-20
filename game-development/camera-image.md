@@ -2,78 +2,110 @@
 **Meaning:** A film industry system for colour encoding and output transforms. In games the name often means a filmic tone curve fitted to it.
 **Usage:** "The ACES curve shifts our saturated blues toward purple, so check the neon signs."
 **Related:** tone mapping, AgX, colour grading
+**Plain:** A film industry system for handling colour and converting it for screens. In games the name often refers to a film-like curve that turns bright scene light into screen colours.
+**Simple:** A game switches its colour setting to the movie-style option, and the bright neon signs suddenly look like a film still.
 
 ### AgX
 **Meaning:** A display transform that moves bright saturated colours smoothly toward white and avoids the hue shifts of simpler filmic curves.
 **Usage:** "With AgX the fire goes to a pale yellow instead of clipping to flat orange."
 **Related:** ACES, tone mapping, HDR
+**Plain:** A way of converting the game's bright scene colours for the screen, where very bright, strong colours fade smoothly toward white without changing to a different hue.
+**Simple:** A blazing fire in the game glows from orange to pale yellow at its hottest part, instead of turning into a flat orange blob.
 
 ### exposure adaptation (auto exposure, eye adaptation)
 **Meaning:** Adjusting exposure over time to scene brightness, usually from a histogram, with limits and separate speeds for bright and dark.
 **Usage:** "Exposure adaptation pumps when a lamp enters the frame, so clamp it to two stops."
 **Related:** tone mapping, physical camera, light units
+**Plain:** The game adjusts image brightness over time to match the scene, usually by counting how bright the pixels are, with limits and different speeds for getting brighter or darker.
+**Simple:** You step out of a dark cave and the screen is blinding white, then slowly settles so you can see the valley.
 
 ### physical camera (aperture, shutter, ISO)
 **Meaning:** A virtual camera controlled with real lens settings, where one setting affects exposure, depth of field or motion blur as on a real camera.
 **Usage:** "With the physical camera at f/1.8 the background blurs and the exposure rises, so raise the shutter speed."
 **Related:** exposure adaptation, depth of field, motion blur
+**Plain:** A virtual camera controlled with real camera settings (lens opening, shutter time, sensitivity), where changing one affects brightness, background blur or motion blur, like a real camera.
+**Simple:** Opening the virtual lens wider makes the background go soft and the whole picture brighter, just like a phone's portrait photo.
 
 ### bokeh
 **Meaning:** The look of out-of-focus areas, especially the shape and edge of bright spots formed by the aperture.
 **Usage:** "The bokeh is hexagonal because the lens profile has six blades."
 **Related:** depth of field, physical camera, lens distortion
+**Plain:** How the blurry, out-of-focus parts of an image look, especially the shape and edges of bright spots, which come from the lens opening.
+**Simple:** In a night photo of a friend, the street lights behind them become soft glowing circles.
 
 ### halation
 **Meaning:** A soft, often reddish glow around bright edges caused by light scattering back inside film stock.
 **Usage:** "Keep halation below bloom, it should only show on hard backlight."
 **Related:** post-process bloom, film grain, colour grading
+**Plain:** A soft, often reddish glow around bright edges, caused by light bouncing back inside photographic film. Games add it to imitate a film look.
+**Simple:** In an old movie, a bright window behind an actor has a faint red haze around its edges.
 
 ### image stability
 **Meaning:** How free a moving image is from shimmer, crawl, flicker and ghosting. Still screenshots cannot show it.
 **Usage:** "The screenshot is sharp but image stability is poor, so judge it in a slow pan."
 **Related:** temporal aliasing, shimmering, ghosting
+**Plain:** How free a moving image is from shimmering, crawling edges, flicker and ghost trails. You can only judge it in motion, not from a still screenshot.
+**Simple:** A fence looks perfect in a screenshot, but as the camera pans, its thin bars sparkle and crawl.
 
 ### reference matching (photo target)
 **Meaning:** Recreating a chosen photograph in the engine under the same camera and light to find what the renderer or assets get wrong.
 **Usage:** "Reference matching showed our asphalt was twice as bright as the photo."
 **Related:** look development, A/B capture, PBR
+**Plain:** Rebuilding a real photograph inside the game engine with the same camera and lighting, then comparing them to spot what looks wrong in the game.
+**Simple:** An artist puts a street photo next to the game's copy of it and notices the game's road looks far too bright.
 
 ### look development (look-dev)
 **Meaning:** Finalising how materials and assets look under neutral, repeatable lighting before they go into real scenes.
 **Usage:** "The jacket passed look development under three HDRIs, so the problem is the level lighting."
 **Related:** reference matching, image-based lighting, material layering
+**Plain:** Settling how materials and objects should look under neutral, repeatable lighting before they are placed into real game scenes.
+**Simple:** Before a jacket goes into a level, an artist checks it under the same few test lights, like a product photo booth.
 
 ### HDR rendering (scene-referred rendering)
 **Meaning:** Rendering lighting into floating-point buffers in real physical ranges, far above display white, and only compressing to the display at the end with tone mapping.
 **Usage:** "Keep the lighting buffer in HDR; clamping to 1.0 before bloom is why the sun looks dull."
 **Related:** tone mapping, linear colour space, post-process bloom, exposure adaptation
+**Plain:** The game calculates lighting with real-world brightness ranges, far brighter than a screen can show, and only squeezes it down to screen brightness at the very end.
+**Simple:** A game keeps the sun far brighter than a lamp in its calculations, so after fitting to your screen the sun still looks dazzling.
 
 ### filmic tone curve
 **Meaning:** A tone mapping curve with a soft toe for shadows and a long shoulder that rolls highlights off to white, imitating film instead of clipping.
 **Usage:** "The filmic shoulder keeps the sky from clipping, but raise the toe so night scenes aren't crushed."
 **Related:** ACES, AgX, post-process tonemapper, colour grading LUT
+**Plain:** A curve for converting scene brightness to screen brightness that treats dark areas softly and eases bright areas gradually toward white, imitating film instead of cutting them off.
+**Simple:** A sunset sky fades softly into white near the sun instead of turning into a flat white patch.
 
 ### EV100 (exposure value at ISO 100)
 **Meaning:** A single number for exposure, combining aperture, shutter and ISO and normalised to ISO 100; each step of 1 doubles or halves the light, which keeps exposure tuning tied to real light values.
 **Usage:** "Lock exposure at EV100 14 for the noon test; then the sun at 100,000 lux should read correctly."
 **Related:** physical camera, exposure adaptation, light units
+**Plain:** A single number for camera exposure, combining lens opening, shutter time and sensitivity, set to a standard sensitivity of 100. Each step of 1 doubles or halves the light.
+**Simple:** Moving one notch on the brightness dial doubles the light let in, so a sunny scene and a dim room each get their own setting.
 
 ### local exposure (local tone mapping)
 **Meaning:** Exposure that varies across the image, usually from a blurred luminance pyramid, so bright windows and dark interiors are both readable in the same frame.
 **Usage:** "With local exposure on you can see into the room and out the window without the outside blowing out."
 **Related:** exposure adaptation, filmic tone curve, HDR rendering
+**Plain:** Exposure that varies across one image, usually worked out from a blurred brightness map, so both bright windows and dark rooms stay readable at the same time.
+**Simple:** Inside a dim room, you can see the furniture and also the sunny garden through the window in the same picture.
 
 ### per-object motion blur
 **Meaning:** Motion blur driven by per-pixel velocity from each object's own movement, so a spinning wheel or swinging sword blurs even when the camera is still.
 **Usage:** "Camera-only blur misses the sword swing; write object velocities so it blurs on its own."
 **Related:** post-process motion blur, velocity buffer, post-process motion vector pass
+**Plain:** Motion blur based on how each object itself moves, measured per pixel, so a spinning wheel or swinging sword blurs even when the camera stays still.
+**Simple:** The camera holds still while a knight swings a sword, and only the blade smears across the screen.
 
 ### lens distortion (post-process)
 **Meaning:** Bending the rendered image to imitate a real lens, usually barrel distortion toward the edges, sometimes used to match live footage or to sell a wide lens.
 **Usage:** "Add a touch of barrel distortion on the bodycam view, then crop so the edges don't show black."
 **Related:** post-process chromatic aberration, post-process vignette, cine camera
+**Plain:** Bending the finished game image to imitate a real lens, usually bulging toward the edges, to match real video footage or suggest a wide lens.
+**Simple:** A body-camera scene in a game bends the walls near the screen edges outward, like a fisheye lens.
 
 ### cine camera (filmback, focal length, sensor size)
 **Meaning:** A camera set up like a real film camera, with focal length in millimetres and a sensor or filmback size, so field of view and depth of field behave as they would on set.
 **Usage:** "Use a 35 mm lens on a Super 35 filmback for the cutscene; the depth of field will match the reference."
 **Related:** physical camera, post-process depth of field, bokeh
+**Plain:** A virtual camera set up like a real film camera, with lens length and sensor size, so its view width and background blur behave as they would on a film set.
+**Simple:** A cutscene uses the same lens size as the movie it imitates, so the actor's face looks sharp and the background softens the same way.
