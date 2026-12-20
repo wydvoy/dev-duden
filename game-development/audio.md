@@ -328,3 +328,143 @@
 **Related:** loudness normalization, binaural rendering, mix checking, reference monitors
 **Plain:** Testing a game's sound mix on both headphones and speakers, because echo, bass and sense of direction can come across very differently on each.
 **Simple:** The explosions shake on headphones, but on a thin TV speaker they sound weak, so the sound designer adjusts them.
+
+### audio listener and audio source (emitter)
+**Meaning:** The audio listener is the point, usually on the camera or player, from which sound is heard; audio sources are positioned emitters in the scene. The engine uses their positions for volume falloff, panning, Doppler and occlusion.
+**Usage:** "Move the audio listener to the character in third person, or footsteps pan oddly when the camera orbits."
+**Related:** spatial audio, attenuation, sound effects, Doppler effect
+**Plain:** The listener is the game's pair of ears, usually on the camera; sources are spots in the world that make sound. Distance and direction between them shape what you hear.
+**Simple:** Like standing in a park: a dog barking near your left ear is loud on that side, a distant car is faint.
+
+### sound effects (SFX)
+**Meaning:** All non-music game sounds, such as footsteps, weapons, impacts, UI clicks and ambience, usually triggered by gameplay events and often randomised in pitch and variation to avoid repetition.
+**Usage:** "Add three footstep SFX variations per surface and randomise the pitch slightly."
+**Related:** audio listener and audio source, procedural audio (synthesized sound effects), audio middleware, mix snapshot / mix state blending
+**Plain:** SFX (sound effects) are all the sounds in a game other than music, like footsteps, explosions and button clicks.
+**Simple:** Like the clinks, door creaks and footsteps added to a film, separate from its soundtrack.
+
+### Wwise (Audiokinetic Wwise)
+**Meaning:** A widely used commercial game audio middleware with an authoring tool and runtime engine; sound designers build events, containers, mixing and game-driven parameters in the tool, and the game triggers them by name through the API.
+**Usage:** "The footsteps are a Wwise switch container; code just posts the Play_Footstep event and sets the surface switch."
+**Related:** audio middleware (Wwise / FMOD-style systems), FMOD Studio, audio event (sound event), audio bank (sound bank)
+**Plain:** A popular program for building and mixing all the sounds in a video game, which then plays them in the game when told to.
+**Simple:** Like a music mixing desk that sound designers set up, and the game just presses the right buttons while you play.
+
+### FMOD Studio
+**Meaning:** A commercial game audio middleware whose authoring tool uses a DAW-style timeline for events, with parameters, markers and a mixer, plus a runtime API the game calls; popular with indie and mid-size teams.
+**Usage:** "The engine sound is an FMOD event with an RPM parameter; just update it every frame."
+**Related:** audio middleware (Wwise / FMOD-style systems), Wwise (Audiokinetic Wwise), FMOD timeline and logic markers, audio event (sound event)
+**Plain:** A popular program for creating and arranging a game's sounds and music, which the game then plays as you do things.
+**Simple:** Like a music app where you lay out sounds on a timeline, and the game hits play at the right moment.
+
+### EQ (equalization)
+**Meaning:** Boosting or cutting the level of specific frequency ranges in a sound with filters such as high-pass, low-pass, shelf and parametric bands; used to clean up recordings, make sounds sit together in the mix or simulate distance and muffling.
+**Usage:** "High-pass the ambience at 120 Hz with EQ so it stops muddying the music."
+**Related:** DSP (Digital Signal Processing), mixing (audio mixing), occlusion (audio occlusion), compression, limiting, and gating (dynamics processing)
+**Plain:** Turning up or down certain parts of a sound, like the deep bass or the sharp highs, to make it clearer or fit better with other sounds.
+**Simple:** Like the bass and treble knobs on a car stereo.
+
+### audio event (sound event)
+**Meaning:** A named, authored audio action that game code triggers, such as Play_Footstep, which can start, stop or change sounds with all its variations and logic defined by the sound designer rather than in code.
+**Usage:** "Code only posts the audio event; which gunshot sample plays is the sound designer's call."
+**Related:** audio middleware (Wwise / FMOD-style systems), Wwise (Audiokinetic Wwise), FMOD Studio, animation notifiers
+**Plain:** A named sound trigger, like 'door opens', that the game fires, while the sound designer decides what it actually sounds like.
+**Simple:** Like a doorbell button: the visitor just presses it, and the homeowner chooses which chime plays.
+
+### Wwise containers (switch, blend, sequence, random)
+**Meaning:** Wwise's building blocks for organising sounds inside an event: random containers pick a variation, sequence containers play in order, switch containers choose by game state such as surface, and blend containers crossfade children by a game parameter.
+**Usage:** "Put the footsteps in a switch container by surface, each holding a random container of six steps."
+**Related:** Wwise (Audiokinetic Wwise), variation pool / random container (round-robin selection), switch and state based audio (music states, game states), parameter-driven audio (continuous game parameters)
+**Plain:** Ways to group sounds in a popular game audio tool so the game picks a random one, plays them in order, picks one by situation or blends them smoothly.
+**Simple:** Like a jukebox that can shuffle songs, play an album in order, or pick a playlist depending on the mood of the room.
+
+### ADSR envelope (attack, decay, sustain, release)
+**Meaning:** A four-stage shape that controls how a sound's level, or another parameter, changes over time: attack rises to peak, decay falls to the sustain level held while the note lasts, and release fades out after it ends.
+**Usage:** "Give the engine hum a 200 ms attack in the ADSR so it doesn't click when it starts."
+**Related:** procedural audio (synthesized sound effects), DSP (Digital Signal Processing), granular synthesis, loop points and crossfade loops (sample-accurate looping)
+**Plain:** A way to shape how a sound starts, holds and fades: how fast it gets loud, how much it settles, how long it stays and how slowly it dies away.
+**Simple:** Like a piano note that hits hard, softens a bit, rings while you hold the key and fades when you let go.
+
+### barks (short character voice lines)
+**Meaning:** Short, context-triggered voice lines that characters shout during gameplay, such as 'Reloading!', 'Grenade!' or 'Where did he go?', chosen by a system that tracks cooldowns and priority to avoid repetition.
+**Usage:** "The guards repeat the same bark every five seconds; add a cooldown and more variations."
+**Related:** dialogue system (dialogue tree, branching dialogue), voice-over pipeline (VO pipeline), NPC (non-player character), audio event (sound event)
+**Plain:** Short phrases game characters call out during play, like 'Reloading!' or 'Over there!', to show what they're doing or thinking.
+**Simple:** Like a football player shouting 'Man on!' or 'Pass it!' during the game.
+
+### voice-over pipeline (VO pipeline)
+**Meaning:** The workflow for game dialogue audio: script and line database, placeholder text-to-speech, casting and recording sessions, editing and mastering, localization into other languages, and automated import with line IDs into the game.
+**Usage:** "The VO pipeline auto-imports by line ID, so renaming lines in the script breaks the build."
+**Related:** localization, barks (short character voice lines), dialogue system (dialogue tree, branching dialogue), lip sync (phoneme to viseme)
+**Plain:** The whole process of getting spoken lines into a game, from writing scripts and recording actors to translating and putting the audio in.
+**Simple:** Like making a radio drama: write the script, book actors, record, edit, then dub it into other languages.
+
+### musical quantization (beat-synced transitions)
+**Meaning:** Delaying music changes, such as switching segments, adding layers or firing stingers, until the next musical boundary like a beat, bar or marker, so interactive music transitions stay in time with the track.
+**Usage:** "Quantize the combat transition to the next bar; switching on the exact frame sounds like a skip."
+**Related:** adaptive music (vertical layers and horizontal re-sequencing), stinger (sting, musical punctuation), FMOD timeline and logic markers, music stem (layer / stem crossfade)
+**Plain:** Waiting for the right moment in the beat before changing a game's music, so the change sounds musical instead of abrupt.
+**Simple:** Like a DJ waiting for the end of a bar before dropping the next track.
+
+### FMOD timeline and logic markers
+**Meaning:** In FMOD Studio, an event's timeline holds audio clips laid out in time, and logic markers such as loop regions, destination markers, transition markers and tempo markers control where playback loops or jumps, often based on parameters.
+**Usage:** "Put a loop region on the combat section and a transition marker to the outro when intensity drops to zero."
+**Related:** FMOD Studio, musical quantization (beat-synced transitions), adaptive music (vertical layers and horizontal re-sequencing), loop points and crossfade loops (sample-accurate looping)
+**Plain:** A track of sounds laid out in time inside a popular game audio tool, with signposts telling the music where to repeat or jump to next.
+**Simple:** Like a song sheet marked 'repeat this chorus until the dancers stop, then jump to the ending'.
+
+### acoustic simulation (Steam Audio, sound propagation)
+**Meaning:** Computing how sound travels through 3D level geometry, including occlusion, reflections, reverb and paths around corners, often by ray tracing acoustic rays at runtime or baking results; Steam Audio is a widely used free plugin for it.
+**Usage:** "Bake the reverb probes with Steam Audio so the cathedral sounds different from the corridor."
+**Related:** occlusion (audio occlusion), sound diffraction (audio pathing around corners), convolution reverb (impulse response reverb), audio zones and portals (sound propagation spaces)
+**Plain:** Working out how sound bounces, echoes and gets blocked in a game's 3D spaces, so a cave sounds like a cave and walls muffle voices.
+**Simple:** Like hearing a friend's voice echo in a tunnel but sound muffled through a closed door.
+
+### sound diffraction (audio pathing around corners)
+**Meaning:** Modelling sound bending around obstacles and through openings, by finding paths from source to listener around edges or via portals, so a sound behind a corner comes from the doorway direction and is filtered rather than fully muffled.
+**Usage:** "With diffraction the gunfire in the next room comes from the doorway, not through the wall."
+**Related:** occlusion vs obstruction (audio), acoustic simulation (Steam Audio, sound propagation), audio zones and portals (sound propagation spaces), spatialization (positional audio)
+**Plain:** How a game makes sounds bend around corners and through doorways, so you hear them coming from the opening, not straight through walls.
+**Simple:** Like hearing music from another room seem to come out of the open door rather than through the wall.
+
+### HDR audio (dynamic loudness window)
+**Meaning:** A mixing approach where sounds keep real-world loudness values and a moving window, set by the loudest sounds currently playing, decides what is audible; quieter sounds drop out automatically during loud moments, keeping the mix clear.
+**Usage:** "With HDR audio the explosion pushes the window up and the birdsong just disappears until it's quiet again."
+**Related:** mixing (audio mixing), ducking (sidechain ducking), compression, limiting, and gating (dynamics processing), audio priority and distance culling (voice limits)
+**Plain:** A way of mixing game sound so loud events automatically push quieter sounds out of the way, like real ears do, keeping the important sounds clear.
+**Simple:** Like not hearing birds at all while a train roars past, then noticing them again once it's gone.
+
+### Dolby Atmos for games (height channels)
+**Meaning:** An object-based surround format that adds height channels and places sounds as objects in 3D rather than in fixed speaker channels; for games it is supported mainly on Xbox and Windows PC, rendering to speakers, soundbars or headphones.
+**Usage:** "Route the helicopter as an Atmos object so it's actually overhead on height speakers."
+**Related:** spatialization (positional audio), binaural rendering (3D audio for headphones), surround / immersive mixing (5.1, Atmos concepts generically), HRTF (Head-Related Transfer Function)
+**Plain:** A surround sound system that can place game sounds above you as well as around you, on speakers or headphones.
+**Simple:** Like hearing a helicopter clearly pass over your head, not just from the left or right.
+
+### granular synthesis
+**Meaning:** A sound synthesis technique that chops audio into tiny grains, a few milliseconds each, and replays them with varied pitch, position, density and overlap, producing evolving textures; used in games for engines, wind, rain and stretchable ambiences.
+**Usage:** "The engine uses granular synthesis from one recorded rev-up, so RPM changes stay smooth."
+**Related:** procedural audio (synthesized sound effects), DSP (Digital Signal Processing), ADSR envelope (attack, decay, sustain, release), parameter-driven audio (continuous game parameters)
+**Plain:** Making new sounds by cutting a recording into tiny pieces and replaying them in different ways, which creates smooth, changing textures.
+**Simple:** Like cutting a recording of rain into thousands of tiny snippets and shuffling them to make endless rain that never repeats.
+
+### dynamic range settings (night mode audio)
+**Meaning:** A player-facing audio option that sets how much the game's mix is compressed: a wide range for home theatres, and a narrow night mode that lowers loud peaks and raises quiet sounds for small speakers or late-night play.
+**Usage:** "Night mode squashes explosions by 12 dB so players don't wake the neighbours."
+**Related:** dynamic range compression (audio), loudness normalization (LUFS targeting), headphone vs speaker mix translation, compression, limiting, and gating (dynamics processing)
+**Plain:** A game sound setting that makes loud bangs quieter and soft sounds louder, so you can play at night without waking anyone.
+**Simple:** Like turning on night mode on a TV so explosions don't wake the baby but voices stay clear.
+
+### sound designer and audio implementer (technical sound designer)
+**Meaning:** Game audio roles: the sound designer creates and edits the sounds themselves, while the audio implementer or technical sound designer hooks them into the game through middleware, events, parameters and scripts, and keeps memory and voice budgets in check.
+**Usage:** "The sound designer made the new gun layers; the implementer still needs to wire the distance tails into the event."
+**Related:** audio middleware (Wwise / FMOD-style systems), Foley (recorded action sounds), audio event (sound event), voice budgeting
+**Plain:** The people behind game sound: one creates the sounds, the other sets them up so they play at the right time in the game.
+**Simple:** Like a chef who cooks the dishes and a waiter who makes sure each one reaches the right table at the right time.
+
+### audio spline emitters (river and line sources)
+**Meaning:** Sound sources placed along a spline or line, such as rivers, roads or shorelines, where the emitter moves to the nearest point to the listener or spreads across several points, so the sound follows the shape instead of coming from one spot.
+**Usage:** "Use a spline emitter for the river; a single point source makes it sound like a fountain."
+**Related:** audio listener and audio source (emitter), spatialization (positional audio), ambience bed (ambient loop layers), spline
+**Plain:** A sound placed along a line, like a river or highway, so it seems to come from the whole thing rather than one point.
+**Simple:** Like walking along a stream and always hearing it beside you, not from one fixed spot behind.

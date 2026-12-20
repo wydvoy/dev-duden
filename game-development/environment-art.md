@@ -109,3 +109,38 @@
 **Related:** set dressing, readability, draw call batching
 **Plain:** Small objects that fill a space. Some makes it feel real, but too many hide paths and items and make the game slower to draw.
 **Simple:** A storeroom stuffed with boxes feels real, but the key you need is hidden behind them and you keep bumping into crates.
+
+### high-poly and low-poly (polycount)
+**Meaning:** A high-poly model is a detailed sculpt with millions of polygons used as a source; a low-poly model is the optimised, game-ready mesh. Polycount is the triangle budget an asset is allowed for its role and platform.
+**Usage:** "Keep the hero prop under 15k triangles and bake the bevels from the high-poly."
+**Related:** texture baking, LOD (level-of-detail), retopology, normal map
+**Plain:** High-poly means a very detailed 3D model with lots of tiny surfaces; low-poly is a simpler version light enough for a game to run smoothly.
+**Simple:** Like a marble statue next to a cardboard cut-out with a photo of the statue printed on it.
+
+### texture baking (normal map baking, high-to-low bake)
+**Meaning:** Projecting detail from a high-poly mesh onto the UVs of a low-poly mesh to generate textures such as normal, ambient occlusion and curvature maps, so the simple mesh looks detailed when lit.
+**Usage:** "The bake has artifacts at the hard edges; split the UVs there and increase the cage."
+**Related:** high-poly and low-poly, UV mapping, normal map, ambient occlusion
+**Plain:** Copying the fine detail of a complex 3D model into image files that are wrapped onto a simpler model, so it looks detailed but runs fast.
+**Simple:** Like taking a rubbing of a coin onto paper and gluing it to a smooth disc.
+
+### UV mapping (UV unwrapping, UV coordinates)
+**Meaning:** Unfolding a 3D mesh's surface into a flat 2D layout so each vertex gets U and V texture coordinates telling the renderer which part of an image covers it. Seams, stretching and texel density are the main concerns.
+**Usage:** "The UV seams are on the face; move them behind the hairline."
+**Related:** texture baking, texel density, texture atlas, high-poly and low-poly
+**Plain:** Unfolding a 3D object's surface flat so a 2D picture can be painted onto it and wrapped back around.
+**Simple:** Like peeling an orange in one piece, laying the peel flat, drawing on it, then putting it back.
+
+### retopology (retopo)
+**Meaning:** Rebuilding a clean, lower-polygon mesh over a high-resolution sculpt or scan, with good edge flow for deformation and UVs, so detail can be baked into normal maps for real-time use.
+**Usage:** "Sculpt is done; retopo it to under 20k tris and bake the normals from the high poly."
+**Related:** model topology (edge loops, edge flow), normal map baking, high poly and low poly, UV unwrapping
+**Plain:** Redrawing a very detailed 3D model as a simpler one with neat, even shapes, so it runs fast in a game but still looks detailed.
+**Simple:** Like tracing a detailed drawing with a few clean lines, then painting the fine details back on.
+
+### model topology (edge loops, edge flow)
+**Meaning:** The arrangement of vertices, edges and faces in a mesh; good topology uses mostly quads and edge loops that follow form and muscle lines so the model shades cleanly, deforms well when animated and is easy to edit.
+**Usage:** "Add two more edge loops around the elbow, the topology collapses when the arm bends."
+**Related:** retopology (retopo), skinning, polygon mesh, smoothing groups (hard and soft edges)
+**Plain:** How the tiny flat pieces that make up a 3D model are laid out. A tidy layout bends and looks smooth when the character moves.
+**Simple:** Like the seams on clothing: well-placed seams let a sleeve bend at the elbow without bunching.

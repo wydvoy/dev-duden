@@ -741,3 +741,24 @@
 **Related:** mastering display metadata, bitstream metadata
 **Plain:** Extra notes travel inside a video stream alongside the picture data. They tell the screen things like how bright the video was mastered, or help the player recover, without being part of the image itself.
 **Simple:** A movie arrives at your TV with a tiny note tucked inside saying how bright it was made to look, so the TV adjusts.
+
+### keyframe interval (GOP length, IDR interval)
+**Meaning:** The distance, in frames or seconds, between keyframes in an encoded video. Shorter intervals improve seek accuracy, channel-change speed and segment alignment for streaming but cost bitrate; streaming often uses 2 seconds aligned to segment boundaries.
+**Usage:** "Set the keyframe interval to two seconds so every HLS segment starts on an IDR frame."
+**Related:** GOP (group of pictures), keyframe, GOP alignment (segment alignment), segment duration
+**Plain:** How often a video stores a full picture instead of just the changes. More frequent full pictures make jumping around easier but the file bigger.
+**Simple:** A flipbook with a complete drawing every tenth page and only small tweaks in between.
+
+### PCM (pulse-code modulation, raw audio)
+**Meaning:** Uncompressed digital audio made of amplitude samples taken at a fixed rate and bit depth, such as 48 kHz 16-bit. It is the format decoders output and encoders take in, and what WAV files usually contain.
+**Usage:** "Decode to PCM first, then resample to 48 kHz before feeding the AAC encoder."
+**Related:** sampling rate, bit depth (audio), AAC (Advanced Audio Coding), codec
+**Plain:** PCM (pulse-code modulation) is plain, uncompressed digital sound: a long list of measurements of the sound wave taken many thousands of times a second.
+**Simple:** Like measuring the sea level every second and writing every number down, nothing summarised.
+
+### YUV (YCbCr, luma and chroma)
+**Meaning:** A colour representation that separates brightness (luma, Y) from two colour-difference channels (chroma, Cb and Cr). Because eyes are less sensitive to colour detail, chroma can be subsampled, which is why nearly all video codecs work in YUV.
+**Usage:** "The frames come out of the decoder as YUV 4:2:0; convert to RGB only for display."
+**Related:** chroma subsampling, 4:2:0 (chroma subsampling format), pixel format (pix_fmt), codec
+**Plain:** A way of storing colour that keeps brightness separate from colour. Video uses it because people notice brightness detail much more than colour detail.
+**Simple:** A black-and-white photo with a soft colour wash on top still looks right to us.

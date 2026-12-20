@@ -445,3 +445,10 @@
 **Related:** error, root cause, trigger, chain
 **Plain:** The basic reason an error happened, usually the first mistake or bug that set off the chain of later failures.
 **Simple:** Your lights, fridge and router all stop. The real reason: one tripped switch in the fuse box.
+
+### try/catch (try block, try/except)
+**Meaning:** A language construct that runs code in a try block and transfers control to a catch (or except) block if an exception is thrown, often with a finally block that always runs for cleanup.
+**Usage:** "Don't wrap the whole handler in one try/catch that swallows everything; catch the specific error."
+**Related:** exception, finally, error handling, stack unwinding
+**Plain:** A way of saying "try this, and if something goes wrong, do this instead" so the program can recover rather than crash.
+**Simple:** Try to pay by card; if the card is declined, pay with cash instead of walking out.

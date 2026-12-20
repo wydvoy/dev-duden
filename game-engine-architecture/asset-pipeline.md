@@ -291,3 +291,38 @@
 **Related:** asset dependency tracking, GUID, redirectors, asset database
 **Plain:** Game files can refer to each other in a loop, so no file can be processed first. Tools detect these loops and break them by splitting files apart or adding redirect records.
 **Simple:** Recipe A says "make B first," and recipe B says "make A first." The cook is stuck until someone rewrites one recipe.
+
+### asset manager (runtime resource cache)
+**Meaning:** The runtime engine system that loads assets on request, caches them, tracks references or handles, and unloads them when unused. It prevents duplicate loads and controls memory and loading behaviour.
+**Usage:** "Request the texture through the asset manager so it's loaded once and freed when the last handle goes away."
+**Related:** asset streaming (async loading), reference counting, asset database (asset registry, catalog)
+**Plain:** The part of a game engine that loads pictures, sounds and models when needed, shares them, and removes them from memory when nothing uses them.
+**Simple:** A library desk that fetches a book once, lends it to everyone who asks, and reshelves it when all have returned it.
+
+### virtual file system (VFS)
+**Meaning:** An abstraction layer that presents loose files, archives and platform storage as one path namespace through mount points. Engines use it so code loads content the same way from disk, packed files or mod folders.
+**Usage:** "Mount the patch archive on top in the virtual file system so its files override the base package."
+**Related:** asset packaging (bundling, pak), asset overrides (mod overrides), file system model (console file system)
+**Plain:** A layer that makes files from many places, like zip-style packs and normal folders, look like one single folder to the program.
+**Simple:** Like a playlist that mixes songs from your phone, an SD card and the cloud, but you just press play.
+
+### loading screen
+**Meaning:** A screen shown while the game blocks on loading levels or assets, typically showing progress, tips or art, and often driven by asynchronous loads so it stays animated rather than freezing.
+**Usage:** "The loading screen froze because the level load ran on the game thread; move it to async."
+**Related:** loading screen optimization (preload vs stream-in), asset streaming (async loading), level streaming
+**Plain:** The screen you see while the game gets the next area ready, often with a progress bar or hints.
+**Simple:** A theatre curtain stays closed with music playing while the stage crew changes the set.
+
+### hard and soft asset references
+**Meaning:** Two ways for one asset to point at another: a hard reference loads the target automatically together with the owner, while a soft reference stores only a path or ID and loads the target later on demand, controlling memory and load times.
+**Usage:** "That widget hard-references every skin in the game; make them soft references and load on hover."
+**Related:** asset dependency graph (asset dependency map), asset streaming (async loading), reference viewer
+**Plain:** Either a link that always brings the other file along, or a note saying where to find it later only if needed.
+**Simple:** Carrying a book in your bag versus just writing down its library shelf number.
+
+### pak file mounting (archive mounting)
+**Meaning:** Attaching a packed archive of assets to the engine's virtual file system at runtime, so its files become loadable as if installed, which is used for DLC, patches and mods with priority rules for overriding files.
+**Usage:** "Mount the DLC pak at a higher priority so its patched textures override the base ones."
+**Related:** virtual file system (VFS), asset packaging (bundling, pak), DLC
+**Plain:** Plugging a bundle of game files into the game while it runs, so the game can use them as if they had always been there.
+**Simple:** Like slotting a new cartridge into a console; its contents just appear in the menu.

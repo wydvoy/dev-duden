@@ -772,3 +772,10 @@
 **Related:** Sybil, peer connections, isolation
 **Plain:** In an eclipse attack, an attacker controls all of a node's connections to other nodes. The node then hears only what the attacker sends, so it can be shown a false version of the chain.
 **Simple:** Every neighbor you ask for news works for one liar. Because they're your only source, you believe their false story.
+
+### staking (token staking)
+**Meaning:** Locking tokens in a proof-of-stake protocol so they back a validator's honest behavior, earning rewards and risking slashing for misbehavior. The term is also used loosely for depositing tokens into contracts for yield.
+**Usage:** "We run our own validator rather than staking through an exchange."
+**Related:** Proof of Stake (PoS), Staking Deposit, Liquid Staking, slashing
+**Plain:** Staking means locking up your coins to help run and secure a blockchain. You earn rewards, but can lose some if the validator cheats.
+**Simple:** Like putting down a deposit to be a referee: fair calls earn you a fee, cheating costs the deposit.

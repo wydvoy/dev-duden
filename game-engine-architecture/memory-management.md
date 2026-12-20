@@ -277,3 +277,45 @@
 **Related:** memory tracking, leak detection, allocation profiling, debug allocator
 **Plain:** Capturing a picture of all memory in use at one moment so it can be studied later, compared with other snapshots, and searched for memory never given back.
 **Simple:** Photographing your fridge each Sunday and comparing photos to spot the jar that never gets used up.
+
+### engine object garbage collection (object GC)
+**Meaning:** An engine-level mark-and-sweep collector for its own managed objects that walks references from root objects using reflection data and destroys unreachable ones, often run incrementally or at chosen times to limit hitches.
+**Usage:** "The actor got garbage-collected because nothing held a tracked reference to it."
+**Related:** garbage collection (GC), engine reflection system (property metadata), frame hitch
+**Plain:** The engine regularly finds its own game objects that nothing uses anymore and deletes them to free memory.
+**Simple:** Cleaning a shared fridge: anything without a name label gets thrown out.
+
+### memory stomp (stomp allocator)
+**Meaning:** A bug where code writes past or into memory it does not own, silently corrupting unrelated data; engines detect it with stomp allocators that place each allocation against a protected page so the bad write crashes immediately.
+**Usage:** "Something stomps the inventory array; run with the stomp allocator to catch the writer."
+**Related:** heap corruption, debug allocator (guard bytes), buffer overflow
+**Plain:** A bug where the program writes over memory that belongs to something else, and the special tool that makes this crash right away so it can be found.
+**Simple:** Spilling paint onto your neighbour's canvas; a fence between easels makes the spill obvious instantly.
+
+### small object allocator (small block allocator)
+**Meaning:** A memory allocator specialised for very many tiny allocations, which keeps separate pools of fixed-size blocks for each size class so allocating and freeing is fast and fragmentation stays low.
+**Usage:** "Most of our allocations are under 64 bytes, so route them through the small object allocator."
+**Related:** pool allocator (fixed-size pool), slab allocator, custom allocator
+**Plain:** A memory system tuned for handing out lots of very small pieces quickly, keeping same-size pieces together.
+**Simple:** A tackle box with small compartments for each hook size, instead of tossing everything in one bag.
+
+### stack allocator (double-ended stack allocator)
+**Meaning:** A memory allocator that hands out memory by moving a top pointer and frees in reverse order by rolling back to a saved marker; a double-ended version grows from both ends, for example level data at one end and temporary data at the other.
+**Usage:** "Load level data from the bottom of the stack allocator and put per-frame scratch at the top."
+**Related:** arena allocator (linear allocator, bump allocator), frame allocator, memory budget
+**Plain:** A memory system that hands out space in order and takes it back in reverse order, by rolling back to a saved point.
+**Simple:** A stack of plates: you can only add or remove from the top.
+
+### debug fill patterns (0xCDCDCDCD, 0xDEADBEEF)
+**Meaning:** Recognisable byte values that debug allocators and runtimes write into new, freed or guard memory, so a value seen in a crash or debugger reveals use of uninitialised or freed memory.
+**Usage:** "The pointer is 0xDDDDDDDD, so we're reading an object that was already freed."
+**Related:** debug allocator (guard bytes), magic number, use-after-free
+**Plain:** Special, easy-to-spot values written into unused memory so that if the program reads them by mistake, developers immediately recognise it.
+**Simple:** Marking spoiled food with a bright red sticker so anyone grabbing it knows instantly.
+
+### TLSF allocator (two-level segregated fit)
+**Meaning:** A general-purpose memory allocator that finds a suitable free block in constant time using a two-level bitmap of size classes, giving predictable allocation times and low fragmentation, popular in real-time systems and game engines.
+**Usage:** "We moved GPU heap management to TLSF so allocation time stays flat under load."
+**Related:** custom allocator, memory fragmentation, slab allocator
+**Plain:** A way to hand out memory that always takes about the same short time, which suits programs that must never stall.
+**Simple:** A car park with signs per bay size, so you always find a fitting bay right away.

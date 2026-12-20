@@ -692,3 +692,31 @@
 **Related:** LAPACK, Arnoldi iteration, Lanczos method, sparse matrix
 **Plain:** Choosing how to find a table's eigenvalues (key numbers describing it): standard all-at-once methods for small, filled tables, and step-by-step methods for huge or mostly-zero ones.
 **Simple:** For a small bag of coins you count every one; for a huge jar you use a different, quicker approach.
+
+### matrix inverse (inverse matrix)
+**Meaning:** For a square matrix A, the matrix A⁻¹ with A·A⁻¹ = I, existing only when A is non-singular. Numerically, explicitly inverting is usually avoided; solving Ax = b by factorization is faster and more accurate.
+**Usage:** "Don't call inv(A) then multiply; use solve, it's cheaper and more stable."
+**Related:** LU decomposition, linear system, condition number, determinant
+**Plain:** For certain number grids called matrices, the matching grid that undoes them, like dividing undoes multiplying.
+**Simple:** Like the reverse of a recipe step: if you doubled every ingredient, the inverse halves them back.
+
+### NumPy (ndarray)
+**Meaning:** The core Python library for numerical computing, providing the n-dimensional array (ndarray) with vectorized operations, broadcasting and linear algebra backed by compiled code. Most scientific Python libraries build on it.
+**Usage:** "Vectorize that loop with NumPy and it goes from minutes to milliseconds."
+**Related:** Python, SciPy, vectorization, broadcasting
+**Plain:** A popular Python add-on for fast math on large tables and grids of numbers.
+**Simple:** Instead of adding numbers one by one with a pen, it adds whole columns at once like a spreadsheet.
+
+### row-major vs column-major order
+**Meaning:** The two layouts for storing multidimensional arrays in linear memory: row-major (C, NumPy default) stores each row contiguously, column-major (Fortran, MATLAB, BLAS conventions) stores each column contiguously. Looping against the layout hurts cache performance.
+**Usage:** "The array came from Fortran, so it's column-major; walking along each row in the inner loop is why it crawls."
+**Related:** cache locality, Fortran, NumPy, stride
+**Plain:** Two ways to store a table of numbers in memory as one long list: row by row, or column by column.
+**Simple:** Reading a seating chart row by row versus column by column: same seats, different order.
+
+### SciPy
+**Meaning:** An open-source Python library built on NumPy that provides numerical routines for optimization, integration, interpolation, ODE solving, sparse matrices, signal processing, statistics and linear algebra.
+**Usage:** "Use SciPy's solve_ivp with a stiff method instead of hand-rolling the integrator."
+**Related:** NumPy, Python, sparse matrix, ODE solver
+**Plain:** A free Python toolbox with ready-made math methods for science and engineering, like solving equations or fitting curves.
+**Simple:** Like a scientific calculator full of advanced buttons, built into Python.

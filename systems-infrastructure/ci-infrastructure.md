@@ -356,3 +356,17 @@
 **Related:** validation, preview, syntax check
 **Plain:** A pipeline dry-run checks the build-and-test setup without really running it. Typos and missing pieces show up before any real work starts.
 **Simple:** Before a road trip, you trace the route on the map and notice a closed bridge before leaving the driveway.
+
+### GitHub Actions
+**Meaning:** The CI/CD and automation service built into GitHub, where YAML workflow files in .github/workflows define jobs triggered by repository events, running on hosted or self-hosted runners and reusing community actions.
+**Usage:** "Add a GitHub Actions workflow that runs the tests on every pull request and blocks merging on failure."
+**Related:** continuous integration (CI), workflow, runner, YAML
+**Plain:** A feature of the code-hosting site GitHub that automatically runs tasks, like testing and publishing code, whenever something changes in a project.
+**Simple:** Like a mailroom rule: every time a new parcel arrives, staff automatically check it, label it and send it on.
+
+### Jenkins (Jenkinsfile)
+**Meaning:** A long-established open-source, self-hosted automation server for CI/CD, extended through a large plugin ecosystem. Pipelines are defined as code in a Jenkinsfile using a Groovy-based declarative or scripted syntax.
+**Usage:** "The deploy stage lives in the Jenkinsfile, so change it there instead of clicking in the Jenkins UI."
+**Related:** continuous integration (CI), pipeline, Agent, build server
+**Plain:** A free tool a team runs on its own servers that automatically builds, tests and releases software, following steps written in a file called a Jenkinsfile.
+**Simple:** A tireless factory foreman who follows the written checklist every time a new batch of parts arrives.

@@ -391,3 +391,31 @@
 **Related:** malware analysis, behavioural detection, entropy analysis
 **Plain:** Running a suspicious file inside a sealed-off test computer to watch what it does, without putting real systems at risk.
 **Simple:** Opening a mystery box inside a glass tank so whatever jumps out can't escape into the room.
+
+### bash history (shell history)
+**Meaning:** The file, such as ~/.bash_history, where a Unix shell saves commands a user typed. Investigators check it early in Linux incidents, but it is written on exit, can be disabled and is easy for attackers to wipe.
+**Usage:** "The bash history was cleared at 02:14, which itself tells us when they left."
+**Related:** PowerShell artefacts (PSReadLine history), anti-forensics, Linux forensics
+**Plain:** A file that keeps a list of commands someone typed into a Linux or Mac text terminal, useful for seeing what an intruder did.
+**Simple:** Like the call log on a phone, unless someone deleted it.
+
+### DFIR (digital forensics and incident response)
+**Meaning:** The combined discipline of handling security incidents and analyzing digital evidence: collecting and preserving disk, memory, log and network artifacts, reconstructing what happened, and containing and recovering from the incident.
+**Usage:** "Bring in the DFIR team before anyone reimages that server."
+**Related:** Incident response (IR), Order of volatility, Timeline analysis, chain of custody
+**Plain:** The work of investigating cyber attacks: gathering computer evidence, figuring out what happened, and helping clean up and recover.
+**Simple:** Like detectives and firefighters in one team: put out the fire, then work out who started it.
+
+### PCAP analysis (network traffic forensics)
+**Meaning:** Inspecting recorded network traffic in tools such as Wireshark, tshark or Zeek to reconstruct connections, extract files and spot malicious activity like command-and-control traffic, exfiltration or exploit attempts.
+**Usage:** "PCAP analysis shows the beacon every 60 seconds to that IP, with identical payload sizes."
+**Related:** packet capture (pcap), Wireshark, Zeek (network security monitor), beaconing
+**Plain:** Looking through a recording of a network's traffic to see what computers said to each other, and spotting anything suspicious.
+**Simple:** Like replaying a security camera recording of every car that came and went through a gate.
+
+### Volatility (memory forensics framework)
+**Meaning:** The standard open-source framework for analyzing memory dumps from Windows, Linux and macOS, using plugins such as pslist, netscan and malfind to list processes, network connections and injected code.
+**Usage:** "Volatility's malfind shows injected code in explorer.exe that never touched disk."
+**Related:** Memory forensics, Fileless malware evidence, Order of volatility
+**Plain:** A free tool investigators use to examine a snapshot of a computer's memory, revealing running programs and hidden harmful code.
+**Simple:** Like freezing a busy room and examining everyone in it, including people who never left footprints.

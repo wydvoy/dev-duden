@@ -484,3 +484,10 @@ WCAG, ARIA, assistive technology, keyboard and focus patterns, and localisation 
 **Related:** accessibility audit, Lighthouse, CI
 **Plain:** A widely used tool that automatically checks web pages for accessibility problems, during builds or in the browser. Passing it is required but does not prove a page is fully accessible.
 **Simple:** A robot inspector checks every door has a handle. It cannot tell whether the door is too heavy to open.
+
+### alt text (alt attribute)
+**Meaning:** The text alternative given in an image's alt attribute, read by screen readers and shown if the image fails to load. It should describe the image's purpose; decorative images get an empty alt="".
+**Usage:** "The chart needs real alt text, not 'image1.png'."
+**Related:** accessibility, HTML attribute, screen reader
+**Plain:** A short written description of a picture on a web page, read aloud for people who cannot see it and shown if the picture doesn't load.
+**Simple:** Like a caption read aloud on a radio show describing a photo the listeners can't see.

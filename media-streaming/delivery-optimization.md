@@ -644,3 +644,16 @@
 **Plain:** Viewers can jump back to the beginning of a live programme because its earlier pieces are kept available.
 **Simple:** You join a live match twenty minutes late and press restart to watch from kick-off.
 
+### OTT (over-the-top streaming)
+**Meaning:** Delivering video and audio to viewers over the public internet, directly to apps, browsers and smart TVs, bypassing traditional cable, satellite or broadcast operators. It relies on adaptive streaming, CDNs and DRM.
+**Usage:** "Our OTT apps get the same live channel through HLS that cable viewers get via satellite."
+**Related:** adaptive streaming, CDN, DRM, video on demand
+**Plain:** OTT (over-the-top) means watching TV shows and films delivered through the internet to an app, instead of through a cable or satellite company.
+**Simple:** Watching a series on a streaming app on your smart TV instead of through the cable box.
+
+### VAST and VMAP (video ad serving templates)
+**Meaning:** IAB XML standards for video advertising: VAST describes a single ad's media files, tracking URLs and click-throughs, while VMAP describes where ad breaks go in a piece of content. Players and server-side ad insertion systems consume both.
+**Usage:** "The VAST response has no MP4 media file, so SSAI can't stitch that ad."
+**Related:** SCTE-35 (ad cue markers), server-side ad insertion, video player, ad marker insertion (live pipeline)
+**Plain:** Standard file formats that tell a video player which ads to show, where to get them, when to play them, and how to report views.
+**Simple:** A TV schedule note: "at minute 12, play this 30-second ad, and tick here once it's shown."

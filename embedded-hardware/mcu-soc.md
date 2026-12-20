@@ -363,3 +363,24 @@
 **Related:** reset cause, brownout, power sequencing
 **Plain:** Circuits that reset the chip when power first turns on and when the supply voltage dips too low. The chosen voltage levels and margins affect how reliably it starts and recovers.
 **Simple:** A ceiling fan stops and restarts cleanly when the power flickers, instead of spinning at a strange half speed.
+
+### ARM architecture (Arm, AArch64, AArch32)
+**Meaning:** A family of RISC instruction set architectures licensed by Arm, covering 32-bit (AArch32, Thumb) and 64-bit (AArch64) code. It dominates phones and embedded devices, with Cortex-M cores for microcontrollers and Cortex-A cores for application processors.
+**Usage:** "The firmware targets a Cortex-M4, so build with the Thumb-2 toolchain."
+**Related:** instruction set architecture, RISC-V, microcontroller, SoC
+**Plain:** A family of processor designs whose rules for running programs are used in most phones and many small devices. Many companies license them to build chips.
+**Simple:** Like one widely used recipe for engines that many car makers build under their own brands.
+
+### CPU register (register file)
+**Meaning:** A small, very fast storage location inside the processor core that holds operands, addresses and status, such as general-purpose registers, the program counter, stack pointer and status flags. Instructions operate mostly on registers.
+**Usage:** "In the crash dump, the program counter register points into the middle of a string."
+**Related:** program counter, stack pointer, calling convention, instruction set architecture
+**Plain:** The tiny, super-fast storage slots inside a processor that hold the numbers it is working on right now.
+**Simple:** Like the few items on a chef's cutting board, compared with the pantry of main memory across the kitchen.
+
+### logic gate (AND, OR, NOT, NAND, XOR)
+**Meaning:** A basic digital circuit that implements a Boolean function on one or more binary inputs, built from transistors. NAND and NOR are universal: any digital logic, from adders to CPUs, can be built from them.
+**Usage:** "The enable line is just an AND gate of the power-good signal and the GPIO."
+**Related:** transistor, Boolean logic, flip-flop, truth table
+**Plain:** A tiny circuit that takes on/off signals and gives a result by a simple rule, like 'on only if both inputs are on'. Computers are built from huge numbers of them.
+**Simple:** Like a room light that only turns on if both the door is closed AND the switch is up.

@@ -663,3 +663,17 @@
 **Related:** breakpoint, debugger, call stack
 **Plain:** Debugger commands that move a paused program forward: one line at a time, into the function being called, or out until the current function finishes.
 **Simple:** Watching a video frame by frame, jumping into a flashback scene, or skipping ahead to where the flashback ends.
+
+### software bug (bug, defect)
+**Meaning:** A flaw in software that makes it behave differently from what was intended or specified, from a crash to a subtly wrong result. Bugs are reported, reproduced, fixed and ideally covered by a regression test.
+**Usage:** "It's a bug in the date parsing; it treats midnight as the previous day."
+**Related:** bug report, repro steps, regression test, debugger
+**Plain:** A mistake in a program that makes it do the wrong thing, like crashing or giving a wrong answer.
+**Simple:** A calculator that says 2 plus 2 is 5 has a bug.
+
+### debug build vs release build (debug configuration, release configuration)
+**Meaning:** A debug build disables optimisation and keeps symbols and assertions so code is easy to step through; a release build enables optimisation and strips checks for speed and size. Bugs can appear in only one of them.
+**Usage:** "It only crashes in the release build, so the optimiser is probably exposing undefined behaviour."
+**Related:** symbol file, assertion failure, compiler optimization, build variant
+**Plain:** Programs are built in two styles: a slower one full of checks to help find mistakes, and a fast, slimmed-down one for real users.
+**Simple:** A practice car with dual controls and sensors versus the same model sold to customers.

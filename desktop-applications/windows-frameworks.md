@@ -370,3 +370,38 @@
 **Related:** AppContainer, manifest, full trust
 **Plain:** A permission a packaged Windows app declares up front, such as internet access or running with full desktop rights, granting it access to that resource.
 **Simple:** A game lists "needs internet" in its package; without that line, its online scoreboard would never connect.
+
+### .NET (dotnet)
+**Meaning:** Microsoft's open-source, cross-platform developer platform: a runtime with garbage collection and JIT compilation, a large base class library, the dotnet CLI and SDK, and languages such as C#, F# and Visual Basic.
+**Usage:** "Target .NET 8 so the tool runs on Linux build agents too, not just Windows."
+**Related:** C# (C Sharp), CLR (Common Language Runtime), WPF, NuGet
+**Plain:** A free set of programming tools and runtime from Microsoft for building apps that run on Windows, Mac and Linux.
+**Simple:** Like a shared workshop and toolset where programs written in several Microsoft languages all run.
+
+### C# (C Sharp)
+**Meaning:** A statically typed, object-oriented programming language from Microsoft that runs on .NET, with garbage collection, generics, LINQ and async/await. It is used for desktop apps (WPF, WinForms, WinUI), web services and Unity games.
+**Usage:** "The UI is C# and WPF, but the codec stays in C++ behind a P/Invoke layer."
+**Related:** .NET (dotnet), WPF, Unity
+**Plain:** A popular programming language from Microsoft used to build Windows programs, websites and games.
+**Simple:** One of the main languages people write Windows apps and many video games in.
+
+### data binding (XAML binding)
+**Meaning:** A declarative link between a UI property and a data source property, such as a view model, so the UI updates when data changes and, with two-way binding, data updates when the user edits. Central to WPF, WinUI and MVVM.
+**Usage:** "The label isn't updating because the view model never raises PropertyChanged for that binding."
+**Related:** MVVM (Model-View-ViewModel), INotifyPropertyChanged, XAML
+**Plain:** A way to connect what's on screen to the data behind it, so when one changes, the other updates automatically.
+**Simple:** Like a thermostat display that always shows the current temperature without anyone updating it by hand.
+
+### UI dispatcher (Dispatcher, DispatcherQueue)
+**Meaning:** A per-thread work queue that runs callbacks on the UI thread, used to marshal work from background threads because UI objects may only be touched by the thread that created them. WPF uses Dispatcher.Invoke, WinUI DispatcherQueue.
+**Usage:** "The crash is a cross-thread access; wrap the update in Dispatcher.Invoke."
+**Related:** UI thread (main thread), message loop, async/await
+**Plain:** A waiting line for tasks that must be done by the part of the program that draws the screen, so other parts can safely hand it updates.
+**Simple:** Like passing notes to the one person allowed to write on the whiteboard instead of writing on it yourself.
+
+### window message (WM_PAINT, WM_COMMAND)
+**Meaning:** A numbered Win32 notification, such as WM_PAINT, WM_SIZE or WM_COMMAND, that Windows or other code posts or sends to a window, delivered through the message loop to the window procedure along with two parameters.
+**Usage:** "The control repaints on WM_PAINT, so invalidate it instead of drawing directly."
+**Related:** message loop, window procedure (WndProc), HWND
+**Plain:** A small numbered note Windows sends to a program's window to tell it something happened, like "redraw yourself" or "button clicked".
+**Simple:** Like a receptionist handing a window notes: "resize now", "someone clicked", "please repaint".

@@ -343,3 +343,101 @@
 
 ---
 (continues on next page)
+
+### Header: Accept-Language / Content-Language
+**Meaning:** HTTP headers for language negotiation: the client sends Accept-Language listing preferred languages with quality weights, and the server labels its response language with Content-Language. Caches should vary on Accept-Language when responses differ by language.
+**Usage:** "The page came back in German because the browser's Accept-Language starts with de."
+**Related:** content negotiation, Vary header, i18n, HTTP header
+**Plain:** Labels a browser sends to say which languages the user prefers, and that the website sends back to say which language the page is in.
+**Simple:** Telling a waiter "English please, French is fine too", and getting a menu marked "English".
+
+### Header: Location
+**Meaning:** An HTTP response header giving a URL: the redirect target for 3xx responses, or the address of a newly created resource for 201 Created.
+**Usage:** "Return 201 with a Location header pointing to /orders/42."
+**Related:** HTTP redirect, 201 Created, HTTP status code, URL
+**Plain:** A note in a website's reply that says "go to this address instead" or "here is where your new item now lives".
+**Simple:** A sign on a shop door: "We've moved to 22 High Street."
+
+### Header: Set-Cookie
+**Meaning:** An HTTP response header telling the browser to store a cookie, with attributes such as Expires or Max-Age, Domain, Path, Secure, HttpOnly and SameSite controlling its lifetime and when it is sent back.
+**Usage:** "Set the session cookie with HttpOnly, Secure and SameSite=Lax."
+**Related:** HTTP cookie, SameSite, Cookie scope (Domain/Path), session
+**Plain:** The instruction a website sends asking your browser to remember a small piece of information, such as that you're logged in.
+**Simple:** A cloakroom attendant handing you a numbered ticket to show next time.
+
+### Header: User-Agent
+**Meaning:** An HTTP request header in which the client identifies its software, version and often platform. It is used for analytics and compatibility, but it is easy to fake and browsers increasingly reduce its detail.
+**Usage:** "Set a descriptive User-Agent on the scraper so site owners know what it is."
+**Related:** HTTP header, client hints, bot detection, browser fingerprinting
+**Plain:** A label a browser or app attaches to each web request saying what program it is. It can easily be faked.
+**Simple:** Introducing yourself at the door with "I'm a delivery driver", which the doorman can't really check.
+
+### Header: X-Forwarded-For (Forwarded)
+**Meaning:** Headers that proxies and load balancers add to record the original client IP and the chain of proxies. Forwarded is the standardised form; values can be spoofed, so only trust entries added by your own proxies.
+**Usage:** "Rate limits hit the load balancer's IP until we read the client from X-Forwarded-For."
+**Related:** reverse proxy, load balancer, IP address, HTTP header
+**Plain:** A note added by middlemen servers recording the real visitor's internet address, since the website otherwise only sees the middleman.
+**Simple:** A receptionist forwarding a message and writing "originally from Ana at the front desk" on it.
+
+### HTTP (Hypertext Transfer Protocol)
+**Meaning:** The application-layer request/response protocol of the web: a client sends a method, path and headers, and the server returns a status code, headers and an optional body. Versions HTTP/1.1, HTTP/2 and HTTP/3 change the transport but keep these semantics.
+**Usage:** "It's just HTTP underneath, so you can debug the API with curl."
+**Related:** HTTPS, HTTP method (verb), HTTP status code, REST
+**Plain:** The set of rules browsers and servers use to ask for and send web pages and data.
+**Simple:** Ordering at a counter: you ask for something specific, and the clerk hands it over with a short note like "here you go" or "sold out".
+
+### HTTPS (HTTP Secure)
+**Meaning:** HTTP carried over a TLS-encrypted connection, normally on port 443. It protects confidentiality and integrity and authenticates the server via its certificate; browsers mark plain HTTP as not secure.
+**Usage:** "Redirect everything to HTTPS and turn on HSTS."
+**Related:** TLS, HTTP, HSTS, certificate authority
+**Plain:** The secure version of the web's communication rules: data between your browser and the site is scrambled, and the site's identity is checked.
+**Simple:** Having a conversation in a soundproof booth after checking the other person's ID.
+
+### Method: HEAD
+**Meaning:** An HTTP method that requests the same headers a GET would return, but without the response body. It is used to check existence, size or freshness of a resource cheaply.
+**Usage:** "The uploader sends a HEAD first to compare the ETag and skip unchanged files."
+**Related:** HTTP method (verb), GET, ETag, Content-Length
+**Plain:** A web request that asks only for the details about a file, like its size and date, without downloading the file itself.
+**Simple:** Reading the label on a box to see what's inside without opening it.
+
+### Method: OPTIONS (CORS preflight)
+**Meaning:** An HTTP method asking which methods and options a resource supports. Browsers send it automatically as a CORS preflight before cross-origin requests that aren't simple, expecting Access-Control-Allow-* headers in reply.
+**Usage:** "The PUT fails in the browser because the API returns 404 on the OPTIONS preflight."
+**Related:** CORS, HTTP method (verb), preflight request, HTTP header
+**Plain:** A web request asking a server "what am I allowed to do here?". Browsers send it first, before certain requests to other sites.
+**Simple:** Phoning a venue to ask "can I bring a guest?" before actually turning up with one.
+
+### Method: PATCH
+**Meaning:** An HTTP method that applies a partial update to a resource, sending only the changes, for example as JSON Merge Patch or JSON Patch. Unlike PUT, it does not replace the whole resource and is not guaranteed to be idempotent.
+**Usage:** "Use PATCH for the email change so we don't overwrite the rest of the profile."
+**Related:** PUT, HTTP method (verb), idempotency, REST
+**Plain:** A web request that changes only part of a stored item, such as just your email address, without sending the whole record again.
+**Simple:** Correcting one wrong word in a document with correction tape instead of retyping the whole page.
+
+### query string (query parameters)
+**Meaning:** The part of a URL after "?", made of key=value pairs separated by "&", used for filters, search terms, paging and tracking. Values must be percent-encoded, and query strings often appear in logs, so secrets don't belong there.
+**Usage:** "Pass the page size as a query parameter: /items?limit=50&offset=100."
+**Related:** URL, percent-encoding, HTTP parameter pollution, GET
+**Plain:** The extra settings at the end of a web address, after the question mark, such as a search word or page number.
+**Simple:** A coffee order with extras: "latte?size=large&milk=oat".
+
+### Status: 204 No Content
+**Meaning:** An HTTP success status meaning the request worked and there is deliberately no response body. It is common for DELETE, for updates that return nothing, and for CORS preflights.
+**Usage:** "Return 204 on DELETE; the client doesn't need a body."
+**Related:** HTTP status code, 200 OK, DELETE, OPTIONS method
+**Plain:** A reply from a website meaning "done, and there's nothing to send back".
+**Simple:** Asking someone to bin a letter and getting a nod instead of a written reply.
+
+### Status: 422 Unprocessable Content (Unprocessable Entity)
+**Meaning:** An HTTP client error status meaning the request is syntactically valid but semantically wrong, such as failing validation rules. Many APIs use it for field errors and 400 for malformed input.
+**Usage:** "Return 422 with field errors when the end date is before the start date."
+**Related:** 400 Bad Request, HTTP status code, input validation, REST
+**Plain:** A reply from a website meaning "I understood your request, but the information in it doesn't make sense", like a form with an impossible date.
+**Simple:** Handing in a neatly filled form where your birth date is next year.
+
+### URL / URI (Uniform Resource Locator / Identifier)
+**Meaning:** A URI is a string identifying a resource; a URL is a URI that also says how to reach it. Its parts are scheme, authority (host and port), path, query and fragment, as in https://example.com:443/a?b=1#c.
+**Usage:** "The redirect URI has to match exactly, including the trailing slash."
+**Related:** query string, percent-encoding, HTTP, DNS
+**Plain:** A web address: the text that names something on the internet and says how to get to it.
+**Simple:** A full postal address: country, city, street, house number, and "ring the second bell".

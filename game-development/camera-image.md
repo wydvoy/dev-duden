@@ -109,3 +109,73 @@
 **Related:** physical camera, post-process depth of field, bokeh
 **Plain:** A virtual camera set up like a real film camera, with lens length and sensor size, so its view width and background blur behave as they would on a film set.
 **Simple:** A cutscene uses the same lens size as the movie it imitates, so the actor's face looks sharp and the background softens the same way.
+
+### first-person camera (viewmodel, weapon FOV)
+**Meaning:** A camera placed at the player character's eye position. Shooters often render the hands and weapon (the viewmodel) as a separate layer with its own field of view so it does not clip into walls or look distorted.
+**Usage:** "Render the viewmodel with a 70-degree weapon FOV so the gun doesn't stretch at high world FOV."
+**Related:** third-person camera, field of view, FPS and TPS, camera damping (camera smoothing)
+**Plain:** A game view seen through the character's own eyes, usually with their hands and weapon drawn at the bottom of the screen.
+**Simple:** Like wearing a helmet camera: you see what you see, plus your own hands in front.
+
+### third-person camera (spring arm, camera boom)
+**Meaning:** A camera that follows and orbits the player from behind, usually mounted on a spring arm that pulls the camera closer when geometry blocks the view and adds lag for smoother motion.
+**Usage:** "The spring arm needs a bigger probe radius; the camera still clips into the wall."
+**Related:** first-person camera, camera damping (camera smoothing), sweeps / raycasts, camera collision
+**Plain:** A game view where the camera floats behind the character and follows them, moving in closer if a wall gets in the way.
+**Simple:** Like a friend filming you from behind on a selfie stick who pulls it in when walking past a pillar.
+
+### distance fog (linear and exponential fog)
+**Meaning:** A rendering effect that blends distant pixels toward a fog colour based on their depth, with linear, exponential or exponential-squared falloff; it adds atmosphere and depth cues and hides the far clip plane and streaming pop-in.
+**Usage:** "Bring the exponential fog in a bit; you can see the far clip plane cutting off the mountains."
+**Related:** exponential height fog, volumetric fog (height fog volume), atmospheric scattering (physically based sky), draw distance
+**Plain:** A game effect that makes faraway things fade into a haze colour, adding atmosphere and hiding where the world stops being drawn.
+**Simple:** Like hills fading into grey on a misty morning, the further away the paler they look.
+
+### camera collision (camera obstruction handling)
+**Meaning:** Keeping a game camera from clipping into walls or losing sight of the player, by sphere-casting from the target and pulling the camera in, fading or hiding blocking objects, or moving the camera around the obstacle.
+**Usage:** "The camera collision pulls in too fast under the bridge; smooth the return and fade the pillars instead."
+**Related:** third-person camera (spring arm, camera boom), camera damping (camera smoothing), sphere cast, line of sight (LOS check)
+**Plain:** Stopping the game camera from going through walls or losing sight of your character when something gets in the way.
+**Simple:** Like a photographer stepping closer when a crowd blocks the view, so the subject stays in the shot.
+
+### split-screen (local multiplayer cameras)
+**Meaning:** Dividing one display into viewports, one camera per local player, for couch co-op or versus play; each extra view adds rendering cost, so games often lower detail, and some merge views when players are close together.
+**Usage:** "Four-player split-screen halves the resolution budget per view, so drop shadows and LODs for it."
+**Related:** local multiplayer (couch co-op), viewport, LOD (level of detail), render target
+**Plain:** Dividing a TV screen into sections so several people sitting together can each see their own view of the game.
+**Simple:** Like a TV showing two football matches side by side, one for each person on the sofa.
+
+### virtual camera system (camera blending, camera priorities)
+**Meaning:** A camera framework where many virtual cameras each describe a shot, follow, framing or dolly, and a single real camera blends to whichever has the highest priority; Unity's Cinemachine is a well-known example.
+**Usage:** "Give the boss intro camera priority 20 so it overrides the follow cam, and blend back over a second."
+**Related:** third-person camera (spring arm, camera boom), cutscene (cinematic, in-engine cinematic), camera damping (camera smoothing), cine camera (filmback, focal length, sensor size)
+**Plain:** A setup where a game has many planned camera shots, and the one real camera smoothly moves to whichever shot matters most right now.
+**Simple:** Like a TV director switching between several camera operators, picking the best shot and smoothly cutting to it.
+
+### pixelation and posterization (pixelate effect, color quantization)
+**Meaning:** Post-processing effects that stylize the image: pixelation renders or samples at a low resolution and upscales with nearest-neighbor filtering, while posterization quantizes colors into a few bands or a fixed palette, often with dithering.
+**Usage:** "We render at 320 by 180 and posterize to a 32-colour palette to get the retro look without hand-made sprites."
+**Related:** post-processing, dithering, render resolution, color grading
+**Plain:** Screen effects that make a game look chunky and retro, either by using big visible squares instead of fine detail, or by cutting the number of colors down to a few.
+**Simple:** Like looking at a photo through a mosaic of big tiles, or repainting it with only eight crayons.
+
+### CRT filter (scanline shader, CRT shader)
+**Meaning:** A post-processing shader that imitates an old cathode-ray tube display with dark scanlines, a phosphor or aperture-grille mask, screen curvature, bloom and slight blur, commonly used to show retro or pixel-art games the way they looked originally.
+**Usage:** "Turn on the CRT filter; the scanlines soften the pixel art the way the artists intended on old TVs."
+**Related:** post-processing, pixel art, bloom, lens distortion (post-process)
+**Plain:** An effect that makes a modern screen look like an old bulky TV, with thin dark lines, curved edges and a soft glow.
+**Simple:** Like putting an old-TV look over your sharp phone screen so a classic game feels like 1990.
+
+### radial blur (zoom blur)
+**Meaning:** A post-processing blur that smears pixels along lines radiating from a center point, typically by averaging several samples toward that point, used to sell speed, impacts, dashes or a character feeling dazed.
+**Usage:** "Add a short radial blur centered on the player when the boost kicks in."
+**Related:** post-process motion blur, speed lines, screen shake, juice (game juice)
+**Plain:** A blur that streaks the picture outward from one spot, making it look like you are rushing forward or were just hit hard.
+**Simple:** Like the streaky photo you get when you zoom the camera lens while taking the picture.
+
+### speed lines (speed effects, FOV kick)
+**Meaning:** Visual cues that convey high velocity: streaking lines drawn toward the screen edges or around the character, often combined with a widened field of view, radial blur, camera shake and wind particles that scale with speed.
+**Usage:** "Speed lines only fade in above sprint speed, and we kick the FOV up five degrees on boost."
+**Related:** radial blur, field of view (FOV), screen shake, juice (game juice)
+**Plain:** Lines and camera tricks that make the player feel they are going very fast, like streaks rushing past the edges of the screen.
+**Simple:** Like the streaks drawn behind a running cartoon character to show how fast they go.

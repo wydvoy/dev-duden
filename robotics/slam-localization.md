@@ -456,3 +456,10 @@
 **Related:** Timestamp, Clock, Sync, Latency
 **Plain:** Timestamps from several sensors are lined up to one shared clock, so readings taken at the same moment can be matched.
 **Simple:** A camera and laser on a car must agree on time, or a passing cyclist appears in different places in each.
+
+### RANSAC (random sample consensus)
+**Meaning:** A robust model-fitting algorithm that repeatedly fits a model to random minimal subsets of data, counts inliers that agree within a threshold, and keeps the best model. It tolerates large fractions of outliers.
+**Usage:** "Fit the floor plane with RANSAC so the boxes in the point cloud don't skew it."
+**Related:** outlier rejection, point cloud, feature matching, least squares
+**Plain:** A method for finding the pattern that best fits most data points while ignoring the wild ones that don't belong.
+**Simple:** Guessing a road's line from random pairs of streetlights and keeping the guess most lights agree with, ignoring a few misplaced ones.

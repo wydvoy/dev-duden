@@ -384,3 +384,17 @@
 **Related:** downgrade, PIR, action items
 **Plain:** Agreed conditions, such as attacker removed, systems restored, monitoring in place and follow-up tasks owned, that must be met before a security problem is officially closed.
 **Simple:** A broken-leg patient leaves hospital only when the bone is set, they can walk, and a check-up is booked.
+
+### business email compromise (BEC)
+**Meaning:** Fraud in which attackers take over or impersonate a business email account, such as an executive's or supplier's, to trick staff into wiring money, changing bank details or sending sensitive data. It often uses no malware at all.
+**Usage:** "The 'new bank details' email came from the supplier's real, compromised mailbox: textbook BEC."
+**Related:** phishing, account takeover, mailbox rule abuse
+**Plain:** A scam where criminals take over or fake a company's email to trick employees into sending money or private information.
+**Simple:** An email that looks exactly like it's from your boss, urgently asking you to pay a new supplier.
+
+### patch management
+**Meaning:** The process of tracking, testing, prioritizing and deploying software and firmware updates across systems, usually ranked by vulnerability severity and exploitation. It is a core remediation step after incidents and a key preventive control.
+**Usage:** "Patch management missed the VPN appliance, and that's exactly how they got in."
+**Related:** vulnerability management, CVE (Common Vulnerabilities and Exposures), remediation
+**Plain:** The routine of keeping all of an organization's software updated with fixes, especially security fixes, in a careful and planned way.
+**Simple:** Like a building manager regularly replacing worn locks before burglars find them.

@@ -410,3 +410,353 @@
 **Related:** rigid body, physics timestep, friction model, raycasts
 **Plain:** A vehicle is simulated as a solid body plus models of its tyres, springs, engine, gears and the part splitting power between wheels. This simulation usually updates more often than the rest of the physics.
 **Simple:** In a racing game, tyres grip the road, springs soak up bumps and the engine shifts gears, all recalculated many times each second.
+
+### AABB (axis-aligned bounding box)
+**Meaning:** A box whose edges are aligned to the world axes, stored as a min and max corner. Overlap tests are a few comparisons, so AABBs are used for broadphase collision, culling, picking and spatial structures, at the cost of a looser fit on rotated objects.
+**Usage:** "Test the AABBs first and only run the expensive mesh check when they overlap."
+**Related:** broadphase AABB, bounding volume hierarchy, collider, oriented bounding box
+**Plain:** AABB (axis-aligned bounding box) is a simple box drawn around an object, always lined up straight with the world, used to check quickly if two things might touch.
+**Simple:** Like checking whether two parcels' cardboard boxes touch before worrying about the oddly shaped gifts inside.
+
+### collider (collision shape)
+**Meaning:** The simplified geometry a physics engine uses for an object's collisions and queries, separate from its rendered mesh. Can be a primitive, convex hull or triangle mesh, and may act as a solid or a trigger.
+**Usage:** "The collider is a capsule, so the character slides around the corner of the crate."
+**Related:** primitive colliders, rigid body, trigger volume, collision layer / mask
+**Plain:** An invisible, simple shape attached to a game object that the physics system uses to tell when it bumps into things.
+**Simple:** Like an invisible bubble wrap around a toy that decides what it bumps into, whatever the toy looks like.
+
+### gravity (gravity scale)
+**Meaning:** A constant acceleration applied each physics step to dynamic bodies, usually about 9.81 m/s² downward in realistic scales. Games often tune it per object with a gravity scale, or raise it while falling for snappier jumps.
+**Usage:** "Use a gravity scale of 2.5 on the way down so the jump doesn't feel floaty."
+**Related:** rigid body, apex hang (gravity modulation), Gravity Vector, jump buffering
+**Plain:** The constant pull that makes objects fall in a game. Designers often change its strength for each object so jumps and falls feel right.
+**Simple:** Like adjusting how heavy a ball feels, so it floats like a balloon or drops like a stone.
+
+### ground check (grounded check)
+**Meaning:** A test, usually a short downward raycast, sphere cast or overlap, run each physics step to decide whether a character is standing on walkable ground. It gates jumping, landing, slope handling and animations.
+**Usage:** "The ground check ray is too short, so the player can't jump while walking down slopes."
+**Related:** raycasting, character controller, coyote time, sweeps / raycasts
+**Plain:** A quick test a game runs to see if a character is standing on the floor, which decides whether they are allowed to jump.
+**Simple:** Like tapping your foot down in the dark to check there's a step there before putting weight on it.
+
+### hitbox and hurtbox
+**Meaning:** Collision volumes used in combat: a hitbox is the region that deals damage, such as a sword swing, and a hurtbox is the region that can receive it, such as a character's body. A hit registers when a hitbox overlaps a hurtbox.
+**Usage:** "The kick's hitbox stays active two frames after the animation ends, so it hits players behind you."
+**Related:** hit detection (hit registration, hitreg), invincibility frames, collider, damage system
+**Plain:** Invisible shapes in fighting and action games: one shows where an attack can hurt, the other shows where a character can be hurt. A hit counts when they touch.
+**Simple:** Like a paint-covered glove and a white shirt: a hit counts only where the paint touches the shirt.
+
+### hitscan (instant-hit weapon)
+**Meaning:** A weapon or attack that resolves instantly by casting a ray from the muzzle or camera along the aim direction and hitting the first collider, instead of simulating a travelling projectile with speed and drop.
+**Usage:** "The sniper is projectile-based, but the pistol stays hitscan for responsiveness."
+**Related:** raycasting, hit detection (hit registration, hitreg), projectile, lag compensation (rewind hit detection)
+**Plain:** A kind of game weapon where the shot hits whatever you are aiming at the instant you fire, with no flying bullet.
+**Simple:** Like a laser pointer: press the button and the dot is already on the wall.
+
+### primitive colliders (box, sphere, capsule collider)
+**Meaning:** Collision shapes defined by a few numbers, such as boxes, spheres and capsules, whose contact tests are analytic and cheap. Preferred over mesh colliders for most dynamic objects; capsules are standard for characters.
+**Usage:** "Swap the barrel's mesh collider for a capsule collider; it's far cheaper and rolls correctly."
+**Related:** collider, AABB, mesh collider, character controller
+**Plain:** Simple invisible shapes like boxes, balls and pill shapes used for collisions, because the computer can check them much faster than detailed ones.
+**Simple:** Like wrapping a lumpy present in a plain box so it stacks easily.
+
+### raycasting (raycast, line trace)
+**Meaning:** Casting a ray from an origin in a direction, up to a maximum distance, into the physics or collision world and returning the first hit, with its point, normal, distance and collider. Used for shooting, line of sight, ground checks and mouse picking.
+**Usage:** "Raycast from the camera through the mouse position to find which unit the player clicked."
+**Related:** sweeps / raycasts, hitscan, ground check, collision layer / mask
+**Plain:** Shooting an invisible straight line from a point in some direction to find the first thing it hits and exactly where.
+**Simple:** Like shining a torch down a dark corridor to see the first thing the beam lands on.
+
+### bounding sphere
+**Meaning:** A sphere that fully encloses an object, used for the cheapest culling and collision rejection tests. Sphere tests need only a distance comparison and are unaffected by rotation, but fit elongated shapes poorly.
+**Usage:** "Do a bounding sphere check first; only run the mesh test if the spheres overlap."
+**Related:** AABB (axis-aligned bounding box), OBB (oriented bounding box), broadphase, occlusion culling (visibility culling)
+**Plain:** An invisible ball drawn around an object to quickly check whether it could be touching or visible, before doing slower exact checks.
+**Simple:** Like checking if two people are within arm's reach before asking whether they are actually shaking hands.
+
+### buoyancy (floating physics)
+**Meaning:** Simulating the upward force on bodies in water, proportional to the volume submerged, usually by sampling points against the water surface each physics step. It is combined with water drag to make boats and debris float and bob.
+**Usage:** "The boat uses eight buoyancy points sampled against the wave height, plus drag so it settles."
+**Related:** rigid body, damping, vehicle physics
+**Plain:** Making objects float in a game's water by pushing them up depending on how much of them is underwater.
+**Simple:** Like a rubber duck in the bath: push it down and it pops back up.
+
+### compound collider (multi-shape collider)
+**Meaning:** A single rigid body whose collision is made of several primitive shapes such as boxes, spheres and capsules. It approximates complex or concave objects while keeping fast primitive collision tests.
+**Usage:** "Make the chair a compound collider of five boxes instead of a mesh collider."
+**Related:** primitive colliders (box, sphere, capsule collider), convex decomposition (V-HACD), rigid body
+**Plain:** Building an object's invisible collision shape out of several simple shapes stuck together.
+**Simple:** Like modelling a table out of one flat board and four sticks instead of carving it exactly.
+
+### hinge joint (hinge constraint)
+**Meaning:** A physics joint that lets two bodies rotate relative to each other around a single axis, optionally with angle limits, a motor or a spring. Doors, levers and wheels on simple vehicles use it.
+**Usage:** "Put a hinge joint on the door with a 110-degree limit so it can't swing through the wall."
+**Related:** joints (articulation), spring joint (spring constraint), ragdoll
+**Plain:** A physics link that lets an object swing around one line, like a door on its hinges.
+**Simple:** A gate that swings open and shut but can't lift off its posts.
+
+### mesh collider (triangle mesh collider)
+**Meaning:** A collider built directly from an arbitrary triangle mesh, giving exact collision against complex geometry. Concave mesh colliders are usually limited to static or kinematic bodies and cost more than primitive shapes.
+**Usage:** "Use a mesh collider for the cave walls, but never on the moving rocks."
+**Related:** collider (collision shape), convex hull, concav collision mesh, primitive colliders (box, sphere, capsule collider)
+**Plain:** An invisible collision shape that exactly follows the surface of a detailed 3D model. It is precise but slow, so it is used mainly on things that don't move.
+**Simple:** Like a mould pressed exactly around a statue, compared with just putting the statue in a box.
+
+### OBB (oriented bounding box)
+**Meaning:** A bounding box that rotates with the object, so it fits tighter than an axis-aligned box. OBB intersection tests are more expensive and usually use the separating axis theorem.
+**Usage:** "The AABB of the rotated plank is huge; use an OBB for the hit test."
+**Related:** AABB (axis-aligned bounding box), separating axis theorem (SAT), bounding sphere
+**Plain:** An invisible box around an object that turns when the object turns, so it hugs the object more closely.
+**Simple:** A shoebox tilted to match a tilted book, instead of a bigger upright box around it.
+
+### overlap query (overlap test, overlap sphere)
+**Meaning:** A physics query that returns all colliders inside a given volume, such as a sphere or box, at a single instant without moving anything. It is used for explosions, area attacks and proximity checks.
+**Usage:** "On detonation do an overlap sphere with a 5 m radius and damage everything on the enemy layer."
+**Related:** raycasting (raycast, line trace), trigger volume, collision layer / mask
+**Plain:** Asking the game which objects are inside a certain area right now, such as everything within the blast of an explosion.
+**Simple:** Like counting everyone standing inside a chalk circle at the moment the whistle blows.
+
+### physics interpolation (rigidbody interpolation)
+**Meaning:** Rendering a physics object's position blended between its last two fixed physics steps, so motion looks smooth when the frame rate does not match the physics rate. Extrapolation is the variant that predicts ahead instead.
+**Usage:** "The camera jitters because the player isn't using rigidbody interpolation; turn it on."
+**Related:** physics timestep, fixed timestep, interpolation
+**Plain:** Smoothing how moving objects are drawn between physics updates, so they don't jerk when the screen updates faster than the physics.
+**Simple:** Like a flipbook with extra in-between drawings so the movement looks smooth.
+
+### physics material (surface friction and bounciness)
+**Meaning:** An asset assigned to a collider that sets surface properties such as static and dynamic friction, restitution and how they combine with the other surface. It makes ice slippery and rubber bouncy.
+**Usage:** "Give the ice a physics material with friction near zero so the crates slide."
+**Related:** friction coefficient, restitution, collider (collision shape)
+**Plain:** A setting on an object's surface that decides how slippery and how bouncy it is when things touch it.
+**Simple:** A ball bounces high on a wooden floor and barely at all on a thick carpet.
+
+### physics substepping (sub-stepping)
+**Meaning:** Splitting one frame's physics update into several smaller time steps so fast motion, stiff joints and collisions stay stable when the frame time is long. It costs proportionally more CPU.
+**Usage:** "Turn on substepping for the vehicle; at 30 FPS the suspension explodes otherwise."
+**Related:** physics timestep, tunneling, CCD (Continuous Collision Detection)
+**Plain:** Doing the physics math in several small steps per frame instead of one big jump, so fast or springy things behave properly.
+**Simple:** Like crossing stepping stones one at a time instead of trying to leap the whole river.
+
+### projectile physics (ballistics, bullet drop)
+**Meaning:** Simulating projectiles as moving objects with velocity, gravity and often drag, checked for hits along their path each step, rather than as instant hits. It produces travel time and bullet drop that players must lead and compensate for.
+**Usage:** "Snipers use projectile ballistics with bullet drop, while SMGs stay hitscan."
+**Related:** hitscan (instant-hit weapon), raycasting (raycast, line trace), CCD (Continuous Collision Detection)
+**Plain:** Making shots in a game fly through the air like real objects, taking time to arrive and falling slightly over distance.
+**Simple:** Like throwing a ball to a running friend: you aim a bit ahead and a bit high.
+
+### separating axis theorem (SAT)
+**Meaning:** The theorem that two convex shapes do not intersect if some axis exists onto which their projections do not overlap. Collision tests check candidate axes such as face normals and edge cross products, and the smallest overlap gives the contact normal.
+**Usage:** "Our box-box test uses SAT with 15 axes and returns the axis of least penetration."
+**Related:** OBB (oriented bounding box), narrowphase, convex hull, penetration depth
+**Plain:** A rule for checking whether two simple shapes touch: if you can find any direction where their shadows don't overlap, they aren't touching.
+**Simple:** If you can slide a sheet of paper between two boxes without touching either, they aren't colliding.
+
+### slope limit (max walkable slope)
+**Meaning:** A character controller setting giving the steepest surface angle the character can walk up; steeper surfaces are treated as walls or make the character slide. It is compared against the angle of the ground contact normal.
+**Usage:** "Raise the slope limit to 50 degrees; players keep getting stuck on the rocky path."
+**Related:** character controller, slope handling, ground check (grounded check)
+**Plain:** The steepest hill a game character is allowed to walk up. Anything steeper acts like a wall or makes them slide back.
+**Simple:** Like a shopping trolley you can push up a gentle ramp but not a steep one.
+
+### spring joint (spring constraint)
+**Meaning:** A physics joint that pulls two bodies toward a target distance with a spring force and damping, rather than holding them rigidly. It is used for ropes, bouncy attachments and grappling hooks.
+**Usage:** "Use a spring joint with high damping for the grapple so the player doesn't yo-yo."
+**Related:** hinge joint (hinge constraint), joints (articulation), damping
+**Plain:** A stretchy physics link between two objects that pulls them back together like a spring when they move apart.
+**Simple:** Like a bungee cord: stretch it and it pulls back, bouncing a little before it settles.
+
+### PhysX
+**Meaning:** NVIDIA's open-source physics SDK for rigid bodies, collision queries, character controllers, vehicles and cloth. It was the built-in 3D physics in Unity and in Unreal Engine 4, before Unreal moved to Chaos.
+**Usage:** "Unity's 3D physics is PhysX, so the solver iteration settings map straight to it."
+**Related:** Havok (Havok Physics), rigid body, physics solver iteration
+**Plain:** A widely used physics engine from a graphics card maker that makes objects in games fall, collide and bounce realistically.
+**Simple:** Like a ready-made rulebook for gravity and collisions that game makers plug in.
+
+### Havok (Havok Physics)
+**Meaning:** Commercial physics middleware used in many AAA games for rigid bodies, collision and destruction, known for performance and stability. It is also available as a physics backend for Unity's entity component system.
+**Usage:** "Switching the ECS scene to Havok Physics fixed the stacking jitter."
+**Related:** PhysX, Box2D, rigid body
+**Plain:** A paid physics engine used in many big games to make objects move, collide and break believably.
+**Simple:** Like hiring a specialist stunt team instead of choreographing every fall yourself.
+
+### Box2D
+**Meaning:** An open-source 2D rigid-body physics library, originally C++ and rewritten in C for version 3, that handles shapes, joints, contacts and continuous collision. It underlies or inspired the 2D physics of many engines and frameworks.
+**Usage:** "The 2D physics is Box2D under the hood, so keep objects between 0.1 and 10 meters."
+**Related:** PhysX, rigid body, joints (articulation)
+**Plain:** A free physics engine for flat, two-dimensional games that makes shapes fall, roll and bump into each other.
+**Simple:** Like the rules that make birds tumble and blocks topple in a cartoon slingshot game.
+
+### melee hit detection (weapon traces, active frames)
+**Meaning:** Detecting hits from swords, fists and similar attacks by sweeping traces or shapes along the weapon during the attack's active frames, and tracking already-hit targets so each is hit only once per swing.
+**Usage:** "Fast swings were missing; trace between last frame's blade position and this one instead of a single overlap."
+**Related:** hitbox and hurtbox, hit detection (hit registration, hitreg), raycasting (raycast, line trace)
+**Plain:** Working out whether a sword swing or punch in a game actually hit someone, by tracking the weapon's path during the attack.
+**Simple:** Like checking where a painted brush touched the wall during a stroke, not just where it ended.
+
+### collide and slide (move and slide)
+**Meaning:** A character movement algorithm that moves until it hits a surface, then removes the motion into the surface and continues along it with the remaining distance, repeating a few times. It lets characters slide along walls instead of stopping dead.
+**Usage:** "Run collide and slide for up to four iterations so the player glides along corners."
+**Related:** character controller, depenetration (penetration recovery), slope handling
+**Plain:** Moving a game character so that when it bumps into a wall at an angle, it slides along the wall instead of getting stuck.
+**Simple:** Like brushing along a hallway wall with your shoulder when you walk into it at an angle.
+
+### depenetration (penetration recovery)
+**Meaning:** Pushing apart bodies or characters that already overlap, usually along the minimum translation direction. It is needed after spawning, teleporting or fast motion, and must be limited to avoid violent pops.
+**Usage:** "The crate spawned inside the wall and depenetration launched it across the map; clamp the velocity."
+**Related:** penetration depth, collide and slide (move and slide), split impulse
+**Plain:** Pushing two objects apart when they have ended up stuck inside each other in a game.
+**Simple:** Like separating two magnets that snapped together by sliding one the shortest way out.
+
+### convex decomposition (V-HACD)
+**Meaning:** Splitting a concave mesh into a set of convex hulls that together approximate its shape, so it can be used as a dynamic collider. V-HACD is a widely used open-source algorithm for this.
+**Usage:** "Run convex decomposition on the bathtub so it can fall and still hold objects inside."
+**Related:** convex hull, compound collider (multi-shape collider), mesh collider (triangle mesh collider)
+**Plain:** Breaking a complicated shape with dents and hollows into several simpler bulging pieces, so the physics can handle it quickly.
+**Simple:** Like building a cup shape out of several lumps of clay, none with a dent.
+
+### simple vs complex collision (collision proxy)
+**Meaning:** Keeping a cheap simplified collision shape, the proxy, for physics simulation and movement, while using the detailed render mesh only for precise queries like bullet impacts or decals.
+**Usage:** "Characters walk on the simple collision, but the bullet trace uses complex so decals land right."
+**Related:** mesh collider (triangle mesh collider), primitive colliders (box, sphere, capsule collider), compound collider (multi-shape collider)
+**Plain:** Giving each object a rough invisible shape for everyday physics, and using its detailed shape only when precision really matters.
+**Simple:** Like a crash-test dummy for driving tests, but the real person for the photo shoot.
+
+### inertia tensor (moment of inertia)
+**Meaning:** A 3x3 matrix describing how a rigid body's mass is distributed around its axes, which determines how strongly it resists rotation about each axis. Engines usually compute it from the colliders, but it can be overridden for better handling.
+**Usage:** "The car flips too easily; lower the center of mass and raise the inertia on the roll axis."
+**Related:** rigid body, angular velocity, torque accumulation, mass space / inverse mass
+**Plain:** A description of how an object's weight is spread out, which decides how easily it starts or stops spinning.
+**Simple:** A spinning skater turns faster with arms pulled in and slower with arms stretched out.
+
+### angular velocity
+**Meaning:** A vector giving the axis and rate of an object's rotation, usually in radians per second. Physics engines integrate it each step from applied torques and the inertia tensor.
+**Usage:** "Clamp the angular velocity on the debris so small pieces don't spin like propellers."
+**Related:** inertia tensor (moment of inertia), max angular velocity, rigid body, damping
+**Plain:** How fast an object is spinning and around which direction.
+**Simple:** A ceiling fan on high speed has a bigger angular velocity than one on low.
+
+### collision response
+**Meaning:** The stage after collision detection that decides what happens to the bodies: separating them, applying impulses or friction, or firing gameplay events such as damage and sounds.
+**Usage:** "Detection is fine, the bug is in collision response: we push the player out along the wrong normal."
+**Related:** collision detection, impulse / impulse resolution, contact normal, trigger volume
+**Plain:** Once the game notices two things have touched, collision response decides what happens next: they bounce, stop, slide or trigger an effect.
+**Simple:** A ball hitting a wall: noticing the hit is detection, the ball bouncing back is the response.
+
+### deterministic physics (cross-platform determinism)
+**Meaning:** A physics simulation that produces bit-identical results for the same inputs on every run and machine, which requires fixed timesteps, controlled floating-point behaviour and stable ordering. It enables lockstep multiplayer, rollback and exact replays.
+**Usage:** "Replays desync on ARM, so our physics isn't actually deterministic across platforms yet."
+**Related:** determinism (deterministic lockstep), fixed timestep, rollback netcode, floating-point
+**Plain:** The physics gives exactly the same result every time and on every computer, given the same inputs. This lets games replay matches or sync players by sharing only button presses.
+**Simple:** Two people following the same recipe to the gram and getting identical cakes, every single time.
+
+### EPA (expanding polytope algorithm)
+**Meaning:** An algorithm that runs after GJK reports an overlap between two convex shapes and expands a polytope inside their Minkowski difference to find the penetration depth and contact normal.
+**Usage:** "GJK says they overlap; EPA gives us how deep and in which direction to push them apart."
+**Related:** GJK algorithm (Gilbert-Johnson-Keerthi), Minkowski difference, contact normal, collision response
+**Plain:** A method that, after two shapes are known to overlap, works out how deep they overlap and which direction to push them apart.
+**Simple:** Two balloons squeezed together: this works out how far and which way to pull them so they just touch.
+
+### GJK algorithm (Gilbert-Johnson-Keerthi)
+**Meaning:** An iterative algorithm that tests whether two convex shapes intersect, or how far apart they are, by searching the Minkowski difference for the origin using only each shape's support function.
+**Usage:** "Any convex collider works with GJK as long as you write a support function for it."
+**Related:** Minkowski difference, EPA (expanding polytope algorithm), convex hull, collision detection
+**Plain:** A fast method physics engines use to check whether two solid shapes with no dents or hollows touch, and how far apart they are if not.
+**Simple:** Feeling around in the dark with a few well-chosen pokes to tell whether two boxes are touching.
+
+### Minkowski sum and Minkowski difference
+**Meaning:** The Minkowski sum adds every point of one shape to every point of another; the Minkowski difference (one shape plus the other mirrored) contains the origin exactly when the shapes overlap. Both turn shape-versus-shape tests into point tests and underlie GJK, EPA and swept tests.
+**Usage:** "Inflate the obstacle by the player's box, the Minkowski sum, and then you only need to raycast a point."
+**Related:** GJK algorithm (Gilbert-Johnson-Keerthi), EPA (expanding polytope algorithm), convex hull, sweeps / raycasts
+**Plain:** A math trick that grows one shape by another so that checking whether two shapes touch becomes checking whether one point is inside a shape.
+**Simple:** Instead of steering a wide car past a pole, shrink the car to a dot and make the pole fatter.
+
+### position-based dynamics (PBD, XPBD)
+**Meaning:** A simulation method that predicts positions, then directly moves particles to satisfy constraints such as distances, and derives velocities afterwards. XPBD adds compliance so stiffness is independent of iteration count; widely used for cloth, ropes and soft bodies.
+**Usage:** "Switching the cloth to XPBD made stiffness stop changing whenever we tweaked iterations."
+**Related:** cloth / soft body, rope physics (Verlet rope), constraint, Verlet integration
+**Plain:** A way to simulate soft things like cloth by moving points straight to where the rules say they must be, then working out speed from that.
+**Simple:** Pulling a necklace's beads back into place each moment so the chain keeps its length.
+
+### semi-implicit Euler integration (symplectic Euler)
+**Meaning:** A time-stepping method that updates velocity from forces first, then updates position using the new velocity. It is as cheap as explicit Euler but far more stable for oscillating systems, so most game physics engines use it.
+**Usage:** "Swap to semi-implicit Euler and the springs stop gaining energy and exploding."
+**Related:** Euler method (forward Euler, backward Euler), fixed timestep, leapfrog method (Verlet integration), rigid body
+**Plain:** A simple way to move objects forward in time each frame: first update how fast they go, then move them using that new speed.
+**Simple:** Pressing the gas, checking the new speed, then moving the car, instead of moving with yesterday's speed.
+
+### Chaos physics (Unreal Chaos)
+**Meaning:** Unreal Engine's built-in physics and destruction system, which replaced PhysX as the default in Unreal Engine 5. It covers rigid bodies, fracture via geometry collections, cloth, vehicles and networked physics.
+**Usage:** "The building collapse is a Chaos geometry collection with fracture baked in the editor."
+**Related:** physics engine (simulation engine), rigid body, destruction, vehicle physics
+**Plain:** The physics system built into the Unreal game engine. It handles falling, colliding and breaking objects, such as walls that shatter.
+**Simple:** The engine's built-in rulebook for how stacked crates topple and glass smashes.
+
+### Jolt Physics
+**Meaning:** An open-source, multithreaded 3D rigid-body physics engine written in C++, designed for games and VR. It is used in shipped console titles and is available in Godot and other engines.
+**Usage:** "We moved the Godot project to Jolt and the stacking jitter went away."
+**Related:** physics engine (simulation engine), rigid body, simulation island, collider (collision shape)
+**Plain:** A free, open-source physics engine that game makers can plug in to simulate solid objects colliding, falling and stacking.
+**Simple:** A ready-made rulebook for falling and bouncing that any game studio can drop into its game.
+
+### heightfield collider (terrain collider)
+**Meaning:** A collision shape defined by a regular grid of height samples rather than arbitrary triangles. It uses far less memory and gives faster queries than an equivalent triangle mesh, so engines use it for terrain.
+**Usage:** "Use the heightfield collider for the landscape and only mesh colliders for the cliffs."
+**Related:** heightmap terrain (heightfield), collider (collision shape), mesh collider, sweeps / raycasts
+**Plain:** An invisible ground surface for collisions built from a grid of heights, which is cheaper for the game than describing every bump as triangles.
+**Simple:** A bed of nails at different heights: you only need each nail's height to know where the ground is.
+
+### simulation island
+**Meaning:** A group of bodies connected by contacts or joints that must be solved together. Engines solve islands independently, often in parallel, and put a whole island to sleep when all its bodies are at rest.
+**Usage:** "One jittering crate keeps the whole pile's island awake and the solver never sleeps it."
+**Related:** sleep threshold, sequential impulse solver (PGS), rigid body, joints (articulation)
+**Plain:** A cluster of objects that are touching or linked, so the physics handles them as one group and can pause the whole group when it stops moving.
+**Simple:** A stack of plates is one group; the separate cup on the table is another.
+
+### sequential impulse solver (projected Gauss-Seidel, PGS)
+**Meaning:** An iterative constraint solver that walks contacts and joints one at a time, applying clamped impulses to fix each, and repeats for several iterations. It is the standard rigid-body solver in game engines because it is simple and robust.
+**Usage:** "Stacks are wobbly because the sequential impulse solver only runs four iterations; try eight."
+**Related:** impulse / impulse resolution, simulation island, constraint, warm starting
+**Plain:** The part of a physics engine that fixes many touching objects by nudging them one pair at a time, repeating until things settle.
+**Simple:** Straightening a row of crooked picture frames one by one, then going down the row again.
+
+### ghost collisions (internal edge problem)
+**Meaning:** Spurious contacts where a sliding object hits the internal edges between adjacent triangles or tiles, causing bumps, snags or sudden bounces on what should be a flat surface. Fixes include edge welding, chain shapes and contact filtering.
+**Usage:** "The car hops at every tile seam; that's ghost collisions on internal edges."
+**Related:** collision response, contact normal, mesh collider, tilemap
+**Plain:** A glitch where a moving object catches on invisible seams between flat floor pieces, as if there were a tiny step.
+**Simple:** A suitcase wheel catching on the gap between two perfectly level floor tiles.
+
+### speculative contacts (speculative CCD)
+**Meaning:** A cheap alternative to swept continuous collision detection that creates contacts for nearby pairs before they touch, letting the solver stop fast objects at the surface instead of tunnelling through. It can cause small ghost hits.
+**Usage:** "Turn on speculative contacts for the bullets; full sweep CCD is too expensive here."
+**Related:** CCD (Continuous Collision Detection), tunneling, contact offset, sequential impulse solver (PGS)
+**Plain:** A shortcut that prepares for collisions just before they happen, so fast objects stop at walls instead of slipping through them.
+**Simple:** Putting out your hand before reaching a door, so you stop even if you were walking fast.
+
+### raycast vehicle (wheel collider)
+**Meaning:** A vehicle model where each wheel is a ray or shape cast from the chassis downward, with suspension forces computed from hit distance, instead of simulating wheels as separate rolling bodies. It is stable and cheap.
+**Usage:** "Our kart is a raycast vehicle: four suspension rays and a tyre friction curve."
+**Related:** vehicle physics, raycasting (raycast, line trace), rigid body, suspension
+**Plain:** A simple way to make game cars: instead of real round wheels, the car checks the distance to the ground under each corner and acts like a spring.
+**Simple:** A table on four springs that measure the floor beneath each leg instead of real rolling wheels.
+
+### rope physics (Verlet rope)
+**Meaning:** Simulating ropes, chains and cables as a line of point masses joined by distance constraints, usually with Verlet or position-based integration, plus collision against the world.
+**Usage:** "The grappling hook is a Verlet rope with twenty segments and a few constraint passes."
+**Related:** position-based dynamics (PBD, XPBD), leapfrog method (Verlet integration), constraint, cloth / soft body
+**Plain:** Game ropes made of a chain of small points that are kept a fixed distance apart, so they swing and drape naturally.
+**Simple:** A string of beads where each bead is told to stay one finger-width from its neighbours.
+
+### terminal velocity (max fall speed)
+**Meaning:** A cap on how fast an object, usually the player, can fall. Games clamp fall speed to keep jumps readable, make landing controllable and stop fast bodies from tunnelling through thin floors.
+**Usage:** "Clamp terminal velocity lower; on long drops the player falls through the one-way platforms."
+**Related:** gravity scale, jump buffering, tunneling, character controller
+**Plain:** The highest speed something is allowed to fall in a game, so long drops stay controllable and players do not pass through floors.
+**Simple:** A parachute that stops you from falling any faster once you hit a certain speed.
+
+### rigidbody constraints (freeze position, freeze rotation)
+**Meaning:** Per-axis locks on a physics body that stop it moving or rotating along chosen axes, for example freezing rotation so a physics-driven character stays upright, or locking Z for a 2D-style game in 3D.
+**Usage:** "Freeze X and Z rotation on the player's rigidbody or it tips over on slopes."
+**Related:** rigid body, character controller, joints (articulation), physics engine (simulation engine)
+**Plain:** Settings that stop a physics object from moving or turning in certain directions, like keeping a character from falling over.
+**Simple:** A shopping trolley wheel locked so it can roll forward and back but never swivel sideways.

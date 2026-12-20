@@ -407,3 +407,24 @@ Terms for the binary-interface and operating-system differences a port must brid
 **Related:** variadic argument handling, callback thunk, calling convention shim
 **Plain:** Passing a changing number of inputs through a callback bridge whose new-platform side doesn't support that. The bridge usually packs the inputs into a list first.
 **Simple:** A mailroom only takes one envelope, so it stuffs your loose pages into a single folder before sending.
+
+### compatibility layer
+**Meaning:** Software that lets programs built for one operating system or platform run on another by translating its system calls, library APIs or ABI to the host's equivalents, without emulating the whole machine.
+**Usage:** "We don't need a VM; the compatibility layer maps those Win32 calls to POSIX."
+**Related:** Wine, emulator, ABI, binary translation
+**Plain:** A translator layer that lets a program made for one kind of computer system run on another by converting its requests.
+**Simple:** A travel plug adapter lets your charger work abroad without changing the charger itself.
+
+### POSIX (Portable Operating System Interface)
+**Meaning:** An IEEE family of standards defining a Unix-like operating system API, including file I/O, processes, threads, signals and the shell and utilities. Linux, macOS and BSDs largely conform, making it the usual porting target.
+**Usage:** "Stick to POSIX calls and the tool builds on both Linux and macOS."
+**Related:** system call, Unix, compatibility layer, signal
+**Plain:** A shared rulebook for how Unix-style operating systems should work, so programs written to it run on many of them.
+**Simple:** Like standard paper sizes: a document formatted for A4 prints fine on any printer that follows the standard.
+
+### Wine (Wine Is Not an Emulator)
+**Meaning:** An open-source compatibility layer that runs Windows applications on Linux, macOS and BSD by reimplementing the Windows API and loading PE executables natively, rather than emulating a CPU or running Windows.
+**Usage:** "The installer runs fine under Wine, but the anti-cheat driver obviously won't."
+**Related:** compatibility layer, DXVK, PE format, Proton
+**Plain:** A free tool that lets Windows programs run on Linux or Mac by imitating the parts of Windows those programs ask for.
+**Simple:** Like an interpreter at a meeting: the guest speaks their usual language and the hosts still understand them.

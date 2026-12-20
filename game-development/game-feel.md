@@ -235,3 +235,80 @@
 **Related:** input buffering, animation cancelling, input latency with temporal methods and frame generation, weight
 **Plain:** How quickly and directly the game reacts to a button press. It comes from little delay, something visible right away and no long wind-ups on common actions.
 **Simple:** You tap jump and your character instantly crouches to spring, rather than standing still for a moment before anything happens.
+
+### invincibility frames (i-frames)
+**Meaning:** A short window, counted in frames or seconds, during which a character cannot be damaged, typically during a dodge roll or right after being hit. Tuning their length is a key part of combat feel.
+**Usage:** "The roll has 12 i-frames at 60 fps, which feels too forgiving for this boss."
+**Related:** hitbox and hurtbox, damage system, hitstop (hit pause, hit lag), health system
+**Plain:** A brief moment in a game where your character can't be hurt, such as while dodging or just after being hit.
+**Simple:** Like a playground game of tag where you're safe for a second after being tagged.
+
+### linear interpolation (lerp, inverse lerp, remap)
+**Meaning:** Blending between two values by a factor t: a + (b − a) × t, where t = 0 gives a and t = 1 gives b. Inverse lerp finds t from a value, and remap combines both to map one range onto another.
+**Usage:** "Lerp the camera toward the target with a time-corrected factor so it's frame-rate independent."
+**Related:** tweening, slerp, easing curves (bezier tangents), delta time
+**Plain:** A simple way to find a value part of the way between two others, for example 30 percent of the way from 0 to 100.
+**Simple:** Like mixing paint: halfway between white and red gives a pink right in the middle.
+
+### respawn (death and respawn)
+**Meaning:** Bringing a player or entity back into the world after death or removal, with rules for delay, location such as checkpoints or spawn points, state reset and temporary protection.
+**Usage:** "Give two seconds of spawn protection after respawn so players aren't camped."
+**Related:** checkpoint, health system, spawn point, invincibility frames
+**Plain:** Bringing a character back into the game after it is defeated, usually at a set starting spot after a short wait.
+**Simple:** Like a dodgeball player who is knocked out, waits a moment on the side, then rejoins from the back line.
+
+### tweening (tween)
+**Meaning:** Programmatically animating a value from a start to an end over a duration using an easing function, commonly for UI, cameras and juicy feedback. Tween libraries chain, delay and cancel these animations.
+**Usage:** "Tween the coin counter's scale up and back with an elastic ease when a coin lands."
+**Related:** linear interpolation, easing curves (bezier tangents), keyframe animation, game juice
+**Plain:** Making something smoothly change, like sliding, growing or fading, from one state to another over a set time, set up in code.
+**Simple:** Like a dimmer that slowly brings the lights down instead of a switch that clicks them off.
+
+### easing functions (ease-in, ease-out, Penner easing)
+**Meaning:** Standard mathematical curves, such as quad, cubic, sine, back, elastic and bounce, that remap linear progress from 0 to 1 into accelerating or decelerating motion, used by tween libraries to make UI and gameplay movement feel natural.
+**Usage:** "Use easeOutBack on the popup scale so it overshoots slightly and settles."
+**Related:** tweening (tween), easing curves (bezier tangents), linear interpolation (lerp, inverse lerp, remap), juice (game juice)
+**Plain:** Ready-made speed patterns for movement, so things start slowly and speed up, or slow down gently as they arrive, instead of moving at a constant speed.
+**Simple:** Like a car that pulls away gently and brakes smoothly, instead of jumping to full speed and stopping dead.
+
+### frame data (startup, active, recovery frames)
+**Meaning:** The per-move timing of an attack measured in frames: startup before the hit can connect, active frames when the hitbox is live, and recovery afterwards, which together determine frame advantage on hit or block in fighting and action games.
+**Usage:** "Jab is four frames startup and plus two on block, so it should beat their six-frame button."
+**Related:** fighting game, hitbox and hurtbox, animation cancelling (cancel window), hitstop (hit pause, hit lag)
+**Plain:** The exact timing of each attack, counted in screen updates: how long it takes to wind up, how long it can hit, and how long you're stuck afterwards.
+**Simple:** Like a boxer's punch: the wind-up, the moment it lands, and the moment their guard is down afterwards.
+
+### knockback
+**Meaning:** An impulse or scripted displacement applied to a character or object when hit, pushing it away from the source, often scaled by damage or weight and combined with hitstun, to communicate impact and create spacing.
+**Usage:** "Heavy attacks get triple knockback so enemies fly far enough to break the combo."
+**Related:** hitstop (hit pause, hit lag), impulse, screen shake (trauma-based shake), weight (game feel)
+**Plain:** When a character gets hit and is pushed backwards, showing how strong the hit was.
+**Simple:** Like being bumped by a big wave: the harder it hits, the further you stumble back.
+
+### lock-on targeting (target lock, Z-targeting)
+**Meaning:** A combat mechanic that locks the camera and the character's facing onto a selected enemy, so movement strafes around it and attacks aim at it automatically, with input to switch between nearby targets.
+**Usage:** "Lock-on should prefer the enemy closest to screen center, not the closest in world space."
+**Related:** third-person camera (spring arm, camera boom), aim assist (reticle friction, aim magnetism), target selection, camera damping (camera smoothing)
+**Plain:** A button that makes the camera and your character keep facing one chosen enemy, so you can circle and attack it easily.
+**Simple:** Like a spotlight operator who keeps the light fixed on one actor no matter where they walk.
+
+### smooth damp (critically damped spring)
+**Meaning:** A frame-rate independent smoothing function that moves a value toward a target like a critically damped spring, using a stored velocity and a smooth time so it arrives quickly without overshoot; common for cameras and UI followers.
+**Usage:** "Replace the lerp with SmoothDamp, the camera jitters when the frame rate drops."
+**Related:** camera damping (camera smoothing), linear interpolation (lerp, inverse lerp, remap), spring damper, delta time
+**Plain:** A way to make something glide smoothly to where it should be, slowing as it arrives without bouncing past, no matter how fast the game runs.
+**Simple:** Like a well-tuned door closer: the door swings shut quickly and stops gently without slamming or bouncing.
+
+### time scale (slow motion, bullet time, time dilation)
+**Meaning:** A global or per-object multiplier on delta time that slows down, speeds up or pauses simulation; used for slow-motion effects, pause menus and hitstop, with care for physics steps, audio pitch and UI that should keep running.
+**Usage:** "Set time scale to 0.2 for the finishing move, but run the UI on unscaled time."
+**Related:** delta time, hitstop (hit pause, hit lag), fixed timestep, unscaled time
+**Plain:** A setting that speeds up or slows down how fast time passes in the game, used for slow-motion moments or pausing.
+**Simple:** Like the slow-motion replay in sport: the action is the same, it just plays slower so you can see it.
+
+### double jump and dash (air dash)
+**Meaning:** Common movement extensions in platformers and action games: a double jump allows a second jump in mid-air, and a dash is a short, fast burst in a direction, often with a cooldown and brief invulnerability.
+**Usage:** "Reset the air dash on wall contact, otherwise the double jump plus dash route is impossible."
+**Related:** variable jump height, air control, invincibility frames (i-frames), coyote time (ledge grace period)
+**Plain:** Two common moves in action games: jumping again while already in the air, and a quick burst of speed in one direction.
+**Simple:** Like pushing off a floating step mid-jump, or a sudden sprint burst to dodge a ball.

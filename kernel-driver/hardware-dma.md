@@ -375,3 +375,17 @@
 **Related:** D0, Power Off, Minimal Power
 **Plain:** The off power state for a device, where it uses minimal power; some of its settings may be kept.
 **Simple:** A TV on standby: screen dark, barely using power, still remembering your channel.
+
+### hardware register (control register, status register, CSR)
+**Meaning:** A small storage location inside a device, usually reached through memory-mapped or port I/O, that a driver writes to configure or command the device and reads to learn its status. Accesses often have side effects, so ordering matters.
+**Usage:** "Write the reset bit in the control register, then poll the status register until ready goes high."
+**Related:** MMIO (Memory-Mapped I/O), BAR (Base Address Register), device driver, interrupt
+**Plain:** A tiny slot inside a piece of hardware that software writes to give it orders, or reads to see what it is doing.
+**Simple:** The switches and warning lights on a washing machine's control panel.
+
+### PCI Express (PCIe, PCI)
+**Meaning:** The standard high-speed serial expansion bus connecting CPUs to GPUs, NVMe drives, network cards and other devices through point-to-point lanes. It succeeded parallel PCI while keeping its configuration-space and enumeration model.
+**Usage:** "The NIC trained at x4 instead of x8, so we're capped by PCIe bandwidth."
+**Related:** Configuration Space, BAR (Base Address Register), Link Width, PCI Driver
+**Plain:** PCIe (Peripheral Component Interconnect Express) is the standard high-speed connection inside a computer that links the main processor to add-on parts like graphics cards and fast drives.
+**Simple:** Like a motorway with several lanes connecting a city centre to its suburbs.

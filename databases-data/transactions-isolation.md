@@ -262,3 +262,10 @@ How work is grouped, made atomic, isolated from concurrent work, and coordinated
 **Related:** MVCC, snapshot isolation, vacuum
 **Plain:** Each saved copy of a row is stamped with the number of the task that made it. A reader compares that number with its own snapshot to decide whether it can see that copy.
 **Simple:** Photos carry a date stamp. Looking through an album made on Monday, you skip any photo stamped Tuesday.
+
+### SELECT ... FOR UPDATE (locking read)
+**Meaning:** A SQL locking read that selects rows and locks them inside the current transaction, so other transactions cannot modify or lock them until it commits. It prevents lost updates in read-then-write logic; SKIP LOCKED enables queue workers.
+**Usage:** "Read the balance with SELECT ... FOR UPDATE so two withdrawals can't both pass the check."
+**Related:** pessimistic locking, transaction, row-level lock, lost update
+**Plain:** A database read that also reserves the records it reads, so nobody else can change them until you finish your change.
+**Simple:** Taking the last concert ticket off the counter while you pay, so nobody else can grab it.

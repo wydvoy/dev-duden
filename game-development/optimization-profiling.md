@@ -453,3 +453,80 @@
 **Related:** PSO cache, shader compile hitch, shader cache
 **Plain:** Building drawing setups before they are needed, from a saved list or by guessing from loaded content, so the game doesn't freeze to build them during play.
 **Simple:** During the loading screen the game prepares the look of explosions, so the first blast plays without a freeze.
+
+### draw distance (view distance)
+**Meaning:** How far from the camera objects, terrain or effects are still rendered before being culled or swapped for cheaper versions. A major performance and visual-quality setting, often per object type and paired with fog and LOD.
+**Usage:** "Drop the grass draw distance to 60 metres on consoles; trees can stay at full range."
+**Related:** LOD (level-of-detail), culling (frustum culling), pop-in, fog
+**Plain:** How far into the distance a game shows things. Further looks better but makes the computer work harder.
+**Simple:** Like how far you can see on a foggy morning: nearby houses clear, distant ones gone.
+
+### pop-in (asset pop-in)
+**Meaning:** A visible artifact where objects, textures or detail suddenly appear or change near the camera because they finished streaming late or crossed a draw-distance or LOD threshold.
+**Usage:** "There's heavy texture pop-in when you sprint; the streamer can't keep up on HDD."
+**Related:** draw distance, LOD popping (LOD pop), texture streaming, dithered LOD transition (LOD crossfade)
+**Plain:** When things in a game suddenly appear or sharpen in front of you instead of being there all along.
+**Simple:** Like walking toward a painted stage set and watching trees get painted in just as you arrive.
+
+### frame rate cap (FPS limit)
+**Meaning:** A limit on how many frames the game renders per second, set in options or by the engine. It saves power and heat, keeps frame pacing stable and avoids wasted frames beyond the display refresh rate.
+**Usage:** "Cap the menu at 60 FPS; it's burning a full GPU rendering a static screen at 900."
+**Related:** frame pacing / frame-time spikes (1% and 0.1% lows), vsync and presentation timing (frame presentation), thermal throttling (sustained-load throttling)
+**Plain:** A setting that stops a game from drawing more than a chosen number of pictures per second, to save power and keep motion smooth.
+**Simple:** Like a speed limit on a car: going slower than possible but steadily saves fuel and is more comfortable.
+
+### performance overlay (FPS counter, stat HUD)
+**Meaning:** An on-screen readout during play that shows frame rate, frame time, CPU and GPU time, memory and similar statistics. It gives quick feedback before opening a full profiler.
+**Usage:** "Turn on the stat overlay; GPU time jumps to 25 ms whenever the fog volume is visible."
+**Related:** frame time (frame duration, milliseconds per frame), profiler capture (frame capture analysis), CPU-bound vs GPU-bound diagnosis (bottleneck analysis)
+**Plain:** Numbers shown in a corner of the screen while playing that tell how smoothly the game runs and how hard the computer is working.
+**Simple:** Like a car dashboard showing speed and engine temperature while you drive.
+
+### mesh combining (mesh merging)
+**Meaning:** Merging several static meshes into one mesh, offline or at load time, so they render with fewer draw calls. It trades lower CPU cost for larger meshes, coarser culling and more memory.
+**Usage:** "Combine the fence pieces into one mesh per block; that's 400 fewer draw calls in the village."
+**Related:** draw call batching (dynamic batching, static batching), draw-call reduction, HLOD (hierarchical level of detail)
+**Plain:** Joining many small 3D objects into one bigger object so the computer can draw them all in one go, which is faster.
+**Simple:** Like gluing a stack of postcards into one poster so you hang it once instead of fifty times.
+
+### update manager (centralized update loop)
+**Meaning:** A pattern where one manager object calls an update method on many registered objects instead of each one receiving its own engine callback. In Unity it avoids per-object Update overhead and gives control over order and frequency.
+**Usage:** "Two thousand bullets each with their own Update was the hotspot; the update manager fixed it."
+**Related:** game loop, tick interval (reduced update frequency), job system / worker pool (task parallelism)
+**Plain:** Instead of every object in a game checking in on its own each frame, one helper goes down a list and updates them all together.
+**Simple:** Like a teacher reading the register for the class instead of each pupil walking up to report.
+
+### tick interval (reduced update frequency)
+**Meaning:** Running an object's update less often than every frame, such as every 0.2 seconds, to save CPU on things that do not need per-frame precision. Distant or idle objects are common candidates.
+**Usage:** "Set the tick interval on distant NPCs to 0.25 seconds; nobody notices at that range."
+**Related:** AI tick cost (agent update budgets), significance manager (relevance-based scaling), update manager (centralized update loop)
+**Plain:** Updating some objects in a game only a few times a second instead of every frame, to save computer power.
+**Simple:** Like checking the mailbox twice a day instead of every five minutes.
+
+### significance manager (relevance-based scaling)
+**Meaning:** A system that scores objects by how important they are to the player, using distance, visibility or gameplay role, and scales their update rate, animation and effects quality to match. It is built into Unreal Engine and common in large open worlds.
+**Usage:** "The significance manager drops background crowd animation to 10 Hz once they're off screen."
+**Related:** tick interval (reduced update frequency), LOD (level of detail), animation update cost (pose evaluation budget)
+**Plain:** A system that decides which things in a game matter most to the player right now and spends more computer effort on those.
+**Simple:** Like a stage crew lighting the actors up front brightly and the background extras only dimly.
+
+### boxing allocations (C# boxing)
+**Meaning:** Hidden heap allocations created when a C# value type such as an int or struct is converted to object or an interface. In Unity games, boxing in hot paths adds garbage that triggers collection spikes.
+**Usage:** "Using the enum as a Dictionary key was boxing on every lookup; that's our GC spike."
+**Related:** allocation churn / GC pressure (managed memory churn), garbage collection (GC, collector), object pooling (reuse instead of allocate)
+**Plain:** A hidden cost in some programming languages where a simple number gets wrapped in extra memory, creating clutter that later must be cleaned up.
+**Simple:** Like putting every single sweet into its own gift box, then having to bin all those boxes.
+
+### Tracy (frame profiler)
+**Meaning:** An open-source real-time, nanosecond-resolution instrumentation profiler for C and C++, widely used in game engines. Developers mark zones in code and inspect CPU, GPU, lock and memory timelines live over the network.
+**Usage:** "Add a Tracy zone around the pathfinding update so we can see it in the timeline."
+**Related:** profiler capture (frame capture analysis), RenderDoc / PIX / Insights, frame time (frame duration, milliseconds per frame)
+**Plain:** A free tool that records exactly how long each part of a program takes, frame by frame, and shows it on a timeline.
+**Simple:** Like a stopwatch on every worker in a kitchen to see which dish holds up the order.
+
+### NVIDIA Nsight Graphics
+**Meaning:** NVIDIA's GPU frame debugger and profiler for Direct3D, Vulkan and OpenGL. It captures a frame to inspect draw calls and resources, and reports hardware counters such as shader throughput and cache use.
+**Usage:** "Nsight shows the shadow pass is limited by memory bandwidth, not shader math."
+**Related:** RenderDoc / PIX / Insights, profiler capture (frame capture analysis), GPU occupancy and utilization (GPU idle bubbles)
+**Plain:** A tool from a graphics card maker that lets developers pause a single frame of a game and see exactly what the graphics card did.
+**Simple:** Like freezing a film frame and checking every brushstroke the painter used.

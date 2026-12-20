@@ -227,3 +227,10 @@ How bytes are laid out, found, merged and made durable underneath the database: 
 **Related:** torn page, corruption detection, backup verification
 **Plain:** A short fingerprint of a page's contents stored with the page. When the page is read back, a mismatched fingerprint reveals it was damaged or partly written.
 **Simple:** A package's weight is written on the label; if it weighs less on arrival, you know something fell out.
+
+### InnoDB
+**Meaning:** The default storage engine of MySQL and MariaDB, providing ACID transactions, row-level locking, MVCC, crash recovery and foreign keys. Tables are stored as clustered indexes organized by primary key.
+**Usage:** "It's still on MyISAM; convert it to InnoDB or we have no transactions."
+**Related:** MySQL (MariaDB), clustered index, MVCC, storage engine
+**Plain:** The part of the MySQL database that actually stores data on disk, keeping it safe and consistent even when many users write at once or the server crashes.
+**Simple:** Like the engine under a car's hood: you drive MySQL, InnoDB does the real work.

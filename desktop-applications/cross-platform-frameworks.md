@@ -377,3 +377,10 @@
 **Related:** Tray, system tray, status notifier
 **Plain:** A Linux standard and library that lets apps show icons in the system tray of modern Linux desktops. Without it, tray icons may simply not appear.
 **Simple:** On some Linux computers, a chat app's little icon by the clock only shows up if a small helper is installed.
+
+### widget toolkit (GUI toolkit, UI framework)
+**Meaning:** A library that provides windows, standard controls like buttons and text fields, layout, event handling and drawing, so apps can build GUIs. Examples include Qt, GTK, WinUI, Cocoa/AppKit and Swing.
+**Usage:** "Pick the toolkit first; Qt gives us all three desktop platforms from one codebase."
+**Related:** GUI (graphical user interface), QWidgets, cross-platform framework
+**Plain:** A set of ready-made building blocks, like buttons, menus and text boxes, that programmers use to build an app's on-screen interface.
+**Simple:** Like a box of standard building bricks for making app screens instead of carving each piece yourself.

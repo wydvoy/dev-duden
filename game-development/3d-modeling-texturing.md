@@ -1,0 +1,339 @@
+# 3D Modeling & Texturing
+
+Terms for meshes, topology, UVs, baking and texturing in game art.
+
+### polygon mesh (vertices, edges, faces)
+**Meaning:** The standard way to represent 3D surfaces in games: a set of vertices (points) connected by edges into flat faces, usually triangles or quads, plus per-vertex data such as normals, UVs and colours.
+**Usage:** "The mesh has a stray vertex floating off to the side that blows up the bounds."
+**Related:** polygon face types (quads, tris, n-gons), surface normal (vertex normal, face normal), UV mapping (UV unwrapping, UV coordinates)
+**Plain:** How 3D objects are made in games: lots of points joined by lines into small flat shapes that together form the surface.
+**Simple:** Like a geodesic dome built from straight struts and flat panels that together look round.
+
+### polygon face types (quads, tris, n-gons)
+**Meaning:** Polygon types in modeling: triangles have three sides, quads four and n-gons five or more. Quads give clean edge loops and predictable subdivision and deformation, while everything is triangulated for the GPU at export.
+**Usage:** "Fix the n-gons on the shoulder; they pinch when the arm bends."
+**Related:** polygon mesh (vertices, edges, faces), subdivision surface modeling (SubD), support loops (holding edges, control loops)
+**Plain:** The kinds of flat shapes a 3D model is built from: three-sided, four-sided, or more. Four-sided ones are easiest to edit and bend nicely.
+**Simple:** Like building with tiles: square tiles line up neatly in rows, while odd-shaped ones make awkward gaps when the floor flexes.
+
+### surface normal (vertex normal, face normal)
+**Meaning:** A unit vector perpendicular to a surface that lighting uses to decide how light hits it. Face normals belong to each polygon; vertex normals are stored per vertex and interpolated, which makes low-poly shapes look smooth or creased.
+**Usage:** "The normals are flipped on that wall, so it renders black from the inside."
+**Related:** normal mapping, smoothing groups (hard and soft edges), flat shading vs smooth shading, weighted normals (face-weighted normals)
+**Plain:** An arrow pointing straight out of a surface that tells the game which way the surface faces, so light can shine on it correctly.
+**Simple:** Like a pin stuck straight out of a ball: it shows which way each spot on the ball faces.
+
+### digital sculpting
+**Meaning:** Shaping very dense meshes with brush tools that push, pull, smooth and carve the surface, like working clay. Used to make high-poly characters and props whose detail is later baked onto a game-ready low-poly mesh.
+**Usage:** "The sculpt is at 12 million polys; decimate a copy for the bake."
+**Related:** ZBrush, high-poly and low-poly (polycount), texture baking (normal map baking, high-to-low bake), retopology
+**Plain:** Making detailed 3D models on a computer by pushing and pulling the surface with brushes, much like modelling with clay.
+**Simple:** Like shaping a face from clay with your thumbs, but the clay is on screen and you can undo.
+
+### UV seams and UV islands (UV shells)
+**Meaning:** UV seams are mesh edges where the surface is cut so it can unfold flat; UV islands are the separate connected pieces of the unwrapped layout. Seam placement controls visible texture breaks, stretching and normal map bake quality.
+**Usage:** "Hide the seam under the arm and merge those two islands, the texture breaks right on the chest."
+**Related:** UV mapping (UV unwrapping, UV coordinates), UV packing (UV layout efficiency), texture baking (normal map baking, high-to-low bake)
+**Plain:** Seams are where a 3D model's surface is cut so it can lie flat for painting; islands are the separate flat pieces that result.
+**Simple:** Like the stitched seams on a stuffed toy and the flat fabric pieces it was sewn from.
+
+### asset texel density (texture pixels per meter)
+**Meaning:** How many texture pixels cover one unit of surface on a model, such as 512 pixels per meter. Keeping it consistent across assets avoids some objects looking blurry next to sharp ones, and it is budgeted by platform and camera distance.
+**Usage:** "Your crate is at 2048 per meter but the wall is 512; match the project texel density."
+**Related:** UV mapping (UV unwrapping, UV coordinates), texel density (lighting), texture memory (texture budget), UV packing (UV layout efficiency)
+**Plain:** How much texture detail is spread over each bit of a 3D model's surface. Keeping it even stops some objects looking blurry next to sharp ones.
+**Simple:** Like printing photos for one wall: if one is grainy and the rest are sharp, the grainy one stands out.
+
+### Substance 3D Painter
+**Meaning:** Adobe's widely used application for painting PBR textures directly onto 3D models in layers, with masks, smart materials and baked mesh maps, then exporting texture sets configured for a target game engine.
+**Usage:** "Export from Substance Painter with the Unreal preset so the ORM map packs correctly."
+**Related:** PBR (Physically Based Rendering), smart materials and smart masks, Substance 3D Designer, channel packing (ORM texture)
+**Plain:** A popular program where artists paint colours, metal, rust and wear directly onto 3D models, ready to use in games.
+**Simple:** Like painting a model car with a brush that also knows which bits are metal and which are plastic.
+
+### FBX (Filmbox format)
+**Meaning:** Autodesk's proprietary, long-standard interchange format for moving meshes, skeletons, skin weights, animation, cameras and materials between DCC tools and game engines. Its differing units, axes and SDK versions are a common source of import issues.
+**Usage:** "Re-export the FBX with centimetre units; it came in at a hundredth of the size."
+**Related:** glTF (GL Transmission Format), DCC tool (digital content creation), Y-up vs Z-up (up axis conventions), asset pipeline (import pipeline)
+**Plain:** A common file type for moving 3D models and their animations from art programs into game engines.
+**Simple:** Like a standard shipping container that fits every truck and ship, so goods move between ports without unpacking.
+
+### flat shading vs smooth shading
+**Meaning:** Two ways of lighting a mesh: flat shading uses one normal per face so every polygon is visibly faceted, while smooth shading interpolates shared vertex normals so the surface looks curved. Hard edges mix the two on one model.
+**Usage:** "It's meant to be faceted, so leave flat shading on for the rocks."
+**Related:** surface normal (vertex normal, face normal), smoothing groups (hard and soft edges), low-poly art style
+**Plain:** Two ways of lighting a 3D shape: one shows every flat side sharply, the other blends them so it looks smoothly rounded.
+**Simple:** A cut gemstone shows each flat side catching light; a polished pebble looks evenly rounded.
+
+### subdivision surface modeling (SubD)
+**Meaning:** Modeling a low-density control cage, usually of quads, that is smoothed by repeated subdivision (such as Catmull-Clark) into a dense curved surface. It is used for high-poly sources, cinematic models and organic or polished hard-surface shapes.
+**Usage:** "Add a support loop before you subdivide, or that edge melts into a blob."
+**Related:** polygon face types (quads, tris, n-gons), support loops (holding edges, control loops), hard-surface modeling, high-poly and low-poly (polycount)
+**Plain:** Building a simple, blocky 3D shape that the software then smooths into a detailed, rounded one by splitting it into many smaller pieces.
+**Simple:** Like a rough wire frame that the computer wraps in smooth clay, rounding every corner.
+
+### support loops (holding edges, control loops)
+**Meaning:** Extra edge loops placed close to an edge on a subdivision model so it stays tight instead of rounding off when subdivided; their distance from the edge controls how sharp the bevel looks.
+**Usage:** "Pull the support loops closer to that rim; it's too soft after subdivision."
+**Related:** subdivision surface modeling (SubD), edge loops, hard-surface modeling, bevel
+**Plain:** Extra lines added near the edges of a 3D model so they stay crisp when the model gets smoothed.
+**Simple:** Like ironing a crease into trousers so the fold stays sharp while the rest of the fabric stays soft.
+
+### hard-surface modeling
+**Meaning:** Modeling mechanical and manufactured objects such as weapons, vehicles and architecture, focused on clean planes, precise bevels and readable shapes, using SubD, booleans, mid-poly and trim techniques rather than organic sculpting.
+**Usage:** "She's our hard-surface lead, so the mech and all the guns go to her."
+**Related:** subdivision surface modeling (SubD), boolean modeling (mesh booleans), mid-poly modeling (custom-normals workflow), digital sculpting
+**Plain:** Making 3D models of machines and built things, like guns, cars and buildings, with clean flat surfaces and sharp, neat edges.
+**Simple:** Like building a model car from precise metal parts rather than shaping an animal from clay.
+
+### ZBrush
+**Meaning:** A digital sculpting application, now owned by Maxon, that handles meshes with tens of millions of polygons and is the long-time industry standard for sculpting high-poly characters, creatures and detailed props for games and film.
+**Usage:** "Send me the ZBrush sculpt and I'll bake the normals onto the game mesh."
+**Related:** digital sculpting, high-poly and low-poly (polycount), texture baking (normal map baking, high-to-low bake)
+**Plain:** A popular program for sculpting very detailed 3D characters and creatures, as if working with digital clay.
+**Simple:** Like a sculptor's studio full of clay tools, but on screen, used to make detailed monsters and heroes.
+
+### boolean modeling (mesh booleans)
+**Meaning:** Building shapes by combining meshes with set operations: union merges them, difference cuts one out of another and intersection keeps the overlap. Fast for hard-surface work but usually leaves messy topology that needs cleanup or a bevel and normals pass.
+**Usage:** "Cut the vents with a boolean, then clean up the n-gons before the bake."
+**Related:** hard-surface modeling, non-manifold geometry, polygon face types (quads, tris, n-gons)
+**Plain:** Making 3D shapes by adding objects together or cutting one shape out of another.
+**Simple:** Like a cookie cutter pressed into dough: one shape is removed from another to leave a hole.
+
+### non-manifold geometry
+**Meaning:** Mesh topology that cannot exist on a real closed surface, such as an edge shared by more than two faces, faces touching at a single vertex, or zero-thickness and inside-out parts. It breaks booleans, baking, physics and 3D printing.
+**Usage:** "The cleanup script found non-manifold edges where the two hulls were stacked."
+**Related:** polygon mesh (vertices, edges, faces), boolean modeling (mesh booleans), collider (collision shape), mesh cleanup
+**Plain:** Broken 3D shapes that could not exist as a real solid object, which confuse tools and cause errors.
+**Simple:** Like a paper box where three flaps are glued to the same edge; you can't tell inside from outside.
+
+### pivot point (object origin)
+**Meaning:** The reference point of a mesh or object that it is positioned, rotated and scaled around. It must be placed deliberately, such as at a door's hinge or a prop's base, because engines use it for placement and snapping.
+**Usage:** "Move the pivot to the hinge; the door spins around its middle."
+**Related:** transform, pivot painter (per-element pivot baking), DCC tool (digital content creation)
+**Plain:** The point an object turns and grows around, which artists place carefully so it moves the right way in the game.
+**Simple:** Like the pin in a clock's hands: move it to the end and the hand sweeps; put it in the middle and it twirls.
+
+### UV packing (UV layout efficiency)
+**Meaning:** Arranging and scaling UV islands inside the 0-1 texture space to use as much of it as possible, with enough padding between islands to survive mipmapping, while keeping texel density consistent and straightening islands where useful.
+**Usage:** "Packing is at 60 percent; straighten those strips and you'll get the space back."
+**Related:** UV seams and UV islands (UV shells), asset texel density (texture pixels per meter), edge padding (texture dilation)
+**Plain:** Fitting all the flat pieces of a model's unfolded surface onto one square image with as little wasted space as possible.
+**Simple:** Like cutting as many cookies as you can from one sheet of dough while leaving small gaps between them.
+
+### overlapping and mirrored UVs
+**Meaning:** Reusing texture space by stacking identical UV islands or mirroring one half of a symmetrical model onto the other. It saves resolution but repeats unique details; overlaps are offset out of the main tile before baking and need a separate unique UV set for lightmaps.
+**Usage:** "Mirror the UVs on the left half, but offset the overlap by one tile before you bake."
+**Related:** UV mapping (UV unwrapping, UV coordinates), UV packing (UV layout efficiency), lightmap UV channel (UV2, second UV set)
+**Plain:** Letting several parts of a model, or both halves of a symmetrical one, share the same patch of texture to save space.
+**Simple:** Like one stencil used for both the left and right wings of a paper plane.
+
+### baking cage (projection cage)
+**Meaning:** A slightly inflated copy of the low-poly mesh that defines where rays start and how far they travel when projecting detail from the high-poly mesh, so every part of the high poly is captured without hitting neighbouring geometry.
+**Usage:** "Push the cage out around the barrel; the rays are missing the muzzle detail."
+**Related:** texture baking (normal map baking, high-to-low bake), bake artifacts (skewing, waviness, ray misses), high-poly and low-poly (polycount)
+**Plain:** An invisible shell around the simple model that controls how detail is copied onto it from the detailed version.
+**Simple:** Like a mould around a statue: it decides how far you reach in to catch the details.
+
+### bake artifacts (skewing, waviness, ray misses)
+**Meaning:** Common errors in normal and other map bakes: skewing makes details slant, waviness appears on cylinders with too few sides, and ray misses leave holes or garbage where the cage did not cover the high poly; mismatched smoothing and seams cause dark edges.
+**Usage:** "Those wavy lines on the barrel are a bake artifact; add sides or use a better cage."
+**Related:** baking cage (projection cage), texture baking (normal map baking, high-to-low bake), smoothing groups (hard and soft edges)
+**Plain:** Ugly mistakes that appear when detail is copied from a detailed model onto a simple one, like slanted, wobbly or missing details.
+**Simple:** Like a photocopy where the page slipped, so text is slanted or parts are cut off.
+
+### DirectX vs OpenGL normal maps (green channel flip)
+**Meaning:** Two conventions for tangent-space normal maps that differ in the direction of the green (Y) channel. Using the wrong one makes bumps look like dents under lighting; fixing it means inverting the green channel or setting the import flag.
+**Usage:** "Unreal wants DirectX normals; flip the green channel or the rivets look pushed in."
+**Related:** tangent-space normal mapping, normal mapping, texture baking (normal map baking, high-to-low bake)
+**Plain:** Two ways of storing fake surface bumps in an image that disagree on up and down. Use the wrong one and bumps look like dents.
+**Simple:** Like reading a map upside down: the hills look like valleys until you turn it the right way.
+
+### ID map (material ID map)
+**Meaning:** A baked texture filled with flat colours that mark different material regions of a model, such as metal, leather and cloth, so texturing tools can mask each region in one click.
+**Usage:** "Bake an ID map from the high poly so the straps mask instantly in Painter."
+**Related:** texture baking (normal map baking, high-to-low bake), Substance 3D Painter, smart materials and smart masks
+**Plain:** A colour-coded image of a model where each colour marks a different material, so painting tools can select each part fast.
+**Simple:** Like a colouring book where every area has a number telling you which crayon to use.
+
+### channel packing (ORM texture)
+**Meaning:** Storing separate grayscale maps in the red, green and blue channels of one texture, such as occlusion, roughness and metallic in an ORM map, to save texture samples, memory and file count.
+**Usage:** "Channel-pack AO, roughness and metal into one ORM, three textures per material is too many."
+**Related:** PBR (Physically Based Rendering), metalness / roughness workflow, texture compression (BC / ASTC)
+**Plain:** Putting three black-and-white images into one colour image, one per colour channel, so the game loads fewer files.
+**Simple:** Like one egg carton holding three different kinds of eggs in separate rows instead of three cartons.
+
+### Substance 3D Designer
+**Meaning:** Adobe's node-based application for building procedural materials and textures, often tileable, from graphs of noises, patterns and filters, with exposed parameters so one material can produce many variations.
+**Usage:** "Build the cobblestones in Substance Designer so we can tweak stone size per level."
+**Related:** Substance 3D Painter, procedural content generation (PCG), tileable texture (seamless texture), PBR (Physically Based Rendering)
+**Plain:** A program for creating surface materials like stone or wood by connecting building blocks, so you can change them easily later.
+**Simple:** Like a recipe for a brick wall pattern: change one ingredient and you get bigger or older bricks.
+
+### smart materials and smart masks
+**Meaning:** Reusable presets in texturing tools that build layered materials or masks automatically from a model's baked maps, such as adding wear on edges using curvature and dirt in crevices using ambient occlusion.
+**Usage:** "Drop the worn-steel smart material on it, then hand-paint the scratches that matter."
+**Related:** Substance 3D Painter, cavity map, ID map (material ID map)
+**Plain:** Ready-made painting presets that add realistic wear and dirt by themselves, based on the shape of the model.
+**Simple:** Like a spray that makes edges look chipped and corners look dusty wherever they would on a real object.
+
+### hand-painted texturing
+**Meaning:** A stylized texturing approach where light, shadow, colour shifts and detail are painted directly into the base colour by hand, rather than produced by PBR maps and real-time lighting; common in stylized and mobile games.
+**Usage:** "It's hand-painted, so the highlight is in the diffuse and the roughness map is flat."
+**Related:** art style (stylized vs realistic), PBR (Physically Based Rendering), concept art
+**Plain:** Painting a 3D model's colours, shadows and highlights by hand, like an illustration, instead of letting the game calculate the lighting.
+**Simple:** Like a painted theatre backdrop where the shadows are brushed on rather than made by stage lights.
+
+### Houdini and HDAs (Houdini Digital Assets)
+**Meaning:** Houdini is SideFX's node-based procedural 3D application; an HDA packages a Houdini node network into a reusable tool with parameters that can run inside other DCC tools and game engines to generate content such as buildings, roads or terrain.
+**Usage:** "The fence is an HDA; draw a spline in the editor and it builds the posts and rails."
+**Related:** procedural content generation (PCG), DCC tool (digital content creation), procedural placement tools
+**Plain:** A 3D program for building content through recipes of connected steps, and packaged recipes that other tools and game editors can run.
+**Simple:** Like a bread machine: set a few dials and it makes a different loaf each time without hand kneading.
+
+### glTF (GL Transmission Format)
+**Meaning:** An open, royalty-free Khronos format for delivering 3D scenes and models, with meshes, PBR materials, skins and animation in JSON plus binary buffers or a single .glb file; it is widely called the JPEG of 3D.
+**Usage:** "Ship the web viewer models as .glb; glTF loads straight into the renderer with no conversion."
+**Related:** FBX (Filmbox format), USD (Universal Scene Description), PBR (Physically Based Rendering)
+**Plain:** An open, free file type for sharing 3D models, built to load quickly in apps and on the web.
+**Simple:** Like a photo format that every phone and browser can open, but for 3D objects.
+
+### USD (Universal Scene Description)
+**Meaning:** An open framework and file format, originally from Pixar, for describing and composing 3D scenes from layered files so many people and tools can work on the same scene non-destructively; increasingly used in game and virtual production pipelines.
+**Usage:** "Lighting works in its own USD layer, so it never overwrites the set dressing."
+**Related:** glTF (GL Transmission Format), FBX (Filmbox format), DCC tool (digital content creation), asset pipeline (import pipeline)
+**Plain:** A shared way to describe a whole 3D scene in layers, so different people and programs can work on it at once without overwriting each other.
+**Simple:** Like tracing paper sheets stacked on a drawing: each artist works on their own sheet, and together they show the full picture.
+
+### DCC tool (digital content creation)
+**Meaning:** The umbrella term for the authoring applications artists use to create game assets, such as Maya, 3ds Max, Blender, Houdini and ZBrush, as opposed to the game engine and its editor.
+**Usage:** "Write the exporter as a plugin for each DCC tool so artists never touch the command line."
+**Related:** Blender, Maya and 3ds Max, Houdini and HDAs (Houdini Digital Assets), asset pipeline (import pipeline)
+**Plain:** The general name for the programs artists use to make 3D models, animations and textures before they go into a game.
+**Simple:** Like the workshop where furniture is built, before it goes into the house where people use it.
+
+### Y-up vs Z-up (up axis conventions)
+**Meaning:** Tools and engines disagree on which axis points up, and also on handedness and units, so assets can arrive rotated 90 degrees or mirrored unless the exporter or importer converts the coordinate system.
+**Usage:** "Blender is Z-up and the engine is Y-up; tick the axis conversion or every prop lies on its back."
+**Related:** FBX (Filmbox format), coordinate system, DCC tool (digital content creation), transform
+**Plain:** Different programs disagree about which direction counts as up, so a model can show up lying on its side when moved between them.
+**Simple:** Like two maps where one puts north at the top and the other puts it on the left.
+
+### hair cards
+**Meaning:** Real-time hair made from many textured strips (cards) with alpha transparency layered over the scalp, instead of simulating individual strands; cheap to render but needing careful sorting, alpha handling and anisotropic shading.
+**Usage:** "We're on hair cards for console; strand hair only goes in the cinematics."
+**Related:** alpha testing (cutout), anisotropic highlight (stretched specular), strand hair (groom)
+**Plain:** Game hair made from many thin flat strips with pictures of hair on them, layered so it looks like a full head.
+**Simple:** Like a wig made of many ribbon strips, each printed with strands of hair.
+
+### collision mesh (simple collision, UCX)
+**Meaning:** A simplified, usually convex, shape set authored or generated for an asset's physics and queries instead of its visual mesh. In the FBX-to-Unreal workflow, meshes prefixed UCX_ are imported as convex collision.
+**Usage:** "The rock has no collision mesh, so it's using per-poly and tanking the physics."
+**Related:** collider (collision shape), convex hull, concav collision mesh, FBX (Filmbox format)
+**Plain:** A simple invisible shape around an object that the game uses to work out bumps and hits, instead of the detailed visible model.
+**Simple:** Like a cardboard box around a fancy vase that tells movers how much space it takes.
+
+### skeletal mesh vs static mesh
+**Meaning:** Two main mesh asset types: a skeletal mesh is skinned to bones so it can deform and animate, like characters, while a static mesh is rigid and only moves as a whole, which makes it far cheaper to render, batch and light.
+**Usage:** "The door doesn't need to bend, make it a static mesh and rotate it."
+**Related:** skinning / vertex skinning, skeletal animation (skeleton), draw call batching (dynamic batching, static batching)
+**Plain:** The difference between a 3D object with bones that can bend, like a character, and one that stays rigid, like a rock.
+**Simple:** Like a puppet with joints versus a wooden block: one bends its arms, the other only moves whole.
+
+### power-of-two textures
+**Meaning:** Textures whose dimensions are powers of two, such as 256, 512 or 2048, which give clean mip chains, efficient block compression and tiling, and are still required or preferred on many platforms and engines.
+**Usage:** "That texture is 1000 by 1000; resize it to 1024 or it won't compress or mip properly."
+**Related:** mipmap generation (asset side), texture compression (BC / ASTC), texture memory (texture budget)
+**Plain:** Game images sized in numbers that keep doubling, like 256, 512 or 1024, which graphics hardware handles best.
+**Simple:** Like paper sizes that fold exactly in half again and again without any leftover strip.
+
+### sRGB vs linear textures (non-color data)
+**Meaning:** Colour textures such as albedo are stored with sRGB encoding and converted to linear when sampled, while data textures such as normals, roughness and masks must be flagged linear (non-colour) or their values are distorted and shading breaks.
+**Usage:** "Untick sRGB on the roughness map; it's data, not colour."
+**Related:** sRGB, gamma / sRGB transfer, channel packing (ORM texture), PBR (Physically Based Rendering)
+**Plain:** Picture textures need colour correction applied, but textures that store numbers, like bumpiness, must be left untouched or the lighting goes wrong.
+**Simple:** Like converting a recipe's oven temperature: right for the oven, but you shouldn't 'convert' the number of eggs.
+
+### mid-poly modeling (custom-normals workflow)
+**Meaning:** A hard-surface approach that uses moderately dense meshes with real bevels and custom or weighted normals to get smooth shading without a high-poly bake, often paired with tiling materials and trim sheets.
+**Usage:** "Go mid-poly on the crates, bevels and weighted normals look fine and we skip the bake."
+**Related:** weighted normals (face-weighted normals), hard-surface modeling, trim sheet, high-poly and low-poly (polycount)
+**Plain:** A way of making machine-like models with a medium amount of detail built in, so they look smooth without the usual extra detail-copying step.
+**Simple:** Like sanding the real edges of a table round instead of painting a rounded look on square edges.
+
+### floaters (floating geometry for baking)
+**Meaning:** Detail pieces such as bolts, panels or seams that hover just above the high-poly surface instead of being merged in; because normal bakes project along rays, they still bake cleanly onto the low poly and save modeling time.
+**Usage:** "Don't boolean the rivets in, just float them, they'll bake fine."
+**Related:** texture baking (normal map baking, high-to-low bake), baking cage (projection cage), high-poly and low-poly (polycount)
+**Plain:** Small decorative parts that hover just above a detailed model's surface but still show up correctly when copied onto the game model.
+**Simple:** Like stickers held just above a photo when you take a picture: from the front they look stuck on.
+
+### UDIM (multi-tile UVs)
+**Meaning:** A UV tile numbering scheme (1001, 1002 and up) that spreads one model's UVs across many texture tiles so it can carry very high texture resolution; standard in film and increasingly supported in game texturing tools and engines via virtual textures.
+**Usage:** "The hero bust uses eight UDIM tiles, so stream it with virtual texturing."
+**Related:** UV mapping (UV unwrapping, UV coordinates), virtual texturing (feedback-driven texture streaming), asset texel density (texture pixels per meter)
+**Plain:** A way of giving one model several texture images side by side, each numbered, so it can have much more detail.
+**Simple:** Like a big mural painted on several numbered panels that line up into one picture.
+
+### edge padding (texture dilation)
+**Meaning:** Extending the colours at UV island borders outward into the empty texture space around them, so mipmapping and texture filtering sample matching colour instead of background and no seams or coloured outlines appear.
+**Usage:** "The seams glow orange at distance, bump the edge padding to 16 pixels."
+**Related:** UV packing (UV layout efficiency), lightmap padding and dilation, mipmap generation (asset side)
+**Plain:** Spreading colour past the edges of each painted area on a texture, so tiny gaps don't show up as lines on the model.
+**Simple:** Like painting a little past the tape when you paint a wall, so no bare strip shows.
+
+### object-space normal map
+**Meaning:** A normal map that stores surface directions relative to the object rather than to each triangle's tangent frame. It is simpler and avoids tangent mismatches but only suits rigid, non-deforming meshes and can't be tiled or mirrored.
+**Usage:** "Bake an object-space normal map for the statue; it never deforms."
+**Related:** tangent-space normal mapping, normal mapping, DirectX vs OpenGL normal maps (green channel flip)
+**Plain:** A bump image that records which way each spot faces relative to the whole object, best for things that never bend.
+**Simple:** Like compass directions for every spot on a statue: fine until the statue's arm moves.
+
+### cavity map
+**Meaning:** A baked grayscale map that highlights small crevices and fine creases on a surface, used to add darkening, dirt and wear masks in texturing and sometimes to boost micro-shadowing in shading.
+**Usage:** "Multiply the cavity map into the dirt mask so grime collects in the panel lines."
+**Related:** baked ambient occlusion (precomputed AO), smart materials and smart masks, curvature map
+**Plain:** An image marking the small cracks and grooves on a model, used to put dirt and shadow in them.
+**Simple:** Like dust that collects in the grooves of a carved wooden door.
+
+### thickness map
+**Meaning:** A baked map storing how thick the mesh is at each point, so shaders can approximate light passing through thin parts for subsurface scattering and translucency, such as ears, leaves and fabric.
+**Usage:** "Plug the thickness map in so light shines through the ear and not the skull."
+**Related:** translucent shading and thickness (SSS thickness term), foliage translucency, subsurface scattering (SSS)
+**Plain:** An image recording how thick each part of a model is, so thin parts like ears or leaves can glow when light passes through.
+**Simple:** Like holding a torch behind your hand: your fingers glow red, but your palm stays dark.
+
+### SpeedTree
+**Meaning:** A widely used procedural tool and runtime for modeling trees, plants and foliage for games and film, generating branches, leaves, wind animation and LODs, with integrations for major game engines.
+**Usage:** "Generate the pine variants in SpeedTree, they come with wind and LODs set up."
+**Related:** procedural content generation (PCG), foliage translucency, LOD (level-of-detail)
+**Plain:** A popular program for building realistic trees and plants for games, including how they sway in the wind.
+**Simple:** Like a garden kit that grows endless different trees from a few settings, each ready to wave in the wind.
+
+### LOD screen size (LOD switch thresholds)
+**Meaning:** The on-screen size of a mesh's bounds, as a fraction of the screen, below which the engine switches to the next simpler level of detail; tuning these thresholds trades visible popping against triangle and draw cost.
+**Usage:** "Drop LOD1's screen size to 0.3; you can see it pop at mid-range."
+**Related:** LOD (level-of-detail), dithered LOD transition (LOD crossfade), HLOD (hierarchical level of detail)
+**Plain:** The size on screen at which a game swaps an object for a simpler version, to save work when it looks small.
+**Simple:** Like swapping a detailed painting for a sketch once it's so far away no one can tell the difference.
+
+### BC5 normal map compression (two-channel normals)
+**Meaning:** Compressing a tangent-space normal map in BC5, which stores only the X and Y channels at higher quality, with the shader reconstructing Z from the fact that the normal has unit length.
+**Usage:** "Switch normals to BC5; the BC1 version has blocky banding on the chrome."
+**Related:** block compression (BCn-style compression), texture compression (BC / ASTC), normal mapping
+**Plain:** A way of shrinking surface-bump images by saving only two of the three directions and working out the third when the game runs.
+**Simple:** Like noting just the left-right and forward-back of a slope; the up-down part can be worked out.
+
+### detail normal and macro variation (anti-tiling detail)
+**Meaning:** Layering a small, tiled detail normal map for close-up surface texture with large-scale variation masks or tints for distance, so repeating materials look rich up close and don't show an obvious grid from afar.
+**Usage:** "Add a detail normal for the pores and a macro variation pass so the cliff doesn't tile."
+**Related:** texture bombing (anti-tiling, stochastic texturing), tileable texture (seamless texture), normal mapping
+**Plain:** Mixing a fine bumpy pattern for close-up views with large patches of colour change for far views, so repeated surfaces look natural.
+**Simple:** Like a lawn that has tiny blades up close and lighter and darker patches when seen from far away.
+
+### vertex normal transfer (data transfer normals)
+**Meaning:** Copying normals from a simple proxy shape, such as a sphere or dome, onto a mesh so its shading follows the proxy. Used for stylized foliage and soft shapes so clumps of cards shade as one rounded volume.
+**Usage:** "Transfer normals from a sphere onto the bush, the cards shade like one soft ball."
+**Related:** surface normal (vertex normal, face normal), weighted normals (face-weighted normals), hair cards
+**Plain:** Borrowing the light-facing directions from a simple shape like a ball and giving them to a messy model, so it lights smoothly.
+**Simple:** Like a scruffy bush trimmed into a ball: light now falls on it as one round shape.

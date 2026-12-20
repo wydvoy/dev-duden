@@ -613,3 +613,24 @@
 **Related:** Header, Message, Ordering, Loss
 **Plain:** A counter in each message's header that only goes up. Receivers use it to put messages in order and to notice when some went missing.
 **Simple:** Pages arrive numbered 4, 5, 8. You instantly know pages 6 and 7 got lost.
+
+### Robot Operating System (ROS)
+**Meaning:** An open-source robotics middleware and tool ecosystem, not an operating system, providing publish-subscribe messaging between nodes, standard message types, build tools, visualization and many drivers and algorithms. ROS 2 is the current generation.
+**Usage:** "Wrap the driver as a ROS node so the rest of the stack can subscribe to its topic."
+**Related:** ROS 2, ROS 1, node, topic
+**Plain:** A free set of software tools that lets the different parts of a robot's programs talk to each other and share common building blocks.
+**Simple:** Like a shared group chat where a robot's camera, wheels and planner each post and read messages.
+
+### ros2_control (ROS 2 control framework)
+**Meaning:** The ROS 2 framework that connects controllers to robot hardware through hardware interfaces exposing command and state interfaces. A controller manager loads, switches and runs controllers in a real-time loop.
+**Usage:** "Write a ros2_control hardware interface for the new motor drivers and the existing controllers just work."
+**Related:** ROS 2, JointState, position / velocity / torque control, MoveIt
+**Plain:** A software layer that links a robot's control programs to its actual motors and sensors in a standard way.
+**Simple:** Like a universal adapter between any game and any controller, so you don't rewire for each pair.
+
+### URDF (Unified Robot Description Format)
+**Meaning:** An XML format describing a robot's links, joints, joint limits, inertial properties and visual and collision meshes. ROS tools use it for kinematics, visualization and simulation, often generated with xacro macros.
+**Usage:** "The arm drifts in sim because the URDF has the wrong inertia on link three."
+**Related:** ROS 2, revolute joint / prismatic joint, MoveIt, Coordinate Frame
+**Plain:** A text file that describes a robot's body: its parts, how they connect and move, and what they look like.
+**Simple:** Like an assembly manual listing every part of a toy robot and how each piece joins the next.

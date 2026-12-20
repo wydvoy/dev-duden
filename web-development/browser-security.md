@@ -379,3 +379,17 @@ Same-origin policy, XSS, CSRF, CORS, CSP, clickjacking, cookies and embedding at
 **Related:** simple request, CORS preflight, CSRF
 **Plain:** Requests to another website are split into ones the browser sends straight away (simple) and ones it checks permission for first (non-simple). Simple requests that change things are where forged-request attacks happen.
 **Simple:** A shop accepts a plain postcard order without calling you, so a prankster can mail one in your name.
+
+### cookie (HTTP cookie)
+**Meaning:** A small name/value item a server asks the browser to store via the Set-Cookie header, which the browser then sends back on matching requests. Cookies carry sessions, preferences and tracking IDs and are scoped by domain, path and attributes.
+**Usage:** "The session cookie isn't sent because its domain doesn't match the subdomain."
+**Related:** Cookie attributes, Header: Cookie, cookie-based authentication (session authentication), third-party cookie
+**Plain:** A small piece of information a website saves in your browser, such as that you're signed in, and gets back on later visits.
+**Simple:** Like a coat-check ticket: you keep it, and showing it later lets them recognise what's yours.
+
+### third-party cookie
+**Meaning:** A cookie set by a domain other than the site in the address bar, typically by embedded ads, analytics or widgets, which allows tracking across sites. Several browsers block them by default and others restrict or partition them.
+**Usage:** "The embedded login breaks in Safari because it relies on a third-party cookie."
+**Related:** cookie (HTTP cookie), SameSite cookie, Cookie attributes, cross-site tracking
+**Plain:** A small note saved in your browser by a company other than the website you are visiting, often used to follow you across different sites.
+**Simple:** Like a shop letting another company slip a tracking card into your bag that every other shop can read.

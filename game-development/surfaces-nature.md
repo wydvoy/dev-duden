@@ -431,3 +431,17 @@
 **Related:** LOD popping, alpha testing, TAA
 **Plain:** Swapping between a detailed and a simpler version of an object by fading over a few frames with a fine dot pattern, briefly drawing both so the change doesn't pop.
 **Simple:** Walking away from a tree, its simpler version fades in through a fine speckle, so you never see it suddenly jump.
+
+### terrain splatmap (texture splatting)
+**Meaning:** A texture whose channels store blend weights for terrain layers such as grass, rock and sand; the terrain shader samples it to mix those layer textures per pixel.
+**Usage:** "Paint more rock into the splatmap's green channel on the steep slopes."
+**Related:** landscape layers (terrain paint layers), terrain blending, heightmap terrain (heightfield), texture arrays (2D array textures)
+**Plain:** A hidden map that tells the ground where to show grass, rock or sand, and how much of each to mix.
+**Simple:** A colouring guide saying red means grass here, blue means rock there.
+
+### geometry clipmaps (terrain clipmaps)
+**Meaning:** A terrain level-of-detail method that renders nested square rings of a regular grid centred on the camera, each ring at half the resolution of the one inside it, and updates them as the camera moves.
+**Usage:** "The ocean and terrain both use geometry clipmaps, so LOD follows the camera smoothly."
+**Related:** LOD (level-of-detail), heightmap terrain (heightfield), terrain splatmap (texture splatting), virtual texturing
+**Plain:** A way to draw huge landscapes with lots of detail near the viewer and less further away, using rings of grids that follow the camera.
+**Simple:** Rings of ever-bigger floor tiles around your feet: fine tiles close by, big slabs far away.

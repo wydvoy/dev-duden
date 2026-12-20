@@ -377,3 +377,38 @@
 **Related:** Pulumi stack, stack output, dependency
 **Plain:** A way for one Pulumi program to read values another stack has shared, without taking control of that stack's resources.
 **Simple:** You read the neighbor's Wi-Fi name off their fridge note to set up a guest device, without owning their router.
+
+### Ansible (playbook)
+**Meaning:** An open-source, agentless automation and configuration management tool that connects to machines over SSH or WinRM and applies tasks defined in YAML playbooks using idempotent modules, organised into reusable roles and inventories.
+**Usage:** "Don't SSH in and edit nginx.conf by hand; add it to the Ansible role and rerun the playbook."
+**Related:** configuration management, Infrastructure as Code (IaC), idempotency, YAML
+**Plain:** A free tool that sets up and updates many computers automatically, following step-by-step instructions written in simple text files, without installing extra software on them.
+**Simple:** Like a checklist read aloud to a whole room of workers, who all set up their desks exactly the same way.
+
+### AWS CloudFormation
+**Meaning:** Amazon Web Services' native infrastructure-as-code service: resources are declared in JSON or YAML templates and deployed as stacks, with AWS computing changes, ordering creation and rolling back on failure.
+**Usage:** "Put the new queue in the CloudFormation template; don't create it in the console or it will drift."
+**Related:** Infrastructure as Code (IaC), Terraform, stack, drift detection
+**Plain:** An Amazon service where you describe all the cloud pieces you need in a text file, and it builds and updates them for you.
+**Simple:** Handing a builder a detailed blueprint, and they build the house and fix anything that doesn't match it.
+
+### configuration management
+**Meaning:** Keeping the configuration of servers and systems, such as installed packages, files, users and services, in a known, documented desired state, enforced automatically by tools like Ansible, Puppet, Chef or Salt to prevent drift.
+**Usage:** "Every box is under configuration management now, so a rebuilt server comes up identical to the old one."
+**Related:** Ansible (playbook), Infrastructure as Code (IaC), configuration drift, desired state (declarative configuration)
+**Plain:** Automatically making sure every computer is set up exactly as intended, and fixing any that have drifted from that setup.
+**Simple:** A franchise manual making every branch of a café use the same recipes, layout and prices, checked regularly.
+
+### immutable infrastructure
+**Meaning:** An operating model where servers and containers are never modified after deployment; any change is made by building a new image and replacing the old instances. This removes configuration drift and makes rollbacks and reproducibility simpler.
+**Usage:** "We don't patch running nodes; with immutable infrastructure we bake a new image and roll the fleet."
+**Related:** Infrastructure as Code (IaC), golden image, blue-green deployment, configuration drift
+**Plain:** Instead of fixing or updating a running server, you build a fresh one with the changes and throw the old one away.
+**Simple:** Instead of repainting a printed poster, you print a new corrected poster and replace the old one.
+
+### Infrastructure as Code (IaC)
+**Meaning:** Managing servers, networks, databases and other infrastructure through machine-readable definition files kept in version control, applied by tools like Terraform or CloudFormation, instead of manual setup. Enables review, repeatability and automated provisioning.
+**Usage:** "If the load balancer isn't in IaC it doesn't exist; open a PR against the Terraform repo."
+**Related:** Terraform, AWS CloudFormation, GitOps, immutable infrastructure
+**Plain:** Describing computers, networks and other technical setup in text files that tools use to build it automatically, instead of setting everything up by hand.
+**Simple:** Like a recipe that lets anyone recreate the same cake exactly, instead of a cook who works from memory.

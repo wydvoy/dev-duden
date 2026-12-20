@@ -361,3 +361,17 @@
 **Related:** L3, rollup, layering
 **Plain:** Recursive scaling stacks chains on chains, such as an L3 on an L2 on L1. Each layer inherits security from the one below and aims to add more capacity.
 **Simple:** A game runs trades on its own chain atop a rollup. The rollup bundles them for Ethereum, so Ethereum receives one batch, not every trade.
+
+### Layer 1 (L1, base layer)
+**Meaning:** The base blockchain that orders transactions, reaches consensus and provides final settlement, such as Ethereum or Bitcoin. Layer 2 systems post data or proofs to it.
+**Usage:** "Posting data to L1 is our biggest cost, so we batch more per submission."
+**Related:** Layer 2 (L2), mainnet, Rollup
+**Plain:** Layer 1 is the main blockchain itself, the base that records and secures everything.
+**Simple:** The main road that everything ultimately joins.
+
+### Layer 2 (L2)
+**Meaning:** A network built on top of a Layer 1 blockchain that executes transactions off the base chain and posts data or proofs back to it, gaining throughput and lower fees while inheriting much of L1's security. Rollups are the dominant form.
+**Usage:** "We moved the game to an L2 because mainnet gas made every move cost a dollar."
+**Related:** Layer 1 (L1), Rollup, zero-knowledge proof
+**Plain:** A Layer 2 is a faster, cheaper network that sits on top of a main blockchain. It processes many transactions, then reports the results back to the main chain.
+**Simple:** Like a tab at a bar: many small orders, settled with the bank in one payment at the end.

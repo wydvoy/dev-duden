@@ -409,3 +409,45 @@
 
 ---
 (continues on next page)
+
+### OpenVPN
+**Meaning:** An open-source VPN protocol and software that tunnels traffic over UDP or TCP, using TLS for authentication and key exchange. It traditionally runs in user space (a kernel data-channel module now exists) and is often slower than WireGuard.
+**Usage:** "The legacy office still uses OpenVPN over TCP 443 because UDP is blocked there."
+**Related:** VPN, WireGuard, TLS, remote access VPN
+**Plain:** Free software for creating a secure private connection over the internet, often used to reach a company network from home.
+**Simple:** A private, locked tunnel through a busy city, so your car's journey can't be seen from the street.
+
+### remote access VPN (client VPN)
+**Meaning:** A VPN where individual users' devices run a client that connects to a gateway, putting them on the organisation's network as if they were on site. It authenticates each user, often with MFA.
+**Usage:** "Contractors get remote access VPN profiles that only route to the staging subnets."
+**Related:** VPN, site-to-site VPN, zero trust, OpenVPN
+**Plain:** A secure connection from one person's laptop or phone to their work network, so they can use internal systems from anywhere.
+**Simple:** A personal key card that lets you into the office building from home through a private tunnel.
+
+### site-to-site VPN
+**Meaning:** A permanent encrypted tunnel, often IPsec, between gateways of two networks, such as an office and a cloud VPC, so hosts on either side reach each other without running VPN clients themselves.
+**Usage:** "The on-prem database is reachable from the VPC over the site-to-site VPN."
+**Related:** VPN, IPsec, remote access VPN, static route
+**Plain:** A permanent secure link joining two whole networks, such as two offices, so their computers can talk as if in one building.
+**Simple:** A private covered bridge between two buildings, so staff walk across without going outside.
+
+### SSH tunneling (SSH local/remote/dynamic forwarding, -L/-R/-D)
+**Meaning:** Forwarding network ports through an encrypted SSH connection: -L exposes a remote service on a local port, -R exposes a local service on the remote host, and -D creates a SOCKS proxy.
+**Usage:** "Use ssh -L 5433:db:5432 bastion to reach the database from your laptop."
+**Related:** SSH, Port Forwarding, bastion host, SOCKS proxy
+**Plain:** Sending other network traffic through a secure remote-login connection, to reach a service that isn't directly reachable.
+**Simple:** Passing notes to a friend through a trusted courier who already has a pass into the building.
+
+### VPN (virtual private network)
+**Meaning:** An encrypted tunnel over a public network that carries traffic as if the endpoints were on the same private network. It is used for remote access, linking sites, and hiding traffic from local networks.
+**Usage:** "You need to be on the VPN to reach the internal dashboards."
+**Related:** WireGuard, OpenVPN, IPsec, zero trust
+**Plain:** A secure, private connection over the public internet, making your device act as if it were inside another network.
+**Simple:** A sealed pneumatic tube running through a crowded street, so nobody along the way can see what's inside.
+
+### WireGuard
+**Meaning:** A modern, minimal VPN protocol built into the Linux kernel and available on all major platforms, using fixed modern cryptography and public key peers over UDP. It is small, fast and simple to configure.
+**Usage:** "We replaced the IPsec mesh with WireGuard and the config fits on one screen."
+**Related:** VPN, OpenVPN, IPsec, public key cryptography
+**Plain:** A newer, simpler and faster way to build secure private connections between computers.
+**Simple:** A modern lock with one key type, replacing a complicated old lock with dozens of settings.

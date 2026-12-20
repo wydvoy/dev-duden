@@ -384,3 +384,24 @@
 **Related:** zombie process, signal handling, tini, graceful shutdown
 **Plain:** The first program in a container must clean up finished child programs and pass along signals like the shutdown request. Without a small helper doing this, shutdown can hang.
 **Simple:** A building's front desk must relay the fire alarm to every office. If nobody's at the desk, workers never hear it and stay put.
+
+### base image (FROM instruction)
+**Meaning:** The parent container image a Dockerfile starts from, named in its FROM instruction, such as a minimal OS or language runtime image. Every later layer builds on it, so its size, updates and vulnerabilities carry into the final image.
+**Usage:** "Switch the base image to the slim variant; the full one pulls in a compiler we don't need."
+**Related:** Dockerfile, Container image, image layer, multi-stage build
+**Plain:** The ready-made starting package a software container is built on top of, such as a basic operating system, before your own program is added.
+**Simple:** Like buying a plain pizza base and adding your own toppings, instead of making the dough yourself.
+
+### Docker
+**Meaning:** The widely used toolchain for building, shipping and running containers: a CLI and daemon that build images from Dockerfiles, run them as isolated containers and push them to registries. It popularised containers and its image format led to the OCI standards.
+**Usage:** "Just docker run the image locally and you'll get the exact same environment as CI."
+**Related:** Container image, Dockerfile, Docker Compose (docker-compose.yml), container registry
+**Plain:** A popular tool that packages a program together with everything it needs to run, so it works the same way on any computer.
+**Simple:** Like a shipping container: whatever is inside, any ship, train or truck can carry it the same way.
+
+### Docker Compose (docker-compose.yml, compose.yaml)
+**Meaning:** A tool that defines a multi-container application, its services, networks and volumes, in one YAML file and starts or stops them together with docker compose up and down. Common for local development and small deployments.
+**Usage:** "Run docker compose up and you get the app, Postgres and Redis wired together locally."
+**Related:** Docker, Container image, YAML, Kubernetes
+**Plain:** A tool that starts several connected software containers together, like an app plus its database, using one settings file.
+**Simple:** A recipe card that lists every dish for a dinner and cooks them all together at the push of one button.

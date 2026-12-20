@@ -440,3 +440,24 @@
 **Related:** Prompt injection, Tool sandboxing, Least privilege
 **Plain:** The line between what the model controls (the text it writes) and what the surrounding system controls (tools, permissions, data). Tricky inputs can fool the model, so the system's code must enforce that line.
 **Simple:** A cashier can ask to open the safe, but only the manager's key opens it, no matter what the cashier is told.
+
+### chatbot (conversational agent)
+**Meaning:** A program users talk to in natural language through a chat interface. Modern chatbots are usually backed by a large language model plus instructions, conversation history and sometimes tools or retrieval.
+**Usage:** "The support chatbot answers from the docs and hands off to a person when unsure."
+**Related:** large language model (LLM), prompt, RAG
+**Plain:** A chatbot is a computer program you can chat with in ordinary language. Many now use AI to write their replies.
+**Simple:** Like texting a help desk that answers at any hour, though no person is typing.
+
+### multi-agent system (multi-agent setup)
+**Meaning:** A system where several AI agents, each with its own role, prompt or tools, cooperate, delegate or critique each other to complete a task. It adds coordination overhead in exchange for specialization and parallelism.
+**Usage:** "The multi-agent setup has a planner, three workers and a reviewer that checks their output."
+**Related:** agent, orchestrator, tool use
+**Plain:** A multi-agent system uses several AI helpers that each take a role, such as planning, doing or checking, and work together on one job.
+**Simple:** Like a kitchen with a head chef handing tasks to line cooks and a taster checking each dish.
+
+### prompt (model input)
+**Meaning:** The input given to a language model for one request: instructions, context, examples and the user's message. Its wording and content strongly shape the output, which is why prompts are versioned and tested.
+**Usage:** "Put the format rules at the end of the prompt; the model keeps ignoring them up top."
+**Related:** system prompt, Few-shot prompting, context window
+**Plain:** A prompt is the text you give an AI model to tell it what you want. How you phrase it changes the answer.
+**Simple:** Like the instructions you give a new assistant: clearer instructions get better results.

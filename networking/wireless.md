@@ -322,3 +322,17 @@
 
 ---
 (continues on next page)
+
+### 2.4 GHz / 5 GHz / 6 GHz Wi-Fi bands
+**Meaning:** The radio frequency bands Wi-Fi uses. 2.4 GHz reaches farther through walls but is crowded and slow; 5 GHz is faster with more channels; 6 GHz, used by Wi-Fi 6E and 7, offers wide, clean channels at shorter range.
+**Usage:** "The IoT sensors only speak 2.4 GHz, so keep that band enabled on the access points."
+**Related:** access point, Wi-Fi channel, Wi-Fi 6E, interference
+**Plain:** The different radio frequencies Wi-Fi uses. Lower ones travel further through walls; higher ones are faster but shorter range.
+**Simple:** A deep bass sound carries through walls; a high voice is clearer up close but fades in the next room.
+
+### access point (AP, wireless access point)
+**Meaning:** A device that provides a Wi-Fi network and bridges wireless clients onto the wired LAN. Larger deployments use many APs managed centrally so devices can roam between them.
+**Usage:** "Users drop calls in the east wing because they're stuck on a distant access point."
+**Related:** 2.4 GHz / 5 GHz / 6 GHz Wi-Fi bands, switch, SSID, roaming
+**Plain:** The device that creates a Wi-Fi network and connects wireless gadgets to the wired network.
+**Simple:** A wireless phone base station: handsets talk to it by radio, and it plugs into the wall line.

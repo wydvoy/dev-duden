@@ -484,3 +484,80 @@ Rendering strategies, hydration, bundlers, module systems, and package managemen
 **Related:** content hash, chunk, build output
 **Plain:** A build produces files with scrambled names that change with each version. The manifest is a lookup list from each file's normal name to its current scrambled name, so the server links the right file.
 **Simple:** A coat check hands you ticket 47 for your blue jacket, and staff look up the ticket to find it.
+
+### Angular
+**Meaning:** An open-source TypeScript framework from Google for building web applications, with components, dependency injection, a router, forms and an official CLI included. Recent versions add standalone components and signals for reactivity.
+**Usage:** "The admin portal is Angular; the public site is a different stack."
+**Related:** React, Vue (Vue.js), TypeScript, dependency injection
+**Plain:** A complete toolkit for building interactive websites, made by Google, that includes most of the pieces a team needs out of the box.
+**Simple:** Like buying a fully equipped kitchen rather than picking each appliance separately.
+
+### CMS (content management system)
+**Meaning:** Software that lets non-developers create, edit and publish website content through an admin interface, storing it separately from presentation. Traditional examples are WordPress and Drupal; headless CMSs deliver content via an API.
+**Usage:** "Marketing edits the landing pages in the CMS, no deploy needed."
+**Related:** headless CMS, static site generator, template engine (server-side templating)
+**Plain:** A tool that lets people write and update website pages through an easy editor, without needing to code. CMS stands for content management system.
+**Simple:** Like a word processor for your website: type, click publish, and the page is live.
+
+### CSS preprocessor (Sass, SCSS, Less)
+**Meaning:** A language that compiles to plain CSS and adds features such as variables, nesting, mixins, functions and partials. Sass (with SCSS syntax) and Less are the common ones; native CSS now covers some of these features.
+**Usage:** "We still compile SCSS, but new tokens are CSS custom properties."
+**Related:** CSS (Cascading Style Sheets), CSS custom properties (CSS variables), PostCSS, build step
+**Plain:** A tool that lets developers write styles in a richer, shorter form, which is then turned into regular style code that browsers understand.
+**Simple:** Like writing in shorthand and having it typed up properly afterwards.
+
+### frontend and backend
+**Meaning:** The split between the code that runs on the user's device and renders the interface (frontend) and the server-side code that handles business logic, data storage and integrations (backend). They usually talk over HTTP APIs.
+**Usage:** "The bug is in the backend; the frontend shows exactly what the API returns."
+**Related:** full-stack development (full-stack developer), BFF (Backend for Frontend), API
+**Plain:** The front end is the part of an app you see and click. The back end is the hidden part on servers that stores data and does the work.
+**Simple:** In a restaurant, the dining room is the front end and the kitchen is the back end.
+
+### full-stack development (full-stack developer)
+**Meaning:** Working across both the frontend and backend of an application, from UI to APIs and databases, often including deployment. A full-stack developer can deliver a feature end to end.
+**Usage:** "It's a small feature, one full-stack dev can take it from schema to button."
+**Related:** frontend and backend, DevOps, API
+**Plain:** Building both the visible part of an app and the hidden server part that powers it, instead of specialising in only one.
+**Simple:** Like a builder who can do the plumbing, wiring and paintwork of a house.
+
+### Node.js
+**Meaning:** An open-source JavaScript runtime built on the V8 engine that runs JavaScript outside the browser, with an event loop and non-blocking I/O suited to network servers and tooling. Most frontend build tools run on it.
+**Usage:** "The API is a Node.js service; CPU-heavy work moves to a worker thread."
+**Related:** npm (npm CLI, Node package manager), event loop, V8, package.json
+**Plain:** A program that lets JavaScript, the language of web pages, run on servers and computers, not just in the browser.
+**Simple:** Like taking a language spoken only in one town and letting people use it everywhere.
+
+### npm (npm CLI, Node package manager)
+**Meaning:** The default package manager for Node.js, a command-line tool that installs dependencies from the npm registry, records them in package.json and package-lock.json, and runs project scripts.
+**Usage:** "Run npm ci in the pipeline so it installs exactly what's in the lockfile."
+**Related:** package.json, npm Registry (JS Packages), lockfile, Yarn / pnpm (JS Package Managers)
+**Plain:** A tool that downloads and installs ready-made code packages for JavaScript projects and keeps track of which ones a project uses.
+**Simple:** Like an app store for code: ask for a package by name and it gets installed.
+
+### package.json
+**Meaning:** The manifest file at the root of a JavaScript or Node.js project that declares its name, version, dependencies, devDependencies, scripts and module settings. Package managers read it to install and run the project.
+**Usage:** "Add a test script to package.json so CI can just run npm test."
+**Related:** npm (npm CLI, Node package manager), lockfile, semantic versioning, npm scripts (package scripts)
+**Plain:** A file in a JavaScript project that lists its name, the outside code it needs, and shortcut commands for common tasks.
+**Simple:** Like the ingredients list and instructions taped to a recipe box.
+
+### React
+**Meaning:** An open-source JavaScript library, originally created at Facebook (now Meta), for building user interfaces from components that describe UI as a function of props and state. It reconciles changes to update only the parts of the page that differ.
+**Usage:** "The dashboard is a React app; each widget is its own component."
+**Related:** UI component, props (component properties), component state (UI state), Hooks (React / RN)
+**Plain:** A popular tool for building interactive web pages out of reusable pieces, which update automatically when the information behind them changes.
+**Simple:** Like building with Lego: make small bricks once and snap them together into bigger screens.
+
+### utility-first CSS (Tailwind CSS)
+**Meaning:** A styling approach that composes designs from many small single-purpose classes applied directly in markup, such as flex, p-4 or text-sm, instead of writing custom CSS per component. Tailwind CSS is the best-known framework.
+**Usage:** "With utility-first CSS we rarely write a new stylesheet, just combine classes."
+**Related:** CSS (Cascading Style Sheets), design tokens, CSS preprocessor (Sass, SCSS, Less)
+**Plain:** A way of styling web pages by adding many tiny ready-made style labels to each item, each doing one small thing like adding space or colour.
+**Simple:** Like dressing by picking individual pieces, hat, scarf, boots, rather than buying one fixed outfit.
+
+### Vue (Vue.js)
+**Meaning:** An open-source, progressive JavaScript framework for building user interfaces with reactive components, often written as single-file components with template, script and style. It can be added to a page incrementally or power a full app.
+**Usage:** "We sprinkled Vue onto the legacy page instead of rewriting it."
+**Related:** React, Angular, UI component, reactivity
+**Plain:** A tool for building interactive web pages from reusable pieces that update themselves when data changes, and that can be added to a site gradually.
+**Simple:** Like adding smart bulbs room by room instead of rewiring the whole house at once.

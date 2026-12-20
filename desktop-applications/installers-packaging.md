@@ -482,3 +482,10 @@
 **Related:** msiexec, /l*v, diagnostics
 **Plain:** An installer writing a detailed record of every step it takes, so a failed installation on someone's computer can be traced afterwards.
 **Simple:** An install fails on a friend's laptop. They send the step-by-step record, and you spot exactly which step broke.
+
+### Homebrew (brew, Homebrew Cask)
+**Meaning:** A popular open-source package manager for macOS, also available on Linux, that installs command-line tools via formulae and GUI apps via casks, from the brew command line.
+**Usage:** "Ship a Homebrew cask so Mac users can just run brew install --cask."
+**Related:** package manager, installer, Winget
+**Plain:** A free tool for Mac computers that installs and updates programs by typing a short command.
+**Simple:** Typing "brew install" plus a program's name, and it downloads and sets it up for you.

@@ -284,3 +284,66 @@
 **Related:** Yul, opcodes, gas optimization, low-level
 **Plain:** Inline assembly lets Solidity developers write low-level EVM instructions directly, using a language called Yul. It can lower gas fees and handle tasks plain Solidity doesn't expose.
 **Simple:** A developer rewrites a math step as direct low-level instructions. The contract may then need less gas, the fee paid for running code, each time.
+
+### Checks-Effects-Interactions (CEI)
+**Meaning:** A smart-contract ordering pattern: first validate conditions, then update the contract's own state, and only then call external contracts or send ether. Doing state updates before external calls prevents reentrancy attacks.
+**Usage:** "Zero the balance before the transfer; that withdraw function breaks checks-effects-interactions."
+**Related:** reentrancy, smart contract, Solidity
+**Plain:** A safety rule for blockchain programs: check the request, update your own records, and only then pay out or call other programs.
+**Simple:** A cashier marks the voucher as used before handing over cash, so it cannot be redeemed twice.
+
+### EVM (Ethereum Virtual Machine)
+**Meaning:** The stack-based virtual machine that executes smart-contract bytecode on Ethereum and compatible chains, charging gas per opcode. Every node runs it deterministically to reach the same state.
+**Usage:** "It's EVM-compatible, so the same Solidity contract deploys there unchanged."
+**Related:** Gas, Solidity, Stack (EVM Stack), smart contract
+**Plain:** The EVM is the shared engine that runs programs on Ethereum. Every computer in the network runs the same steps and gets the same result.
+**Simple:** Like a recipe every kitchen follows exactly, so every cake comes out identical.
+
+### gas limit
+**Meaning:** The maximum amount of gas a transaction may consume, set by the sender; execution that runs out reverts but still pays for gas used. Blocks also have a gas limit capping total work per block.
+**Usage:** "The call ran out of gas, so bump the gas limit instead of trusting the estimate."
+**Related:** Gas, gas price, Base Fee (EIP-1559)
+**Plain:** The gas limit is the most computing work you allow a blockchain transaction to use. If it needs more, it stops and fails.
+**Simple:** Like telling a taxi driver to stop at 30 dollars on the meter, even if you are not there yet.
+
+### gas price (fee per gas)
+**Meaning:** The amount a sender pays per unit of gas, usually in gwei. Since EIP-1559 it consists of a protocol base fee that is burned plus a priority tip to the block producer, capped by a max fee.
+**Usage:** "Gas price spiked during the mint, so we waited an hour."
+**Related:** Gas, Base Fee (EIP-1559), Priority Fee (Tip), wei and gwei
+**Plain:** Gas price is how much you pay for each unit of computing work on a blockchain. It rises when the network is busy.
+**Simple:** Like surge pricing for taxis: the same trip costs more per mile at rush hour.
+
+### msg.sender and msg.value
+**Meaning:** Solidity globals for the current call: msg.sender is the address that directly called the function, which may be a contract, and msg.value is the amount of wei sent with it. They are the basis of most access control and payment logic.
+**Usage:** "Check msg.sender, not tx.origin, or a malicious contract can act on the user's behalf."
+**Related:** Solidity, address (blockchain address), smart contract
+**Plain:** In blockchain programs, msg.sender tells the code who called it, and msg.value tells it how much money came with the call.
+**Simple:** Like a shop till noting who is at the counter and how much cash they just handed over.
+
+### require, revert and custom errors (Solidity)
+**Meaning:** Solidity mechanisms that abort execution and roll back all state changes of the call: require checks a condition, revert aborts explicitly, and custom errors give typed, gas-cheap failure reasons.
+**Usage:** "Replace the string messages with custom errors; it saves gas and the frontend can decode them."
+**Related:** Solidity, smart contract, Gas
+**Plain:** These are ways for a blockchain program to stop and undo everything it did when something is wrong, with a reason for the failure.
+**Simple:** Like a cashier cancelling the whole sale and handing everything back when the card is declined.
+
+### smart contract
+**Meaning:** A program deployed at an address on a blockchain whose code and state are public and which executes deterministically when transactions call it. Deployed code is normally immutable, so bugs often need proxies or migrations to fix.
+**Usage:** "The smart contract holds the escrow and releases it when both sides confirm."
+**Related:** Solidity, EVM, dApp, Diamond Proxy (EIP-2535)
+**Plain:** A smart contract is a program stored on a blockchain that runs automatically when called. Anyone can read it, and usually nobody can change it afterwards.
+**Simple:** Like a vending machine: put in the right coins and it always gives the snack, with no shopkeeper needed.
+
+### Solidity
+**Meaning:** The main high-level, statically typed language for writing smart contracts for the EVM, with a C-family syntax. It compiles to EVM bytecode and an ABI describing the contract's interface.
+**Usage:** "The contracts are in Solidity, tested with Foundry, and audited before mainnet."
+**Related:** EVM, smart contract, Mapping (Solidity)
+**Plain:** Solidity is the most common programming language for writing programs that run on Ethereum-style blockchains.
+**Simple:** Like the language a recipe is written in before the kitchen machine follows it.
+
+### view and pure functions (Solidity)
+**Meaning:** Solidity function modifiers: view functions may read but not modify contract state, and pure functions neither read nor modify it. Called off-chain they cost no gas because no transaction is needed.
+**Usage:** "Make getBalance a view function so the frontend can read it without paying gas."
+**Related:** Solidity, Gas, smart contract
+**Plain:** In blockchain programs, these are functions that only look at data or just calculate. Because they change nothing, reading them is free.
+**Simple:** Like checking a price tag versus buying the item: looking costs nothing.

@@ -353,3 +353,171 @@ Terminology of the relational model: structure, keys, constraints, normalization
 **Related:** attribute, check constraint, enum
 **Plain:** The set of values a column is allowed to hold, set by its type, a custom check or a fixed list of choices.
 **Simple:** A "T-shirt size" box only accepts S, M, L or XL; anything else is refused.
+
+### aggregate function (COUNT, SUM, AVG)
+**Meaning:** A SQL function that computes one value from a set of rows, such as COUNT, SUM, AVG, MIN or MAX. Used with GROUP BY it produces one result per group; most aggregates ignore NULLs.
+**Usage:** "COUNT(email) skips NULLs, so use COUNT(*) if you want all rows."
+**Related:** GROUP BY, HAVING, window function
+**Plain:** A database calculation that turns many rows into a single answer, such as a total, an average or a count.
+**Simple:** Adding up all receipts in a shoebox to get one number: the total spent.
+
+### auto-increment column (identity column, sequence, SERIAL)
+**Meaning:** A column whose value the database generates automatically, typically the next number from a counter or sequence, used for surrogate primary keys. Syntax varies: IDENTITY, SERIAL, AUTO_INCREMENT; generated values may have gaps after rollbacks.
+**Usage:** "Don't expose the auto-increment ID in URLs; anyone can count our customers."
+**Related:** surrogate key, primary key, UUID
+**Plain:** A database column that numbers new records automatically, 1, 2, 3 and so on, so each one gets its own ID without anyone choosing it.
+**Simple:** Like the ticket machine at a deli counter handing out the next number to each customer.
+
+### relationship cardinality (one-to-one, one-to-many, many-to-many)
+**Meaning:** How many rows on each side of a relationship can be associated: one-to-one, one-to-many or many-to-many. It decides the schema: a foreign key on the many side, or a junction table for many-to-many.
+**Usage:** "Students to courses is many-to-many, so we need an enrollments junction table."
+**Related:** foreign key, join table (junction table, bridge table), entity-relationship diagram
+**Plain:** Describes how many records on one side can be linked to records on the other side: one to one, one to many, or many to many.
+**Simple:** One person has one passport, one mother can have many children, and many students take many classes.
+
+### CTE (common table expression, WITH clause)
+**Meaning:** A named temporary result set defined with WITH at the start of a SQL statement and referenced like a table in the main query. CTEs improve readability, can be referenced multiple times and, with WITH RECURSIVE, traverse hierarchies.
+**Usage:** "Pull the monthly totals into a CTE first; the final SELECT gets much easier to read."
+**Related:** subquery, recursive CTE, view
+**Plain:** A named, temporary mini-table you define at the start of a database question so the rest of the question can use it, making long queries easier to read.
+**Simple:** Like writing "let X be last month's sales" at the top of your notes, then just saying X afterward.
+
+### SQL data types (VARCHAR, TEXT, INTEGER, DECIMAL)
+**Meaning:** The declared type of each column, which fixes what values it accepts, how they are stored and compared: for example INTEGER, DECIMAL for exact money, VARCHAR(n) or TEXT for strings, and TIMESTAMP for dates.
+**Usage:** "Never store money as FLOAT; use DECIMAL(12,2) so cents don't drift."
+**Related:** column, schema, check constraint
+**Plain:** The kind of value each column in a database table may hold, such as whole numbers, exact money amounts, text or dates.
+**Simple:** A form where the birthday box only accepts a date and the age box only accepts a number.
+
+### database (DB)
+**Meaning:** An organized, persistent collection of data managed by a database management system, which handles storage, querying, concurrent access, integrity and recovery. Common kinds are relational (SQL), document, key-value, graph and time-series databases.
+**Usage:** "Don't keep sessions in memory; put them in the database so a restart doesn't log everyone out."
+**Related:** DBMS (database management system), SQL (Structured Query Language), NoSQL
+**Plain:** A system for storing information in an organized way so programs can save, find and change it reliably, even with many users at once.
+**Simple:** Like a well-run library: everything has a place, you can look things up fast, and nothing gets lost.
+
+### DBMS (database management system)
+**Meaning:** The software that creates and runs databases: it stores data on disk, parses and optimizes queries, enforces constraints, manages concurrent transactions and recovers after crashes. PostgreSQL, MySQL, SQL Server and MongoDB are examples.
+**Usage:** "Which DBMS are we on here, Postgres or SQL Server? The upsert syntax differs."
+**Related:** database (DB), RDBMS (relational database management system), query optimizer
+**Plain:** The software that runs a database: it stores the data, answers questions about it, and keeps it safe when many people use it.
+**Simple:** The database is the library; the DBMS is the librarian who shelves, finds and guards the books.
+
+### GROUP BY
+**Meaning:** A SQL clause that collapses rows sharing the same values in the listed columns into one row per group, so aggregate functions like COUNT or SUM are computed per group. Selected columns that are not aggregated generally must appear in the GROUP BY.
+**Usage:** "GROUP BY customer_id and SUM the totals to get revenue per customer."
+**Related:** aggregate function (COUNT, SUM, AVG), HAVING, window function
+**Plain:** A database instruction that sorts records into groups sharing a value, such as the same customer, so you can count or total each group.
+**Simple:** Sorting receipts into piles by shop, then adding up each pile.
+
+### HAVING clause
+**Meaning:** A SQL clause that filters groups after GROUP BY and aggregation, using conditions on aggregate results such as COUNT(*) > 5. WHERE filters individual rows before grouping; HAVING filters the grouped results.
+**Usage:** "WHERE can't see the count; move that condition to HAVING."
+**Related:** GROUP BY, WHERE clause, aggregate function (COUNT, SUM, AVG)
+**Plain:** A database filter applied after records have been grouped and totaled, keeping only the groups that meet a condition.
+**Simple:** After sorting receipts by shop, you only keep the piles that add up to more than 100.
+
+### INSERT, UPDATE, DELETE (DML statements)
+**Meaning:** The SQL data manipulation statements that add new rows (INSERT), change existing rows (UPDATE) and remove rows (DELETE). UPDATE and DELETE without a WHERE clause affect every row in the table.
+**Usage:** "Run the UPDATE inside a transaction and check the row count before you commit."
+**Related:** SQL (Structured Query Language), WHERE clause, transaction, upsert
+**Plain:** The three basic database commands to add new records, change existing ones and remove them.
+**Simple:** In an address book: write in a new friend, fix someone's phone number, cross out an old entry.
+
+### LIMIT and OFFSET (FETCH FIRST, TOP)
+**Meaning:** SQL clauses that cap how many rows a query returns (LIMIT, FETCH FIRST n ROWS, TOP) and how many to skip first (OFFSET). Without ORDER BY the chosen rows are unpredictable, and large offsets get slow.
+**Usage:** "OFFSET 100000 scans and throws away all those rows; switch to keyset pagination."
+**Related:** Offset pagination, Keyset pagination, ORDER BY
+**Plain:** Database instructions that say how many results to return and how many to skip, used to show results one page at a time.
+**Simple:** Showing search results 21 to 30: skip the first 20, then show 10.
+
+### MySQL (MariaDB)
+**Meaning:** A widely used open-source relational database known for simple operation and fast reads, with InnoDB as its default transactional storage engine. MariaDB is a community fork that stays largely compatible with it.
+**Usage:** "The legacy app runs on MySQL 5.7, so we can't use the newer JSON functions yet."
+**Related:** InnoDB, RDBMS (relational database management system), PostgreSQL (Postgres)
+**Plain:** A free, very popular database system that stores data in tables and is used behind many websites. MariaDB is a closely related version made by its original developers.
+**Simple:** Like a reliable family car of databases: common everywhere and easy to find help for.
+
+### NULL (SQL NULL, three-valued logic)
+**Meaning:** The SQL marker for a missing or unknown value. Comparisons with NULL yield UNKNOWN rather than true or false, so col = NULL never matches; use IS NULL, and remember NOT IN with a NULL returns nothing.
+**Usage:** "The filter dropped half the rows because discount was NULL, not zero."
+**Related:** not-null constraint (NOT NULL), COALESCE, WHERE clause
+**Plain:** A special database value meaning "unknown" or "missing". It is not zero or blank, so checks against it behave in surprising ways.
+**Simple:** A form's age box left empty is not age zero; you simply don't know the age.
+
+### ORDER BY
+**Meaning:** A SQL clause that sorts the result set by one or more columns or expressions, ascending or descending. Without it, the database may return rows in any order, even if they look sorted today.
+**Usage:** "Add ORDER BY created_at; the order you see now is just luck of the storage layout."
+**Related:** SELECT statement, LIMIT and OFFSET (FETCH FIRST, TOP), index
+**Plain:** A database instruction that sorts results, for example by date or name, from smallest to largest or the reverse.
+**Simple:** Asking for your bank statement sorted newest first.
+
+### ORM (object-relational mapper)
+**Meaning:** A library that maps database tables to classes and rows to objects, generating SQL for common reads and writes. Examples include Hibernate, Entity Framework, SQLAlchemy and ActiveRecord; careless use can cause N+1 queries.
+**Usage:** "The ORM is firing one query per order; add eager loading to fix the N+1."
+**Related:** N+1 query problem, schema migration tool (Flyway, Liquibase, Alembic), query builder
+**Plain:** A programming library that lets developers work with database records as ordinary objects in their code, writing the database commands for them.
+**Simple:** Like a translator who turns your plain requests into the database's own language and back.
+
+### PostgreSQL (Postgres)
+**Meaning:** A powerful open-source relational database known for standards compliance, strong transactional guarantees (MVCC), rich types such as JSONB and arrays, and extensibility through extensions like PostGIS and pgvector.
+**Usage:** "We'll keep it in Postgres and use a JSONB column rather than add a separate document store."
+**Related:** RDBMS (relational database management system), MVCC, MySQL (MariaDB)
+**Plain:** A free, highly capable database system that stores data in tables, respected for being reliable and able to handle many kinds of data.
+**Simple:** Like a Swiss Army knife of databases: solid at the basics, with tools for lots of special jobs.
+
+### query (database query)
+**Meaning:** A request to a database to read or change data, usually written in SQL. The database parses it, plans an efficient execution strategy and returns the matching rows or the number of rows affected.
+**Usage:** "This query takes four seconds; run EXPLAIN and see if it's missing an index."
+**Related:** SQL (Structured Query Language), query plan, SELECT statement
+**Plain:** A question or instruction sent to a database, such as "show me all orders from last week".
+**Simple:** Asking a librarian for all books by one author published after 2010.
+
+### RDBMS (relational database management system)
+**Meaning:** A database management system based on the relational model: data lives in tables of rows and columns, linked by keys, queried with SQL and protected by constraints and ACID transactions. PostgreSQL, MySQL, Oracle and SQL Server are RDBMSs.
+**Usage:** "For money and inventory we want an RDBMS with real transactions, not eventual consistency."
+**Related:** relation (table), SQL (Structured Query Language), ACID, NoSQL
+**Plain:** Database software that stores information in linked tables of rows and columns and uses the SQL language to work with it.
+**Simple:** Like a set of linked spreadsheets, customers in one, orders in another, joined by customer number.
+
+### SELECT statement
+**Meaning:** The SQL statement that reads data: it names the columns or expressions to return, the tables in FROM, and optionally filters (WHERE), joins, groups, sorting and limits. A plain SELECT does not change stored data.
+**Usage:** "Never SELECT * in production code; list the columns you actually need."
+**Related:** WHERE clause, join, ORDER BY, query (database query)
+**Plain:** The database command for reading information: you say which details you want, from which table, and which records.
+**Simple:** "Give me the names and phone numbers of everyone in Berlin" written in database language.
+
+### SQL (Structured Query Language)
+**Meaning:** The standard declarative language for relational databases: you describe the result you want and the database decides how to compute it. It covers querying (SELECT), data changes (INSERT, UPDATE, DELETE), schema definition and permissions.
+**Usage:** "This report is one SQL query with two joins; no need to pull it into Python."
+**Related:** SELECT statement, RDBMS (relational database management system), SQL injection
+**Plain:** The common language used to ask questions of a database and change its contents. You describe what you want, not how to find it.
+**Simple:** Telling a shop assistant "all blue shirts in size M" instead of searching every shelf yourself.
+
+### subquery (nested query)
+**Meaning:** A SELECT nested inside another SQL statement, in WHERE, FROM or SELECT, whose result feeds the outer query. It can return a single value, a list for IN or EXISTS, or a derived table.
+**Usage:** "Pull the latest order date in a subquery, then filter customers against it."
+**Related:** correlated subquery, EXISTS subquery (EXISTS predicate), CTE (common table expression, WITH clause)
+**Plain:** A database question placed inside another question, whose answer the outer question uses.
+**Simple:** "Show me everyone older than the average age": first find the average, then use it.
+
+### UNION and UNION ALL
+**Meaning:** SQL set operators that stack the results of two queries with matching columns into one result. UNION removes duplicate rows, which costs a sort or hash; UNION ALL keeps every row and is faster.
+**Usage:** "Use UNION ALL here; the two sources can't overlap, so deduplication is wasted work."
+**Related:** SELECT statement, INTERSECT and EXCEPT, subquery
+**Plain:** Database commands that combine two lists of results into one longer list, either removing repeats or keeping them.
+**Simple:** Merging two guest lists: once removing people invited twice, once just stapling them together.
+
+### WHERE clause
+**Meaning:** The SQL clause that filters rows by a condition before any grouping, in SELECT, UPDATE and DELETE statements. Conditions that match an index let the database avoid scanning the whole table.
+**Usage:** "Wrapping the column in a function inside the WHERE clause stops it using the index."
+**Related:** SELECT statement, HAVING clause, index
+**Plain:** The part of a database command that picks which records it applies to, using a condition like "city is Berlin".
+**Simple:** Telling the post office: only deliver this flyer to houses on Main Street.
+
+### window function (OVER, PARTITION BY)
+**Meaning:** A SQL function computed over a set of rows related to the current row, defined with OVER (PARTITION BY ... ORDER BY ...), without collapsing them like GROUP BY. Used for running totals, rankings (ROW_NUMBER, RANK) and comparisons with previous rows (LAG).
+**Usage:** "Use ROW_NUMBER() over each customer's orders to pick their latest one."
+**Related:** aggregate function (COUNT, SUM, AVG), GROUP BY, CTE (common table expression, WITH clause)
+**Plain:** A database calculation that looks at neighboring or related records for each record, like a running total, while still keeping every record in the result.
+**Simple:** A bank statement showing each payment plus your balance after it, line by line.

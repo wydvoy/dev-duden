@@ -399,3 +399,23 @@
 **Plain:** Messages between the player and the permission server travel over an encrypted connection. The player also checks it's talking to the exact expected server, so keys can't be intercepted or faked.
 **Simple:** The app passes the movie key through a sealed tube, but only after checking the other end carries the exact expected stamp.
 
+### HTMLMediaElement (video element, <video>)
+**Meaning:** The browser DOM interface behind the video and audio elements, providing playback controls, events, buffering state and properties like currentTime. Web players attach Media Source Extensions and EME to it for adaptive and protected streaming.
+**Usage:** "Listen for the waiting event on the HTMLMediaElement to measure rebuffering."
+**Related:** MSE (Media Source Extensions), EME (Encrypted Media Extensions), video player, DOM
+**Plain:** The built-in part of a web browser that plays video and sound on a web page, with play, pause and seek controls.
+**Simple:** The built-in TV screen in a hotel room: every channel box plugs into it.
+
+### seeking (seek, frame-accurate seek)
+**Meaning:** Jumping to a different playback position in media. A player usually decodes from the nearest preceding keyframe; frame-accurate seeking then decodes forward to the exact frame, so long keyframe intervals make seeks slower.
+**Usage:** "Seeking lands two seconds early because we snap to the keyframe instead of decoding forward."
+**Related:** keyframe interval, keyframe, trick-play, video player
+**Plain:** Skipping to a different point in a video or song, such as dragging the progress bar.
+**Simple:** Flipping a book to chapter 7 instead of reading from the first page.
+
+### video player (media player, player SDK)
+**Meaning:** The client component that loads manifests, chooses renditions with adaptive bitrate logic, fetches segments, handles DRM, decodes and renders audio and video, and reports playback metrics. Examples include browser players built on MSE and native player SDKs.
+**Usage:** "The player SDK reports startup time per session, so we can see the regression after the CDN change."
+**Related:** ABR client (player logic), HTMLMediaElement, playback buffer (player buffer), DRM
+**Plain:** The software in an app or web page that fetches a video, picks the best quality for your connection and plays it on screen.
+**Simple:** A jukebox that finds the record, picks the right speed and plays it through the speakers.

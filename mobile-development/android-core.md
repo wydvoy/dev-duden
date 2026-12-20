@@ -524,3 +524,108 @@
 **Related:** Snackbar, Notification, Feedback, UI Message
 **Plain:** A short message that briefly floats on screen and disappears without needing a tap. Apps increasingly use richer banners or snackbars instead.
 **Simple:** You save a photo, and 'Saved to gallery' floats up at the bottom for a moment, then fades.
+
+### Activity lifecycle (onCreate, onStart, onResume, onPause, onStop, onDestroy)
+**Meaning:** The sequence of callbacks Android invokes on an Activity as it is created, becomes visible, gains or loses focus, goes to the background and is destroyed. Apps use them to acquire and release resources and save state.
+**Usage:** "Release the camera in onPause, or the next app won't be able to open it."
+**Related:** Activity, Configuration Change, SavedState (Saved Instance State), Process Death
+**Plain:** The fixed series of stages an Android screen goes through as it opens, appears, gets hidden and closes, with a chance for the app to react at each step.
+**Simple:** A shop opening, unlocking doors, closing for lunch, then locking up for the night.
+
+### RecyclerView Adapter (Adapter)
+**Meaning:** The Android class that connects a data set to a RecyclerView, creating ViewHolders for item views and binding data to them as items scroll into view. ListAdapter with DiffUtil computes minimal updates when the data changes.
+**Usage:** "Use a ListAdapter with DiffUtil so only the changed rows rebind."
+**Related:** RecyclerView, View, ViewModel, Jetpack Compose
+**Plain:** The piece of an Android app that takes a list of data and fills in each row on screen as you scroll.
+**Simple:** A waiter taking dishes from the kitchen and placing each on the right table.
+
+### Android Studio
+**Meaning:** The official IDE for Android development, built on IntelliJ IDEA, with Gradle build integration, layout and Compose previews, an emulator manager, profilers and debugging tools.
+**Usage:** "Open the Profiler in Android Studio and look at memory during the scroll."
+**Related:** IDE (integrated development environment), Emulator (Android Emulator), Gradle, Kotlin
+**Plain:** The main program developers use to write, build and test Android apps.
+**Simple:** A carpenter's full workshop, purpose-built for making one kind of furniture.
+
+### Android API level (SDK version, minSdk, targetSdk)
+**Meaning:** An integer identifying each Android framework version, such as API 34 for Android 14. Apps declare minSdk, the oldest supported version, and targetSdk, the version whose behaviour rules they opt into, and gate newer calls with version checks.
+**Usage:** "That API was added in level 33, so wrap it in a version check for older devices."
+**Related:** Target API Level Requirement, AndroidManifest.xml (Manifest), Device Fragmentation (Android), Runtime Permission
+**Plain:** A number that identifies each Android version. Apps state the oldest number they support and the newest they are designed for.
+**Simple:** Like a board game box saying "ages 8 and up" and "made for the 2024 rules".
+
+### back stack (task back stack)
+**Meaning:** The last-in, first-out stack of activities or navigation destinations within a task; pressing Back pops the top entry and returns to the previous screen. Launch modes, intent flags and navigation actions control what is pushed or cleared.
+**Usage:** "After login, clear the back stack so Back doesn't return to the sign-in screen."
+**Related:** Activity, Launch Mode, ActivityManager / Task Stack, Navigation Controller
+**Plain:** The list of screens an app remembers you visited, so the Back button can take you to the previous one.
+**Simple:** A stack of plates: you always take the most recently added one off the top.
+
+### composable function (@Composable)
+**Meaning:** A Kotlin function annotated with @Composable that describes part of the UI in Jetpack Compose. It reads state and emits UI; when that state changes, Compose re-runs only the affected composables through recomposition.
+**Usage:** "Keep the composable stateless and hoist the text field state into the screen."
+**Related:** Jetpack Compose, Recomposition (Compose), StateFlow, ViewModel
+**Plain:** A small piece of code in a modern Android app that describes one part of the screen and redraws itself when its data changes.
+**Simple:** A scoreboard panel that updates by itself whenever a team scores.
+
+### Android Context
+**Meaning:** An Android object giving access to the app's environment: resources, assets, files, preferences, system services and the ability to start components. Activity and Application are both Contexts; holding an Activity context too long causes memory leaks.
+**Usage:** "Pass the application context to the singleton, not the Activity, or you'll leak the whole screen."
+**Related:** Activity, Application Class, Resources (res/), memory leak
+**Plain:** An Android object that lets code reach the app's settings, files, images and phone features.
+**Simple:** A hotel key card that opens your room, the gym and the pool.
+
+### dp and sp (density-independent pixels, scale-independent pixels)
+**Meaning:** Android size units: dp scales with screen density so layouts look the same physical size on any screen (1 dp equals 1 px at 160 dpi), and sp also scales with the user's font-size setting, so it is used for text.
+**Usage:** "Use sp for that label so it grows when the user picks large text."
+**Related:** Density / Screen Density (dpi), Dynamic Type, Resources (res/), View
+**Plain:** Android measurement units that keep buttons and text the same real-world size on any screen; the text unit also follows the user's chosen text size.
+**Simple:** Measuring in centimetres instead of "number of tiles", so it fits any floor.
+
+### Kotlin Flow (Flow)
+**Meaning:** A cold asynchronous stream type in Kotlin coroutines that emits values over time and runs only when collected. Operators like map and filter transform it, and StateFlow and SharedFlow are hot variants for state and events.
+**Usage:** "Expose the search results as a Flow and collect it in the UI with lifecycle awareness."
+**Related:** Coroutine (Kotlin Coroutine), StateFlow, Suspend Function, LiveData
+**Plain:** A way in Kotlin code to deliver a series of values over time, such as updates, that only starts flowing when something listens.
+**Simple:** A tap that only runs when someone holds a glass under it.
+
+### Kotlin (Kotlin language)
+**Meaning:** A statically typed JVM language with null safety, concise syntax, coroutines and full Java interoperability. It is the preferred language for Android development and also targets the server, JavaScript and native platforms.
+**Usage:** "New Android code is Kotlin only; we just keep the old Java modules until they're rewritten."
+**Related:** Coroutine (Kotlin Coroutine), Android Studio, JNI (Java Native Interface), Jetpack Compose
+**Plain:** A modern programming language mainly used to build Android apps. It is designed to be shorter and safer to write than older Java code.
+**Simple:** A newer edition of a recipe book with the same dishes, clearer steps and fewer mistakes.
+
+### Material Design (Material 3, Material You)
+**Meaning:** Google's open design system of guidelines, components, colour, typography and motion for Android, web and Flutter apps. Material 3 adds dynamic colour derived from the user's wallpaper.
+**Usage:** "Use the Material 3 top app bar instead of building a custom one."
+**Related:** Jetpack Compose, Human Interface Guidelines (HIG), design system, Adaptive Icon
+**Plain:** A set of design rules and ready-made building blocks from Google so apps look and behave in a consistent, familiar way.
+**Simple:** A furniture catalogue where every piece matches in style, so any room looks coherent.
+
+### Android notification
+**Meaning:** A message an app posts through NotificationManager that appears in the status bar, notification shade and lock screen, optionally with actions, images or progress. It must belong to a notification channel, and posting needs a runtime permission on newer Android.
+**Usage:** "The notification doesn't show on Android 13 because we never asked for POST_NOTIFICATIONS."
+**Related:** Notification Channel, PendingIntent, Foreground Service, Firebase Cloud Messaging (FCM)
+**Plain:** A message from an app that pops up at the top of an Android phone's screen and stays in the pull-down list until dismissed.
+**Simple:** A doorbell chime with a note saying who is at the door.
+
+### RecyclerView
+**Meaning:** An Android view for efficiently displaying long or large scrolling lists and grids by reusing item views that scroll off-screen instead of creating new ones. A LayoutManager arranges items and an Adapter binds data.
+**Usage:** "The feed stutters because onBindViewHolder decodes images on the main thread inside the RecyclerView."
+**Related:** RecyclerView Adapter, View, Jank, Jetpack Compose
+**Plain:** An Android list component that stays fast even with thousands of items by reusing the rows that scroll out of sight.
+**Simple:** A ferris wheel: the same few cabins keep coming round with new riders.
+
+### Android View (View)
+**Meaning:** The base class for Android's classic UI toolkit: every widget, such as TextView or Button, and container, through ViewGroup, is a View that measures, lays out, draws itself and handles input events.
+**Usage:** "It's a custom View, so override onMeasure or it won't size correctly in the layout."
+**Related:** XML layout, Jetpack Compose, RecyclerView, Main Thread (UI Thread)
+**Plain:** The basic building block of an Android screen. Every button, text label or image you see is one.
+**Simple:** Each piece in a LEGO model: a window, a door or a wall.
+
+### XML layout (layout resource)
+**Meaning:** An XML file under res/layout that declares a screen's View hierarchy and attributes, inflated at runtime into objects. It is the classic Android UI approach, increasingly replaced by Jetpack Compose.
+**Usage:** "That screen still uses an XML layout, so use view binding instead of findViewById."
+**Related:** Android View, Resources (res/), Jetpack Compose, dp and sp
+**Plain:** A text file describing what an Android screen looks like, which buttons and labels go where, that the app turns into the real screen.
+**Simple:** A seating plan that the event staff use to set out the tables.

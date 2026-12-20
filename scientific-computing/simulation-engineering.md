@@ -1077,3 +1077,10 @@
 **Related:** HIL, fixed-step integration, deterministic scheduling, SIL
 **Plain:** A simulator fast and steady enough to keep exact pace with real equipment connected to it, finishing every calculation step on time, every time.
 **Simple:** A rhythm game must show each note exactly on the beat. Lagging even once ruins the song, so every step lands on time.
+
+### Navier-Stokes equations
+**Meaning:** The partial differential equations describing the motion of viscous fluids by expressing conservation of momentum together with mass conservation. They are the core model of computational fluid dynamics (CFD) and are solved numerically for almost all practical flows.
+**Usage:** "At this Reynolds number you can't solve the full Navier-Stokes equations directly; you'll need a turbulence model."
+**Related:** computational fluid dynamics (CFD), partial differential equation (PDE), turbulence model, Reynolds number
+**Plain:** The basic equations that describe how liquids and gases flow, used by computers to predict things like airflow over a car or water in a pipe.
+**Simple:** They are the rulebook that tells you how smoke will curl from a candle or how a river swirls around a rock.

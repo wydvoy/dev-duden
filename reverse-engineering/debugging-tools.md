@@ -351,3 +351,24 @@ Interactive debuggers, disassemblers and instrumentation frameworks used to reas
 **Related:** triage, bookmark, comment
 **Plain:** An analyst's running list of open questions, functions to study and unexplored paths through the code.
 **Simple:** A to-do list of unexplored rooms in a game map, crossed off as you check each one.
+
+### dnSpy / ILSpy (.NET decompilers)
+**Meaning:** Tools for inspecting .NET assemblies: ILSpy is an open-source decompiler that turns IL back into C#, and dnSpy (now community forks) adds a debugger and in-place editing of compiled assemblies.
+**Usage:** "Open the DLL in dnSpy, set a breakpoint in the license method and watch the return value."
+**Related:** .NET decompilation, decompiler, debugger, obfuscation
+**Plain:** Free programs that turn finished .NET apps back into readable source code and let you step through them while they run.
+**Simple:** Like a tool that turns a baked cake back into a readable recipe card.
+
+### readelf
+**Meaning:** A command-line tool from GNU binutils that prints the structure of ELF files, including headers, sections, program segments, symbols, relocations and dynamic tags, without disassembling code.
+**Usage:** "Run readelf -d to see which shared libraries it actually needs."
+**Related:** ELF format (Executable and Linkable Format), objdump, section header (ELF), symtab (ELF symbol table section)
+**Plain:** A command that lists what's inside a Linux program file: its parts, labels and the libraries it depends on.
+**Simple:** Like reading the table of contents and index of a book without reading the chapters.
+
+### xxd / hexdump (hex dump)
+**Meaning:** Command-line tools that print a file's bytes as hexadecimal alongside an ASCII view; xxd can also turn a hex dump back into binary. They are a quick way to inspect headers, magic numbers and raw data.
+**Usage:** "Pipe the first 64 bytes through xxd and check the magic number."
+**Related:** hex editor (hex editing), hex view, file type detection (magic / file command), endianness
+**Plain:** Commands that show the raw contents of a file as numbers, so you can see exactly what bytes are stored inside.
+**Simple:** Like looking at a photo's individual pixel values instead of the picture itself.

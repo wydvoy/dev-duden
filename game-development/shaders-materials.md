@@ -454,3 +454,297 @@
 **Related:** screen-space subsurface scattering, eye shading, wrap lighting
 **Plain:** The recipe for making skin look real: light that spreads softly under the surface with a reddish glow, two layers of shine for oily skin, and tiny pore detail.
 **Simple:** A game face looked like a plastic doll. Adding a soft red glow, a faint oily sheen and tiny pores made it look alive.
+
+### ray marching (sphere tracing)
+**Meaning:** Rendering by stepping along a ray in increments and sampling a field at each step. Sphere tracing uses a signed distance field to take the largest safe step, enabling fractals, clouds, fog volumes and soft shapes without triangles.
+**Usage:** "The clouds are ray marched through a 3D noise texture with 64 steps, then upscaled."
+**Related:** Signed Distance Field (SDF), signed distance fields in shaders (SDF shading), volumetric fog
+**Plain:** A drawing method that walks along each line of sight in small steps, checking at each step whether it has hit something or passed through fog.
+**Simple:** Walking through a dark room with your arm out, taking steps as big as the distance to the nearest wall allows.
+
+### texture filtering (point, bilinear, trilinear)
+**Meaning:** How the GPU computes a color when a texture is sampled between texels or at a different scale. Point (nearest) filtering keeps hard pixel edges, bilinear blends four texels, and trilinear also blends between mip levels; anisotropic improves oblique angles.
+**Usage:** "Set the sprite atlas to point filtering or the pixel art will look blurry."
+**Related:** mip maps, sampler state (texture sampler settings), anisotropic filtering (AF) as texture anti-aliasing
+**Plain:** The rule that decides how a picture on a 3D surface looks when stretched or shrunk: blocky and crisp, or smooth and blended.
+**Simple:** Enlarging a small photo: either you see chunky squares, or the squares are softened into a smooth blur.
+
+### material blend mode (opaque, masked, translucent)
+**Meaning:** A material setting that defines how its pixels combine with what is behind: opaque writes fully, masked discards pixels below an alpha threshold, and translucent blends. It controls sorting, depth writes, lighting support and cost.
+**Usage:** "Switch the leaves from translucent to masked so they sort correctly and write depth."
+**Related:** alpha testing (cutout), blending / alpha blending, order-independent transparency (OIT), premultiplied alpha and additive blending
+**Plain:** A setting that says whether a surface is solid, has see-through cut-out holes, or is partly see-through like glass.
+**Simple:** A wall, a lace curtain and a tinted window: three ways to block what is behind.
+
+### premultiplied alpha and additive blending
+**Meaning:** Additive blending adds a surface's colour to what is behind, making it brighter, which suits glows and fire. Premultiplied alpha stores colour already multiplied by opacity, giving correct filtering and compositing and letting one blend state do both.
+**Usage:** "Use premultiplied alpha for the sparks so they can be both additive and occluding without fringes."
+**Related:** blending / alpha blending, material blend mode (opaque, masked, translucent), particle system (emitter), bloom
+**Plain:** Two ways of mixing see-through effects with the picture behind: adding light to make things glow, or storing colours so soft edges mix cleanly.
+**Simple:** A torch beam only adds light to a wall; a frosted window both hides part of the view and adds its own colour.
+
+### dissolve shader (noise-threshold dissolve)
+**Meaning:** An effect that makes an object disappear or appear by comparing a noise texture against an animated threshold and discarding pixels below it, often adding a glowing edge band near the threshold.
+**Usage:** "Enemies dissolve on death: noise threshold from 0 to 1 over a second with an orange edge."
+**Related:** alpha testing (cutout), value noise / Perlin / simplex / Worley noise, step and smoothstep, emissive
+**Plain:** A visual effect where an object breaks up into patchy holes and vanishes, often with glowing edges, like burning paper.
+**Simple:** A sheet of paper held over a flame, holes spreading with glowing edges until it's gone.
+
+### unlit shader
+**Meaning:** A shader that outputs colour without computing scene lighting, shadows or reflections. It is cheap and used for UI, skies, emissive effects, particles and stylized looks where lighting is painted in.
+**Usage:** "The hologram uses an unlit shader so the shadows don't darken it."
+**Related:** shading model (lit, unlit, subsurface, cloth), emissive, toon / cel shader ramp bands, non-photorealistic rendering (NPR, stylized rendering)
+**Plain:** A surface look that ignores lights and shadows in the scene, always showing its colours exactly as given.
+**Simple:** A glow-in-the-dark sticker that looks the same in a bright room or a dark one.
+
+### vertex animation texture (VAT)
+**Meaning:** A technique that bakes per-frame vertex positions and normals of an animation or simulation into textures, which the vertex shader reads to play it back cheaply on the GPU, ideal for crowds, destruction and fluids.
+**Usage:** "The building collapse is a VAT, so it costs one draw call and no physics at runtime."
+**Related:** vertex shader, GPU instancing, skeletal animation, texture baking
+**Plain:** Recording how every point of a 3D model moves into an image, so the graphics card can replay the animation very cheaply.
+**Simple:** A flipbook where each page records where every dot of a drawing sits, replayed by flipping.
+
+### vertex colors (vertex color painting)
+**Meaning:** Colour or data values stored per mesh vertex and interpolated across triangles. Shaders often use the channels as masks, such as blending moss onto rocks, wind strength on foliage or ambient occlusion.
+**Usage:** "Paint red vertex colour where the moss goes and the material blends it in."
+**Related:** vertex buffer, terrain blending, world position offset (WPO, vertex offset), texture masking
+**Plain:** Colours or values stored at each corner point of a 3D model, which the look of the surface can use, for example to know where to add moss.
+**Simple:** Dabbing paint on the corners of a tile and letting the colour fade smoothly between them.
+
+### texture arrays (2D array textures)
+**Meaning:** A single GPU texture resource holding a stack of same-sized, same-format 2D slices, sampled with a slice index. It avoids atlas bleeding and lets many materials or terrain layers share one binding.
+**Usage:** "Terrain layers live in a texture array, so one shader can index all sixteen."
+**Related:** texture atlas (packing), terrain splatmap (texture splatting), volume textures (3D textures), bindless resources
+**Plain:** One texture that holds a stack of same-sized images, so the game can pick any of them by number.
+**Simple:** A ring binder of identical-sized photos where you just say 'page 7'.
+
+### volume textures (3D textures)
+**Meaning:** Textures with width, height and depth, sampled with three coordinates and filtered in all three. They store volumetric fog, 3D noise, colour-grading LUTs, vector fields and baked volumetric simulations.
+**Usage:** "The colour grade is a 32-cubed volume texture LUT sampled at the end of post."
+**Related:** volumetric fog, color grading (LUT), texture arrays (2D array textures), value noise / Perlin / simplex / Worley noise
+**Plain:** Textures that fill a block of space instead of a flat sheet, used for things like fog, smoke or colour adjustments.
+**Simple:** A stack of see-through slides that together describe a whole cloud, not just one flat picture.
+
+### step and smoothstep (shader thresholds)
+**Meaning:** Shader functions for thresholding: step(edge, x) returns 0 or 1 depending on whether x is below the edge, and smoothstep(a, b, x) returns a smooth S-curve from 0 to 1 between two edges.
+**Usage:** "Use smoothstep instead of step on the dissolve edge to get rid of the aliasing."
+**Related:** linear interpolation (lerp, inverse lerp, remap), saturate (clamp to 0-1), dissolve shader (noise-threshold dissolve), easing curves (bezier tangents)
+**Plain:** Two basic math tools in graphics code: one flips sharply from off to on at a point, the other fades smoothly from off to on.
+**Simple:** A light switch versus a dimmer you turn slowly between two marks.
+
+### swizzling (vector component swizzling)
+**Meaning:** Shader syntax that selects, reorders or repeats vector components by name, such as v.xyz, c.bgr or v.xxxx, which compiles to near-free register operations.
+**Usage:** "Just swizzle it to .zyx instead of building a new float3."
+**Related:** HLSL (High-Level Shader Language), GLSL (OpenGL Shading Language), vector, texture swizzle (texture tiling swizzle)
+**Plain:** A shortcut in graphics code for picking and rearranging the parts of a group of numbers, like taking colour channels in a different order.
+**Simple:** Rearranging a phone number's digits by naming their positions: give me the third, then the first.
+
+### UV panning (scrolling UVs, panner)
+**Meaning:** Animating texture coordinates by adding time multiplied by a speed, so a texture scrolls across a surface. It is a cheap staple for water, lava, conveyor belts, energy beams and VFX.
+**Usage:** "The waterfall is just two panning normal maps at different speeds."
+**Related:** UV mapping (UV unwrapping, UV coordinates), flow map, UV distortion (noise-offset UVs), tiling and offset (UV scale and translation)
+**Plain:** Sliding an image across a surface over time so it looks like it is moving, such as water flowing or lava creeping.
+**Simple:** A treadmill belt with a painted pattern that seems to stream past while the machine stays put.
+
+### UV distortion (noise-offset UVs)
+**Meaning:** Offsetting texture coordinates by values from a noise, normal or flow texture before sampling, so the sampled image wobbles or warps. It is used for heat haze, water, magic and stylized fire.
+**Usage:** "Distort the fire UVs with a scrolling noise so the flames don't look like a sticker."
+**Related:** UV panning (scrolling UVs, panner), flow map, heat shimmer (heat haze), distortion pass (screen-space distortion)
+**Plain:** Wobbling where a surface reads its image from, so the picture looks wavy, like looking through water or hot air.
+**Simple:** Looking at a poster through a rippled glass shower door.
+
+### world position offset (WPO, vertex offset)
+**Meaning:** A material output that moves vertices in world space inside the vertex shader, for effects such as wind sway, waves and wobble without changing the mesh. The name comes from Unreal; other engines call it vertex offset or displacement.
+**Usage:** "The foliage sways with world position offset driven by a global wind texture."
+**Related:** vertex shader, vertex colors (vertex color painting), vertex animation texture (VAT), tessellation shader stages (hull / domain shader)
+**Plain:** A way for the surface look of an object to also move its shape slightly, so trees sway or water waves without extra animation.
+**Simple:** Blowing on a field of paper grass cut-outs so each blade bends, without making new grass.
+
+### world-aligned texturing (world-space UVs)
+**Meaning:** Sampling textures using world position instead of the mesh's UVs, so patterns tile continuously across separate objects and stay consistent when they are scaled. Triplanar mapping is the common three-axis form.
+**Usage:** "Use world-aligned texturing on the modular walls so the brick lines up across pieces."
+**Related:** triplanar mapping, UV mapping (UV unwrapping, UV coordinates), texture bombing (anti-tiling, stochastic texturing), tiling and offset (UV scale and translation)
+**Plain:** Placing a texture based on where something is in the world, not on the object itself, so the pattern lines up across neighbouring pieces.
+**Simple:** Wallpaper hung across a whole room, so the pattern flows from one wall panel to the next.
+
+### depth intersection highlight (intersection glow)
+**Meaning:** An effect that compares a surface's depth with the scene depth behind it and brightens or adds foam where the gap is small, highlighting where it meets other geometry, as on force fields, shields and shorelines.
+**Usage:** "The shield glows where it cuts the floor using a depth intersection highlight."
+**Related:** soft particles (depth fade), hologram and force field shaders, scene depth, Fresnel rim effect
+**Plain:** A glow or foam line drawn where a surface touches other objects, like the bright edge where a force field meets the ground.
+**Simple:** Foam forming exactly where waves meet the rocks.
+
+### scene color sampling (grab pass, opaque texture)
+**Meaning:** Reading a copy of the already-rendered opaque scene from inside a transparent material, so it can offset or tint what is behind it for refraction, distortion and frosted glass. Engines expose it as a grab pass, opaque texture or scene color node.
+**Usage:** "The water refracts by sampling scene color with a normal-map offset."
+**Related:** refraction, glass and refraction shaders, distortion pass (screen-space distortion), render texture (render to texture, RTT)
+**Plain:** Letting a see-through surface look at the picture already drawn behind it, so it can bend or blur it like real glass or water.
+**Simple:** Holding a magnifying glass over a page: what you see is the page, bent.
+
+### gradient mapping (color ramp)
+**Meaning:** Remapping a grayscale value through a colour gradient texture or curve, so one grayscale mask can produce rich colouring. It is cheap and common in VFX, stylized art and recolouring variants.
+**Usage:** "The fire is one grayscale flipbook with a gradient map from white through orange to smoke."
+**Related:** toon / cel shader ramp bands, palette swap (color swap shader), color grading (LUT), flipbook texture (sprite sheet animation)
+**Plain:** Turning shades of grey into colours by looking each shade up on a colour strip, like dark grey to red and light grey to yellow.
+**Simple:** A paint-by-numbers where 1 means dark red, 2 means orange and 3 means yellow.
+
+### palette swap (color swap shader)
+**Meaning:** Recolouring sprites or materials by replacing their colours through an index or lookup table, producing variants such as enemy tiers or team colours without new textures. It originated with indexed-colour hardware.
+**Usage:** "The elite goblins are just a palette swap of the regular ones."
+**Related:** gradient mapping (color ramp), palette mode, sprite, color grading (LUT)
+**Plain:** Changing a character's colours by swapping its colour list, so the same drawing can appear as, say, a red or a blue version.
+**Simple:** The same T-shirt design printed in red for one team and blue for another.
+
+### shading model (lit, unlit, subsurface, cloth)
+**Meaning:** A per-material choice of which lighting equation the renderer uses, such as default lit, unlit, subsurface, clear coat, hair or cloth, each tuned to how a class of surfaces interacts with light.
+**Usage:** "Set the skin to the subsurface shading model; default lit makes it look like plastic."
+**Related:** physically based rendering (PBR), cloth shading model, subsurface scattering (SSS), unlit shader
+**Plain:** The kind of light behaviour a surface uses in a game engine, for example ordinary, skin-like, fabric-like or ignoring light.
+**Simple:** Choosing whether a model is made of plastic, skin or velvet before shining a lamp on it.
+
+### non-photorealistic rendering (NPR, stylized rendering)
+**Meaning:** Rendering aimed at artistic styles rather than physical realism, such as toon shading, outlines, painterly, watercolour or sketch looks, often built on custom lighting ramps and post-processing.
+**Usage:** "The art direction is NPR, so we tune lighting ramps by eye, not by physics."
+**Related:** toon / cel shader ramp bands, inverted-hull outline shader, hatching and painterly shaders, physically based rendering (PBR)
+**Plain:** Drawing a game to look like a cartoon, painting or sketch instead of like a photograph.
+**Simple:** A comic book version of a city instead of a photo of it.
+
+### PS1-style rendering (vertex snapping, affine textures)
+**Meaning:** A retro look imitating mid-1990s console 3D: vertices snapped to a coarse pixel grid so models jitter, affine texture mapping that warps textures, low resolution, dithering and no texture filtering.
+**Usage:** "For the PS1-style look we snap vertices to a 320x240 grid and turn off perspective correction."
+**Related:** affine transformation, ordered dithering (Bayer matrix), pixel art, texture filtering
+**Plain:** A deliberate old-fashioned look that copies early 3D games, with wobbly shapes, stretchy textures and chunky pixels.
+**Simple:** A new film shot to look like a grainy 1990s home video on purpose.
+
+### ordered dithering (Bayer matrix)
+**Meaning:** Dithering that compares each pixel against a repeating threshold matrix, typically a Bayer matrix, to turn smooth gradients into fixed patterns of on/off pixels. It is used for retro looks, low-colour output and dithered transparency.
+**Usage:** "Dither the shading with a 4x4 Bayer matrix to get that limited-palette look."
+**Related:** dithering, blue-noise sampling pattern (spatial dithering pattern), dithered transparency (screen-door transparency), PS1-style rendering (vertex snapping, affine textures)
+**Plain:** A way of faking in-between shades with only a few colours by arranging dots in a regular pattern.
+**Simple:** Newspaper photos made of tiny dots that look grey from a distance.
+
+### dithered transparency (screen-door transparency)
+**Meaning:** Faking transparency by discarding a pattern of pixels so more of the background shows through, instead of blending. It avoids sorting and keeps depth writes; temporal anti-aliasing often smooths the pattern into a soft fade.
+**Usage:** "Fade the LOD with dithered transparency so we don't need a sorted translucent pass."
+**Related:** dithered LOD transition (LOD crossfade), alpha testing (cutout), ordered dithering (Bayer matrix), TAA (temporal anti-aliasing)
+**Plain:** Making something look see-through by leaving out some of its dots in a pattern, so what is behind peeks through the gaps.
+**Simple:** A mesh screen door: solid wires, yet from a step back you see the garden through it.
+
+### camera occlusion fade (see-through walls)
+**Meaning:** Detecting geometry between the camera and the player character, usually with raycasts or a screen-space mask, and fading or dithering it out so the character stays visible.
+**Usage:** "Use camera occlusion fade on the roofs so the player is visible inside buildings."
+**Related:** dithered transparency (screen-door transparency), raycasting (raycast, line trace), camera collision, x-ray silhouette (occluded outline)
+**Plain:** When a wall gets between the game camera and your character, the wall turns see-through so you can still see yourself.
+**Simple:** Trees in a model town that you lift away whenever they block your view of the toy car.
+
+### x-ray silhouette (occluded outline)
+**Meaning:** Drawing a character's colored outline or silhouette when it is hidden behind other geometry, using a depth test set to pass only when occluded or a stencil mask, so players can track allies, enemies or themselves.
+**Usage:** "Teammates get an x-ray silhouette when they're behind walls."
+**Related:** stencil test / stencil buffer, depth buffer (depth-stencil buffer), camera occlusion fade (see-through walls), outline shader
+**Plain:** Showing a coloured shape of a character through walls, so you know where they are even when something blocks the view.
+**Simple:** Seeing someone's shadow on a curtain and knowing exactly where they're standing.
+
+### shell texturing (fur shells)
+**Meaning:** Rendering fur, grass or moss by drawing a mesh many times as slightly inflated layers, each masked by noise with increasing cutoff, so the stacked layers read as strands.
+**Usage:** "The fur is 24 shells; past that the fill-rate cost on the GPU explodes."
+**Related:** fur and hair rendering, alpha testing (cutout), grass blades, fill rate (pixel fill rate)
+**Plain:** Making fur or grass by stacking many thin see-through copies of a surface, each with a few more holes, so together they look like strands.
+**Simple:** A stack of see-through sheets each dotted in the same places, which together look like a carpet of tiny pillars.
+
+### interior mapping (fake interiors)
+**Meaning:** A shader technique that simulates rooms behind building windows by raytracing a virtual box inside each window cell and sampling wall, floor and ceiling textures or a cubemap, without any interior geometry.
+**Usage:** "Every skyscraper window uses interior mapping, so the city has rooms with zero extra meshes."
+**Related:** parallax mapping, cubemap, box projection (parallax-corrected cubemap), parallax occlusion mapping (POM)
+**Plain:** A trick that paints a believable room behind each window of a building, with depth that changes as you move, though the room doesn't exist.
+**Simple:** A shoebox diorama glued behind a window, except it's painted on the glass and still looks deep.
+
+### glass and refraction shaders
+**Meaning:** Materials for windows, bottles and liquids that combine Fresnel reflection, screen-space or cubemap refraction, absorption tint and roughness blur to imitate glass and water.
+**Usage:** "The bottle shader mixes a Fresnel reflection with scene-color refraction and a green tint."
+**Related:** refraction, scene color sampling (grab pass, opaque texture), Fresnel rim effect, material blend mode (opaque, masked, translucent)
+**Plain:** Surface looks that make objects behave like glass or water: shiny at angles, slightly tinted, and bending what is behind them.
+**Simple:** Looking through a glass of water: the straw behind seems bent and your reflection shows at the edges.
+
+### texture sampling wrap modes (repeat, clamp, mirror)
+**Meaning:** Sampler address modes that decide what a texture returns for coordinates outside the 0 to 1 range: repeat tiles it, clamp extends the edge pixels, mirror flips each tile, and border returns a fixed color.
+**Usage:** "The decal streaks because the sampler is set to repeat; use clamp."
+**Related:** sampler state (texture sampler settings), UV mapping (UV unwrapping, UV coordinates), tiling and offset (UV scale and translation), texture filtering
+**Plain:** Settings that decide what a picture does when a surface asks for a spot past its edge: repeat itself, stretch its border, or flip.
+**Simple:** Wallpaper that either repeats, stretches its last strip, or alternates mirrored panels.
+
+### tiling and offset (UV scale and translation)
+**Meaning:** Basic material parameters that multiply texture coordinates to repeat a texture more or fewer times (tiling) and add to them to shift it (offset). Animating the offset gives UV panning.
+**Usage:** "Set tiling to 4 so the floor tiles aren't the size of a door."
+**Related:** UV mapping (UV unwrapping, UV coordinates), texture sampling wrap modes (repeat, clamp, mirror), UV panning (scrolling UVs, panner), texture bombing (anti-tiling, stochastic texturing)
+**Plain:** Two simple settings: how many times a picture repeats across a surface, and how far it is slid over.
+**Simple:** Choosing how many floor tiles fit across a kitchen and where the first one starts.
+
+### matcap (material capture)
+**Meaning:** A shading technique that colours a surface by looking up a pre-rendered or painted sphere image using the view-space normal. It captures lighting and material in one texture, so it is very cheap, but the lighting moves with the camera.
+**Usage:** "The sculpt preview uses a clay matcap; it's cheap and reads shape well."
+**Related:** unlit shader, non-photorealistic rendering (NPR, stylized rendering), normal mapping, environment map
+**Plain:** Shading an object by copying colours from a single picture of a lit ball, so any shape looks like it's made of that material.
+**Simple:** Painting a statue by checking each spot against a photo of a shiny ball and copying the matching colour.
+
+### saturate (clamp to 0-1)
+**Meaning:** An HLSL intrinsic that clamps a value to the 0 to 1 range, often free on GPUs as an instruction modifier. It is used everywhere in shaders to keep lighting terms, masks and blend weights valid.
+**Usage:** "Saturate the dot product so back faces don't get negative light."
+**Related:** step and smoothstep (shader thresholds), linear interpolation (lerp, inverse lerp, remap), HLSL (High-Level Shader Language), clamp
+**Plain:** A tiny function in graphics code that keeps a number between 0 and 1, cutting off anything below or above.
+**Simple:** A glass that can't be less than empty or more than full; extra just spills off.
+
+### pixel depth offset (PDO)
+**Meaning:** Writing a modified depth value per pixel from a material, pushing pixels slightly deeper so that intersections with terrain or other meshes become soft, jittered blends instead of hard seams.
+**Usage:** "Add pixel depth offset to the rocks so they blend into the landscape."
+**Related:** terrain blending, depth buffer (depth-stencil buffer), dithered transparency (screen-door transparency), parallax occlusion mapping (POM)
+**Plain:** A trick that nudges how far away each dot of a surface seems, so where a rock meets the ground looks blended instead of sharply cut.
+**Simple:** Smudging the seam where two clay pieces meet so you can't tell where one ends.
+
+### half-Lambert (Half Lambert lighting)
+**Meaning:** A diffuse lighting term that remaps N·L from the range -1 to 1 into 0 to 1 and usually squares it, so light wraps around the dark side of objects. It softens shading and is a staple of stylized characters.
+**Usage:** "Half-Lambert keeps the characters' shadow sides from going pitch black."
+**Related:** Lambert diffuse and Burley diffuse, wrap lighting (subsurface approximation), toon / cel shader ramp bands, non-photorealistic rendering (NPR, stylized rendering)
+**Plain:** A softer way to light objects in a game, where the shadowed side gets a bit of light too, so characters never look too harsh.
+**Simple:** Lighting a face with a lamp plus a white card on the other side to soften shadows.
+
+### anime-style face shading (SDF face shadow)
+**Meaning:** Stylized face lighting that uses a hand-authored threshold map, often a signed distance field, to decide where the shadow edge falls for each light direction, instead of using geometric normals that create messy shadows on faces.
+**Usage:** "The face uses an SDF shadow map so the nose shadow sweeps cleanly as the light turns."
+**Related:** toon / cel shader ramp bands, signed distance fields in shaders (SDF shading), non-photorealistic rendering (NPR, stylized rendering), half-Lambert (Half Lambert lighting)
+**Plain:** A way to light cartoon-style faces with clean, deliberate shadow shapes drawn by artists, instead of the messy shadows real lighting would create.
+**Simple:** An illustrator choosing exactly where a face's shadow falls, rather than tracing a real photo.
+
+### hatching and painterly shaders
+**Meaning:** Non-photorealistic shaders that imitate pen hatching, using tonal art maps of stroke textures chosen by brightness, or brush painting, using filters such as Kuwahara to flatten detail into paint-like strokes.
+**Usage:** "Darker areas switch to denser hatching textures from the tonal art map."
+**Related:** non-photorealistic rendering (NPR, stylized rendering), post-process cel-shading / toon pipeline, gradient mapping (color ramp), post-processing
+**Plain:** Graphics effects that make a game look like a pen drawing with crossed lines, or like a painting with brush strokes.
+**Simple:** A sketch artist shading darker spots with more crossed lines.
+
+### hologram and force field shaders
+**Meaning:** Common effect shaders that combine a Fresnel rim glow, scrolling scanlines or noise, transparency or additive blending, flicker and a depth intersection highlight to sell holograms, shields and energy barriers.
+**Usage:** "The force field is Fresnel rim plus scrolling hex pattern plus intersection glow."
+**Related:** Fresnel rim effect, depth intersection highlight (intersection glow), UV panning (scrolling UVs, panner), premultiplied alpha and additive blending
+**Plain:** Effects that make objects look like glowing sci-fi projections or energy shields, with bright edges, moving lines and flicker.
+**Simple:** A ghostly blue projection like in sci-fi films, with lines rolling across it.
+
+### reoriented normal mapping (normal map blending)
+**Meaning:** A method for combining a detail normal map with a base normal map that rotates the detail normal into the frame of the base normal, preserving both. Simpler approaches such as UDN and whiteout blending are cheaper but flatten detail.
+**Usage:** "Blend the detail normal with RNM; linear blending was flattening the bumps."
+**Related:** normal mapping, tangent-space normal mapping, detail texture, height-to-normal conversion (derived normal maps)
+**Plain:** A correct way to combine two bumpy-surface images, like large dents and fine scratches, so both remain visible.
+**Simple:** Laying fine fabric over a lumpy cushion so you still feel both the lumps and the weave.
+
+### MaterialX
+**Meaning:** An open standard and library for describing materials and look-development node graphs so they can move between authoring tools, renderers and engines while keeping their appearance.
+**Usage:** "We export the shader networks as MaterialX so lookdev and the engine stay in sync."
+**Related:** OpenPBR, material graph, physically based rendering (PBR), USD (Universal Scene Description)
+**Plain:** A shared file format for describing what surfaces look like, so they look the same across different 3D programs.
+**Simple:** A recipe card format that any kitchen can read, so the dish tastes the same everywhere.
+
+### OpenPBR
+**Meaning:** An open physically based surface shading model specification, developed under the Academy Software Foundation, that unifies Autodesk Standard Surface and Adobe Standard Material into one standard for portable materials.
+**Usage:** "We map our master material to OpenPBR parameters so assets render consistently in DCC tools."
+**Related:** MaterialX, physically based rendering (PBR), BRDF / BSDF (BRDF/BSDF), shading model (lit, unlit, subsurface, cloth)
+**Plain:** A shared, public definition of how realistic surfaces should react to light, so different programs show the same material alike.
+**Simple:** A common rulebook so paint looks the same whichever brand of lamp you shine on it.

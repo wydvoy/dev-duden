@@ -267,3 +267,171 @@
 
 ---
 (continues on next page)
+
+### ARP (Address Resolution Protocol)
+**Meaning:** The protocol a host uses on a local IPv4 network to find the MAC address for a given IP address by broadcasting a request. Answers are cached in the ARP table; IPv6 uses Neighbor Discovery instead.
+**Usage:** "The gateway's MAC changed but hosts still had the old entry in their ARP cache."
+**Related:** MAC address, IPv4, broadcast, Neighbor Discovery
+**Plain:** A way for devices on the same local network to find each other's hardware address when they only know the internet (IP) address.
+**Simple:** Shouting "Who here is Sam?" in a room, and Sam waving back so you know where to walk.
+
+### default gateway
+**Meaning:** The router a host sends packets to when the destination is not on its own local subnet. It is configured manually or by DHCP and usually corresponds to the host's default route.
+**Usage:** "The container can reach its neighbors but nothing outside because its default gateway is wrong."
+**Related:** default route, router, subnet mask, DHCP
+**Plain:** The device your computer sends traffic to when the destination is outside your home or office network, usually the router.
+**Simple:** For any letter not addressed to your own street, you drop it at the post office and let them handle it.
+
+### default route (0.0.0.0/0, ::/0)
+**Meaning:** The routing table entry matching every destination, written 0.0.0.0/0 for IPv4 or ::/0 for IPv6. Because it is the least specific prefix, it is used only when no other route matches.
+**Usage:** "The private subnet's default route points at the NAT gateway."
+**Related:** default gateway, longest prefix match, routing table, static route
+**Plain:** The catch-all rule in a routing list: "if nothing else matches, send it this way".
+**Simple:** A sorting office has bins for known towns, plus one bin labelled "everything else".
+
+### DHCP (Dynamic Host Configuration Protocol)
+**Meaning:** A protocol that automatically gives devices an IP address, subnet mask, default gateway and DNS servers when they join a network. Addresses are leased for a limited time through a discover, offer, request, acknowledge exchange.
+**Usage:** "The new nodes got no address because the DHCP pool for that VLAN is exhausted."
+**Related:** IP address, default gateway, lease, subnet mask
+**Plain:** A service that hands out network settings, like an internet address, to devices automatically when they connect, so nobody has to type them in.
+**Simple:** A hotel front desk handing each arriving guest a room key for the length of their stay.
+
+### Ethernet (IEEE 802.3)
+**Meaning:** The dominant family of wired local-network technologies, defined by IEEE 802.3, that sends data in frames addressed by MAC addresses over copper or fibre at speeds from 10 Mbit/s to hundreds of Gbit/s.
+**Usage:** "Plug the test rig into Ethernet; Wi-Fi jitter is skewing the latency numbers."
+**Related:** MAC address, switch, frame, LAN
+**Plain:** The standard way of connecting computers with network cables in homes, offices and data centres.
+**Simple:** The cable that plugs into the back of your router or laptop to give a steady connection.
+
+### frame vs packet vs segment (PDU)
+**Meaning:** Names for the protocol data unit at different layers: a frame at the link layer (Ethernet), a packet at the network layer (IP), and a segment at the transport layer (TCP; UDP's is usually called a datagram). Each wraps the one above.
+**Usage:** "The TCP segment fits, but with the tunnel headers the frame exceeds the MTU."
+**Related:** OSI model, encapsulation, MTU, TCP/IP model
+**Plain:** Different names for a chunk of data depending on which part of the networking system is handling it. Each layer wraps the previous one in its own envelope.
+**Simple:** A letter (segment) goes in an addressed envelope (packet), which goes in a delivery van's crate (frame).
+
+### IP address
+**Meaning:** A numeric address that identifies a network interface on an IP network, used to route packets to it. IPv4 addresses are 32 bits (192.0.2.10) and IPv6 addresses are 128 bits (2001:db8::1).
+**Usage:** "The service listens on the pod's IP address, not on localhost."
+**Related:** IPv4, IPv6, subnet mask, DNS
+**Plain:** The number that identifies a device on a network so data can find it, like a postal address for computers.
+**Simple:** A house number on a street, so the postman knows exactly which door gets the letter.
+
+### IPv4 (Internet Protocol version 4)
+**Meaning:** The fourth version of the Internet Protocol, using 32-bit addresses written as four decimal numbers (203.0.113.7). Its roughly 4.3 billion addresses ran out, which led to widespread NAT and to IPv6.
+**Usage:** "We're IPv4-only in that region, so clients there go through the NAT gateway."
+**Related:** IPv6, IP address, NAT, private IP address
+**Plain:** The original and still most common format for internet addresses, four numbers separated by dots. There aren't enough of them anymore, so they are often shared.
+**Simple:** Old phone numbers with too few digits: the region ran out, so offices share one number with extensions.
+
+### IPv6 (Internet Protocol version 6)
+**Meaning:** The successor to IPv4 with 128-bit addresses written in hexadecimal groups (2001:db8::1), giving enough addresses that NAT is not needed. It also uses Neighbor Discovery instead of ARP and supports address autoconfiguration.
+**Usage:** "The load balancer is dual-stack, so it needs both an A and an AAAA record."
+**Related:** IPv4, AAAA record, IP address, Neighbor Discovery
+**Plain:** The newer format for internet addresses. They are much longer, so there are enough for every device to have its own.
+**Simple:** Switching from short phone numbers to very long ones so every person, gadget and lamp could have one.
+
+### LAN / WAN (local area network, wide area network)
+**Meaning:** A LAN connects devices within a limited area such as a home, office or data centre hall, usually via Ethernet and Wi-Fi. A WAN connects networks across cities or countries, typically over leased lines, MPLS or the internet.
+**Usage:** "The office LAN is fine; the slowness is on the WAN link to headquarters."
+**Related:** Ethernet, router, VPN, MPLS
+**Plain:** A LAN is a network in one building, like your home Wi-Fi. A WAN links networks far apart, like offices in different cities.
+**Simple:** LAN: the intercom in your house. WAN: the phone line connecting your house to your cousin's in another country.
+
+### longest prefix match
+**Meaning:** The rule routers use to pick a route: among all routing table entries that match a destination address, the one with the longest (most specific) prefix wins. A /24 route beats a /16, which beats the default route.
+**Usage:** "Traffic went over the VPN because the /24 we pushed wins on longest prefix match."
+**Related:** routing table, default route, CIDR, next hop
+**Plain:** When several routing rules fit an address, the router uses the most specific one.
+**Simple:** Mail for "12 Oak Street, Springfield" goes to the Oak Street carrier, not just to the Springfield bin.
+
+### loopback (localhost, 127.0.0.1, ::1)
+**Meaning:** A virtual network interface that sends traffic back to the same machine, addressed as 127.0.0.1 (all of 127.0.0.0/8) or ::1 and usually named localhost. Services bound only to loopback are unreachable from other hosts.
+**Usage:** "It works locally because the API binds to 127.0.0.1; bind to 0.0.0.0 so the container port is reachable."
+**Related:** IP address, hosts file, network interface, port
+**Plain:** A special address that always means "this same computer". Programs use it to talk to each other on one machine.
+**Simple:** Writing a note to yourself and dropping it in your own letterbox.
+
+### MAC address (hardware address)
+**Meaning:** A 48-bit identifier assigned to a network interface, written as six hex pairs (00:1a:2b:3c:4d:5e), used to deliver frames on the local link. It is not routed beyond the local network and can be randomised for privacy.
+**Usage:** "Phones now randomise their MAC address per network, so don't use it as a device ID."
+**Related:** ARP, Ethernet, switch, IP address
+**Plain:** An ID number tied to a device's network hardware, used to deliver data between devices on the same local network.
+**Simple:** The serial number stamped on a laptop: useful inside the office to find it, meaningless as an address abroad.
+
+### next hop
+**Meaning:** The neighbouring router, or the directly attached interface, that a router forwards a packet to on the way to its destination. Routing tables pair each prefix with a next hop.
+**Usage:** "The route is there, but its next hop is an interface that's down."
+**Related:** routing table, router, default gateway, traceroute
+**Plain:** The next stop a piece of network traffic is sent to on its journey. Each router only decides the next step, not the whole path.
+**Simple:** Asking directions and only being told "go to the next village and ask there".
+
+### OSI model (Open Systems Interconnection, 7 layers)
+**Meaning:** A conceptual reference model dividing networking into seven layers: physical, data link, network, transport, session, presentation and application. Real protocols follow TCP/IP more closely, but the layer numbers (L2, L4, L7) are common shorthand.
+**Usage:** "That's an L7 load balancer, so it can route on the URL path, not just the port."
+**Related:** TCP/IP model, frame vs packet vs segment, load balancer, encapsulation
+**Plain:** A teaching diagram that splits networking into seven stacked layers, from cables at the bottom to apps at the top. People use the layer numbers as shorthand.
+**Simple:** Like a parcel service split into jobs: packer, labeller, sorter, driver, each needing only to understand its own step.
+
+### private IP address (RFC 1918)
+**Meaning:** IPv4 ranges reserved for internal networks and not routed on the public internet: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. Hosts using them reach the internet through NAT.
+**Usage:** "Pick a VPC range that doesn't overlap the office's private IP ranges or the VPN routes will clash."
+**Related:** public IP address, NAT, subnet, IPv4
+**Plain:** Addresses meant only for use inside a home or company network. They can be reused by everyone because they never appear on the public internet.
+**Simple:** Room numbers in a hotel: every hotel has a room 101, which only means something inside that building.
+
+### public IP address
+**Meaning:** An IP address that is globally unique and routable on the internet, assigned by a provider or cloud platform. Hosts behind NAT share one or a few public addresses.
+**Usage:** "Allowlist the NAT gateway's public IP address on the partner's firewall."
+**Related:** private IP address, NAT, IPv4, elastic IP
+**Plain:** An internet address that is unique worldwide and reachable from anywhere on the internet.
+**Simple:** A building's street address that any courier can find, unlike the room numbers inside.
+
+### router
+**Meaning:** A layer-3 device that forwards packets between different networks by looking up each destination address in its routing table. Home routers usually also do NAT, DHCP and Wi-Fi.
+**Usage:** "Packets reach the router but it has no route back to the VPN subnet."
+**Related:** switch, routing table, default gateway, next hop
+**Plain:** A device that connects different networks and decides which way to send each piece of data so it reaches the right place.
+**Simple:** A road junction signpost operator, sending each car down the correct road for its destination.
+
+### static route
+**Meaning:** A routing table entry configured by hand instead of learned through a dynamic routing protocol such as BGP or OSPF. It is simple and predictable but does not adapt when links fail.
+**Usage:** "Add a static route for 10.20.0.0/16 via the VPN gateway."
+**Related:** routing table, default route, BGP, next hop
+**Plain:** A traffic direction rule typed in by a person, which stays fixed instead of updating automatically.
+**Simple:** A permanent road sign versus a satnav that reroutes around traffic jams.
+
+### subnet mask (netmask, prefix length)
+**Meaning:** A bitmask, or its CIDR prefix length, that splits an IP address into the network part and the host part. 255.255.255.0, written /24, means the first 24 bits identify the network.
+**Usage:** "With a /26 subnet mask you only get 62 usable hosts."
+**Related:** subnet, CIDR, IP address, default gateway
+**Plain:** A setting that tells a device which part of an address is the network and which part is the individual device.
+**Simple:** In a phone number, the area code tells you the region; the rest picks the house.
+
+### switch (network switch)
+**Meaning:** A layer-2 device that connects devices on a LAN and forwards each Ethernet frame only to the port where the destination MAC address was learned. Managed switches add VLANs, link aggregation and monitoring.
+**Usage:** "All the racks hang off one top-of-rack switch, so that's our single point of failure."
+**Related:** router, MAC address, VLAN, Ethernet
+**Plain:** A box with many network sockets that links the computers in one place and passes each message only to the device it is meant for.
+**Simple:** An office mailroom that puts each envelope directly in the right person's pigeonhole.
+
+### TCP/IP model (Internet protocol suite)
+**Meaning:** The layered model the internet actually uses: link, internet (IP), transport (TCP, UDP) and application layers. It is simpler than the OSI model and is named after its two core protocols.
+**Usage:** "In TCP/IP model terms, TLS sits between transport and application."
+**Related:** OSI model, TCP, IP address, UDP
+**Plain:** The set of rules the internet runs on, organised in four layers from the physical connection up to apps like the web.
+**Simple:** Postal service layers: roads, sorting by address, guaranteed delivery, and finally the letter you actually read.
+
+### trunk port vs access port
+**Meaning:** An access port carries traffic for one VLAN without tags, for end devices. A trunk port carries many VLANs over one link, marking each frame with an 802.1Q tag, typically between switches, routers or hypervisors.
+**Usage:** "The hypervisor uplink must be a trunk port, or only the native VLAN gets through."
+**Related:** VLAN, switch, 802.1Q, Ethernet
+**Plain:** An access port connects one device to one network section. A trunk port carries several separate network sections over one cable, with labels.
+**Simple:** One door to a single room, versus a shared corridor where visitors wear coloured badges for different departments.
+
+### unicast / broadcast / multicast
+**Meaning:** Delivery modes: unicast sends to one receiver, broadcast to every host on the local segment, and multicast to the group of hosts that subscribed to a group address. IPv6 drops broadcast in favour of multicast.
+**Usage:** "Service discovery uses multicast, which the cloud network won't forward."
+**Related:** ARP, IP address, anycast, multicast streaming
+**Plain:** Three ways of sending: to one device, to every device nearby, or only to the devices that asked to receive it.
+**Simple:** A phone call, a loudspeaker announcement, and a group chat only members receive.

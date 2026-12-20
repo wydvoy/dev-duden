@@ -384,3 +384,31 @@
 **Related:** TLP, finished intelligence, ISAC
 **Plain:** Delivering intelligence to the right people, with the right sharing limits, in a usable form and in time to act on it.
 **Simple:** A storm warning reaches the harbor captain before boats leave, as one simple message, not a spreadsheet of readings.
+
+### domain and IP reputation (reputation score)
+**Meaning:** A score or verdict on how trustworthy a domain or IP address is, built from observed behaviour such as spam, malware hosting, age and blocklist appearances. Used to enrich alerts and to block or flag connections.
+**Usage:** "The domain is two days old with bad reputation on every feed, so block it at the proxy."
+**Related:** threat intelligence feed, IOC, blocklist, enrichment
+**Plain:** A rating of how safe or risky a website address or internet address seems, based on past bad behaviour linked to it.
+**Simple:** Like a restaurant's hygiene rating that warns you before you walk in.
+
+### nation-state actor (state-sponsored threat actor)
+**Meaning:** A threat actor that works for, or is backed by, a government, typically pursuing espionage, sabotage or strategic goals with significant resources, patience and custom tooling. Often tracked as APT groups.
+**Usage:** "The TTPs and the targeting of the energy sector point to a nation-state actor, not a ransomware crew."
+**Related:** APT, threat actor, attribution, TTPs
+**Plain:** Hackers who work for or are supported by a government, usually spying or causing disruption with lots of money and time behind them.
+**Simple:** Like professional spies sent by a country, rather than a lone burglar looking for quick cash.
+
+### Pyramid of Pain
+**Meaning:** A model ranking indicator types by how much it costs an attacker when defenders detect them: hash values at the easy base, then IPs, domains, network and host artifacts, tools, and TTPs at the painful top. Guides teams toward behaviour-based detection.
+**Usage:** "Blocking hashes is the bottom of the Pyramid of Pain; detect the credential dumping technique instead."
+**Related:** IOC, TTPs, detection engineering, MITRE ATT&CK
+**Plain:** A model showing that blocking an attacker's easily changed clues barely bothers them, while detecting their habits and methods forces them to change a lot.
+**Simple:** Changing a burglar's mask is easy; changing how they always pick locks is hard, so watching for their lock-picking hurts them most.
+
+### VirusTotal
+**Meaning:** A public online service that scans files, URLs, domains and IP addresses with dozens of antivirus engines and reputation sources, and links related samples and infrastructure. Analysts use it to check and pivot on indicators; uploads are visible to other users.
+**Usage:** "Don't upload the customer's document to VirusTotal; just look up the hash."
+**Related:** IOC, malware analysis, domain and IP reputation, file hash
+**Plain:** A public website that checks a file or web address against many antivirus programs at once and shows what each one thinks.
+**Simple:** Like getting a second, third and fiftieth opinion from different doctors on the same X-ray in one go.

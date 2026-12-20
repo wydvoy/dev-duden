@@ -204,3 +204,87 @@ Terms for fundamental system design patterns, constraints and trade-offs.
 **Related:** availability zone, latency, disaster recovery
 **Plain:** A geographic area where a cloud provider runs several separate data center sections. Regions are kept apart from each other, and distance changes how quickly data travels between them.
 **Simple:** A game lets you pick Europe or Asia servers. Picking the far one makes your moves arrive a little later.
+
+### anti-pattern (antipattern)
+**Meaning:** A common response to a recurring problem that seems reasonable but tends to cause more harm than good, with a known better alternative. Examples include god objects, copy-paste code and premature optimisation.
+**Usage:** "Catching every exception and ignoring it is an anti-pattern; the bug just hides somewhere else."
+**Related:** design pattern, code smell, technical debt
+**Plain:** A popular way of solving a problem that looks sensible but usually makes things worse over time.
+**Simple:** Fixing a leaking roof by putting more buckets under it every week instead of repairing the roof.
+
+### API (application programming interface)
+**Meaning:** A defined set of operations, data formats and rules through which one piece of software uses another, such as a library's functions, an operating system's calls or a web service's endpoints. It hides implementation behind a stable contract.
+**Usage:** "Don't reach into the module's internals; use the public API so we can change the internals later."
+**Related:** API surface, API Versioning, REST, interface
+**Plain:** API stands for application programming interface: an agreed way for one program to ask another for information or actions, without knowing how it works inside.
+**Simple:** A restaurant menu: you order from it without needing to know how the kitchen cooks.
+
+### client-server model (client-server architecture)
+**Meaning:** An architecture where clients send requests to a server that provides a shared service or data and returns responses. Centralising state on the server simplifies consistency and security; web apps and most online games use it.
+**Usage:** "It's plain client-server: the app calls the API and the server owns all the data."
+**Related:** client-server authority, API (application programming interface), peer-to-peer (P2P)
+**Plain:** A setup where many devices, the clients, ask a central computer, the server, for information or services.
+**Simple:** Customers at tables order from one kitchen that cooks and sends back every dish.
+
+### CRUD (create, read, update, delete)
+**Meaning:** The four basic operations on persistent data: create, read, update and delete. Many applications and REST APIs are organised around them, often mapping to SQL INSERT, SELECT, UPDATE and DELETE or HTTP POST, GET, PUT/PATCH and DELETE.
+**Usage:** "The admin tool is just CRUD over the item table; scaffold it and move on."
+**Related:** REST, database, API (application programming interface)
+**Plain:** The four basic things you can do with stored information: add it, look at it, change it, and remove it. CRUD stands for create, read, update, delete.
+**Simple:** An address book: add a contact, look one up, change a number, delete an old one.
+
+### design pattern
+**Meaning:** A named, reusable solution to a recurring software design problem, describing the structure and trade-offs rather than finished code. Classic examples include observer, factory, singleton, strategy and command.
+**Usage:** "Use the command design pattern for edits and you get undo almost for free."
+**Related:** anti-pattern (antipattern), MVC (model-view-controller), observer pattern
+**Plain:** A tried-and-tested way of organizing code to solve a common problem, with a name so developers can talk about it quickly.
+**Simple:** Standard building plans like 'open-plan kitchen': builders know the idea instantly and adapt it to each house.
+
+### message broker
+**Meaning:** Middleware that receives messages from producers, stores and routes them, and delivers them to consumers through queues or topics. It decouples services in time and load, adding buffering, retries and fan-out; RabbitMQ and Kafka are common examples.
+**Usage:** "Put a message broker between checkout and email so a slow mail server doesn't block orders."
+**Related:** message queue, publish-subscribe (pub/sub), microservices, Dead letter queue (DLQ)
+**Plain:** A go-between program that collects messages from some systems and hands them to others, so senders don't have to wait for receivers.
+**Simple:** A post office: you drop off a letter and leave; it's sorted and delivered when the recipient is ready.
+
+### microservices (microservice architecture)
+**Meaning:** An architecture that splits an application into small services, each owning one capability and its data, deployed independently and communicating over the network. It enables independent scaling and releases but adds distributed-system complexity.
+**Usage:** "Splitting into microservices helped the teams ship independently, but debugging now means tracing across six services."
+**Related:** monolith (monolithic architecture), API gateway, service mesh, message broker
+**Plain:** Building an application as many small, separate programs, each doing one job and talking to the others over a network.
+**Simple:** A food court with separate stalls for pizza, sushi and drinks, instead of one restaurant doing everything.
+
+### monolith (monolithic architecture)
+**Meaning:** An application built, deployed and scaled as a single unit, with all modules in one codebase and process. It is simple to develop and debug early on, but large monoliths can slow builds, releases and independent team work.
+**Usage:** "Start with a well-structured monolith; we can extract services once we know where the boundaries are."
+**Related:** microservices (microservice architecture), modular monolith, coupling (tight coupling, loose coupling)
+**Plain:** An application built as one big program where all the parts are released together.
+**Simple:** A department store under one roof: one building, one opening time, every section shares the same doors.
+
+### MVC (model-view-controller)
+**Meaning:** A design pattern that separates an application into the model (data and rules), the view (presentation) and the controller (handling input and updating the model). It keeps UI code independent of business logic.
+**Usage:** "Keep the validation in the model; in MVC the controller shouldn't know the pricing rules."
+**Related:** MVVM (Model-View-ViewModel), design pattern, separation of concerns
+**Plain:** A way of organizing an app into three parts: the data, what you see on screen, and the part that reacts to your clicks. MVC stands for model-view-controller.
+**Simple:** A restaurant: the kitchen is the model, the plated dish is the view, the waiter taking orders is the controller.
+
+### separation of concerns (SoC)
+**Meaning:** A design principle that splits a program into distinct parts, each handling one concern such as data access, business rules or presentation. Each part can then change, be tested and be understood without touching the others.
+**Usage:** "Keep the SQL out of the controller; separation of concerns says the handler shouldn't know how orders are stored."
+**Related:** cohesion, coupling, layered architecture, abstraction
+**Plain:** Splitting a program into parts where each part looks after one job. That way you can change one part without breaking the others.
+**Simple:** In a restaurant the chef cooks, the waiter serves and the cashier takes payment; nobody does all three.
+
+### SOLID principles (SRP, OCP, LSP, ISP, DIP)
+**Meaning:** Five object-oriented design guidelines: single responsibility, open/closed, Liskov substitution, interface segregation and dependency inversion. Together they aim for classes that are small, extensible without modification and loosely coupled through abstractions.
+**Usage:** "This class sends email, formats invoices and writes to the database; it breaks every SOLID principle at once."
+**Related:** separation of concerns, coupling, cohesion, dependency injection
+**Plain:** Five rules of thumb for organising code into building blocks that each do one thing, can be extended safely, and depend on agreed connections rather than each other's insides.
+**Simple:** Good kitchen tools: a peeler only peels, a mixer takes new attachments, and any standard plug fits the socket.
+
+### stateless vs stateful service
+**Meaning:** A stateless service keeps no client data between requests, so any instance can handle any request and scaling out is simple. A stateful service keeps session or data state locally, which needs sticky routing, replication or careful failover.
+**Usage:** "Move the session into Redis so the API is stateless and we can autoscale it freely."
+**Related:** horizontal scaling, load balancer, session, CAP theorem
+**Plain:** A stateless service forgets you after each request, so any copy of it can answer you. A stateful one remembers you, so you must reach the right copy.
+**Simple:** A vending machine serves anyone the same way; your regular barber remembers how you like your hair.

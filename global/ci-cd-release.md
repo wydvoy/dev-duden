@@ -246,3 +246,31 @@ Terms for build pipelines, delivery patterns and release management.
 **Related:** pipeline, retry, transient, permanent
 **Plain:** A failed step in an automatic build is run again on its own, sometimes waiting longer each time and stopping after a set number of tries. This handles brief glitches differently from real failures.
 **Simple:** A video won't load, so the app tries again a moment later, then later still, before showing an error.
+
+### software build (build, compile and package)
+**Meaning:** The process, usually automated, that turns source code and assets into runnable artifacts by compiling, linking, bundling and packaging them. A reproducible build gives the same output from the same inputs.
+**Usage:** "The build is red because the generated protobuf files are missing; regenerate them and rebuild."
+**Related:** build pipeline, artifact, compiler, CI
+**Plain:** Turning the human-written instructions of a program into a finished package a computer can actually run.
+**Simple:** Like turning a recipe and raw ingredients into a boxed cake ready for the shop shelf.
+
+### deployment (deploy, software deployment)
+**Meaning:** Installing and activating a specific build of software in a target environment such as staging or production, including config, migrations and traffic switching. Deployment can be separated from release when feature flags hide new code.
+**Usage:** "The deployment went out at ten but the feature stays dark until we flip the flag."
+**Related:** deployment pipeline, release, rollback, feature flag
+**Plain:** Putting a new version of a program onto the computers where it runs, so it is ready for people to use.
+**Simple:** Like a shop installing new shelves and stock overnight so customers find them in the morning.
+
+### production environment (prod, live)
+**Meaning:** The environment that serves real users and real data. Changes to production carry the highest risk, so they normally go through review, testing, staged rollout and monitoring.
+**Usage:** "It works on staging, but prod has ten times the data, so the query plan is different."
+**Related:** staging environment, deployment, rollback, observability
+**Plain:** The real, live version of a system that customers actually use, as opposed to copies kept for testing.
+**Simple:** The restaurant's real dining room on a busy night, not the practice kitchen.
+
+### staging environment (staging, pre-production, preprod)
+**Meaning:** A pre-production environment configured as close to production as possible, used for final testing of a release before it goes live. It usually sits after development and test environments in the promotion path.
+**Usage:** "Deploy the release candidate to staging and run the smoke tests before we promote it."
+**Related:** production environment, smoke test, deployment pipeline, release
+**Plain:** A full practice copy of the live system where a new version is tried out before real customers see it.
+**Simple:** A dress rehearsal on the real stage before opening night.

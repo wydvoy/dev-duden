@@ -410,3 +410,171 @@
 **Related:** main thread, render thread, worker thread, thread safety contract
 **Plain:** This is the documented list of threads the engine runs, such as main, drawing, sound and worker threads, and what each one is responsible for. Threads are lines of work running side by side.
 **Simple:** In a restaurant, one person greets guests, one cooks, one washes dishes, and helpers jump in wherever work piles up.
+
+### engine object model (base object class)
+**Meaning:** The engine's root object type and conventions that give objects identity, lifetime management, reflection, serialization and editor integration. Gameplay classes usually derive from it to get these features automatically.
+**Usage:** "Derive the pickup from the engine base object so it shows up in the editor and saves with the level."
+**Related:** engine reflection system (property metadata), asset serialization format, garbage collection
+**Plain:** The basic building block that all things in a game engine are made from, giving each one a name, a way to be saved, and a place in the editor.
+**Simple:** Like every card in a library catalog having the same fields, so any book can be filed, found and lent the same way.
+
+### engine reflection system (property metadata)
+**Meaning:** Engine-level runtime type information describing classes, properties and functions, usually generated from annotations in code. It drives serialization, editor property panels, scripting bindings, networking and undo without hand-written code per type.
+**Usage:** "Mark the field in the reflection system and it'll appear in the editor and replicate automatically."
+**Related:** reflection (reflection), RTTI (run-time type information), reflection-based serialization
+**Plain:** A way for the game engine to know, while running, what fields each kind of object has, so it can save them and show them in tools automatically.
+**Simple:** Like a product label listing every ingredient, so any shop scanner knows what is inside without opening it.
+
+### animation graph (anim graph evaluation)
+**Meaning:** A node graph, evaluated by the engine every frame, that runs animation state machines, blend nodes and IK, samples the clips and combines their poses into the final skeleton pose applied to the mesh.
+**Usage:** "Profile the anim graph; the IK nodes are evaluating even when the character is off screen."
+**Related:** blend tree, pose blending (animation blending, crossfade), animation LOD and pose culling
+**Plain:** The part of the engine that works out, every frame, which animations to mix together and how a character's body should be posed.
+**Simple:** A DJ blending two songs live, sliding from one into the other as the mood changes.
+
+### audio engine (audio subsystem)
+**Meaning:** The engine subsystem that loads, streams and decodes sounds, mixes many voices through buses, applies effects and 3D spatialization, and sends the final mix to the output device, either natively or through audio middleware.
+**Usage:** "The audio engine runs out of voices in big fights, so footsteps start dropping."
+**Related:** audio middleware (Wwise / FMOD-style systems), voice budget (voice channels), spatial audio
+**Plain:** The part of a game that plays all its sounds, mixes them together and makes them seem to come from the right direction.
+**Simple:** A sound engineer at a concert mixing every microphone into what the audience hears.
+
+### camera system (camera manager)
+**Meaning:** The engine system that decides which camera is active each frame, blends between cameras, and applies modifiers such as shake, field-of-view changes and collision avoidance before producing the final view.
+**Usage:** "Let the camera manager blend into the cutscene camera over half a second instead of cutting."
+**Related:** camera damping (camera smoothing), camera shake, first-person camera (viewmodel, weapon FOV)
+**Plain:** The part of a game that controls which viewpoint you see through, and smoothly switches or shakes it.
+**Simple:** A TV director choosing which camera goes live and fading smoothly between them.
+
+### console commands (exec commands, cheat console)
+**Meaning:** Named commands typed into an in-game developer console at runtime to run functions, toggle debug views, load maps or apply cheats, usually stripped or locked down in shipping builds.
+**Usage:** "Use the console command to teleport to the boss instead of replaying the level."
+**Related:** console variable (cvar), cheat code policy (retail cheat restrictions), debug draw
+**Plain:** Text commands that developers type into a hidden box in the game to make things happen instantly, like skipping a level.
+**Simple:** Like a secret keypad in a building that lets staff unlock any door instantly.
+
+### delegates (multicast delegates, event delegates)
+**Meaning:** Type-safe callable references to functions or methods that code can bind and later invoke without knowing the target; a multicast delegate holds several bindings and calls them all, commonly used for gameplay events.
+**Usage:** "Broadcast the OnDeath delegate and let the UI and quest system bind to it."
+**Related:** callback (callback), observer pattern (observer pattern), event bus (message bus)
+**Plain:** A stored link to one or more functions that will be run later when something happens, without the sender knowing who is listening.
+**Simple:** A doorbell wired to several rooms: press it once and every connected chime rings.
+
+### engine and game code separation (game module)
+**Meaning:** Keeping reusable engine systems in separate modules from title-specific gameplay code, with dependencies pointing only from game to engine, so the engine can be upgraded or shared across projects.
+**Usage:** "That weapon logic belongs in the game module; the engine shouldn't know what a shotgun is."
+**Related:** module (mod), core (eng core), plugin architecture
+**Plain:** Keeping the general-purpose engine code separate from the code for one specific game, so the engine can be reused.
+**Simple:** A car factory's assembly line stays the same while each model gets its own body design.
+
+### gameplay framework (game mode, game state, player controller)
+**Meaning:** Engine-provided base classes that structure a match: a game mode holding the rules, a game state holding shared match data, player controllers handling input per player, and the characters they control.
+**Usage:** "Put the scoring rules in the game mode and replicate the score through the game state."
+**Related:** possession (controller and pawn), game state (game flow, game state machine), character controller
+**Plain:** Ready-made building blocks from a game engine that organise the rules, the current score or match status, and each player's controls.
+**Simple:** A board game box comes with a rulebook, a scoreboard and a token for each player.
+
+### engine math library (vectors, matrices, quaternions)
+**Meaning:** An engine's own set of math types and functions for vectors, matrices, quaternions, transforms and bounds, tuned for speed, memory layout and SIMD, and shared by rendering, physics and gameplay code.
+**Usage:** "Use the engine math library's quaternion slerp instead of rolling your own."
+**Related:** Quaternion, linear interpolation (lerp, inverse lerp, remap), SIMD math (vectorized operations)
+**Plain:** The engine's built-in toolkit for calculating positions, directions and rotations in 3D space.
+**Simple:** A carpenter's set of rulers, squares and protractors used for every job in the workshop.
+
+### physics world sync (physics scene synchronisation)
+**Meaning:** Keeping engine object transforms and the physics engine's internal world consistent each step: pushing moved kinematic objects into the simulation before it runs, then pulling simulated body positions back into the game objects afterwards.
+**Usage:** "The door teleports because we set its transform after the physics sync; move it before the step."
+**Related:** physics engine (simulation engine), fixed timestep, tick groups
+**Plain:** Making sure the game's idea of where objects are and the physics simulation's idea always match after each update.
+**Simple:** Two people keeping the same diary: they compare notes every evening so the entries agree.
+
+### replay system (demo recording)
+**Meaning:** An engine feature that records a play session, either as inputs for deterministic re-simulation or as periodic state snapshots and network traffic, so it can be played back later for killcams, spectating, highlights or debugging.
+**Usage:** "The replay system records network traffic, so we can scrub the match without a deterministic sim."
+**Related:** killcam (death replay reconstruction), deterministic replay (replay-based testing), snapshot
+**Plain:** A feature that records a game session so it can be watched again later, like a sports replay.
+**Simple:** Like a football broadcast's replay button, letting you rewatch the goal from any angle.
+
+### string interning (name table, hashed string IDs)
+**Meaning:** Storing each distinct string once in a global table and referring to it by a small index or hash, so comparing names, such as bone, asset or tag names, becomes a cheap integer comparison instead of a character-by-character check.
+**Usage:** "Bone lookups compare interned names, so it's an int compare, not strcmp."
+**Related:** hash table, string comparison, component type registry (type id)
+**Plain:** Saving each name only once and giving it a number, so the program can compare names by checking numbers instead of letters.
+**Simple:** A cloakroom gives you ticket 42 for your coat; checking tickets is faster than describing coats.
+
+### tick groups (tick phases, pre-physics and post-physics tick)
+**Meaning:** Ordered buckets that decide when an object's per-frame update runs relative to engine stages, such as before physics, during physics or after physics, so dependent logic like cameras or attachments reads up-to-date data.
+**Usage:** "Move the camera to the post-physics tick group so it follows the ragdoll without lag."
+**Related:** engine tick, physics world sync, frame loop (main loop)
+**Plain:** Groups that decide at which point in each frame a game object gets its update, such as before or after the physics step.
+**Simple:** School bells: maths always happens before lunch, and PE after, every day.
+
+### timer manager (timers and delayed calls)
+**Meaning:** A central engine system that schedules callbacks to run after a delay or repeatedly at an interval, tracked by handles that can pause or cancel them, avoiding hand-rolled countdowns in every object's update.
+**Usage:** "Use the timer manager for the respawn delay and clear the handle if the round ends."
+**Related:** delegates, engine tick, cooldown
+**Plain:** A shared alarm-clock service in the game that runs a task after a set time or repeats it regularly.
+**Simple:** Setting a kitchen timer so you don't have to keep checking the oven yourself.
+
+### update method pattern (per-object Update)
+**Meaning:** A game programming pattern where each object gets an update call every frame to advance its own behaviour by the elapsed time; simple and default in many engines, but costly at scale because of per-object calls and poor cache use.
+**Usage:** "Ten thousand objects each with their own Update is the problem; batch them in one system."
+**Related:** engine tick, ECS (entity-component-system), delta time
+**Plain:** Giving every object in a game a chance to do its own thing once per screen refresh.
+**Simple:** A teacher asking every student one by one, every minute, 'What are you doing now?'
+
+### manager class (GameManager, singleton manager)
+**Meaning:** A global object that owns and coordinates one game system, such as audio, saves or game state, often implemented as a singleton; convenient for small projects but prone to hidden dependencies and bloated responsibilities.
+**Usage:** "Every script reaches into GameManager.Instance; we can't test anything in isolation."
+**Related:** singleton pattern (singleton pattern), service locator (SL), god object
+**Plain:** A single central object in charge of one part of the game that everything else can reach directly.
+**Simple:** One office manager who handles every request: easy to find, but everything stalls when they're overloaded.
+
+### reflection code generation (header tool)
+**Meaning:** A build step that parses specially annotated C++ headers and generates code describing classes, properties and functions, giving a language without built-in reflection the type metadata needed for editors, serialisation and scripting.
+**Usage:** "The build failed in the header tool because the macro is missing on that property."
+**Related:** engine reflection system (property metadata), serialization, code generation
+**Plain:** A build step that reads tagged code and writes extra code describing it, so the engine can list and edit those properties automatically.
+**Simple:** Like a librarian reading every book's cover and writing a catalogue card for it.
+
+### flyweight pattern (shared instance data)
+**Meaning:** A design pattern that splits heavy, unchanging data shared by many objects, such as a tree's mesh and textures, from small per-instance data like position, so thousands of instances reference one shared copy.
+**Usage:** "Each tree stores only its transform; the mesh and material are flyweights shared by the forest."
+**Related:** GPU instancing, type object pattern, prototype pattern
+**Plain:** Letting many similar objects share one copy of their big common data, each keeping only its own small details.
+**Simple:** Everyone in class reads the same projected slide instead of printing their own copy.
+
+### possession (controller and pawn)
+**Meaning:** Separating the controlling entity, a player controller or AI controller, from the body or pawn it drives, so control can switch between bodies, such as entering a vehicle or spectating, without merging input and character logic.
+**Usage:** "When the player enters the tank, the controller possesses the tank pawn and the character goes idle."
+**Related:** gameplay framework, character controller, AI controller
+**Plain:** Keeping the player or computer brain separate from the character it moves, so it can jump between characters or vehicles.
+**Simple:** A driver can step out of one car and into another; the driver stays the same, only the car changes.
+
+### gameplay RNG streams (seeded per-system random)
+**Meaning:** Giving each game system, such as loot, AI or level generation, its own seeded pseudo-random generator, so results are reproducible and one system drawing extra numbers does not change outcomes in another.
+**Usage:** "Loot rolls use their own RNG stream, so the new particle code can't change drop results."
+**Related:** pseudo-random number generator (PRNG), world seed (seeded procedural generation), deterministic lockstep
+**Plain:** Giving each part of a game its own random-number source started from a known value, so results can be repeated exactly.
+**Simple:** Each card game at the table uses its own deck, so shuffling one never changes another.
+
+### type object pattern (data-defined types)
+**Meaning:** A design pattern where kinds of objects, such as monster species or item types, are represented as data instances that each object references, rather than as separate subclasses, so designers can add new types without code changes.
+**Usage:** "Goblin and orc shouldn't be subclasses; make them type objects loaded from the data table."
+**Related:** data-driven design (table / asset-driven tuning), flyweight pattern, component-based design (composition over inheritance)
+**Plain:** Describing different kinds of things, like monster species, as data in a list instead of writing new code for each.
+**Simple:** A recipe card box: a new dish is just a new card, not a new kitchen.
+
+### subclass sandbox pattern
+**Meaning:** A design pattern where a base class provides a set of protected helper operations and one abstract method, and subclasses such as individual abilities implement their behaviour only through those helpers, keeping them decoupled from engine systems.
+**Usage:** "New abilities only override Activate and call the base helpers like PlaySound and SpawnProjectile."
+**Related:** template method pattern, ability system, inheritance
+**Plain:** Giving each special behaviour a fixed toolbox from its parent and having it build only with those tools.
+**Simple:** Kids in a sandbox build any castle they like, but only with the provided buckets and spades.
+
+### prototype pattern (cloning spawner)
+**Meaning:** A creational design pattern that makes new objects by copying a configured existing instance rather than constructing from a class, the idea behind prefabs and spawners that clone a template.
+**Usage:** "The spawner clones the prototype enemy, so tuning the template changes every spawned copy."
+**Related:** prefab, flyweight pattern, entity spawning (spawn)
+**Plain:** Making new things by copying an existing example that is already set up, rather than building each from scratch.
+**Simple:** Photocopying a filled-in form instead of writing out each copy by hand.

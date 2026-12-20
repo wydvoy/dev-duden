@@ -417,3 +417,122 @@
 **Related:** read-write sets, system scheduler, thread safety contract, archetype
 **Plain:** Each kind of data has exactly one routine allowed to change it. Routines running at the same time then can't overwrite each other's work.
 **Simple:** Only the scorekeeper writes on the scoreboard. Players can look, but nobody else touches the chalk.
+
+### spatial partitioning (spatial index)
+**Meaning:** Organising objects by position in a structure such as a grid, quadtree, octree, BVH or BSP so queries like collision, visibility and nearest neighbour only examine nearby objects instead of all of them.
+**Usage:** "Raycasts got fast once we put static geometry in a BVH instead of testing every mesh."
+**Related:** quadtree, octree, spatial hashing, grid broadphase
+**Plain:** Sorting things in a game world by where they are, so the computer only checks things near a spot instead of everything everywhere.
+**Simple:** Finding a friend's house by first going to the right street, not knocking on every door in the city.
+
+### ECS baking (authoring to runtime conversion)
+**Meaning:** Converting editor-friendly authoring objects and components into optimised runtime entity-component data in a build or editor step, so the shipped game loads compact data without authoring-only logic.
+**Usage:** "The baker strips the editor gizmos and writes just the runtime components into the subscene."
+**Related:** ECS (entity-component-system), asset cooking, archetype (archetype, archt)
+**Plain:** Turning the easy-to-edit version of game objects into a compact form that runs fast, before the game ships.
+**Simple:** Writing a recipe with notes and sketches, then printing a short card to use in the kitchen.
+
+### change detection (ECS change filters)
+**Meaning:** An ECS feature that tracks when components were last written, using per-chunk version numbers or per-component change ticks, so systems can skip entities whose data has not changed since the system last ran.
+**Usage:** "Add a changed filter so the transform sync only touches entities that actually moved."
+**Related:** ECS (entity-component-system), dirty flag, component query (query)
+**Plain:** Keeping track of which data has changed so the game only redoes work for those things.
+**Simple:** A teacher marks only the homework pages with a new sticky note, not every page.
+
+### component mask (signature bitset)
+**Meaning:** A bitset in which each bit stands for one component type, describing which components an entity has or a query needs, so matching entities to systems becomes a fast bitwise AND.
+**Usage:** "The query just ANDs its component mask with each archetype's mask."
+**Related:** archetype (archetype, archt), component type registry (type id), bitmask
+**Plain:** A row of on-off switches, one per kind of data, showing at a glance which pieces an object has.
+**Simple:** A punch card with holes only where you qualify; hold it up to see if it matches.
+
+### entity command buffer (ECB, deferred structural changes)
+**Meaning:** A queue of entity creations, destructions and component additions or removals recorded during parallel jobs and played back later at a safe sync point, because structural changes cannot happen while entities are being iterated.
+**Usage:** "You can't destroy entities inside the job; record it into the command buffer and play it back after."
+**Related:** structural change (ECS), ECS (entity-component-system), deferred destruction (destroy queue)
+**Plain:** A list of changes to game objects that is written down during busy work and carried out later, at a safe moment.
+**Simple:** Writing changes on sticky notes during the meeting and updating the plan once everyone has left.
+
+### persistent level and sublevels (streaming levels)
+**Meaning:** An engine model in which the loaded world consists of one always-loaded persistent level holding core actors and rules, plus sublevels that are streamed in and out for regions, lighting or gameplay layers.
+**Usage:** "Keep the game rules in the persistent level and put the town interior in a streamed sublevel."
+**Related:** level streaming, scene (level, map), world partition (grid-based world streaming)
+**Plain:** A game world made of one base area that is always loaded plus extra pieces that are loaded and unloaded as needed.
+**Simple:** A stage that is always there, with scenery flats slid on and off for each scene.
+
+### structural change (ECS)
+**Meaning:** Adding or removing an entity or one of its components, which in an archetype-based ECS moves the entity's data to a different chunk; it is expensive and requires a sync point, so it is deferred and batched.
+**Usage:** "Toggling the Stunned tag every frame causes structural changes; use an enableable component instead."
+**Related:** archetype switching (migration), entity command buffer (ECB), enableable components
+**Plain:** Changing which kinds of data an object has, which forces the system to move it to a different storage spot.
+**Simple:** Changing a pupil's subject means moving them to another classroom, not just handing over a new book.
+
+### uniform grid (spatial grid)
+**Meaning:** A spatial structure dividing the world into fixed-size cells, each listing the objects inside it, so neighbour and range queries only check nearby cells; simple and fast for evenly distributed objects of similar size.
+**Usage:** "A uniform grid with 10-metre cells is plenty for the crowd; no need for a tree."
+**Related:** spatial hashing, octree, broad phase
+**Plain:** Splitting the map into equal squares so the game only checks things in nearby squares when looking for neighbours.
+**Simple:** Finding a seat neighbour by checking only your own and adjacent rows, not the whole stadium.
+
+### cleanup component (system state component)
+**Meaning:** An ECS component that stays on an entity after the entity is destroyed, keeping it alive in a stripped-down form until a system notices, releases related resources such as handles or native objects, and removes the component.
+**Usage:** "Add a cleanup component so the audio system can stop the looping sound when the entity dies."
+**Related:** ECS (entity-component-system), deferred destruction (destroy queue), component hooks and observers
+**Plain:** A tag that keeps a removed object around just long enough for the game to tidy up anything it was using.
+**Simple:** A hotel room stays booked after checkout until housekeeping has cleaned it.
+
+### component hooks and observers (on add, on remove)
+**Meaning:** Callbacks that an ECS runs when a component is added to, removed from or changed on an entity, letting code react to lifecycle events, such as registering a physics body, without polling every frame.
+**Usage:** "Register the collider with the physics world in an on-add hook instead of scanning every frame."
+**Related:** observer pattern (observer pattern), ECS (entity-component-system), callback registration
+**Plain:** Small pieces of code that run automatically when a piece of data is added to or removed from a game object.
+**Simple:** A shop door chime that rings whenever someone enters or leaves.
+
+### enableable components (component enable bits)
+**Meaning:** ECS components that can be switched on or off per entity with a flag, so queries skip disabled ones, giving a cheap toggle that avoids the cost of adding or removing the component as a structural change.
+**Usage:** "Make Stunned enableable; flipping the bit is far cheaper than adding and removing it."
+**Related:** structural change (ECS), component query (query), ECS (entity-component-system)
+**Plain:** Pieces of object data that can be switched off and on with a simple switch instead of being removed and re-added.
+**Simple:** Flipping a light switch instead of unscrewing and replacing the bulb.
+
+### entity relationships (ECS pairs, relations)
+**Meaning:** First-class links between entities in an ECS, such as child-of, targets or owned-by, stored as special components or pairs that can be queried, so hierarchies and graphs need no hand-maintained entity references.
+**Usage:** "Model the parent link as a ChildOf relationship so we can query all children of a ship."
+**Related:** ECS (entity-component-system), scene graph, entity handle (typed handle)
+**Plain:** Built-in links between game objects, like parent and child, that the system can search directly.
+**Simple:** A family tree where you can instantly ask, 'Who are this person's children?'
+
+### k-d tree (k-dimensional tree)
+**Meaning:** A binary space-partitioning tree that splits points along alternating axes at each level, enabling fast nearest-neighbour and range queries; best for mostly static point sets such as spawn points or photon maps.
+**Usage:** "Build a k-d tree over the cover points so the AI can find the nearest one quickly."
+**Related:** binary space partitioning (BSP), octree, Bounding Volume Hierarchy (BVH)
+**Plain:** A way to sort points in space by repeatedly cutting the area in half, so the closest point can be found quickly.
+**Simple:** Finding a word in a dictionary by opening halfway, then halfway again, each time narrowing down.
+
+### loose octree
+**Meaning:** An octree whose cells are enlarged, often to twice their size, so they overlap; each object goes into the deepest cell that contains it entirely, so moving objects rarely change nodes and never sit stuck at high levels.
+**Usage:** "Switch to a loose octree; small moving objects keep getting stuck in the root node."
+**Related:** octree, Bounding Volume Hierarchy (BVH), uniform grid
+**Plain:** A way of sorting objects in 3D space into nested boxes, where the boxes are made a bit bigger so moving things rarely need to be re-sorted.
+**Simple:** Using slightly oversized storage bins, so items that shift a little still fit in the same bin.
+
+### seamless travel (seamless level transition)
+**Meaning:** Switching between maps or levels without a hard disconnect or blank loading screen, by loading a small transition map while the next one streams in and carrying chosen objects, such as players and their state, across.
+**Usage:** "Use seamless travel between rounds so clients don't disconnect and reconnect."
+**Related:** level streaming, additive scene loading, loading screen
+**Plain:** Moving from one game map to the next without dropping players or showing a blank waiting screen.
+**Simple:** Changing trains at a station by walking across the platform instead of leaving and buying a new ticket.
+
+### shared component (ECS)
+**Meaning:** An ECS component whose single value is shared by many entities and used to group them into the same chunks, such as a render mesh or team, so systems can process each group together; changing it moves the entity.
+**Usage:** "Render mesh is a shared component, so all entities with the same mesh sit in the same chunks."
+**Related:** archetype (archetype, archt), chunk, flyweight pattern
+**Plain:** A piece of data that many game objects share, used to keep similar objects grouped together for faster processing.
+**Simple:** Sorting pupils by school uniform colour so each colour group can be counted at once.
+
+### potentially visible set (PVS)
+**Meaning:** Precomputed data that records, for each region or cell of a level, which other regions could possibly be seen from it, letting the renderer skip everything else cheaply at runtime; common in indoor and corridor levels.
+**Usage:** "Rebuild the PVS after moving that wall; the room behind it is getting culled."
+**Related:** occlusion culling, portal culling, binary space partitioning (BSP)
+**Plain:** A list made ahead of time of which areas can possibly be seen from each place, so the game skips drawing the rest.
+**Simple:** In a house, from the kitchen you can only see the hall and dining room, so ignore the bedrooms.

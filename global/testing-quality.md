@@ -351,3 +351,17 @@ Terms for test design, verification strategy and measuring how much a suite is w
 **Related:** flaky test, test quarantine, gate
 **Plain:** Failed tests are automatically run again so that randomly flaky failures don't block work. It's convenient but hides real bugs, so the failures that were retried should always be recorded.
 **Simple:** A game lets you retry a level after falling, but a note keeps count of every fall so you know which jump is broken.
+
+### QA (quality assurance)
+**Meaning:** The practices, processes and role that make sure software meets its quality bar, including test planning, manual and automated testing, release sign-off and process improvement. In many teams QA also names the people doing this work.
+**Usage:** "QA found a regression in checkout, so the release is blocked until it's fixed."
+**Related:** testing, regression test, test case design, release gate
+**Plain:** QA (quality assurance) is the work of checking that software works properly and meets agreed standards before people use it.
+**Simple:** Like a factory inspector checking every batch of toys before they leave for the shops.
+
+### setup and teardown (before/after hooks, beforeEach/afterEach)
+**Meaning:** Code a test framework runs before and after each test or suite to create the needed state, such as fixtures, temp files or database rows, and then clean it up. It keeps tests isolated and repeatable.
+**Usage:** "Truncate the tables in teardown, otherwise the next test sees leftover rows."
+**Related:** test fixture, test isolation, unit test, test runner
+**Plain:** Steps run automatically before each test to get things ready, and after each test to tidy up.
+**Simple:** Laying out a board game before each round and packing the pieces away afterward.

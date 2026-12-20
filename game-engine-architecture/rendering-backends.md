@@ -424,3 +424,87 @@
 **Related:** command queue submission, readback, swapchain management, occlusion query
 **Plain:** Signals that put graphics work in order with the main processor and the screen, marking when submitted work has finished so nothing reads results too early.
 **Simple:** A bakery's "ready" light: you wait for it to turn on before picking up the cake.
+
+### Direct3D 12 (D3D12, DirectX 12)
+**Meaning:** Microsoft's explicit, low-overhead graphics API for Windows and Xbox, part of DirectX. Applications manage command lists, descriptor heaps, resource barriers and synchronisation themselves in exchange for lower CPU cost and better multithreading.
+**Usage:** "The D3D12 backend records command lists on four threads; the D3D11 path was stuck on one."
+**Related:** Vulkan, descriptor heap / descriptor table, pipeline state object (PSO), graphics abstraction layer (GAL)
+**Plain:** A toolkit from Microsoft that Windows and Xbox games use to talk directly to the graphics card, giving more control and speed but more work.
+**Simple:** Driving a manual car instead of an automatic: more control and efficiency, but you must shift gears yourself.
+
+### Metal (Apple graphics API)
+**Meaning:** Apple's low-overhead graphics and compute API for macOS, iOS and other Apple platforms. It exposes command buffers, pipeline states and shared memory on Apple silicon, and replaced OpenGL there as the supported path.
+**Usage:** "Mac builds go through the Metal backend; OpenGL is deprecated on Apple platforms."
+**Related:** Vulkan, OpenGL (OpenGL ES), graphics abstraction layer (GAL)
+**Plain:** Apple's own toolkit that apps and games on iPhones, iPads and Macs use to draw graphics and run heavy math on the graphics chip.
+**Simple:** Like a power socket standard used only in one country: devices there all plug into it, but other countries use different ones.
+
+### OpenGL (OpenGL ES)
+**Meaning:** A long-standing cross-platform graphics API from Khronos built around an implicit global state machine, with OpenGL ES as its mobile and embedded subset and WebGL based on ES. It is simpler but less efficient than explicit APIs like Vulkan.
+**Usage:** "We keep the OpenGL ES path for old Android devices that don't support Vulkan."
+**Related:** Vulkan, GLSL (OpenGL Shading Language), Metal (Apple graphics API)
+**Plain:** An older, widely supported toolkit programs use to draw 2D and 3D graphics on many kinds of devices, including phones through its smaller ES version.
+**Simple:** Like a universal remote that works with most TVs; it's handy everywhere but not the fastest for any one TV.
+
+### Vulkan
+**Meaning:** Khronos's explicit, low-overhead cross-platform graphics and compute API, used on Windows, Linux, Android and other systems. The application handles memory, synchronisation and command buffers itself, trading complexity for predictable performance and multithreaded recording.
+**Usage:** "The Vulkan validation layers caught a missing barrier before the image was sampled."
+**Related:** Direct3D 12 (D3D12, DirectX 12), OpenGL (OpenGL ES), SPIR-V, pipeline state object (PSO)
+**Plain:** A modern, free-to-use toolkit for drawing graphics on many systems. It is fast because the program, not the driver, makes most of the decisions.
+**Simple:** Cooking from raw ingredients instead of a meal kit: more effort and planning, but you control every step.
+
+### Direct3D 11 (D3D11, DirectX 11)
+**Meaning:** Microsoft's Windows graphics API where the driver manages memory, synchronisation and resource state for the application; easier to use than explicit APIs like Direct3D 12 and still widely supported as a fallback.
+**Usage:** "Keep the D3D11 path as a fallback for older drivers that crash on DX12."
+**Related:** Direct3D 12 (D3D12, DirectX 12), immediate mode / immediate context (D3D11), Vulkan
+**Plain:** A Windows toolkit games use to draw graphics, where the graphics driver handles many low-level details automatically.
+**Simple:** An automatic car: easier to drive, but you get less control than with a manual gearbox.
+
+### material system (material instances, material parameters)
+**Meaning:** The engine layer that turns material assets into shaders and pipeline state, and lets material instances override parameters such as colours, textures and scalars without compiling new shaders.
+**Usage:** "Make a material instance for each crate colour instead of duplicating the master material."
+**Related:** material graph, shader permutation, material layering (layered materials)
+**Plain:** The part of the engine that decides how surfaces look, letting artists make many variations from one base look by changing settings.
+**Simple:** One cake recipe, with different icing colours and toppings for each batch.
+
+### render pipeline (scriptable render pipeline, render features)
+**Meaning:** The configurable sequence of rendering passes an engine runs to draw a frame, such as shadows, opaque, transparent and post-processing; scriptable variants let projects add, remove or reorder passes in code.
+**Usage:** "Add a custom render feature to the pipeline for the outline pass instead of hacking the shader."
+**Related:** render graph, deferred shading, post-processing
+**Plain:** The ordered list of drawing steps the engine follows to build each picture on screen, which some engines let teams customise.
+**Simple:** An assembly line: frame, then paint, then wheels, with stations you can add or swap.
+
+### render proxy (scene proxy)
+**Meaning:** A render-thread-side copy of an object's drawing data, created and updated from the game thread through commands, so the game and render threads never read and write the same object state at once.
+**Usage:** "Changing the mesh doesn't show because the render proxy isn't marked dirty."
+**Related:** render thread, main thread / game thread (simulation thread), double buffering (state double buffering)
+**Plain:** A separate copy of an object's drawing information kept for the drawing process, so game logic and drawing don't interfere.
+**Simple:** A stage actor and a stunt double: the double does the dangerous scene while the actor keeps rehearsing.
+
+### WebGL
+**Meaning:** A JavaScript browser graphics API based on OpenGL ES that renders hardware-accelerated 2D and 3D graphics into an HTML canvas; WebGL 2 corresponds to OpenGL ES 3.0 and is widely used for browser games.
+**Usage:** "The web build falls back to WebGL 2 on browsers without WebGPU."
+**Related:** OpenGL (OpenGL ES), WebGPU, GLSL (OpenGL Shading Language)
+**Plain:** A built-in web browser feature that lets websites draw fast 3D and 2D graphics using the computer's graphics chip.
+**Simple:** A browser game that shows spinning 3D cars without installing anything.
+
+### WebGPU
+**Meaning:** A modern browser API for GPU graphics and compute, modelled on Vulkan, Metal and Direct3D 12, with explicit pipelines, bind groups and command encoders and the WGSL shading language.
+**Usage:** "Port the particle sim to a WebGPU compute shader; WebGL can't do compute."
+**Related:** WebGL, Vulkan, compute shader / GPU compute
+**Plain:** A newer web browser feature that gives websites more direct and efficient use of the graphics chip, including general number crunching.
+**Simple:** A modern kitchen in the browser: more powerful tools, used with a bit more care.
+
+### render extraction (extract phase, render world)
+**Meaning:** A frame stage that copies the visible game data needed for drawing into a separate render world or snapshot, after which simulation of the next frame can run in parallel with rendering the current one.
+**Usage:** "Anything the shader needs has to be copied in the extract phase; the render world can't see the game world."
+**Related:** render proxy, render thread, pipelined rendering
+**Plain:** Copying just the information needed for drawing into a separate place, so the game can keep running while the picture is drawn.
+**Simple:** A photographer snaps the scene, then develops the photo while the people move on.
+
+### work graphs (GPU work graphs)
+**Meaning:** A Direct3D 12 feature where GPU shader nodes can produce records that launch further shader work on the GPU itself, letting dynamic, data-dependent pipelines run without round-trips to the CPU.
+**Usage:** "With work graphs, the culling node can launch the material shading nodes directly on the GPU."
+**Related:** Direct3D 12 (D3D12, DirectX 12), indirect draw (ExecuteIndirect), GPU-driven rendering
+**Plain:** A way for the graphics chip to decide on its own what extra work to do next, without asking the main processor.
+**Simple:** A kitchen where cooks hand dishes straight to the next station, without waiting for the head chef.

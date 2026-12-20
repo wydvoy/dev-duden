@@ -414,3 +414,59 @@ REST, GraphQL, RPC, webhooks, pagination, rate limiting, idempotency and version
 **Related:** OpenAPI, SDK, code generation
 **Plain:** Automatically building a code library from a service's written description. When that description is kept as the single source, the library stays up to date.
 **Simple:** A furniture shop prints the assembly booklet straight from the design file, so the booklet always matches the latest model.
+
+### path parameter (route parameter)
+**Meaning:** A variable segment of a URL path, declared in a route pattern like /users/:id or /users/{id}, whose value the router extracts and passes to the handler. It identifies a specific resource, unlike query parameters, which filter or modify.
+**Usage:** "Take the order ID as a path parameter and the page size as a query parameter."
+**Related:** URL routing (web routing), query string, route handler (controller action), URL (Uniform Resource Locator)
+**Plain:** A part of a web address that changes to point to a specific item, like the number in /users/42 that picks user 42.
+**Simple:** Like the room number on a hotel key: same hotel, but it picks your exact room.
+
+### percent-encoding (URL encoding)
+**Meaning:** Encoding characters that are reserved or unsafe in a URL as a percent sign followed by two hex digits of their UTF-8 bytes, for example a space as %20. Encoding each component correctly prevents broken links and injection bugs.
+**Usage:** "The search breaks on '&' because the query value isn't percent-encoded."
+**Related:** URL (Uniform Resource Locator), query string, path parameter (route parameter)
+**Plain:** A way to write special characters, like spaces or symbols, in a web address by replacing them with a percent sign and a code.
+**Simple:** Like spelling out 'and' instead of writing '&' on a form that doesn't accept symbols.
+
+### HTTP header (request header, response header)
+**Meaning:** A name/value line of metadata sent before the body of an HTTP request or response, such as Content-Type, Authorization, Cache-Control or Set-Cookie. Headers control content negotiation, caching, authentication and security policies.
+**Usage:** "Log the request headers, I think the proxy is stripping the auth header."
+**Related:** Header: Content-Type, Header: Authorization, Payload, CORS
+**Plain:** Extra information sent along with every web request and reply, describing things like what kind of data it is or who is asking.
+**Simple:** Like the details written on the outside of a parcel: sender, contents, fragile, handle with care.
+
+### route handler (controller action)
+**Meaning:** The function or class method that runs for a matched route, reads the request (parameters, body, headers) and returns a response. In MVC frameworks these are grouped into controllers.
+**Usage:** "Keep the route handler thin; move the pricing logic into a service."
+**Related:** URL routing (web routing), middleware, path parameter (route parameter), MVC
+**Plain:** The piece of code on a server that runs when someone visits a particular web address and decides what to send back.
+**Simple:** Like the clerk at a specific counter who handles only passport requests.
+
+### URL routing (web routing)
+**Meaning:** Mapping an incoming URL path and HTTP method to the code that should handle it, on the server or in the browser. A router matches patterns, extracts parameters and dispatches to handlers or views.
+**Usage:** "The router matches /users/new as an ID because that route is registered first."
+**Related:** route handler (controller action), path parameter (route parameter), Client-side routing
+**Plain:** The part of an app that looks at the web address someone asked for and decides which piece of code should answer.
+**Simple:** A receptionist reading the room number on a visitor's slip and sending them to the right office.
+
+### serverless function (FaaS function)
+**Meaning:** A function deployed to a platform that runs it on demand in response to HTTP requests or events, scales it automatically and bills per invocation, with no servers for the developer to manage. Cold starts and execution time limits are the main trade-offs.
+**Usage:** "Handle the webhook with a serverless function, it only fires a few times an hour."
+**Related:** cold start, edge function, event-driven architecture
+**Plain:** A small piece of code that a cloud provider runs only when needed, handling all the machines behind the scenes. You pay only when it runs.
+**Simple:** Like calling a taxi instead of owning a car: it appears when needed and you pay per ride.
+
+### template engine (server-side templating)
+**Meaning:** A library that renders text, usually HTML, by filling a template's placeholders, loops and conditionals with data, such as Jinja, EJS, Handlebars or Twig. Good engines auto-escape output to prevent XSS.
+**Usage:** "Render the email with the template engine, don't concatenate HTML strings."
+**Related:** server-side rendering (SSR), XSS (cross-site scripting), insecure template rendering
+**Plain:** A tool that builds web pages by filling blanks in a ready-made layout with real information, like names and prices.
+**Simple:** Like a form letter: 'Dear ___' gets filled in with each person's name.
+
+### web server
+**Meaning:** Software that accepts HTTP connections and responds by serving static files, proxying to application servers or running app code, such as Nginx, Apache httpd or Caddy. It typically also handles TLS, compression and logging.
+**Usage:** "Let the web server serve static assets and proxy only API calls to the app."
+**Related:** reverse proxy, HTTP header (request header, response header), TLS
+**Plain:** A program that waits for browsers to ask for web pages and sends back the right files or answers.
+**Simple:** Like a waiter taking orders and bringing dishes back from the kitchen.

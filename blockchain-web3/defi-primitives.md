@@ -270,3 +270,38 @@
 **Related:** DAO, voting, parameters, timelock
 **Plain:** Governance lets people who hold a project's tokens vote on changes to how its app works, like fees or upgrades. Built-in waiting periods and shared approvals slow down hasty changes.
 **Simple:** Coin holders vote to lower an app's fees. The change then waits a set delay before starting, giving users time to react.
+
+### CEX (centralized exchange)
+**Meaning:** A cryptocurrency exchange run by a company that holds users' funds in custody and matches orders on an internal order book, settling on-chain only for deposits and withdrawals.
+**Usage:** "Prices on the CEX moved first, and the DEX pools caught up a block later."
+**Related:** DEX (decentralized exchange), custodial vs non-custodial wallet, CEX-DEX Arbitrage
+**Plain:** A centralized exchange is a company-run marketplace for buying and selling crypto. The company holds your coins while they are on the platform.
+**Simple:** Like a currency exchange booth that keeps your cash in its safe until you withdraw it.
+
+### DeFi (decentralized finance)
+**Meaning:** Financial services such as trading, lending and derivatives built from public smart contracts instead of banks or brokers. Protocols are composable, so one can call or build on another.
+**Usage:** "Our DeFi integration routes deposits into a lending pool for yield."
+**Related:** Automated Market Maker (AMM), Lending/Collateral, DEX (decentralized exchange), TVL
+**Plain:** DeFi means financial services like lending and trading that run as programs on a blockchain, without a bank in the middle.
+**Simple:** Like a bank where every counter is a public machine with posted rules and no staff.
+
+### DEX (decentralized exchange)
+**Meaning:** An exchange where trades execute through smart contracts, typically AMM liquidity pools or on-chain order books, so users trade directly from their own wallets without a custodian.
+**Usage:** "Route the swap through the DEX aggregator to split it across pools."
+**Related:** Automated Market Maker (AMM), Liquidity Pool, CEX (centralized exchange), token swap
+**Plain:** A decentralized exchange lets people trade crypto directly from their own wallets. Programs on the blockchain handle the trade, not a company.
+**Simple:** Like a self-service swap machine on the street: nobody holds your coins, you trade straight from your pocket.
+
+### token swap (swap)
+**Meaning:** Exchanging one token for another in a single on-chain transaction, usually through a DEX that prices the trade against liquidity pools, subject to fees and slippage.
+**Usage:** "Set a 0.5% slippage limit on the swap so it reverts if the price moves."
+**Related:** DEX (decentralized exchange), Automated Market Maker (AMM), slippage
+**Plain:** A token swap trades one kind of crypto token for another in one step, usually through an automated exchange.
+**Simple:** Like a coin machine at the airport that turns your euros into dollars on the spot.
+
+### TVL (total value locked)
+**Meaning:** The total market value of assets deposited in a DeFi protocol or chain's smart contracts, used as a rough measure of adoption. It moves with token prices, not just deposits.
+**Usage:** "TVL doubled this month, but mostly because ETH rallied."
+**Related:** DeFi (decentralized finance), Liquidity Pool, Lending/Collateral
+**Plain:** Total value locked is how much money people have deposited into a crypto service. It is used as a rough sign of how popular it is.
+**Simple:** Like counting how much cash is sitting in all of a bank's vaults.

@@ -489,3 +489,17 @@
 **Related:** NUMA awareness, thread pinning, shared memory, memory bandwidth
 **Plain:** NUMA first-touch is a rule where a memory page is placed near the processor whose thread first writes to it, which affects how fast later reads are.
 **Simple:** Whoever first sets a box down in a shared house decides which room it stays in, close to them.
+
+### embarrassingly parallel (perfectly parallel)
+**Meaning:** A workload that splits into independent tasks needing little or no communication or coordination, such as parameter sweeps or Monte Carlo runs, so it scales almost linearly with more workers.
+**Usage:** "The sweep is embarrassingly parallel; just submit it as a job array."
+**Related:** parallel computing, job array, Monte Carlo method, MPI
+**Plain:** A job that can be split into many pieces that don't depend on each other, so many computers can do them at the same time.
+**Simple:** Grading a stack of exams: hand each teacher a pile and nobody needs to talk to anyone.
+
+### Fortran
+**Meaning:** A compiled language created in the 1950s for numerical computing and still heavily used in HPC, with native multidimensional arrays, column-major storage and modern standards adding modules, array syntax, coarrays and object-oriented features.
+**Usage:** "The climate model core is Fortran; we call it from Python through f2py."
+**Related:** HPC, column-major order, BLAS, MPI
+**Plain:** One of the oldest programming languages, still widely used for heavy scientific number-crunching on supercomputers.
+**Simple:** Like a classic workshop lathe: old design, but still the fastest tool for the job it was built for.

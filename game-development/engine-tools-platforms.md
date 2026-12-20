@@ -468,3 +468,255 @@
 **Related:** platform holders, certification, marketing materials, regional listings
 **Plain:** A game store has rules for how a game's page must look: its screenshots, trailers, price display and information about refunds. Pages that break the rules get rejected.
 **Simple:** You upload a trailer full of fancy movie scenes not from the actual game. The store refuses it until you show real play.
+
+### cutscene (cinematic, in-engine cinematic)
+**Meaning:** A scripted, usually non-interactive sequence that advances the story, authored on a sequencer timeline with camera cuts, animation, audio and events. In-engine cutscenes render in real time; pre-rendered ones play as video.
+**Usage:** "Make the cutscene in-engine so the player's equipped armour shows up."
+**Related:** sequencer timeline, cine camera (filmback, focal length, sensor size), dialogue system, game state
+**Plain:** A short movie-like scene in a game where the player watches the story instead of playing.
+**Simple:** Like a short film shown between rounds of a game show, where the contestants stop playing and just watch.
+
+### game object (GameObject, actor, node)
+**Meaning:** The basic placeable thing in a scene, with a transform, to which components or scripts attach behaviour and data. Engines name it differently: GameObject in Unity, Actor in Unreal, Node in Godot.
+**Usage:** "Make the pickup a game object with a trigger collider and a rotate script."
+**Related:** transform, scene, component, prefab
+**Plain:** Any single thing in a game world, like a player, a tree or a door, that can be given looks and behaviours.
+**Simple:** Like a blank action figure you can give clothes, a voice and moves by snapping on parts.
+
+### scene (level, map)
+**Meaning:** A container of game objects, lighting and settings that is loaded as a unit, such as a level, menu or test map. Games load, unload and stream scenes, sometimes several at once additively.
+**Usage:** "Load the boss arena as an additive scene so the hub stays in memory."
+**Related:** game object, level streaming, game state, prefab
+**Plain:** One chunk of a game world loaded at a time, like a single level or the main menu, with everything placed in it.
+**Simple:** Like one stage set in a theatre, swapped out between acts.
+
+### transform (position, rotation, scale)
+**Meaning:** The component storing an object's position, rotation and scale, usually relative to a parent so objects form a hierarchy. The engine combines them into a matrix that maps local coordinates to world space.
+**Usage:** "Parent the weapon to the hand bone so its transform follows the animation."
+**Related:** game object, model-view-projection (MVP), quaternion, scene graph
+**Plain:** The information about where an object is in a game world, which way it is turned, and how big it is.
+**Simple:** Like a sticky note on a toy saying where on the table it sits, which way it faces and how much it's shrunk.
+
+### Update, FixedUpdate and LateUpdate (per-frame callbacks)
+**Meaning:** Engine lifecycle callbacks, named this way in Unity: Update runs once per rendered frame for general logic, FixedUpdate runs at a fixed timestep for physics, and LateUpdate runs after all Updates, for example for cameras following animated objects.
+**Usage:** "Apply forces in FixedUpdate and move the camera in LateUpdate so it doesn't jitter."
+**Related:** game loop, fixed timestep, delta time, engine tick
+**Plain:** Hooks where game code runs: one every screen refresh, one at a steady physics rhythm, and one after everything else has moved.
+**Simple:** Like a school day: lessons every period, a fixed bell for breaks, and tidying up after everyone's left.
+
+### cinematic sequencer (timeline editor)
+**Meaning:** An engine editor for authoring time-based sequences on tracks, keyframing cameras, character animation, audio, visibility and gameplay events, then playing them in-game; Unreal's Sequencer and Unity's Timeline are common examples.
+**Usage:** "Put the door opening and the music sting on the same sequencer track so they stay in sync."
+**Related:** cutscene (cinematic, in-engine cinematic), keyframe, cine camera (filmback, focal length, sensor size), animation curve
+**Plain:** A tool where designers lay out what happens and when in a scene, like camera moves, music and characters, on a timeline.
+**Simple:** Like a video-editing app, but the clips are game characters, cameras and sounds inside the game world.
+
+### tags and layers (object tags, physics layers)
+**Meaning:** Lightweight labels attached to game objects: tags identify kinds of objects for lookups and logic ("Enemy", "Pickup"), while layers group objects so physics, raycasts, rendering and cameras can include or ignore them through bitmasks.
+**Usage:** "Put the trigger volumes on their own layer so the bullet raycasts ignore them."
+**Related:** game object (GameObject, actor, node), collision layer / mask, raycasting, bitmask
+**Plain:** Labels you stick on things in a game so code can find them or decide which things should bump into, see or ignore each other.
+**Simple:** Like colored stickers on boxes in a warehouse: red means fragile, blue means skip the scanner.
+
+### GameMaker (GML, GameMaker Language)
+**Meaning:** A game engine focused on 2D games, with a built-in room editor, sprite tools and its own scripting language, GML, plus a drag-and-drop visual mode; known for fast iteration and many successful indie titles.
+**Usage:** "For a small 2D platformer, GameMaker gets us to a playable build in a weekend."
+**Related:** game engine (engine framework vs custom engine), sprite, visual scripting (node-based scripting), indie
+**Plain:** A program for making mostly 2D games, with its own simple coding language and drag-and-drop tools aimed at quick, small projects.
+**Simple:** Like a craft kit for 2D games: the drawing table, the glue and the instructions all come in one box.
+
+### Roblox Studio (Luau)
+**Meaning:** The free editor used to build and publish experiences on the Roblox platform, scripted in Luau, a fast, gradually typed language derived from Lua, with hosting, multiplayer and monetization provided by the platform.
+**Usage:** "Turn on strict mode in Luau; the type checker catches half the bugs in our Roblox scripts."
+**Related:** Lua (game scripting language), user-generated content (UGC), UEFN (Unreal Editor for Fortnite), game engine (engine framework vs custom engine)
+**Plain:** The tool for making games that run inside Roblox. Creators write instructions in Luau, a simple programming language, and Roblox runs and hosts the games.
+**Simple:** Like building your own ride inside a theme park that already supplies the land, power and visitors.
+
+### UEFN (Unreal Editor for Fortnite)
+**Meaning:** A version of the Unreal Editor for creating and publishing custom islands that run inside Fortnite, using Unreal tools, Fortnite assets and devices, and the Verse language, with payouts based on player engagement.
+**Usage:** "We prototyped the mode in Creative, then moved to UEFN for custom meshes and Verse logic."
+**Related:** Verse (programming language), user-generated content (UGC), Roblox Studio (Luau), Unreal Engine
+**Plain:** An editing tool that lets people build their own game maps and modes that players can play inside Fortnite.
+**Simple:** Like being handed the keys to a popular playground and allowed to build new games inside it.
+
+### Lua (embedded scripting language)
+**Meaning:** A small, fast, embeddable scripting language with a simple C API, widely used to script gameplay, UI and mods on top of native engines; LuaJIT adds a just-in-time compiler for extra speed.
+**Usage:** "Expose the inventory API to Lua so designers can write quest logic without rebuilding the engine."
+**Related:** scripting language integration (managed layers, C# / Lua style scripting), modding, LuaJIT, hot reload (live code reloading)
+**Plain:** A lightweight programming language that games often build in so designers and modders can change behavior without touching the main engine code.
+**Simple:** Like a remote control that lets you change the TV channel without opening up the TV.
+
+### asset store (engine marketplace, Fab)
+**Meaning:** An online storefront tied to an engine where creators buy, sell or download free assets such as models, textures, sound, plugins and templates; examples are the Unity Asset Store and Epic's Fab.
+**Usage:** "Grab a placeholder pack from the asset store for the prototype, and check the licence before it ships."
+**Related:** middleware, asset pipeline (import pipeline), licensing, placeholder art
+**Plain:** An online shop inside the world of a game engine where developers buy or download ready-made art, sounds and tools for their games.
+**Simple:** Like a furniture store for game builders: you buy a ready-made chair instead of carving one yourself.
+
+### debug camera (free camera, detached camera)
+**Meaning:** A runtime camera that detaches from the player so developers can fly freely through the running game, often while gameplay, culling and streaming keep using the player's viewpoint, to inspect geometry, AI or visibility problems.
+**Usage:** "Toggle the debug camera and fly behind the wall; you'll see the occlusion culling pop."
+**Related:** camera manipulation (fly camera), debug draw, occlusion culling, frame stepping (frame advance)
+**Plain:** A special camera developers use while the game runs to float around freely and look at things the player normally can't see.
+**Simple:** Like a drone you launch from your car to see the traffic jam from above while still sitting in it.
+
+### frame stepping (frame advance)
+**Meaning:** A debugging feature that pauses the game loop and advances it exactly one frame per key press, letting developers inspect animation, physics, collisions and timing issues that happen too fast to see at full speed.
+**Usage:** "Pause and frame-step through the hit; the hitbox comes out one frame after the damage event."
+**Related:** game loop, time scale (slow motion, bullet time), debug camera (free camera, detached camera), frame data (startup, active, recovery frames)
+**Plain:** A way to freeze a game and move it forward one picture at a time, so developers can see exactly what happened in a quick moment.
+**Simple:** Like flipping a flipbook one page at a time to see exactly when the ball touches the ground.
+
+### in-game bug reporter (bug capture tool)
+**Meaning:** A tool built into development or test builds that files a bug with one key press, automatically attaching a screenshot or video, player position, build number, logs and game state so testers' reports are reproducible.
+**Usage:** "Use the in-game bug reporter, it grabs the coordinates and build ID so we can teleport straight there."
+**Related:** bug report (defect report, issue), repro steps and repro rate, crash reporting (crash dumps, telemetry for crashes), QA (quality assurance)
+**Plain:** A button inside a test version of a game that sends a problem report with a picture, the player's location and other details collected automatically.
+**Simple:** Like a store receipt printer that also snaps a photo of the shelf when something is missing.
+
+### Perforce (Helix Core, P4)
+**Meaning:** A centralized version control system widely used in game studios because it handles huge repositories and large binary assets well, supports exclusive file locking, and lets users sync only the parts of a depot they need.
+**Usage:** "Art lives in Perforce; sync the content stream before you open the level."
+**Related:** version control (VCS, source control), changelist (CL), exclusive checkout (file locking), Git LFS (Large File Storage)
+**Plain:** A system that keeps every version of a game's files on a central server, built to cope with very large art and level files.
+**Simple:** Like a library that holds the master copy of every book and tracks who borrowed which page.
+
+### changelist (CL, submitted change)
+**Meaning:** In Perforce, a numbered set of file changes that is submitted atomically; studios refer to builds and fixes by CL number, and pending changelists can be shelved so others can review or test them before submission.
+**Usage:** "The crash started in CL 48213; back that changelist out and rebuild."
+**Related:** Perforce (Helix Core, P4), Git commit (changeset), shelving, version control (VCS, source control)
+**Plain:** A bundle of file edits saved to the shared project together, with a number so the team can point to exactly which change did what.
+**Simple:** Like a numbered delivery slip listing every item that arrived in one shipment.
+
+### exclusive checkout (file locking, binary asset locking)
+**Meaning:** A version-control mode where only one person at a time can edit a file, used for binary assets such as levels, textures and animations that cannot be merged, so conflicting edits are prevented rather than resolved later.
+**Usage:** "The main level is exclusive checkout; ask in chat before you grab the lock."
+**Related:** Perforce (Helix Core, P4), Git LFS (Large File Storage), merge conflict, version control branch strategy for assets (Perforce-style branching)
+**Plain:** A rule that only one person can change a certain file at a time, because some files like art and maps can't be combined if two people edit them.
+**Simple:** Like a single key to the paint room: whoever has it paints, everyone else waits their turn.
+
+### Git LFS (Large File Storage)
+**Meaning:** A Git extension that replaces large binary files in the repository with small pointer files and stores the real content on a separate server, downloading it on checkout; it also offers file locking for unmergeable assets.
+**Usage:** "Track .psd and .fbx with Git LFS or the repo will balloon past a hundred gigabytes."
+**Related:** Git, exclusive checkout (file locking, binary asset locking), Perforce (Helix Core, P4), Git repository (code repository)
+**Plain:** An add-on to the Git versioning tool that keeps big files like images and 3D models in separate storage, so the main project stays small and fast.
+**Simple:** Like leaving a note saying 'sofa is in the garage' instead of keeping the sofa in your hallway.
+
+### broken build (red build, build break)
+**Meaning:** A state where a submitted change stops the game or tools from compiling, cooking or starting, blocking the whole team; studios usually require the person who broke it to fix or revert immediately.
+**Usage:** "Nobody submit, the build is red; someone checked in a header without the matching source file."
+**Related:** build farm / CI for games (automated build machines), automated smoke tests (build health checks), changelist (CL, submitted change), revert
+**Plain:** When someone's change stops the shared version of the game from being built or run, so nobody else can work with the latest version until it's fixed.
+**Simple:** Like one cook adding salt to the shared sugar jar: everyone's dessert is ruined until it's replaced.
+
+### automated gameplay testing (functional tests, test bots)
+**Meaning:** Tests that drive the running game with scripts or bots, walking levels, triggering abilities or playing matches, and assert that gameplay still works, catching regressions such as blocked paths, broken quests or crashes without manual play.
+**Usage:** "The nightly bots run every level start to finish; three got stuck on the new bridge."
+**Related:** automated smoke tests (build health checks), soak test (long-running stability test), playtesting, regression testing
+**Plain:** Computer-controlled players that play the game on their own each night to check nothing broke, instead of people testing everything by hand.
+**Simple:** Like a robot that walks every aisle of a store each night to make sure no doors are jammed.
+
+### Verse (programming language)
+**Meaning:** A statically typed programming language from Epic Games with functional-logic features such as failure contexts and built-in concurrency, used to script gameplay in UEFN and planned for wider use in Unreal Engine.
+**Usage:** "Write the scoring logic in Verse and expose the round timer as an editable device property."
+**Related:** UEFN (Unreal Editor for Fortnite), scripting language integration (managed layers, C# / Lua style scripting), concurrency, Lua (embedded scripting language)
+**Plain:** A programming language made for building game logic in Fortnite's creator tools, designed to handle actions that happen over time.
+**Simple:** Like the rulebook language you use to tell a custom Fortnite game how to keep score and when rounds end.
+
+### CryEngine
+**Meaning:** A high-end 3D game engine known for advanced real-time lighting, dense vegetation and large outdoor worlds; it is source-available under a royalty-based licence and was the origin of Lumberyard, which later became O3DE.
+**Usage:** "The studio's in-house tech started as a CryEngine fork, so the terrain system still looks familiar."
+**Related:** game engine (engine framework vs custom engine), engine licensing (per-seat / royalty models), O3DE (Open 3D Engine), source-available engine builds (engine source access)
+**Plain:** A powerful engine for making realistic 3D games, famous for its detailed forests and lighting.
+**Simple:** Like a professional film studio for games, built for lush, photo-like outdoor scenes.
+
+### Source engine (Source 2)
+**Meaning:** Valve's game engine family: Source powered games such as Half-Life 2 and Team Fortress 2 and is known for its physics and modding scene, while Source 2 runs Dota 2, Half-Life: Alyx and Counter-Strike 2.
+**Usage:** "Map it in Hammer; Source 2 bakes the lighting when you compile the map."
+**Related:** game engine (engine framework vs custom engine), modding, level editor, id Tech
+**Plain:** The engine Valve uses to build its own games, also popular with players who make their own maps and mods.
+**Simple:** Like a car maker's own chassis that it keeps reusing and upgrading for each new model.
+
+### Frostbite
+**Meaning:** Electronic Arts' proprietary in-house game engine, originally built at DICE for Battlefield, known for destruction and large-scale multiplayer, and used across many EA franchises rather than licensed to outside developers.
+**Usage:** "Frostbite's destruction tech was built for shooters, so the racing team had to add their own vehicle tooling."
+**Related:** game engine (engine framework vs custom engine), proprietary engine, destruction (destructible environments), AAA games
+**Plain:** A game engine owned by one big publisher and used only for its own games, best known for buildings that can be blown apart.
+**Simple:** Like a restaurant chain's secret kitchen setup that only its own chefs are allowed to use.
+
+### id Tech
+**Meaning:** id Software's engine line, from the Doom and Quake engines to the Vulkan-based id Tech 7 and id Tech 8, known for very high frame rates; older versions were released as open source and spawned many derived engines.
+**Usage:** "Most of the old Quake ports trace back to the open-sourced id Tech code."
+**Related:** game engine (engine framework vs custom engine), Source engine (Source 2), Vulkan, open source
+**Plain:** The engines behind the Doom and Quake games, famous for running fast. Older versions were given away freely and reused in many other games.
+**Simple:** Like a famous race-car engine design whose old blueprints were published and copied by hobby builders everywhere.
+
+### Bevy
+**Meaning:** A free, open-source game engine written in Rust and built around a data-oriented entity-component-system, where game logic is plain Rust systems scheduled in parallel; it is code-first, with an editor still in development.
+**Usage:** "In Bevy the player is just an entity with a Velocity component and a movement system queries it."
+**Related:** ECS (entity-component-system), Rust, data-oriented design, game engine (engine framework vs custom engine)
+**Plain:** A free game-making toolkit for the Rust programming language, where you build games by writing code rather than in a visual editor.
+**Simple:** Like a box of well-labelled engine parts for skilled builders, rather than a car ready to drive.
+
+### Defold
+**Meaning:** A free, source-available, lightweight game engine scripted in Lua, focused on 2D and mobile, web and console targets, known for small builds, a built-in editor and fast startup times.
+**Usage:** "Defold's HTML5 build came in under five megabytes, perfect for the web portal."
+**Related:** Lua (embedded scripting language), game engine (engine framework vs custom engine), HTML5 games, mobile games
+**Plain:** A free and small game engine, aimed mostly at 2D games for phones and web browsers, where games stay tiny to download.
+**Simple:** Like a compact travel toolkit: fewer tools than a full workshop, but it fits in your pocket.
+
+### MonoGame (XNA)
+**Meaning:** An open-source C# game framework that reimplements Microsoft's discontinued XNA API, providing graphics, audio, input and content pipeline primitives for building games in code across desktop, mobile and consoles.
+**Usage:** "Our XNA-era game ported to MonoGame with barely any changes, since the API is the same."
+**Related:** C#, game framework, raylib, game engine (engine framework vs custom engine)
+**Plain:** A free code toolkit for making games in the C# language, continuing an older Microsoft toolkit called XNA, with no visual editor.
+**Simple:** Like an old favourite recipe book reprinted and updated so new kitchens can still use it.
+
+### LÖVE (Love2D)
+**Meaning:** A free, open-source framework for 2D games scripted in Lua, offering simple callbacks for loading, updating and drawing plus graphics, audio and physics modules; popular for game jams and learning.
+**Usage:** "For the jam we used LÖVE: love.update, love.draw and a few tables were all we needed."
+**Related:** Lua (embedded scripting language), game jam, Pygame, raylib
+**Plain:** A free, simple toolkit for making 2D games with the Lua language, popular for short game-making contests and beginners.
+**Simple:** Like a sketchbook and pencil for games: quick to start, nothing fancy in the way.
+
+### Phaser
+**Meaning:** An open-source JavaScript and TypeScript framework for 2D browser games, rendering with WebGL or Canvas and providing scenes, sprites, tweens, input, audio and lightweight physics.
+**Usage:** "It's a Phaser game, so it runs in any mobile browser without an app store install."
+**Related:** HTML5 games, WebGL, tweening (tween), JavaScript
+**Plain:** A free code toolkit for making 2D games that run right inside a web browser.
+**Simple:** Like making a game that opens from a link, the way a web page does, with nothing to install.
+
+### raylib
+**Meaning:** A small, open-source C library for making games and graphics programs with a simple, readable API for windows, drawing, input, audio and basic 3D, with no editor; it has bindings for dozens of languages and is common in teaching.
+**Usage:** "Students start in raylib; DrawRectangle and a game loop teach more than a full engine."
+**Related:** game loop, MonoGame (XNA), SDL (Simple DirectMedia Layer), LÖVE (Love2D)
+**Plain:** A simple free code library for making games, designed so beginners can draw shapes and handle the keyboard with very little code.
+**Simple:** Like a basic set of building blocks instead of a finished toy, great for learning how things work.
+
+### Pygame
+**Meaning:** A long-standing open-source Python library for 2D games built on SDL, providing windows, drawing, sprites, sound and input; common in teaching and prototyping, with the community fork pygame-ce widely used.
+**Usage:** "Our first prototype was Pygame; once the loop felt right we rebuilt it in the engine."
+**Related:** SDL (Simple DirectMedia Layer), Python, LÖVE (Love2D), prototype (gameplay prototype, paper prototype)
+**Plain:** A free toolkit for making simple 2D games in the Python programming language, often used in classes and first projects.
+**Simple:** Like a beginner's model kit: you learn how the pieces fit before building something big.
+
+### O3DE (Open 3D Engine)
+**Meaning:** An open-source, Apache-licensed 3D game and simulation engine governed by the Open 3D Foundation under the Linux Foundation, descended from Amazon Lumberyard, with a modular Gem system and a physically based renderer.
+**Usage:** "O3DE has no royalties, so the simulation team can ship it inside the product."
+**Related:** CryEngine, game engine (engine framework vs custom engine), open source, engine licensing (per-seat / royalty models)
+**Plain:** A free, open 3D engine for games and simulations, run by a non-profit group, with no fees for using it.
+**Simple:** Like a community-owned workshop where anyone can use the big machines without paying rent.
+
+### RPG Maker
+**Meaning:** A series of engines for making classic 2D, tile-based role-playing games with ready-made battle systems, maps and event commands, needing little or no programming; recent versions accept JavaScript plugins.
+**Usage:** "The demo is RPG Maker; the default battle system got us playable in a week."
+**Related:** RPG (role-playing game), JRPG and CRPG, tilemap, event system
+**Plain:** A program for making old-style role-playing games with maps and turn-based battles, mostly by clicking instead of coding.
+**Simple:** Like a board game kit with a ready board and pieces, where you just write your own story.
+
+### game DRM (copy protection for games, Denuvo)
+**Meaning:** Copy-protection and anti-tamper layers wrapped around a game's executable, such as store DRM wrappers or Denuvo, that tie the game to a licence and obfuscate code to delay cracking, sometimes criticized for performance and preservation costs.
+**Usage:** "Launch with Denuvo, and plan to remove it once the crack window has passed."
+**Related:** DRM (digital rights management), anti-cheat, code obfuscation, storefront requirements (store metadata and policies)
+**Plain:** Protection built into a game to stop people copying it without paying, mostly to delay pirated versions in the first weeks after release.
+**Simple:** Like a tamper-proof seal and lock on a box, meant to keep it shut for the first weeks in the shop.

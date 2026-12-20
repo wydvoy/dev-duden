@@ -181,3 +181,45 @@
 **Related:** CI, YAML, version control, reproducibility
 **Plain:** Describing dashboards in text files instead of building them by clicking, so changes are tracked over time and released automatically along with the software.
 **Simple:** Instead of arranging furniture by hand, you write a floor plan. Anyone can rebuild the same room, and you can see every past plan.
+
+### APM (application performance monitoring)
+**Meaning:** Tooling that measures how an application behaves in production: request latency, throughput, error rates and slow code paths, usually by instrumenting the code and collecting traces. It links user-facing slowness to the service, query or function causing it.
+**Usage:** "APM shows the checkout endpoint spends 80% of its time in one database query."
+**Related:** Traces, Metrics, monitoring (system monitoring), OpenTelemetry (OTel)
+**Plain:** Tools that watch a running app to see how fast it responds, how often it fails and which part of the code is causing slowdowns.
+**Simple:** Like a fitness tracker for an app: it shows heart rate, pace and exactly which hill slowed you down.
+
+### golden signals (four golden signals)
+**Meaning:** Four metrics that summarise the health of a user-facing service: latency, traffic, errors and saturation. Popularised by Google's SRE practice, they are a minimal starting set for dashboards and alerts.
+**Usage:** "Before adding custom metrics, make sure every service has the four golden signals on its dashboard."
+**Related:** RED Method (Rate, Errors, Duration), USE Method (Utilization, Saturation, Errors), SLO, Alert
+**Plain:** Four basic measurements that show whether a service is healthy: how slow it is, how busy it is, how often it fails and how close it is to full.
+**Simple:** A doctor's quick check: pulse, temperature, blood pressure and breathing tell most of the story before deeper tests.
+
+### metric types (counter, gauge, histogram, summary)
+**Meaning:** The basic kinds of time-series metrics: a counter only goes up (requests served), a gauge goes up and down (memory in use), a histogram counts observations into buckets, and a summary computes quantiles on the client.
+**Usage:** "Make queue depth a gauge, not a counter, it goes down when workers catch up."
+**Related:** Metrics, Prometheus, percentile (p50, p95, p99, p999), Cardinality
+**Plain:** Different ways to record numbers about a system: totals that only grow, readings that rise and fall, and groupings that show how values are spread out.
+**Simple:** A car's odometer only goes up, the fuel gauge goes up and down, and a trip log groups journeys by length.
+
+### monitoring (system monitoring)
+**Meaning:** Continuously collecting health signals such as metrics, logs and checks from systems and comparing them against thresholds or objectives, so problems trigger alerts before or as users notice them.
+**Usage:** "Monitoring didn't page anyone because the disk alert threshold was set to 99%."
+**Related:** Metrics, Alert, Dashboard, observability
+**Plain:** Keeping a constant eye on computer systems by collecting measurements and raising an alarm when something goes outside normal limits.
+**Simple:** A smoke detector that checks the air all day and only beeps when smoke crosses a certain level.
+
+### OpenTelemetry (OTel)
+**Meaning:** A vendor-neutral open-source standard, set of APIs, SDKs and collector for producing and exporting traces, metrics and logs. Code is instrumented once and the data can be sent over the OTLP protocol to any compatible backend.
+**Usage:** "Instrument with OpenTelemetry so we can switch tracing vendors without touching the code."
+**Related:** Traces, Metrics, Exporter, APM (application performance monitoring)
+**Plain:** A shared, free standard for making software report what it is doing, so that data can be sent to whichever monitoring tool a team chooses.
+**Simple:** Like a universal power plug design: build the appliance once and it fits any brand of socket.
+
+### continuous profiling (always-on profiling)
+**Meaning:** Running a low-overhead sampling profiler permanently in production and storing the profiles over time, so CPU, memory and lock costs can be attributed to functions for any period or deployment.
+**Usage:** "Continuous profiling showed the new release doubled CPU in the JSON encoder."
+**Related:** profiling, profiler, flame graph, APM (application performance monitoring)
+**Plain:** Constantly measuring, in the live system, which parts of the code use the most processing power and memory, and keeping that history to compare over time.
+**Simple:** Like a store keeping all-day records of which aisles are busiest, instead of counting shoppers only on one afternoon.

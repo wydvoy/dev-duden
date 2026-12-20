@@ -391,3 +391,31 @@
 **Related:** coverage map, ATT&CK mapping, technique
 **Plain:** A visual chart of known attacker techniques where each one is marked as covered or not covered by alert rules. Teams use it to show where protection is missing.
 **Simple:** A castle map with every gate colored green if guarded and red if not, shown to the king.
+
+### adversary emulation
+**Meaning:** Security testing that reproduces the specific tactics, techniques and procedures (TTPs) of a known threat actor, often mapped to MITRE ATT&CK, to check whether defenses detect and stop realistic attacks.
+**Usage:** "Next quarter's adversary emulation follows that ransomware group's playbook step by step."
+**Related:** red team, purple teaming, MITRE ATT&CK, TTP (tactics, techniques and procedures)
+**Plain:** Practicing defense by having a friendly team copy the exact methods of a real hacker group, to see if the security team notices.
+**Simple:** A fire drill that copies exactly how the last real fire started, to see if alarms catch it.
+
+### brute-force detection (failed login threshold)
+**Meaning:** A detection rule that alerts when an account or source exceeds a threshold of failed authentications in a time window, optionally followed by a success. Variants catch password spraying: one password tried against many accounts.
+**Usage:** "Brute-force detection fired: 400 failures from one IP, then a success on the admin account."
+**Related:** Brute force (password guessing), password spraying, Event ID 4624 / 4625 (logon success / failure)
+**Plain:** A security alert that goes off when someone keeps typing wrong passwords many times in a short time, a sign of someone trying to guess them.
+**Simple:** A shop alarm that rings when someone tries dozens of keys in the same lock.
+
+### honeypot
+**Meaning:** A decoy system, service or credential with no legitimate use, deployed to attract attackers. Because nobody should touch it, any interaction is a high-confidence alert and reveals attacker tools and techniques.
+**Usage:** "Nobody should ever log in to that honeypot share, so one hit means someone is exploring the network."
+**Related:** honeytoken (canary token), deception technology, detection engineering
+**Plain:** A fake computer or file set up as bait. Since no real user should touch it, anyone who does is probably an intruder.
+**Simple:** A fake wallet left on a desk with a tracker: whoever takes it gives themselves away.
+
+### suspicious parent-child process (unusual process ancestry)
+**Meaning:** A detection analytic that flags unusual process ancestry, such as an Office app spawning PowerShell or cmd.exe, or a web server spawning a shell. Such lineage often marks macro malware, exploitation or living-off-the-land activity.
+**Usage:** "winword.exe spawning powershell.exe with an encoded command: that's our phishing macro."
+**Related:** Process tree (process lineage), Endpoint Detection and Response (EDR), living off the land (LOLBins)
+**Plain:** A security warning when one program starts another program it normally never would, like a document editor launching a command tool. It often signals an attack.
+**Simple:** A calculator suddenly opening the front door: it has no reason to, so something is wrong.

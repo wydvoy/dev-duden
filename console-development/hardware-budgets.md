@@ -482,3 +482,31 @@
 **Related:** fixed hardware, deterministic performance, hardware budgets, profiling
 **Plain:** Every unit of a console has the same hardware, so a game behaves the same speed-wise on all of them. Developers tune it once, and that tuning holds for every player.
 **Simple:** A baker tests a cake in one oven model, and every kitchen has that exact oven, so the cake bakes the same everywhere.
+
+### SSD streaming (NVMe asset streaming)
+**Meaning:** Designing loading and world streaming around current consoles' fast NVMe SSDs and hardware decompression, so assets are fetched on demand in fractions of a second instead of preloaded or hidden behind corridors and loading screens.
+**Usage:** "With SSD streaming we dropped the elevator rides that hid loading."
+**Related:** asset streaming, texture streaming, I/O budget
+**Plain:** Modern consoles have very fast storage, so games can load what you need moments before you see it, instead of long loading screens.
+**Simple:** Like a chef fetching ingredients from a fridge right beside the stove instead of a warehouse across town.
+
+### performance mode vs quality mode (graphics modes)
+**Meaning:** Player-selectable presets on consoles that trade image quality for frame rate: quality modes favor resolution and effects at around 30 fps, performance modes target 60 fps or more with lower resolution or fewer effects.
+**Usage:** "Performance mode drops to dynamic 1440p to hold 60."
+**Related:** frame rate target, dynamic resolution scaling, frame budget
+**Plain:** Many console games let players choose between sharper, prettier graphics or smoother, faster motion, because the machine cannot do both at full strength.
+**Simple:** Like choosing between a detailed painting done slowly or quick sketches that keep up with the action.
+
+### unified memory architecture (UMA, shared CPU/GPU memory)
+**Meaning:** A hardware design where CPU and GPU share one physical memory pool, as on current consoles and Apple Silicon. It avoids copies between separate memories but makes both processors compete for the same capacity and bandwidth.
+**Usage:** "With UMA there's no upload copy, but the GPU's bandwidth spikes slow the CPU's memory reads."
+**Related:** unified memory (managed memory), GPU memory budget (VRAM budget), memory bandwidth
+**Plain:** In this design the main processor and the graphics chip use one shared pool of memory instead of separate ones.
+**Simple:** Like two cooks sharing one fridge: no carrying food between kitchens, but they can get in each other's way.
+
+### docked vs handheld mode (hybrid console modes)
+**Meaning:** The two operating modes of a hybrid console: docked on a TV with higher GPU clocks and output resolution, and handheld on battery with lower clocks and a smaller screen. Games must budget, test and often scale resolution for both.
+**Usage:** "Handheld mode drops the GPU clock, so we render at 540p and upscale to the panel."
+**Related:** dynamic resolution scaling, performance mode vs quality mode (graphics modes), hardware budgets (performance budgets), thermal throttling
+**Plain:** A console that plugs into a TV or is held in your hands runs at different speeds in each case, so games must work well in both.
+**Simple:** A laptop runs faster when plugged in and slows down on battery to save power; the game has to look fine either way.

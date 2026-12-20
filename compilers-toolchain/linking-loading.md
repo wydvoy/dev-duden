@@ -550,3 +550,10 @@
 **Related:** loader, section, memory mapping
 **Plain:** Page alignment adds padding so each section starts at the beginning of a memory page, a fixed-size block. Since permissions apply per page, each section can get its own access rules.
 **Simple:** A bookcase lock works on whole shelves only. To lock the manuals but not the notebooks, you put each on its own shelf, leaving gaps.
+
+### linker error (link failure)
+**Meaning:** A build failure at the link step, after compilation succeeds, usually from undefined symbols (a declaration with no definition or missing library) or duplicate symbols defined in more than one object file.
+**Usage:** "It compiles fine, it's a linker error: the library isn't on the link line."
+**Related:** undefined reference, link error (multiple definition), linker, translation unit
+**Plain:** A linker error happens when the pieces of a program compile but cannot be joined, because something is missing or defined twice.
+**Simple:** Like assembling furniture where every part is fine but one screw is missing from the box.

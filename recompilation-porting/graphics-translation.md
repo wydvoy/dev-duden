@@ -393,3 +393,10 @@ Terms for moving rendering between graphics APIs, shader models, and fixed-funct
 **Related:** blit translation, colour space translation, frame pacing
 **Plain:** The finished picture travels from the last drawing area to the screen, through timing to the monitor's refresh, colour conversion and resizing. Differences here show up as stutter or faded colours.
 **Simple:** A game looks great inside, but if the final hand-off to your TV is wrong, motion jerks and colours look washed out.
+
+### DXVK
+**Meaning:** An open-source translation layer that implements Direct3D 8, 9, 10 and 11 on top of Vulkan, commonly used with Wine and Proton to run Windows games on Linux with good performance.
+**Usage:** "Switch the game to DXVK and the stutter from the old D3D path goes away."
+**Related:** Wine, Vulkan, Direct3D, compatibility layer
+**Plain:** A tool that converts the graphics instructions Windows games use into a different graphics system available on Linux.
+**Simple:** Like converting a recipe from cups to grams so a kitchen with only a scale can still cook it.

@@ -475,3 +475,52 @@
 **Related:** Overfitting, Epoch, Early stopping
 **Plain:** When a model trains many times on a small set of examples, it memorizes them instead of learning the general skill. It then does perfectly on those examples but poorly on new ones.
 **Simple:** A student memorizes ten practice tests word for word, then fails the real exam with new questions.
+
+### distributed training (DDP)
+**Meaning:** Training one model across multiple GPUs or machines. In data parallelism, such as PyTorch DistributedDataParallel (DDP), each worker holds a model copy, processes a different batch and averages gradients; larger models also need model, tensor or pipeline parallelism.
+**Usage:** "Single-GPU takes a week, so switch to DDP on the eight-GPU node."
+**Related:** Data parallelism (DP), Tensor parallelism (TP), All-reduce, FSDP
+**Plain:** Training an AI model on many graphics cards or computers at the same time, each doing part of the work and sharing what it learned, to finish much faster.
+**Simple:** Eight students each grade a different pile of exams, then meet to agree on the marking scheme.
+
+### Hugging Face (Transformers, Hugging Face Hub)
+**Meaning:** A platform and open-source ecosystem for machine learning: the Hub hosts pretrained models and datasets, and libraries such as Transformers, Datasets and Tokenizers provide standard code to load, fine-tune and run them.
+**Usage:** "Pull the base model from Hugging Face and fine-tune it with the Trainer API."
+**Related:** Pretrained model, Transformer, Fine-tuning, PyTorch
+**Plain:** A popular website and set of free tools where people share ready-trained AI models and datasets, so others can download and use them easily.
+**Simple:** Like an app store for AI models: you search, download one and start using it.
+
+### mixture of experts (MoE)
+**Meaning:** A model architecture where some layers contain many expert subnetworks and a learned router sends each token to only a few of them. Total parameters grow greatly while compute per token stays close to a smaller dense model.
+**Usage:** "It's an MoE with 8 experts and top-2 routing, so only a fraction of the weights run per token."
+**Related:** Expert parallelism (MoE), Router, Transformer, Sparse model
+**Plain:** A design for large AI models where many specialist parts exist but only a few are used for each piece of input, chosen by a selector. This keeps it fast despite its size.
+**Simple:** A hospital with many specialists where a receptionist sends each patient to just the two doctors they need.
+
+### MLOps (machine learning operations)
+**Meaning:** Practices and tooling for reliably taking machine learning models to production and keeping them healthy: versioning data and models, automated training pipelines, deployment, monitoring for drift and retraining.
+**Usage:** "The model works in the notebook; MLOps is everything we need so it keeps working next quarter."
+**Related:** Model registry, Data drift, Feature store, DevOps
+**Plain:** The routines and tools that take an AI model from an experiment to a dependable product, and keep checking and updating it afterwards.
+**Simple:** Like running a restaurant kitchen, not just inventing one good recipe: supplies, checks and consistency every day.
+
+### CUDA out of memory (GPU OOM)
+**Meaning:** An error raised when a GPU job tries to allocate more device memory than is free, often from too large a batch, sequence length or model. Common fixes are smaller batches, gradient checkpointing, mixed precision or sharding.
+**Usage:** "Batch size 64 throws CUDA out of memory, so use 16 with gradient accumulation."
+**Related:** Gradient accumulation, Activation checkpointing (gradient checkpointing), Mixed precision, allocation failure (out of memory)
+**Plain:** An error that happens when an AI job needs more memory on the graphics card than the card has, so the job stops.
+**Simple:** Trying to pack a week of luggage into a carry-on bag: it simply won't close.
+
+### pretrained model (pretrained weights)
+**Meaning:** A model whose weights were already learned on a large general dataset, published so others can use it directly or adapt it with fine-tuning or transfer learning rather than training from scratch.
+**Usage:** "Don't train from scratch; start from a pretrained model and fine-tune on our 5k examples."
+**Related:** Pretraining, Foundation model, Fine-tuning, Transfer learning
+**Plain:** An AI model that has already learned from a huge amount of general data, so others can reuse it as a starting point instead of teaching one from zero.
+**Simple:** Hiring a trained cook and teaching them your menu, instead of teaching someone to cook from scratch.
+
+### transfer learning
+**Meaning:** Reusing knowledge a model learned on one task or dataset to improve learning on a different but related task, typically by fine-tuning a pretrained model or training a small head on its frozen features.
+**Usage:** "With only 800 labeled X-rays, transfer learning from an ImageNet backbone is our only real option."
+**Related:** Pretrained model, Fine-tuning, Feature extraction
+**Plain:** Taking what an AI model learned for one job and reusing it for a related job, so it learns the new job faster with fewer examples.
+**Simple:** Someone who plays violin picks up viola much faster than a total beginner.

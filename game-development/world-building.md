@@ -53,3 +53,108 @@
 **Related:** terrain blending, runtime virtual texturing, biome rules
 **Plain:** Materials painted onto terrain, like grass, dirt, rock or snow, each with its own amount map. The term also means separate stackable sculpt or paint layers you can undo.
 **Simple:** A designer paints dirt where people walk and rock on steep cliffs, and grass fills everything else.
+
+### blockout (greybox, whitebox)
+**Meaning:** A rough version of a level built from simple untextured shapes to test layout, scale, sightlines, movement and pacing before art production. Changes are cheap at this stage, so designers iterate on gameplay here.
+**Usage:** "Don't send it to environment art yet; the blockout still has a choke point nobody can get through."
+**Related:** level design, set dressing, terrain sculpting (landscape sculpting)
+**Plain:** A first draft of a game level made from plain grey boxes, so the team can test whether it plays well before artists make it look nice.
+**Simple:** Using cardboard boxes to try out furniture positions in a room before buying the real furniture.
+
+### heightmap terrain (heightfield)
+**Meaning:** Terrain stored as a 2D grid of height values, often a grayscale image, turned into a mesh at runtime or in the editor. It is compact and easy to sculpt and stream, but cannot represent caves or overhangs.
+**Usage:** "The heightmap terrain is 4k by 4k at one meter per sample; the cliffs are separate meshes."
+**Related:** terrain sculpting (landscape sculpting), terrain blending, level of detail (LOD)
+**Plain:** A way to build game landscapes from a black-and-white picture where brighter spots mean higher ground.
+**Simple:** Like a topographic map where each square says how tall the ground is there, so you can rebuild the hills from it.
+
+### level design
+**Meaning:** The discipline of laying out a game's playable spaces, including routes, encounters, pacing, sightlines, cover and player guidance. Level designers work from blockout to final layout together with gameplay and art.
+**Usage:** "Level design moved the checkpoint before the bridge so players don't redo the whole fight."
+**Related:** blockout (greybox, whitebox), spawn point (player start), open world (open-world design)
+**Plain:** Planning the places a player moves through in a game, where challenges appear and how the player knows where to go next.
+**Simple:** Like designing a theme park: where the paths go, where rides sit, and where people naturally walk next.
+
+### open world (open-world design)
+**Meaning:** A game structure with a large, continuous environment players can explore freely and in a mostly non-linear order. It relies on world streaming, level of detail and systemic content to stay seamless and performant.
+**Usage:** "Open world means we can't hide loading behind doors; everything has to stream in the background."
+**Related:** level streaming, world partition (grid-based world streaming), level design
+**Plain:** A game where you can roam a big world in any direction and choose what to do, without separate levels in a fixed order.
+**Simple:** Exploring a whole city on foot as you like, instead of following a guided tour from stop to stop.
+
+### world seed (seeded procedural generation)
+**Meaning:** A number that initialises the random generator used for procedural content, so the same seed always produces the same world, dungeon or loot. Seeds make generated content reproducible for debugging and shareable between players.
+**Usage:** "Paste the world seed into the bug report so we can regenerate the exact map where it crashed."
+**Related:** procedural content generation (PCG), pseudo-random number generator (PRNG), seeds (random seeds, RNG state)
+**Plain:** A starting number that a game uses to build a random world. Using the same number again rebuilds exactly the same world.
+**Simple:** Like a recipe code: give a friend the same code and they bake exactly the same cake.
+
+### spawn point (player start)
+**Meaning:** A marked location and orientation in a level where players, enemies or items are created at start or respawn. Spawn logic often picks among several points using rules like distance from enemies or team.
+**Usage:** "Move the spawn point back; players are respawning in the enemy's line of fire."
+**Related:** entity spawning (spawn), level design, checkpoint
+**Plain:** A spot in a game level where a player or character appears when the game starts or after they are defeated.
+**Simple:** The starting square on a board game where your piece goes at the beginning or after being sent back.
+
+### encounter design (combat encounter)
+**Meaning:** Designing an individual fight: which enemies appear, how and when they spawn, the space and cover they fight in, and the triggers and escalation, so the encounter teaches, tests or surprises the player at the intended difficulty.
+**Usage:** "The arena encounter is too flat; add a second wave that flanks from the balcony."
+**Related:** level design, spawn point (player start), difficulty curve
+**Plain:** Planning a single fight in a game: which enemies show up, where, when, and in what kind of space.
+**Simple:** Like planning a surprise party: who hides where, when they jump out, and which door the guest enters.
+
+### marching cubes (isosurface extraction)
+**Meaning:** An algorithm that converts a 3D grid of density or distance values into a triangle mesh by examining each cube cell and using a lookup table to place triangles where the surface crosses the threshold, used for voxel terrain and metaballs.
+**Usage:** "Run marching cubes per chunk after each dig so the terrain mesh updates."
+**Related:** voxel terrain, Signed Distance Field (SDF), procedural mesh
+**Plain:** A method that turns a 3D grid of solid-or-empty values into a smooth surface made of triangles, often used for diggable terrain.
+**Simple:** Like wrapping cling film over a pile of building blocks to get one smooth shape.
+
+### Poisson disk sampling (blue-noise scattering)
+**Meaning:** Generating random points where no two are closer than a minimum distance, giving natural-looking even coverage without clumps or grid patterns; used to scatter trees, rocks and props, and for sampling kernels in rendering.
+**Usage:** "Use Poisson disk sampling for the tree scatter; pure random leaves clumps and bald patches."
+**Related:** procedural scattering, blue-noise sampling pattern (spatial dithering pattern), procedural content generation (PCG)
+**Plain:** Placing things at random but making sure none are too close together, so they look natural and evenly spread.
+**Simple:** Planting seedlings at random spots, but always at least an arm's length apart.
+
+### procedural dungeon generation (rooms and corridors)
+**Meaning:** Algorithmically building level layouts, typically by placing rooms, then connecting them with corridors using methods like binary space partitioning, graph or spanning-tree connections and templates, common in roguelikes for endless replayable maps.
+**Usage:** "The generator uses BSP for rooms and a minimum spanning tree plus a few extra loops for corridors."
+**Related:** procedural content generation (PCG), roguelike and roguelite (permadeath), binary space partitioning (BSP), world seed (seeded procedural generation)
+**Plain:** Letting the computer design the map automatically, placing rooms and linking them with hallways, so each playthrough is different.
+**Simple:** Like a maze puzzle book that draws a brand-new maze every time you turn the page.
+
+### additive scene loading (scene stacking)
+**Meaning:** Loading extra scenes or sublevels on top of the ones already loaded, rather than replacing them, so a game can keep a persistent core such as the player and UI while streaming in or unloading areas and transitions.
+**Usage:** "Load the boss arena additively so the HUD and player scene stay alive."
+**Related:** scene (level, map), level streaming, seamless level transition (seamless travel)
+**Plain:** Adding a new part of the game world on top of what is already loaded, instead of throwing everything away and starting fresh.
+**Simple:** Adding a new train carriage while the train keeps running, instead of switching to a whole new train.
+
+### level scripting (scripted events, level logic)
+**Meaning:** Logic attached to a specific level that drives its events, such as opening doors, spawning enemies or starting cutscenes, usually triggered by volumes, interactions or timers and authored in visual scripting or a level script.
+**Usage:** "That ambush is pure level scripting; the trigger volume at the bridge spawns the second squad."
+**Related:** trigger volume, visual scripting (node-based scripting), cutscene (cinematic, in-engine cinematic)
+**Plain:** The rules built into one particular game level that make things happen, like a door opening or enemies appearing when you walk somewhere.
+**Simple:** Like a haunted house ride: step on a certain spot and a skeleton jumps out.
+
+### voxel terrain (voxel world, voxel chunks)
+**Meaning:** A world made of volumetric grid cells that store material or density, divided into chunks that are generated, edited, meshed and streamed independently, which allows fully diggable or buildable terrain.
+**Usage:** "Only remesh the chunk that changed; remeshing neighbours on every block edit kills the frame."
+**Related:** marching cubes, chunking (asset chunks), world seed (seeded procedural generation)
+**Plain:** A game world built from tiny 3D blocks, split into sections that can be loaded and changed separately, so players can dig and build anywhere.
+**Simple:** A world built from LEGO bricks, packed in separate boxes so you only open the box you need.
+
+### wave function collapse (WFC)
+**Meaning:** A constraint-solving generation algorithm that fills a grid by repeatedly picking the most constrained cell, choosing one of its allowed tiles, and propagating adjacency rules to neighbours, producing output locally consistent with example patterns.
+**Usage:** "WFC gives us town layouts that look hand-made, but we need a backtrack when it hits a contradiction."
+**Related:** procedural content generation (PCG), constraint satisfaction, tilemap
+**Plain:** A way for the computer to build maps from tiles by following rules about which pieces may sit next to each other.
+**Simple:** Doing a jigsaw by always placing the piece with the fewest possible fits first.
+
+### cellular automata cave generation
+**Meaning:** Generating organic caves by filling a grid with random noise and then repeatedly applying neighbour rules, such as a cell becoming wall if most neighbours are walls, which smooths noise into connected cave shapes.
+**Usage:** "Run five smoothing passes of the cellular automaton, then flood-fill to remove sealed-off pockets."
+**Related:** procedural dungeon generation, noise, procedural content generation (PCG)
+**Plain:** Making natural-looking caves by starting with random speckles and then repeatedly tidying each spot based on its neighbours.
+**Simple:** Sprinkle salt randomly, then keep sweeping lone grains into nearby piles until blobs form.

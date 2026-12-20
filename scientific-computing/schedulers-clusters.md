@@ -524,3 +524,10 @@
 **Related:** scheduler plugins, QoS, resource constraints, job arrays
 **Plain:** The scheduler limits how many jobs run at once based on how many paid software licences are free. Extra jobs wait until a licence frees up.
 **Simple:** A library owns three copies of a game; the fourth borrower waits until someone returns one.
+
+### supercomputer
+**Meaning:** A computer system at the top tier of computing performance, typically thousands of nodes with CPUs and GPUs joined by a fast interconnect, used for large simulations and AI training. Performance is measured in FLOPS and ranked on lists such as the TOP500.
+**Usage:** "The climate run needs a few million core-hours, so we applied for time on the national supercomputer."
+**Related:** high-performance computing (HPC), FLOPS, interconnect, cluster / HPC cluster
+**Plain:** An extremely powerful computer, really many thousands of computers linked together, used for huge calculations like weather forecasting or simulating the universe.
+**Simple:** Like a stadium full of people solving one giant puzzle together, each working on their own piece at the same time.

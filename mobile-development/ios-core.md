@@ -720,3 +720,66 @@
 **Related:** ARC, Retain Cycle, Leaks Instrument, Debugger
 **Plain:** Xcode views that draw a map of objects in memory and which ones hold on to each other. They reveal leftover objects, including pairs that keep each other alive forever.
 **Simple:** You close a photo screen, yet the map still shows it held by its own timer, which nobody can switch off.
+
+### Swift closure
+**Meaning:** A self-contained block of code in Swift that can be passed around and called later, capturing variables from its surrounding scope. Escaping closures that capture self strongly can cause retain cycles, so [weak self] is common.
+**Usage:** "Capture [weak self] in that completion closure or the view controller never deallocates."
+**Related:** Retain Cycle, Weak Reference, Swift
+**Plain:** A small piece of code you can hand to something else to run later, which remembers the information around it when it was written.
+**Simple:** A sealed note saying "call me when the parcel arrives", with your number already on it.
+
+### delegate pattern (delegation)
+**Meaning:** A design pattern where an object hands certain decisions or events to another object, its delegate, which conforms to a protocol. It is pervasive in Apple frameworks, such as UITableViewDelegate, and the delegate is usually held weakly.
+**Usage:** "Mark the delegate property weak, or the cell and controller keep each other alive."
+**Related:** Protocol, Weak Reference, UIKit, Coordinator Pattern
+**Plain:** One part of an app passes certain jobs or decisions to a helper that agreed in advance to handle them.
+**Simple:** A manager letting an assistant decide meeting times and reply to invitations on their behalf.
+
+### Human Interface Guidelines (HIG)
+**Meaning:** Apple's official design guidance for iOS, iPadOS, macOS, watchOS, tvOS and visionOS, covering layout, navigation, controls, typography, accessibility and platform conventions. App Review expects apps to follow its core expectations.
+**Usage:** "The HIG says the tap target should be at least 44 points; ours is too small."
+**Related:** Material Design, Review Guidelines (App Store Review Guidelines), Dynamic Type, Safe Area
+**Plain:** Apple's official advice on how apps for its devices should look and behave, so they feel familiar and easy to use.
+**Simple:** A style guide telling all shop signs in a mall which fonts and sizes to use.
+
+### optional binding (if let, guard let)
+**Meaning:** Swift syntax for safely unwrapping an Optional: if let or guard let binds the value to a non-optional constant only when it is not nil, avoiding force-unwrap crashes. guard let exits early when the value is missing.
+**Usage:** "Use guard let for the user ID and return early instead of force-unwrapping it."
+**Related:** Optional, Swift, null pointer dereference, Codable (Encodable / Decodable)
+**Plain:** A safe way in Swift code to check whether a value actually exists before using it, so the app doesn't crash on missing data.
+**Simple:** Checking the envelope actually contains a letter before you try to read it.
+
+### property wrapper (@State, @Binding, @Published)
+**Meaning:** A Swift feature that wraps a property's storage and access logic in a reusable type, applied with an @ attribute. SwiftUI uses wrappers like @State, @Binding and @Published to make view updates follow data changes.
+**Usage:** "Mark it @Published so the SwiftUI view refreshes when the download finishes."
+**Related:** SwiftUI, Combine, Swift, MVVM (Model-View-ViewModel)
+**Plain:** A label added to a piece of data in Swift code that gives it extra built-in behaviour, such as refreshing the screen whenever it changes.
+**Simple:** A thermostat clipped to a radiator: change the setting and the heat adjusts itself.
+
+### UICollectionView
+**Meaning:** A UIKit view that displays items in customizable layouts such as grids, carousels and lists, reusing cells as they scroll. Compositional layouts and diffable data sources are the modern way to configure it.
+**Usage:** "Switch the gallery to a UICollectionView with a compositional layout so it adapts on iPad."
+**Related:** UITableView, UIKit, Auto Layout, RecyclerView
+**Plain:** An iPhone app building block for showing many items in grids or custom arrangements that scroll smoothly.
+**Simple:** A photo wall where frames can be arranged in rows, columns or a mosaic.
+
+### UITableView
+**Meaning:** A UIKit view that shows a vertically scrolling list of rows grouped into sections, reusing cells as they scroll off-screen. A data source supplies the rows and a delegate handles selection and appearance.
+**Usage:** "Dequeue the cell with the reuse identifier, or the UITableView will allocate thousands."
+**Related:** UICollectionView, delegate pattern, UIKit, RecyclerView
+**Plain:** An iPhone app building block for showing a scrolling list of rows, like the list in the Settings app.
+**Simple:** A restaurant menu with sections for starters, mains and desserts.
+
+### URLSession
+**Meaning:** Apple's networking API for HTTP and HTTPS requests on its platforms, supporting data, upload, download and WebSocket tasks, async/await, configuration and background transfers that continue while the app is suspended.
+**Usage:** "Use a background URLSession for the video upload so it survives the app being closed."
+**Related:** Swift Concurrency, Codable (Encodable / Decodable), Background Modes, HTTP
+**Plain:** The built-in tool Apple apps use to talk to servers on the internet, such as downloading data or uploading files.
+**Simple:** A courier service the app calls to fetch and deliver parcels from websites.
+
+### value type vs reference type (struct vs class)
+**Meaning:** Value types, such as Swift structs and enums, are copied on assignment so each holder has its own data; reference types, such as classes, share one instance through references. Value types avoid shared-mutation bugs, while classes enable identity and inheritance.
+**Usage:** "Make the model a struct so editing the copy in the form doesn't change the list."
+**Related:** ARC (Automatic Reference Counting), Swift, Retain Cycle, immutability
+**Plain:** Some data is copied when you pass it on, so changes don't affect the original; other data is shared, so everyone sees the same changes.
+**Simple:** Photocopying a document versus sharing one online document everyone edits.

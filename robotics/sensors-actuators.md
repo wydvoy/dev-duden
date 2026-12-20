@@ -689,3 +689,24 @@
 **Related:** Overheat, Derating, I²t
 **Plain:** A temperature ceiling for a motor or driver. As it gets hot, the allowed steady current and twisting force are lowered to avoid damage.
 **Simple:** A robot climbs hills for a long time; its motors warm up, so it slows down to let them cool.
+
+### GNSS / GPS (Global Navigation Satellite System)
+**Meaning:** Satellite-based positioning: GNSS is the umbrella for constellations such as GPS, Galileo, GLONASS and BeiDou. Receivers give meter-level outdoor positions, improved to centimeters with RTK corrections, and are often fused with IMU data.
+**Usage:** "GNSS drops out under the trees, so the EKF leans on wheel odometry and the IMU."
+**Related:** RTK, INS (Inertial Navigation System), sensor fusion, localization
+**Plain:** Using signals from satellites to find where you are on Earth. GPS is the best-known system; GNSS covers all of them.
+**Simple:** The blue dot on your phone's map, placed using signals from satellites overhead.
+
+### gripper (parallel-jaw gripper, vacuum gripper)
+**Meaning:** An end effector that grasps objects, such as a parallel-jaw gripper with two moving fingers, a vacuum or suction gripper, or soft and multi-fingered hands. The choice depends on object shape, surface and weight.
+**Usage:** "Boxes are fine with the vacuum gripper; the bags need the parallel-jaw one."
+**Related:** End Effector, robot arm, grasp planning, force control
+**Plain:** The robot's hand: the part on the end of an arm that picks things up, by pinching or by suction.
+**Simple:** A claw machine's claw pinches a toy; a suction cup lifts a sheet of glass.
+
+### OpenCV (Open Source Computer Vision Library)
+**Meaning:** An open-source computer vision library in C++ with Python bindings, providing image processing, camera calibration, feature detection, stereo, tracking and DNN inference. A standard building block in robot perception.
+**Usage:** "Calibrate the camera with OpenCV's checkerboard routine before trusting the depth."
+**Related:** camera calibration, perception stack, feature detection, image processing
+**Plain:** A free collection of ready-made tools for programs that need to work with images and video, like finding edges or faces.
+**Simple:** Like a well-stocked photo lab that any program can use to crop, sharpen and spot things in pictures.

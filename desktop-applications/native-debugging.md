@@ -1238,3 +1238,10 @@
 **Related:** DWM, frame time, ETW graphics
 **Plain:** The part of the operating system that combines all windows into the final screen image gets delayed, so frames pile up or get skipped.
 **Simple:** Every app on your computer freezes for a split second at the same time, then catches up.
+
+### Visual Studio debugger
+**Meaning:** The debugger built into the Microsoft Visual Studio IDE for native C++ and .NET code, offering breakpoints, stepping, watch windows, call stacks, memory and thread views, crash-dump analysis and attaching to running processes.
+**Usage:** "Open the dump in the Visual Studio debugger and it lands right on the faulting line."
+**Related:** breakpoint, PDB (program database), WinDbg, crash dump
+**Plain:** A tool inside Microsoft's Visual Studio programming software that lets developers pause a program, look inside it and step through it line by line to find bugs.
+**Simple:** Like a pause-and-replay remote for a program, with a magnifying glass to inspect every value.

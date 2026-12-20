@@ -573,3 +573,325 @@
 **Related:** Precision, Recall, Abstention
 **Plain:** The certainty level a model must reach before it acts on a label. Raising it means fewer but surer calls; lowering it catches more cases with more mistakes, all without retraining.
 **Simple:** A help desk app auto-sorts a ticket only when it is very sure. Otherwise the ticket goes to a person.
+
+### accuracy (classification accuracy)
+**Meaning:** The fraction of predictions a model gets right out of all predictions. It is misleading on imbalanced data, where always predicting the majority class can score highly, so precision, recall or F1 are often used instead.
+**Usage:** "99% accuracy means nothing when only 1% of transactions are fraud."
+**Related:** precision and recall, F1 score, confusion matrix
+**Plain:** Accuracy is the share of answers a model gets right. It can look good even when the model misses the rare cases that matter.
+**Simple:** A weather forecaster who always says 'no snow' is right most days but useless before a blizzard.
+
+### Adam optimizer (Adam, AdamW)
+**Meaning:** A gradient-based optimizer that adapts each parameter's step size using running averages of the gradient and its square. AdamW decouples weight decay from that update and is the default for training most deep networks.
+**Usage:** "Switch to AdamW with a warmup schedule; plain SGD is diverging."
+**Related:** gradient descent, learning rate, Weight decay
+**Plain:** Adam is a popular method for adjusting a neural network while it learns, automatically taking bigger or smaller steps for each setting.
+**Simple:** Like a hiker who slows down on steep, bumpy ground and strides faster on smooth paths.
+
+### artificial intelligence (AI)
+**Meaning:** The broad field of building systems that perform tasks associated with human intelligence, such as perception, language, reasoning and decision-making. Today it is dominated by machine learning, especially deep learning.
+**Usage:** "Not every feature needs AI; a few rules handle most of these cases."
+**Related:** machine learning, deep learning, large language model (LLM)
+**Plain:** Artificial intelligence means computer systems that do tasks normally needing human thinking, such as understanding language or recognizing pictures.
+**Simple:** Like a phone that recognizes your face, or a map app suggesting a faster route around traffic.
+
+### autograd (automatic differentiation engine)
+**Meaning:** The part of a deep learning framework that records operations on tensors and computes gradients automatically by reverse-mode differentiation. It lets developers write only the forward pass while backpropagation is derived for them.
+**Usage:** "Wrap the eval loop in no_grad so autograd doesn't build a graph and eat memory."
+**Related:** backpropagation, gradient descent, tensor
+**Plain:** Autograd is the part of AI software that automatically works out how to adjust a model to reduce its errors, so people do not have to do the math by hand.
+**Simple:** Like a recipe app that tells you how each ingredient change would affect the taste.
+
+### classifier (classification model)
+**Meaning:** A model that assigns inputs to one of a fixed set of discrete classes, often outputting a probability per class. Spam filters and image labelers are typical classifiers.
+**Usage:** "The classifier routes tickets into five queues; anything under 0.6 confidence goes to a person."
+**Related:** logistic regression, accuracy (classification accuracy), Safety classifier
+**Plain:** A classifier is a model that sorts things into categories, such as spam or not spam.
+**Simple:** Like a mail sorter putting each letter into the right pigeonhole.
+
+### computer vision (CV)
+**Meaning:** The field of AI that extracts information from images and video, including classification, object detection, segmentation and tracking. Modern systems mostly use convolutional networks and vision transformers.
+**Usage:** "The computer vision model flags damaged parcels from the conveyor camera."
+**Related:** image classification, convolutional neural network (CNN), object detection
+**Plain:** Computer vision is AI that lets computers understand pictures and video, such as recognizing faces or spotting objects.
+**Simple:** Like a phone camera that recognizes a dog in a photo and tags it.
+
+### convolutional layer (convolution, kernel, stride)
+**Meaning:** A neural network layer that slides small learned filters (kernels) across the input, computing weighted sums at each position. Stride sets the step size, and weight sharing makes it efficient at detecting local patterns anywhere.
+**Usage:** "Use stride 2 in the first conv layer to halve the resolution early."
+**Related:** convolutional neural network (CNN), pooling layer, receptive field
+**Plain:** A convolutional layer scans an image with small pattern detectors, like edges or textures, checking every spot for that pattern.
+**Simple:** Like moving a magnifying glass over a page, looking for one particular shape everywhere.
+
+### convolutional neural network (CNN, ConvNet)
+**Meaning:** A neural network built mainly from convolutional layers, often with pooling, that learns spatial features hierarchically from edges to whole objects. It was the standard architecture for image tasks and remains common.
+**Usage:** "A small CNN is enough for these defect images; we don't need a vision transformer."
+**Related:** convolutional layer, computer vision, image classification
+**Plain:** A CNN is a kind of AI model built for pictures. It first spots simple shapes, then combines them into whole objects.
+**Simple:** Like recognizing a face by first noticing lines, then eyes and a nose, then the whole person.
+
+### training data (training dataset)
+**Meaning:** The collection of examples, often labeled, that a model learns from, kept separate from validation and test sets used to tune and evaluate it. Its quality, size and coverage largely bound model quality.
+**Usage:** "The model fails on night photos because the training data had almost none."
+**Related:** train/validation/test split, Golden set (gold dataset), data cleaning
+**Plain:** Training data is the set of examples an AI model learns from. If the examples are poor or one-sided, the model will be too.
+**Simple:** Like the practice exercises a student studies; skip a topic and they will struggle on it.
+
+### decision tree
+**Meaning:** A model that predicts by asking a sequence of threshold questions about features, branching at each node until a leaf gives the answer. It is easy to interpret but overfits alone, so it is often used in ensembles.
+**Usage:** "A shallow decision tree explains the churn drivers better than the neural net."
+**Related:** random forest, gradient boosting, ensemble learning
+**Plain:** A decision tree makes predictions by asking a series of yes-or-no questions about the data, like a flowchart.
+**Simple:** Like a guessing game: 'Does it have fur? Does it bark?' until you reach the answer.
+
+### deep learning
+**Meaning:** Machine learning with neural networks of many layers that learn their own feature representations from raw data. It drives modern speech, vision and language systems and needs large datasets and GPUs.
+**Usage:** "For tabular data, boosted trees still beat deep learning most of the time."
+**Related:** neural network, machine learning, GPU (graphics processing unit)
+**Plain:** Deep learning is a type of AI that uses large networks of layered calculations to learn patterns straight from examples like images or text.
+**Simple:** Like learning to read: letters first, then words, then sentences, each layer building on the one before.
+
+### encoder-decoder (seq2seq)
+**Meaning:** An architecture where an encoder turns an input sequence into internal representations and a decoder generates an output sequence from them, typically attending to the encoder states. Used for translation, summarization and speech recognition.
+**Usage:** "For translation we use an encoder-decoder; for chat a decoder-only model is enough."
+**Related:** transformer, attention, language model
+**Plain:** An encoder-decoder model first reads and understands the whole input, then writes a new output from that understanding, such as a translation.
+**Simple:** Like an interpreter who listens to a whole sentence before saying it in another language.
+
+### ensemble learning (bagging, boosting, stacking)
+**Meaning:** Combining several models so their errors partly cancel: bagging averages models trained on resampled data, boosting trains models sequentially on previous errors, and stacking learns how to combine their outputs.
+**Usage:** "An ensemble of three seeds gave a steadier score than any single run."
+**Related:** gradient boosting, random forest, decision tree
+**Plain:** Ensemble learning combines several models' answers to get a better result than any single one.
+**Simple:** Like asking several doctors for opinions and going with the majority view.
+
+### exploratory data analysis (EDA)
+**Meaning:** The initial inspection of a dataset with summary statistics and plots to understand distributions, relationships, missing values and anomalies before modeling. It guides cleaning, feature choices and hypotheses.
+**Usage:** "EDA showed the target leaks through the timestamp column."
+**Related:** data cleaning, Jupyter notebook, pandas
+**Plain:** Exploratory data analysis means looking over a new set of data with charts and simple counts to understand it before doing anything serious.
+**Simple:** Like walking through a house before buying it, opening cupboards and checking for damp.
+
+### fully connected layer (dense layer, linear layer)
+**Meaning:** A neural network layer in which every input connects to every output through a learned weight matrix plus bias, usually followed by a nonlinearity. It is the basic building block of MLPs and transformer feed-forward blocks.
+**Usage:** "Replace the last dense layer to get ten outputs instead of a thousand."
+**Related:** neural network, activation function, multilayer perceptron (MLP)
+**Plain:** A fully connected layer is a step in an AI model where every input affects every output, each with its own adjustable weight.
+**Simple:** Like a mixing desk where every microphone feeds every speaker, each with its own volume knob.
+
+### gradient boosting (GBDT, XGBoost, LightGBM)
+**Meaning:** An ensemble method that adds decision trees one at a time, each fitted to the residual errors of the current model. Libraries such as XGBoost, LightGBM and CatBoost make it the strongest default for tabular data.
+**Usage:** "LightGBM beat the neural net on tabular churn data and trains in seconds."
+**Related:** decision tree, ensemble learning, random forest
+**Plain:** Gradient boosting builds many small decision-making models one after another, each fixing the mistakes of the ones before.
+**Simple:** Like a team of editors, each fixing the errors the previous editor missed.
+
+### image classification
+**Meaning:** The computer vision task of assigning one or more labels to a whole image, such as 'cat' or 'defective'. It differs from detection and segmentation, which also locate objects.
+**Usage:** "Image classification only says there's a crack, not where; we need detection for that."
+**Related:** computer vision, convolutional neural network (CNN), classifier
+**Plain:** Image classification means a computer looks at a whole picture and says what it shows, such as cat or dog.
+**Simple:** Like sorting holiday photos into folders labeled beach, mountains and city.
+
+### Jupyter notebook (notebook)
+**Meaning:** An interactive document of code cells, outputs, charts and text, run cell by cell against a live kernel, widely used for data exploration and teaching. Hidden state from out-of-order execution is a common pitfall.
+**Usage:** "Restart the kernel and run all before sharing the notebook."
+**Related:** notebook provenance (Jupyter notebook reproducibility problems), pandas, exploratory data analysis (EDA)
+**Plain:** A Jupyter notebook is a document mixing code, results, charts and notes, where you run code a piece at a time and see results right away.
+**Simple:** Like a lab notebook where each experiment's result appears right under the instructions.
+
+### k-nearest neighbors (k-NN)
+**Meaning:** A simple method that predicts for a new point by finding the k closest training examples under a distance metric and taking their majority label or average value. It needs no training but is slow on large data without indexing.
+**Usage:** "As a baseline, k-NN on the embeddings already gets 85%."
+**Related:** classifier, embedding, approximate nearest neighbor (ANN)
+**Plain:** k-nearest neighbors guesses an answer for something new by looking at the most similar past examples and going with their answers.
+**Simple:** Guessing a house price by checking what the five most similar houses nearby sold for.
+
+### language model (LM)
+**Meaning:** A model that assigns probabilities to sequences of tokens, usually by predicting the next token given previous ones. Sampling from it generates text, and modern versions are neural networks, mostly transformers.
+**Usage:** "A small language model is enough to autocomplete log queries."
+**Related:** large language model (LLM), Next-token prediction (causal language modeling), token
+**Plain:** A language model predicts which words are likely to come next in a piece of text. Doing this repeatedly lets it write.
+**Simple:** Like a phone keyboard guessing your next word, but far better.
+
+### large language model (LLM)
+**Meaning:** A very large neural language model, typically a transformer with billions of parameters, pretrained on huge text corpora to predict tokens and then tuned to follow instructions. It handles many language tasks from a prompt alone.
+**Usage:** "The LLM drafts the release notes; we just review them."
+**Related:** language model, transformer, prompt, fine-tuning
+**Plain:** A large language model is an AI trained on huge amounts of text that can write, answer questions and summarize in everyday language.
+**Simple:** Like an assistant who read a giant library and can draft almost any text you describe.
+
+### linear regression
+**Meaning:** A model that predicts a continuous value as a weighted sum of input features plus an intercept, usually fitted by minimizing squared error. It is fast, interpretable and a standard baseline.
+**Usage:** "Start with linear regression; if it's within 5% of the boosted model, ship the simple one."
+**Related:** logistic regression, least squares, regression
+**Plain:** Linear regression draws the best straight-line relationship between inputs and a number you want to predict.
+**Simple:** Like estimating a taxi fare: a fixed start fee plus a set price per mile.
+
+### logistic regression
+**Meaning:** A linear classifier that applies the sigmoid function to a weighted sum of features to output a class probability, trained with cross-entropy loss. It is a fast, interpretable baseline for binary classification.
+**Usage:** "Logistic regression gives calibrated probabilities and the coefficients explain themselves."
+**Related:** linear regression, classifier, sigmoid, cross-entropy
+**Plain:** Logistic regression predicts the chance of a yes-or-no outcome, like whether an email is spam, by weighing several factors.
+**Simple:** Like a doctor adding up risk factors to estimate the odds a patient has a cold.
+
+### LSTM (long short-term memory)
+**Meaning:** A recurrent neural network cell with input, forget and output gates that control a separate cell state, letting gradients flow across many time steps. It eased the vanishing-gradient problem of plain RNNs and dominated sequence modeling before transformers.
+**Usage:** "The old forecasting model is a two-layer LSTM; we're benchmarking a small transformer against it."
+**Related:** Recurrent neural network (RNN), Vanishing gradients, Transformer, GRU
+**Plain:** A kind of neural network for sequences, like text or sensor readings, that can remember important information over long stretches. Built-in gates decide what to keep, forget or pass on.
+**Simple:** Like a note-taker who decides at each sentence what to write down, what to cross out and what to read back.
+
+### machine learning (ML)
+**Meaning:** A field of computing where models learn patterns from example data, adjusting parameters to minimize error, instead of following hand-written rules. The trained model then makes predictions or decisions on new data.
+**Usage:** "Rules won't scale for fraud this varied, so let's try machine learning on last year's labeled transactions."
+**Related:** Supervised learning, Training, Model, Neural network
+**Plain:** Teaching computers to find patterns from many examples instead of giving them exact step-by-step rules. Afterwards they use those patterns to make guesses about new things.
+**Simple:** Instead of writing rules for spotting spam, you show the computer thousands of spam and normal emails and it learns the difference.
+
+### missing value imputation (imputation)
+**Meaning:** Replacing missing entries in a dataset with estimated values, such as the mean, median, most frequent value, or a model-based prediction, so algorithms that cannot handle gaps can train. Poor imputation can bias results or leak information.
+**Usage:** "Impute the missing ages with the training-set median, not the full dataset, or we leak test data."
+**Related:** Feature engineering, Data cleaning, Data leakage
+**Plain:** Filling in blanks in a data table with sensible guesses, like an average, so the data can still be used for learning.
+**Simple:** A survey has some blank ages, so you fill each blank with the typical age of the other people.
+
+### multi-head attention
+**Meaning:** A transformer layer that runs several attention operations in parallel, each with its own learned query, key and value projections, then concatenates and projects their outputs. Different heads can capture different relationships between tokens.
+**Usage:** "Each layer has 32 heads of multi-head attention, so the head dimension is 128."
+**Related:** Attention, Query, key, value (QKV), Transformer, Self-attention
+**Plain:** A part of modern language models where several small attention units look at the same text at once, each focusing on different connections between words, and their findings are combined.
+**Simple:** Several editors read the same sentence, one checking grammar, one names, one tone, then pool their notes.
+
+### multilayer perceptron (MLP, feedforward network)
+**Meaning:** A neural network made of stacked fully connected layers with nonlinear activation functions between them, where data flows one way from input to output. MLPs are also the feedforward blocks inside every transformer layer.
+**Usage:** "Start with a simple MLP on the tabular features before reaching for anything fancier."
+**Related:** Neural network, Activation function (ReLU, GELU), Fully connected layer
+**Plain:** The simplest kind of neural network: several layers of number-crunching units, each connected to all units in the next layer, passing information forward from input to answer.
+**Simple:** Like an assembly line where each station refines the product a bit more before passing it on.
+
+### multimodal model
+**Meaning:** A model that takes in or produces more than one kind of data, such as text, images, audio or video, typically by mapping each modality into a shared embedding space a single network can reason over.
+**Usage:** "Switch to the multimodal model so users can paste a screenshot of the error."
+**Related:** Embedding (vector), Vision-language model, Large language model (LLM)
+**Plain:** An AI model that can work with several kinds of input or output, such as text, pictures and sound, instead of just one.
+**Simple:** You show it a photo of your fridge and ask in words what you can cook, and it answers.
+
+### natural language processing (NLP)
+**Meaning:** The field of computing that analyzes, understands and generates human language, covering tasks like classification, translation, summarization and question answering. Modern NLP is dominated by pretrained transformer language models.
+**Usage:** "It's a classic NLP task: extract the company names and dates from the contracts."
+**Related:** Large language model (LLM), Tokenization, Machine learning (ML)
+**Plain:** The area of computing that helps computers read, understand and write human language, like translating text or answering questions.
+**Simple:** Your phone understanding "remind me to call mum at six" and setting the reminder.
+
+### neural network (artificial neural network)
+**Meaning:** A model built from layers of simple units, each computing a weighted sum of its inputs followed by a nonlinear activation. Its weights are learned by gradient descent with backpropagation, letting it approximate complex functions.
+**Usage:** "A gradient-boosted tree beat the neural network on this small tabular dataset."
+**Related:** Backpropagation, Gradient descent (SGD), Deep learning, Multilayer perceptron (MLP)
+**Plain:** A computer model loosely inspired by the brain, made of many small connected units. It learns by slowly adjusting the strength of the connections until its answers improve.
+**Simple:** Like tuning thousands of tiny volume knobs, a little at a time, until the output sounds right.
+
+### object detection (bounding box detection)
+**Meaning:** A computer vision task that finds each object in an image and outputs its class label plus a bounding box, usually with a confidence score. Common model families include YOLO, DETR and Faster R-CNN.
+**Usage:** "Object detection misses small parts at this resolution, so we tile the image first."
+**Related:** Image classification, Computer vision, Convolutional neural network (CNN)
+**Plain:** Software that looks at a picture, finds the things in it, says what each one is and draws a box around it.
+**Simple:** A camera app drawing a box around every face and labeling each one "person".
+
+### one-hot encoding
+**Meaning:** Representing a categorical value as a binary vector with one position per category, set to 1 for the matching category and 0 elsewhere. It lets models use categories without implying any order between them.
+**Usage:** "One-hot the country column; treating country codes as integers makes no sense."
+**Related:** Feature engineering, Categorical feature, Embedding (vector)
+**Plain:** Turning a category, like a color, into a row of on/off switches with exactly one switch on, so a computer can use it as numbers.
+**Simple:** For red, green, blue: red becomes on-off-off, green off-on-off, blue off-off-on.
+
+### policy (reinforcement learning policy)
+**Meaning:** In reinforcement learning, the agent's strategy: a function, often a neural network, that maps an observed state to an action or a probability distribution over actions. Training aims to find a policy that maximizes expected cumulative reward.
+**Usage:** "The policy learned to exploit a physics glitch instead of actually walking."
+**Related:** Reinforcement learning (RL), Reward function, Agent, Value function
+**Plain:** The rulebook a learning agent follows to decide what to do in each situation. Training gradually improves it so the agent earns more rewards.
+**Simple:** A chess player's habit of what move to make in each board position, sharpened by every game won or lost.
+
+### positional encoding (position embedding)
+**Meaning:** Information added to token embeddings so a transformer, whose attention ignores order, knows where each token sits in the sequence. Variants include fixed sinusoidal encodings, learned position embeddings and rotary embeddings (RoPE).
+**Usage:** "Context extension mostly comes down to rescaling the rotary positional encoding."
+**Related:** Transformer, Attention, Embedding (vector), RoPE
+**Plain:** Extra information given to a language model so it knows the order of the words, since its main mechanism would otherwise treat the text like a jumbled bag of words.
+**Simple:** Numbering the pages of a loose stack so anyone can tell which comes first.
+
+### PyTorch
+**Meaning:** An open-source deep learning framework for Python built around tensors with GPU acceleration, automatic differentiation and eager execution. It is the most widely used framework for machine learning research and many production models.
+**Usage:** "The reference implementation is in PyTorch, so we'll fine-tune there and export afterward."
+**Related:** Tensor, Autograd, Neural network, Hugging Face
+**Plain:** A free software toolkit, used from the Python programming language, for building and training neural networks quickly on graphics cards.
+**Simple:** Like a well-equipped workshop where most AI researchers build and test their models.
+
+### query, key, value (QKV)
+**Meaning:** The three learned projections of each token used in attention: a query is compared with every key to produce attention weights, which then mix the corresponding values into the output. Self-attention derives all three from the same sequence.
+**Usage:** "We fuse the Q, K and V projections into one matmul to save a kernel launch."
+**Related:** Attention, Multi-head attention, KV cache, Transformer
+**Plain:** In language models, every word produces three summaries: what it is looking for, what it offers, and the information it carries. Matching the first two decides which information gets combined.
+**Simple:** Like a library: your question is the query, book titles are keys, and the books' contents are the values you read.
+
+### random forest
+**Meaning:** An ensemble of decision trees, each trained on a bootstrap sample of the data with a random subset of features considered at each split. Predictions are averaged or voted, reducing overfitting compared with a single tree.
+**Usage:** "A random forest gives us a solid baseline and feature importances in five minutes."
+**Related:** Decision tree, Ensemble, Gradient boosting, Bagging
+**Plain:** A prediction method that builds many slightly different decision trees from random parts of the data and lets them vote on the answer.
+**Simple:** Asking a hundred people who each saw only part of the evidence, then going with the majority answer.
+
+### recommender system (recommendation engine)
+**Meaning:** A system that predicts which items a user will want, using collaborative filtering on past user-item interactions, content features of the items, or both. Modern systems often use learned embeddings with retrieval and ranking stages.
+**Usage:** "The recommender keeps suggesting the same bestsellers; we need some diversity in the ranking stage."
+**Related:** Collaborative filtering, Embedding (vector), Ranking, Cold start
+**Plain:** Software that suggests products, videos or songs you are likely to enjoy, based on what you and similar people liked before.
+**Simple:** A streaming site saying "people who watched this also watched" and showing you a list.
+
+### recurrent neural network (RNN)
+**Meaning:** A neural network that processes a sequence one step at a time while carrying a hidden state forward, so each output depends on previous inputs. Plain RNNs suffer from vanishing gradients, which LSTM and GRU cells address.
+**Usage:** "An RNN can't parallelize over the sequence, which is why training it on long text is so slow."
+**Related:** LSTM (long short-term memory), Transformer, Vanishing gradients
+**Plain:** A neural network that reads data in order, one piece at a time, keeping a running memory of what it has seen so far.
+**Simple:** Reading a story word by word while keeping a mental summary of the plot so far.
+
+### residual connection (skip connection)
+**Meaning:** A shortcut that adds a layer's input directly to its output, so the layer only has to learn a correction. It keeps gradients flowing through very deep networks and is a core part of ResNets and transformers.
+**Usage:** "Without the residual connections the 48-layer model wouldn't train at all."
+**Related:** Neural network, Vanishing gradients, Layer normalization, Transformer
+**Plain:** A shortcut in a neural network that passes information past a layer and adds it back afterward, so very deep networks can still learn well.
+**Simple:** Editing a draft with tracked changes: you keep the original text and just add corrections on top.
+
+### reward function (reward)
+**Meaning:** In reinforcement learning, the function that returns a scalar score after each action or episode, telling the agent how good the outcome was. The agent learns to maximize cumulative reward, so a badly designed reward invites reward hacking.
+**Usage:** "The reward only counts distance, so the robot learned to fall forward instead of walk."
+**Related:** Reinforcement learning (RL), Policy, Reward hacking, Reward model
+**Plain:** The score a learning program gets after doing something, telling it whether that was good or bad. It learns to collect as many points as possible.
+**Simple:** Giving a dog a treat each time it sits, so it learns to sit more often.
+
+### scikit-learn (sklearn)
+**Meaning:** An open-source Python library for classical machine learning, offering a consistent fit and predict interface for classification, regression, clustering, preprocessing, pipelines and model evaluation. It is the standard tool for non-deep-learning ML.
+**Usage:** "Wrap the scaler and the model in a scikit-learn Pipeline so cross-validation stays leak-free."
+**Related:** Machine learning (ML), Random forest, Cross-validation, PyTorch
+**Plain:** A free toolkit for the Python programming language with ready-made methods for common prediction and data-sorting tasks.
+**Simple:** Like a well-stocked kitchen of standard tools: you pick a recipe and it works the same way every time.
+
+### sigmoid (logistic function)
+**Meaning:** The S-shaped function 1/(1+e^-x) that squashes any real number into the range 0 to 1. It turns scores into probabilities for binary classification and appears in gates, but saturates and causes vanishing gradients in deep networks.
+**Usage:** "Put a sigmoid on the final logit and train with binary cross-entropy."
+**Related:** Activation function (ReLU, GELU), Logistic regression, Softmax, Vanishing gradients
+**Plain:** A math formula that turns any number into a value between 0 and 1, often used to express how likely something is.
+**Simple:** Like a dimmer that smoothly goes from fully off to fully on, never beyond either end.
+
+### tensor (multidimensional array)
+**Meaning:** In machine learning frameworks, a multidimensional array of numbers with a shape, data type and device, such as a GPU. Tensors hold inputs, weights and activations, and frameworks track operations on them for automatic differentiation.
+**Usage:** "The tensor is 32 by 512 by 768: batch, sequence, hidden."
+**Related:** PyTorch, Shape mismatch, Autograd, GPU
+**Plain:** A grid of numbers that can have many dimensions, like a list, a table or a stack of tables. AI software stores all its data and learned values this way.
+**Simple:** A single number, a row of numbers, a spreadsheet, a stack of spreadsheets: each is a tensor with more dimensions.
+
+### weights and biases (model weights)
+**Meaning:** The learned numeric parameters of a model: weights scale the inputs to each unit and biases shift the result. Training adjusts them to reduce loss, and the saved set of values is what people mean by the model's weights.
+**Usage:** "The weights are 14 GB in fp16, so they won't fit on that GPU without quantization."
+**Related:** Neural network, Checkpoint, Gradient descent (SGD), Parameter count
+**Plain:** The numbers inside an AI model that it adjusts while learning. Together they store everything the model has learned.
+**Simple:** Like the settings on a sound mixer, tweaked during practice until the band sounds right, then saved.

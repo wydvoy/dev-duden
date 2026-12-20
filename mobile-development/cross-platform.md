@@ -1294,3 +1294,31 @@
 **Related:** Crash Reporting SDK, Breadcrumb Trail, Symbolication, ANR
 **Plain:** A time-stamped trail of recent user actions and log messages attached to a crash report. It lets developers retrace the steps that led to the failure.
 **Simple:** The crash report reads: opened cart, tapped Pay, tapped Pay again, then crash. The double tap is the clue.
+
+### Firebase Cloud Messaging (FCM)
+**Meaning:** Google's cross-platform service for sending push notifications and data messages from a server to Android, iOS and web apps. Each app instance gets a registration token; on iOS, delivery goes through APNs.
+**Usage:** "The FCM token rotated after reinstall, so the backend was still sending to the old one."
+**Related:** Push Notification (APNs), Android notification, Firebase, Silent Push (Background Remote Notification)
+**Plain:** FCM (Firebase Cloud Messaging) is a Google service that lets an app's server send alerts and messages to phones and browsers.
+**Simple:** A postal service that delivers a company's notices straight to each customer's letterbox.
+
+### Firebase
+**Meaning:** Google's app development platform offering managed backend services such as authentication, Firestore and Realtime Database, cloud functions, hosting, analytics, crash reporting and push messaging, with SDKs for mobile and web.
+**Usage:** "For the prototype, use Firebase Auth and Firestore so we don't have to run a backend."
+**Related:** Firebase Cloud Messaging (FCM), Backend-as-a-Service, crash reporter, serverless
+**Plain:** A set of ready-made online services from Google that apps can plug into for sign-in, storing data and sending messages, without running their own servers.
+**Simple:** Renting a fully equipped office instead of building one from scratch.
+
+### native app (native mobile app)
+**Meaning:** An app built with a platform's own SDKs and languages, such as Swift with UIKit or SwiftUI on iOS and Kotlin with Android SDK or Compose on Android. It gets full API access and platform look and performance, at the cost of separate codebases.
+**Usage:** "The camera features push us toward a native app; the cross-platform plugin can't do RAW capture."
+**Related:** cross-platform framework, Swift, Kotlin, WebView
+**Plain:** An app built specifically for one type of phone, using that phone maker's own tools, so it fits and runs best there.
+**Simple:** A suit tailored to one person versus an off-the-rack one meant to fit everyone.
+
+### StatefulWidget and StatelessWidget (Flutter)
+**Meaning:** Flutter's two basic widget kinds: a StatelessWidget's output depends only on its configuration, while a StatefulWidget has a separate State object that holds mutable data and triggers a rebuild when setState is called.
+**Usage:** "Make the counter a StatefulWidget; the header can stay a StatelessWidget."
+**Related:** Flutter, BuildContext (Flutter), composable function, Recomposition (Compose)
+**Plain:** In Flutter apps, some screen pieces never change once drawn, while others remember information and redraw when it changes.
+**Simple:** A printed sign versus a scoreboard that updates every time someone scores.

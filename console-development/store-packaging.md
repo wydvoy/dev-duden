@@ -643,3 +643,17 @@
 **Related:** external storage, install size, hardware budgets, storage quota
 **Plain:** Where a game is installed, either inside the console or on a plug-in drive, following console rules. The choice can change how fast the game loads and whether it's allowed to run.
 **Simple:** The same game loads quickly from the console's built-in storage but slowly from an old plug-in drive.
+
+### progressive install (play while installing)
+**Meaning:** Packaging a game in prioritized chunks so the player can start once an initial set is downloaded or copied, while the rest installs in the background. Console stores provide this through chunked package formats and install-order manifests.
+**Usage:** "Put the tutorial in the first chunk so progressive install lets people play in minutes."
+**Related:** asset manifest (asset index file), patching, content delivery
+**Plain:** Progressive install lets you start playing a game before it has fully downloaded, because the first parts you need arrive first.
+**Simple:** Like starting a box set's first episode while the rest of the series is still downloading.
+
+### Steam depots and branches (SteamPipe)
+**Meaning:** SteamPipe is Steam's content delivery system: depots are sets of files (per platform, language or DLC) bundled into a build, and branches are named, optionally password-protected channels such as beta, so a build can be tested before going live on the default branch.
+**Usage:** "Push the build to the qa branch first, then set it live on default once it's signed off."
+**Related:** beta channel, build pipeline (CI pipeline), patch, early access (beta access, pre-launch access)
+**Plain:** Steam's way of storing a game's files in groups and offering different versions, like a test version for some players before everyone gets it.
+**Simple:** Like a shop that keeps a test batch on a back shelf for a few customers before stocking the main shelf.

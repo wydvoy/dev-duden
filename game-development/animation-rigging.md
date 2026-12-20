@@ -419,3 +419,318 @@
 **Related:** dynamic spring bone, follow-through, cloth / soft body
 **Plain:** Movement that trails behind the main action with a delay, like hair, cloth, ears or a backpack still swinging after the body stops. This follow-through makes motion feel physical.
 **Simple:** A runner stops suddenly; the ponytail keeps swinging forward, then settles.
+
+### animation clip (animation sequence)
+**Meaning:** A single named piece of animation data, such as walk, jump or reload, storing keyframed curves for bones or properties over time. Clips are played, looped, blended and layered by the animation system and can carry events.
+**Usage:** "Add a footstep event to the run animation clip at each heel contact."
+**Related:** keyframe animation, blend tree, animation layers and avatar masks, root motion
+**Plain:** One saved piece of movement for a character, like a walk or a jump, that the game can play when needed.
+**Simple:** Like a single short dance routine on a tape that can be played, looped or mixed with another.
+
+### animation layers and avatar masks (upper-body blending)
+**Meaning:** Animation layers stack animations on top of each other, and a mask limits a layer to certain bones, for example playing a reload on the upper body while the legs keep running. Layers blend by weight, either overriding or additively.
+**Usage:** "Put aiming on an upper-body layer with an avatar mask so strafing keeps the leg animation."
+**Related:** pose blending (animation blending, crossfade), animation clip, additive animation, blend tree
+**Plain:** A way to play different movements on different parts of a character's body at once, like waving the arms while the legs keep walking.
+**Simple:** Like patting your head while your legs keep walking: two actions, each controlling different body parts.
+
+### gimbal lock
+**Meaning:** The loss of one rotational degree of freedom when Euler-angle rotations align two axes, so changing either produces the same motion and interpolation behaves badly. Quaternions avoid it, which is why many engines store and blend rotations as quaternions.
+**Usage:** "The camera flips at straight up because of gimbal lock; interpolate with quaternions, not Euler angles."
+**Related:** quaternion, Euler angles, transform, slerp
+**Plain:** A problem with describing rotations as three separate turns: in certain positions two of the turns line up and you lose one direction of movement.
+**Simple:** Like a camera tripod tilted straight up, where turning left and rolling sideways suddenly do the same thing.
+
+### keyframe animation (keyframing)
+**Meaning:** Animating by setting values, such as positions, rotations or colours, at specific times (keyframes) and letting software interpolate between them using curves. The basis of most hand-authored animation.
+**Usage:** "Keyframe the door at frame 0 and 30, then ease out the curve so it slows as it opens."
+**Related:** animation clip, easing curves (bezier tangents), linear interpolation, tweening
+**Plain:** Making something move by setting where it should be at a few key moments and letting the computer fill in the movement between them.
+**Simple:** Like drawing a ball at the start and end of a throw and having a flipbook fill in every page between.
+
+### rigging (character rig)
+**Meaning:** Building the skeleton of bones and joints inside a 3D model, binding the mesh to it and adding controls, constraints and IK so animators can pose the character easily. Happens between modelling and animation.
+**Usage:** "The rig needs a foot roll control and IK on the legs before animation starts."
+**Related:** skin weights, skinning / vertex skinning, control bones vs deform bones, IK/FK switching (snap and blend)
+**Plain:** Giving a 3D character a hidden skeleton and handy controls so animators can move it like a puppet.
+**Simple:** Like putting a wire frame and strings inside a puppet so it can be posed.
+
+### skin weights (weight painting, vertex weights)
+**Meaning:** Per-vertex values saying how strongly each bone influences that vertex during skinning, normally summing to one and limited to a few bones per vertex. Weight painting tunes them so joints bend smoothly.
+**Usage:** "The shoulder collapses when the arm lifts; repaint the skin weights between clavicle and upper arm."
+**Related:** rigging, skinning / vertex skinning, skinning limits, corrective blendshapes
+**Plain:** Settings that decide how much each bone in a character's skeleton pulls on each point of its skin, so it bends smoothly.
+**Simple:** Like how bending your elbow stretches nearby skin a lot and skin on your shoulder only a little.
+
+### 12 principles of animation
+**Meaning:** A set of guidelines from classic hand-drawn animation, including squash and stretch, anticipation, staging, timing, arcs, follow-through, slow in and slow out, secondary action, exaggeration and appeal, still used to judge and teach game animation.
+**Usage:** "Run it against the 12 principles: the jump has no anticipation and the landing has no follow-through."
+**Related:** squash and stretch, timing and spacing (animation), arcs (animation principle), secondary motion (overlapping action)
+**Plain:** Twelve classic rules animators use to make moving characters feel alive and believable, such as stretching on a fast jump or moving in curves.
+**Simple:** Like the basic rules of cooking, such as season, taste and rest the meat, that make any dish better.
+
+### walk cycle and run cycle (locomotion cycle)
+**Meaning:** A looping animation of one full stride, two steps, that returns to its starting pose so it can repeat seamlessly; its speed must match how fast the character actually moves to avoid foot sliding.
+**Usage:** "The new run cycle covers 3.2 meters per loop, so set the blend space speed to match or the feet slide."
+**Related:** stride scaling and foot sliding, in-place animation, 1D and 2D blend spaces, root motion
+**Plain:** A short animation of a character taking two steps that plays over and over without a visible jump, so it looks like continuous walking or running.
+**Simple:** Like a flip book of two steps that you can flip through endlessly and the person seems to keep walking.
+
+### motion capture (mocap)
+**Meaning:** Recording real performers' movement with optical markers, inertial suits or markerless video, then solving it onto a digital skeleton to produce animation data; widely used for realistic game locomotion, combat and cutscenes.
+**Usage:** "We'll mocap the melee set next week; book a stunt performer for the falls."
+**Related:** performance capture (body, face and voice), mocap cleanup and solving, retargeting, skeletal animation (skeleton)
+**Plain:** Recording how a real person moves, using special suits or cameras, and turning it into movement for a game character.
+**Simple:** Like tracing a dancer's moves with dots on their joints, then making a cartoon follow the same dots.
+
+### bone (skeleton joint)
+**Meaning:** A single transform in a character's skeleton hierarchy, with a position, rotation and scale relative to its parent; animation moves bones, and skin weights let each bone pull nearby mesh vertices with it.
+**Usage:** "Add a bone for the holster so the pistol attaches there instead of to the pelvis."
+**Related:** skeletal animation (skeleton), skin weights (weight painting, vertex weights), rigging (character rig), control bones vs deform bones
+**Plain:** One of the invisible pieces inside a 3D character's body that animators move; the character's surface bends along with it.
+**Simple:** Like the stick inside a hand puppet's arm: move the stick and the fabric arm follows.
+
+### animation montage (one-shot layered animation)
+**Meaning:** In Unreal Engine, an asset that plays one or more animation clips on demand from code, split into named sections and slots, often on just the upper body; used for attacks, reloads and interactions on top of the locomotion state machine.
+**Usage:** "Play the reload as a montage in the upper-body slot so the legs keep running."
+**Related:** animation clip (animation sequence), animation layers and avatar masks (upper-body blending), animation notifiers, animation state graph (locomotion state machine)
+**Plain:** A one-off animation, like swinging a sword, that the game plays on top of normal movement when needed, often just for the arms and upper body.
+**Simple:** Like waving while you keep walking: your legs carry on and only your arm does something new.
+
+### hit reaction (flinch, stagger)
+**Meaning:** The animation, often combined with physics, that plays when a character is struck, ranging from a small additive flinch that keeps control to a full stagger that interrupts actions; it is key to combat readability and feel.
+**Usage:** "Light hits should be additive flinches; only the heavy attack should play the full stagger and cancel the enemy's swing."
+**Related:** additive animation, physical animation (powered ragdoll), hitstop (hit pause), game feel
+**Plain:** The way a game character jerks or stumbles when hit, showing clearly that the attack landed.
+**Simple:** Like a boxer's head snapping back after a punch, so everyone watching can tell it connected.
+
+### smear frames (animation smears)
+**Meaning:** Deliberately distorted in-between frames or meshes that stretch, multiply or blur a fast-moving body part across its path, borrowed from 2D animation to convey speed when a motion happens in too few frames to read.
+**Usage:** "The sword swing is only three frames, so add a smear mesh on the middle one or it just pops."
+**Related:** squash and stretch, 12 principles of animation, motion blur, keyframe animation (keyframing)
+**Plain:** Single stretched or blurred drawings slipped into very fast animations, so the eye can follow the motion instead of seeing a jump.
+**Simple:** Like a cartoon cat's paw drawn as a long streak for one frame when it swipes very fast.
+
+### timing and spacing (animation)
+**Meaning:** Timing is how many frames an action takes; spacing is how far the pose moves between frames. Together they decide speed, weight and easing, so the same poses can feel heavy or light.
+**Usage:** "The poses are fine, it's the spacing: bunch the keys up at the top of the jump so it hangs."
+**Related:** 12 principles of animation, easing curves (bezier tangents), keyframe animation (keyframing), anticipation
+**Plain:** Timing is how long a movement lasts; spacing is how far things move from one moment to the next. Together they make motion feel heavy, light, fast or slow.
+**Simple:** Like a bouncing ball that zips past the ground and slows near the top of each bounce, which makes it feel real.
+
+### blocking pass and spline pass (animation workflow)
+**Meaning:** Stages of keyframe animation: blocking sets key poses with stepped, non-interpolated keys to lock timing and storytelling; the spline pass switches to curve interpolation and refines in-betweens, arcs and easing.
+**Usage:** "Show me the blocking before you spline it; the timing of the vault is what we need to approve."
+**Related:** keyframe animation (keyframing), tangent types (auto / clamped / broken keys), dope sheet and graph editor workflow, timing and spacing (animation)
+**Plain:** Two steps animators use: first set the main poses to check timing, then smooth the movement between them.
+**Simple:** Like sketching a drawing's main shapes in pencil first, then going over it with clean, smooth lines.
+
+### idle animation (idle breaks, fidgets)
+**Meaning:** The looping animation a character plays when standing still, often with occasional variations such as looking around, shifting weight or stretching, which keep the character from looking frozen.
+**Usage:** "Add two idle breaks so the hero doesn't stand like a statue while players read the menu."
+**Related:** animation state graph (locomotion state machine), secondary motion (overlapping action), animation clip (animation sequence), walk cycle and run cycle (locomotion cycle)
+**Plain:** The small movements a game character makes while standing still, like breathing or glancing around, so it looks alive.
+**Simple:** Like someone waiting for a bus who shifts their weight, checks their watch and looks down the road.
+
+### locomotion starts, stops and pivots (transition animations)
+**Meaning:** Short animations that bridge movement states, accelerating from idle, braking to a stop and planting to change direction, so locomotion shows weight and momentum instead of snapping between loops.
+**Usage:** "Without stop animations the character halts instantly; add a two-foot stop and a run pivot."
+**Related:** distance matching, animation state graph (locomotion state machine), turn-in-place animation, motion matching
+**Plain:** Extra animations for when a character starts moving, stops or turns sharply, so it looks like it has real weight instead of snapping in place.
+**Simple:** Like a runner leaning forward to start, skidding a little to stop and planting a foot to turn.
+
+### 8-way directional locomotion (strafe blend)
+**Meaning:** A locomotion setup with separate walk or run clips for eight directions, forward, back, sideways and diagonals, blended by movement angle so a character can face one way while moving another, as in shooters.
+**Usage:** "The backwards-left strafe pops because there's no clip for it; we need the full 8-way set."
+**Related:** 1D and 2D blend spaces, aim offset (aim pose blending), orientation warping, blend-space parameters (speed / direction)
+**Plain:** Animations for moving in eight directions, including sideways and diagonally, that blend together so a character can walk one way while facing another.
+**Simple:** Like a soccer goalkeeper shuffling sideways and backwards while always facing the ball.
+
+### aim offset (aim pose blending)
+**Meaning:** An additive blend space of aiming poses, typically up, down, left and right, driven by the aim yaw and pitch, layered over locomotion so the upper body points the weapon where the player looks.
+**Usage:** "The aim offset only goes to 60 degrees pitch; shooting straight up bends the spine backwards."
+**Related:** additive animation, 1D and 2D blend spaces, aim / look-at constraint, 8-way directional locomotion (strafe blend)
+**Plain:** A set of poses for pointing up, down, left and right that blend together, so a character's arms and chest follow where the player aims.
+**Simple:** Like a garden hose you point anywhere while your legs keep walking along the path.
+
+### transition conditions and exit time (animation state machine)
+**Meaning:** The rules that move an animation state machine from one state to another: conditions test parameters such as speed or grounded, and exit time makes a transition wait until the current clip reaches a set point.
+**Usage:** "The attack can't be cancelled because the transition has exit time on; turn it off and use the combo window condition."
+**Related:** animation state graph (locomotion state machine), pose blending (animation blending, crossfade), Finite State Machine (FSM), animation notifiers
+**Plain:** The rules that decide when a character switches from one animation to another, like 'when speed goes up, start running', or 'only after the punch finishes'.
+**Simple:** Like a dance rule: change partners only when the music hits the chorus.
+
+### mocap cleanup and solving
+**Meaning:** Solving converts raw motion-capture data, marker positions or sensor readings, into joint rotations on a skeleton; cleanup then fixes gaps, marker swaps, jitter, foot sliding and contact errors before the data is game-ready.
+**Usage:** "The raw takes are in, but solving and cleanup will take a week before any of it hits the engine."
+**Related:** motion capture (mocap), animation cleanup (penetration and foot-skate fixes), retargeting, skeletal animation (skeleton)
+**Plain:** Turning the raw data from recorded actors into clean character movement, then fixing glitches like shaky hands or sliding feet.
+**Simple:** Like transcribing a noisy interview recording, then fixing the mistakes and filling in the bits that dropped out.
+
+### performance capture (body, face and voice)
+**Meaning:** Recording an actor's body motion, facial performance and voice at the same time, usually with a head-mounted camera and mocap suit, so a character's acting stays in sync; standard for story-driven cutscenes.
+**Usage:** "The finale is a performance capture shoot, so the voice actors have to be on the stage, not in the booth."
+**Related:** motion capture (mocap), facial capture (head-mounted cameras, ARKit blendshapes), cutscene (cinematic, in-engine cinematic), lip sync (phoneme to viseme)
+**Plain:** Recording an actor's movement, facial expressions and voice all at once, so a game character's acting matches perfectly.
+**Simple:** Like filming a stage play with sensors on the actors, so a cartoon character can copy every gesture, look and line.
+
+### facial capture (head-mounted cameras, ARKit blendshapes)
+**Meaning:** Recording an actor's facial expressions, from head-mounted cameras, phone depth cameras or video, and converting them into blendshape weights or rig controls; ARKit's 52 standard blendshapes are a common lightweight target.
+**Usage:** "For the indie pipeline we capture faces on a phone and map the 52 ARKit blendshapes to our rig."
+**Related:** facial rig with blendshapes (FACS-based face), performance capture (body, face and voice), blend shapes (morph targets, shape keys), lip sync (phoneme to viseme)
+**Plain:** Filming a person's face and turning their expressions into movement for a 3D character's face.
+**Simple:** Like a puppet that smiles, frowns and raises its eyebrows exactly when you do in front of the camera.
+
+### twist bones (roll bones)
+**Meaning:** Extra bones placed along a limb, such as the forearm or upper arm, that take a fraction of the end joint's twist, spreading rotation along the mesh so it doesn't collapse when the wrist or shoulder rotates.
+**Usage:** "The forearm pinches when the wrist turns; add two twist bones to spread the roll."
+**Related:** candy-wrapper effect, helper bones and corrective joints, skin weights (weight painting, vertex weights), linear blend skinning vs dual quaternion skinning
+**Plain:** Extra hidden bones in a character's arm or leg that share out the twisting motion, so the skin doesn't pinch when a hand rotates.
+**Simple:** Like twisting a long sock from both ends and the middle, rather than all at the ankle where it would bunch up.
+
+### auto-rigging (Mixamo, Rigify, AccuRig)
+**Meaning:** Tools that generate a skeleton, skin weights and sometimes controls for a character automatically or from a few placed markers, giving a usable rig in minutes; good for prototypes and standard humanoids, less so for unusual anatomy.
+**Usage:** "Auto-rig the placeholder in Mixamo for the prototype; the real character gets a hand-built rig."
+**Related:** rigging (character rig), skin weights (weight painting, vertex weights), skeletal animation (skeleton), retargeting
+**Plain:** Tools that automatically add a moveable skeleton to a 3D character, so it can be animated without hours of manual setup.
+**Simple:** Like a kit that slips a jointed wire frame into any doll, so you can bend and pose it right away.
+
+### cloth painting (character cloth weights)
+**Meaning:** Painting per-vertex values on a character's clothing mesh, such as maximum distance from the skinned position or stiffness, to control which parts follow the skeleton and which parts simulate freely; skirts, capes and coats rely on it.
+**Usage:** "Paint the cape's top row to zero max distance so it stays pinned to the shoulders."
+**Related:** cloth / soft body, skin weights (weight painting, vertex weights), secondary motion (overlapping action), physics asset
+**Plain:** Marking which parts of a character's clothes stay stuck to the body and which can swing freely when the game simulates the cloth.
+**Simple:** Like sewing a cape firmly at the collar while letting the bottom flap in the wind.
+
+### Spine (2D skeletal animation tool)
+**Meaning:** A commercial 2D animation tool that rigs flat image parts to bones, meshes and constraints and exports compact animation data played by runtimes for many engines; widely used for mobile and 2D game characters.
+**Usage:** "Export the hero from Spine as JSON with the atlas; the Unity runtime picks it up directly."
+**Related:** skeletal animation (skeleton), sprite (2D sprite, sprite renderer), Live2D (2D deformation animation), skin weights (weight painting, vertex weights)
+**Plain:** A program for animating 2D game characters by attaching cut-out picture pieces to a moveable skeleton, instead of drawing every frame.
+**Simple:** Like a paper puppet with pinned joints that you can pose and move, rather than redrawing the puppet for each pose.
+
+### uncanny valley
+**Meaning:** The dip in viewer comfort when a character looks almost but not quite human; small flaws in realistic faces, eyes or motion feel eerie, so teams either push fidelity very high or choose stylisation.
+**Usage:** "The NPC faces are in the uncanny valley; the dead eyes are worse than the stylised ones we had."
+**Related:** facial rig with blendshapes (FACS-based face), eye blink and gaze control, performance capture (body, face and voice), stylized art
+**Plain:** The creepy feeling people get when a digital character looks nearly, but not quite, like a real human.
+**Simple:** Like a wax museum figure that looks real at a glance, but gets unsettling the longer you stare.
+
+### arcs (animation principle)
+**Meaning:** The animation principle that most natural movement follows curved paths rather than straight lines; animators track arcs of hands, heads and props, and broken arcs read as mechanical or jittery.
+**Usage:** "Track the fist in the graph editor; the arc kinks halfway through the punch."
+**Related:** 12 principles of animation, timing and spacing (animation), dope sheet and graph editor workflow, easing curves (bezier tangents)
+**Plain:** The rule that living things usually move along smooth curves, not straight lines, so animation looks natural.
+**Simple:** Like a hand swinging while walking: it traces a smooth curve, not a straight back-and-forth line.
+
+### pose-to-pose vs straight-ahead animation
+**Meaning:** Two keyframing approaches: pose-to-pose plans key poses first and fills in between, giving control over timing; straight-ahead animates frame after frame from start to end, giving spontaneity for fire, hair or chaotic motion.
+**Usage:** "Do the attack pose-to-pose so we can tune the timing, but animate the hair straight-ahead."
+**Related:** keyframe animation (keyframing), blocking pass and spline pass (animation workflow), 12 principles of animation, timing and spacing (animation)
+**Plain:** Two ways to animate: plan the main positions first and fill the gaps, or draw each moment in order from start to finish.
+**Simple:** Like planning a road trip by key stops first, or just driving and deciding each turn as you go.
+
+### distance matching
+**Meaning:** A technique that drives start, stop and pivot animations by the remaining or travelled distance instead of time, picking the animation frame whose stored distance matches the character's real movement so feet plant exactly where it stops.
+**Usage:** "With distance matching the stop animation lands exactly on the target, no more sliding at variable speeds."
+**Related:** locomotion starts, stops and pivots (transition animations), stride scaling and foot sliding, motion warping (target-aligned animation), orientation warping
+**Plain:** A trick that plays a character's stopping or starting animation based on how far it is from where it will stop, so its feet land in the right place.
+**Simple:** Like timing your last few steps to stop exactly at a crosswalk line, however fast you were walking.
+
+### orientation warping
+**Meaning:** A procedural adjustment that rotates the lower body and counter-rotates the spine so a forward locomotion clip matches the character's actual movement direction, reducing the number of directional clips needed and preventing foot sliding.
+**Usage:** "Orientation warping covers the diagonals, so we only need forward, back and side clips."
+**Related:** 8-way directional locomotion (strafe blend), animation warping (stride and attitude warping), distance matching, foot planting / foot locking (IK foot placement)
+**Plain:** Twisting a character's hips and legs on the fly toward where it is really moving, so one running animation works for many directions.
+**Simple:** Like turning your legs to walk diagonally while keeping your chest facing the shop window.
+
+### inertialization (inertial blending)
+**Meaning:** An animation transition method that switches to the new pose immediately and then decays the leftover offset from the old pose using its velocity, instead of evaluating both animations during a crossfade; it looks smoother and costs less.
+**Usage:** "Use inertialization on the hit reaction blend; the crossfade evaluates two poses and still looks floaty."
+**Related:** pose blending (animation blending, crossfade), motion matching, animation state graph (locomotion state machine), animation update cost (pose evaluation budget)
+**Plain:** A way to switch between animations smoothly by jumping to the new one straight away and gently fading out the old movement's leftover momentum.
+**Simple:** Like a dancer changing steps without stopping, letting the old motion fade naturally into the new one.
+
+### sync groups and sync markers (animation synchronization)
+**Meaning:** Ways to keep blended animations in step: a sync group makes clips follow one leader's normalised time, and sync markers such as left-foot-down and right-foot-down align clips of different lengths by matching events.
+**Usage:** "Add foot sync markers to the walk and jog so the blend doesn't cross the legs."
+**Related:** 1D and 2D blend spaces, pose blending (animation blending, crossfade), footstep event timing (animation notifies on footfalls), walk cycle and run cycle (locomotion cycle)
+**Plain:** Ways to keep two blending animations in step, like making sure the left foot lands at the same moment in both a walk and a jog.
+**Simple:** Like two drummers following the same beat so their rhythms line up when they play together.
+
+### helper bones and corrective joints
+**Meaning:** Extra non-animated bones driven by rules or expressions from main joints, for example to bulge a bicep or keep volume at the elbow and shoulder, improving deformation where plain skinning fails.
+**Usage:** "Add a helper bone at the knee driven by the bend angle; the joint collapses when he crouches."
+**Related:** twist bones (roll bones), corrective blendshapes (pose-dependent fix-ups), driven key, control bones vs deform bones
+**Plain:** Extra hidden bones that move automatically to keep a character's elbows, knees and shoulders looking natural when they bend.
+**Simple:** Like padding inside a mascot costume that keeps the elbows round instead of flattening when the arm bends.
+
+### linear blend skinning vs dual quaternion skinning (LBS vs DQS)
+**Meaning:** Two vertex skinning methods: linear blend skinning averages bone matrices, which is fast but loses volume at twisted or sharply bent joints; dual quaternion skinning blends rotations properly and keeps volume, at a small extra cost and with some bulging.
+**Usage:** "Switch the shoulder region to dual quaternion skinning; LBS turns the twist into a candy wrapper."
+**Related:** skinning / vertex skinning, candy-wrapper effect, twist bones (roll bones), skin weights (weight painting, vertex weights)
+**Plain:** Two ways of making a 3D character's skin follow its bones: one is simpler and faster but can pinch at twisting joints, the other keeps shapes fuller.
+**Simple:** Like two ways of folding a garden hose: one kinks it flat, the other keeps it round at the bend.
+
+### candy-wrapper effect
+**Meaning:** A skinning artefact where a joint, typically the wrist or forearm, collapses to a thin pinched neck when twisted, because linear blend skinning averages rotations; fixed with twist bones, correctives or dual quaternion skinning.
+**Usage:** "Rotating the wrist 180 degrees gives a candy-wrapper effect; add twist bones to the forearm."
+**Related:** linear blend skinning vs dual quaternion skinning (LBS vs DQS), twist bones (roll bones), helper bones and corrective joints, skin weights (weight painting, vertex weights)
+**Plain:** A visual glitch where a 3D character's arm or wrist twists and pinches thin in the middle, like the ends of a sweet wrapper.
+**Simple:** Like twisting the ends of a toffee wrapper until the middle becomes a skinny neck.
+
+### space switching (dynamic parenting)
+**Meaning:** A rig feature that lets an animator change what a control follows, such as world, hips, chest or a held prop, during a shot while keeping its position, so a hand can stay on a weapon or a foot stay planted.
+**Usage:** "Switch the left hand IK to rifle space during the reload so it stays on the magazine."
+**Related:** rigging (character rig), copy transform / parent constraint, IK/FK switching (snap and blend), control rig
+**Plain:** A rig option that lets an animator change what a character's hand or foot is attached to, like switching from the body to an object it holds.
+**Simple:** Like holding a railing while walking, then letting go and holding your bag instead without your hand jumping.
+
+### stretchy IK and ribbon spine
+**Meaning:** Rig features for stylised motion: stretchy IK lets a limb lengthen past its rest length to reach its goal instead of locking straight, and a ribbon spine drives joints from a flexible surface so torsos and limbs bend in smooth curves.
+**Usage:** "Turn on stretchy IK for the cartoon arms, and use a ribbon spine so the torso can bend like rubber."
+**Related:** IK/FK (Inverse/Forward Kinematics), squash and stretch, rigging (character rig), control rig
+**Plain:** Rig tricks that let a cartoon character's arms stretch longer when reaching, and its body bend in smooth bendy curves.
+**Simple:** Like a rubber-hose cartoon arm that stretches to grab a cup across the table.
+
+### ML deformer (machine-learned deformation)
+**Meaning:** A trained neural network that predicts high-quality mesh deformation, such as muscle, flesh or cloth-like folds, from a character's pose, approximating an expensive offline simulation at real-time cost; Unreal ships one as the ML Deformer framework.
+**Usage:** "Train the ML deformer on the muscle sim so the arms bulge at runtime without simulating flesh."
+**Related:** corrective blendshapes (pose-dependent fix-ups), skinning / vertex skinning, neural network, cloth / soft body
+**Plain:** A small AI model that has learned how a character's muscles and skin bulge in each pose, and quickly recreates that while the game runs.
+**Simple:** Like an artist who has sketched an arm thousands of times and can instantly draw how it bulges in any position.
+
+### pose asset and pose library
+**Meaning:** Stored collections of named poses, such as hand shapes, facial expressions or key body poses, that animators apply or blend by weight; a pose asset is the engine runtime version used for facial animation and corrective poses.
+**Usage:** "Drive the hand grips from the pose asset instead of keying every finger."
+**Related:** blend shapes (morph targets, shape keys), facial rig with blendshapes (FACS-based face), additive animation, keyframe animation (keyframing)
+**Plain:** A saved set of ready-made poses, like a fist or a smile, that animators can quickly apply or mix instead of posing everything by hand.
+**Simple:** Like a drawer of rubber stamps with different faces you can stamp onto any page.
+
+### crowd animation (vertex animation textures, animation instancing)
+**Meaning:** Techniques for animating hundreds or thousands of characters cheaply, such as baking animation into vertex animation textures, sharing poses across instances, GPU instancing and animation LOD, instead of evaluating a full skeleton per character.
+**Usage:** "The stadium crowd uses vertex animation textures, so 10,000 fans are one instanced draw call."
+**Related:** GPU instancing (instanced rendering), animation LOD and pose culling, impostor sprites (billboard impostors), Mass Entity (Unreal Mass, MassAI)
+**Plain:** Cheap ways to animate huge crowds in a game, such as sharing the same few movements among many characters, so it doesn't slow the game down.
+**Simple:** Like a stadium wave where every fan does the same simple move, rather than each one dancing differently.
+
+### Live2D (2D deformation animation)
+**Meaning:** A tool and runtime that animates a single layered 2D illustration by deforming its parts with meshes and parameters, giving drawn characters head turns, breathing and expressions; common in visual novels, gacha games and virtual streaming avatars.
+**Usage:** "The portrait is rigged in Live2D, so she blinks and turns her head without new drawings."
+**Related:** Spine (2D skeletal animation tool), blend shapes (morph targets, shape keys), sprite (2D sprite, sprite renderer), facial rig with blendshapes (FACS-based face)
+**Plain:** A tool that brings a flat drawing to life by gently bending and moving its layers, so a character can blink, breathe and tilt their head.
+**Simple:** Like a paper portrait cut into layers that you nudge and bend so the character seems to look around.
+
+### wrinkle maps
+**Meaning:** Normal maps blended in by facial or body pose, such as frowning, raised brows or bent elbows, to show creases that appear only in that pose; weights usually come from blendshape or joint values, and masks limit them to regions.
+**Usage:** "Drive the forehead wrinkle map from the brow-raise blendshape so the lines only appear when he's surprised."
+**Related:** normal map, facial rig with blendshapes (FACS-based face), corrective blendshapes (pose-dependent fix-ups), blend shapes (morph targets, shape keys)
+**Plain:** Extra surface detail that adds creases to a character's skin only when they make certain expressions, like frowning.
+**Simple:** Like forehead lines that appear when you raise your eyebrows and vanish when you relax.
+
+### IK retargeter (animation retargeting rig)
+**Meaning:** An engine tool, such as Unreal's IK Retargeter, that transfers animation between skeletons with different proportions or bone names by mapping bone chains and using IK goals, so hands and feet still reach the right places.
+**Usage:** "Run the mocap through the IK Retargeter; copying rotations alone puts the short character's hands through the table."
+**Related:** retargeting, T-pose vs A-pose (reference pose for retargeting), IK/FK (Inverse/Forward Kinematics), retargeting ground offset
+**Plain:** A tool that copies animations from one character to another with a different body shape, so a short character's hands still land in the right spot.
+**Simple:** Like tailoring one dance routine for a taller partner so their hands still meet in the same place.

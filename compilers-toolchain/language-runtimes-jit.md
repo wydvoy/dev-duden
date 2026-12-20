@@ -571,3 +571,17 @@
 **Related:** interpreter, type feedback, profile
 **Plain:** An interpreter tracks what types of data are used and which paths are taken during a program's run. This data helps the compiler make better decisions when converting code to machine language.
 **Simple:** You run a program, and it notes which numbers are used and which choices are made. Later, the compiler uses these notes to make the program run faster.
+
+### JVM (Java Virtual Machine)
+**Meaning:** A virtual machine that loads and runs Java bytecode with garbage collection and JIT compilation. Java, Kotlin, Scala and Clojure all compile to it, so their programs run on any platform with a JVM.
+**Usage:** "The service is fine; the JVM was just spending seconds in GC pauses."
+**Related:** JIT compilation, garbage collection, bytecode
+**Plain:** The JVM is a program that runs Java-style software on any computer. Code is built once and the JVM handles the differences between machines.
+**Simple:** Like a universal adapter that lets one appliance work in any country's sockets.
+
+### WebAssembly (Wasm)
+**Meaning:** A portable, sandboxed binary instruction format that languages such as C, C++ and Rust compile to, running at near-native speed in browsers and standalone runtimes. It interoperates with JavaScript and host APIs through imports and exports.
+**Usage:** "We compiled the image codec to Wasm so the browser decodes it client-side."
+**Related:** WASM modules (WebAssembly plugins), JavaScript, sandbox
+**Plain:** WebAssembly is a compact format that lets programs written in many languages run fast and safely inside web browsers and other hosts.
+**Simple:** Like a shipping container: any factory can pack goods into it and any port can handle it.

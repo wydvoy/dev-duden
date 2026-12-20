@@ -489,3 +489,10 @@
 **Related:** localisation, DLC packaging, package versioning, region codes
 **Plain:** A language pack holds a game's content for one region's language and is submitted separately. It must be certified with the base game, and a pack whose version doesn't match fails at install.
 **Simple:** A studio updates its game but sends a Spanish pack built for the older version. The install check finds the mismatch and the pack fails.
+
+### Steam Deck Verified (Deck compatibility rating)
+**Meaning:** Valve's compatibility program that reviews Steam games on Steam Deck and labels them Verified, Playable, Unsupported or Unknown, based on controller support, default resolution, legible text and whether launchers or anti-cheat work.
+**Usage:** "We're one step from Deck Verified; the launcher still needs a mouse to click Play."
+**Related:** Proton (Steam Play), Steam Input, certification (platform certification, compliance testing), docked vs handheld mode (hybrid console modes)
+**Plain:** A rating Valve gives games on its Steam Deck handheld, showing how well each game works there, from fully checked to not supported.
+**Simple:** Like a 'works with this charger' sticker on a box: it tells buyers the game runs well on their handheld.

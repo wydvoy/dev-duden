@@ -223,3 +223,17 @@
 **Related:** OVF, package, hypervisor, appliance
 **Plain:** OVF is an open standard for packaging a virtual computer so it can be shared. OVA is that package bundled into one file.
 **Simple:** You download one file, double-click it, and a complete, ready-to-run virtual computer appears in your app.
+
+### guest OS and host OS
+**Meaning:** In virtualisation, the host OS runs on the physical machine and provides or controls the hypervisor, while a guest OS runs inside a virtual machine on top of it. Guests are isolated from the host and from each other.
+**Usage:** "The guest OS sees four vCPUs, but the host is oversubscribed so they're slower than they look."
+**Related:** virtual machine (VM), Hypervisor Type 1 (bare-metal), Guest Additions / Tools
+**Plain:** When one computer runs another pretend computer inside it, the real computer's system is the host and the system inside the pretend computer is the guest.
+**Simple:** A homeowner (host) rents out a room to a lodger (guest) who lives there but has their own locked space.
+
+### virtual machine (VM)
+**Meaning:** A software-defined computer with its own virtual CPU, memory, disks and network, running a full guest operating system on a hypervisor, usually with hardware virtualisation support. Many isolated VMs can share one physical server.
+**Usage:** "Spin up a VM with the old OS version to reproduce the customer's bug."
+**Related:** guest OS and host OS, Hypervisor Type 1 (bare-metal), container, snapshot
+**Plain:** A pretend computer created by software that runs inside a real computer. It behaves like a separate machine with its own operating system.
+**Simple:** Like a flat inside an apartment building: separate front door and rooms, but sharing the same building.

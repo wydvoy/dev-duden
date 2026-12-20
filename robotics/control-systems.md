@@ -558,3 +558,31 @@
 **Related:** Auto-tuning, Ultimate Gain, Oscillation
 **Plain:** An automatic tuning method that switches the output on and off to make the system wobble steadily, then uses that wobble to choose controller gains.
 **Simple:** Tapping a swing on and off until it rocks evenly, then using its rhythm to set your pushes.
+
+### impedance control
+**Meaning:** A control strategy that regulates the dynamic relationship between a robot's motion and contact force, making it behave like a programmable mass-spring-damper. It allows safe, compliant interaction with people and the environment.
+**Usage:** "Use impedance control for the insertion so the arm gives a little instead of jamming the peg."
+**Related:** force control, admittance control, compliance, joint torque
+**Plain:** A way of controlling a robot so it pushes back gently, like a spring, when it touches something, instead of forcing its way.
+**Simple:** Like a hand that yields softly when someone bumps it, instead of a stiff, locked arm.
+
+### position / velocity / torque control (control modes)
+**Meaning:** The command interfaces a joint or motor controller accepts: a target position, a target velocity, or a target torque (effort). Higher-level controllers choose the mode; torque control enables compliant and force-based behaviors.
+**Usage:** "Switch the joints to torque control; position mode fights the contact too hard."
+**Related:** PID Controller, Joint Torque, impedance control, ros2_control
+**Plain:** The different kinds of orders a robot's motor can take: go to this angle, move at this speed, or push with this strength.
+**Simple:** Telling a driver "park at that spot", "drive at 50", or "press the pedal halfway".
+
+### state-space model (state-space representation)
+**Meaning:** A model of a dynamic system as first-order differential equations in a state vector, in linear form ẋ = Ax + Bu and y = Cx + Du relating state, inputs and outputs. It is the basis for modern control and estimation such as LQR and Kalman filters.
+**Usage:** "Linearize the arm around hover and write it as a state-space model before designing the LQR."
+**Related:** State Feedback, Kalman filter, LQR, State Estimation
+**Plain:** A math description of a system using a short list of numbers that capture its current condition and rules for how they change.
+**Simple:** A car described by its position and speed, plus how pressing pedals changes them.
+
+### trajectory tracking control
+**Meaning:** Control that makes a robot follow a time-parameterized reference trajectory, correcting position and velocity errors along the way, typically with feedforward from the reference plus feedback such as PID or MPC.
+**Usage:** "Tracking error spikes in the corners, so add velocity feedforward to the trajectory tracking control."
+**Related:** Trajectory, Feedforward Control, Model Predictive Control (MPC), PID Controller
+**Plain:** Steering a robot so it stays on a planned path at the planned times, constantly fixing small errors.
+**Simple:** Like a runner pacing alongside a moving pace car, speeding up or slowing down to stay level with it.

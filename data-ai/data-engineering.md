@@ -734,3 +734,31 @@
 **Related:** Data observability, Regression test, Incident management
 **Plain:** A production failure where data is outdated, wrong or missing, breaking the reports or apps that use it. Afterward, a written review and new checks are expected.
 **Simple:** The cafeteria menu screen shows last week's meals, and everyone lines up for food that isn't there.
+
+### data cleaning (data wrangling, data cleansing)
+**Meaning:** Fixing raw data before analysis or training: handling missing values, removing duplicates, correcting types and formats, normalizing units and filtering outliers or bad records. It typically takes much of a data project's time.
+**Usage:** "Half the 'users' were test accounts, so data cleaning came before any modeling."
+**Related:** Data profiling (dataset profiling), exploratory data analysis (EDA), ETL
+**Plain:** Data cleaning means fixing messy data, like removing duplicates, filling gaps and correcting errors, before using it.
+**Simple:** Like washing and sorting vegetables before cooking: bruised and duplicate ones go, the rest get trimmed.
+
+### OLAP vs OLTP
+**Meaning:** OLTP (online transaction processing) handles many small, concurrent reads and writes of individual records; OLAP (online analytical processing) runs large scans and aggregations over historical data. They usually use different storage layouts and systems.
+**Usage:** "Don't run that report on the OLTP database; query the warehouse."
+**Related:** data warehouse, columnar storage, row-oriented storage
+**Plain:** OLTP systems handle everyday actions like orders and payments one by one. OLAP systems analyze large amounts of past data for reports. Each is built for its job.
+**Simple:** A shop till ringing up each sale versus the accountant totalling a year of receipts.
+
+### pandas (Python DataFrame library)
+**Meaning:** The standard Python library for in-memory tabular data, built around the DataFrame, a table of labeled columns with vectorized operations for filtering, joining, grouping and reshaping.
+**Usage:** "It's only a few million rows, so pandas handles it; no need for Spark."
+**Related:** DataFrame, Jupyter notebook, Spark (Apache Spark)
+**Plain:** pandas is a popular Python tool for working with tables of data, like a spreadsheet you control with code.
+**Simple:** Like a spreadsheet where every sort and filter is a written step you can rerun.
+
+### Spark (Apache Spark, PySpark)
+**Meaning:** A distributed data processing engine that runs SQL, DataFrame and machine learning jobs in parallel across a cluster, keeping intermediate data in memory where possible. PySpark is its Python API.
+**Usage:** "The join shuffles 2 TB, so the Spark job needs more executors."
+**Related:** pandas (Python DataFrame library), data lake, ETL
+**Plain:** Spark is a tool for processing huge amounts of data by splitting the work across many computers at once.
+**Simple:** Like splitting a giant stack of forms among a hundred clerks, then combining their totals.
