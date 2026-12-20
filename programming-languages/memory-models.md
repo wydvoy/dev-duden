@@ -522,3 +522,10 @@
 **Related:** happens-before, relaxed, acquire, release
 **Plain:** A setting on a shared-memory operation that says which other memory changes must be visible to other threads around it. Options range from relaxed (no ordering) to strict, fully ordered.
 **Simple:** You post Dinner ready only after setting the table, so anyone who reads the note can count on finding plates.
+
+### shallow copy vs deep copy
+**Meaning:** A shallow copy duplicates only the top-level object, so nested objects are still shared by reference; a deep copy recursively duplicates everything it references. Mutating nested data in a shallow copy also changes the original.
+**Usage:** "The spread operator is only a shallow copy, so editing the nested settings changed the original."
+**Related:** reference semantics, value semantics, immutability, aliasing
+**Plain:** A shallow copy copies the outer container but still shares the items inside; a deep copy duplicates everything, inside and out.
+**Simple:** Copying a folder of shortcuts versus copying the actual files they point to.

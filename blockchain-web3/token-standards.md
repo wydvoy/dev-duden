@@ -310,3 +310,38 @@
 **Related:** Blacklist, seize, compliance
 **Plain:** An issuer can stop someone from moving their token balance by using a freeze function, often because of legal issues or security threats.
 **Simple:** A game admin locks a player's coins so they can't spend them, maybe because they broke the rules.
+
+### airdrop (token airdrop)
+**Meaning:** Distributing tokens for free to many addresses, often to early users or holders as a reward or to spread governance. Large airdrops usually use a Merkle tree so recipients claim their own share.
+**Usage:** "The airdrop claim uses a Merkle proof so we don't pay gas to send to every address."
+**Related:** token (crypto token), hash tree (Merkle tree sense), address
+**Plain:** An airdrop is when a crypto project gives free tokens to many people, often early users, to reward them or spread ownership.
+**Simple:** Like a shop mailing free vouchers to its regular customers.
+
+### EIP (Ethereum Improvement Proposal)
+**Meaning:** A design document proposing a change or standard for Ethereum, from core protocol upgrades to application conventions. EIPs move through statuses such as draft and final, and ERCs are the application-level subset.
+**Usage:** "That fee change is EIP-1559; read the spec before changing the gas logic."
+**Related:** ERC (Ethereum Request for Comments), Base Fee (EIP-1559), Ethereum
+**Plain:** An EIP is a written proposal for changing or standardizing something in Ethereum. The community reviews it before it is adopted.
+**Simple:** Like a numbered motion submitted at a town meeting before it can become a rule.
+
+### ERC (Ethereum Request for Comments)
+**Meaning:** An EIP category defining application-level standards, such as token interfaces, that contracts follow so wallets and apps interoperate. Examples are ERC-20 fungible tokens and ERC-721 NFTs.
+**Usage:** "It's a plain ERC-20, so every wallet shows the balance without custom code."
+**Related:** EIP (Ethereum Improvement Proposal), token (crypto token), NFT
+**Plain:** An ERC is an agreed standard for how certain Ethereum programs, like tokens, should behave, so all apps and wallets can work with them.
+**Simple:** Like standard plug shapes: any device with the right plug fits any socket.
+
+### NFT (non-fungible token)
+**Meaning:** A token with a unique ID, usually following ERC-721 or ERC-1155, recording ownership of a specific item such as art, a ticket or an in-game asset. The media is usually stored off-chain and referenced by metadata.
+**Usage:** "The NFT just points to a metadata URL, so pin it on IPFS or the image can vanish."
+**Related:** ERC (Ethereum Request for Comments), NFT Metadata, token (crypto token)
+**Plain:** An NFT is a one-of-a-kind digital token that records who owns a particular item, like a piece of art or a ticket.
+**Simple:** Like a numbered concert ticket: each one is unique, unlike interchangeable banknotes.
+
+### token (crypto token)
+**Meaning:** A digital asset issued by a smart contract on an existing blockchain, as opposed to the chain's native coin. Tokens can represent currency, governance rights, stablecoins or unique items, typically following an ERC standard.
+**Usage:** "Users need ETH for gas even though they're only moving the token."
+**Related:** ERC (Ethereum Request for Comments), cryptocurrency, NFT, smart contract
+**Plain:** A token is a digital asset created by a program on an existing blockchain, rather than the blockchain's own built-in currency.
+**Simple:** Like arcade tokens issued by one arcade, used inside a country that has its own official money.

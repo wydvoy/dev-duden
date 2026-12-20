@@ -623,3 +623,30 @@
 **Plain:** A zero-copy hardware pipeline keeps video frames on the graphics chip from start to finish of encoding, never copying them back to main memory, which keeps it fast.
 **Simple:** Instead of carrying each dish back and forth between two kitchens, the cook prepares everything at one station, so food comes out faster.
 
+### FFmpeg (libavcodec, libavformat, libav* libraries)
+**Meaning:** An open-source command-line toolkit and set of libraries for decoding, encoding, transcoding, filtering, muxing and streaming almost any audio and video format. Its libraries power many players, editors and encoding pipelines.
+**Usage:** "Just remux it with FFmpeg using -c copy; there's no need to re-encode."
+**Related:** transcoding, muxing, ffprobe / mediainfo concepts, codec
+**Plain:** A free, widely used program that can open, convert, cut and combine almost any audio or video file.
+**Simple:** A universal kitchen gadget that can chop, blend, slice and juice almost any ingredient.
+
+### video resolution names (SD, HD, 720p, 1080p, 4K UHD, 8K)
+**Meaning:** Common names for frame sizes: SD around 480 or 576 lines, HD 1280×720, Full HD 1920×1080, 4K UHD 3840×2160 and 8K 7680×4320. The trailing p or i means progressive or interlaced scanning.
+**Usage:** "Cap the mobile ladder at 1080p; 4K UHD renditions just burn bandwidth on phones."
+**Related:** encoding ladder, rendition, progressive video, interlaced video
+**Plain:** Labels for how many dots make up each video picture. Higher numbers, like 4K, mean more detail and bigger files.
+**Simple:** Like photo prints: a postcard, a poster and a billboard of the same picture.
+
+### SCTE-35 (ad cue markers, splice information)
+**Meaning:** A standard for signalling splice points, such as ad breaks and programme boundaries, inside a video stream. Markers travel in MPEG-TS or are carried into HLS and DASH manifests so downstream systems can insert or replace ads.
+**Usage:** "The ad didn't play because the SCTE-35 cue arrived after the segment boundary."
+**Related:** VAST and VMAP (video ad serving templates), ad marker insertion (live pipeline), MPEG-TS (transport stream), manifest (streaming manifest)
+**Plain:** SCTE-35 is a standard signal hidden inside a TV stream that says "an ad break starts here" or "the show resumes here".
+**Simple:** Like a stage manager's cue card telling the crew exactly when the interval begins.
+
+### WebVTT (Web Video Text Tracks)
+**Meaning:** A plain-text subtitle and caption format with timed cues, optional styling and positioning, used by the HTML track element and supported in HLS and DASH. Files usually use the .vtt extension.
+**Usage:** "Convert the SRT to WebVTT and add it as a subtitle rendition in the HLS manifest."
+**Related:** sidecar subtitle track, closed captions, subtitle conversion, HLS (HTTP Live Streaming)
+**Plain:** WebVTT is a simple text file format that holds subtitles with timings, so web video players show the right words at the right moment.
+**Simple:** A script with timestamps: "0:05 to 0:08 — Where are you going?"

@@ -419,3 +419,45 @@
 **Related:** dynamic spring bone, follow-through, cloth / soft body
 **Plain:** Movement that trails behind the main action with a delay, like hair, cloth, ears or a backpack still swinging after the body stops. This follow-through makes motion feel physical.
 **Simple:** A runner stops suddenly; the ponytail keeps swinging forward, then settles.
+
+### animation clip (animation sequence)
+**Meaning:** A single named piece of animation data, such as walk, jump or reload, storing keyframed curves for bones or properties over time. Clips are played, looped, blended and layered by the animation system and can carry events.
+**Usage:** "Add a footstep event to the run animation clip at each heel contact."
+**Related:** keyframe animation, blend tree, animation layers and avatar masks, root motion
+**Plain:** One saved piece of movement for a character, like a walk or a jump, that the game can play when needed.
+**Simple:** Like a single short dance routine on a tape that can be played, looped or mixed with another.
+
+### animation layers and avatar masks (upper-body blending)
+**Meaning:** Animation layers stack animations on top of each other, and a mask limits a layer to certain bones, for example playing a reload on the upper body while the legs keep running. Layers blend by weight, either overriding or additively.
+**Usage:** "Put aiming on an upper-body layer with an avatar mask so strafing keeps the leg animation."
+**Related:** pose blending (animation blending, crossfade), animation clip, additive animation, blend tree
+**Plain:** A way to play different movements on different parts of a character's body at once, like waving the arms while the legs keep walking.
+**Simple:** Like patting your head while your legs keep walking: two actions, each controlling different body parts.
+
+### gimbal lock
+**Meaning:** The loss of one rotational degree of freedom when Euler-angle rotations align two axes, so changing either produces the same motion and interpolation behaves badly. Quaternions avoid it, which is why many engines store and blend rotations as quaternions.
+**Usage:** "The camera flips at straight up because of gimbal lock; interpolate with quaternions, not Euler angles."
+**Related:** quaternion, Euler angles, transform, slerp
+**Plain:** A problem with describing rotations as three separate turns: in certain positions two of the turns line up and you lose one direction of movement.
+**Simple:** Like a camera tripod tilted straight up, where turning left and rolling sideways suddenly do the same thing.
+
+### keyframe animation (keyframing)
+**Meaning:** Animating by setting values, such as positions, rotations or colours, at specific times (keyframes) and letting software interpolate between them using curves. The basis of most hand-authored animation.
+**Usage:** "Keyframe the door at frame 0 and 30, then ease out the curve so it slows as it opens."
+**Related:** animation clip, easing curves (bezier tangents), linear interpolation, tweening
+**Plain:** Making something move by setting where it should be at a few key moments and letting the computer fill in the movement between them.
+**Simple:** Like drawing a ball at the start and end of a throw and having a flipbook fill in every page between.
+
+### rigging (character rig)
+**Meaning:** Building the skeleton of bones and joints inside a 3D model, binding the mesh to it and adding controls, constraints and IK so animators can pose the character easily. Happens between modelling and animation.
+**Usage:** "The rig needs a foot roll control and IK on the legs before animation starts."
+**Related:** skin weights, skinning / vertex skinning, control bones vs deform bones, IK/FK switching (snap and blend)
+**Plain:** Giving a 3D character a hidden skeleton and handy controls so animators can move it like a puppet.
+**Simple:** Like putting a wire frame and strings inside a puppet so it can be posed.
+
+### skin weights (weight painting, vertex weights)
+**Meaning:** Per-vertex values saying how strongly each bone influences that vertex during skinning, normally summing to one and limited to a few bones per vertex. Weight painting tunes them so joints bend smoothly.
+**Usage:** "The shoulder collapses when the arm lifts; repaint the skin weights between clavicle and upper arm."
+**Related:** rigging, skinning / vertex skinning, skinning limits, corrective blendshapes
+**Plain:** Settings that decide how much each bone in a character's skeleton pulls on each point of its skin, so it bends smoothly.
+**Simple:** Like how bending your elbow stretches nearby skin a lot and skin on your shoulder only a little.

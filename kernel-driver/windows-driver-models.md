@@ -368,3 +368,38 @@
 **Related:** Function Driver, Bus Driver, Device Stack
 **Plain:** For each device, one piece of software records that the device exists, and the driver that makes it work sits on top of that record. They form a matched pair.
 **Simple:** A school lists a new student on the roster. Then a teacher is assigned to that exact name and handles the student's lessons.
+
+### BSOD (blue screen of death, stop error)
+**Meaning:** The Windows stop screen shown when the kernel hits an unrecoverable error and halts with a bugcheck code. The system typically writes a crash dump that can be analysed to find the faulty driver or hardware.
+**Usage:** "The BSOD says DRIVER_IRQL_NOT_LESS_OR_EQUAL; grab the minidump and run !analyze."
+**Related:** Bugcheck Code, crash dump, Bugcheck 0xD1 (DRIVER_IRQL_NOT_LESS_OR_EQUAL), device driver
+**Plain:** BSOD (blue screen of death) is the blue error screen Windows shows when it hits a serious problem and has to stop completely.
+**Simple:** A car's engine cutting out with every warning light on at once.
+
+### Hardware Abstraction Layer (Windows HAL, hal.dll)
+**Meaning:** The low-level Windows kernel layer that hides platform-specific hardware details such as interrupt controllers, timers and multiprocessor setup from the rest of the kernel and drivers. It lets one kernel run on different chipsets.
+**Usage:** "That timer behaviour comes from the HAL, not our driver; it differs between ACPI platforms."
+**Related:** operating system kernel, ACPI (Advanced Configuration and Power Interface), Interrupt Controller, WDM (Windows Driver Model)
+**Plain:** A bottom layer of Windows that hides differences between computer hardware, so the rest of the system works the same on many machines.
+**Simple:** A universal travel adapter that lets one plug work in any country's socket.
+
+### NTSTATUS (STATUS_SUCCESS)
+**Meaning:** The 32-bit status code type returned by Windows kernel and native APIs, encoding severity, facility and code. STATUS_SUCCESS is 0, and drivers test results with NT_SUCCESS(), which treats success and informational codes as passing.
+**Usage:** "Return the NTSTATUS from IoCallDriver instead of hardcoding STATUS_SUCCESS."
+**Related:** IRP (I/O Request Packet), Completion Routine, Dispatch Routine, exit code
+**Plain:** A numeric result code Windows system code returns to say whether an operation worked, and if not, what went wrong.
+**Simple:** A delivery slip ticked "delivered", "left with neighbour" or "address not found".
+
+### WDF (Windows Driver Frameworks)
+**Meaning:** Microsoft's object-based driver framework family, made up of KMDF for kernel-mode and UMDF for user-mode drivers. It handles Plug and Play, power management and I/O queueing defaults, cutting much of the boilerplate raw WDM requires.
+**Usage:** "Write it as a WDF driver; hand-rolling PnP and power IRPs in WDM isn't worth it."
+**Related:** KMDF (Kernel-Mode Driver Framework), UMDF (User-Mode Driver Framework), WDM (Windows Driver Model), WDK (Windows Driver Kit)
+**Plain:** WDF (Windows Driver Frameworks) is a ready-made toolkit that handles the routine parts of writing Windows hardware drivers, so developers only write the device-specific bits.
+**Simple:** A flat-pack kitchen kit with hinges and drawers pre-made; you only choose the doors.
+
+### WDK (Windows Driver Kit)
+**Meaning:** Microsoft's kit of headers, libraries, build integration, samples and tools such as Driver Verifier and signing utilities for developing, testing and deploying Windows drivers. It plugs into Visual Studio alongside the Windows SDK.
+**Usage:** "Install the WDK matching the target OS build or the INF validation will fail."
+**Related:** WDF (Windows Driver Frameworks), Driver Signature, INF (Information File), Test Signing
+**Plain:** WDK (Windows Driver Kit) is the official bundle of tools and files needed to build and test hardware drivers for Windows.
+**Simple:** A model kit with the parts, glue, paint and instructions all in one box.

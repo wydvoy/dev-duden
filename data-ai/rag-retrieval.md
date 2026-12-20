@@ -475,3 +475,10 @@
 **Related:** MRR, Recall@k, Reranking
 **Plain:** A score for a ranked list that rewards placing the most useful items near the top, with items graded by how useful they are. It is the standard way to compare search orderings.
 **Simple:** A playlist scores higher when your favourite songs come first and the merely okay ones come later.
+
+### vector search (similarity search, k-NN search, ANN search)
+**Meaning:** Finding the stored vectors closest to a query vector under a distance such as cosine or Euclidean. Exact k-nearest-neighbor search is slow at scale, so systems use approximate nearest neighbor (ANN) indexes like HNSW or IVF.
+**Usage:** "Embed the question, run a vector search for the top 10 chunks, then rerank."
+**Related:** Embedding (vector), Vector database, HNSW, IVF index (inverted file index)
+**Plain:** Searching by meaning rather than exact words: items are turned into lists of numbers, and the search finds the ones whose numbers are closest to the question's.
+**Simple:** Asking a shop for "something like this song" and getting tracks that feel similar, not ones with the same title.

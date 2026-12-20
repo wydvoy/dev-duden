@@ -505,3 +505,17 @@ Terms for choosing and executing a port: wrapper, source port or rewrite, and th
 **Related:** release symbols, crash parity, crash reporting port
 **Plain:** The lookup maps that link compiled program code back to its original source are archived with every released build. Ports need their own careful archiving.
 **Simple:** Every released version gets its matching map filed away, so any later crash report can be decoded.
+
+### conditional compilation (#ifdef)
+**Meaning:** Including or excluding source code at build time based on defined symbols or configuration, typically with preprocessor directives such as #if and #ifdef in C/C++ or cfg attributes in Rust. Used for platform-specific code.
+**Usage:** "Wrap the Windows path code in an ifdef so the Linux build doesn't see it."
+**Related:** preprocessor, build configuration, feature flag, cross-platform
+**Plain:** Marking parts of a program so they are only included when building for certain systems or settings.
+**Simple:** A printed manual with a "Europe only" page that's left out of copies printed for the US.
+
+### SDL (Simple DirectMedia Layer)
+**Meaning:** A cross-platform C library that abstracts windowing, input, audio, timers and basic graphics or GPU context setup across Windows, macOS, Linux, mobile and consoles. Widely used in games, emulators and ports.
+**Usage:** "Moving the input and audio code to SDL got the port running on Linux in a week."
+**Related:** cross-platform, porting, OpenGL, game loop
+**Plain:** A free toolkit that handles windows, keyboard, controllers and sound the same way on many systems, so games are easier to move between them.
+**Simple:** A universal remote that works with any TV brand, so you learn one set of buttons.

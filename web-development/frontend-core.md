@@ -484,3 +484,80 @@ Browser fundamentals: the DOM and BOM, the render tree, the event loop, workers,
 **Related:** compositing layer, stacking context, paint
 **Plain:** A style hint telling the browser an element is about to animate a certain property, so it prepares a separate layer early. Using it too much wastes memory on layers that never change.
 **Simple:** A stagehand wheels a prop onto its own cart before the scene; leave every prop on carts, and the backstage overflows.
+
+### AJAX (Asynchronous JavaScript and XML)
+**Meaning:** The technique of exchanging data with a server in the background from JavaScript, originally via XMLHttpRequest and now usually fetch with JSON, and updating part of the page without a full reload.
+**Usage:** "The comment form posts via AJAX so the page doesn't jump back to the top."
+**Related:** fetch API, XMLHttpRequest, JSON, single-page application (SPA)
+**Plain:** A way for a web page to fetch or send information in the background and update just one part of the page without reloading everything.
+**Simple:** Like a waiter refilling your glass without making you leave and re-enter the restaurant.
+
+### browser DevTools (developer tools)
+**Meaning:** The inspection and debugging tools built into browsers for viewing the DOM and styles, stepping through JavaScript, examining network requests, profiling performance and inspecting storage.
+**Usage:** "Open DevTools, check the Network tab, the API is returning a 401."
+**Related:** browser console (console.log), DOM (Document Object Model), DevTools (embedded), source map
+**Plain:** A set of tools built into web browsers that lets developers look inside a page, see what it loads, and find and fix problems.
+**Simple:** Like lifting a car's bonnet with gauges attached, so a mechanic can see what's happening.
+
+### Canvas API (`<canvas>`)
+**Meaning:** An HTML element and JavaScript API for immediate-mode 2D drawing of pixels, shapes, text and images onto a bitmap; WebGL and WebGPU use the same element for 3D. Drawn content has no DOM, so it needs separate accessibility handling.
+**Usage:** "Render the 10,000-point chart on a canvas, SVG gets slow at that size."
+**Related:** SVG (Scalable Vector Graphics), WebGL, requestAnimationFrame
+**Plain:** A blank drawing area on a web page that code can paint pictures, charts or games onto, pixel by pixel.
+**Simple:** Like a whiteboard the page draws on with markers; once drawn, the marks are just ink, not separate objects.
+
+### UI component
+**Meaning:** A reusable, self-contained piece of a user interface, such as a button, form field or card, that bundles its markup, styling and behaviour and is configured through inputs. Apps are built by composing components into trees.
+**Usage:** "Make the date picker a shared UI component instead of copying it into each page."
+**Related:** props (component properties), component state (UI state), design system, React
+**Plain:** A ready-made building block of an app's screen, like a button or menu, that can be reused in many places.
+**Simple:** Like a standard window design a builder can put into any house.
+
+### browser console (console.log)
+**Meaning:** The DevTools panel that shows messages logged by scripts with console.log, warn and error, along with browser errors and warnings, and lets developers run JavaScript against the live page.
+**Usage:** "Check the console, there's an uncaught TypeError when the page loads."
+**Related:** browser DevTools (developer tools), logging, source map
+**Plain:** A panel in the browser's developer tools where web pages print messages and errors, and where developers can type commands to test things.
+**Simple:** Like a car's dashboard warning lights plus a notepad where the mechanic can try things.
+
+### DOM manipulation
+**Meaning:** Changing a page at runtime from JavaScript by creating, updating, moving or removing DOM nodes and their attributes, styles and content. Frequent, unbatched changes can trigger costly layout and repaint.
+**Usage:** "Batch the DOM manipulation in a fragment; appending 500 rows one by one forces layout each time."
+**Related:** DOM (Document Object Model), DOM node, layout thrashing, virtual DOM
+**Plain:** Using code to change a web page after it has loaded, like adding a new item to a list or hiding a message.
+**Simple:** Like rearranging furniture in a room while guests are already inside.
+
+### event listener (addEventListener)
+**Meaning:** A function registered on a DOM target with addEventListener to run when a given event, such as click, input or keydown, fires on it or bubbles to it. Listeners must be removed when no longer needed to avoid leaks.
+**Usage:** "Attach one event listener to the list and use delegation instead of one per row."
+**Related:** event bubbling, event delegation, Passive event listener, callback (callback)
+**Plain:** A bit of code that waits for something to happen on a web page, like a click or a key press, and then reacts.
+**Simple:** Like a doorbell: nothing happens until someone presses it, then it rings.
+
+### props (component properties)
+**Meaning:** The inputs a parent passes to a child UI component, such as data values and callback functions. Props are read-only in the child; changing them from the parent re-renders the child with new values.
+**Usage:** "Pass the user as a prop instead of reading it from global state inside the avatar."
+**Related:** UI component, component state (UI state), prop drilling, React
+**Plain:** Settings handed from one part of an app's screen to a smaller part inside it, telling it what to show.
+**Simple:** Like a parent giving a child a shopping list: the child uses it but doesn't rewrite it.
+
+### PWA (progressive web app)
+**Meaning:** A web app that uses a web app manifest, a service worker and HTTPS so it can be installed to the home screen, work offline or on poor networks, and use some device features like push notifications.
+**Usage:** "Make the field app a PWA so technicians can open it offline."
+**Related:** service worker, web app manifest, offline-first
+**Plain:** A website that can be installed like an app on a phone or computer and keeps working even with a weak or missing internet connection.
+**Simple:** Like a takeaway menu you can keep in your drawer, not one you only see at the restaurant.
+
+### component state (UI state)
+**Meaning:** Data owned and updated by a UI component, such as whether a menu is open or what is typed in a field. Updating state causes the framework to re-render the component and its children.
+**Usage:** "Keep the open/closed flag in component state; nothing else needs it."
+**Related:** props (component properties), UI component, state management, Hooks (React / RN)
+**Plain:** Information a part of the screen remembers about itself, like whether a menu is open. When it changes, that part redraws.
+**Simple:** Like a light switch remembering whether it's on or off, and the room changing when you flip it.
+
+### URL (Uniform Resource Locator)
+**Meaning:** The address of a web resource, made of a scheme, host, optional port, path, query string and fragment, as in https://example.com/docs?q=css#top. It tells the client which protocol to use and where to find the resource.
+**Usage:** "Put the filter state in the URL so people can share the search."
+**Related:** percent-encoding (URL encoding), path parameter (route parameter), query string, DNS
+**Plain:** A web address, like the one in a browser's address bar, that says exactly where something is on the internet.
+**Simple:** Like a full postal address: country, city, street and flat number, each narrowing it down.

@@ -256,3 +256,38 @@
 **Related:** Blind signing, hardware wallet, verification
 **Plain:** Clear signing means the signing device shows readable details, like the recipient and amount, before you approve. This helps you spot a wrong or unexpected transaction.
 **Simple:** Your phone shows a message: 'Send 5 tokens to Alice.' You check it's correct, then tap approve.
+
+### account nonce (transaction nonce)
+**Meaning:** A per-account counter included in each transaction in account-model chains; transactions must use consecutive nonces, which orders them and prevents replay. A gap leaves later transactions pending.
+**Usage:** "Nonce 41 is stuck, so everything after it is queued; replace it with a higher fee."
+**Related:** nonce, transaction (blockchain transaction), account model vs UTXO model
+**Plain:** An account nonce is a counter that numbers each transaction from an account. It keeps them in order and stops the same one being reused.
+**Simple:** Like numbered cheques: cheque 42 cannot clear before 41, and each number works once.
+
+### address (blockchain address)
+**Meaning:** A public identifier that funds and calls are sent to, derived from a public key or a contract's creation data. On Ethereum it is a 20-byte hex string; Bitcoin uses several encoded formats.
+**Usage:** "Double-check the checksum on that address before you send anything."
+**Related:** Address Derivation, crypto wallet, transaction
+**Plain:** A blockchain address is like an account number that others can send crypto to. It is made from a public key and is safe to share.
+**Simple:** Like your email address: share it freely so people can send things, but only your password opens the inbox.
+
+### browser extension wallet (injected wallet)
+**Meaning:** A crypto wallet that runs as a browser extension and injects a provider object into web pages, letting dApps request accounts and signatures that the user approves in a pop-up. MetaMask is the best-known example.
+**Usage:** "If no injected wallet is found, fall back to WalletConnect for mobile users."
+**Related:** crypto wallet, dApp, Hot Wallet
+**Plain:** A browser extension wallet is a crypto wallet added to your web browser. Websites can ask it to approve payments, and you confirm each one.
+**Simple:** Like a card reader at the shop till that always asks you to confirm before charging.
+
+### crypto wallet (wallet)
+**Meaning:** Software or hardware that stores private keys, derives addresses and signs transactions. The coins themselves stay on the blockchain; the wallet controls them by holding the keys.
+**Usage:** "Back up the seed phrase before funding the wallet."
+**Related:** HD Wallet (Hierarchical Deterministic), Hardware Wallet, address, custodial vs non-custodial wallet
+**Plain:** A crypto wallet keeps the secret keys that prove you own your coins and lets you approve payments. The coins themselves live on the blockchain.
+**Simple:** Like a keyring: the money stays in the safe, but whoever holds the key controls it.
+
+### custodial vs non-custodial wallet
+**Meaning:** A custodial wallet is one where a provider such as an exchange holds the private keys for you; a non-custodial wallet keeps keys under the user's sole control, so the user bears full responsibility for backups.
+**Usage:** "Onboarding uses a custodial wallet, then users can export to non-custodial later."
+**Related:** crypto wallet, CEX (centralized exchange), Hot Wallet
+**Plain:** With a custodial wallet, a company holds your secret keys for you. With a non-custodial one, only you hold them, and losing them means losing access.
+**Simple:** Leaving your valuables in a hotel safe run by staff versus keeping them in your own lockbox.

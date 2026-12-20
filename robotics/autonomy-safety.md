@@ -712,3 +712,17 @@
 **Related:** Redundancy, SIL, Channels
 **Plain:** The number of faults a safety part can have while still doing its safety job.
 **Simple:** A robot has two stop switches wired side by side. One breaks, and the other still stops the robot.
+
+### imitation learning (learning from demonstration, behavior cloning)
+**Meaning:** Training a robot policy from expert demonstrations instead of a hand-written reward; behavior cloning is the simplest form, using supervised learning on state-action pairs. It suffers from compounding errors when the robot drifts off the demonstrated states.
+**Usage:** "We collected a hundred teleop demos and trained a behavior cloning policy for the pick task."
+**Related:** reinforcement learning, policy, teleoperation, distribution shift
+**Plain:** Teaching a robot a skill by showing it examples of a person doing the task, which it then learns to copy.
+**Simple:** Like learning to fold shirts by watching someone fold a hundred of them and copying their moves.
+
+### perception stack (robot perception)
+**Meaning:** The set of software modules that turn raw sensor data from cameras, LiDAR, radar and IMUs into a usable model of the world, such as detected objects, segmentation, tracks and occupancy maps, for planning and control.
+**Usage:** "The planner is fine; the perception stack is dropping pedestrians at the edge of the LiDAR range."
+**Related:** sensor fusion, object detection, SLAM, LiDAR
+**Plain:** The part of a robot's software that makes sense of what its cameras and sensors pick up, turning it into objects and obstacles.
+**Simple:** Like your eyes and brain turning light into "there's a chair two steps ahead".

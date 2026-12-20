@@ -405,3 +405,24 @@
 **Related:** Streaming, Throughput, Serving
 **Plain:** A server stops writing an answer partway through when the user disconnects or a limit is reached. This avoids wasting hardware time on an answer nobody will read.
 **Simple:** A cook stops making a pizza the moment the customer cancels the order, instead of baking it anyway.
+
+### GPU (graphics processing unit)
+**Meaning:** A processor with thousands of simple cores that run many operations in parallel, originally for graphics and now the main hardware for training and running neural networks because of its high throughput on matrix math.
+**Usage:** "Training fits on one GPU, but serving needs four to hit the latency target."
+**Related:** VRAM (GPU memory), CUDA, tensor core
+**Plain:** A GPU is a computer chip that does many small calculations at once. It was built for graphics and now powers most AI.
+**Simple:** One chef cooks one dish expertly; a GPU is a hundred cooks each making a simple part at once.
+
+### max tokens (max output tokens)
+**Meaning:** A request parameter capping how many tokens a language model may generate in its response. Output stops when the cap is reached, which can cut answers off mid-sentence, and it bounds cost and latency.
+**Usage:** "The JSON was truncated because max tokens was too low; check the stop reason."
+**Related:** token, context window, stop sequence
+**Plain:** Max tokens sets the longest answer an AI model is allowed to write. If it hits the limit, the answer is cut off.
+**Simple:** Like a word limit on an essay: you stop when you reach it, finished or not.
+
+### VRAM (video RAM, GPU memory)
+**Meaning:** The dedicated high-bandwidth memory on a GPU that holds model weights, activations, KV cache and textures. Its size usually sets the largest model or batch that fits on one device.
+**Usage:** "The 70B model doesn't fit in VRAM at 16-bit, so we quantize it."
+**Related:** GPU (graphics processing unit), GPU memory budget (VRAM budget), quantization
+**Plain:** VRAM is the graphics chip's own fast memory. The bigger it is, the larger the AI models and games it can handle.
+**Simple:** Like the size of a workbench: bigger projects need more space to lay out.

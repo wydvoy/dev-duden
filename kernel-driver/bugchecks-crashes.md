@@ -298,3 +298,10 @@
 **Related:** Page Frame, Database, Driver Write, 0x19E
 **Plain:** PFN_LIST_CORRUPT: the list Windows uses to track every page (fixed-size block) of physical memory has been damaged.
 **Simple:** The hotel's room list gets scrambled, so staff no longer know which rooms are empty or taken.
+
+### Bugcheck 0xD1 (DRIVER_IRQL_NOT_LESS_OR_EQUAL)
+**Meaning:** A Windows stop error raised when a kernel-mode driver accesses pageable or invalid memory while running at DISPATCH_LEVEL or higher IRQL. Common causes are touching paged-out data, freed memory or a bad pointer in a DPC or ISR.
+**Usage:** "The dump shows 0xD1 in our DPC; it's reading a buffer from paged pool at dispatch level."
+**Related:** IRQL, BSOD (blue screen of death), DPC, paged pool
+**Plain:** A Windows crash caused by a hardware driver reading memory it wasn't allowed to touch at that moment.
+**Simple:** Like a surgeon reaching for a tool that was put away in another room mid-operation.

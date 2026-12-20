@@ -468,3 +468,38 @@
 **Related:** platform holders, certification, marketing materials, regional listings
 **Plain:** A game store has rules for how a game's page must look: its screenshots, trailers, price display and information about refunds. Pages that break the rules get rejected.
 **Simple:** You upload a trailer full of fancy movie scenes not from the actual game. The store refuses it until you show real play.
+
+### cutscene (cinematic, in-engine cinematic)
+**Meaning:** A scripted, usually non-interactive sequence that advances the story, authored on a sequencer timeline with camera cuts, animation, audio and events. In-engine cutscenes render in real time; pre-rendered ones play as video.
+**Usage:** "Make the cutscene in-engine so the player's equipped armour shows up."
+**Related:** sequencer timeline, cine camera (filmback, focal length, sensor size), dialogue system, game state
+**Plain:** A short movie-like scene in a game where the player watches the story instead of playing.
+**Simple:** Like a short film shown between rounds of a game show, where the contestants stop playing and just watch.
+
+### game object (GameObject, actor, node)
+**Meaning:** The basic placeable thing in a scene, with a transform, to which components or scripts attach behaviour and data. Engines name it differently: GameObject in Unity, Actor in Unreal, Node in Godot.
+**Usage:** "Make the pickup a game object with a trigger collider and a rotate script."
+**Related:** transform, scene, component, prefab
+**Plain:** Any single thing in a game world, like a player, a tree or a door, that can be given looks and behaviours.
+**Simple:** Like a blank action figure you can give clothes, a voice and moves by snapping on parts.
+
+### scene (level, map)
+**Meaning:** A container of game objects, lighting and settings that is loaded as a unit, such as a level, menu or test map. Games load, unload and stream scenes, sometimes several at once additively.
+**Usage:** "Load the boss arena as an additive scene so the hub stays in memory."
+**Related:** game object, level streaming, game state, prefab
+**Plain:** One chunk of a game world loaded at a time, like a single level or the main menu, with everything placed in it.
+**Simple:** Like one stage set in a theatre, swapped out between acts.
+
+### transform (position, rotation, scale)
+**Meaning:** The component storing an object's position, rotation and scale, usually relative to a parent so objects form a hierarchy. The engine combines them into a matrix that maps local coordinates to world space.
+**Usage:** "Parent the weapon to the hand bone so its transform follows the animation."
+**Related:** game object, model-view-projection (MVP), quaternion, scene graph
+**Plain:** The information about where an object is in a game world, which way it is turned, and how big it is.
+**Simple:** Like a sticky note on a toy saying where on the table it sits, which way it faces and how much it's shrunk.
+
+### Update, FixedUpdate and LateUpdate (per-frame callbacks)
+**Meaning:** Engine lifecycle callbacks, named this way in Unity: Update runs once per rendered frame for general logic, FixedUpdate runs at a fixed timestep for physics, and LateUpdate runs after all Updates, for example for cameras following animated objects.
+**Usage:** "Apply forces in FixedUpdate and move the camera in LateUpdate so it doesn't jitter."
+**Related:** game loop, fixed timestep, delta time, engine tick
+**Plain:** Hooks where game code runs: one every screen refresh, one at a steady physics rhythm, and one after everything else has moved.
+**Simple:** Like a school day: lessons every period, a fixed bell for breaks, and tidying up after everyone's left.

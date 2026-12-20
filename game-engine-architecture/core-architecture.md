@@ -410,3 +410,17 @@
 **Related:** main thread, render thread, worker thread, thread safety contract
 **Plain:** This is the documented list of threads the engine runs, such as main, drawing, sound and worker threads, and what each one is responsible for. Threads are lines of work running side by side.
 **Simple:** In a restaurant, one person greets guests, one cooks, one washes dishes, and helpers jump in wherever work piles up.
+
+### engine object model (base object class)
+**Meaning:** The engine's root object type and conventions that give objects identity, lifetime management, reflection, serialization and editor integration. Gameplay classes usually derive from it to get these features automatically.
+**Usage:** "Derive the pickup from the engine base object so it shows up in the editor and saves with the level."
+**Related:** engine reflection system (property metadata), asset serialization format, garbage collection
+**Plain:** The basic building block that all things in a game engine are made from, giving each one a name, a way to be saved, and a place in the editor.
+**Simple:** Like every card in a library catalog having the same fields, so any book can be filed, found and lent the same way.
+
+### engine reflection system (property metadata)
+**Meaning:** Engine-level runtime type information describing classes, properties and functions, usually generated from annotations in code. It drives serialization, editor property panels, scripting bindings, networking and undo without hand-written code per type.
+**Usage:** "Mark the field in the reflection system and it'll appear in the editor and replicate automatically."
+**Related:** reflection (reflection), RTTI (run-time type information), reflection-based serialization
+**Plain:** A way for the game engine to know, while running, what fields each kind of object has, so it can save them and show them in tools automatically.
+**Simple:** Like a product label listing every ingredient, so any shop scanner knows what is inside without opening it.

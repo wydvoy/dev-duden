@@ -495,3 +495,45 @@
 **Related:** Exponential, Screw, Transform, Formulation
 **Plain:** A way to work out where a robot arm's tip ends up by combining each joint's screw-like turn-and-slide motion, one after another, from base to tip.
 **Simple:** You apply a shoulder twist, then an elbow twist, then a wrist twist, and your hand lands exactly where expected.
+
+### center of mass (CoM)
+**Meaning:** The mass-weighted average position of all parts of a body or robot, where gravity effectively acts. Keeping its projection within the support area is the core of static balance for legged and mobile robots.
+**Usage:** "With the payload extended, the center of mass leaves the support polygon and the robot tips."
+**Related:** zero moment point (ZMP), support polygon, inertia, balance control
+**Plain:** The balance point of an object or robot, where its weight is effectively centered.
+**Simple:** The spot where a ruler balances on your finger.
+
+### drone (UAV, multirotor, quadcopter)
+**Meaning:** An unmanned aerial vehicle; in robotics usually a multirotor such as a quadcopter, which controls attitude and thrust by varying individual rotor speeds through a flight controller fusing IMU, GNSS and other sensors.
+**Usage:** "The drone holds position fine indoors until the optical flow sensor loses texture."
+**Related:** flight controller, IMU, GNSS / GPS, ESC (Electronic Speed Controller)
+**Plain:** A flying robot with no pilot on board, often with four propellers, that is steered remotely or flies itself.
+**Simple:** A small four-propeller camera drone hovering steadily over a park to film a picnic.
+
+### mobile robot (AMR, AGV)
+**Meaning:** A robot that moves through its environment on wheels, tracks or legs. AGVs (automated guided vehicles) follow fixed paths like lines or markers, while AMRs (autonomous mobile robots) localize and plan their own routes around obstacles.
+**Usage:** "We replaced the AGVs with AMRs so we can change the warehouse layout without new floor tape."
+**Related:** Nav2, SLAM, differential drive, localization
+**Plain:** A robot that drives itself around a place. Some follow fixed tracks on the floor; others find their own way around obstacles.
+**Simple:** A warehouse cart that follows painted lines, versus a robot vacuum that maps your room and steers around chairs.
+
+### pose (6-DoF pose, position and orientation)
+**Meaning:** The combined position and orientation of a rigid body or coordinate frame relative to a reference frame; in 3D it has six degrees of freedom, usually stored as a translation plus a quaternion or rotation matrix.
+**Usage:** "The gripper pose is in the camera frame; transform it to the base frame before planning."
+**Related:** Coordinate Frame, quaternion, PoseStamped, transform
+**Plain:** Where something is and which way it is facing, both together.
+**Simple:** Saying "the cup is on the table edge, handle pointing left" instead of just "on the table".
+
+### revolute joint / prismatic joint
+**Meaning:** The two basic one-degree-of-freedom robot joints: a revolute joint rotates about an axis, measured as an angle, and a prismatic joint slides along an axis, measured as a distance. Chains of them form most manipulators.
+**Usage:** "It's a SCARA, so three revolute joints and one prismatic joint for the vertical axis."
+**Related:** Joint Space, Serial Manipulator, degrees of freedom, URDF
+**Plain:** The two simple ways a robot's joints move: turning like a hinge, or sliding in and out in a straight line.
+**Simple:** A door hinge is revolute; a desk drawer sliding out is prismatic.
+
+### robot arm (robotic manipulator, industrial robot)
+**Meaning:** A programmable mechanical arm made of links connected by joints, ending in an end effector such as a gripper or tool. Industrial arms typically have six axes and perform welding, assembly, packing and material handling.
+**Usage:** "The six-axis robot arm handles palletizing; the cell just feeds it boxes."
+**Related:** Serial Manipulator, End Effector, inverse kinematics, gripper
+**Plain:** A machine shaped like an arm with motorized joints that picks up, moves or works on things, often in factories.
+**Simple:** The big orange arm welding car doors on an assembly line, over and over, in the same exact spot.

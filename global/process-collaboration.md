@@ -260,3 +260,80 @@ Terms for how engineers plan, review and work together across teams.
 **Related:** deprecation, version, migration, removal
 **Plain:** A team deliberately removes a feature, interface or service that is no longer needed. This happens after a warning period, and affected users are told about it.
 **Simple:** After months of signs saying 'closing soon', the old playground is taken down and kids are pointed to the new one.
+
+### product backlog (backlog)
+**Meaning:** An ordered list of work not yet started, such as features, bugs and technical tasks, owned by the product owner or team. Items at the top are refined and ready; lower items are rougher ideas.
+**Usage:** "Good idea, but put it in the backlog; it's not going into this sprint."
+**Related:** user story, sprint, issue tracker, scrum
+**Plain:** A ranked to-do list of everything a team might build or fix, with the most important items at the top.
+**Simple:** A family's list of home repairs, with the leaking roof first and repainting the shed last.
+
+### bug report (defect report, issue)
+**Meaning:** A written description of a defect that includes steps to reproduce, expected and actual behaviour, environment and evidence such as logs or screenshots. A good report lets someone else reproduce the problem quickly.
+**Usage:** "The bug report has no app version or steps, so I can't reproduce it yet."
+**Related:** repro steps, issue tracker, software bug, minimal reproducer
+**Plain:** A written note describing a problem in a program: what you did, what you expected, and what actually happened.
+**Simple:** Telling the mechanic "it squeaks when I brake downhill in the cold" instead of "the car is weird".
+
+### IDE (integrated development environment)
+**Meaning:** An application that combines a code editor with build, debugging, refactoring, navigation and version-control tools in one interface. Built-in language analysis, often through language servers, gives code completion and error checking as you type.
+**Usage:** "Set a breakpoint in the IDE and step through the request handler."
+**Related:** debugger, breakpoint, lint, refactoring
+**Plain:** An IDE (integrated development environment) is a program that bundles everything a programmer needs, writing, checking, running and fixing code, in one window.
+**Simple:** Like a fully equipped workshop bench where every tool hangs within arm's reach.
+
+### issue tracker (ticket system, bug tracker)
+**Meaning:** A system for recording and managing bugs, tasks and feature requests as tickets with status, owner, priority and history. It links work to code changes and drives planning boards.
+**Usage:** "Open a ticket in the issue tracker and link it in the PR so QA knows what to verify."
+**Related:** bug report, product backlog, pull request, sprint
+**Plain:** A shared online list where a team records every problem and task, who is working on it, and whether it is finished.
+**Simple:** A repair shop's job board where each car has a card showing the problem, mechanic and status.
+
+### MVP (minimum viable product)
+**Meaning:** The smallest version of a product that delivers real value to early users and lets the team test its key assumptions with real feedback. It trades completeness for speed of learning.
+**Usage:** "For the MVP, skip social login; email sign-up is enough to see if anyone wants this."
+**Related:** proof of concept, user story, product backlog, agile
+**Plain:** An MVP (minimum viable product) is the simplest version of a product that people can actually use, built quickly to learn whether the idea is worth pursuing.
+**Simple:** Selling lemonade from a card table before investing in a proper café.
+
+### open source software (OSS, open source)
+**Meaning:** Software whose source code is published under a licence that lets anyone use, study, modify and redistribute it, subject to the licence terms. Licences range from permissive, like MIT, to copyleft, like GPL.
+**Usage:** "It's open source, so we can patch the bug ourselves and send the fix upstream."
+**Related:** software license, pull request, fork, supply chain security
+**Plain:** Software whose inner workings are shared publicly, so anyone may read, use, change and share it under the rules of its licence.
+**Simple:** A recipe printed in a public cookbook that anyone may cook, tweak and pass on.
+
+### proof of concept (PoC)
+**Meaning:** A small, throwaway implementation built to show that an idea, technology or approach is technically feasible before committing to it. It answers one risky question and is not meant for production.
+**Usage:** "Let's build a quick proof of concept to see if the GPU decoder handles our streams."
+**Related:** MVP, spike, technical specification, prototype
+**Plain:** A quick rough test build to check whether an idea can work at all, before spending real effort on it.
+**Simple:** Taping a phone to a bike handlebar to see if it is usable before buying a proper mount.
+
+### software requirements (functional requirements, non-functional requirements)
+**Meaning:** Statements of what a system must do (functional, such as "users can reset passwords") and how well it must do it (non-functional, such as latency, availability, security and accessibility targets). They anchor design, testing and acceptance.
+**Usage:** "The non-functional requirements say p99 under 200 ms, so this design won't pass."
+**Related:** user story, acceptance criteria, technical specification, specification
+**Plain:** A list of what a system has to do and how well it has to do it, such as how fast or how secure.
+**Simple:** House plans saying "three bedrooms" and also "must stay warm in winter".
+
+### software license (MIT, GPL, Apache 2.0)
+**Meaning:** The legal terms under which software may be used, modified and redistributed. Permissive licences like MIT and Apache 2.0 allow broad reuse; copyleft licences like GPL require derived works to be shared under the same terms.
+**Usage:** "We can't ship that GPL library inside the closed-source app without legal review."
+**Related:** open source software, supply chain security, dependency, SBOM
+**Plain:** The rules that say what you may and may not do with a piece of software, such as copying it, changing it or selling it.
+**Simple:** Like the terms on a rented flat: some let you repaint, others say leave everything as it is.
+
+### technical specification (tech spec, design doc)
+**Meaning:** A document describing how a feature or system will be built: goals, non-goals, architecture, data model, APIs, trade-offs, rollout and risks. It is reviewed before implementation to catch problems early.
+**Usage:** "Write a short design doc before you start; the migration plan needs review."
+**Related:** RFC, ADR, design review, software requirements
+**Plain:** A written plan explaining how a piece of software will be built, so others can check it before the work starts.
+**Simple:** An architect's drawings and notes, reviewed before anyone pours concrete.
+
+### user story
+**Meaning:** A short requirement written from a user's point of view, often as "As a <user>, I want <goal> so that <benefit>", paired with acceptance criteria. It keeps work focused on user value and fits into one sprint.
+**Usage:** "Split that user story; 'manage account' is far too big for one sprint."
+**Related:** product backlog, acceptance criteria, sprint, software requirements
+**Plain:** A one-sentence description of something a user wants to do and why, used to plan what to build next.
+**Simple:** "As a shopper, I want to save my cart so I can finish buying later."

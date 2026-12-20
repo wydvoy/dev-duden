@@ -531,3 +531,10 @@
 **Related:** Offline evaluation, Online evaluation, Distribution shift
 **Plain:** The difference between how an AI model scores in pre-release tests and how it behaves with real users, often because real requests differ from the test set or the tests are outdated.
 **Simple:** A driver aces the empty practice lot, then struggles on a busy street with honking traffic the lot never had.
+
+### explainability (interpretability, XAI)
+**Meaning:** Methods and properties that let people understand why a model made a prediction, through inherently interpretable models or post-hoc techniques such as feature attributions, SHAP and saliency maps. It supports debugging, trust and regulation.
+**Usage:** "The SHAP values show the model leans on the zip code, which is a fairness problem."
+**Related:** Explainability duty (right to explanation), feature importance, bias
+**Plain:** Explainability is about understanding why an AI model gave a particular answer, so people can check, trust or challenge it.
+**Simple:** Like a teacher asking a student to show their working, not just the final answer.

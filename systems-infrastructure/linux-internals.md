@@ -531,3 +531,66 @@
 **Related:** CFS, priority, blk-iocost, scheduler
 **Plain:** Settings that tell Linux which programs should get less processor time or disk access when several compete. They are hints, not hard limits, and only matter when things are busy.
 **Simple:** At a busy crossing, a polite driver waves others ahead. On an empty road, being polite changes nothing.
+
+### daemon (background service)
+**Meaning:** A long-running background process on Unix-like systems that runs without an interactive terminal, typically started at boot and supervised by an init system like systemd, providing services such as sshd, cron or logging.
+**Usage:** "The daemon died after the config change; check systemctl status and the journal."
+**Related:** systemd, init system, process, Windows service
+**Plain:** A program that runs quietly in the background all the time, doing a job like handling logins or scheduling tasks, without anyone opening it.
+**Simple:** Like a building's caretaker who works behind the scenes all day, unseen until something needs doing.
+
+### file permissions (chmod, rwx)
+**Meaning:** Unix access control on files and directories using read, write and execute bits for the owner, group and others, often written in octal like 755. Changed with chmod and chown; on directories, execute means permission to enter.
+**Usage:** "The script isn't executable; chmod +x it, and make the key file 600 so only the owner can read it."
+**Related:** chmod, user and group (Unix), umask, access control list (ACL)
+**Plain:** Settings on each file that decide who may read it, change it, or run it: the owner, a group of users, or everyone else.
+**Simple:** A diary that only you may write in, your family may read, and visitors may not even open.
+
+### fork and exec (fork(), execve())
+**Meaning:** The Unix process-creation pair: fork() creates a child process as a near-copy of the parent, and exec (execve) replaces the current process image with a new program. Shells run commands by forking, then exec-ing in the child.
+**Usage:** "The shell forks, the child execs ls, and the parent waits for it to exit."
+**Related:** process, PID (process ID), copy-on-write, posix_spawn
+**Plain:** How a Unix computer starts a new program: first it copies a running program, then the copy swaps itself out for the new program.
+**Simple:** Photocopying a filled-in form, then erasing the copy and writing an entirely different form on it.
+
+### load average
+**Meaning:** On Linux, the exponentially averaged number of tasks that are runnable or in uninterruptible sleep, usually waiting on disk I/O, over 1, 5 and 15 minutes, shown by uptime and top. Compare it against the CPU count; high values can also mean I/O waits.
+**Usage:** "Load average is 40 on an 8-core box, but CPU is idle, so it's processes stuck in disk I/O."
+**Related:** CPU utilization, run queue, top, I/O wait
+**Plain:** Three numbers showing how busy a computer has been over the last 1, 5 and 15 minutes, counting tasks running or waiting to run.
+**Simple:** The average length of the checkout queue at a supermarket, compared with how many tills are open.
+
+### mount (fstab)
+**Meaning:** Attaching a filesystem, from a disk partition, network share or virtual filesystem, to a directory in the single Unix directory tree, done with the mount command. /etc/fstab lists filesystems to mount automatically at boot with their options.
+**Usage:** "The data disk didn't come back after reboot because it was never added to fstab."
+**Related:** filesystem, bind mount, mount namespace, block device
+**Plain:** Connecting a disk or storage device so its files show up inside a folder on the computer. A settings file lists which ones to connect automatically at startup.
+**Simple:** Plugging an extra bookshelf onto the end of your library, so its books appear as one more aisle.
+
+### page fault (major page fault, minor page fault)
+**Meaning:** A processor exception raised when a program touches a virtual memory page that is not currently mapped. The kernel resolves a minor fault by mapping a page already in RAM, and a major fault by reading it from disk or swap, which is far slower.
+**Usage:** "Latency spikes line up with major page faults; the box is swapping under memory pressure."
+**Related:** virtual memory, swap, page table, page faults / first-touch costs
+**Plain:** What happens when a program needs a piece of memory that isn't ready, so the system stops briefly to fetch it, sometimes slowly from disk.
+**Simple:** Reaching for a book on your desk and finding it's in the basement, so you must go fetch it first.
+
+### PID (process ID)
+**Meaning:** The numeric identifier the operating system assigns to each running process, used to signal, inspect or wait for it with tools like kill, ps and top. PIDs are reused after processes exit; PID 1 is the init process.
+**Usage:** "Grab the PID from ps and kill -TERM it so it can shut down cleanly."
+**Related:** process, fork and exec (fork(), execve()), PID namespace, signal
+**Plain:** A number the computer gives to each running program so it can be identified, checked on or stopped.
+**Simple:** Like a ticket number at a deli counter that identifies each customer until they leave.
+
+### top and htop (process monitor)
+**Meaning:** Terminal tools that show a live, sorted view of running processes with their CPU, memory, load average and state. htop adds colour, scrolling, tree view and interactive kill or renice.
+**Usage:** "Run htop on the box and sort by memory, something is eating all the RAM."
+**Related:** load average, process, CPU usage, memory
+**Plain:** Programs that show, in real time, which tasks on a computer are running and how much processing power and memory each one uses.
+**Simple:** Like a stadium scoreboard that keeps updating which players are running hardest right now.
+
+### zombie process (defunct process)
+**Meaning:** A child process that has exited but still has an entry in the process table because its parent has not yet read its exit status with wait(). Many zombies point to a parent that never reaps its children.
+**Usage:** "The container's PID 1 never reaps children, so we're piling up zombie processes."
+**Related:** process, PID 1, orphan process, signal
+**Plain:** A finished program that still takes up a slot in the system's list because the program that started it never checked how it ended.
+**Simple:** A returned rental car still listed as out because nobody at the desk has signed the return form yet.

@@ -643,3 +643,10 @@
 **Related:** external storage, install size, hardware budgets, storage quota
 **Plain:** Where a game is installed, either inside the console or on a plug-in drive, following console rules. The choice can change how fast the game loads and whether it's allowed to run.
 **Simple:** The same game loads quickly from the console's built-in storage but slowly from an old plug-in drive.
+
+### progressive install (play while installing)
+**Meaning:** Packaging a game in prioritized chunks so the player can start once an initial set is downloaded or copied, while the rest installs in the background. Console stores provide this through chunked package formats and install-order manifests.
+**Usage:** "Put the tutorial in the first chunk so progressive install lets people play in minutes."
+**Related:** asset manifest (asset index file), patching, content delivery
+**Plain:** Progressive install lets you start playing a game before it has fully downloaded, because the first parts you need arrive first.
+**Simple:** Like starting a box set's first episode while the rest of the series is still downloading.

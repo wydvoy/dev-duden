@@ -262,3 +262,24 @@ The non-relational families (document, key-value, wide-column and graph) and the
 **Related:** clustering key, shard key, hot partition
 **Plain:** The partition key decides which group or machine stores an item. How many different values it has, and how evenly they spread, decides whether load is balanced.
 **Simple:** Sorting mail into pigeonholes by surname initial; if almost everyone's name starts with "S", one pigeonhole overflows.
+
+### DynamoDB (Amazon DynamoDB)
+**Meaning:** A fully managed, serverless key-value and document database on AWS that partitions data by key for predictable low latency at any scale. Access patterns are designed up front around partition and sort keys, with secondary indexes for other queries.
+**Usage:** "In DynamoDB we model by access pattern, so the user ID is the partition key and timestamp the sort key."
+**Related:** NoSQL, secondary index in NoSQL (global secondary index, GSI), partition key, key-value store
+**Plain:** A database service run by Amazon Web Services that stores data by lookup key and stays fast however much data you add, with no servers to manage.
+**Simple:** A huge coat check: hand over your ticket number and get your coat back instantly, however busy it is.
+
+### Elasticsearch (OpenSearch)
+**Meaning:** A distributed search and analytics engine built on Apache Lucene that stores JSON documents in inverted indexes for fast full-text search, filtering and aggregations. OpenSearch is a fork created in 2021 and now governed under the Linux Foundation.
+**Usage:** "Postgres handles orders, but product search runs in Elasticsearch for fuzzy matching and facets."
+**Related:** inverted index, full-text search index, document store
+**Plain:** A system that stores large amounts of text and data so it can be searched very quickly, like a search engine for your own app or logs.
+**Simple:** Like a book's index at the back, but for millions of documents, finding every page that mentions a word.
+
+### MongoDB
+**Meaning:** A widely used document database that stores records as flexible JSON-like documents (BSON) in collections, with secondary indexes, an aggregation pipeline, replica sets for availability and sharding for scale.
+**Usage:** "Each order is one MongoDB document with its line items embedded, so reads need no joins."
+**Related:** document store, NoSQL, replica set, sharding
+**Plain:** A popular database that stores each record as a flexible bundle of named fields, rather than in strict rows and columns.
+**Simple:** Like keeping each customer in a folder that can hold any papers, instead of one rigid spreadsheet row.

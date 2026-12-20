@@ -273,3 +273,45 @@
 
 ---
 (continues on next page)
+
+### certificate authority (CA)
+**Meaning:** A trusted organisation or system that verifies identity and signs digital certificates, binding a public key to a name. Clients trust a certificate if it chains up to a root CA in their trust store.
+**Usage:** "Internal services use certificates from our private CA, so add its root to the container image."
+**Related:** X.509, TLS, certificate chain, Let's Encrypt
+**Plain:** A trusted issuer that vouches that a website's identity card is genuine, so browsers can trust it.
+**Simple:** A passport office: border staff trust your passport because they trust the office that issued it.
+
+### Let's Encrypt / ACME (Automatic Certificate Management Environment)
+**Meaning:** Let's Encrypt is a free, automated, non-profit certificate authority. ACME is the protocol, standardised in RFC 8555, that clients use to prove control of a domain via HTTP or DNS challenges and obtain or renew certificates automatically.
+**Usage:** "The ACME client renews the certificate every 60 days, so nobody has to remember."
+**Related:** certificate authority, TLS, X.509, DNS challenge
+**Plain:** A free service that gives websites security certificates, and the automatic method programs use to request and renew them without human help.
+**Simple:** A free key-cutting machine that checks you live at the address and refreshes your key automatically before it stops working.
+
+### SAN (Subject Alternative Name)
+**Meaning:** An X.509 certificate extension listing all hostnames and IP addresses the certificate is valid for. Modern browsers check only the SAN, not the common name.
+**Usage:** "The cert fails for api.example.com because it's missing from the SAN list."
+**Related:** X.509, TLS, certificate authority, wildcard certificate
+**Plain:** The list inside a website's security certificate of all the web addresses it is allowed to protect.
+**Simple:** A parking permit listing every street you may park on; any street not on it gets you a ticket.
+
+### SSL (Secure Sockets Layer)
+**Meaning:** The original encryption protocol for web connections, now deprecated and insecure in all versions and replaced by TLS. The name survives in everyday speech, as in "SSL certificate" and library names like OpenSSL.
+**Usage:** "When the vendor says SSL they mean TLS; SSLv3 has been disabled for years."
+**Related:** TLS, HTTPS, X.509, certificate authority
+**Plain:** The older, now-retired way of encrypting web connections. People still say "SSL" when they really mean its successor, TLS.
+**Simple:** People still say "dial a number" even though phones haven't had dials for decades.
+
+### TLS (Transport Layer Security)
+**Meaning:** The standard protocol that encrypts and authenticates connections over TCP, used by HTTPS, mail and many APIs. A handshake verifies the server's certificate and agrees on keys; TLS 1.3 is the current version.
+**Usage:** "The handshake fails because the client only supports TLS 1.0."
+**Related:** SSL, HTTPS, certificate authority, mTLS
+**Plain:** The security layer that scrambles data travelling between two computers so others can't read or change it, and checks the server is who it claims.
+**Simple:** A sealed, tamper-proof envelope that also carries a signature proving who sent it.
+
+### X.509
+**Meaning:** The standard format for public key certificates, containing a subject, issuer, validity period, public key, extensions such as SAN and key usage, and the issuer's signature. It is used by TLS, code signing and S/MIME.
+**Usage:** "Dump the X.509 fields with openssl x509 -text and check the expiry."
+**Related:** certificate authority, SAN, TLS, certificate chain
+**Plain:** The standard layout for digital identity certificates, listing who it belongs to, who issued it, and when it expires.
+**Simple:** The fixed layout of a passport: name, photo, issuing country and expiry, always in the same places.

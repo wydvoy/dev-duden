@@ -393,3 +393,10 @@ Injection, SSRF, XXE, upload and path handling, deserialisation, and security he
 **Related:** integrity hash, postinstall script, dependency vulnerability
 **Plain:** An attacker gets harmful code into your app through the libraries, build steps or download sites you rely on, not your own code. Fixing exact versions, checking file fingerprints and limiting install scripts help.
 **Simple:** A popular add-on your app installs gets a bad update, and your app runs that harmful code without you changing anything.
+
+### CAPTCHA (bot challenge)
+**Meaning:** A challenge that tries to tell humans from automated bots, such as distorted text, image puzzles or invisible risk scoring based on browser signals, used on signups, logins and forms. Common services include reCAPTCHA, hCaptcha and Turnstile.
+**Usage:** "Add a CAPTCHA to the signup form, bots are creating thousands of accounts."
+**Related:** bot detection, rate limiting, credential stuffing
+**Plain:** A small test on a website, like picking pictures with traffic lights, to check that a real person and not an automated program is using it.
+**Simple:** Like a bouncer asking a quick question only a real guest could answer.

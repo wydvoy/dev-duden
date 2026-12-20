@@ -248,3 +248,10 @@ Changing schemas safely while the system runs, and the retention, classification
 **Related:** restore drill, shadow table, cutover
 **Plain:** The whole migration is run from start to finish on a copy of data shaped like the real thing, to catch problems before the real run.
 **Simple:** A wedding rehearsal: everyone walks through the full ceremony the day before, so surprises turn up while nothing is at stake.
+
+### schema migration tool (Flyway, Liquibase, Alembic)
+**Meaning:** A tool that applies versioned database schema changes in order and records which versions have run in a history table, so every environment can be brought to the same schema reproducibly. Examples include Flyway, Liquibase, Alembic and framework-built-in migrators.
+**Usage:** "Don't alter the table by hand in prod; add a Flyway migration so staging gets it too."
+**Related:** backward-compatible migration, schema, expand-contract migration
+**Plain:** A tool that applies changes to a database's structure step by step, in a fixed order, and remembers which steps are already done.
+**Simple:** Like numbered renovation instructions: each house gets the same steps in order, and a checklist shows which are finished.

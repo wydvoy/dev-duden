@@ -406,3 +406,10 @@
 
 ---
 (continues on next page)
+
+### DDoS (distributed denial of service)
+**Meaning:** An attack that overwhelms a target's bandwidth, protocol state or application resources with traffic from many sources, often a botnet or reflectors, so legitimate users can't be served. Defences include scrubbing, rate limiting, anycast and CDNs.
+**Usage:** "It's a DDoS, not a traffic spike; the requests come from thousands of IPs with the same pattern."
+**Related:** Botnet, Volumetric DDoS, Amplification, Application DDoS
+**Plain:** DDoS (distributed denial of service) is flooding a website or service with fake traffic from many computers at once so real users can't get through.
+**Simple:** Thousands of people crowding a shop doorway so real customers can't get in.

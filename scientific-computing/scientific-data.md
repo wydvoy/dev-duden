@@ -902,3 +902,10 @@
 **Related:** metadata standards, citations, licences, provenance
 **Plain:** Structured records of who created and contributed to a data set or software, and what role each person played.
 **Simple:** A movie's end credits list who directed, who filmed and who edited, so everyone's part is on record.
+
+### Matplotlib (pyplot)
+**Meaning:** The standard Python plotting library for static, animated and interactive 2D charts, with a MATLAB-like pyplot interface and an object-oriented Figure/Axes API. Many other Python plotting tools build on it.
+**Usage:** "Just dump the residuals with Matplotlib and save the figure as a PDF for the paper."
+**Related:** NumPy, Jupyter notebook, data visualization, pandas
+**Plain:** A popular free tool for the Python programming language that turns numbers into charts and graphs.
+**Simple:** Like graph paper and coloured pens that draw the chart for you once you hand over the numbers.

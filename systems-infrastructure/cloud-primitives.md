@@ -457,3 +457,45 @@
 **Related:** cost allocation, policy as code, inventory, IAM conditions
 **Plain:** A tagging policy requires certain labels, like an owner, whenever a cloud resource is created. Enforcing it upfront keeps ownership and cost tracking complete later.
 **Simple:** A school locker won't open until you write your name on it, so lost items always find their owner.
+
+### AWS Lambda
+**Meaning:** Amazon Web Services' function-as-a-service offering: you upload a function, and it runs on demand in response to events such as HTTP requests or queue messages, scaling automatically and billed per invocation and execution time.
+**Usage:** "Resize the images in a Lambda triggered by the S3 upload event instead of keeping a server running."
+**Related:** serverless (FaaS), cold start, event-driven architecture, S3 (Amazon S3)
+**Plain:** A cloud service from Amazon that runs small pieces of code only when something triggers them, so you pay just for the moments they run.
+**Simple:** Like a light with a motion sensor: it only switches on, and only costs electricity, when someone walks by.
+
+### cloud-native
+**Meaning:** An approach to building and running applications designed for cloud environments: containerized services, dynamic orchestration such as Kubernetes, managed services, declarative automation and elastic scaling, rather than software built for fixed servers.
+**Usage:** "Lifting the VM to the cloud isn't cloud-native; we'd need to split it into stateless services that can autoscale."
+**Related:** microservices, Kubernetes, containerization, twelve-factor app
+**Plain:** Building software from the start to run well in the cloud, so it can grow or shrink automatically and recover by itself.
+**Simple:** A food truck designed to move anywhere, versus a restaurant building you then try to put on wheels.
+
+### IaaS / PaaS / SaaS (cloud service models)
+**Meaning:** The three classic cloud service models: Infrastructure as a Service provides virtual machines, storage and networks; Platform as a Service provides a managed runtime for your code; Software as a Service delivers a finished application. The provider manages more at each level.
+**Usage:** "We don't want to patch servers, so go PaaS for the API and buy the ticketing system as SaaS."
+**Related:** cloud computing, VM instance (virtual machine instance), serverless (FaaS), shared responsibility model
+**Plain:** Three ways of renting computing: renting raw computers (infrastructure), renting a ready setup to run your own programs (platform), or simply using finished software online.
+**Simple:** Renting an empty kitchen, renting a kitchen with a chef's staff, or just ordering the meal delivered.
+
+### S3 (Amazon S3, Simple Storage Service)
+**Meaning:** Amazon's object storage service, storing files as objects in buckets addressed by key over an HTTP API. Its API became a de facto standard that many other storage systems implement, and it is a common backbone for data lakes, backups and static assets.
+**Usage:** "Write the export to S3 and give the analytics team a presigned URL instead of emailing a file."
+**Related:** object storage, bucket, presigned URL, data lake
+**Plain:** An Amazon online storage service where you can keep almost unlimited files and fetch them over the internet.
+**Simple:** A giant warehouse where each box gets a unique label, and you ask for any box by its label.
+
+### serverless (FaaS, function as a service)
+**Meaning:** A cloud model where developers deploy code or functions that run in response to events while the provider handles servers, scaling and capacity, billing only for actual usage. Servers still exist but are invisible to the developer.
+**Usage:** "The webhook handler barely gets traffic, so serverless fits; we just pay for the few thousand calls."
+**Related:** AWS Lambda, cold start, event-driven architecture, IaaS / PaaS / SaaS (cloud service models)
+**Plain:** A way of running programs in the cloud without managing any computers yourself; the provider runs your code when needed and charges only for that.
+**Simple:** Taking a taxi instead of owning a car: no maintenance or parking, you just pay per ride.
+
+### VM instance (cloud instance, EC2 instance)
+**Meaning:** A virtual machine rented from a cloud provider, such as an Amazon EC2 instance, with a chosen instance type defining CPU, memory and network capacity, booted from a machine image and billed while running.
+**Usage:** "Spin up a bigger instance type for the batch job and terminate it when the run finishes."
+**Related:** virtual machine (VM), IaaS / PaaS / SaaS (cloud service models), autoscaling group, machine image
+**Plain:** A computer you rent over the internet from a cloud company. It is not a physical machine of your own, but a slice of a big one that behaves like a full computer.
+**Simple:** Renting a fully furnished flat by the night instead of buying a house.

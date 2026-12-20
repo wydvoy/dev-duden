@@ -902,3 +902,80 @@
 **Related:** method of characteristics, interpolation, CFL condition, unconditional stability
 **Plain:** To move a quantity along a flow, each grid point traces backward to where its fluid came from and reads the old value there by estimating between points.
 **Simple:** To know today's smoke at your window, look where the wind came from an hour ago and check the smoke there.
+
+### automatic differentiation (AD, autodiff)
+**Meaning:** Computing exact derivatives of a program by applying the chain rule to its elementary operations, either in forward mode, efficient for few inputs, or reverse mode, efficient for few outputs and used as backpropagation in machine learning.
+**Usage:** "Switch to reverse-mode AD; we have a thousand parameters and one loss."
+**Related:** backpropagation, gradient, adjoint method (adjoint sensitivity), finite difference method (FDM)
+**Plain:** A technique that lets a computer work out exactly how a calculation's result changes when its inputs change, by tracking each step.
+**Simple:** Like tracing how much a cake's sweetness changes for each extra spoon of sugar, step by step through the recipe.
+
+### Euler method (forward Euler, backward Euler)
+**Meaning:** The simplest first-order time integrators for ODEs: forward (explicit) Euler steps using the current slope, while backward (implicit) Euler uses the slope at the new point, requiring a solve but staying stable for stiff problems.
+**Usage:** "Forward Euler blows up at that step size; use backward Euler or a smaller dt."
+**Related:** Runge-Kutta method, ODE solver, stiff equation, time step
+**Plain:** The most basic way to simulate change over time: take the current rate of change, take a small step, repeat.
+**Simple:** Walking in fog: check which way the slope goes, take one step that way, check again.
+
+### FFT (fast Fourier transform)
+**Meaning:** An algorithm family, such as Cooley-Tukey, that computes the discrete Fourier transform in O(n log n) instead of O(n²). It underlies spectral analysis, fast convolution, signal processing and spectral PDE solvers.
+**Usage:** "Do the convolution with an FFT; the direct sum is quadratic."
+**Related:** Fourier transform, convolution, spectral method, signal processing
+**Plain:** A fast way for computers to break a signal, such as sound, into the different frequencies it contains.
+**Simple:** Like instantly hearing which piano keys are pressed in a chord, instead of testing each key one at a time.
+
+### Fourier transform (DFT, discrete Fourier transform)
+**Meaning:** A transform that represents a signal as a sum of sinusoids, mapping it from the time or space domain to the frequency domain; the DFT is its version for finite sampled data. Many operations, such as convolution, become simpler there.
+**Usage:** "Take the Fourier transform of the vibration data; the bearing fault shows up as a peak."
+**Related:** FFT (fast Fourier transform), frequency domain, spectral method, convolution
+**Plain:** A mathematical way to break any signal, like a sound wave, into a mix of simple waves of different frequencies.
+**Simple:** Like a smoothie broken back into how much banana, berry and milk went into it.
+
+### linear system (system of linear equations, Ax = b)
+**Meaning:** A set of linear equations written as Ax = b, where A is a known matrix, b a known vector and x the unknown vector. Solved directly by factorizations such as LU or Cholesky, or iteratively for large sparse systems.
+**Usage:** "Every implicit time step boils down to solving a big sparse linear system, so the solver dominates runtime."
+**Related:** LU decomposition, Gaussian elimination, iterative solver, sparse matrix
+**Plain:** A group of simple equations that must all be true at once, sharing the same unknown numbers. Solving it means finding values that satisfy every equation together.
+**Simple:** Two apples and a pear cost 5, one apple and two pears cost 4: figuring out each fruit's price is solving a linear system.
+
+### numerical analysis
+**Meaning:** The branch of mathematics that designs and analyses algorithms for continuous problems such as equations, integrals and differential equations, focusing on approximation error, stability and convergence when computed with finite-precision arithmetic.
+**Usage:** "Before you trust that integrator, do the numerical analysis: what's its error order and is it stable at this step size?"
+**Related:** floating-point arithmetic, numerical stability, convergence, truncation error
+**Plain:** The study of how computers can approximately solve math problems, and how big and how trustworthy the resulting errors are.
+**Simple:** Like knowing how accurate a ruler is before measuring with it, so you know how far off your answer might be.
+
+### numerical optimization (mathematical optimization)
+**Meaning:** Finding the input values that minimize or maximize an objective function, possibly subject to constraints, using iterative methods such as gradient descent, Newton or quasi-Newton methods, or derivative-free search. Underpins model fitting, design and machine learning training.
+**Usage:** "The fit isn't converging; switch the optimizer to L-BFGS and give it analytic gradients."
+**Related:** gradient descent, objective function, convex optimization, least squares
+**Plain:** Using a computer to search for the best settings, the ones that make a chosen score as small or as large as possible, often within some limits.
+**Simple:** Adjusting oven temperature and baking time step by step until the cake comes out best, while never going above the oven's maximum.
+
+### ordinary differential equation (ODE)
+**Meaning:** An equation relating a function of one independent variable, usually time, to its derivatives. Most ODEs are solved numerically by time-stepping integrators such as Runge-Kutta, given initial or boundary conditions.
+**Usage:** "The reaction kinetics are just a system of stiff ODEs, so use an implicit solver."
+**Related:** Runge-Kutta method, initial value problem, partial differential equation (PDE), time stepping
+**Plain:** An equation describing how something changes over time based on its current state. Solving it predicts how it will behave next.
+**Simple:** Knowing how fast a cup of coffee cools at each temperature lets you predict its temperature ten minutes from now.
+
+### partial differential equation (PDE)
+**Meaning:** An equation involving partial derivatives of a function of several variables, such as space and time. PDEs model heat, waves, fluids and fields, and are usually solved numerically by discretizing with finite difference, finite element or finite volume methods.
+**Usage:** "The heat equation is the simplest PDE we have; start there before tackling the full flow model."
+**Related:** ordinary differential equation (ODE), finite element method, finite difference method, discretization
+**Plain:** An equation describing how something changes across both space and time at once, like heat spreading through a metal plate.
+**Simple:** Predicting how warmth spreads from a hot spot across a frying pan, minute by minute and point by point.
+
+### root finding (bisection method, secant method)
+**Meaning:** Numerically finding values x where f(x) = 0. Bracketing methods like bisection are slow but guaranteed; Newton's and secant methods converge much faster near a root but can diverge from a poor starting guess.
+**Usage:** "Newton blew up on that starting point, so bracket the root with bisection first and then switch."
+**Related:** Newton method (Newton-Raphson), convergence, numerical analysis, numerical optimization (mathematical optimization)
+**Plain:** Finding the input that makes a formula come out exactly zero, by guessing and narrowing in step by step.
+**Simple:** Guessing a number between 1 and 100 with "higher" or "lower" hints, halving the range each time until you hit it.
+
+### scientific computing (computational science)
+**Meaning:** The use of numerical algorithms, software and high-performance computers to model, simulate and analyse scientific and engineering problems, combining applied mathematics, computer science and domain knowledge.
+**Usage:** "Our scientific computing stack is mostly Fortran solvers with Python on top for setup and plotting."
+**Related:** numerical analysis, high-performance computing (HPC), simulation, numerical methods
+**Plain:** Using computers to solve science and engineering problems, such as predicting weather or testing a bridge design, by running calculations and simulations.
+**Simple:** Instead of building a hundred test aircraft wings, engineers simulate the airflow on a computer and only build the best one.

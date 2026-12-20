@@ -419,3 +419,66 @@
 **Related:** parsing, field extraction, source health
 **Plain:** Events that arrived but couldn't be split into fields land in a holding area, where they are harder to search.
 **Simple:** Letters with smudged addresses pile up in a back bin at the post office, where nobody easily finds them.
+
+### AWS CloudTrail (cloud audit logs)
+**Meaning:** The AWS service that records API calls and console actions in an account, with who did what, when and from where. It is the primary log source for cloud detection and investigation; other clouds offer equivalent audit logs.
+**Usage:** "CloudTrail shows the stolen key calling ListBuckets from an unfamiliar IP at 3 a.m."
+**Related:** audit log (audit trail), Cloud security posture, IAM
+**Plain:** A record kept by Amazon's cloud service of every action people and programs take in an account, used to spot and investigate misuse.
+**Simple:** Like a visitor book where every person who touched anything in the building had to sign in.
+
+### ELK stack (Elastic Stack)
+**Meaning:** A log and search stack built from Elasticsearch for indexing and search, Logstash (or Beats) for collecting and parsing, and Kibana for dashboards. Widely used as a self-hosted base for security logging and SIEM-style detection.
+**Usage:** "Ship the auth logs into the ELK stack so we can build a Kibana dashboard for failed logins."
+**Related:** SIEM, log management, log ingestion, Kibana
+**Plain:** A popular set of tools that gather logs, store them so they can be searched quickly, and show them on dashboards.
+**Simple:** Like a mailroom that collects every letter, files it in a giant searchable cabinet, and pins charts of what arrived on the wall.
+
+### firewall logs (firewall traffic logs)
+**Meaning:** Records a firewall writes for allowed and denied connections, typically with timestamp, source and destination IP and port, protocol, rule matched and action. Key evidence for spotting scanning, blocked attacks and unexpected outbound traffic.
+**Usage:** "Firewall logs show the server tried to reach that IP on port 4444 every five minutes."
+**Related:** SIEM, log management, egress filtering, network telemetry
+**Plain:** The records a network firewall keeps of every connection it allowed or blocked, including where it came from and where it was going.
+**Simple:** Like a building guard's sign-in book listing every visitor let in or turned away, with times.
+
+### log management (centralized logging)
+**Meaning:** Collecting logs from many systems into one place, then parsing, indexing, retaining and searching them under defined retention rules. It is the foundation a SIEM and incident investigations sit on.
+**Usage:** "Without proper log management we only had three days of DNS logs when the incident started two weeks ago."
+**Related:** SIEM, log retention, log ingestion, ELK stack
+**Plain:** Gathering the activity records from all your computers into one place, keeping them for a set time, and making them easy to search.
+**Simple:** Like keeping every receipt in one labelled box instead of scattered across pockets, so you can find any purchase later.
+
+### MDR (managed detection and response)
+**Meaning:** An outsourced security service where a provider monitors a customer's environment around the clock, investigates alerts and takes or guides response actions. Usually built on the provider's own EDR or XDR tooling plus human analysts.
+**Usage:** "We don't have night-shift analysts, so the MDR provider handles triage and isolates hosts after hours."
+**Related:** SOC, EDR, XDR, incident response
+**Plain:** MDR (managed detection and response) means hiring an outside security team to watch your systems day and night and act when something bad happens.
+**Simple:** Like paying a security company to watch your shop's cameras overnight and call the police if someone breaks in.
+
+### SOC analyst (security analyst, tier 1/2/3)
+**Meaning:** A security operations centre role that triages alerts, investigates suspicious activity, escalates real incidents and tunes detections. Tiers commonly run from alert triage (tier 1) to deep investigation (tier 2) and hunting or incident leadership (tier 3).
+**Usage:** "The tier 1 SOC analyst closed it as a false positive, but tier 2 found the same hash on three more hosts."
+**Related:** SOC, alert triage, incident response, threat hunting
+**Plain:** A person in a security team who looks at warning alerts, works out which ones are real attacks, and passes serious ones on.
+**Simple:** Like a 911 dispatcher who hears every call, filters out pranks, and sends help to the real emergencies.
+
+### Splunk
+**Meaning:** A commercial platform for ingesting, indexing and searching machine data, widely used as a SIEM. Data lands in indexes tagged with sourcetypes and is queried with SPL, its pipe-based Search Processing Language.
+**Usage:** "Write an SPL search over the proxy index for user agents we've never seen before."
+**Related:** SIEM, log management, ELK stack, detection rule
+**Plain:** A widely used commercial product that collects computer activity records and lets security teams search them with a special query language.
+**Simple:** Like a library search engine for every logbook in a company, where you type a question and it pulls matching pages instantly.
+
+### UEBA (user and entity behavior analytics)
+**Meaning:** Analytics that build behavioural baselines for users, hosts and service accounts and flag deviations, such as logins at odd hours, impossible travel or unusual data volumes. Catches insider threats and stolen credentials that signature rules miss.
+**Usage:** "UEBA flagged the service account because it suddenly started reading the HR share."
+**Related:** SIEM, anomaly detection, baseline, impossible travel
+**Plain:** UEBA (user and entity behaviour analytics) learns how each person and computer normally behaves and raises an alert when something looks out of character.
+**Simple:** Like a bank noticing your card being used at 3 a.m. in another country when you always shop locally by day.
+
+### XDR (extended detection and response)
+**Meaning:** A detection and response approach that correlates telemetry from endpoints, network, identity, email and cloud in one platform, so related alerts become a single incident with response actions across those layers. Extends EDR beyond the endpoint.
+**Usage:** "XDR tied the phishing email, the login from a new country and the endpoint alert into one incident."
+**Related:** EDR, SIEM, MDR, alert correlation
+**Plain:** XDR (extended detection and response) is security software that combines warnings from computers, email, networks and cloud accounts into one connected story of an attack.
+**Simple:** Like a detective linking a stolen key, a strange car and a broken window into one burglary instead of three separate reports.

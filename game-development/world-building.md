@@ -53,3 +53,45 @@
 **Related:** terrain blending, runtime virtual texturing, biome rules
 **Plain:** Materials painted onto terrain, like grass, dirt, rock or snow, each with its own amount map. The term also means separate stackable sculpt or paint layers you can undo.
 **Simple:** A designer paints dirt where people walk and rock on steep cliffs, and grass fills everything else.
+
+### blockout (greybox, whitebox)
+**Meaning:** A rough version of a level built from simple untextured shapes to test layout, scale, sightlines, movement and pacing before art production. Changes are cheap at this stage, so designers iterate on gameplay here.
+**Usage:** "Don't send it to environment art yet; the blockout still has a choke point nobody can get through."
+**Related:** level design, set dressing, terrain sculpting (landscape sculpting)
+**Plain:** A first draft of a game level made from plain grey boxes, so the team can test whether it plays well before artists make it look nice.
+**Simple:** Using cardboard boxes to try out furniture positions in a room before buying the real furniture.
+
+### heightmap terrain (heightfield)
+**Meaning:** Terrain stored as a 2D grid of height values, often a grayscale image, turned into a mesh at runtime or in the editor. It is compact and easy to sculpt and stream, but cannot represent caves or overhangs.
+**Usage:** "The heightmap terrain is 4k by 4k at one meter per sample; the cliffs are separate meshes."
+**Related:** terrain sculpting (landscape sculpting), terrain blending, level of detail (LOD)
+**Plain:** A way to build game landscapes from a black-and-white picture where brighter spots mean higher ground.
+**Simple:** Like a topographic map where each square says how tall the ground is there, so you can rebuild the hills from it.
+
+### level design
+**Meaning:** The discipline of laying out a game's playable spaces, including routes, encounters, pacing, sightlines, cover and player guidance. Level designers work from blockout to final layout together with gameplay and art.
+**Usage:** "Level design moved the checkpoint before the bridge so players don't redo the whole fight."
+**Related:** blockout (greybox, whitebox), spawn point (player start), open world (open-world design)
+**Plain:** Planning the places a player moves through in a game, where challenges appear and how the player knows where to go next.
+**Simple:** Like designing a theme park: where the paths go, where rides sit, and where people naturally walk next.
+
+### open world (open-world design)
+**Meaning:** A game structure with a large, continuous environment players can explore freely and in a mostly non-linear order. It relies on world streaming, level of detail and systemic content to stay seamless and performant.
+**Usage:** "Open world means we can't hide loading behind doors; everything has to stream in the background."
+**Related:** level streaming, world partition (grid-based world streaming), level design
+**Plain:** A game where you can roam a big world in any direction and choose what to do, without separate levels in a fixed order.
+**Simple:** Exploring a whole city on foot as you like, instead of following a guided tour from stop to stop.
+
+### world seed (seeded procedural generation)
+**Meaning:** A number that initialises the random generator used for procedural content, so the same seed always produces the same world, dungeon or loot. Seeds make generated content reproducible for debugging and shareable between players.
+**Usage:** "Paste the world seed into the bug report so we can regenerate the exact map where it crashed."
+**Related:** procedural content generation (PCG), pseudo-random number generator (PRNG), seeds (random seeds, RNG state)
+**Plain:** A starting number that a game uses to build a random world. Using the same number again rebuilds exactly the same world.
+**Simple:** Like a recipe code: give a friend the same code and they bake exactly the same cake.
+
+### spawn point (player start)
+**Meaning:** A marked location and orientation in a level where players, enemies or items are created at start or respawn. Spawn logic often picks among several points using rules like distance from enemies or team.
+**Usage:** "Move the spawn point back; players are respawning in the enemy's line of fire."
+**Related:** entity spawning (spawn), level design, checkpoint
+**Plain:** A spot in a game level where a player or character appears when the game starts or after they are defeated.
+**Simple:** The starting square on a board game where your piece goes at the beginning or after being sent back.

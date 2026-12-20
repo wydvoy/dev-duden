@@ -517,3 +517,17 @@
 **Related:** Watermarking, Provenance, Metadata
 **Plain:** Digitally signed information attached to a photo or video recording where it came from and how it was edited. It is becoming the standard way to check that media is authentic.
 **Simple:** A painting comes with a sealed certificate listing the artist and every restorer who touched it, so a buyer can trust its history.
+
+### GAN (generative adversarial network)
+**Meaning:** A generative model trained as a game between a generator that produces fake samples and a discriminator that tries to tell them from real data. GANs make sharp images but can train unstably and collapse to limited variety.
+**Usage:** "The GAN's faces look great, but mode collapse means they all look alike."
+**Related:** diffusion model, generative AI, mode collapse
+**Plain:** A GAN is an AI method where one model makes fake examples and another tries to spot them. Both improve until the fakes look real.
+**Simple:** A forger and a detective each getting better, until the forgeries fool the detective.
+
+### generative AI (GenAI)
+**Meaning:** AI models that produce new content such as text, images, audio, video or code, learned from large datasets. Common families are large language models and diffusion models.
+**Usage:** "The GenAI feature drafts the summary, and a person approves it."
+**Related:** large language model (LLM), diffusion model, GAN
+**Plain:** Generative AI is AI that creates new things, such as text, pictures or music, after learning from many examples.
+**Simple:** Like an artist who studied thousands of paintings and can now paint new ones in any style asked.

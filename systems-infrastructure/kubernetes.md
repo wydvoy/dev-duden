@@ -545,3 +545,73 @@
 **Related:** finalizer, cascading deletion, ReplicaSet, foreground deletion
 **Plain:** Parent-child links between objects so that deleting a parent also deletes its children. This explains surprising chains of deletions.
 **Simple:** Delete a music playlist folder and every playlist inside it disappears too.
+
+### Kubernetes cluster
+**Meaning:** A set of nodes that run containerized workloads, managed together by a Kubernetes control plane that schedules pods onto worker nodes and keeps the cluster's actual state matching the desired state.
+**Usage:** "Staging and production run in separate Kubernetes clusters, so a bad deploy in one can't affect the other."
+**Related:** control plane, Kubernetes node (worker node), pod, managed Kubernetes (EKS, GKE, AKS)
+**Plain:** A group of computers managed as one unit by Kubernetes, a system that decides where each piece of software runs and keeps it running.
+**Simple:** A fleet of delivery vans with one dispatcher who decides which van takes which parcel and replaces any broken van.
+
+### control plane (Kubernetes control plane)
+**Meaning:** The components that manage a Kubernetes cluster: the API server, the etcd state store, the scheduler and controller managers. They store desired state, make scheduling decisions and run reconciliation loops, while worker nodes run the actual workloads.
+**Usage:** "The pods kept running, but kubectl hung because the control plane's API server was down."
+**Related:** Kubernetes cluster, etcd, kube-apiserver, Kubernetes node (worker node)
+**Plain:** The management part of a Kubernetes system that decides what should run where and keeps track of everything, while other machines do the actual work.
+**Simple:** The air traffic control tower: it doesn't fly any planes, but tells every plane where to go.
+
+### CrashLoopBackOff
+**Meaning:** A Kubernetes pod status meaning a container keeps starting and crashing, so the kubelet restarts it with exponentially increasing delays. Usually caused by application errors, bad configuration or failing probes; container logs reveal the cause.
+**Usage:** "It's in CrashLoopBackOff; check kubectl logs --previous, it's probably the missing env var."
+**Related:** pod, liveness probe, kubectl, exponential backoff
+**Plain:** A status meaning a program in Kubernetes keeps crashing right after starting, so the system waits longer and longer before trying again.
+**Simple:** A car that stalls every time you start it, so you wait a bit longer before each new try.
+
+### desired state (declarative configuration)
+**Meaning:** A model where you declare the target state of a system, such as three replicas of version 2, and controllers continuously compare it with the actual state and act to converge them, instead of issuing step-by-step commands.
+**Usage:** "Don't kubectl edit the deployment live; change the desired state in Git and let the controller reconcile."
+**Related:** Controller / reconciliation loop, Kubernetes manifest (YAML manifest), GitOps, Infrastructure as Code (IaC)
+**Plain:** You describe how things should end up, and the system keeps working automatically to make reality match that description.
+**Simple:** Setting a thermostat to 21 degrees instead of switching the heater on and off yourself.
+
+### ImagePullBackOff (ErrImagePull)
+**Meaning:** Kubernetes pod statuses meaning the node failed to pull a container image: ErrImagePull on the failed attempt, ImagePullBackOff while retrying with backoff. Typical causes are a wrong image name or tag, missing registry credentials or network problems.
+**Usage:** "ImagePullBackOff again; the tag in the manifest doesn't exist, CI never pushed it."
+**Related:** Container image, container registry, image pull secret, CrashLoopBackOff
+**Plain:** A status meaning Kubernetes cannot download the software package a program needs, often because the name is wrong or it lacks permission, so it keeps retrying.
+**Simple:** Ordering a part with the wrong catalogue number; the warehouse keeps saying "not found" and you keep reordering.
+
+### kubectl
+**Meaning:** The official Kubernetes command-line client, which talks to a cluster's API server to create, inspect, update and delete resources, view logs, open shells in containers and apply manifests.
+**Usage:** "Run kubectl get pods -n payments to see which replicas are failing."
+**Related:** Kubernetes cluster, control plane, Kubernetes manifest (YAML manifest), kubeconfig
+**Plain:** The text command tool people type into to control and check on a Kubernetes system.
+**Simple:** Like a remote control for the whole system of programs: one button to list them, another to restart one.
+
+### labels and selectors (Kubernetes labels)
+**Meaning:** Labels are key/value pairs attached to Kubernetes objects; selectors are queries that pick objects by their labels. They are how Services find pods, Deployments manage their replicas and operators filter resources.
+**Usage:** "The Service selects app=checkout, but the new pods are labelled app=checkout-v2, so nothing gets traffic."
+**Related:** pod, Service (Kubernetes Service), Deployment, annotation
+**Plain:** Labels are short tags stuck on parts of a system, and selectors are filters that pick out everything with a certain tag.
+**Simple:** Putting coloured stickers on boxes, then asking someone to bring "all the boxes with a red sticker".
+
+### managed Kubernetes (EKS, GKE, AKS)
+**Meaning:** Kubernetes offered as a cloud service, such as Amazon EKS, Google GKE or Azure AKS, where the provider runs, upgrades and secures the control plane while you run workloads and often manage the worker nodes.
+**Usage:** "We moved to managed Kubernetes so we stop babysitting etcd and control-plane upgrades ourselves."
+**Related:** Kubernetes cluster, control plane, Kubernetes node (worker node), cluster autoscaler
+**Plain:** Renting Kubernetes from a cloud company, which handles the difficult management parts so your team only has to run its own programs.
+**Simple:** Leasing a car with servicing included: you drive it, the dealer handles the maintenance.
+
+### Kubernetes manifest (YAML manifest)
+**Meaning:** A YAML or JSON file declaring one or more Kubernetes objects, with apiVersion, kind, metadata and spec, which is applied to the cluster with kubectl apply or a GitOps tool to set the desired state.
+**Usage:** "Bump the image tag in the deployment manifest and kubectl apply it."
+**Related:** desired state (declarative configuration), kubectl, YAML, Helm chart
+**Plain:** A text file that describes what should run in a Kubernetes system and how, which the system then reads and puts into place.
+**Simple:** An order form listing exactly what you want: three pizzas, large, extra cheese, delivered to this address.
+
+### Kubernetes node (worker node)
+**Meaning:** A physical or virtual machine in a Kubernetes cluster that runs pods. Each node runs a kubelet that talks to the control plane, a container runtime and usually kube-proxy for networking.
+**Usage:** "One node ran out of memory and got marked NotReady, so its pods were rescheduled elsewhere."
+**Related:** Kubernetes cluster, kubelet, pod, control plane
+**Plain:** One of the computers in a Kubernetes group that actually runs the programs, following instructions from the management part.
+**Simple:** One delivery van in a fleet: it carries whatever parcels the dispatcher assigns it.

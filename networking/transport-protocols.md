@@ -235,3 +235,66 @@
 **Related:** TCP, SACK, efficiency, recovery
 **Plain:** With selective retransmission, the receiver says exactly which pieces it got, so the sender resends only the missing ones instead of everything after the gap.
 **Simple:** Your friend says "I got pages 1 to 4 and 6," so you resend only page 5.
+
+### connection-oriented vs connectionless
+**Meaning:** A connection-oriented protocol such as TCP sets up a session first and then provides ordered, reliable delivery. A connectionless protocol such as UDP sends independent datagrams with no setup and no delivery guarantee.
+**Usage:** "Metrics go over UDP because connectionless sends are cheap and losing a few is fine."
+**Related:** TCP, UDP, handshake, datagram
+**Plain:** Some network methods set up a conversation first and make sure everything arrives in order. Others just send messages and hope they arrive.
+**Simple:** A phone call where you both confirm you can hear each other, versus mailing postcards.
+
+### ephemeral port
+**Meaning:** A temporary source port the operating system assigns to the client side of an outgoing connection, from a configured range (49152 to 65535 by default per IANA; Linux commonly uses 32768 to 60999). Busy proxies can exhaust them.
+**Usage:** "The NAT gateway ran out of ephemeral ports under the load test."
+**Related:** port, well-known ports, TIME_WAIT, NAT
+**Plain:** A short-term port number a computer picks for its own end of an outgoing connection, then frees when done.
+**Simple:** A ticket number at the deli counter, given to you for this visit and reused later.
+
+### TCP connection teardown (four-way close, FIN/ACK)
+**Meaning:** The normal way a TCP connection ends: each side sends a FIN when it has finished sending and the other side acknowledges it, giving four steps in total. The side closing first then waits in TIME_WAIT.
+**Usage:** "The server never sends its FIN, so the socket hangs in CLOSE_WAIT."
+**Related:** TCP Handshake, TCP connection states, TCP RST, TIME_WAIT
+**Plain:** The polite way two computers end a network connection: each side says it is done and the other confirms.
+**Simple:** Ending a phone call: "I'm done, bye." "OK, bye from me too." "Bye." Then both hang up.
+
+### head-of-line blocking (HOL blocking)
+**Meaning:** A situation where the first item in a queue is stuck and everything behind it must wait, even if it could proceed. In TCP one lost packet stalls all streams sharing the connection, which HTTP/3 avoids by using QUIC.
+**Usage:** "HTTP/2 helped, but over lossy mobile links TCP head-of-line blocking still stalls every stream."
+**Related:** HTTP/2, QUIC, multiplexing, TCP
+**Plain:** When one slow or lost item at the front of a line holds up everything behind it.
+**Simple:** At the supermarket, one customer's price check stops the whole queue, even people with a single item.
+
+### sliding window (TCP flow control)
+**Meaning:** TCP's mechanism letting a sender have several unacknowledged bytes in flight, up to the receiver's advertised window. As acknowledgements arrive the window slides forward, keeping the link busy without overrunning the receiver.
+**Usage:** "Throughput was capped because the receive window was too small for the long round trip."
+**Related:** TCP congestion control, congestion window, ACK, round-trip time
+**Plain:** A rule that lets a sender transmit several pieces of data before waiting for replies, while never sending more than the receiver can hold.
+**Simple:** Dealing cards to a friend: you can hand over five before they say "got them", never more than their hand holds.
+
+### TCP congestion control (CUBIC, BBR)
+**Meaning:** Sender-side algorithms that limit how much unacknowledged data TCP puts on the network, growing the congestion window when things go well and backing off on loss or rising delay. CUBIC is the common default; BBR models bandwidth and round-trip time.
+**Usage:** "Switching the CDN edges to BBR improved throughput on lossy long-haul links."
+**Related:** Congestion Window (cwnd), sliding window, congestion collapse, ECN
+**Plain:** Rules that make a computer slow down its sending when the network gets crowded and speed up when it clears, so the internet doesn't jam.
+**Simple:** Drivers easing off the accelerator when traffic thickens and speeding up when the road clears.
+
+### TCP connection states (TIME_WAIT, CLOSE_WAIT)
+**Meaning:** The states a TCP socket passes through, such as LISTEN, ESTABLISHED, FIN_WAIT, CLOSE_WAIT and TIME_WAIT. Many CLOSE_WAIT sockets usually mean an app isn't closing connections; many TIME_WAIT sockets come from short-lived connections.
+**Usage:** "Thousands of sockets stuck in CLOSE_WAIT means our code never closes the HTTP client."
+**Related:** four-way close, ephemeral port, TCP RST, connection pool
+**Plain:** The stages a network connection goes through, from waiting to connected to closing. Connections stuck in one stage often point to a bug.
+**Simple:** An order tracker showing "placed, packed, shipped, delivered"; hundreds stuck on "packed" means something's wrong in the warehouse.
+
+### TCP RST (connection reset)
+**Meaning:** A TCP segment with the reset flag that aborts a connection immediately, without the normal close. It is sent when a port is closed, a process crashes, or a firewall or load balancer kills an idle connection, and apps see "connection reset by peer".
+**Usage:** "The 'connection reset by peer' errors line up with the load balancer's idle timeout."
+**Related:** four-way close, TCP connection states, idle timeout, firewall
+**Plain:** A signal that abruptly cuts off a network connection instead of closing it politely. Apps report it as "connection reset".
+**Simple:** Hanging up mid-sentence instead of saying goodbye.
+
+### well-known ports (system ports, 0 to 1023)
+**Meaning:** Port numbers 0 to 1023 assigned by IANA to standard services, such as 22 for SSH, 53 for DNS, 80 for HTTP and 443 for HTTPS. On Unix-like systems binding to them traditionally requires elevated privileges.
+**Usage:** "Run the app on 8080 and let the proxy listen on 443, so it doesn't need root."
+**Related:** ephemeral port, port, HTTPS, firewall
+**Plain:** Standard numbered doors that common services always use, like 443 for secure websites, so clients know where to knock.
+**Simple:** Like emergency numbers: everyone knows which number reaches the fire service without looking it up.

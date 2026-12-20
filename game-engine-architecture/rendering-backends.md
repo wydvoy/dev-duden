@@ -424,3 +424,31 @@
 **Related:** command queue submission, readback, swapchain management, occlusion query
 **Plain:** Signals that put graphics work in order with the main processor and the screen, marking when submitted work has finished so nothing reads results too early.
 **Simple:** A bakery's "ready" light: you wait for it to turn on before picking up the cake.
+
+### Direct3D 12 (D3D12, DirectX 12)
+**Meaning:** Microsoft's explicit, low-overhead graphics API for Windows and Xbox, part of DirectX. Applications manage command lists, descriptor heaps, resource barriers and synchronisation themselves in exchange for lower CPU cost and better multithreading.
+**Usage:** "The D3D12 backend records command lists on four threads; the D3D11 path was stuck on one."
+**Related:** Vulkan, descriptor heap / descriptor table, pipeline state object (PSO), graphics abstraction layer (GAL)
+**Plain:** A toolkit from Microsoft that Windows and Xbox games use to talk directly to the graphics card, giving more control and speed but more work.
+**Simple:** Driving a manual car instead of an automatic: more control and efficiency, but you must shift gears yourself.
+
+### Metal (Apple graphics API)
+**Meaning:** Apple's low-overhead graphics and compute API for macOS, iOS and other Apple platforms. It exposes command buffers, pipeline states and shared memory on Apple silicon, and replaced OpenGL there as the supported path.
+**Usage:** "Mac builds go through the Metal backend; OpenGL is deprecated on Apple platforms."
+**Related:** Vulkan, OpenGL (OpenGL ES), graphics abstraction layer (GAL)
+**Plain:** Apple's own toolkit that apps and games on iPhones, iPads and Macs use to draw graphics and run heavy math on the graphics chip.
+**Simple:** Like a power socket standard used only in one country: devices there all plug into it, but other countries use different ones.
+
+### OpenGL (OpenGL ES)
+**Meaning:** A long-standing cross-platform graphics API from Khronos built around an implicit global state machine, with OpenGL ES as its mobile and embedded subset and WebGL based on ES. It is simpler but less efficient than explicit APIs like Vulkan.
+**Usage:** "We keep the OpenGL ES path for old Android devices that don't support Vulkan."
+**Related:** Vulkan, GLSL (OpenGL Shading Language), Metal (Apple graphics API)
+**Plain:** An older, widely supported toolkit programs use to draw 2D and 3D graphics on many kinds of devices, including phones through its smaller ES version.
+**Simple:** Like a universal remote that works with most TVs; it's handy everywhere but not the fastest for any one TV.
+
+### Vulkan
+**Meaning:** Khronos's explicit, low-overhead cross-platform graphics and compute API, used on Windows, Linux, Android and other systems. The application handles memory, synchronisation and command buffers itself, trading complexity for predictable performance and multithreaded recording.
+**Usage:** "The Vulkan validation layers caught a missing barrier before the image was sampled."
+**Related:** Direct3D 12 (D3D12, DirectX 12), OpenGL (OpenGL ES), SPIR-V, pipeline state object (PSO)
+**Plain:** A modern, free-to-use toolkit for drawing graphics on many systems. It is fast because the program, not the driver, makes most of the decisions.
+**Simple:** Cooking from raw ingredients instead of a meal kit: more effort and planning, but you control every step.

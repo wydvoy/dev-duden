@@ -384,3 +384,24 @@
 **Related:** path following, vehicle AI, waypoint racing, speed control
 **Plain:** The fastest path a car can drive through a track's corners, worked out ahead of time or tuned per track, for computer drivers to follow.
 **Simple:** Computer cars swing wide before each bend, cut close at the middle, and exit wide, like a pro driver.
+
+### aggro (threat, enmity)
+**Meaning:** Which target a hostile NPC is focused on, decided by perception or by threat values that actions like damage, healing and taunts generate. Pulling and holding aggro is central to tank roles in group combat.
+**Usage:** "The healer keeps pulling aggro; lower the threat that heals generate."
+**Related:** NPC, perception system, tank, AI targeting
+**Plain:** Whether an enemy in a game is angry at you and chasing you, and the hidden score that decides which player it attacks.
+**Simple:** Like a guard dog that chases whoever annoyed it most, until someone else annoys it more.
+
+### NPC (non-player character)
+**Meaning:** Any character controlled by the game rather than a human player, from shopkeepers and quest givers to enemies and companions. Their behaviour comes from AI systems such as state machines, behaviour trees and navigation.
+**Usage:** "The vendor NPC needs a schedule so it closes the shop at night."
+**Related:** behavior tree, pathfinding, dialogue system, aggro
+**Plain:** NPC (non-player character) is any character in a game controlled by the computer instead of a person.
+**Simple:** Like the extras and shopkeepers in a theme park show, following a script while visitors wander through.
+
+### pathfinding
+**Meaning:** Finding a route for an agent from one point to another through a level while avoiding obstacles, usually by running a search such as A* over a navmesh or grid, then smoothing and following the path.
+**Usage:** "Pathfinding fails because the bridge isn't connected to the navmesh."
+**Related:** navmesh (navigation mesh), A* (A-star), steering, NPC
+**Plain:** How a game works out a route for a character to walk from where it is to where it wants to go without bumping into walls.
+**Simple:** Like a satnav planning a route through streets around closed roads.

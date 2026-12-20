@@ -844,3 +844,17 @@
 **Related:** TLS, relocation, ELF
 **Plain:** A compiler chooses how to store and retrieve thread-local variables, balancing flexibility and performance.
 **Simple:** A program stores a setting for each thread in a separate box, so each thread finds its own without mixing up.
+
+### AArch64 (ARM64)
+**Meaning:** The 64-bit execution state and instruction set of the ARM architecture, a load-store RISC design with 31 general-purpose registers. It runs most phones, Apple Silicon Macs and a growing share of servers.
+**Usage:** "The CI now builds AArch64 too, since half the fleet runs on ARM instances."
+**Related:** x86-64 (AMD64), ARM64e, instruction set architecture
+**Plain:** AArch64, also called ARM64, is the type of processor language used by most phones, newer Macs and many servers. Programs must be built for it.
+**Simple:** Like a country's language: software must be written in the processor's language to be understood.
+
+### x86-64 (AMD64, x64)
+**Meaning:** The 64-bit extension of the x86 instruction set, introduced by AMD and used by most desktop, laptop and server CPUs. It is a variable-length CISC encoding with 16 general-purpose registers.
+**Usage:** "We ship x86-64 and AArch64 builds from the same pipeline."
+**Related:** AArch64 (ARM64), calling convention, instruction set architecture
+**Plain:** x86-64 is the type of processor language used by most Windows PCs and many servers. Programs must be built for it to run there.
+**Simple:** Like the most common plug type in a country: most appliances there are made to fit it.

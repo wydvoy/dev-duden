@@ -601,3 +601,10 @@
 **Related:** quantisation, compression, checkpoints, scientific-data formats
 **Plain:** These compressors shrink scientific data a lot while promising that every single value stays within a chosen distance of the original.
 **Simple:** A photo gets smaller, but every pixel's colour is promised to stay almost exactly the same as before.
+
+### floating-point comparison (epsilon comparison, approximate equality)
+**Meaning:** Comparing floating-point numbers with a tolerance instead of exact equality, because rounding makes mathematically equal results differ in the last bits. Typically combines an absolute tolerance near zero with a relative tolerance scaled to the values' magnitude.
+**Usage:** "Don't assert 0.1 + 0.2 == 0.3; use an approximate comparison with a relative tolerance."
+**Related:** floating-point arithmetic, machine epsilon, rounding error, ULP
+**Plain:** Computers store decimal numbers with tiny rounding errors, so instead of checking whether two results are exactly equal, you check whether they are close enough.
+**Simple:** Two kitchen scales show 499.9 g and 500.1 g for the same bag of flour; you treat them as agreeing.

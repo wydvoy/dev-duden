@@ -1,0 +1,213 @@
+# HTML & CSS
+
+Terms for HTML structure, CSS styling and page layout.
+
+### block and inline elements
+**Meaning:** The two basic flow behaviours in HTML layout: block elements (div, p, h1) start on a new line and take the full available width, while inline elements (span, a, strong) sit within a line of text and only take the width of their content.
+**Usage:** "The link ignores your width because it's inline; set it to inline-block."
+**Related:** display property (CSS display), CSS box model, HTML element (HTML tag)
+**Plain:** Some parts of a web page stack on their own lines like paragraphs, while others sit inside a line of text like a bold word.
+**Simple:** Paragraphs in a book start on new lines; a highlighted word just sits inside the sentence.
+
+### CSS box model
+**Meaning:** The model in which every rendered element is a rectangle made of content, padding, border and margin. The box-sizing property decides whether width includes padding and border (border-box) or only content (content-box).
+**Usage:** "Set box-sizing: border-box globally so padding stops blowing up the card widths."
+**Related:** block and inline elements, margin collapse, display property (CSS display)
+**Plain:** Every item on a web page is treated as a box with layers: the content, space around it, a border line, and space outside the border.
+**Simple:** A framed photo: the picture, the white mat around it, the frame, and the gap to the next frame on the wall.
+
+### responsive breakpoint (CSS breakpoint)
+**Meaning:** A viewport width at which a responsive layout changes, implemented with a media or container query, for example switching from one column to three at 768px.
+**Usage:** "Add a breakpoint at 1024px so the sidebar moves beside the content on tablets."
+**Related:** media query (@media), responsive web design (RWD), browser viewport (layout viewport, visual viewport)
+**Plain:** A screen width where a web page changes its layout, for example from one column on phones to several columns on larger screens.
+**Simple:** Like a folding table that you open up once enough guests arrive.
+
+### CSS cascade
+**Meaning:** The algorithm a browser uses to decide which value applies when several CSS rules set the same property, comparing origin and importance, cascade layers, specificity and finally source order.
+**Usage:** "It's not a bug, the cascade picks the later rule because both selectors have the same specificity."
+**Related:** CSS specificity, CSS selector, inheritance, cascade layers
+**Plain:** The set of rules a browser follows to decide which style wins when several style instructions apply to the same part of a page.
+**Simple:** When parents, teacher and coach give different instructions, there's an agreed order for whose rule counts.
+
+### CSS (Cascading Style Sheets)
+**Meaning:** The stylesheet language that controls how HTML documents are presented: layout, colours, fonts, spacing and animation. Rules pair selectors with property declarations and are combined by the cascade.
+**Usage:** "Keep the styling in CSS, not inline style attributes, so the theme can override it."
+**Related:** HTML (HyperText Markup Language), CSS selector, CSS cascade, CSSOM (CSS Object Model)
+**Plain:** The language used to decide how a web page looks: colours, fonts, sizes and where things are placed. Cascading Style Sheets work alongside the page's content.
+**Simple:** If a web page is a house, the content is the walls and furniture and CSS is the paint and layout.
+
+### CSS animation (@keyframes rule)
+**Meaning:** Animation defined in CSS by naming a @keyframes sequence of property values and applying it with the animation property, which sets duration, timing, iteration and direction. It runs without JavaScript and can loop.
+**Usage:** "Use a CSS animation for the spinner; it doesn't need a JS timer."
+**Related:** CSS transition, prefers-reduced-motion, compositing
+**Plain:** A way to make parts of a web page move or change over time by listing the steps of the motion in the page's style rules.
+**Simple:** Like a flip book: you draw key poses and the pages flick through them in order.
+
+### CSS custom properties (CSS variables)
+**Meaning:** Author-defined properties whose names start with -- (such as --brand-color), set on an element and read with var(). They inherit down the tree and can change at runtime, which makes them ideal for theming.
+**Usage:** "Dark mode just swaps the custom properties on the root element."
+**Related:** CSS (Cascading Style Sheets), CSS cascade, design tokens, theming
+**Plain:** Named values you set once in a page's styles and reuse everywhere, so changing one value updates every place that uses it.
+**Simple:** Like naming a paint colour 'house blue' and having every room update when you change what 'house blue' means.
+
+### CSS Grid (grid layout)
+**Meaning:** A two-dimensional CSS layout system that places children into rows and columns defined on the container with grid-template-columns and grid-template-rows. It handles both axes at once, unlike flexbox's one-dimensional flow.
+**Usage:** "Use CSS Grid for the page shell and flexbox inside the cards."
+**Related:** flexbox, responsive web design (RWD), CSS box model
+**Plain:** A way to lay out a web page in rows and columns at the same time, so items line up neatly both across and down.
+**Simple:** Like arranging photos on a wall using a chalk grid of rows and columns.
+
+### CSS transition
+**Meaning:** A CSS feature that animates a property smoothly from its old value to a new one when it changes, for example on hover, using transition-property, duration, timing function and delay.
+**Usage:** "Add a 150ms transition on background-color so the hover doesn't flicker."
+**Related:** CSS animation (@keyframes rule), pseudo-class (:hover, :focus), easing function
+**Plain:** A setting that makes a change on a web page happen gradually, like a colour fading, instead of jumping instantly.
+**Simple:** A dimmer switch that fades the light up rather than snapping it on.
+
+### CSS units (px, em, rem, %)
+**Meaning:** The length units used in CSS: px is a fixed reference pixel, em is relative to the element's font size, rem to the root font size, % to the parent, and vw/vh to the viewport. Relative units scale with user settings and screen size.
+**Usage:** "Use rem for font sizes so the layout respects the user's browser zoom setting."
+**Related:** responsive web design (RWD), browser viewport (layout viewport, visual viewport), CSS box model
+**Plain:** The measuring units used to set sizes on a web page. Some are fixed, while others grow or shrink with the text size or screen size.
+**Simple:** Measuring in centimetres versus 'half the table's width': one never changes, the other follows the table.
+
+### display property (CSS display)
+**Meaning:** The CSS property that sets an element's box type and how its children are laid out, such as block, inline, inline-block, flex, grid or none. display: none removes the element from layout and the accessibility tree.
+**Usage:** "Switch the list to display: grid and drop all the float hacks."
+**Related:** block and inline elements, CSS Grid (grid layout), flexbox, visibility
+**Plain:** A style setting that controls how a part of a web page is laid out, or hides it entirely.
+**Simple:** Like telling a piece of furniture to stand alone, sit in a row, or go into storage.
+
+### form validation (constraint validation)
+**Meaning:** Checking form input before submission, either with built-in HTML constraints (required, type, pattern, min, max) and the Constraint Validation API, or with script. It improves feedback but never replaces server-side validation.
+**Usage:** "Client-side form validation is for UX; the API still validates every field."
+**Related:** HTML form (`<form>`), input validation, HTML attribute
+**Plain:** Checking that what someone typed into a web form makes sense, like a real email address, before sending it, and showing a message if not.
+**Simple:** A post office clerk checking the envelope has a postcode before accepting it.
+
+### HTML (HyperText Markup Language)
+**Meaning:** The markup language that describes the structure and content of web pages using nested elements such as headings, paragraphs, links and forms. Browsers parse it into the DOM, which CSS styles and JavaScript manipulates.
+**Usage:** "Render the article as plain HTML first, then add the JavaScript on top."
+**Related:** DOM (Document Object Model), CSS (Cascading Style Sheets), semantic HTML, HTML element (HTML tag)
+**Plain:** The basic language of web pages. HyperText Markup Language marks up text to say what each part is, like a heading, a paragraph, a picture or a link.
+**Simple:** Like labels on a recipe card saying which line is the title, the ingredients and the steps.
+
+### HTML attribute
+**Meaning:** A name/value pair written in an element's opening tag that configures it, for example href on a link, src and alt on an image, or class and id. Some attributes are boolean, present or absent.
+**Usage:** "Add the loading=\"lazy\" attribute to the images below the fold."
+**Related:** HTML element (HTML tag), alt text (alt attribute), ARIA attributes (selected, expanded, pressed, live)
+**Plain:** Extra settings written inside a web page tag that give more details, like which address a link goes to or which file a picture shows.
+**Simple:** Like the size and colour written on a clothing tag: same shirt, extra details about it.
+
+### HTML element (HTML tag)
+**Meaning:** A building block of an HTML document, written as an opening tag, content and closing tag such as <p>...</p>, or as a void tag like <img>. Each element has a meaning and default behaviour and becomes a node in the DOM.
+**Usage:** "Wrap the nav links in a nav element instead of another div."
+**Related:** HTML (HyperText Markup Language), HTML attribute, Element, semantic HTML
+**Plain:** One piece of a web page, marked with tags in angle brackets that show where it starts and ends, like a paragraph or a button.
+**Simple:** Like putting a sentence between quotation marks to show where it begins and ends.
+
+### HTML form (`<form>`)
+**Meaning:** The element that groups input controls and submits their values to a URL with GET or POST when the user submits it. Forms work without JavaScript and provide built-in validation, keyboard submission and accessibility.
+**Usage:** "Use a real form element so Enter submits and password managers detect the fields."
+**Related:** form validation (constraint validation), Payload, HTML element (HTML tag)
+**Plain:** The part of a web page where you type or choose information, like a sign-up box, and press a button to send it.
+**Simple:** Like a paper application form you fill in and hand over at the counter.
+
+### hyperlink (link, anchor element)
+**Meaning:** A reference from one document to another resource, written in HTML as an <a> element whose href holds the target URL. Clicking navigates to it; attributes like target and rel control where it opens and how it relates.
+**Usage:** "Use a real link with an href, not a div with a click handler, so it works with middle-click and screen readers."
+**Related:** URL (Uniform Resource Locator), HTML attribute, Client-side routing
+**Plain:** Clickable text or a picture on a web page that takes you to another page or file.
+**Simple:** Like a cross-reference in a book that says 'see page 42', except clicking takes you straight there.
+
+### iframe (inline frame)
+**Meaning:** An HTML element that embeds another, independent web document inside the current page, with its own DOM and browsing context. The sandbox and allow attributes and the embedded site's framing headers restrict what it can do.
+**Usage:** "Load the payment form in a sandboxed iframe so card data never touches our page."
+**Related:** clickjacking, Content Security Policy (CSP), same-origin policy, postMessage
+**Plain:** A window inside a web page that shows a different web page, like an embedded video or map.
+**Simple:** A picture-in-picture on a TV, showing another channel inside the main screen.
+
+### media query (@media)
+**Meaning:** A CSS conditional that applies rules only when the device or viewport matches conditions such as width, orientation, colour scheme or reduced-motion preference.
+**Usage:** "Add a prefers-color-scheme media query so the site follows the system dark mode."
+**Related:** responsive breakpoint (CSS breakpoint), responsive web design (RWD), container query
+**Plain:** A style rule that only applies under certain conditions, such as a narrow phone screen or when the user has chosen dark mode.
+**Simple:** Like a rule saying 'if it's raining, take an umbrella': the advice only applies in certain conditions.
+
+### CSS positioning (static, relative, absolute, fixed, sticky)
+**Meaning:** The position property and its schemes: static (normal flow), relative (offset from its normal spot), absolute (placed relative to the nearest positioned ancestor), fixed (relative to the viewport) and sticky (scrolls until it hits an offset, then sticks).
+**Usage:** "Make the table header sticky so it stays visible while scrolling the rows."
+**Related:** z-index (stacking order), CSS box model, browser viewport (layout viewport, visual viewport)
+**Plain:** Style settings that decide where an item sits on a web page: in the normal flow, nudged a bit, pinned to a spot, or stuck to the screen while scrolling.
+**Simple:** A sticky note can sit in the pile, be nudged aside, be pinned to the corner, or stay on your screen.
+
+### pseudo-class (:hover, :focus)
+**Meaning:** A CSS selector keyword starting with a colon that matches elements by state or position rather than markup, such as :hover, :focus-visible, :checked, :nth-child() or :has().
+**Usage:** "Style :focus-visible instead of removing outlines, keyboard users need to see focus."
+**Related:** CSS selector, pseudo-element (::before, ::after), CSS specificity
+**Plain:** A style rule that applies to part of a page only in a certain situation, like when the mouse is over it or it is selected.
+**Simple:** A shop sign that lights up only when someone walks past.
+
+### pseudo-element (::before, ::after)
+**Meaning:** A CSS selector starting with two colons that styles a specific part of an element or inserts generated content, such as ::before, ::after, ::placeholder, ::first-line or ::marker.
+**Usage:** "Draw the arrow with an ::after pseudo-element instead of an extra span."
+**Related:** pseudo-class (:hover, :focus), CSS selector, generated content
+**Plain:** A style rule that targets a piece of an item, like its first line, or adds decoration before or after it without changing the page content.
+**Simple:** Like adding a bow to a present without opening the box.
+
+### responsive web design (RWD)
+**Meaning:** Building pages whose layout adapts to the viewport using fluid grids, flexible images, relative units and media or container queries, so one codebase works on phones, tablets and desktops.
+**Usage:** "The new pricing page isn't responsive, the table overflows on phones."
+**Related:** media query (@media), responsive breakpoint (CSS breakpoint), Responsive images (`srcset`/`sizes`), mobile-first
+**Plain:** Designing a website so it rearranges itself to look good and work well on any screen, from small phones to large monitors.
+**Simple:** Like water taking the shape of whatever glass you pour it into.
+
+### CSS selector
+**Meaning:** The pattern before a CSS rule's braces that chooses which elements the rule applies to, built from type, class, ID, attribute, pseudo-class and combinator parts. The same syntax drives querySelector in JavaScript.
+**Usage:** "The selector is too specific, target the class instead of chaining four parent elements."
+**Related:** CSS specificity, pseudo-class (:hover, :focus), CSS cascade
+**Plain:** The part of a style rule that says which items on the page the rule should apply to, such as all buttons or one named box.
+**Simple:** Like addressing a note 'to everyone in red shirts' or 'to seat 12'.
+
+### semantic HTML
+**Meaning:** Using HTML elements for their meaning (header, nav, main, article, button, label) rather than generic divs and spans. It gives browsers, assistive technology and search engines structure and behaviour for free.
+**Usage:** "Swap the clickable div for a button element; semantic HTML gets you keyboard support for free."
+**Related:** HTML element (HTML tag), Native semantics first (first rule of ARIA), accessibility, SEO (search engine optimization)
+**Plain:** Building web pages with tags that describe what each part is, like 'navigation' or 'article', so tools like screen readers understand the page.
+**Simple:** Labelling moving boxes 'kitchen' and 'books' instead of just 'box', so helpers know where each goes.
+
+### CSS specificity
+**Meaning:** The weight a browser computes for a selector, counted as IDs, then classes, attributes and pseudo-classes, then element types, to decide which of several matching rules wins. Inline styles and !important override it.
+**Usage:** "The override didn't apply because the old rule uses an ID, its specificity is higher."
+**Related:** CSS cascade, CSS selector, cascade layers
+**Plain:** A scoring system browsers use to decide which style rule wins when several apply to the same item: more precise rules beat more general ones.
+**Simple:** A note addressed to you by name beats one addressed to 'everyone in the office'.
+
+### SVG (Scalable Vector Graphics)
+**Meaning:** An XML-based vector image format describing shapes, paths and text, which stays sharp at any size. SVG can be inlined in HTML, styled with CSS and scripted, making it common for icons and charts.
+**Usage:** "Export the logo as SVG so it stays crisp on high-density screens."
+**Related:** HTML (HyperText Markup Language), Canvas API (`<canvas>`), icon font
+**Plain:** A picture format that stores drawings as shapes and lines instead of dots, so it stays sharp no matter how big you make it. Scalable Vector Graphics are widely used for icons and logos.
+**Simple:** A drawing made from instructions like 'circle here, line there' stays perfect when enlarged, unlike a zoomed photo.
+
+### browser viewport (layout viewport, visual viewport)
+**Meaning:** The area of the browser window where the page is rendered. The layout viewport is what CSS lays out against; the visual viewport is the part actually visible, which shrinks with pinch-zoom or an on-screen keyboard.
+**Usage:** "The modal is cut off because 100vh ignores the mobile address bar; use dvh units."
+**Related:** viewport meta tag, CSS units (px, em, rem, %), responsive web design (RWD)
+**Plain:** The part of the browser window where the web page is shown. What you can actually see can be smaller, for example when you zoom in or the keyboard pops up.
+**Simple:** Like looking at a big map through a window frame: you only see the part inside the frame.
+
+### viewport meta tag
+**Meaning:** The <meta name="viewport"> tag in a page's head that tells mobile browsers to set the layout width to the device width (width=device-width, initial-scale=1) instead of emulating a wide desktop screen.
+**Usage:** "The site looks tiny on phones because it's missing the viewport meta tag."
+**Related:** browser viewport (layout viewport, visual viewport), meta tag, responsive web design (RWD)
+**Plain:** A small line in a web page that tells phones to show the page at their real screen width, instead of shrinking a desktop-sized page.
+**Simple:** Like telling a tailor your actual size instead of letting them guess a standard large.
+
+### z-index (stacking order)
+**Meaning:** A CSS property that sets the stacking order of positioned elements along the screen's depth axis; higher values appear in front. It only compares elements within the same stacking context.
+**Usage:** "z-index: 9999 won't help, the dropdown is inside a parent that creates its own stacking context."
+**Related:** CSS positioning (static, relative, absolute, fixed, sticky), stacking context
+**Plain:** A style setting that decides which items appear on top when they overlap on a web page.
+**Simple:** Like stacking papers on a desk: a higher number means the sheet is placed further up the pile.

@@ -207,3 +207,45 @@
 **Related:** mastery curve, meaningful choice, emergence
 **Plain:** How much reason there is to start a game again after finishing it, through variety, getting better, or making different choices.
 **Simple:** After beating a card game once, you start again with a different deck to see how a new strategy plays out.
+
+### checkpoint (game checkpoint, save point)
+**Meaning:** A location or moment where the game records progress, so after failure or death the player restarts there instead of from the beginning. Checkpoint spacing sets how punishing failure feels; save points may require player action.
+**Usage:** "Add a checkpoint before the boss door; replaying the whole platforming section is too punishing."
+**Related:** respawn, save system, difficulty curve, game state
+**Plain:** A spot in a game where your progress is stored, so if you fail you start again from there instead of the very beginning.
+**Simple:** Like a bookmark in a long book, so you don't have to start over each time you stop.
+
+### experience and leveling (XP, level-up)
+**Meaning:** A progression system where players earn experience points for actions like defeating enemies or completing quests, and gain a level when a threshold is reached, unlocking stats, abilities or content. Thresholds usually rise per level.
+**Usage:** "Flatten the XP curve after level 20; players are stalling for hours between levels."
+**Related:** skill tree, RPG (role-playing game), meta loop (progression loop), game balance
+**Plain:** Earning points in a game for doing things, and moving up a level when you collect enough, which makes your character stronger.
+**Simple:** Like collecting stamps on a coffee card; fill it and you move up to the next reward tier.
+
+### game balance (balancing, nerf and buff)
+**Meaning:** Tuning numbers and rules so that choices, characters and strategies are fair, viable and interesting relative to each other. A nerf weakens an option and a buff strengthens it, often driven by telemetry and playtests.
+**Usage:** "Win rates say the shotgun needs a nerf, not a buff to everything else."
+**Related:** game mechanics, playtesting, buffs and debuffs, telemetry
+**Plain:** Adjusting a game's numbers and rules so no option is too strong or too weak. Weakening one is called a nerf, strengthening one a buff.
+**Simple:** Like adjusting a seesaw by sliding the riders until neither side always wins.
+
+### game design document (GDD)
+**Meaning:** A living document describing a game's vision, core loop, mechanics, systems, content and technical needs, used to align the team. Modern teams often split it into a short pitch plus wiki pages per feature.
+**Usage:** "Put the crafting rules in the GDD before engineering starts estimating."
+**Related:** game mechanics, core loop, prototype, vertical slice
+**Plain:** GDD (game design document) is the written plan for a game, explaining how it plays, its rules and its features so the whole team agrees.
+**Simple:** Like an architect's blueprint for a house, updated as the building goes up.
+
+### game mechanics (core mechanic)
+**Meaning:** The rules and actions players use to interact with a game, such as jumping, shooting, trading or building. The core mechanic is the central action players repeat most, around which the rest of the design is built.
+**Usage:** "The core mechanic is the grappling hook; every level should test it differently."
+**Related:** core loop, game design document, game balance, prototype
+**Plain:** The rules of a game and the actions you can take, like jump, build or trade. The main one is what you do most.
+**Simple:** In football the core mechanic is kicking the ball; the offside rule is another mechanic around it.
+
+### skill tree (talent tree, tech tree)
+**Meaning:** A branching graph of unlockable abilities, upgrades or technologies, where nodes require earlier nodes and are bought with points or resources. It drives long-term progression and lets players specialise builds.
+**Usage:** "Lock the second tier of the skill tree behind three points so players commit to a branch."
+**Related:** experience and leveling, RPG (role-playing game), build diversity, meta loop (progression loop)
+**Plain:** A chart of abilities in a game where unlocking one opens the next ones along its branch, so players choose how their character grows.
+**Simple:** Like school subjects: you must pass basic maths before you can take algebra, then calculus.

@@ -637,3 +637,17 @@
 **Related:** Formation, Multi-robot, Relative Pose
 **Plain:** Planning routes for a group of robots so they keep a fixed shape relative to each other, such as a line or V, while moving.
 **Simple:** Ducklings follow their mother in a neat line across a pond, the line keeping its shape as she turns.
+
+### MoveIt (MoveIt 2)
+**Meaning:** An open-source manipulation framework for ROS that provides motion planning, inverse kinematics, collision checking and trajectory execution for robot arms, using planners such as OMPL and integrating with ros2_control.
+**Usage:** "Load the arm's URDF and SRDF into MoveIt and plan a collision-free path to the bin."
+**Related:** ROS 2, motion planning, inverse kinematics, URDF
+**Plain:** A free software toolkit that works out how a robot arm should move to reach something without bumping into things.
+**Simple:** Like a sat-nav for a robot arm: give it a destination and it plans a safe route.
+
+### robot navigation (navigation stack)
+**Meaning:** The capability of moving a mobile robot from its current pose to a goal safely, combining localization, mapping, global path planning, local obstacle avoidance and recovery behaviors, as packaged by stacks such as Nav2.
+**Usage:** "Navigation keeps failing in the doorway; the local planner's footprint is too wide."
+**Related:** Nav2, SLAM, localization, path planning
+**Plain:** Getting a moving robot from where it is to where it should go without hitting anything, figuring out its position and route along the way.
+**Simple:** Like walking to a friend's house: know where you are, pick a route, and step around puddles.

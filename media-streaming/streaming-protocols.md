@@ -622,3 +622,24 @@
 **Related:** event playlist, media playlist
 **Plain:** A label in an HLS playlist saying whether it is a finished recording, a growing event that keeps everything, or a moving live window that drops old pieces.
 **Simple:** A playlist marked finished lets you skip to the end; one marked live keeps adding new clips as you watch.
+
+### live streaming (live video)
+**Meaning:** Delivering video to viewers while it is being captured, through ingest, real-time encoding, packaging and CDN delivery. Latency from camera to screen ranges from tens of seconds with standard HLS to under a second with WebRTC.
+**Usage:** "For live streaming we need redundant encoders; there's no second take if one dies."
+**Related:** glass-to-glass latency, live encoding, low-latency streaming, ingest
+**Plain:** Sending video over the internet to viewers as it happens, so they watch an event at nearly the same time it takes place.
+**Simple:** Watching a football match online as it is played, not a recording afterward.
+
+### MP4 (ISO base media file format, ISOBMFF)
+**Meaning:** The widely used container format (MPEG-4 Part 14) built on the ISO base media file format, holding video, audio, subtitles and metadata in nested boxes like ftyp, moov and mdat. Fragmented MP4 and CMAF use the same box structure.
+**Usage:** "Move the moov box to the front of the MP4 so playback can start before the download finishes."
+**Related:** fragmented MP4 (fMP4), moov box, container (media container), CMAF (common media application format)
+**Plain:** MP4 is the most common video file type. It packs the picture, sound and extra details into one file in labelled sections.
+**Simple:** A labelled lunchbox with separate compartments for the sandwich, fruit and note.
+
+### video on demand (VOD)
+**Meaning:** Pre-recorded media that viewers can start, pause and seek whenever they want, as opposed to live streaming. VOD assets are encoded and packaged ahead of time, allowing slower, higher-quality encoding.
+**Usage:** "For VOD we can afford two-pass encoding; live has to settle for single pass."
+**Related:** live streaming, VOD encoding (file-based encoding), live vs VOD packaging, OTT (over-the-top streaming)
+**Plain:** VOD (video on demand) means videos stored ready for you to watch any time you like, rather than at a scheduled broadcast time.
+**Simple:** Picking a film from a streaming library tonight instead of waiting for it on TV.

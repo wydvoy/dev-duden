@@ -417,3 +417,31 @@
 **Related:** type alias, rename, f32, descriptive name
 **Plain:** Another name for an existing type, usually the same thing as a type alias. Both names can be used interchangeably everywhere.
 **Simple:** A grocery list says "soda"; your friend says "pop". Either way, the same can ends up in the cart.
+
+### subtyping (subtype relation)
+**Meaning:** A relation between types where a value of subtype S can be safely used wherever its supertype T is expected. It can be nominal, declared via inheritance, or structural, based on matching shape, and underlies variance rules.
+**Usage:** "TypeScript uses structural subtyping, so any object with those fields is accepted."
+**Related:** polymorphism, Liskov substitution principle, variance, structural typing
+**Plain:** A rule saying one kind of data is a special case of another, so it can be used anywhere the general kind is accepted.
+**Simple:** A sports car is a kind of car, so it can park in any spot marked "cars".
+
+### type annotation (type hint)
+**Meaning:** An explicit declaration of a type on a variable, parameter or return value, such as x: int in Python or x: number in TypeScript. Checkers and compilers use annotations to catch errors; in Python they are not enforced at runtime.
+**Usage:** "Add type hints to the public functions so mypy can catch the None cases."
+**Related:** type inference, static typing, TypeScript, type checker
+**Plain:** A note written in code saying what kind of data something should hold, such as a number or text, so tools can spot mistakes.
+**Simple:** A labeled bin that says "glass only" so sorting mistakes are obvious before the truck comes.
+
+### type conversion (type cast, coercion)
+**Meaning:** Converting a value from one type to another, either explicitly with a cast or conversion function, or implicitly through coercion. Conversions can lose precision or fail, and unchecked casts can break type safety.
+**Usage:** "Cast to int64 before multiplying or the 32-bit value overflows."
+**Related:** type safety, implicit coercion, integer overflow, type system
+**Plain:** Changing a piece of data from one kind to another, like turning the text "42" into the number 42.
+**Simple:** Converting a price from euros to dollars: same value idea, different form, and some rounding may happen.
+
+### type safety
+**Meaning:** The guarantee that a program cannot apply an operation to a value of an incompatible type, enforced at compile time, at runtime, or both. Memory-unsafe casts and undefined behavior break it.
+**Usage:** "The API returns any, so we lose type safety at the boundary; add a schema check there."
+**Related:** static typing, type system, type conversion, memory safety
+**Plain:** A promise from the language that you can't accidentally treat one kind of data as another, like using text as a number.
+**Simple:** A plug shaped so it only fits the right socket, so you can't plug the kettle into the phone jack.

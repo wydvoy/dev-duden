@@ -190,3 +190,24 @@ Terms for technical debt, quality metrics and safe improvement.
 **Related:** tech debt, modularity, coupling, cohesion
 **Plain:** Shortcuts in code that specifically make it hard to change safely and quickly, such as tangled parts that depend too much on each other or pieces that mix unrelated jobs.
 **Simple:** A necklace drawer where every chain is knotted to others: pulling out one drags three more.
+
+### code comment (comment, doc comment, docstring)
+**Meaning:** Text in source code that the compiler or interpreter ignores, used to explain intent, caveats or reasoning. Doc comments and docstrings follow a structured format that tools turn into API documentation.
+**Usage:** "Don't comment what the loop does; comment why we skip the first row."
+**Related:** documentation, naming convention, readability, maintainability
+**Plain:** Notes written inside a program for people to read. The computer skips them; they explain why the code is the way it is.
+**Simple:** Sticky notes on a recipe saying why you use less sugar than the original.
+
+### DRY (don't repeat yourself)
+**Meaning:** The principle that every piece of knowledge should have a single authoritative representation in a system. Duplicated logic drifts apart over time, though premature deduplication can couple unrelated code.
+**Usage:** "The tax rule lives in three services now; let's make it DRY before it gets out of sync."
+**Related:** refactoring, code smell, abstraction, maintainability
+**Plain:** Write each rule or fact in one place only, so a change only needs to happen once.
+**Simple:** Keeping one shared family calendar instead of four separate ones that never quite match.
+
+### naming convention (camelCase, snake_case, PascalCase, kebab-case)
+**Meaning:** An agreed set of rules for how identifiers are spelled and cased, such as camelCase for variables or PascalCase for types. Consistent naming makes code easier to read, search and review.
+**Usage:** "The linter flags it because Python functions should be snake_case, not camelCase."
+**Related:** lint, code review norms, readability, style guide
+**Plain:** Agreed rules for how to write the names of things in code, such as joining words with capitals or underscores, so everyone writes them the same way.
+**Simple:** Like a library agreeing all book labels start with the author's surname.

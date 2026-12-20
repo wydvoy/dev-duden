@@ -592,3 +592,52 @@
 **Related:** velocity, history buffer, TAA, blur
 **Plain:** A step that records, for every pixel, how far and which way it moved since the last frame. Later effects like blur and upscaling use this.
 **Simple:** Each runner in a race photo gets a small arrow showing where they moved since the previous snapshot.
+
+### backface culling (face culling)
+**Meaning:** A rasterizer stage that discards triangles facing away from the camera, determined by the winding order of their vertices in screen space. Roughly halves the work for closed meshes; disabled for thin two-sided surfaces like leaves.
+**Usage:** "The plane disappears from behind because of backface culling; mark the foliage material two-sided."
+**Related:** winding order, culling (frustum culling), rasterization, cull mode mapping (backface culling translation)
+**Plain:** A speed trick where the graphics card skips drawing the sides of objects that face away from the viewer, since they can't be seen.
+**Simple:** Like a painter skipping the back of a statue that stands against a wall.
+
+### frustum (view frustum)
+**Meaning:** The truncated pyramid of space a perspective camera can see, bounded by its near and far clip planes and the sides set by field of view and aspect ratio. Defines the projection and is used to cull objects outside view.
+**Usage:** "Shrink the shadow camera's frustum to the play area so we get sharper shadows."
+**Related:** culling (frustum culling), near and far clip planes, field of view, model-view-projection (MVP)
+**Plain:** The shape of the space a game camera can see, like a pyramid with its tip cut off, pointing out from the camera.
+**Simple:** Like a spotlight with a square opening: everything inside its widening beam is seen, everything outside stays dark.
+
+### model-view-projection (MVP) and coordinate spaces
+**Meaning:** The chain of transforms a vertex goes through: the model matrix takes object space to world space, the view matrix to camera (view) space, the projection matrix to clip space, then perspective divide and viewport mapping to screen.
+**Usage:** "Lighting looks wrong because the normal is in object space while the light is in world space."
+**Related:** transform, frustum, vertex shader, homogeneous coordinates
+**Plain:** The series of steps that turn a 3D model's points into positions on your flat screen: placing it in the world, viewing it from the camera, then flattening it.
+**Simple:** Like placing a toy on a table, walking to a spot to look at it, then taking a photo.
+
+### perspective vs orthographic projection (camera projection)
+**Meaning:** The two standard ways a camera maps 3D space onto the screen. Perspective projection shrinks distant objects toward a vanishing point; orthographic projection keeps sizes constant with distance, suiting 2D games, isometric views, UI and CAD.
+**Usage:** "Switch the minimap camera to orthographic so buildings don't lean outward at the edges."
+**Related:** projection matrix, Field of View (FOV), camera manipulation (fly camera)
+**Plain:** Two ways a game camera can show a 3D world on a flat screen. One makes far things look smaller, like real eyes; the other keeps everything the same size.
+**Simple:** A photo of railway tracks shows them meeting in the distance; an architect's floor plan draws both rails perfectly parallel.
+
+### projection matrix
+**Meaning:** A 4x4 matrix that transforms view-space positions into clip space, encoding field of view, aspect ratio and near and far planes. Combined with model and view matrices it forms the model-view-projection (MVP) transform applied in the vertex shader.
+**Usage:** "The depth looks wrong because the projection matrix still uses the old aspect ratio after the resize."
+**Related:** perspective vs orthographic projection (camera projection), Field of View (FOV), vertex shader
+**Plain:** A small grid of numbers that tells the graphics card how to squash the 3D scene seen by the camera onto the flat screen, including how wide the view is.
+**Simple:** Like the lens setting on a camera: the same scene looks wide or zoomed depending on which lens you choose.
+
+### render texture (render to texture, RTT)
+**Meaning:** A texture that a camera or render pass draws into instead of the screen, which can then be sampled by other materials. It powers mirrors, minimaps, security-camera screens, portals and many post-processing effects.
+**Usage:** "The in-game monitor shows a render texture from the security camera at quarter resolution."
+**Related:** render target / framebuffer, planar reflections, post-process screen-space reflections
+**Plain:** Drawing a view of the game into a picture instead of onto your screen, so that picture can be shown somewhere else in the game, like on a TV.
+**Simple:** A security guard's monitor shows what a hallway camera sees; the picture on the monitor is live, not painted.
+
+### depth testing (z-test, z-buffering)
+**Meaning:** The per-pixel check that compares a fragment's depth with the value already stored in the depth buffer and discards it if something closer was drawn. It hides occluded surfaces without sorting opaque geometry.
+**Usage:** "Turn off depth writes for the particles but keep depth testing so they still disappear behind walls."
+**Related:** depth buffer / depth attachment, transparency sorting, overdraw
+**Plain:** For each dot on the screen, the computer remembers how far away the nearest thing is, and skips drawing anything farther behind it.
+**Simple:** Painting a scene where you never paint a tree over a house that stands in front of it.

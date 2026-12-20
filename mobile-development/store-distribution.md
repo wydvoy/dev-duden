@@ -741,3 +741,24 @@
 **Related:** AAB, Split APK, 64-bit, ABI
 **Plain:** Google Play requires apps containing low-level code built for specific phone processors to include a 64-bit version, and supports separate downloads for each processor type. Apps with only older 32-bit code are blocked.
 **Simple:** A game made only for older phone chips gets turned away from the store until a version for modern chips is added.
+
+### App Store (Apple App Store)
+**Meaning:** Apple's marketplace for distributing apps to iPhone, iPad, Mac, Apple Watch, Apple TV and Vision Pro users. Apps are submitted through App Store Connect, pass App Review, and in-app digital purchases generally use Apple's payment system.
+**Usage:** "The build is approved, but we'll release it on the App Store manually on Monday."
+**Related:** App Store Connect, Review Guidelines (App Store Review Guidelines), StoreKit, Google Play Store
+**Plain:** Apple's official online shop where people find, buy and download apps for their Apple devices.
+**Simple:** A supermarket that checks every product before it goes on the shelf.
+
+### Google Play Store (Google Play)
+**Meaning:** Google's main marketplace for distributing Android apps and games. Developers publish through the Play Console, upload Android App Bundles, use testing tracks and staged rollouts, and sell in-app digital goods through Play Billing.
+**Usage:** "Roll the update out to 10% on Google Play first and watch the crash rate."
+**Related:** App Store (Apple App Store), AAB (Android App Bundle), Target API Level Requirement, staged rollout
+**Plain:** Google's official online shop where Android phone users find, buy and download apps.
+**Simple:** The main market hall in town where Android app makers set up their stalls.
+
+### StoreKit (StoreKit 2)
+**Meaning:** Apple's framework for in-app purchases and subscriptions: loading products, making purchases, verifying signed transactions and checking entitlements. StoreKit 2 offers a Swift async API with JWS-signed transactions.
+**Usage:** "With StoreKit 2 we check Transaction.currentEntitlements on launch instead of parsing receipts."
+**Related:** App Store (Apple App Store), App Store Server Notifications (Apple), in-app purchase, entitlement (rights check)
+**Plain:** Apple's built-in tool that lets apps sell extras and subscriptions inside the app and check what a user has paid for.
+**Simple:** A shop's till system that rings up sales and remembers who bought a membership.

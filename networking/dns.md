@@ -229,3 +229,66 @@
 
 ---
 (continues on next page)
+
+### dig / nslookup
+**Meaning:** Command-line tools for querying DNS servers. dig gives detailed, scriptable output with full record and flag information and is preferred for troubleshooting; nslookup is simpler and available by default on Windows.
+**Usage:** "Run dig against the authoritative server to see if the new A record is live yet."
+**Related:** Domain Name System, A Record, DNS Resolver, TTL (Time to Live)
+**Plain:** Small programs for asking the internet's address book which address a website name points to.
+**Simple:** Phoning directory enquiries to ask for a business's number.
+
+### Domain Name System (DNS)
+**Meaning:** The internet's distributed, hierarchical naming system that turns domain names into records such as IP addresses, mail servers and text data. Recursive resolvers walk from root to TLD to authoritative servers and cache answers for their TTL.
+**Usage:** "It's always DNS: the CNAME still points at the old load balancer."
+**Related:** DNS Resolver, Authoritative Server, A Record, TTL (Time to Live)
+**Plain:** DNS (Domain Name System) is the internet's address book. It turns website names people can read into the number addresses computers use.
+**Simple:** Saving a friend's name in your phone so you never need to remember their number.
+
+### domain name (FQDN, fully qualified domain name)
+**Meaning:** A human-readable, hierarchical name made of dot-separated labels, such as api.example.com, resolved through DNS. A fully qualified domain name specifies every label up to the root, often written with a trailing dot.
+**Usage:** "Use the FQDN in the config; the short hostname only resolves inside the office network."
+**Related:** Domain Name System, DNS Zone, domain registrar, CNAME Record
+**Plain:** A website's readable name, such as example.com. The full version spells out every part so it can't be confused with any other.
+**Simple:** A full postal address including street, city and country, not just "the blue house".
+
+### domain registrar
+**Meaning:** An accredited company that registers domain names with the registries that run top-level domains like .com, and manages renewals, ownership details and the nameservers each domain delegates to.
+**Usage:** "The domain expired at the registrar, so the nameservers stopped answering for the whole site."
+**Related:** domain name, Domain Name System, NS Record, DNSSEC
+**Plain:** A company you pay to reserve a website name, such as example.com, for yourself and keep it renewed.
+**Simple:** Like an agent who files your claim on a plot of land with the official registry and handles the yearly renewals.
+
+### hosts file (/etc/hosts)
+**Meaning:** A plain-text file mapping hostnames to IP addresses that the operating system checks before or alongside DNS. It is used for local overrides, testing, and blocking, and lives at /etc/hosts on Unix-like systems and in the system32 drivers folder on Windows.
+**Usage:** "Add the staging IP to your hosts file so the new domain resolves before DNS is switched."
+**Related:** DNS, loopback, name resolution, A record
+**Plain:** A small file on your computer that says "this name means this address". The computer checks it before asking the internet's name directory (DNS).
+**Simple:** You write a nickname next to a friend's number in your own notebook, so you never have to ask directory enquiries.
+
+### PTR record (reverse DNS, rDNS)
+**Meaning:** A DNS record that maps an IP address back to a hostname, stored under the in-addr.arpa or ip6.arpa zones. Mail servers and logging tools use it to check or label where traffic comes from.
+**Usage:** "Our outbound mail is being rejected because the sending IP has no PTR record."
+**Related:** A record, DNS, in-addr.arpa, forward-confirmed reverse DNS
+**Plain:** A DNS entry that works backwards: given a numeric internet address, it tells you the name that belongs to it. Email servers often check it.
+**Simple:** Caller ID shows a name for an incoming number, instead of you looking up a number from a name.
+
+### recursive vs iterative DNS resolution (recursive resolver)
+**Meaning:** In recursive resolution a resolver does the whole lookup for the client, following referrals from root to TLD to authoritative servers and returning the final answer. In iterative resolution a server only returns the best referral it has and the asker follows it.
+**Usage:** "The stub resolver sends a recursive query; the resolver then walks the hierarchy with iterative queries."
+**Related:** DNS resolver, authoritative name server, root server, TTL
+**Plain:** Recursive means one helper finds the full answer for you. Iterative means each server just points you to the next server to ask.
+**Simple:** Recursive: a concierge books your table. Iterative: each person you ask says "try asking her instead".
+
+### SOA record (start of authority)
+**Meaning:** The DNS record at the top of every zone naming the primary name server and admin contact, plus a serial number and refresh, retry, expire and negative-caching timers. Secondary servers compare the serial to decide when to transfer the zone.
+**Usage:** "Bump the SOA serial or the secondaries won't pick up the new records."
+**Related:** NS record, zone transfer, TTL, authoritative name server
+**Plain:** The header record for a domain's settings in DNS. It says which server is in charge, who to contact, and how often copies should check for updates.
+**Simple:** The front page of a shared binder, listing the owner, the edition number, and how often copies should be checked.
+
+### TLD (top-level domain)
+**Meaning:** The last label of a domain name, such as .com, .org or .de, managed by a registry under the DNS root. TLDs are generic (gTLD) or country-code (ccTLD), and their name servers delegate second-level domains.
+**Usage:** "The new ccTLD has stricter registration rules, so we need a local contact address."
+**Related:** DNS, root server, domain registrar, NS record
+**Plain:** The ending of a web address, like .com or .de. Each ending is run by an organisation that keeps the list of names under it.
+**Simple:** In "shop.example.com", the ".com" is like the country on a postal address, the widest part.

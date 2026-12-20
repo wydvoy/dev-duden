@@ -235,3 +235,31 @@
 **Related:** input buffering, animation cancelling, input latency with temporal methods and frame generation, weight
 **Plain:** How quickly and directly the game reacts to a button press. It comes from little delay, something visible right away and no long wind-ups on common actions.
 **Simple:** You tap jump and your character instantly crouches to spring, rather than standing still for a moment before anything happens.
+
+### invincibility frames (i-frames)
+**Meaning:** A short window, counted in frames or seconds, during which a character cannot be damaged, typically during a dodge roll or right after being hit. Tuning their length is a key part of combat feel.
+**Usage:** "The roll has 12 i-frames at 60 fps, which feels too forgiving for this boss."
+**Related:** hitbox and hurtbox, damage system, hitstop (hit pause, hit lag), health system
+**Plain:** A brief moment in a game where your character can't be hurt, such as while dodging or just after being hit.
+**Simple:** Like a playground game of tag where you're safe for a second after being tagged.
+
+### linear interpolation (lerp, inverse lerp, remap)
+**Meaning:** Blending between two values by a factor t: a + (b − a) × t, where t = 0 gives a and t = 1 gives b. Inverse lerp finds t from a value, and remap combines both to map one range onto another.
+**Usage:** "Lerp the camera toward the target with a time-corrected factor so it's frame-rate independent."
+**Related:** tweening, slerp, easing curves (bezier tangents), delta time
+**Plain:** A simple way to find a value part of the way between two others, for example 30 percent of the way from 0 to 100.
+**Simple:** Like mixing paint: halfway between white and red gives a pink right in the middle.
+
+### respawn (death and respawn)
+**Meaning:** Bringing a player or entity back into the world after death or removal, with rules for delay, location such as checkpoints or spawn points, state reset and temporary protection.
+**Usage:** "Give two seconds of spawn protection after respawn so players aren't camped."
+**Related:** checkpoint, health system, spawn point, invincibility frames
+**Plain:** Bringing a character back into the game after it is defeated, usually at a set starting spot after a short wait.
+**Simple:** Like a dodgeball player who is knocked out, waits a moment on the side, then rejoins from the back line.
+
+### tweening (tween)
+**Meaning:** Programmatically animating a value from a start to an end over a duration using an easing function, commonly for UI, cameras and juicy feedback. Tween libraries chain, delay and cancel these animations.
+**Usage:** "Tween the coin counter's scale up and back with an elastic ease when a coin lands."
+**Related:** linear interpolation, easing curves (bezier tangents), keyframe animation, game juice
+**Plain:** Making something smoothly change, like sliding, growing or fading, from one state to another over a set time, set up in code.
+**Simple:** Like a dimmer that slowly brings the lights down instead of a switch that clicks them off.

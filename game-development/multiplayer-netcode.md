@@ -441,3 +441,24 @@
 **Related:** bandwidth budget, interest management, connection quality, graceful degradation
 **Plain:** The game automatically sends updates less often, or changes how it smooths motion, when a player's connection gets worse.
 **Simple:** When your home internet slows down, the game sends fewer updates so the match keeps running instead of freezing.
+
+### hit detection (hit registration, hitreg)
+**Meaning:** The logic that decides whether an attack or shot actually hit, via raycasts or overlap tests against hitboxes, and in multiplayer how the server validates it against latency. Players call it bad hitreg when hits they saw don't count.
+**Usage:** "Players blame hitreg, but the clip shows the server rejected the shot because of rewind limits."
+**Related:** hitscan, hitbox and hurtbox, lag compensation (rewind hit detection), netcode
+**Plain:** How a game decides whether a shot or punch really hit its target, especially in online games where players see slightly different things.
+**Simple:** Like a referee deciding whether a ball crossed the line when the players argue about what they saw.
+
+### netcode
+**Meaning:** Informal umbrella term for a game's networking and synchronization code: replication, prediction, reconciliation, lag compensation and how state is sent between clients and servers. Players use it to describe how responsive online play feels.
+**Usage:** "The gunplay's fine offline; the netcode is why it feels bad at 120 ms."
+**Related:** rollback netcode, client-side prediction, lag compensation (rewind hit detection), tick rate
+**Plain:** The part of a game that keeps all online players' views of the game in sync over the internet, and how smooth that feels.
+**Simple:** Like two friends playing chess by phone: the moves must pass quickly and both boards must stay the same.
+
+### skill-based matchmaking (SBMM, MMR, matchmaking rating)
+**Meaning:** Matchmaking that pairs players of similar ability using a hidden skill rating (MMR), often based on Elo, Glicko or TrueSkill-style systems, traded off against queue time and connection quality.
+**Usage:** "Loosen SBMM after 90 seconds in queue so high-MMR players still find a match."
+**Related:** matchmaking, Elo rating, netcode, player retention
+**Plain:** Online games secretly score how good each player is and try to put players of similar skill in the same match.
+**Simple:** Like a tennis club arranging games between people of similar level so matches stay close.

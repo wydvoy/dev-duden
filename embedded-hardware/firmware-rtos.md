@@ -524,3 +524,10 @@
 **Related:** no-init, reset cause, linker script
 **Plain:** Memory that keeps its contents through a soft restart or sleep, so information survives. Startup code must skip clearing it, and the program should check the saved data is still valid before trusting it.
 **Simple:** A note on the fridge survives cleaning day because the cleaner was told not to wipe it, and you check it's still readable.
+
+### hard real-time vs soft real-time
+**Meaning:** In hard real-time systems a missed deadline counts as a failure, as in airbag or motor control; in soft real-time systems a missed deadline only degrades quality, as in audio or video playback. Firm real-time discards late results without failing.
+**Usage:** "The motor loop is hard real-time, but the display refresh is soft real-time and can skip a frame."
+**Related:** RTOS, deadline, worst-case execution time, jitter
+**Plain:** Hard real-time means being late is a failure, like a car's airbag. Soft real-time means being late just makes things worse, like a stutter in a video.
+**Simple:** An airbag one second late is useless; a video frame one second late is just annoying.

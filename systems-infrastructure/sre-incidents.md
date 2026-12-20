@@ -216,3 +216,17 @@
 **Related:** post-mortem, process improvement, handoff
 **Plain:** A structured review held after a problem is fully fixed, focused on improving how the team works, not only on the technical cause.
 **Simple:** After a messy school trip, teachers meet and decide on clearer meeting spots and a better headcount routine.
+
+### cascading failure
+**Meaning:** A failure that spreads because one overloaded or broken component shifts load or errors onto others, which then fail too. Retries, missing timeouts and shared dependencies are common amplifiers.
+**Usage:** "One slow cache node caused a cascading failure: callers retried, the database saturated and everything went down."
+**Related:** circuit breaker, retry storm, backpressure, load shedding
+**Plain:** When one part of a system breaks and the extra work or errors it causes make other parts break too, one after another.
+**Simple:** Like dominoes: one falls, pushes the next, and soon the whole row is down.
+
+### high availability (HA)
+**Meaning:** Designing a system to stay usable despite component failures, using redundancy, health checks and automatic failover with no single point of failure. It is usually expressed as an uptime target such as 99.99%.
+**Usage:** "Run the database in an HA pair across two zones so a zone outage only causes a failover."
+**Related:** failover, redundancy, single point of failure, SLO
+**Plain:** Building a system so it keeps working even when some parts fail, usually by having spare copies ready to take over automatically.
+**Simple:** A plane with two engines can keep flying if one stops.

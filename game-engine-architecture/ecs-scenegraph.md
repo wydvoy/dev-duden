@@ -417,3 +417,10 @@
 **Related:** read-write sets, system scheduler, thread safety contract, archetype
 **Plain:** Each kind of data has exactly one routine allowed to change it. Routines running at the same time then can't overwrite each other's work.
 **Simple:** Only the scorekeeper writes on the scoreboard. Players can look, but nobody else touches the chalk.
+
+### spatial partitioning (spatial index)
+**Meaning:** Organising objects by position in a structure such as a grid, quadtree, octree, BVH or BSP so queries like collision, visibility and nearest neighbour only examine nearby objects instead of all of them.
+**Usage:** "Raycasts got fast once we put static geometry in a BVH instead of testing every mesh."
+**Related:** quadtree, octree, spatial hashing, grid broadphase
+**Plain:** Sorting things in a game world by where they are, so the computer only checks things near a spot instead of everything everywhere.
+**Simple:** Finding a friend's house by first going to the right street, not knocking on every door in the city.

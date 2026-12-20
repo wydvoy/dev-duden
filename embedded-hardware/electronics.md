@@ -475,3 +475,52 @@
 **Related:** ground reference, return path, net
 **Plain:** Planned ways to join separate ground areas (the shared path electricity returns along) at chosen points, so returning current flows where intended. A label on the drawing doesn't control the real board.
 **Simple:** A map shows all roads meeting at one roundabout, but drivers cut through a parking lot instead.
+
+### LED (light-emitting diode, current-limiting resistor)
+**Meaning:** A diode that emits light when forward current flows through it. Because its current rises steeply with voltage, it is driven through a series resistor sized as (supply voltage minus forward voltage) divided by the target current.
+**Usage:** "With 3.3 V, a 2 V red LED and 10 mA, use roughly a 130-ohm resistor."
+**Related:** resistor, Ohm's law, GPIO, PWM
+**Plain:** LED (light-emitting diode) is a small light that glows when electricity flows through it one way. A resistor is put in line to stop too much current burning it out.
+**Simple:** Like a garden hose with a narrow nozzle: the nozzle limits the flow so the delicate sprinkler doesn't burst.
+
+### multimeter (DMM)
+**Meaning:** A handheld test instrument that measures voltage, current and resistance, usually also continuity and diode drop. Voltage is measured in parallel, current in series through the meter.
+**Usage:** "Check the 3.3 V rail with the multimeter before you plug in the board."
+**Related:** Ohm's law, oscilloscope, voltage, continuity test
+**Plain:** A handheld tool with probes that measures electrical things like voltage, current and resistance, and can beep to show two points are connected.
+**Simple:** Like a thermometer for electricity: touch the probes to a battery and it tells you how charged it is.
+
+### Ohm's law (V = I × R)
+**Meaning:** The relationship between voltage, current and resistance in a resistive element: voltage equals current times resistance. Used constantly to size resistors, estimate currents and check power dissipation.
+**Usage:** "By Ohm's law, 5 V across 1 kilo-ohm gives 5 mA."
+**Related:** resistor, voltage divider, current, power dissipation
+**Plain:** A basic rule of electricity: push (voltage) equals flow (current) times how hard it is for electricity to get through (resistance).
+**Simple:** Like water in a pipe: more pressure or a wider pipe means more water flows.
+
+### PCB (printed circuit board)
+**Meaning:** A rigid or flexible board of insulating material with copper traces, pads and vias that mechanically holds electronic components and connects them electrically. Designed as a schematic and layout, then fabricated and assembled.
+**Usage:** "The rev B PCB fixes the swapped TX and RX traces on the debug header."
+**Related:** PCB stackup, schematic, soldering, trace
+**Plain:** PCB (printed circuit board) is the flat board inside electronics that holds the parts and has thin copper lines connecting them, instead of loose wires.
+**Simple:** Like a city road map printed in copper, with each building a chip and roads carrying electricity between them.
+
+### resistor
+**Meaning:** A passive component that opposes current flow by a fixed amount, measured in ohms. Used to limit current, divide voltages, set bias points and pull signal lines to a defined level; its power rating limits how much heat it can handle.
+**Usage:** "Put a 10 k resistor from the reset pin to 3.3 V so it doesn't float."
+**Related:** Ohm's law, voltage divider, pull-up resistor, LED
+**Plain:** A small electronic part that slows down the flow of electricity by a set amount, used to protect other parts or set voltage levels.
+**Simple:** Like a narrow section in a water pipe that limits how much water can rush through.
+
+### transistor (MOSFET, BJT)
+**Meaning:** A semiconductor device in which a small signal controls a larger current, used as a switch or amplifier. A BJT is current-controlled via its base; a MOSFET is voltage-controlled via its gate and is common for switching loads from logic pins.
+**Usage:** "A GPIO can't drive the motor directly, so switch it through a logic-level MOSFET."
+**Related:** GPIO, logic gate, flyback diode, amplifier
+**Plain:** A tiny electronic part that works as a switch or amplifier, where a small signal controls a much bigger flow of electricity.
+**Simple:** Like a tap where a light touch on the handle controls a powerful flow of water.
+
+### voltage divider
+**Meaning:** Two resistors in series across a voltage, with the output taken from the middle node, giving Vout = Vin × R2 / (R1 + R2). Used to scale voltages for an ADC or set reference levels, but not to power loads.
+**Usage:** "Use a voltage divider to bring the 12 V battery down into the ADC's 3.3 V range."
+**Related:** resistor, Ohm's law, ADC, reference voltage
+**Plain:** Two resistors connected in a line that produce a smaller, fixed fraction of a voltage at the point between them.
+**Simple:** Like pouring a jug into two cups in a set ratio so one cup always gets exactly a third.

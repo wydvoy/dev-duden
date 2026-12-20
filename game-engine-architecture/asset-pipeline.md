@@ -291,3 +291,17 @@
 **Related:** asset dependency tracking, GUID, redirectors, asset database
 **Plain:** Game files can refer to each other in a loop, so no file can be processed first. Tools detect these loops and break them by splitting files apart or adding redirect records.
 **Simple:** Recipe A says "make B first," and recipe B says "make A first." The cook is stuck until someone rewrites one recipe.
+
+### asset manager (runtime resource cache)
+**Meaning:** The runtime engine system that loads assets on request, caches them, tracks references or handles, and unloads them when unused. It prevents duplicate loads and controls memory and loading behaviour.
+**Usage:** "Request the texture through the asset manager so it's loaded once and freed when the last handle goes away."
+**Related:** asset streaming (async loading), reference counting, asset database (asset registry, catalog)
+**Plain:** The part of a game engine that loads pictures, sounds and models when needed, shares them, and removes them from memory when nothing uses them.
+**Simple:** A library desk that fetches a book once, lends it to everyone who asks, and reshelves it when all have returned it.
+
+### virtual file system (VFS)
+**Meaning:** An abstraction layer that presents loose files, archives and platform storage as one path namespace through mount points. Engines use it so code loads content the same way from disk, packed files or mod folders.
+**Usage:** "Mount the patch archive on top in the virtual file system so its files override the base package."
+**Related:** asset packaging (bundling, pak), asset overrides (mod overrides), file system model (console file system)
+**Plain:** A layer that makes files from many places, like zip-style packs and normal folders, look like one single folder to the program.
+**Simple:** Like a playlist that mixes songs from your phone, an SD card and the cloud, but you just press play.

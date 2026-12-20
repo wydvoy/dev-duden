@@ -320,3 +320,17 @@
 **Related:** IAP, restore purchases, platform receipts, cross-platform inventory
 **Plain:** A record kept on the game's server that says you own an item or feature after buying it. The game checks it while running, and it carries over to your other devices.
 **Simple:** You buy a cape on your phone, then log in on a tablet. The game checks your account and the cape is already there.
+
+### free-to-play (F2P)
+**Meaning:** A business model where the game costs nothing to download and play, and revenue comes from in-game purchases such as cosmetics, battle passes or convenience items, or from advertising. Design focuses on retention and conversion of a small paying share.
+**Usage:** "It's F2P, so the first session has to hook players before we ever show the store."
+**Related:** games as a service, battle pass, loot box, retention
+**Plain:** F2P (free-to-play) means a game is free to download and play, and the makers earn money from optional purchases or ads inside it.
+**Simple:** Like a free museum that earns from its gift shop and café.
+
+### loot box
+**Meaning:** A purchasable or earnable container that grants randomised in-game items, with odds set by a hidden or disclosed drop table. Because paying for a chance resembles gambling, several countries regulate them, and platforms require odds disclosure.
+**Usage:** "We need to publish the loot box drop rates before launch in that region."
+**Related:** loot table, free-to-play, gacha, monetization
+**Plain:** A virtual mystery box in a game, sometimes bought with real money, that gives random rewards. Some countries treat it like gambling.
+**Simple:** Like buying a sealed pack of trading cards without knowing which cards are inside.

@@ -379,3 +379,10 @@ Terms for proving the port matches the original: determinism, replay, regression
 **Related:** deterministic replay, regression suite
 **Plain:** Finding out why some tests pass sometimes and fail other times with no code changes. These unreliable tests often point to real bugs where results aren't repeatable.
 **Simple:** A test passes on Monday and fails on Tuesday with the same code. Digging in shows two tasks sometimes finish in a different order.
+
+### savestate (save state)
+**Meaning:** A snapshot of an emulated machine's complete state, including CPU registers, memory and device state, that can be restored instantly. Used for convenience, debugging and comparing behavior between implementations.
+**Usage:** "Load the savestate right before the crash and step through with the debugger."
+**Related:** emulator, snapshot, determinism, replay
+**Plain:** A complete freeze-frame of an emulated system that can be reloaded later to continue exactly from that moment.
+**Simple:** Like bookmarking a page and also freezing time, so everything is exactly where it was when you return.

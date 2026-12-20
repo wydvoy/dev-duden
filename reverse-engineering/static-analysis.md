@@ -694,3 +694,17 @@ Terms for understanding a binary without running it: disassembly, decompilation,
 **Related:** call graph, xref, dependency, complexity
 **Plain:** How many references a function or block makes to other code, a sign of how complex it is and how much it relies on others.
 **Simple:** A wedding planner who calls the florist, baker, band and venue depends on many people.
+
+### .NET decompilation (IL decompilation)
+**Meaning:** Recovering C# or VB source from .NET assemblies by decompiling their CIL bytecode, which keeps type names, methods and metadata, so output is often close to the original unless the assembly is obfuscated or compiled with Native AOT.
+**Usage:** "It's a managed DLL, so .NET decompilation will give you near-original C# in seconds."
+**Related:** dnSpy / ILSpy, decompilation, bytecode, obfuscation
+**Plain:** Turning a finished .NET program back into readable source code. It often works well because such programs keep many original names.
+**Simple:** Like reversing a translation where the translator kept all the original names and headings.
+
+### checksec
+**Meaning:** A script, also built into tools like pwntools, that reports a binary's exploit mitigations: NX, PIE, stack canaries, RELRO and FORTIFY_SOURCE. It is a standard first step when assessing exploitability.
+**Usage:** "checksec says no PIE and partial RELRO, so the GOT overwrite is on the table."
+**Related:** stack canary, PIE (position-independent executable), RELRO, NX bit
+**Plain:** A quick check that lists which built-in protections against hacking a program was built with.
+**Simple:** Like a quick inspection noting which doors have locks, alarms or cameras before judging a building's security.

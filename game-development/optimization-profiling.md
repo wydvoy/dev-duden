@@ -453,3 +453,17 @@
 **Related:** PSO cache, shader compile hitch, shader cache
 **Plain:** Building drawing setups before they are needed, from a saved list or by guessing from loaded content, so the game doesn't freeze to build them during play.
 **Simple:** During the loading screen the game prepares the look of explosions, so the first blast plays without a freeze.
+
+### draw distance (view distance)
+**Meaning:** How far from the camera objects, terrain or effects are still rendered before being culled or swapped for cheaper versions. A major performance and visual-quality setting, often per object type and paired with fog and LOD.
+**Usage:** "Drop the grass draw distance to 60 metres on consoles; trees can stay at full range."
+**Related:** LOD (level-of-detail), culling (frustum culling), pop-in, fog
+**Plain:** How far into the distance a game shows things. Further looks better but makes the computer work harder.
+**Simple:** Like how far you can see on a foggy morning: nearby houses clear, distant ones gone.
+
+### pop-in (asset pop-in)
+**Meaning:** A visible artifact where objects, textures or detail suddenly appear or change near the camera because they finished streaming late or crossed a draw-distance or LOD threshold.
+**Usage:** "There's heavy texture pop-in when you sprint; the streamer can't keep up on HDD."
+**Related:** draw distance, LOD popping (LOD pop), texture streaming, dithered LOD transition (LOD crossfade)
+**Plain:** When things in a game suddenly appear or sharpen in front of you instead of being there all along.
+**Simple:** Like walking toward a painted stage set and watching trees get painted in just as you arrive.

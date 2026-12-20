@@ -512,3 +512,24 @@ Terms for converting guest machine code into host-executable code, whether offli
 **Related:** emulation versus recompilation tradeoff, cycle-approximate translation, crash parity
 **Plain:** Running the original program so its behaviour, including odd quirks and timing, matches the original machine as closely as possible. This costs speed and effort.
 **Simple:** The old console's music has a slight crackle players love. Faithful imitation keeps the crackle, even though it runs slower.
+
+### dynarec (dynamic recompiler)
+**Meaning:** The emulation-community name for a just-in-time translator that converts blocks of guest machine code into host machine code at runtime and caches them, making emulators much faster than pure interpretation.
+**Usage:** "The interpreter core is accurate but slow; enable the dynarec for full speed."
+**Related:** just-in-time compiler (JIT), binary translation, interpreter (bytecode), emulator
+**Plain:** A part of an emulator that translates the old machine's instructions into the current computer's instructions on the fly, and remembers them for reuse.
+**Simple:** Translating a book chapter once and keeping the translation, instead of re-translating each sentence every time you read it.
+
+### HLE (high-level emulation)
+**Meaning:** An emulation approach that reimplements the behavior of a system's operating system, firmware or library calls directly in host code instead of emulating the underlying hardware that ran them. Faster but less accurate than low-level emulation.
+**Usage:** "Audio uses HLE, so games that poke the DSP directly sound wrong."
+**Related:** LLE (low-level emulation), emulator, compatibility layer, dynarec
+**Plain:** Imitating what an old system's built-in software does, rather than imitating its chips in detail. It is faster but less exact.
+**Simple:** Acting out a play from its script, rather than copying every actor's exact movement.
+
+### Rosetta 2
+**Meaning:** Apple's translation layer for running x86-64 macOS apps on Apple Silicon (ARM64) Macs. It translates most code ahead of time at install or first launch and uses just-in-time translation for code generated at runtime.
+**Usage:** "The plugin is still Intel-only, so the host app runs under Rosetta 2 until they ship a native build."
+**Related:** binary translation, ARM / AArch64, x86 / x86-64, ahead-of-time compiler (AOT)
+**Plain:** Built-in software on newer Macs that converts apps made for older Intel-chip Macs so they run on Apple's own chips.
+**Simple:** Like a translator who translates a whole book before you start, and only handles new notes as they come in.

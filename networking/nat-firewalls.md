@@ -350,3 +350,45 @@
 
 ---
 (continues on next page)
+
+### DMZ (demilitarized zone, perimeter network)
+**Meaning:** A separate network segment between the internet and the internal network that hosts public-facing services such as web or mail servers. Firewalls limit traffic in both directions, so a compromised public server cannot freely reach internal systems.
+**Usage:** "Put the reverse proxy in the DMZ and only let it talk to the app servers on port 8443."
+**Related:** firewall, network segmentation, reverse proxy, VLAN
+**Plain:** A separate area of a company network for servers the public can reach. It is walled off so an attacker who gets in there can't reach everything else.
+**Simple:** A shop's front counter: customers come to it, but a locked door keeps them out of the stockroom.
+
+### firewall (network firewall, host firewall)
+**Meaning:** A device or software that allows or blocks network traffic according to rules on addresses, ports, protocols and connection state. Network firewalls protect whole segments; host firewalls run on a single machine.
+**Usage:** "The deploy failed because the firewall drops outbound traffic to the package mirror."
+**Related:** iptables, security group, stateful inspection, DMZ
+**Plain:** A gatekeeper for network traffic that lets some connections through and blocks others according to a list of rules.
+**Simple:** A building security guard with a guest list: names on the list get in, everyone else is turned away.
+
+### iptables
+**Meaning:** The classic Linux command-line tool for configuring netfilter packet filtering and NAT rules, organised into tables (filter, nat, mangle) and chains (INPUT, OUTPUT, FORWARD). It is largely superseded by nftables but still widely used.
+**Usage:** "Run iptables -L -n -v to see which rule is dropping the packets."
+**Related:** nftables, netfilter, firewall, NAT
+**Plain:** A Linux tool for writing rules that decide which network traffic a machine accepts, drops, or redirects.
+**Simple:** A list of mail-sorting rules: "bills to the desk, flyers to the bin", checked top to bottom for each letter.
+
+### nftables
+**Meaning:** The modern Linux netfilter framework and nft command that replaces iptables, ip6tables, arptables and ebtables with one rule language. It supports sets, maps and atomic rule updates.
+**Usage:** "We migrated the host rules to nftables and replaced fifty IP rules with one set."
+**Related:** iptables, netfilter, firewall, NAT
+**Plain:** The newer Linux system for firewall rules. It replaces several older tools with one simpler, faster way to write rules.
+**Simple:** Swapping four separate rulebooks for one well-organised binder with lists you can look things up in.
+
+### stateless vs stateful firewall
+**Meaning:** A stateless firewall judges each packet alone using fixed rules on addresses and ports. A stateful firewall tracks connections, so return traffic for an established session is allowed automatically and unsolicited packets can be dropped.
+**Usage:** "Network ACLs are stateless, so you need an explicit rule for the return ports too."
+**Related:** stateful inspection, firewall, connection tracking, network ACL
+**Plain:** A simple firewall checks each piece of traffic on its own. A smarter one remembers ongoing conversations and lets replies back in automatically.
+**Simple:** A guard who checks every visitor's badge each time, versus one who remembers you left five minutes ago and lets you back in.
+
+### zero trust (zero trust network, ZTNA)
+**Meaning:** A security model that grants no trust based on network location: every request is authenticated, authorized and encrypted, using user and device identity and least privilege. It replaces the idea of a trusted internal network behind a perimeter.
+**Usage:** "With zero trust, being on the office Wi-Fi doesn't get you into the admin panel."
+**Related:** least privilege, mTLS, VPN, identity provider
+**Plain:** A security approach where nothing is trusted just because it is inside the company network. Every person and device has to prove who they are, every time.
+**Simple:** Every room in the office needs your badge, not just the front door.

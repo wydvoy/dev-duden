@@ -659,3 +659,17 @@ Card compliance, tokenisation, strong customer authentication, payment lifecycle
 **Related:** capture, authorisation, hold expiry
 **Plain:** A shop gets a payment approved now but collects the money later, such as at shipping or hotel checkout. It must handle cancelling the hold or the hold running out.
 **Simple:** A hotel checks your card when you book, but only takes the money when you check out.
+
+### digital wallet (Apple Pay, Google Pay)
+**Meaning:** A payment method where a card stored on a phone or browser is replaced by a device-specific token and payments are confirmed with biometrics or a device PIN. Merchants receive the token and a cryptogram instead of the real card number.
+**Usage:** "Offer Apple Pay and Google Pay at checkout, it cuts mobile drop-off."
+**Related:** tokenization, payment gateway, checkout, 3-D Secure
+**Plain:** A way to pay with your phone or browser, which keeps your card safely stored and confirms payment with your fingerprint, face or code.
+**Simple:** Like tapping your phone at the till instead of handing over your bank card.
+
+### shopping cart (basket)
+**Meaning:** The e-commerce feature that holds products a customer intends to buy, with quantities and prices, until checkout. It may live in a session, cookie, local storage or server database and must be revalidated at checkout.
+**Usage:** "Persist the shopping cart server-side so it survives switching devices."
+**Related:** checkout, session, payment gateway
+**Plain:** The online equivalent of a shopping trolley: a list of things you plan to buy that you can change before paying.
+**Simple:** Exactly like a supermarket trolley you fill up and wheel to the till.

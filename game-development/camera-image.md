@@ -109,3 +109,17 @@
 **Related:** physical camera, post-process depth of field, bokeh
 **Plain:** A virtual camera set up like a real film camera, with lens length and sensor size, so its view width and background blur behave as they would on a film set.
 **Simple:** A cutscene uses the same lens size as the movie it imitates, so the actor's face looks sharp and the background softens the same way.
+
+### first-person camera (viewmodel, weapon FOV)
+**Meaning:** A camera placed at the player character's eye position. Shooters often render the hands and weapon (the viewmodel) as a separate layer with its own field of view so it does not clip into walls or look distorted.
+**Usage:** "Render the viewmodel with a 70-degree weapon FOV so the gun doesn't stretch at high world FOV."
+**Related:** third-person camera, field of view, FPS and TPS, camera damping (camera smoothing)
+**Plain:** A game view seen through the character's own eyes, usually with their hands and weapon drawn at the bottom of the screen.
+**Simple:** Like wearing a helmet camera: you see what you see, plus your own hands in front.
+
+### third-person camera (spring arm, camera boom)
+**Meaning:** A camera that follows and orbits the player from behind, usually mounted on a spring arm that pulls the camera closer when geometry blocks the view and adds lag for smoother motion.
+**Usage:** "The spring arm needs a bigger probe radius; the camera still clips into the wall."
+**Related:** first-person camera, camera damping (camera smoothing), sweeps / raycasts, camera collision
+**Plain:** A game view where the camera floats behind the character and follows them, moving in closer if a wall gets in the way.
+**Simple:** Like a friend filming you from behind on a selfie stick who pulls it in when walking past a pillar.

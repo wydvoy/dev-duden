@@ -454,3 +454,17 @@
 **Related:** screen-space subsurface scattering, eye shading, wrap lighting
 **Plain:** The recipe for making skin look real: light that spreads softly under the surface with a reddish glow, two layers of shine for oily skin, and tiny pore detail.
 **Simple:** A game face looked like a plastic doll. Adding a soft red glow, a faint oily sheen and tiny pores made it look alive.
+
+### ray marching (sphere tracing)
+**Meaning:** Rendering by stepping along a ray in increments and sampling a field at each step. Sphere tracing uses a signed distance field to take the largest safe step, enabling fractals, clouds, fog volumes and soft shapes without triangles.
+**Usage:** "The clouds are ray marched through a 3D noise texture with 64 steps, then upscaled."
+**Related:** Signed Distance Field (SDF), signed distance fields in shaders (SDF shading), volumetric fog
+**Plain:** A drawing method that walks along each line of sight in small steps, checking at each step whether it has hit something or passed through fog.
+**Simple:** Walking through a dark room with your arm out, taking steps as big as the distance to the nearest wall allows.
+
+### texture filtering (point, bilinear, trilinear)
+**Meaning:** How the GPU computes a color when a texture is sampled between texels or at a different scale. Point (nearest) filtering keeps hard pixel edges, bilinear blends four texels, and trilinear also blends between mip levels; anisotropic improves oblique angles.
+**Usage:** "Set the sprite atlas to point filtering or the pixel art will look blurry."
+**Related:** mip maps, sampler state (texture sampler settings), anisotropic filtering (AF) as texture anti-aliasing
+**Plain:** The rule that decides how a picture on a 3D surface looks when stretched or shrunk: blocky and crisp, or smooth and blended.
+**Simple:** Enlarging a small photo: either you see chunky squares, or the squares are softened into a smooth blur.

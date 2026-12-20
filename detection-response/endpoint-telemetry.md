@@ -356,3 +356,31 @@
 **Related:** prevention mode, exclusions, deployment rings
 **Plain:** Settings managed from one central place for each group of devices, deciding which records a sensor collects, which alerts it uses, and what it blocks.
 **Simple:** Head office sends one rulebook to all cashiers and a stricter one to the vault staff.
+
+### antivirus (AV)
+**Meaning:** Security software that scans files and memory to detect and remove malware, traditionally by matching known signatures and increasingly with heuristics and behavior monitoring. It is a baseline control, often complemented by EDR.
+**Usage:** "AV flagged the dropper but missed the payload it pulled into memory."
+**Related:** Endpoint Detection and Response (EDR), byte pattern signature, AMSI (Antimalware Scan Interface)
+**Plain:** A program that checks a computer for known harmful software and removes it.
+**Simple:** Like a bouncer with a list of known troublemakers checking everyone at the door.
+
+### audit policy (Advanced Audit Policy)
+**Meaning:** Windows settings, usually set by Group Policy, that decide which security events the system records, such as logons, process creation, privilege use or object access. Without the right subcategories enabled, key detection events never get logged.
+**Usage:** "Process creation auditing is off in the audit policy, so there are no 4688 events at all."
+**Related:** Event ID 4624 / 4625 (logon success / failure), event logging, Group Policy
+**Plain:** Settings in Windows that choose which security activities, like logins or programs starting, get written to the security record.
+**Simple:** Deciding which doors the security cameras point at; anything outside view is never recorded.
+
+### Event ID 4624 / 4625 (logon success / failure)
+**Meaning:** Windows Security log events recording successful (4624) and failed (4625) logons, including account, source address, logon type such as interactive, network or remote desktop, and failure reason. They underpin brute-force and lateral-movement detection.
+**Usage:** "Filter 4624 for logon type 10 to see who came in over RDP."
+**Related:** audit policy (Advanced Audit Policy), brute-force detection (failed login threshold), lateral movement
+**Plain:** Two standard Windows record entries: one written every time someone signs in successfully, one every time a sign-in fails.
+**Simple:** Like a building's door log noting every badge that worked and every badge that was refused.
+
+### PowerShell logging (script block logging, module logging, transcription)
+**Meaning:** The set of PowerShell audit features: module logging (Event ID 4103) records pipeline execution, script block logging (Event ID 4104) records the code blocks actually run, including decoded or dynamically built code, and transcription saves session input and output to files.
+**Usage:** "Turn on script block logging everywhere; the attacker's decoded payload showed up in 4104."
+**Related:** PowerShell script-block events, AMSI (Antimalware Scan Interface), audit policy (Advanced Audit Policy)
+**Plain:** Settings that make Windows record what PowerShell, a powerful built-in command tool, actually ran, so investigators can see an attacker's commands.
+**Simple:** Like recording every phone call made from the office's most powerful phone.

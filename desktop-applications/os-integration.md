@@ -1217,3 +1217,10 @@
 **Related:** jump list, badge, thumbnail toolbar
 **Plain:** An app shows its progress and status on its taskbar button, so you can watch long work without switching to its window.
 **Simple:** While a video exports, its taskbar button slowly fills green, and you keep browsing in another window.
+
+### PATH environment variable
+**Meaning:** An environment variable listing directories that the shell and operating system search, in order, to find an executable when a command is typed without a full path. Order matters: the first match wins.
+**Usage:** "Python resolves to the old version because that folder comes first in PATH."
+**Related:** environment variable, shell, executable
+**Plain:** A setting that tells the computer which folders to look in when you type a program's name, so you don't have to give its full location.
+**Simple:** Like a list of drawers you always check, in order, when hunting for your keys.

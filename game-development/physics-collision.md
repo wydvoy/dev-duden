@@ -410,3 +410,59 @@
 **Related:** rigid body, physics timestep, friction model, raycasts
 **Plain:** A vehicle is simulated as a solid body plus models of its tyres, springs, engine, gears and the part splitting power between wheels. This simulation usually updates more often than the rest of the physics.
 **Simple:** In a racing game, tyres grip the road, springs soak up bumps and the engine shifts gears, all recalculated many times each second.
+
+### AABB (axis-aligned bounding box)
+**Meaning:** A box whose edges are aligned to the world axes, stored as a min and max corner. Overlap tests are a few comparisons, so AABBs are used for broadphase collision, culling, picking and spatial structures, at the cost of a looser fit on rotated objects.
+**Usage:** "Test the AABBs first and only run the expensive mesh check when they overlap."
+**Related:** broadphase AABB, bounding volume hierarchy, collider, oriented bounding box
+**Plain:** AABB (axis-aligned bounding box) is a simple box drawn around an object, always lined up straight with the world, used to check quickly if two things might touch.
+**Simple:** Like checking whether two parcels' cardboard boxes touch before worrying about the oddly shaped gifts inside.
+
+### collider (collision shape)
+**Meaning:** The simplified geometry a physics engine uses for an object's collisions and queries, separate from its rendered mesh. Can be a primitive, convex hull or triangle mesh, and may act as a solid or a trigger.
+**Usage:** "The collider is a capsule, so the character slides around the corner of the crate."
+**Related:** primitive colliders, rigid body, trigger volume, collision layer / mask
+**Plain:** An invisible, simple shape attached to a game object that the physics system uses to tell when it bumps into things.
+**Simple:** Like an invisible bubble wrap around a toy that decides what it bumps into, whatever the toy looks like.
+
+### gravity (gravity scale)
+**Meaning:** A constant acceleration applied each physics step to dynamic bodies, usually about 9.81 m/s² downward in realistic scales. Games often tune it per object with a gravity scale, or raise it while falling for snappier jumps.
+**Usage:** "Use a gravity scale of 2.5 on the way down so the jump doesn't feel floaty."
+**Related:** rigid body, apex hang (gravity modulation), Gravity Vector, jump buffering
+**Plain:** The constant pull that makes objects fall in a game. Designers often change its strength for each object so jumps and falls feel right.
+**Simple:** Like adjusting how heavy a ball feels, so it floats like a balloon or drops like a stone.
+
+### ground check (grounded check)
+**Meaning:** A test, usually a short downward raycast, sphere cast or overlap, run each physics step to decide whether a character is standing on walkable ground. It gates jumping, landing, slope handling and animations.
+**Usage:** "The ground check ray is too short, so the player can't jump while walking down slopes."
+**Related:** raycasting, character controller, coyote time, sweeps / raycasts
+**Plain:** A quick test a game runs to see if a character is standing on the floor, which decides whether they are allowed to jump.
+**Simple:** Like tapping your foot down in the dark to check there's a step there before putting weight on it.
+
+### hitbox and hurtbox
+**Meaning:** Collision volumes used in combat: a hitbox is the region that deals damage, such as a sword swing, and a hurtbox is the region that can receive it, such as a character's body. A hit registers when a hitbox overlaps a hurtbox.
+**Usage:** "The kick's hitbox stays active two frames after the animation ends, so it hits players behind you."
+**Related:** hit detection (hit registration, hitreg), invincibility frames, collider, damage system
+**Plain:** Invisible shapes in fighting and action games: one shows where an attack can hurt, the other shows where a character can be hurt. A hit counts when they touch.
+**Simple:** Like a paint-covered glove and a white shirt: a hit counts only where the paint touches the shirt.
+
+### hitscan (instant-hit weapon)
+**Meaning:** A weapon or attack that resolves instantly by casting a ray from the muzzle or camera along the aim direction and hitting the first collider, instead of simulating a travelling projectile with speed and drop.
+**Usage:** "The sniper is projectile-based, but the pistol stays hitscan for responsiveness."
+**Related:** raycasting, hit detection (hit registration, hitreg), projectile, lag compensation (rewind hit detection)
+**Plain:** A kind of game weapon where the shot hits whatever you are aiming at the instant you fire, with no flying bullet.
+**Simple:** Like a laser pointer: press the button and the dot is already on the wall.
+
+### primitive colliders (box, sphere, capsule collider)
+**Meaning:** Collision shapes defined by a few numbers, such as boxes, spheres and capsules, whose contact tests are analytic and cheap. Preferred over mesh colliders for most dynamic objects; capsules are standard for characters.
+**Usage:** "Swap the barrel's mesh collider for a capsule collider; it's far cheaper and rolls correctly."
+**Related:** collider, AABB, mesh collider, character controller
+**Plain:** Simple invisible shapes like boxes, balls and pill shapes used for collisions, because the computer can check them much faster than detailed ones.
+**Simple:** Like wrapping a lumpy present in a plain box so it stacks easily.
+
+### raycasting (raycast, line trace)
+**Meaning:** Casting a ray from an origin in a direction, up to a maximum distance, into the physics or collision world and returning the first hit, with its point, normal, distance and collider. Used for shooting, line of sight, ground checks and mouse picking.
+**Usage:** "Raycast from the camera through the mouse position to find which unit the player clicked."
+**Related:** sweeps / raycasts, hitscan, ground check, collision layer / mask
+**Plain:** Shooting an invisible straight line from a point in some direction to find the first thing it hits and exactly where.
+**Simple:** Like shining a torch down a dark corridor to see the first thing the beam lands on.

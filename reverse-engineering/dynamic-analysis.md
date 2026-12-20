@@ -554,3 +554,17 @@ Terms for observing a program while it runs: breakpoints, tracing, stepping, API
 **Related:** trace filtering, tracing, instrumentation
 **Plain:** Recording a program's run only for chosen memory areas or event types, so the log stays short enough to read.
 **Simple:** A camera records only when someone opens the fridge, not the whole kitchen all day.
+
+### Cheat Engine
+**Meaning:** A free Windows memory scanner and debugger that finds and changes values in a running process's memory by repeated scans, with pointer scanning, code-access tracking and scripting. Used for game modding and learning dynamic analysis.
+**Usage:** "Scan for the health value in Cheat Engine, then find what writes to that address."
+**Related:** pointer scan, memory breakpoint, heap scan, game hacking
+**Plain:** A free tool that searches a running program's memory for numbers, like a game's score, and lets you change them.
+**Simple:** Like finding which drawer holds your score by watching which one changes after each point.
+
+### ptrace
+**Meaning:** The Unix and Linux system call that lets one process attach to and control another: read and write its memory and registers, single-step it and intercept signals and system calls. Debuggers like GDB and tools like strace are built on it.
+**Usage:** "The binary calls ptrace on itself at startup, so a second debugger can't attach."
+**Related:** debugger, strace, system call, anti-debugging
+**Plain:** A built-in Linux feature that lets one program pause, inspect and control another running program, which is how debuggers work.
+**Simple:** Like a coach who can pause a player mid-game, check their pockets and tell them their next move.

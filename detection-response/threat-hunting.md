@@ -363,3 +363,10 @@
 **Related:** SIEM, query language, case management
 **Plain:** The search, chart and case-tracking tools hunters use to look across data sources and write down what they find.
 **Simple:** A detective's magnifying glass, map board and case notebook, used to search clues and record what turned up.
+
+### stacking (frequency analysis, long-tail analysis)
+**Meaning:** A threat hunting technique that counts how often a value, such as a process path, service name or autorun entry, appears across many hosts and investigates the rare outliers. Malicious artifacts often hide in the low-frequency long tail.
+**Usage:** "Stack the scheduled task names across the fleet; the one present on only two hosts is worth a look."
+**Related:** threat hunting, baseline, anomaly detection, long tail
+**Plain:** Counting how often something appears across all company computers and looking closely at the rare ones, because odd one-offs are often signs of an attack.
+**Simple:** Like sorting a bag of sweets by colour and noticing a single odd one that clearly came from another bag.

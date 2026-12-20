@@ -146,3 +146,31 @@
 **Related:** immutability, legal hold, write-once, regulation
 **Plain:** Storage that lets data be written one time only. After that it can be read again and again but never changed or erased.
 **Simple:** Writing in permanent marker on a museum label: visitors can read it forever, but nobody can rub it out.
+
+### file system (filesystem)
+**Meaning:** The layer of an operating system that organises data on a storage device into files and directories, tracking names, sizes, permissions and where the data blocks live. Examples are ext4, XFS, NTFS and APFS.
+**Usage:** "Format the volume with XFS; ext4 struggled with millions of small files."
+**Related:** inode, File System Superblock, mount, journaling
+**Plain:** The system a computer uses to organise stored data into named files and folders, and to remember where each piece is kept on the disk.
+**Simple:** Like a library's catalogue and shelf system that tells you which shelf holds each book.
+
+### NFS (Network File System)
+**Meaning:** A protocol, common on Unix and Linux, that lets a machine mount a directory exported by a remote server and use it like a local file system over the network.
+**Usage:** "The build agents share the artifact cache over an NFS mount."
+**Related:** SMB (Server Message Block, CIFS), file system (filesystem), mount, Shared file storage (EFS, NFS service)
+**Plain:** A way for computers to use folders stored on another computer over the network, as if those folders were on their own disk. Network File System is mainly used on Linux and Unix.
+**Simple:** Like a shared filing cabinet in the hallway that every office can open as if it were their own drawer.
+
+### SMB (Server Message Block, CIFS)
+**Meaning:** The network file and printer sharing protocol native to Windows, also implemented on Linux by Samba. CIFS is the name of an old SMB1 dialect; modern systems use SMB 2 or 3, which add signing and encryption.
+**Usage:** "Disable SMB1 on the file server and require SMB 3 encryption."
+**Related:** NFS (Network File System), file system (filesystem), lateral movement via SMB
+**Plain:** The standard way Windows computers share folders and printers with each other over a network. CIFS is an older name for an early version of it.
+**Simple:** Like the shared drive at the office: you open a folder that actually lives on another machine down the hall.
+
+### SSD vs HDD (solid-state drive, hard disk drive)
+**Meaning:** The two main kinds of persistent storage: an HDD stores data on spinning magnetic platters read by a moving head, while an SSD uses flash memory with no moving parts. SSDs give far lower latency and higher random I/O; HDDs are cheaper per terabyte.
+**Usage:** "Put the database on NVMe SSDs; keep the HDDs for cold backups."
+**Related:** IOPS, NVMe, latency, storage tier
+**Plain:** Two kinds of computer storage. Hard disks spin and use a moving arm, so they are slower; solid-state drives use memory chips, so they are faster but cost more.
+**Simple:** A record player has to move the needle to the song; a phone playlist jumps to any song instantly.

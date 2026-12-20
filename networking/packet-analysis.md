@@ -301,3 +301,24 @@
 
 ---
 (continues on next page)
+
+### netcat (nc)
+**Meaning:** A command-line tool that opens raw TCP or UDP connections or listens on a port, piping data to and from standard input and output. It is used to test reachability, debug protocols and move data quickly.
+**Usage:** "Try nc -vz db-host 5432 to see whether the port is even open."
+**Related:** telnet, port, socket, nmap
+**Plain:** A simple tool that opens a direct connection to another computer's port so you can send or receive raw data and test if it answers.
+**Simple:** Picking up a plain phone line to a number just to hear if anyone answers.
+
+### nmap (port scanning)
+**Meaning:** An open-source network scanner that discovers hosts, open ports, running services, versions and operating systems by sending crafted packets. Scanning networks you don't own or have permission for may be illegal.
+**Usage:** "Run nmap -sV against the new VM to check that only 22 and 443 are exposed."
+**Related:** port, netcat, firewall, attack surface
+**Plain:** A tool that checks which computers are on a network and which doors (ports) on them are open. It should only be used on networks you are allowed to test.
+**Simple:** Walking down a hallway and trying each door handle to see which rooms are unlocked.
+
+### traceroute (tracert)
+**Meaning:** A tool that lists the routers on the path to a destination by sending packets with increasing TTL values and recording the ICMP time-exceeded replies from each hop. It shows where latency or loss begins.
+**Usage:** "Traceroute shows the latency jump at the third hop, inside the provider's network."
+**Related:** TTL, ICMP, ping, next hop
+**Plain:** A tool that shows each stop your data passes through on its way to another computer, and how long each step takes.
+**Simple:** Tracking a parcel and seeing every depot it passed through, so you can spot where it got stuck.

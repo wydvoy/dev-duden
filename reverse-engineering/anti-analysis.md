@@ -498,3 +498,10 @@ Techniques programs use to detect debuggers, VMs and unpackers: and the concepts
 **Related:** anti-VM, emulation, CPUID
 **Plain:** A program checks whether it is running inside a pretend computer (an emulator), using clues like speed or odd instructions, and behaves differently if so.
 **Simple:** A guard notices the practice course has painted-on props, so they hide their real moves and act differently than they would for real.
+
+### deobfuscation
+**Meaning:** The process of undoing obfuscation to recover readable code, control flow or data, using techniques such as string decryption, control-flow unflattening, symbolic simplification and emulation of decoder routines.
+**Usage:** "Run the deobfuscation script first; it decrypts the strings so the imports make sense."
+**Related:** obfuscation, string encryption, MBA obfuscation (mixed boolean-arithmetic), decompilation
+**Plain:** Cleaning up code that was deliberately scrambled so people can read and understand it again.
+**Simple:** Unscrambling a jigsaw puzzle that someone shuffled on purpose, until the picture is clear again.

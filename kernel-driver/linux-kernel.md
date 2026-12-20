@@ -291,3 +291,115 @@
 **Related:** Device Enumeration, Resource Assignment, Configure
 **Plain:** A PCI driver controls a device plugged into a computer's PCI slot (a common connector for expansion cards). It registers with the kernel and sets the device up when found.
 **Simple:** When you plug a new graphics card in, its helper program wakes, recognizes the card, and gets it ready to use.
+
+### block device
+**Meaning:** A device, such as a disk or SSD, that the kernel accesses in fixed-size blocks through a buffered, randomly addressable interface, usually via the page cache and an I/O scheduler. File systems are mounted on block devices.
+**Usage:** "The NVMe drive shows up as a block device, /dev/nvme0n1, before you partition it."
+**Related:** character device, Inode, File System Superblock, device driver
+**Plain:** A storage device, like a hard drive, that the system reads and writes in fixed-size chunks at any position.
+**Simple:** A book where you can open any page directly, instead of reading from the start.
+
+### character device (char device)
+**Meaning:** A device the kernel exposes as a stream of bytes through a /dev node, implementing file operations like open, read, write and ioctl without block-level caching. Serial ports, terminals and many custom drivers are char devices.
+**Usage:** "Register a character device so user space can talk to the sensor through /dev/sensor0 and ioctl."
+**Related:** block device, File Operations, IOCTL in Linux, device driver
+**Plain:** A device that programs talk to as a simple flow of bytes, like a keyboard or serial cable, through a special file.
+**Simple:** A conveyor belt delivering letters one at a time, rather than a filing cabinet you can open anywhere.
+
+### copy_to_user / copy_from_user
+**Meaning:** Linux kernel helpers that safely copy data between kernel memory and a user-space pointer, checking that the address is valid and handling page faults. They return the number of bytes that could not be copied.
+**Usage:** "Never dereference the user pointer directly in the ioctl; use copy_from_user and check the return."
+**Related:** kernel space vs user space, IOCTL in Linux, Syscall (System Call), access violation
+**Plain:** Special kernel functions for safely passing data between a running program and the core of the operating system.
+**Simple:** A bank teller checking a slip is genuine before passing cash through the window.
+
+### device driver
+**Meaning:** Software that lets an operating system control a specific hardware device, translating generic OS requests into device-specific register accesses, interrupts and DMA. Drivers usually run in kernel mode, so bugs can crash the whole system.
+**Usage:** "The new webcam needs a device driver before the OS will list it."
+**Related:** LKM (Loadable Kernel Module), WDM (Windows Driver Model), hardware register, kernel mode
+**Plain:** A small program that teaches the computer how to talk to a specific piece of hardware, such as a printer or graphics card.
+**Simple:** An interpreter who translates between a tourist and a local shopkeeper.
+
+### ftrace (function tracer)
+**Meaning:** The Linux kernel's built-in tracing framework, controlled through tracefs, that can record function calls, function graphs, latencies and tracepoint events with low overhead. Tools like trace-cmd and perf build on it.
+**Usage:** "Turn on the function_graph tracer in ftrace to see where the driver spends time on resume."
+**Related:** Kprobes (Kernel Probes), eBPF (Extended Berkeley Packet Filter), tracing tool, profiler
+**Plain:** A tool built into Linux that records which internal functions run and how long they take, to diagnose slow or odd behaviour.
+**Simple:** A flight recorder logging every action the pilot takes during a trip.
+
+### insmod / modprobe / rmmod / lsmod
+**Meaning:** Linux commands for kernel modules: insmod loads a .ko file, modprobe loads a module by name and resolves its dependencies, rmmod unloads one, and lsmod lists what is loaded.
+**Usage:** "Use modprobe, not insmod, so it pulls in the crypto module our driver depends on."
+**Related:** LKM (Loadable Kernel Module), Module Parameters, device driver, Init Function
+**Plain:** Commands for adding, removing and listing optional add-on pieces of the Linux core while the system keeps running.
+**Simple:** Like plugging in, unplugging and listing the attachments on a food processor.
+
+### KASAN (Kernel Address Sanitizer)
+**Meaning:** A Linux kernel debugging feature that instruments memory accesses to detect out-of-bounds reads and writes and use-after-free bugs at runtime, printing a detailed report with stack traces. It adds notable memory and CPU overhead, so it is used in test builds.
+**Usage:** "Enable KASAN in the test kernel; it'll catch the use-after-free in the driver's close path."
+**Related:** sanitizer, use-after-free, Kmemleak, memory corruption
+**Plain:** KASAN (Kernel Address Sanitizer) is a checking mode for Linux that catches the system core touching memory it shouldn't, and reports exactly where it happened.
+**Simple:** A shop alarm that beeps the moment someone reaches into a shelf they shouldn't.
+
+### Kconfig / menuconfig (.config)
+**Meaning:** The Linux kernel's build configuration system: Kconfig files declare options and dependencies, tools like menuconfig present them, and the chosen values are saved in .config to decide what is built in, built as modules or left out.
+**Usage:** "Enable the driver as a module in menuconfig, then check CONFIG_FOO=m landed in .config."
+**Related:** LKM (Loadable Kernel Module), build configuration, operating system kernel, software build
+**Plain:** The menu of options used to decide which features are included when building the Linux core, saved in a settings file.
+**Simple:** Ticking options on a new car order form before the factory builds it.
+
+### operating system kernel (OS kernel)
+**Meaning:** The core of an operating system that runs in privileged mode and manages CPU scheduling, memory, devices, file systems and security, exposing these to programs through system calls. Designs range from monolithic to microkernel.
+**Usage:** "That's not our bug; the kernel is killing the process because the box is out of memory."
+**Related:** kernel mode, Syscall (System Call), device driver, context switch
+**Plain:** The central part of an operating system that controls the computer's hardware and decides which programs get to use it and when.
+**Simple:** An air traffic controller deciding which plane uses which runway and when.
+
+### kernel mode (ring 0, supervisor mode, privileged mode)
+**Meaning:** The CPU privilege level at which the kernel and most drivers run, with unrestricted access to memory, hardware and privileged instructions. User programs run in a lower-privilege mode and enter kernel mode only through system calls, interrupts or exceptions.
+**Usage:** "The fault happened in kernel mode, so it's a driver bug, not the app."
+**Related:** kernel space vs user space, Syscall (System Call), device driver, operating system kernel
+**Plain:** A special setting of the processor that gives the core of the operating system full control. Ordinary apps run with fewer powers.
+**Simple:** Staff-only areas of a hospital: doctors go anywhere, visitors stay in public corridors.
+
+### kernel space vs user space (userland)
+**Meaning:** The split between memory and execution reserved for the kernel and drivers, and the unprivileged region where applications run. User code cannot touch kernel memory directly and must cross the boundary via system calls, which costs a mode switch.
+**Usage:** "Move the parsing to user space; doing it in kernel space means one bad packet panics the box."
+**Related:** kernel mode, Syscall (System Call), copy_to_user / copy_from_user, operating system kernel
+**Plain:** Computer memory is split into a protected area for the operating system's core and a separate area where everyday apps run. Apps must ask to cross over.
+**Simple:** A bank's vault area versus the public lobby; customers ask the teller, never walk in.
+
+### kernel stack
+**Meaning:** A small, fixed-size stack (often 8–16 KB) given to each thread for use while it runs kernel code, such as during system calls and interrupts. Large local variables or deep recursion in kernel code can overflow it and crash the system.
+**Usage:** "Don't put a 4 KB buffer on the kernel stack; kmalloc it instead."
+**Related:** kernel mode, kmalloc / kfree, stack overflow, Task Structure
+**Plain:** A small scratch area each running task uses while the operating system's core works on its behalf. Because it is tiny, overfilling it crashes the machine.
+**Simple:** A tiny notepad clipped to a waiter's belt: fine for orders, useless for a novel.
+
+### kmalloc / kfree
+**Meaning:** The Linux kernel's general-purpose allocator for small, physically contiguous memory, backed by slab caches. Callers pass GFP flags such as GFP_KERNEL, which may sleep, or GFP_ATOMIC for contexts that must not sleep.
+**Usage:** "Use GFP_ATOMIC for that kmalloc; we're in an interrupt handler and can't sleep."
+**Related:** Slab Allocator, process context vs interrupt context, memory leak, Kmemleak
+**Plain:** The functions the Linux core uses to borrow a chunk of memory and give it back when done.
+**Simple:** Taking a numbered locker at the gym and handing the key back when you leave.
+
+### platform device / platform driver
+**Meaning:** Linux's model for devices that cannot be discovered by probing a bus, typically on-chip peripherals in a system-on-chip. They are described by the device tree or ACPI, and a platform driver binds to them by matching a compatible string or name.
+**Usage:** "The UART isn't enumerable, so add a device tree node and it binds as a platform device."
+**Related:** Device Tree, probe and remove callbacks, device driver, ACPI (Advanced Configuration and Power Interface)
+**Plain:** A way for Linux to handle built-in chip parts that can't announce themselves, using a written description of the board to find and set them up.
+**Simple:** A house plan listing the built-in oven, since the oven can't introduce itself.
+
+### probe and remove callbacks (probe(), remove())
+**Meaning:** Driver functions the kernel calls when a device is bound to the driver (probe) and when it is unbound or removed (remove). Probe claims resources and initialises hardware; remove releases them in reverse.
+**Usage:** "Probe fails with -EPROBE_DEFER because the regulator isn't ready yet; it'll retry later."
+**Related:** platform device / platform driver, device driver, Init Function, PCI Driver
+**Plain:** Setup and cleanup steps a hardware driver runs when a device is connected and when it is disconnected.
+**Simple:** A hotel checking a guest in, handing over keys, and taking them back at check-out.
+
+### process context vs interrupt context (atomic context)
+**Meaning:** Kernel code runs in process context on behalf of a task and may sleep, or in interrupt context (hardirq, softirq) where it must not sleep, block on mutexes or allocate with GFP_KERNEL. Getting this wrong causes "scheduling while atomic" bugs.
+**Usage:** "You can't take a mutex there; that callback runs in interrupt context."
+**Related:** Hard IRQ, Softirq, kmalloc / kfree, Workqueue
+**Plain:** Some core system code runs on behalf of a program and may pause; other code runs to answer an urgent hardware signal and must never pause.
+**Simple:** A cashier can take a break between customers, but not while catching a falling glass.

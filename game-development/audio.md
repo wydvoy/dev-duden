@@ -328,3 +328,17 @@
 **Related:** loudness normalization, binaural rendering, mix checking, reference monitors
 **Plain:** Testing a game's sound mix on both headphones and speakers, because echo, bass and sense of direction can come across very differently on each.
 **Simple:** The explosions shake on headphones, but on a thin TV speaker they sound weak, so the sound designer adjusts them.
+
+### audio listener and audio source (emitter)
+**Meaning:** The audio listener is the point, usually on the camera or player, from which sound is heard; audio sources are positioned emitters in the scene. The engine uses their positions for volume falloff, panning, Doppler and occlusion.
+**Usage:** "Move the audio listener to the character in third person, or footsteps pan oddly when the camera orbits."
+**Related:** spatial audio, attenuation, sound effects, Doppler effect
+**Plain:** The listener is the game's pair of ears, usually on the camera; sources are spots in the world that make sound. Distance and direction between them shape what you hear.
+**Simple:** Like standing in a park: a dog barking near your left ear is loud on that side, a distant car is faint.
+
+### sound effects (SFX)
+**Meaning:** All non-music game sounds, such as footsteps, weapons, impacts, UI clicks and ambience, usually triggered by gameplay events and often randomised in pitch and variation to avoid repetition.
+**Usage:** "Add three footstep SFX variations per surface and randomise the pitch slightly."
+**Related:** audio listener and audio source, procedural audio (synthesized sound effects), audio middleware, mix snapshot / mix state blending
+**Plain:** SFX (sound effects) are all the sounds in a game other than music, like footsteps, explosions and button clicks.
+**Simple:** Like the clinks, door creaks and footsteps added to a film, separate from its soundtrack.
