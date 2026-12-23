@@ -180,10 +180,12 @@
 **Plain:** A liquid staking token is a receipt for cryptocurrency you locked (staked) to earn rewards. It reflects your stake plus earned rewards, and you can trade or lend it while the original stays locked.
 **Simple:** You lock coins in a rewards program and get a receipt token. You lend the receipt out while your locked coins keep earning.
 
-### REI / Restaking Token Concepts
-**Meaning:** Tokens representing restaked positions securing multiple services, amplifying yield and slashing exposure across networks.
-**Usage:** "Restaking tokens aggregate deposits securing many AVSs simultaneously."
-**Related:** Restaking, EigenLayer, AVS
+### LRT (liquid restaking token)
+**Meaning:** A transferable token that represents a restaked position, meaning staked assets also pledged to secure other services. Holders can use it elsewhere while it tracks rewards, and it carries the added slashing risk of those services.
+**Usage:** "Accepting an LRT as collateral means we inherit the slashing risk of every service behind it."
+**Related:** Restaking, Liquid Staking Token (LST), slashing
+**Plain:** A liquid restaking token is a tradable receipt for locked (staked) cryptocurrency that also backs extra services. Penalties for misbehavior there can reduce what the receipt is worth.
+**Simple:** You pledge one deposit for two jobs and get a claim ticket you can trade. A penalty at either job shrinks what the ticket is worth.
 
 ### Governance Power / Voting Power
 **Meaning:** The weight a token holder's vote carries, often proportional to holdings but sometimes modified by delegation, locks, or quadratic systems.

@@ -588,11 +588,6 @@
 **Plain:** Confirming that the person making a request about their information really is that person before acting on it. Weak checks let strangers trick a company into handing over someone's information.
 **Simple:** Someone emails asking for your account history. The app first asks for a code sent to your phone before sending anything.
 
-### Retention (pipeline schedules): see data-engineering
-**Meaning:** Cross-reference: engineering retention of pipeline outputs is covered in data-engineering.md; this file covers legal retention duties.
-**Usage:** "Legal retention sets the floor; engineering compaction sets the file count."
-**Related:** Retention policy, Lifecycle policy, Medallion architecture
-
 ### Training-data provenance (data provenance for models)
 **Meaning:** Records of what data, from where, under what rights, trained a model. Provenance answers both licence audits and deletion requests years later.
 **Usage:** "Training-data provenance lists every corpus with its licence and consent basis."

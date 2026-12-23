@@ -146,9 +146,11 @@
 **Simple:** You pour a bag of marbles into a row of cups, adding each marble separately instead of placing the whole bag.
 
 ### macro capture (macro capture)
-**Meaning:** When a macro's expansion inadvertently uses a binding from the macro definition scope instead of the call site.
-**Usage:** "Non-hygienic macros are prone to capture of the caller's variables."
-**Related:** hygiene, macro hygiene, binding, scope
+**Meaning:** A bug where a name introduced by a macro's expansion and a name at the place of use accidentally bind to each other, so code refers to the wrong variable. Hygienic macro systems prevent this automatically.
+**Usage:** "The swap macro declares its own tmp, so a caller variable named tmp gets captured."
+**Related:** hygiene (macro hygiene), non-hygienic macro, variable shadowing
+**Plain:** A macro (a code template) creates a temporary name that matches one the programmer already uses. The pasted code then reads or changes the wrong variable.
+**Simple:** A recipe card says 'use the blue bowl' as scratch space, but your blue bowl already holds the batter, which gets ruined.
 
 ### macro alpha-equivalence (alpha-equivalence)
 **Meaning:** The property of renaming bound variables in macros without changing their meaning; part of hygiene theory.
@@ -171,15 +173,12 @@
 **Plain:** Using macros to write repetitive, predictable code for you, such as functions that read or set each field, or standard behaviors for a type.
 **Simple:** A label maker prints Name, Address and Phone labels for every folder, so you don't write each by hand.
 
-### macro meta-circular (meta-circular)
-**Meaning:** A macro system that is defined using itself; enables powerful metaprogramming via self-application.
-**Usage:** "A meta-circular macro system can define new syntactic forms at runtime."
-**Related:** macro, metaprogramming, self-application, interpreter
-
-### macro two-phase (two-phase)
-**Meaning:** A macro expansion model where the first phase collects bindings and the second phase performs substitution; central to hygiene.
-**Usage:** "Rust's two-phase expansion prevents most capture issues by separating capture and substitution."
-**Related:** hygiene, two-phase, capture, substitution
+### phase separation (macro phases)
+**Meaning:** Keeping the code that runs while a program is compiled, including macro transformers, separate from the code that runs later, each with its own set of definitions. A macro can use a helper only if the helper is available at compile time.
+**Usage:** "The macro cannot see that helper because of phase separation; import it for syntax."
+**Related:** macro expansion (macro expansion), macro compile-time, macro runtime
+**Plain:** Code that builds other code runs first, while the program is being prepared. It can use only helpers made available for that stage, not ordinary ones meant for later.
+**Simple:** Tools in the workshop build the stall before opening day. A tool locked in the stall's own drawer is no help to the builders.
 
 ### macro compile-time (compile-time)
 **Meaning:** Macros that execute during compilation; their results are embedded in the output binary.
@@ -230,51 +229,6 @@
 **Plain:** Rust macros that run Rust code while the program is built, with full access to the code's structure, so they can read it and produce new code.
 **Simple:** A robot reads your floor plan and builds all the furniture to fit each room before you move in.
 
-### macro Lisp hygienic (Lisp hygienic)
-**Meaning:** Lisp's macro system uses alpha-equivalence and capture-avoiding substitution to prevent variable capture.
-**Usage:** "Lisp hygienic macros avoid capture by renaming bound variables uniquely."
-**Related:** macro, Lisp, hygiene, capture
-
-### macro textbook (textbook)
-**Meaning:** The classic textbook introduction to macros; covers text substitution, capture, and hygiene in detail.
-**Usage:** "The Dragon Book chapter on macros explains text substitution and alpha-equivalence."
-**Related:** textbook, macro, introduction, capture
-
-### macro PL theory (PL theory)
-**Meaning:** Macros in the context of programming language theory; studied for their formal semantics and impact on language design.
-**Usage:** "PL theory analyzes macros as language extensions and their impact on type safety."
-**Related:** macro, language design, formal semantics, extension
-
-### macro practical (practical)
-**Meaning:** Real-world guidance on when and how to use macros effectively; avoids common pitfalls.
-**Usage:** "Use macros for boilerplate reduction; avoid them for complex logic where functions suffice."
-**Related:** macro, boilerplate, function, pitfall
-
-### macro best practice (best practice)
-**Meaning:** Recommended guidelines for writing maintainable and correct macros; balance power with readability.
-**Usage:** "Keep macros simple; prefer functions for complex logic, macros for repetitive code generation."
-**Related:** macro, function, complex, readability
-
-### macro hygiene paper (hygiene paper)
-**Meaning:** The foundational academic paper on macro hygiene by Brian and Kathleen Donner; establishes the theory.
-**Usage:** "The 1996 paper on macro hygiene defines the two-phase expansion model."
-**Related:** macro, hygiene, theory, two-phase
-
-### macro system design (system design)
-**Meaning:** The design of a programming language's macro system; trade-offs between power, safety, and implementability.
-**Usage:** "Language designers balance hygienic vs non-hygienic, textual vs syntactic macro systems."
-**Related:** macro, language design, hygienic, trade-off
-
-### macro evolution (evolution)
-**Meaning:** How macro systems have evolved across language generations; from C preprocessor to Rust macros to Lisp.
-**Usage:** "Macros evolved from C's textual substitution to Rust's hygienic procedural macros to Lisp's s-expression power."
-**Related:** macro, C, Lisp, Rust
-
-### macro use case (use case)
-**Meaning:** A practical scenario where a macro provides clear benefit; often boilerplate reduction or domain-specific syntax.
-**Usage:** "A macro generates an HTML component's Rust struct, impl, and JSX from a single definition."
-**Related:** macro, practical, boilerplate, domain-specific
-
 ### macro trade-off (trade-off)
 **Meaning:** The balance between macro power (what they can do) and safety (what they prevent); central to language design.
 **Usage:** "More powerful macros can generate more code but risk capture and harder debugging."
@@ -288,11 +242,6 @@
 **Related:** macro, C, hygiene, runtime
 **Plain:** Known limits of macro systems. For example, C's preprocessor does not protect names from clashing, and Rust macros cannot see values that only exist while the program runs.
 **Simple:** A recipe card can't know how ripe tomorrow's bananas will be; it was written before you went shopping.
-
-### macro future (future)
-**Meaning:** Emerging trends and research directions in macro systems; safer, more expressive, or more modular macro designs.
-**Usage:** "Future macro systems may offer better error messages, modular expansion, or gradual hygiene."
-**Related:** macro, research, safer, more expressive
 
 ### annotation (C# attribute)
 **Meaning:** Structured metadata attached to declarations such as classes, methods or fields, written like @Override in Java or [Serializable] in C#. Compilers, frameworks and tools read it at build time or via reflection to change behavior.

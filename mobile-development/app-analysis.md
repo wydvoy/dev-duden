@@ -490,11 +490,6 @@
 **Plain:** An app times how long its own steps take. Inspection tools that pause or slow the code make those steps take noticeably longer, which reveals them.
 **Simple:** A quiz show times each answer. Someone who keeps pausing to look things up takes suspiciously long, and gets caught.
 
-### Comparison / Judgment Terms
-**Meaning:** Placeholder entry to keep counting explicit: see neighboring analysis terms.
-**Usage:** "Compare static findings against a dynamic trace before escalating."
-**Related:** Static Analysis, Dynamic Analysis, Triangulation
-
 ### Triangulation (Analysis Methodology)
 **Meaning:** Confirming findings across static, dynamic, and traffic evidence before reporting. Triangulation separates real bugs from tool noise.
 **Usage:** "Triangulate the jadx finding with a Frida trace and a capture."

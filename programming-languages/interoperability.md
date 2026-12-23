@@ -89,11 +89,6 @@
 **Plain:** A Windows technology that lets scripts in supported languages control and extend applications, often for automation.
 **Simple:** A photo editor lets you add a small script that resizes every picture in a folder automatically.
 
-### corelink (corelink)
-**Meaning:** A generic term for cross-language communication layers that handle data conversion, type mapping, and runtime interop; varies by platform.
-**Usage:** "The corelink subsystem in the engine routes messages between the C# game logic and C++ physics."
-**Related:** FFI, messaging, data conversion, cross-language
-
 ### foreign data interface (FDI)
 **Meaning:** A mechanism for exchanging data between languages; handles type mapping, conversion, and lifetime between managed and unmanaged memory.
 **Usage:** "The foreign data interface passes a C struct by value from Rust to C# without copying."
