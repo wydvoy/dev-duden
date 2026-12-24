@@ -236,11 +236,6 @@
 **Plain:** A larger tag that networks attach to routes to signal rules, like where to share them. It has room for longer network numbers, so it works across many networks.
 **Simple:** A parcel gets a sticker with three numbers: company, rule code, and note, so every courier along the way knows how to handle it.
 
-### BGP ALG (Address Family Legacy Gateway)
-**Meaning:** NOT a standard term: this appears to be a confusion with ALG (Application Layer Gateway) in NAT contexts.
-**Usage:** N/A: clarify BGP uses Address Families (IPv4/IPv6), not ALG.
-**Related:** Address Family, IPv4, IPv6, BGP
-
 ### BGP PIC (Prefix Independent Convergence)
 **Meaning:** Fast reroute technique that pre-computes a backup path independent of the primary prefix, enabling sub-50ms convergence.
 **Usage:** "PIC enables sub-50ms failover: the backup path is pre-computed."
@@ -254,19 +249,6 @@
 **Related:** Reroute, backup, convergence, loop-free
 **Plain:** A router picks a backup next stop in advance that won't send traffic back around in a circle. If the main link fails, it switches straight to that backup.
 **Simple:** A cyclist knows a side street that still leads home, so when the main road is blocked, they turn there without going in circles.
-
-### BGP SIP (Stateful Inter-Port)
-**Meaning:** NOT a standard BGP term: appears to be a confusion with SIP (Session Initiation Protocol) in VoIP contexts.
-**Usage:** N/A: BGP is a routing protocol, not a signaling protocol.
-**Related:** SIP, VoIP, signaling, BGP routing
-
-### BPC (BGP PIC Default-free)
-**Meaning:** NOT a standard acronym in BGP: PIC and DFZ are separate concepts; this combination is non-standard.
-**Usage:** N/A: avoid this non-standard term combination.
-**Related:** BGP, PIC, DFZ, separate concepts
-
----
-(continues on next page)
 
 ### ARP (Address Resolution Protocol)
 **Meaning:** The protocol a host uses on a local IPv4 network to find the MAC address for a given IP address by broadcasting a request. Answers are cached in the ARP table; IPv6 uses Neighbor Discovery instead.

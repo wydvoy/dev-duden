@@ -230,9 +230,11 @@
 **Simple:** A validator tries to approve two different block choices at once, like saying yes to both a red and blue button press, which gets them in trouble.
 
 ### Correlation Penalty
-**Meaning:** An escalating penalty for validators that go offline simultaneously (inactivity leak), proportional to the logarithm of the number of inactive validators.
-**Usage:** "Correlation penalties increased when 40% of validators went offline during a network outage."
-**Related:** Inactivity leak, slashing, validator, penalty
+**Meaning:** In Ethereum proof of stake, an extra penalty on a slashed validator that grows with the total stake slashed around the same time, about 18 days before and after. An isolated mistake costs little; a mass violation costs far more.
+**Usage:** "Running every key on the same setup raises our correlation penalty risk if a bug gets them all slashed together."
+**Related:** slashing, validator, Restaking
+**Plain:** When a validator (a computer helping confirm records) is punished for breaking rules, the fine grows if many others were punished around the same time.
+**Simple:** One student caught copying loses a few points. If half the class is caught copying that month, each loses far more.
 
 ### Inactivity Leak
 **Meaning:** A gradual drain of stake from offline validators during periods when finality stalls, designed to restore liveness by reducing the set of inactive validators' voting weight.
@@ -520,13 +522,6 @@
 **Related:** Slashing, penalty, equivocation
 **Plain:** A validator who acts dishonestly in a blockchain network loses some of their tokens as punishment, which helps keep the network secure.
 **Simple:** A player who breaks the rules in a game loses some of their points, so others are less likely to cheat too.
-
-### Correlation (Penalty Correlation)
-**Meaning:** The correlation between simultaneous validator failures, amplifying penalties when many validators misbehave at once to discourage coordinated attacks.
-**Usage:** "Correlation penalties scaled quadratically when many validators went offline together."
-**Related:** Slashing, inactivity leak, penalty scaling
-**Plain:** When many validators fail at the same time, their shared failure increases the penalty for each, making coordinated attacks more costly.
-**Simple:** If ten friends all break the same rule at once, each gets a bigger fine than if they broke it alone.
 
 ### Safety Fault (Accountable Safety)
 **Meaning:** A condition where two conflicting blocks are both finalized, implying at least 1/3 of validators violated protocol (provably slashable).

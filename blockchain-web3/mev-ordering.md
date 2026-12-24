@@ -166,10 +166,12 @@
 **Plain:** Traders use very fast computers to spot brief price gaps between markets and trade on them before rivals do. The fastest captures the gap before prices even out.
 **Simple:** Two shoppers spot a candy bar cheaper online than in the store. Both race to buy and resell; the faster one profits before prices match.
 
-### SEO / MEV Supply Chain
-**Meaning:** The ecosystem of actors (searchers, builders, relays, proposers, RPCs) that compose the MEV supply chain from transaction origin to block inclusion.
-**Usage:** "The MEV supply chain spans wallets, RPCs, searchers, builders, relays, and proposers."
-**Related:** PBS, builder, relay, proposer
+### MEV supply chain
+**Meaning:** The chain of parties that carry a transaction from a user into a block and compete for the value of its ordering: wallets and RPC services, searchers, block builders, relays and block proposers.
+**Usage:** "Map the MEV supply chain first so we know who can see the swap before it lands in a block."
+**Related:** MEV (Maximal Extractable Value), Searcher, Builder, Relay
+**Plain:** A user's transaction passes through several parties before it is recorded in a block (a batch of records). Some arrange the order to earn extra money.
+**Simple:** Your concert request goes through an app, a ticket agent and a queue manager before reaching the door, and each can affect your place in line.
 
 ### Censorship (Transaction Censorship)
 **Meaning:** Deliberate exclusion of specific transactions or addresses from blocks by builders/proposers, often for compliance or competitive reasons.

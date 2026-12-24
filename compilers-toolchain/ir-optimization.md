@@ -504,9 +504,11 @@
 **Simple:** A clerk checks your ticket, then sends you to a desk that checks it again. Knowing it passed, the clerk sends you past that desk.
 
 ### critical edge splitting
-**Meaning:** Inserting blocks on edges from a multi-successor block to a single-predecessor block so profiles can be split cleanly.
-**Usage:** "split the critical edge before inserting the phi;";
-**Related:** CFG, edges, profiling
+**Meaning:** Inserting a new block on a critical edge, meaning an edge from a block with several successors to a block with several predecessors. Code can then be placed on that one path without affecting any other path.
+**Usage:** "Split the critical edge before lowering the phi, or the copy will also run on the other branch."
+**Related:** edge splitting, control-flow graph, phi function
+**Plain:** A compiler (code translator) adds an empty step on a connection that leaves a fork and enters a merge point. New code placed there runs only for that route.
+**Simple:** A road leaves a fork and joins others at a roundabout. A new stretch added to it holds a stop sign only those drivers meet.
 
 ### edge splitting
 **Meaning:** Breaking CFG edges into two with a new block, enabling block insertion without disturbing block semantics.

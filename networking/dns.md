@@ -117,10 +117,12 @@
 **Plain:** Sending name lookups (DNS) over QUIC, a newer fast connection method with encryption built in, so lookups stay private and can get answers quickly.
 **Simple:** You pass sealed notes through a speedy pneumatic tube. Nobody can peek, and answers come back quickly.
 
-### DNS over DNS (DoD)
-**Meaning:** Less common abbreviation for DNS over DNS: sometimes used experimentally for DNS encapsulation within DNS queries.
-**Usage:** "DoD tunnels DNS over UDP using TSIG-signed EDNS options."
-**Related:** TSIG, EDNS, encapsulation, experimental
+### DNS over DTLS
+**Meaning:** A way to send DNS queries and responses inside DTLS, a form of TLS encryption for datagram transports such as UDP, to protect them from eavesdropping. It is defined as an experimental protocol in RFC 8094 and uses port 853.
+**Usage:** "DNS over DTLS is only experimental, so we ship DNS over TLS for the resolver."
+**Related:** DoT (DNS over TLS), DNS over QUIC (DoQ), DTLS
+**Plain:** A device locks (encrypts) its website name lookups while sending them as separate small messages, so others on the network cannot read them.
+**Simple:** You ask for an address on postcards, each sealed in its own locked sleeve that only the helper at the desk can open.
 
 ### Negative Caching
 **Meaning:** Caching of negative responses (e.g., NXDOMAIN) based on a minimum TTL, preventing repeated queries for non-existent names.

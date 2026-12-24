@@ -75,11 +75,6 @@
 **Plain:** NAT discovery lets IKE notice when a router that rewrites addresses sits between the two devices. It adapts the tunnel to pass through and sends small keep-alive messages to keep it open.
 **Simple:** A visitor notices the building has a front desk redirecting calls, so they phone regularly to keep the line from being cut.
 
-### MORE (Mode Negotiation)
-**Meaning:** IKEv2 extension allowing negotiation of additional payload types beyond the basic exchange.
-**Usage:** "MORE allows the IKEv2 exchange to carry: additional security associations."
-**Related:** IKEv2, extension, negotiation, payload types
-
 ### Quick Mode
 **Meaning:** IKE Phase 2 exchange negotiating IPsec SAs, following Main Mode or Aggressive Mode Phase 1.
 **Usage:** "Quick Mode negotiates the IPsec SA: the SPI is chosen and keys are derived."
@@ -380,11 +375,6 @@
 **Related:** Anti-replay, duplicate, sequence number, protection
 **Plain:** Making sure each protected packet is accepted only once, by checking its counter number against the range of numbers already seen and dropping any repeats.
 **Simple:** A coupon gets stamped "used" at the checkout. Handing in the same coupon again does nothing.
-
-### IPsec SA Replay Timeout
-**Meaning:** Time window within which a replayed packet must arrive to be considered valid.
-**Usage:** "The replay timeout is 60 seconds: packets arriving after are rejected."
-**Related:** Anti-replay, timeout, valid, packets
 
 ### IPsec SA Replay Detection
 **Meaning:** Process of detecting replayed packets by checking the sequence number against the received set.

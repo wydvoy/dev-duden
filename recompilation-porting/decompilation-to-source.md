@@ -152,14 +152,16 @@ Terms for recovering readable, ideally byte-matching, source from a compiled gam
 ### symbol recovery (name recovery)
 **Meaning:** Restoring function and data names lost when a binary was stripped. Sources include debug remnants, strings, cross-references and community knowledge.
 **Usage:** "Symbol recovery started from string cross-references to find the save functions."
-**Related:** name recovery glyphs, string cross-reference, data symbol recovery, debug symbol remnants
+**Related:** dummy names, string cross-reference, data symbol recovery, debug symbol remnants
 **Plain:** Bringing back the names of code pieces and data that were removed from a finished program. Clues include leftover debug bits, text messages, which code uses what, and what others already know.
 **Simple:** A photo album has lost all captions. You rename pictures using notes on the back, family memories and who appears together.
 
-### name recovery glyphs (glyphs)
-**Meaning:** Short tags or placeholders assigned to unnamed symbols so tools and humans can refer to them consistently. Glyphs graduate to real names as evidence accumulates.
-**Usage:** "Name recovery glyphs like func_80012AB0 keep references stable while we investigate."
-**Related:** symbol recovery, local variable naming, symbol database
+### dummy names (auto-generated names)
+**Meaning:** Placeholder names that a reverse-engineering tool generates for functions and data that have no known name, usually a type prefix plus an address, such as sub_401000. They are replaced as the real purpose is worked out.
+**Usage:** "Half the call graph is still dummy names, so rename the functions you have already understood."
+**Related:** symbol recovery, stripped binary, data symbol recovery
+**Plain:** A tool that takes apart a finished program gives unnamed pieces stand-in names, often built from their location (address) in the program, until someone works out better ones.
+**Simple:** Unlabelled moving boxes get tags like 'box at shelf 12'. Once you peek inside, you write 'kitchen pans' instead.
 
 ### symbol database (symbol map database)
 **Meaning:** A maintained mapping from addresses to names, types and notes shared across a decompilation project. It is the project's collective memory.

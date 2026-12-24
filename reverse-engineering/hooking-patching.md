@@ -303,11 +303,6 @@ Redirecting execution, intercepting calls and changing bytes: in memory and on d
 **Plain:** Changing the saved place a function will go back to when it finishes, so it continues somewhere else on exit.
 **Simple:** Someone changes your return ticket, so when the trip ends you arrive in a different city.
 
-### stack phosphorylation / canary check
-**Meaning:** A stack canary value checked on return to detect overwrites; also (loosely) any return-path guard.
-**Usage:** "The stack canary caught the overwrite before the function returned."
-**Related:** stack guard, security cookie, GS
-
 ### security cookie (GS cookie)
 **Meaning:** A random stack value inserted by `/GS` and verified before return to mitigate overwrites.
 **Usage:** "The security cookie value comes from a global set at load time."
