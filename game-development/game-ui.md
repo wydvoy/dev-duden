@@ -169,3 +169,87 @@ Terms for the HUD, menus and other on-screen interface of games.
 **Related:** accessibility options, hold vs toggle, key remapping, assist mode
 **Plain:** A control setup that makes a game fully playable using only one hand.
 **Simple:** Like a kitchen tool designed so you can open a jar with one hand.
+
+### toast and notification queue (in-game popups)
+**Meaning:** Short messages such as "item received" that appear without stopping play. A queue with limits, grouping and priorities prevents them from covering the screen.
+**Usage:** "Group the pickups, twelve toasts for twelve coins is silly."
+**Related:** HUD, UI animation, quest tracker, achievements
+**Plain:** Small messages that pop up and vanish by themselves.
+**Simple:** A friend passing you little notes in class, one after the other.
+
+### UI animation (menu transitions, button feedback)
+**Meaning:** Movement of interface elements when they appear, react or leave. It should be short, never delay input and be possible to skip or reduce.
+**Usage:** "The menu animation takes 600 ms and blocks input, cut it to 150 and let me press through."
+**Related:** tweening, juice, reduced motion option, easing functions
+**Plain:** Making buttons and menus move a little so they feel alive.
+**Simple:** A drawer that glides shut, but never traps your fingers.
+
+### focus state and selection highlight
+**Meaning:** The visible mark on the menu item that a controller or keyboard would activate. Without it, controller players are lost, and colour alone isn't enough.
+**Usage:** "I can't see what's selected from the sofa, add scale and an outline to the focus state."
+**Related:** controller navigation, input routing, colorblind modes, Common UI
+**Plain:** A clear sign that shows which button you're on.
+**Simple:** The glowing number of the lift floor you've picked.
+
+### inventory UX (sort, compare, quick transfer)
+**Meaning:** The comfort functions that make managing items bearable: sorting, filtering, stacking, comparing, moving everything at once and marking junk. Players spend many hours there.
+**Usage:** "Add 'sell all junk' before the next content patch, it's worth more than three swords."
+**Related:** inventory system, item comparison tooltip, grid inventory, quality of life feature
+**Plain:** Making it quick and pleasant to look after your items.
+**Simple:** A kitchen in which every drawer is where you expect it.
+
+### quality of life feature (QoL)
+**Meaning:** A small improvement that removes annoyance without changing the core, such as faster menus, a sort button or remembering the last choice.
+**Usage:** "This patch has no new levels, only quality of life, and the reviews went up."
+**Related:** inventory UX, accessibility options, balance patch, friction
+**Plain:** A small change that makes playing more comfortable.
+**Simple:** A cup holder in the car.
+
+### text size and readability (couch distance, 10-foot UI)
+**Meaning:** Choosing font size, contrast and line length so that text can be read from a sofa, on a handheld and on a small window. Many games offer a scale setting.
+**Usage:** "At 720p on the handheld the body text is 9 pixels high, nobody can read it."
+**Related:** UI scaling and resolution independence, subtitle and caption systems, Steam Deck Verified, contrast ratio
+**Plain:** Making sure words in a game are big and clear enough.
+**Simple:** A road sign you can read at full speed.
+
+### reduced motion option (screen shake slider)
+**Meaning:** Settings that lower or switch off camera shake, flashes, bobbing and big menu movement for players who feel sick or hurt by them.
+**Usage:** "Multiply all shake by one global slider, then the reduced motion option is a five-minute job."
+**Related:** screen shake, photosensitivity warning, accessibility options, head bob
+**Plain:** A setting that calms the picture for those who need it.
+**Simple:** Asking the bus driver to take the bends more gently.
+
+### save slot screen (load game menu)
+**Meaning:** The menu for choosing a saved game, with picture, place, play time and date, and with protection against overwriting or deleting by accident.
+**Usage:** "Show the chapter and a thumbnail in the save slot, 'Save 7' tells me nothing."
+**Related:** save systems, autosave, cloud saves, confirmation dialog
+**Plain:** The list of your saved games.
+**Simple:** Labelled jam jars, with the date on the lid.
+
+### loading screen tips
+**Meaning:** Short hints or lore shown while loading. They only help if there is time to read them and if they fit the player's progress.
+**Usage:** "Pick tips by chapter; telling me how to jump after twenty hours is insulting."
+**Related:** loading screen, hint system, tutorial, lore and codex
+**Plain:** Little pieces of advice while you wait.
+**Simple:** Magazines in a dentist's waiting room.
+
+### title screen (press any key, attract mode)
+**Meaning:** The first interactive screen, which sets the mood and in browser or console games also collects the first button press for sound and controller assignment.
+**Usage:** "Keep 'press any key', it unlocks the audio and tells us which pad is player one."
+**Related:** main menu and front end, audio unlock, player controller assignment, key art
+**Plain:** The very first screen of a game.
+**Simple:** The curtain and music before the play begins.
+
+### in-game map screen
+**Meaning:** A full map with markers, filters, zoom and the player's position. In 3D worlds several floors and unexplored areas are the usual problems.
+**Usage:** "Fade the other floors on the map screen, the tower is just a pile of lines."
+**Related:** minimap, fog of war, fast travel, waypoint marker
+**Plain:** A big map you can open to see where you are.
+**Simple:** The plan at the mall entrance with "you are here".
+
+### ping system (contextual ping)
+**Meaning:** Letting a player mark a place, enemy or item for teammates with one button, giving fast communication without voice chat.
+**Usage:** "One button, and the ping says 'enemy' or 'loot here' depending on what I aim at."
+**Related:** proximity voice chat, waypoint marker, world-to-screen projection, toxic behaviour
+**Plain:** Pointing at something so your team sees it too.
+**Simple:** Tapping your friend and pointing at the bird.

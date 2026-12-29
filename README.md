@@ -33,7 +33,7 @@ Every entry appears on [dict.dev](https://dict.dev), so a merged pull request sh
 | Folder | Entries | Covers |
 | --- | ---: | --- |
 | global/ | 712 | debugging, testing, performance, incidents, CI/CD, architecture, interface design, correctness properties, work orchestration |
-| game-development/ | 1977 | game design, combat, level design, genres, player slang, Unity, Unreal and Godot, game feel, player motivation, rendering, ray tracing and GI, lighting and shadow bugs, AA and upscalers, animation, physics, VFX, world building, environment art, netcode, optimization |
+| game-development/ | 2408 | game design, combat, level design, genres, player slang, Unity, Unreal and Godot, browser games, Blender, VR and AR, publishing and marketing, AI-assisted development, game feel, player motivation, rendering, ray tracing and GI, lighting and shadow bugs, AA and upscalers, animation, physics, VFX, world building, environment art, netcode, optimization |
 | kernel-driver/ | 592 | Windows and Linux kernel, IRQL, pool, bugchecks, verifier, signing, filtering, DMA |
 | security-exploitation/ | 674 | vulnerability classes, memory corruption, mitigations, exploitation techniques, web exploitation, post-exploitation |
 | reverse-engineering/ | 785 | disassembly, dynamic analysis, anti-analysis, hooking, patching, file formats, firmware RE |
@@ -56,7 +56,7 @@ Every entry appears on [dict.dev](https://dict.dev), so a merged pull request sh
 | game-engine-architecture/ | 473 | engine layers, ECS, rendering backends, job systems, allocators, asset pipelines, plugins, editor tooling |
 | console-development/ | 624 | devkits, platform SDKs, console OS, certification, platform graphics, store packaging, platform services, hardware budgets |
 
-Total: 17,395 entries across 252 files in 23 categories.
+Total: 17,826 entries across 260 files in 23 categories.
 
 ## License
 

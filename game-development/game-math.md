@@ -92,3 +92,38 @@ Vector, matrix and geometry terms used every day in gameplay code.
 **Related:** orbit camera, radial menu, angle wrapping
 **Plain:** Describing a position by how far it is from a centre point and in which direction, instead of across and up.
 **Simple:** "Five steps from the tree, facing the river" instead of a street grid address.
+
+### oscillation with sine (bobbing, pulsing)
+**Meaning:** Using a sine wave of time for smooth repeating movement, such as floating pickups or pulsing lights. Giving each object a different phase stops them from moving in step.
+**Usage:** "Offset the sine by the coin's x position and you get a wave for free."
+**Related:** sine and cosine, easing functions, procedural animation, phase offset
+**Plain:** Using a wave to make things move gently back and forth.
+**Simple:** A boat rising and sinking on calm water.
+
+### screen wrapping (toroidal space)
+**Meaning:** Letting objects that leave one edge return at the opposite one. Distances and collisions must take the shorter way across the edge into account.
+**Usage:** "The enemy turns away at the border since it ignores the screen wrapping distance."
+**Related:** modulo, camera bounds, out of bounds, distance function
+**Plain:** Leave on the right and come back on the left.
+**Simple:** Walking round a very small planet.
+
+### jump arc from height and time
+**Meaning:** Calculating gravity and launch speed from the wanted jump height and time to the top, so designers set numbers they can imagine. Gravity is 2h divided by t squared, and launch speed is 2h divided by t.
+**Usage:** "Set height to three metres and time to 0.4 seconds, and let the code work out gravity."
+**Related:** variable jump height, gravity, character metrics, projectile physics
+**Plain:** Choosing how high and how long a jump is, and letting maths do the rest.
+**Simple:** Saying "land over there" and having the catapult set itself.
+
+### probability over many attempts (at least once chance)
+**Meaning:** The chance that something with probability p happens at least once in n tries is 1 minus (1 minus p) to the power n. For a 1 percent drop, 100 tries give only about 63 percent.
+**Usage:** "A third of players won't see that 1 percent drop in a hundred kills, add a pity timer."
+**Related:** loot table, bad luck protection, weighted random selection, expected value
+**Plain:** Working out how likely luck is to come after many tries.
+**Simple:** Rolling a die six times doesn't promise a six.
+
+### expected value (average outcome)
+**Meaning:** The average result of a random event over many repeats, found by adding each result times its chance. It is used to compare weapons, crits and rewards.
+**Usage:** "The crit build has the same expected value, it only feels stronger."
+**Related:** damage formula, critical hit, probability over many attempts, balance spreadsheet
+**Plain:** What you get on average if you try very often.
+**Simple:** Knowing that a coin toss for two euros is worth one euro.

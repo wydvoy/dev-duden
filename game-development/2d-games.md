@@ -64,3 +64,115 @@ Terms for sprites, tilemaps and other 2D game building blocks.
 **Related:** tilemap (tileset, tile-based level), procedural content generation (PCG), editor (level editor / world editor)
 **Plain:** A level-making helper that chooses the right edge and corner pieces by looking at the tiles around each spot.
 **Simple:** Like a jigsaw that picks the right edge piece for you as soon as you place a piece next to the border.
+
+### Tiled (Tiled Map Editor)
+**Meaning:** A free, open-source editor for tile maps with layers, objects, custom properties and automapping rules, whose files can be loaded by nearly every 2D engine and framework.
+**Usage:** "Put the spawn points on an object layer in Tiled and read them by class name."
+**Related:** tilemap, LDtk, autotiling, level editor
+**Plain:** A free program for drawing 2D game levels from tiles.
+**Simple:** A mosaic kit whose finished picture works in any game.
+
+### LDtk (Level Designer Toolkit)
+**Meaning:** A free 2D level editor with typed entities, automatic tile rules and a world view of connected rooms, made by a developer of Dead Cells.
+**Usage:** "Define the chest as an LDtk entity with a loot field, then the code never guesses."
+**Related:** Tiled, autotiling, metroidvania, data-driven design
+**Plain:** A modern free tool for building 2D levels and linking them into a world.
+**Simple:** A dolls' house plan showing every room and how the doors connect.
+
+### Aseprite
+**Meaning:** A pixel art editor with layers, frames, onion skinning, palettes and tags, that exports sprite sheets with a data file and can be run from the command line.
+**Usage:** "Export from Aseprite with tags so the engine knows which frames are 'run'."
+**Related:** pixel art, sprite sheet, onion skinning, animation tags
+**Plain:** A drawing program made for small pixel pictures and their animations.
+**Simple:** Squared paper and felt pens with a flip-book built in.
+
+### sprite sheet (sprite strip)
+**Meaning:** One image containing many frames or sprites in a grid or packed layout, with data on where each lies. Leaving a pixel or two of padding prevents neighbours from bleeding in.
+**Usage:** "There's a line above the head, add padding to the sprite sheet."
+**Related:** texture atlas, sprite, flipbook texture, texture bleeding
+**Plain:** One big picture holding all the small pictures of a character.
+**Simple:** A sheet of stickers.
+
+### integer scaling
+**Meaning:** Enlarging pixel art only by whole numbers such as 2, 3 or 4, so every pixel stays the same size and square. Leftover screen area is filled with borders or more of the world.
+**Usage:** "The face looks wobbly because we scale by 2.5, switch to integer scaling."
+**Related:** pixel-perfect rendering, texture filtering, letterboxing, stretch mode
+**Plain:** Making small pictures bigger only two, three or four times, never in between.
+**Simple:** Building a bigger mosaic by using four equal tiles for each old one.
+
+### limited palette (colour ramp palette)
+**Meaning:** Restricting art to a small, chosen set of colours so that everything fits together. Ramps go from dark to light, often shifting hue on the way.
+**Usage:** "Everything clashes, redraw it in one 32-colour limited palette."
+**Related:** pixel art, hue shifting, palette swap, color script
+**Plain:** Using only a few chosen colours for the whole game.
+**Simple:** Cooking with five ingredients that go well together.
+
+### hue shifting (colour ramp shading)
+**Meaning:** Moving shadows towards cooler and highlights towards warmer hues, or the other way round, instead of just adding black or white. It makes small art look richer.
+**Usage:** "The grass looks dirty since you shade with black; hue shift the dark green to blue."
+**Related:** limited palette, pixel art, value hierarchy, color temperature
+**Plain:** Changing the colour a little in light and shadow, not only its brightness.
+**Simple:** Snow shadows that look blue instead of grey.
+
+### jaggies and pixel clusters (pixel line cleanup)
+**Meaning:** Uneven steps in a drawn pixel line, and the groups of same-coloured pixels that form shapes. Clean lines change step length gradually, and single stray pixels are avoided.
+**Usage:** "Fix the jaggies on the cape, the steps go 3, 1, 4, 1."
+**Related:** pixel art, manual anti-aliasing, geometric aliasing, silhouette readability
+**Plain:** Bumps in a pixel line that make it look rough.
+**Simple:** A staircase where one step is suddenly twice as high.
+
+### sub-pixel animation (pixel art motion)
+**Meaning:** Suggesting movement smaller than one pixel by changing the colours of neighbouring pixels, so an idle breath or a turn appears smooth at low resolution.
+**Usage:** "The idle only moves a full pixel up and down, use sub-pixel animation on the shoulders."
+**Related:** pixel art, idle animation, frame-by-frame animation, anti-aliasing
+**Plain:** Making tiny movements by changing colours and not moving the shape.
+**Simple:** Lights along a sign that seem to run although no bulb moves.
+
+### frame-by-frame animation (traditional sprite animation)
+**Meaning:** Drawing each pose of a movement separately, which gives full control of shape and timing but costs much more work than moving parts of a puppet.
+**Usage:** "Do the attack frame by frame and the idle with bones."
+**Related:** 2D skeletal animation, smear frames, sprite sheet, timing and spacing
+**Plain:** Drawing every single picture of a movement by hand.
+**Simple:** A flip-book in the corner of a school notebook.
+
+### 2D lighting with normal maps (lit sprites)
+**Meaning:** Giving flat sprites a normal map so they react to light direction and look rounded or carved. It can break a hand-painted style if light is already drawn in.
+**Usage:** "Paint the sprites flat if you want normal-mapped lighting, or you get two suns."
+**Related:** normal mapping, sprite, URP, shadow caster
+**Plain:** Making flat drawings catch the light as if they had depth.
+**Simple:** Shining a torch sideways across a coin.
+
+### shadow caster (2D occluder)
+**Meaning:** A shape attached to a 2D object that blocks 2D lights and throws a shadow, usually simpler than the sprite's outline.
+**Usage:** "Give the crates a square shadow caster, the pixel-exact one kills the frame rate."
+**Related:** 2D lighting with normal maps, shadow map, collider, Light Occluder
+**Plain:** A simple outline that tells 2D light where to stop.
+**Simple:** Your hand in front of a lamp on the wall.
+
+### room-based camera (screen transition)
+**Meaning:** A 2D camera that stays inside one room and slides or cuts to the next when the player leaves, as in many metroidvanias.
+**Usage:** "Freeze the player during the room transition or they die to enemies they can't see."
+**Related:** camera bounds, metroidvania, camera dead zone, LDtk
+**Plain:** The view stays in one room and jumps to the next as you go through the door.
+**Simple:** Turning the page of a comic book.
+
+### tile collision with slopes (heightmask tiles)
+**Meaning:** 2D collision in which each tile stores its floor height per column, so characters can walk on ramps and curves without physics bodies.
+**Usage:** "Read the tile height at the feet's centre, not at both corners, or slopes jitter."
+**Related:** tilemap, slope handling, character controller, step offset
+**Plain:** Letting characters walk smoothly on sloped tiles.
+**Simple:** A wheelchair ramp drawn on squared paper.
+
+### tile bleeding (seams between tiles)
+**Meaning:** Thin lines between tiles caused by texture sampling just outside a tile's area or by fractional camera positions. Extruded tile edges, point filtering and pixel snapping fix it.
+**Usage:** "Those flickering lines are tile bleeding, extrude the tileset by one pixel."
+**Related:** edge padding, sprite sheet, texture filtering, pixel-perfect rendering
+**Plain:** Fine cracks that show up between neighbouring level tiles.
+**Simple:** Wallpaper strips that don't quite meet.
+
+### hit flash (damage flash)
+**Meaning:** Colouring a sprite or model white or red for a few frames when it is hit. It is the cheapest clear feedback for damage and must stay short to avoid flicker problems.
+**Usage:** "Add an 80 ms hit flash before you spend time on blood effects."
+**Related:** hitstop, juice, hit reaction, photosensitivity warning
+**Plain:** The character lights up for a moment when it gets hit.
+**Simple:** A blink of the car lights when you press the key.

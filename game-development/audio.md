@@ -468,3 +468,80 @@
 **Related:** audio listener and audio source (emitter), spatialization (positional audio), ambience bed (ambient loop layers), spline
 **Plain:** A sound placed along a line, like a river or highway, so it seems to come from the whole thing rather than one point.
 **Simple:** Like walking along a stream and always hearing it beside you, not from one fixed spot behind.
+
+### digital audio workstation (DAW, Reaper, Ableton, FL Studio)
+**Meaning:** Software for recording, arranging, editing and mixing sound and music. Game audio work often uses it to export many short variations in one batch.
+**Usage:** "Lay the footsteps out in the DAW and batch-render them as 24 separate files."
+**Related:** sound effects, music stem, variation pool, audio plugin
+**Plain:** A program for making and mixing music and sound.
+**Simple:** A recording studio that fits in a laptop.
+
+### sfxr-style sound generator (jsfxr, Bfxr, ChipTone)
+**Meaning:** Small tools that make retro sound effects such as jumps, coins and explosions from a few sliders and random buttons. They suit jams, prototypes and pixel games.
+**Usage:** "Use jsfxr for placeholder sounds today, silence makes the prototype feel broken."
+**Related:** procedural audio, chiptune, placeholder audio, game jam
+**Plain:** A tiny tool that makes beeps and booms for games at the press of a button.
+**Simple:** A toy keyboard with one key for "coin" and another for "boom".
+
+### chiptune (tracker music, 8-bit music)
+**Meaning:** Music in the style of old sound chips with simple waveforms and few voices, often written in tracker programs that show notes as columns.
+**Usage:** "Three channels and a noise drum are enough for the chiptune boss theme."
+**Related:** sfxr-style sound generator, adaptive music, pixel art, PSG
+**Plain:** Music that sounds like old game consoles.
+**Simple:** A song played by a very talented doorbell.
+
+### placeholder audio (temp sound)
+**Meaning:** Temporary sounds added early so timing and feel can be judged. They need a clear name or tag so none of them ships by mistake.
+**Usage:** "Tag all placeholder audio with TMP and let the build fail if any is left."
+**Related:** placeholder art, sfxr-style sound generator, asset licence check, asset validation
+**Plain:** Stand-in sounds until the real ones are made.
+**Simple:** Humming a tune because the band hasn't arrived yet.
+
+### sound layering
+**Meaning:** Building one effect from several sounds, each with its own job, such as a click for attack, a body for weight and a tail for space.
+**Usage:** "The punch lacks weight, layer a low thump under the slap."
+**Related:** sound effects, Foley, transient and tail, EQ
+**Plain:** Putting several sounds together to make one better sound.
+**Simple:** A sandwich: bread, filling and sauce are each dull alone.
+
+### transient and tail (sound anatomy)
+**Meaning:** The short sharp start of a sound, which makes it feel immediate, and its decay, which tells of size and space. Silence before the start of a file makes controls feel slow.
+**Usage:** "There are 40 ms of silence before the transient, cut it and the jump feels instant."
+**Related:** sound layering, ADSR envelope, reverb, responsiveness
+**Plain:** The first crack of a sound and the fading rest of it.
+**Simple:** The clap of thunder, then the long rumble.
+
+### UI sounds (interface audio)
+**Meaning:** Short sounds for hovering, confirming, cancelling and errors in menus. As they repeat constantly, they are quiet, short and related in pitch or material.
+**Usage:** "Make cancel the same sound as confirm, only lower, and halve the volume of hover."
+**Related:** sound effects, juice, pitch and gain randomization, menu navigation
+**Plain:** Little sounds that menus make when you press something.
+**Simple:** The soft click of a good pen.
+
+### mixing for small speakers (phone speaker check)
+**Meaning:** Checking that important sounds survive on phones and laptops, which play hardly any bass, by adding middle and high content to low effects.
+**Usage:** "The boss steps vanish on a phone, add some mid crunch to the low boom."
+**Related:** headphone vs speaker mix translation, EQ, LFE channel, mixing
+**Plain:** Making sure that the game still sounds right on a tiny phone speaker.
+**Simple:** Whispering the message in a clear voice, as the line is bad.
+
+### silence and dynamic contrast (audio pacing)
+**Meaning:** Planning quiet moments so that loud ones have an effect and ears can rest. Constant full loudness makes everything seem equally unimportant.
+**Usage:** "Drop the music out for ten seconds before the boss door."
+**Related:** adaptive music, difficulty curve, loudness normalization, ambience bed
+**Plain:** Using quiet on purpose, so the loud parts feel big.
+**Simple:** The hush before everyone shouts "surprise!".
+
+### audio sprite (combined sound file)
+**Meaning:** Many short sounds packed into one audio file with a list of start and end times, so a browser loads one file and not dozens.
+**Usage:** "Pack the UI sounds into an audio sprite and save forty requests."
+**Related:** Howler.js, sprite sheet, audio bank, initial download size
+**Plain:** One sound file with lots of little sounds in it.
+**Simple:** One tape with all the jingles, and a note of when each begins.
+
+### generative music (procedural music)
+**Meaning:** Music created by rules while the game runs, choosing notes, rhythms or fragments according to the situation, so it doesn't loop audibly.
+**Usage:** "Let the generative music pick from five safe notes, then nothing sounds wrong."
+**Related:** adaptive music, procedural audio, musical quantization, granular synthesis
+**Plain:** Music that the game makes up as you play.
+**Simple:** Wind chimes: always in tune, never twice the same.
