@@ -552,3 +552,24 @@
 **Related:** hyper-threading, CPU and GPU clock profiles (performance profiles, boost mode), job system, thread affinity
 **Plain:** A choice for games on some consoles: let each processor core juggle two tasks at once, or run one task per core a little faster.
 **Simple:** Like a chef deciding to cook two dishes at once a bit slower, or one dish at a time at full speed.
+
+### sampler feedback streaming (SFS)
+**Meaning:** A GPU feature, used on Xbox Series X and S, that records which parts of which texture detail levels a shader really sampled, so the game loads only those tiles. It cuts texture memory and I/O compared with loading whole mip levels.
+**Usage:** "With sampler feedback streaming, the texture pool holds only what the camera sees."
+**Related:** virtual texturing, texture memory, SSD streaming
+**Plain:** The graphics chip reports which pieces of an image are really visible, so only those are loaded.
+**Simple:** A library that only fetches the pages readers have actually opened, not the entire book.
+
+### asymmetric memory (split memory pools, fast and slow memory)
+**Meaning:** A console memory layout in which part of the unified RAM has much higher bandwidth than the rest, as on Xbox Series X and S. Render targets and hot GPU data belong in the fast part, while audio, code and other CPU data can use the slower one.
+**Usage:** "The shadow maps landed in the slow part of the asymmetric memory, and the GPU time jumped."
+**Related:** unified memory architecture, bandwidth budget, render target memory, memory breakdown
+**Plain:** One part of the console's memory is quicker than the other, so important data must go in the quick part.
+**Simple:** A post office with one express counter: if birthday cards block it, the urgent parcels wait at the slow one.
+
+### Tempest 3D AudioTech (PS5 3D audio engine)
+**Meaning:** The PlayStation 5's dedicated audio hardware and software for 3D sound, which can place many sound sources around the listener using head-related transfer functions. It takes much of this processing off the main CPU cores.
+**Usage:** "Send the rain drops to Tempest as separate 3D objects instead of a stereo bed."
+**Related:** binaural rendering, audio budget, HRTF, voice budget
+**Plain:** A special part of the PS5 that makes sounds seem to come from all around you, even on headphones.
+**Simple:** Closing your eyes in a forest and still being able to point at every bird.

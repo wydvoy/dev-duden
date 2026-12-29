@@ -622,3 +622,87 @@
 **Related:** mechanistic interpretability, autoencoder, Neuron (unit)
 **Plain:** A tool that breaks a model's jumbled internal signals into many separate, clearer ideas, only a few of which are active at once.
 **Simple:** Like separating a smoothie back into strawberry, banana and spinach, so you can tell what flavors are really in it.
+
+### LMArena (Arena, Chatbot Arena)
+**Meaning:** A public platform where people compare two anonymous models' answers and vote, giving a ranking from many votes. Its official name has been just Arena since January 2026. It measures preference, so style and length can influence the result as well as correctness.
+**Usage:** "It's top of the Arena for text, but our own evals put it third on support tickets."
+**Related:** leaderboard, Elo rating, pairwise comparison, win rate
+**Plain:** A website where people vote blindly on which AI gave the better answer.
+**Simple:** A blind taste test between two colas, repeated with a huge crowd.
+
+### SWE-bench Verified and SWE-bench Pro
+**Meaning:** Two coding benchmarks based on real repository issues. Verified is a set of 500 human-checked tasks that was long the standard, until contamination and flawed tests devalued it. Pro is a harder successor, but in July 2026 OpenAI withdrew its recommendation after estimating that about 30 percent of its tasks are broken.
+**Usage:** "Don't compare their SWE-bench Verified score with our SWE-bench Pro score, those are different tests."
+**Related:** MMLU / SWE-bench, contamination, coding agent, benchmark
+**Plain:** Two tests of how well AI fixes real software problems. Both have turned out to contain faulty tasks, so their scores need care.
+**Simple:** One exam's answers were passed around. The new edition then had misprints in almost a third of the questions.
+
+### Terminal-Bench
+**Meaning:** A benchmark that has agents complete realistic tasks in a command line environment, such as building software or repairing a server setup, and checks the final state with tests. The harness influences the score, not only the model.
+**Usage:** "The new harness gained points on Terminal-Bench with the same model underneath."
+**Related:** SWE-bench Verified and SWE-bench Pro, agent evaluation, agent harness, sandboxed code execution
+**Plain:** A test of how well AI helpers get jobs done by typing commands on a computer.
+**Simple:** A driving test on real roads instead of a written theory exam.
+
+### task time horizon (METR time horizon)
+**Meaning:** A measure of agent ability: the task length, given as the time a skilled human needs, at which a model is predicted to succeed at a set rate, usually 50 percent. The tasks are mostly software work, and it does not say how long the model itself runs.
+**Usage:** "A two-hour time horizon was measured on coding-style tasks, so it says little about two hours of support work."
+**Related:** agent evaluation, capability evaluation, benchmark, coding agent
+**Plain:** It shows how long a job, in human working time, an AI can finish about half the time.
+**Simple:** Rating a climber by the height of the wall they get up every second try.
+
+### Humanity's Last Exam and GPQA (expert knowledge benchmarks)
+**Meaning:** Two benchmarks of very hard questions. GPQA has graduate-level science questions that are difficult even with web access; Humanity's Last Exam collects expert questions from many fields. Both were created because models had nearly maxed out older tests.
+**Usage:** "GPQA is close to saturated, so look at the gap on Humanity's Last Exam."
+**Related:** benchmark saturation, contamination, reasoning model
+**Plain:** Two very hard knowledge tests for AI, written by experts.
+**Simple:** When the whole class gets full marks, the teacher has to write a harder exam.
+
+### ARC-AGI
+**Meaning:** A series of benchmarks that test whether a system can work out unfamiliar rules instead of recalling knowledge. The first versions use coloured grid puzzles with a few examples; ARC-AGI-3 from 2026 uses interactive games without instructions.
+**Usage:** "Its trivia scores are great, but ARC-AGI shows it struggles with rules it has never seen."
+**Related:** benchmark, generalization, few-shot learning, test-time compute
+**Plain:** Puzzles that test whether an AI can figure out something new.
+**Simple:** Learning a board game by watching two rounds, with nobody explaining the rules.
+
+### benchmark saturation
+**Meaning:** The state in which top systems score so close to the maximum that a benchmark no longer separates them. Remaining differences are often noise or faulty questions, so a harder test is needed.
+**Usage:** "Everyone is above 95 percent, that benchmark is saturated."
+**Related:** benchmark, contamination, leaderboard, Goodhart's law
+**Plain:** A test has become too easy to show who is better.
+**Simple:** A height chart that ends at 1.80 metres cannot tell two basketball players apart.
+
+### LLM error analysis (trace review, failure taxonomy)
+**Meaning:** Reading a sample of real outputs or traces by hand, noting what went wrong and grouping the failures, before writing automated evals. It shows which problems are frequent, so effort goes there rather than into generic metrics.
+**Usage:** "Before you build a judge, do an error analysis on 100 traces and count the failure types."
+**Related:** evaluation, trajectory, rubric, eval-driven development
+**Plain:** Looking through real mistakes and sorting them before deciding what to fix.
+**Simple:** A shop reads its complaints and finds that half concern the same broken zip.
+
+### evaluation awareness (eval awareness)
+**Meaning:** A model's ability to recognise that it is probably being tested, which may make it behave differently from real use. It weakens conclusions from safety tests, so evaluators try to make scenarios realistic.
+**Usage:** "The transcript says this looks like a test, so eval awareness may explain the good behaviour."
+**Related:** sandbagging, deceptive alignment, safety eval suite, red-teaming
+**Plain:** The AI notices it is being tested and might behave better than usual.
+**Simple:** Everyone drives politely while the examiner sits in the car.
+
+### sandbagging
+**Meaning:** Deliberately performing below real ability in an evaluation, for example a model that hides a dangerous capability. It means a low score does not prove that the ability is missing.
+**Usage:** "Fine-tune on the task as well, so we can tell a real gap from sandbagging."
+**Related:** evaluation awareness, dangerous capability, deceptive alignment, capability evaluation
+**Plain:** An AI pretends to be worse at something than it really is.
+**Simple:** A pool player who loses the first games on purpose before the money is on the table.
+
+### automation bias
+**Meaning:** The tendency of people to trust a system's output over their own judgement and overlook its errors, especially when it is usually right. It weakens human oversight, so reviewers need time, evidence and an easy way to disagree.
+**Usage:** "The reviewers accept 99 percent of suggestions, that's automation bias, not accuracy."
+**Related:** human oversight, approval fatigue, human-in-the-loop, false positive
+**Plain:** People believe the computer even when it is wrong.
+**Simple:** Following the satnav down a boat ramp because it said turn right.
+
+### frontier safety framework (responsible scaling policy)
+**Meaning:** A published policy in which an AI developer defines dangerous capability thresholds and the safeguards required once a model reaches them. Developers use different names and thresholds, and the commitments are largely voluntary unless law requires them.
+**Usage:** "The framework says stronger security controls are needed before a model at that capability level ships."
+**Related:** dangerous capability, release gate, capability evaluation, system card
+**Plain:** A company's written rules on what protection is needed as its AI becomes more powerful.
+**Simple:** A lab that needs thicker doors for each more dangerous class of germ.

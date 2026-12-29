@@ -490,3 +490,38 @@
 **Related:** port forwarding, NAT traversal, NAT (Network Address Translation), hairpin NAT (NAT loopback, NAT reflection)
 **Plain:** Features that let a game console or app ask your home router to open a door for incoming connections, without you changing router settings by hand.
 **Simple:** A guest texts the doorman "let my friend in at 8" and the doorman does it without asking you.
+
+### SASE (Secure Access Service Edge)
+**Meaning:** A model that delivers networking such as SD-WAN together with security functions from a provider's cloud locations instead of appliances in each office. Security Service Edge (SSE) is the security part alone: secure web gateway, CASB and zero trust access.
+**Usage:** "We're replacing branch firewalls and the VPN with one SASE provider."
+**Related:** SD-WAN, zero trust, secure web gateway, CASB
+**Plain:** Network access and security come as one service from the cloud, wherever employees are working.
+**Simple:** One security company guarding you everywhere you go, instead of a guard at each office door.
+
+### secure web gateway (SWG)
+**Meaning:** A proxy that filters employees' outbound web traffic by category, reputation and malware scanning, often decrypting TLS to look inside. Applications with pinned certificates or their own trust store tend to break behind it.
+**Usage:** "The build fails only on office machines because the secure web gateway re-signs every certificate."
+**Related:** Forward Proxy, TLS inspection, SASE, WAF
+**Plain:** A checkpoint that all web traffic of a company passes through, where dangerous or forbidden pages are blocked.
+**Simple:** Customs control for everything your office orders from outside.
+
+### CASB (cloud access security broker)
+**Meaning:** A control point between a company's users and the cloud applications they use. It reveals unsanctioned apps, enforces rules on sharing and uploads, and works either inline as a proxy or through the APIs of the services.
+**Usage:** "The CASB flagged customer exports being uploaded to a private file-sharing account."
+**Related:** SASE, secure web gateway, shadow IT, SaaS
+**Plain:** It watches which online services employees use and what company data they put there.
+**Simple:** A chaperone on the class trip who notes which shops pupils enter and what they carry out.
+
+### RADIUS and TACACS+ (AAA protocols)
+**Meaning:** Protocols that let network devices ask a central server who may log in, what they may do and what they did. RADIUS typically handles user access to Wi-Fi and VPN, and TACACS+ is popular for administrators on routers because it can authorise single commands.
+**Usage:** "Point the switches at TACACS+ so we can revoke one admin instead of changing a shared password."
+**Related:** 802.1X, WPA-Enterprise, LDAP, NAC
+**Plain:** Network devices ask one central place whether somebody may come in and what they may do.
+**Simple:** Every hotel door asks the front desk whether this key card is still valid.
+
+### MACsec (802.1AE)
+**Meaning:** An Ethernet standard that encrypts and authenticates frames hop by hop between directly connected devices at line rate. It protects links such as fibre between buildings but must be decrypted at each switch, unlike end-to-end encryption.
+**Usage:** "The dark fibre between both sites runs MACsec, so tapping the cable yields nothing."
+**Related:** Ethernet, IPsec, 802.1X, network tap
+**Plain:** It encrypts everything on a single cable between two devices. Each device along the way unlocks and locks it again.
+**Simple:** An armoured tunnel between two buildings, while people inside each building walk openly.

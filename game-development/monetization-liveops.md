@@ -558,3 +558,31 @@
 **Related:** UA (User Acquisition), K-factor (viral coefficient), item shop (rotating store)
 **Plain:** A code you type in a game shop so part of what you spend goes to your favourite video maker.
 **Simple:** Like telling a shop a friend sent you so they get a small thank-you payment.
+
+### dual currency economy (two-currency model)
+**Meaning:** An economy with one currency earned through play and another mainly bought with real money, kept apart so that each can be priced and controlled. Exchange between them is usually limited to one direction.
+**Usage:** "Never let gold convert back into gems, or the dual currency economy falls apart."
+**Related:** soft currency / hard currency, virtual currency sinks and faucets, price ladder / price points, economy inflation
+**Plain:** A game with two kinds of money: one you earn by playing and one you mostly buy.
+**Simple:** Like an arcade with prize tickets you win and tokens you buy: the counter won't swap one for the other.
+
+### time to earn (earn rate, grind time)
+**Meaning:** How long a typical player must play to get a certain item or level. It is the common yardstick for tuning rewards and prices, because players judge cost in evenings rather than in coins.
+**Usage:** "The mount costs 40 hours of play; at our median session length that's two months."
+**Related:** grinding, economy balance, balance spreadsheet, session length and session frequency
+**Plain:** How much playing it takes to get something in a game.
+**Simple:** Like pricing a bike in weeks of pocket money instead of euros.
+
+### item duplication exploit (dupe glitch)
+**Meaning:** A bug that lets players copy items or currency, typically through crashes, trades or server changes at the right moment. It can wreck an economy within hours, so transfers must be atomic and unique items traceable.
+**Usage:** "Somebody found a dupe with the mailbox; switch off trading until the rollback is ready."
+**Related:** session locking, player trading, economy inflation, transaction
+**Plain:** A fault that lets players make copies of valuable things for free.
+**Simple:** Like a photocopier that prints real banknotes: great for a day, then the money is worthless.
+
+### currency wallet and ledger (transaction log)
+**Meaning:** A server-side record that stores every change to a player's currency as an entry with reason, amount and source, instead of just the current balance. It allows audits, refunds and fraud detection.
+**Usage:** "Check the ledger: she got the 500 gems twice from the same purchase ID."
+**Related:** entitlement, idempotency, telemetry pipeline, virtual currency sinks and faucets
+**Plain:** A complete list of everything a player earned and spent, not just what is left.
+**Simple:** Like a bank statement instead of only the number on the cash machine's screen.

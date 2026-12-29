@@ -319,3 +319,52 @@
 **Related:** custom allocator, memory fragmentation, slab allocator
 **Plain:** A way to hand out memory that always takes about the same short time, which suits programs that must never stall.
 **Simple:** A car park with signs per bay size, so you always find a fitting bay right away.
+
+### mimalloc and jemalloc (general-purpose allocators)
+**Meaning:** Open-source replacements for the standard malloc, built to scale over many threads and limit fragmentation. mimalloc comes from Microsoft; jemalloc started in FreeBSD and was developed further at Facebook. A swap can speed up allocation-heavy code without other changes.
+**Usage:** "Linking mimalloc shaved 8 percent off the cook time."
+**Related:** global allocator override, small object allocator, per-thread arenas, size classes
+**Plain:** Free building blocks that hand out memory to a program faster than the standard ones, especially when many tasks run at once.
+**Simple:** Replacing a single ticket counter with several well-organized ones, while the tickets stay the same.
+
+### tagged pointer (pointer tagging)
+**Meaning:** A pointer that stores a few extra bits of information in bits an address doesn't use, such as the low bits freed by alignment. It saves memory and helps lock-free code, but the tag usually has to be masked off before use.
+**Usage:** "The low bit of the tagged pointer says whether the node is a leaf."
+**Related:** alignment, ABA problem, handle-based references, NaN boxing
+**Plain:** A memory address with a tiny note hidden in its unused digits. The note usually has to be removed before the address is used.
+**Simple:** Folding the corner of an envelope as a secret sign: the address on it still works.
+
+### hot-cold data splitting (hot/cold fields)
+**Meaning:** Separating fields that are read every frame from rarely used ones and storing them in different places. More useful data fits in each cache line, so tight loops run faster.
+**Usage:** "Position and radius stay in the hot array; name and quest data move to the cold one."
+**Related:** data locality, struct of arrays, cache line, data-oriented design
+**Plain:** Information needed all the time is kept together, and rarely used information is stored elsewhere. The computer has less to carry.
+**Simple:** Keys and phone go in your pocket, while the insurance papers stay in a drawer.
+
+### inline storage (small buffer optimization, small vector)
+**Meaning:** Reserving space for a few elements inside the container object itself and using the heap only when it grows beyond that. It avoids most allocations for small lists, but makes the object larger.
+**Usage:** "Most hits touch fewer than eight actors, so use an array with inline storage for eight."
+**Related:** stack allocation vs heap allocation, allocation batching, custom allocator, scratch memory
+**Plain:** A list carries a few built-in places with it. Only when those are full does it need extra space from outside.
+**Simple:** A jacket with pockets: you only fetch a bag when they're full.
+
+### intrusive container (intrusive linked list)
+**Meaning:** A container whose links are stored as fields inside the elements themselves instead of in separate nodes. It needs no allocation to insert and removes in constant time, but an element can only be in one list per link field.
+**Usage:** "Sleeping bodies sit in an intrusive container, so waking one never allocates."
+**Related:** pool allocator, free list, data locality, object pooling
+**Plain:** Each item itself knows who comes before and after it. No extra list has to be written.
+**Simple:** Children holding hands in a row: no list needed, and each can hold only two hands.
+
+### write-combined memory (WC memory, uncached upload memory)
+**Meaning:** A CPU memory type that isn't cached but gathers writes into larger bursts, typical for GPU upload buffers. Writing in order is fast, while reading from it is extremely slow, even by accident.
+**Usage:** "That += on the mapped constant buffer reads write-combined memory, so build the value locally first."
+**Related:** staging buffer, GPU memory heaps, cache line, resizable BAR
+**Plain:** A kind of memory that is good for sending data out in bulk but very slow to read back.
+**Simple:** A letterbox: dropping in a stack of letters is quick, getting one back out is not.
+
+### mirrored ring buffer (double-mapped ring buffer, magic ring buffer)
+**Meaning:** A ring buffer whose memory is mapped twice in a row in virtual address space, so data that wraps around the end still looks contiguous. It removes split copies, but the size must suit the system's page granularity.
+**Usage:** "With a mirrored ring buffer the decoder can read any packet without a wrap check."
+**Related:** ring buffer, virtual memory, streaming memory, memory-mapped file
+**Plain:** A trick that makes a circular store look like one long straight one, so nothing appears cut at the end.
+**Simple:** Two identical wall calendars hung side by side, so a week that crosses New Year reads straight through.

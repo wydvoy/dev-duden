@@ -489,3 +489,31 @@
 **Related:** docked vs handheld mode (hybrid console modes), CPU and GPU clock profiles (performance profiles, boost mode), autosave requirements, battery status integration
 **Plain:** A way for games on handheld consoles to check how much battery is left and react, for example by saving before it runs out.
 **Simple:** Like a phone warning you at 5% so you can save your document before it switches off.
+
+### SteamOS (Valve's gaming operating system)
+**Meaning:** Valve's Arch Linux-based operating system for Steam Deck and other gaming PCs. It boots into a controller-friendly game mode, runs Windows games through Proton, and updates its mostly read-only system as a whole image.
+**Usage:** "On SteamOS the installer can't write outside home, because the system partition is read-only."
+**Related:** Proton, gamescope, Steam Deck Verified, Steam Linux Runtime
+**Plain:** An operating system by Valve that turns a small computer into something like a games console.
+**Simple:** A holiday flat with fixed furniture: ready to use, but you don't move the walls.
+
+### gamescope (Steam Deck compositor)
+**Meaning:** Valve's small Wayland compositor for games, used by SteamOS game mode. It gives a game its own virtual screen and handles upscaling, frame limiting, HDR and overlays outside the game process.
+**Usage:** "The game thinks it runs at 720p because gamescope does the upscaling afterwards."
+**Related:** SteamOS, Proton, XWayland, frame pacing
+**Plain:** A helper program that shows a game on screen and can scale or limit its pictures.
+**Simple:** A picture framer: the painting stays as it is, but the frame decides its size on the wall.
+
+### custom firmware on consoles (CFW)
+**Meaning:** Modified system software installed on a console to remove restrictions and run unsigned code. For developers it matters as a source of tampered saves, modified clients and unusual crash reports.
+**Usage:** "These crash dumps come from custom firmware, so filter them out of the statistics."
+**Related:** homebrew, console ban, modchip, unsigned firmware / custom firmware
+**Plain:** Changed system software that lets a console run programs its maker did not allow.
+**Simple:** A rented flat where the tenant changed all the locks: the caretaker's rules no longer apply.
+
+### anti-rollback fuses (eFuses, one-time programmable version)
+**Meaning:** One-time programmable bits in the chip that record the minimum allowed system version. Newer firmware burns further fuses, so older firmware with known flaws no longer starts. The step is permanent because a burned fuse cannot be reset.
+**Usage:** "The anti-rollback fuses are burned on that unit, so it can never boot the old firmware again."
+**Related:** secure boot, firmware, system software update, custom firmware on consoles
+**Plain:** Tiny one-time switches that stop a console from returning to an old, less secure version.
+**Simple:** A turnstile that only turns forward: once through, you can't go back.

@@ -29,3 +29,17 @@ Terms for building and running Linux on embedded devices.
 **Related:** SoC (system on chip), single-board computer (SBC), PCB (printed circuit board)
 **Plain:** A ready-made computer core on a small card that plugs into a simpler board designed for a specific product.
 **Simple:** Like buying a car engine ready-built and designing only the body and seats around it.
+
+### BusyBox
+**Meaning:** A single small executable that provides trimmed versions of many Unix commands, such as sh, ls and mount, through links to itself. Most tiny Linux systems use it, so familiar options from desktop tools may be missing.
+**Usage:** "That grep flag doesn't exist here, it's the BusyBox version."
+**Related:** Yocto / Buildroot, embedded system, root filesystem, musl / uClibc
+**Plain:** One small program that stands in for dozens of standard Linux commands on small devices.
+**Simple:** A Swiss army knife: one handle, many simple tools.
+
+### RAUC / SWUpdate / Mender (embedded Linux update frameworks)
+**Meaning:** Three open-source frameworks for updating embedded Linux devices reliably, usually by writing a signed image to the inactive partition and switching at boot. Mender adds its own fleet server; RAUC and SWUpdate are often paired with a separate one.
+**Usage:** "RAUC writes to slot B and U-Boot falls back to A if it doesn't boot."
+**Related:** A/B update, OTA, U-Boot, Rollback
+**Plain:** Ready-made systems that update Linux devices safely, so a failed update does not kill the device.
+**Simple:** Building the new bridge beside the old one, and only then moving the traffic.

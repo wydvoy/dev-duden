@@ -524,3 +524,45 @@
 **Related:** certification, platform holder, age rating, SKU (stock keeping unit, platform build variant)
 **Plain:** Getting a console maker to say yes to a game idea and its plans before or while it is made, separate from the final quality check.
 **Simple:** Like showing your landlord a renovation plan before you start, long before the final inspection.
+
+### Lotcheck (Nintendo certification)
+**Meaning:** Nintendo's name for the final check a game or patch must pass before release on its platforms. It is the counterpart of Sony's and Microsoft's certification, and a failed check means fixing the issue and submitting again.
+**Usage:** "Lotcheck found the missing controller prompt, so we need a resubmission slot."
+**Related:** certification, submission, resubmission, Technical Requirements Checklist
+**Plain:** Nintendo's final inspection that every game must pass before it can be sold.
+**Simple:** The vehicle inspection your car must pass before it is allowed on the road.
+
+### CERO (Computer Entertainment Rating Organization)
+**Meaning:** The Japanese rating body for games, with ratings A, B, C, D and Z, where Z is limited to adults. A CERO rating is normally needed for console releases in Japan and may require changed violence or gore in that build.
+**Usage:** "The CERO version needs the reduced gore setting locked in the Japanese build."
+**Related:** age rating, content descriptors, regional submission, USK
+**Plain:** The organisation that decides which age groups a game is suitable for in Japan.
+**Simple:** A film board in one country that asks for a cut other countries never requested.
+
+### USK (German age rating body)
+**Meaning:** The organisation responsible for game age ratings in Germany, with the levels 0, 6, 12, 16 and 18. Its ratings are tied to German youth protection law, and since 2023 its criteria also consider features such as chats and purchase pressure.
+**Usage:** "Budget time for the USK, because the PEGI rating does not cover Germany."
+**Related:** age rating, content descriptors, CERO, regional submission
+**Plain:** The organisation that sets the age labels on games in Germany.
+**Simple:** A height sign at a fairground ride, set by the local authority instead of the ride's maker.
+
+### photosensitivity test (Harding test, flash test)
+**Meaning:** A check of footage or gameplay for flashes, red flicker and high-contrast patterns that can trigger seizures in people with photosensitive epilepsy. Passing it lowers the risk but does not make a game safe for everyone.
+**Usage:** "The boss's lightning fails the photosensitivity test, so cap it at three flashes per second."
+**Related:** accessibility requirements, pre-certification testing, post-processing
+**Plain:** A test that looks for flashing or flickering scenes that could cause seizures.
+**Simple:** Checking a stage show's strobe lights before the audience is let in.
+
+### console loudness target (integrated loudness target)
+**Meaning:** A recommended average loudness for the whole game mix, so players need not reach for the remote between titles. Sony's published recommendation for home consoles is about -24 LUFS, measured over at least 30 minutes of typical play, with a true peak limit of -1 dBTP.
+**Usage:** "We measure at -19, so bring the music bus down to meet the console loudness target."
+**Related:** loudness normalization, audio requirements, dynamic range
+**Plain:** A recommended average volume, so that one game isn't suddenly much louder than the next.
+**Simple:** Neighbours agreeing on a party volume so that no house drowns out the others.
+
+### Steam Machine Verified (Steam Machine compatibility rating)
+**Meaning:** Valve's compatibility rating for its SteamOS living-room PC, extending the Steam Deck programme. Games need full controller support and a playable 30 frames per second at 1080p in the default configuration. A game that is Verified on Steam Deck is also Verified here.
+**Usage:** "We're Deck Verified, so Steam Machine Verified comes with it, but test the 1080p default anyway."
+**Related:** Steam Deck Verified, SteamOS, Proton, controller support
+**Plain:** A label in the Steam shop that says a game runs well on Valve's small living-room computer.
+**Simple:** A sticker on a pan that says it has been tested on this type of cooker.

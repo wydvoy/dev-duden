@@ -610,3 +610,101 @@ Terms for recovering readable, ideally byte-matching, source from a compiled gam
 **Related:** translation unit (compilation unit), binary splitting, linker script reconstruction, decompilation (decomp)
 **Plain:** Working out where each original source file's contents start and stop inside a finished program, so the rebuilt project can be organised the same way.
 **Simple:** Like spotting chapter breaks in a book with no headings by noticing blank pages and changes in tone.
+
+### context file (decomp context, ctx.c)
+**Meaning:** A preprocessed file with all types, macros and declarations one function needs, passed to a decompiler or an online matching tool. A wrong type in the context leads to misleading output even if the assembly was read correctly.
+**Usage:** "Regenerate the context file, because the struct has two new fields since yesterday."
+**Related:** m2c, decomp.me, scratch, common type database
+**Plain:** A collection of background information that a decompiler needs to interpret one function correctly.
+**Simple:** The cast list handed to someone who is asked to read a single page from the middle of a novel.
+
+### regswap (register swap)
+**Meaning:** A mismatch in matching decompilation where the instructions are right but the compiler chose different registers. Typical causes are a different order of declarations, a missing temporary variable or an inlined function.
+**Usage:** "Only a regswap is left; try declaring the counter before the pointer."
+**Related:** register allocation reconstruction, decomp-permuter, stack swap, matching percentage
+**Plain:** The rebuilt function does the same steps but keeps its numbers in different storage places than the original.
+**Simple:** Setting the table correctly, except that the fork and spoon changed places.
+
+### stack swap (stack slot mismatch)
+**Meaning:** A mismatch in matching decompilation where local variables lie at different stack offsets than in the original. It often points to the declaration order, an unused variable or a different structure size.
+**Usage:** "The stack swap disappeared once the unused matrix was declared again."
+**Related:** regswap, stack frame layout, local variable naming, decomp-permuter
+**Plain:** Two temporary values are stored in each other's place compared with the original program.
+**Simple:** The right suitcases in the car boot, but packed in the wrong order.
+
+### fake match (fakematch)
+**Meaning:** Code that compiles to identical bytes but is clearly not what the original author wrote, for example with meaningless temporaries or loops that run once. Projects mark such places so that they can be replaced by a plausible version later.
+**Usage:** "It matches, but the do-while around the assignment is a fake match, so leave a note."
+**Related:** byte matching, acceptable divergence, decomp-permuter, regswap
+**Plain:** The result is right, but the way to it is an odd trick rather than the original solution.
+**Simple:** Getting the correct answer in a maths test by adding two mistakes that cancel out.
+
+### small data area (SDA, .sdata, gp-relative data)
+**Meaning:** A region for small global variables that code reaches with a short offset from a fixed register, common on PowerPC and MIPS. In decompilation the wrong size limit or section moves variables and changes the instructions.
+**Usage:** "This load is relative to r13, so the variable belongs in the small data area."
+**Related:** data symbol recovery, compiler flag matching, linker script reconstruction
+**Plain:** A quickly reachable place for small, frequently used values of a program.
+**Simple:** The kitchen drawer by the stove: small things in there are one grab away.
+
+### BSS ordering (bss reordering problem)
+**Meaning:** The problem that uninitialised global variables must end up in the same order as in the original binary. Some old compilers order them by internal hash or symbol number, so an unrelated new declaration can break an already matching file.
+**Usage:** "Adding that header changed the BSS ordering, and now three files no longer match."
+**Related:** matching percentage, original compiler, data symbol recovery, small data area
+**Plain:** The memory places of empty variables must lie in exactly the same order as in the original program.
+**Simple:** Adding one guest to the list and finding that the whole seating plan has shifted.
+
+### rodata migration (data migration in decompilation)
+**Meaning:** Moving constants, strings and jump tables, and likewise other variables, from extracted assembly into the C file that owns them. Only then can the file be linked completely from source, and the ownership reveals the original file boundaries.
+**Usage:** "The functions match, but the rodata migration is missing, so the file still links the assembly."
+**Related:** TU boundary recovery, jump table recovery, shiftability, splat
+**Plain:** Assigning loose data to the source file it originally belonged to.
+**Simple:** Returning the loose photos from a box to the albums they fell out of.
+
+### decomp-toolkit (dtk)
+**Meaning:** An open-source toolkit for matching decompilation of GameCube and Wii games. It analyses the executable and its modules, recognises known library functions, splits the binary into relocatable objects and generates what is needed to link it again.
+**Usage:** "Let decomp-toolkit split the file at the new boundary and check the hash."
+**Related:** binary splitting, objdiff, CodeWarrior compiler, relocatable module
+**Plain:** A tool that takes GameCube and Wii programs apart into pieces that can be rebuilt one by one.
+**Simple:** A workshop that dismantles a clock, labels every part and can reassemble it at any time.
+
+### CodeWarrior compiler (Metrowerks, mwcc)
+**Meaning:** The Metrowerks compiler family used for many GameCube, Wii, Nintendo DS and PlayStation-era games. Matching projects need the exact version and flags, because inlining and register choice differ between releases.
+**Usage:** "Switch the file to the older CodeWarrior compiler; the newer one unrolls this loop."
+**Related:** original compiler, compiler version pinning, compiler flag matching, IDO compiler
+**Plain:** The program many studios used around the year 2000 to turn source code into console games.
+**Simple:** Finding the same oven model a bakery used in 2002 to get exactly the same crust.
+
+### IDO compiler (IRIX Development Option)
+**Meaning:** The Silicon Graphics C compiler for IRIX, used for many Nintendo 64 games. Decompilation projects run it on modern systems with the help of static recompilation, since its output is needed for byte-identical matches.
+**Usage:** "That unrolling pattern is typical of the IDO compiler at -O2."
+**Related:** original compiler, CodeWarrior compiler, compiler archaeology, N64Recomp
+**Plain:** A compiler from Silicon Graphics workstations with which many Nintendo 64 games were built.
+**Simple:** An antique printing press kept running because only it leaves exactly those marks on the paper.
+
+### relocatable module (REL, runtime-loaded code module)
+**Meaning:** A piece of code and data that a console game loads during play and adjusts to its memory address, such as REL files on the GameCube. Each module has its own sections, relocations and symbol names, which decompilation tools must handle separately.
+**Usage:** "The minigames are relocatable modules, so each one gets its own split file."
+**Related:** code overlays, relocation, decomp-toolkit, dynamic linking
+**Plain:** A part of the game that is loaded only when it is needed.
+**Simple:** Stage sets that are rolled in for one scene and make room again afterwards.
+
+### RSP microcode (N64 microcode, ucode)
+**Meaning:** Programs for the Nintendo 64's vector coprocessor, which process geometry and audio and define the format of the display lists. A port must know which variant a game uses, and it either recompiles or replaces it.
+**Usage:** "This game ships its own RSP microcode, so the standard display list parser fails."
+**Related:** display list, HLE, N64Recomp, RT64
+**Plain:** Small programs for a helper chip in the Nintendo 64 that prepare graphics and sound.
+**Simple:** A kitchen helper trained in one chef's private shorthand: an order slip from another kitchen means nothing without that training.
+
+### libultra (N64 OS library, ultralib)
+**Meaning:** Nintendo's original library for Nintendo 64 games, with threads, messages, controller access and graphics setup, linked statically into each game. Decompilers recognise its functions by signature, and ports replace it with a modern implementation.
+**Usage:** "Those forty functions are libultra, so match them against the known version instead of decompiling them."
+**Related:** RSP microcode, function signature recovery, libdragon, recompilation runtime
+**Plain:** The basic toolkit from Nintendo that is built into almost every Nintendo 64 game.
+**Simple:** The same standard screws in every piece of furniture: recognise them once and you know them everywhere.
+
+### AI-assisted decompilation (LLM decompilation, agentic decompilation)
+**Meaning:** Letting a language model propose source code for assembly and refine it in a loop with the original compiler and a diff tool. The byte comparison catches wrong code, but readable names, plausible types and fake matches still need human review.
+**Usage:** "AI-assisted decompilation clears the small functions; people review the structs."
+**Related:** decompilation, byte matching, fake match, decomp-permuter
+**Plain:** A language model suggests program code, and a tool checks whether it exactly matches the original.
+**Simple:** A keen apprentice cutting key after key while the lock itself decides which one fits.

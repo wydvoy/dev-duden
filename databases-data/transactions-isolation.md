@@ -395,3 +395,38 @@ How work is grouped, made atomic, isolated from concurrent work, and coordinated
 **Related:** two-phase commit (2PC), outbox pattern, distributed transaction, saga pattern
 **Plain:** A standard way to make changes in two separate systems succeed or fail together. A coordinator asks both to get ready, then tells both to save.
 **Simple:** A wedding officiant asks both people "do you?" and only declares them married if both say yes.
+
+### check-then-act race (read-modify-write race)
+**Meaning:** A bug where code reads a value, decides and then writes, while another request changes the value in between. Two buyers can both get the last ticket. Atomic updates, constraints or locks close the gap.
+**Usage:** "Two requests both saw one seat left, a classic check-then-act race."
+**Related:** lost update, atomic conditional update, SELECT ... FOR UPDATE, unique constraint
+**Plain:** Between looking and acting, somebody else was faster.
+**Simple:** You see one slice of cake left, fetch a plate, and it is gone.
+
+### atomic conditional update (guarded UPDATE)
+**Meaning:** Putting the check into the write itself, for example UPDATE stock SET qty = qty - 1 WHERE id = 7 AND qty > 0, and testing how many rows changed. The database applies it as one step, so no separate read is needed.
+**Usage:** "Drop the SELECT, do a guarded UPDATE and treat zero rows as sold out."
+**Related:** check-then-act race, optimistic locking, compare-and-swap, row lock
+**Plain:** Checking and changing happen in one single step, so nobody can get in between.
+**Simple:** A vending machine that takes the money and drops the can in one go, or does neither.
+
+### strict serializability
+**Meaning:** The strongest common guarantee: transactions behave as if run one after another, and in an order that matches real time. Plain serializable may order them differently from when they happened. It costs coordination between nodes.
+**Usage:** "We need strict serializability, a finished payment must be visible to the next read."
+**Related:** serializable, linearizable read, Spanner and TrueTime, isolation level
+**Plain:** Everything appears to happen one by one, in the order it really happened.
+**Simple:** A single till with one queue and a clock on every receipt.
+
+### metadata lock (DDL lock queue)
+**Meaning:** A lock on a table's definition that schema changes need exclusively. If an ALTER TABLE waits behind one long query, all later queries queue up behind it, so a tiny change can stall the application. A short lock timeout avoids this.
+**Usage:** "Set lock_timeout before the ALTER, last time the lock queue took down checkout."
+**Related:** online schema change, lock timeout, long-running transaction, table lock
+**Plain:** A small change to a table can make everyone wait if somebody is still using it.
+**Simple:** A van waiting to turn into a full car park blocks the whole street behind it.
+
+### VACUUM FULL and pg_repack (table rewrite)
+**Meaning:** Ways to give space from a bloated PostgreSQL table back to the system by rewriting it. VACUUM FULL blocks all access meanwhile; the pg_repack extension mostly does not. PostgreSQL 19 adds a built-in REPACK command with a CONCURRENTLY option.
+**Usage:** "Never run VACUUM FULL on orders at noon, use pg_repack or REPACK CONCURRENTLY."
+**Related:** vacuum, index bloat, fragmentation, table lock
+**Plain:** Repacking a table tightly to free disk space, with or without closing it meanwhile.
+**Simple:** Emptying and refilling the whole wardrobe, instead of only taking out old clothes.

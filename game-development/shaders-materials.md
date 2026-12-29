@@ -748,3 +748,80 @@
 **Related:** MaterialX, physically based rendering (PBR), BRDF / BSDF (BRDF/BSDF), shading model (lit, unlit, subsurface, cloth)
 **Plain:** A shared, public definition of how realistic surfaces should react to light, so different programs show the same material alike.
 **Simple:** A common rulebook so paint looks the same whichever brand of lamp you shine on it.
+
+### normal matrix (inverse transpose)
+**Meaning:** The matrix used to transform surface normals: the inverse transpose of the model matrix's upper 3 by 3 part. With non-uniform scaling the ordinary matrix would tilt normals off the surface and make lighting wrong.
+**Usage:** "The stretched sphere is lit wrong because the shader uses the model matrix instead of the normal matrix."
+**Related:** non-uniform scale, surface normal, model-view-projection, tangent-space normal mapping
+**Plain:** A special calculation that keeps surface directions correct when an object is stretched.
+**Simple:** Like toothpicks stuck straight into a balloon: squash it, and they need straightening to stand upright again.
+
+### depth reconstruction (world position from depth)
+**Meaning:** Calculating a pixel's 3D position from the depth buffer and the inverse view-projection matrix. Fog, decals, outlines and ambient occlusion use it to avoid storing positions separately; the depth convention must match the platform.
+**Usage:** "The decal smears on one platform; the depth reconstruction assumes the wrong clip range."
+**Related:** depth buffer, deferred decals, screen-space effects, reverse-Z
+**Plain:** Working out where each pixel sits in the 3D world from its distance to the camera.
+**Simple:** Like finding a spot on a map knowing the direction you're facing and how many steps it is away.
+
+### Kuwahara filter (painterly filter)
+**Meaning:** An image filter that replaces each pixel with the average of the calmest neighbouring region, smoothing texture while keeping edges. The result resembles brush strokes, but large radii are expensive.
+**Usage:** "Try a Kuwahara pass at half resolution before you repaint every texture by hand."
+**Related:** hatching and painterly shaders, non-photorealistic rendering, post-process sharpening, stylized VFX
+**Plain:** An effect that makes a game picture look as if it had been painted with a brush.
+**Simple:** Like squinting at a scene until small details melt into patches but the outlines stay.
+
+### halftone shader (comic dots)
+**Meaning:** A shader that shows tone through dots or lines of changing size instead of smooth shading, imitating printed comics. Dots fixed to the screen appear to slide over moving objects, so the anchoring needs a deliberate choice.
+**Usage:** "Anchor the halftone to the object, or the dots swim every time she walks."
+**Related:** ordered dithering, toon / cel shader ramp bands, hatching and painterly shaders, non-photorealistic rendering
+**Plain:** An effect that draws shadows as patterns of dots, as in old comics.
+**Simple:** Hold a newspaper photo close to your nose: the grey turns out to be black dots of different sizes.
+
+### smooth minimum (smin, SDF blending)
+**Meaning:** A function that takes the smaller of two values but rounds the transition, used to melt signed distance shapes into each other. The blend size controls how far the bulge reaches.
+**Usage:** "Join the arms with a smooth minimum so the slime looks like one body."
+**Related:** signed distance fields in shaders, metaballs, ray marching, step and smoothstep
+**Plain:** A bit of maths that melts two shapes together with a soft, rounded joint.
+**Simple:** Like two drops of water on a window that touch and suddenly become one.
+
+### metaballs (blobby surfaces)
+**Meaning:** Round shapes that merge smoothly when they come close, computed as the surface where their combined field reaches a threshold. They are used for slime, lava lamps and fluids, in 2D often by blurring circles and thresholding.
+**Usage:** "For the 2D slime, blur the circles into a render texture and threshold it: cheap metaballs."
+**Related:** smooth minimum, marching cubes, signed distance fields in shaders, real-time fluid simulation
+**Plain:** Soft balls that flow into each other when they get close.
+**Simple:** Like the blobs in a lava lamp, stretching towards each other and joining.
+
+### jump flooding (JFA, jump flood algorithm)
+**Meaning:** A GPU method that finds the nearest seed point for each pixel, with only small errors, in a few passes with halving steps. It gives wide outlines, distance fields and Voronoi patterns at a cost that barely grows with width.
+**Usage:** "A 30 pixel outline with blur is slow; use jump flooding and the width is almost free."
+**Related:** signed distance fields in shaders, post-process outline / toon shading, compute shader, Voronoi
+**Plain:** A fast way for the graphics chip to find the closest marked point for every pixel.
+**Simple:** Like news spreading by phoning people far away first and the neighbours last: everyone knows after a few calls.
+
+### separable blur (two-pass Gaussian blur)
+**Meaning:** Blurring an image with one horizontal and one vertical pass instead of one large two-dimensional filter, which cuts the samples from the square of the width to twice the width. Kawase and dual filter blurs work differently and are often cheaper still for wide glows.
+**Usage:** "Split it into a separable blur; you're taking 441 samples per pixel."
+**Related:** post-process bloom, post-process depth of field, jump flooding, fragment shader
+**Plain:** Blurring first sideways and then up and down, which looks the same but is much less work.
+**Simple:** Like spreading butter: a few strokes across, a few strokes down, and the whole slice is covered.
+
+### polar coordinate UVs (radial UVs)
+**Meaning:** Converting texture coordinates into angle and distance from a centre, so that patterns run in circles or outward rays. Used for portals, cooldown rings, shockwaves and whirlpools; a visible seam appears where the angle wraps.
+**Usage:** "Use polar UVs for the portal and scroll the radius, and it will suck inwards."
+**Related:** polar coordinates, UV panning, UV distortion, shockwave effect
+**Plain:** Bending a texture into a circle, so its rows become rings.
+**Simple:** Like twisting a striped paper strip into a lollipop swirl.
+
+### scan reveal shader (sonar pulse, terrain scan)
+**Meaning:** A full-screen or world-space effect in which a ring grows from a point and highlights everything it passes, using world position and distance. It reveals objects for gameplay without extra interface.
+**Usage:** "Fire the scan reveal from the player's feet and let loot glow for three seconds after it passes."
+**Related:** depth reconstruction, shockwave effect, depth intersection highlight, x-ray silhouette
+**Plain:** A glowing ring that sweeps across the world and shows hidden things.
+**Simple:** Like dropping a stone in a pond, where the ripple lights up every fish it passes.
+
+### mask texture (grayscale mask, channel mask)
+**Meaning:** A greyscale image that tells a shader where an effect applies and how strongly: white fully, black not at all. Several masks are usually packed into the colour channels of one texture.
+**Usage:** "Paint a mask for the glowing runes and put it in the blue channel."
+**Related:** channel packing, gradient mapping, dissolve shader, grime mask
+**Plain:** A black and white picture that decides where an effect shows up.
+**Simple:** Like masking tape when painting a wall: the colour goes only where the tape isn't.

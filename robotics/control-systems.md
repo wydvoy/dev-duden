@@ -698,3 +698,45 @@
 **Related:** center of mass (CoM), humanoid robot, gait (locomotion gait), legged robot
 **Plain:** A point under a walking robot used to check balance: as long as that point stays under its feet, the robot won't tip over.
 **Simple:** Like carrying a full tray while walking: you stay steady as long as the weight stays over your feet.
+
+### control barrier function (CBF)
+**Meaning:** A mathematical condition that keeps a system inside a safe set, usually enforced by minimally adjusting the desired command at every step. It can sit as a filter behind any controller, but its guarantee relies on the model being right.
+**Usage:** "Put a control barrier function behind the learned policy so it can't hit the table."
+**Related:** Lyapunov Stability, Model Predictive Control, Safe State, Constraint
+**Plain:** A safety filter that changes a robot's command just enough to keep it out of danger.
+**Simple:** The bumpers in a bowling lane: you throw as you like, but the ball can't reach the gutter.
+
+### disturbance observer (DOB)
+**Meaning:** An estimator that compares the expected with the measured response of a system and treats the difference as a disturbance to cancel. It improves rejection of friction or load changes, though too high a bandwidth amplifies noise.
+**Usage:** "The disturbance observer picks up the extra payload and compensates for it."
+**Related:** Observer, Feedforward Control, Disturbance, Friction
+**Plain:** It notices when something is pushing against the machine and adds just enough counterforce.
+**Simple:** Leaning into a crosswind on your bike without thinking about it.
+
+### iterative learning control (ILC)
+**Meaning:** A method that improves a repeated motion by using the error of the last run to correct the next one. It works very well for identical cycles, but does not carry over to new trajectories.
+**Usage:** "After ten cycles with ILC the corner overshoot is gone."
+**Related:** Feedforward Control, trajectory tracking control, cycle time, Overshoot
+**Plain:** A machine repeating the same movement gets better each time by learning from its last attempt.
+**Simple:** A bowler who shifts their aim a little after every throw.
+
+### bumpless transfer
+**Meaning:** Switching between controllers, gains or manual and automatic mode without a jump in the output, usually by initializing the new controller's internal state to the current output. Without it the machine jerks at the switch.
+**Usage:** "It kicks when you leave manual mode, preload the integrator for a bumpless transfer."
+**Related:** Integral Windup, Mode Switching, Gain Scheduling, PID Controller
+**Plain:** Changing from one way of controlling to another without a sudden jerk.
+**Simple:** A relay runner already at full speed when the baton changes hands.
+
+### stiction (static friction, Stribeck effect)
+**Meaning:** The extra force needed to start a joint moving compared with keeping it moving. Combined with integral action it causes stick-slip: the joint waits, breaks loose, overshoots and sticks again.
+**Usage:** "At low speed the joint moves in tiny jumps, that's stiction."
+**Related:** Coulomb Friction, Limit Cycle, Integral Term, Backlash
+**Plain:** Things need a stronger push to start moving than to keep moving. In machines this causes small jerks.
+**Simple:** A stuck drawer that won't budge, then suddenly flies open.
+
+### inverted pendulum (cart-pole, self-balancing robot)
+**Meaning:** A pole balanced above its pivot, the classic unstable system for teaching and testing controllers. Self-balancing scooters and walking robots are often modeled as one, because they fall without constant correction.
+**Usage:** "Treat the balancing robot as an inverted pendulum and start with LQR."
+**Related:** Linear Quadratic Regulator, zero moment point, Stability, State Feedback
+**Plain:** Something that stands upright only because it is constantly corrected.
+**Simple:** Balancing a broomstick on your palm.

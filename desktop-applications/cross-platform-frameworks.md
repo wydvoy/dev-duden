@@ -475,3 +475,185 @@
 **Related:** Native look and feel, Qt, GTK, Win32
 **Plain:** A toolkit for building programs that run on Windows, Mac and Linux while using each system's real built-in buttons and menus.
 **Simple:** A universal remote that presses each TV's own buttons instead of offering its own.
+
+### QObject (Qt object model)
+**Meaning:** The base class of most Qt types, providing signals and slots, properties, events and parent-child ownership. Its objects cannot be copied, and deleting a parent deletes its children.
+**Usage:** "Give the dialog a parent QObject so it gets cleaned up with the window."
+**Related:** signal-slot, moc, Qt property system, QWidgets
+**Plain:** The basic building block of apps made with Qt, which lets parts of the app send each other messages.
+**Simple:** A family tree in which moving house takes all the children along with the parents.
+
+### moc (Meta-Object Compiler, Q_OBJECT)
+**Meaning:** A Qt tool that reads C++ headers containing the Q_OBJECT macro and generates extra code for signals, slots and runtime type information. Forgetting to run it causes undefined vtable linker errors.
+**Usage:** "The undefined vtable error means moc never ran on that header, so re-run CMake."
+**Related:** QObject, signal-slot, qmake, code generation
+**Plain:** A helper program that writes the extra code Qt needs before the app is built.
+**Simple:** A secretary who reads your draft and fills in the standard forms that go with it.
+
+### Qt property system (Q_PROPERTY)
+**Meaning:** A mechanism for declaring named properties on a QObject with a getter, an optional setter and a change signal, readable at runtime. QML bindings rely on the change signal to stay up to date.
+**Usage:** "The label never updates because the Q_PROPERTY has no notify signal."
+**Related:** QObject, QML, signal-slot, data binding
+**Plain:** A way to label values in a Qt app so other parts can read them and hear when they change.
+**Simple:** A museum exhibit with a label and a bell that rings when the label is updated.
+
+### Qt model/view (QAbstractItemModel)
+**Meaning:** Qt's split between a model that provides data and views that show it as lists, tables or trees, with delegates drawing the cells. Views ask only for visible rows, so large data sets stay fast.
+**Usage:** "Don't fill a QTableWidget with a million rows, write a Qt model."
+**Related:** MVC, tree view, data grid, virtual scrolling
+**Plain:** Keeps the data separate from how it is shown, so the same data can appear as a list, table or tree.
+**Simple:** One warehouse of goods with several shop windows, each showing a small part of the stock.
+
+### QThread (worker object)
+**Meaning:** Qt's class for managing a thread, usually by moving a worker object into it and talking through queued signals. Widgets may only be touched from the main thread.
+**Usage:** "Run the import in a worker on a QThread and send progress back with a signal."
+**Related:** signal-slot, main-thread blocking, QObject, UI dispatcher
+**Plain:** Lets a Qt app do slow work on the side while the window keeps responding.
+**Simple:** A cook in the back kitchen sends plates through a hatch so the waiter never leaves the diners.
+
+### Qt Style Sheets (QSS)
+**Meaning:** A CSS-like language for styling Qt Widgets with colours, borders and padding. Heavy use can override native styling and slow down large interfaces, and it does not apply to Qt Quick.
+**Usage:** "The checkbox lost its native look because the Qt Style Sheet sets a border on it."
+**Related:** QWidgets, native look and feel, Qt, CSS
+**Plain:** A way to change the colours and shapes in some Qt apps using rules similar to those for websites.
+**Simple:** A dress code that says all door handles must be blue and round.
+
+### Qt Designer (.ui file)
+**Meaning:** A visual editor for laying out Qt Widgets forms, saved as XML files that become code at build time or are loaded at runtime. It is available on its own and inside Qt Creator.
+**Usage:** "Change the layout in Qt Designer, not in the generated header."
+**Related:** Qt Creator, QWidgets, Interface Builder, moc
+**Plain:** A drag-and-drop tool for arranging the buttons and fields in a Qt window.
+**Simple:** Arranging furniture on a floor plan before the movers arrive.
+
+### Qt Creator
+**Meaning:** The cross-platform development environment made for Qt, with code editing, form design, debugging and build kit management. It also works for ordinary C++ and CMake projects.
+**Usage:** "Pick the MSVC kit in Qt Creator, because the prebuilt libraries don't match MinGW."
+**Related:** Qt, Qt Designer, qmake, IDE
+**Plain:** The main workshop program for building apps with Qt.
+**Simple:** A workbench with the saw, drill and plans for one particular kind of furniture.
+
+### PySide6 (Qt for Python, PyQt)
+**Meaning:** The official Python bindings for Qt 6, available under the LGPL or a commercial licence. PyQt is a separate third-party binding with a very similar API but GPL or commercial terms.
+**Usage:** "We chose PySide6 over PyQt because the app is closed source."
+**Related:** Qt, Tkinter, PyInstaller, software licensing
+**Plain:** Lets developers build Qt desktop apps in the Python language.
+**Simple:** A foreign film with good subtitles: the same film, followed in your language.
+
+### windeployqt (macdeployqt)
+**Meaning:** Qt command-line tools that copy the libraries, plugins and QML modules an app needs next to its executable. Skipping this step typically gives a missing platform plugin error on other machines.
+**Usage:** "It only runs on your PC because nobody ran windeployqt on the release folder."
+**Related:** Qt, Visual C++ Redistributable, PyInstaller, DLL
+**Plain:** A tool that gathers all the extra files a Qt app needs so it runs on other computers.
+**Simple:** Packing the charger and cables along with the laptop before a trip.
+
+### egui (eframe)
+**Meaning:** A pure Rust immediate mode GUI library that runs natively and in the browser. The eframe package supplies the window and app shell, making it popular for small tools.
+**Usage:** "egui was enough for the log viewer, and it also runs as a web page."
+**Related:** Dear ImGui, immediate mode GUI, Slint, Tauri
+**Plain:** A simple toolkit for making small app windows in the Rust language.
+**Simple:** A folding camp table: quick to set up and useful almost anywhere.
+
+### Slint
+**Meaning:** A declarative GUI toolkit for desktop and embedded devices with its own markup language and APIs for Rust, C++, JavaScript and Python. Markup is compiled, which keeps resource use low.
+**Usage:** "Slint runs on the device's small display and on our desktop simulator."
+**Related:** QML, egui, Qt, embedded Linux
+**Plain:** A toolkit for building screens for both computers and small devices, described in a compact layout language.
+**Simple:** One sewing pattern that works for both a doll's coat and an adult's.
+
+### Neutralinojs
+**Meaning:** A lightweight framework for desktop apps in HTML and JavaScript that uses the system webview and a small native process instead of bundling Chromium and Node.js. Apps are small but behave differently across webviews.
+**Usage:** "Neutralinojs kept the download tiny, but we had to test on every system's webview."
+**Related:** Tauri, Electron, webview, Electrobun
+**Plain:** A way to build small desktop apps with web technology by using the browser engine already on the computer.
+**Simple:** A band that brings only its instruments and uses the venue's speakers.
+
+### Electrobun
+**Meaning:** A framework for building desktop apps in TypeScript or native languages such as Rust and Go, using the system webview or a bundled Chromium. It began on the Bun runtime, and version 2 lets developers choose others. It includes small patch-based updates and is much younger than Electron.
+**Usage:** "Electrobun looks good for the prototype, but check its Linux support first."
+**Related:** Electron, Tauri, Bun, delta update
+**Plain:** A newer toolkit for making desktop apps with web-style code that aims for small downloads.
+**Simple:** A new electric scooter brand: lighter than a car, with fewer garages that know it.
+
+### GPUI
+**Meaning:** A GPU-accelerated Rust UI framework created by the makers of the Zed editor. It moved into its own repository in December 2026, and its interface can still change between versions.
+**Usage:** "We looked at GPUI for the editor pane because of its text rendering speed."
+**Related:** egui, hardware acceleration, retained mode UI, Slint
+**Plain:** A toolkit for building very fast desktop app interfaces that are drawn by the graphics chip.
+**Simple:** A sign painter replaced by a printing press that redraws the whole poster instantly.
+
+### pywebview
+**Meaning:** A small Python library that opens a native window with the system webview, so a Python program can have an HTML interface. JavaScript in the page can call exposed Python functions.
+**Usage:** "Wrap the local dashboard in pywebview so users get a window instead of a browser tab."
+**Related:** webview, PySide6, Tkinter, PyInstaller
+**Plain:** Gives a Python program a window that shows a web-style interface.
+**Simple:** Putting a picture frame around a web page so it hangs on the wall by itself.
+
+### JUCE
+**Meaning:** A C++ framework for audio applications and plug-ins, building VST3, Audio Unit, AAX and standalone versions from one codebase. It covers audio processing as well as the interface.
+**Usage:** "JUCE gives us the VST3 and Audio Unit builds from the same project."
+**Related:** widget toolkit, Qt, volume / audio session integration, real-time audio thread
+**Plain:** A toolkit for making music software and add-on effects for music programs.
+**Simple:** One guitar pedal design sold with plugs for every brand of amplifier.
+
+### session partition (Electron session)
+**Meaning:** A named storage area in Electron holding cookies, cache and permissions for one or more web contents. Partitions starting with persist: are kept on disk; others live only in memory.
+**Usage:** "Give each account its own session partition so the logins don't overwrite each other."
+**Related:** webContents, BrowserWindow, permission prompts, cookie
+**Plain:** A separate compartment for website data in an app, so two accounts can be open without mixing.
+**Simple:** Two people sharing a wardrobe, each with a locked half.
+
+### safeStorage (Electron)
+**Meaning:** An Electron API that encrypts strings with a key protected by the operating system, such as Keychain or DPAPI. On Linux without a secret store it may fall back to weak protection, so check the backend.
+**Usage:** "Encrypt the refresh token with safeStorage before writing it to the settings file."
+**Related:** DPAPI, Keychain, Secret Service, credential vaulting principles
+**Plain:** Lets an Electron app scramble secrets such as login tokens, using the computer's own protection.
+**Simple:** A hotel safe: the item stays in your room, but the hotel supplies the lock.
+
+### ready-to-show event (Electron)
+**Meaning:** A BrowserWindow event fired when the page has rendered for the first time while the window is still hidden. Showing the window then avoids a white flash at startup.
+**Usage:** "Create the window hidden and show it on ready-to-show."
+**Related:** BrowserWindow, splash window, startup profiling, renderer process
+**Plain:** A signal that a window's content is drawn, so the app can reveal it without a blank flash.
+**Simple:** The curtain rises only once the actors are in place.
+
+### MessagePort (Electron MessageChannelMain)
+**Meaning:** A direct two-way channel that Electron processes can hand to each other, letting renderers or utility processes talk without routing every message through the main process.
+**Usage:** "Send the audio data over a MessagePort so the main process isn't the bottleneck."
+**Related:** IPC, utility process, ipcMain / ipcRenderer, inter-window communication
+**Plain:** A private line between two parts of an app, so messages need not pass through the centre.
+**Simple:** Two departments get a direct phone line instead of asking the receptionist to relay each sentence.
+
+### electron-vite
+**Meaning:** A build tool that configures Vite for all three parts of an Electron app: main, preload and renderer. It adds hot reloading for the interface and quick restarts for the main process.
+**Usage:** "Moving to electron-vite cut our dev startup from a minute to seconds."
+**Related:** Vite, preload script, electron-builder / Electron Forge, Hot module replacement
+**Plain:** A tool that makes it faster to see changes while building an Electron app.
+**Simple:** A kitchen where you taste after each pinch of salt instead of recooking the dish.
+
+### Electron release cadence (Electron support policy)
+**Meaning:** Electron publishes a new major version about every eight weeks, following Chromium, and supports the latest three stable majors. Apps that fall behind stop getting browser security fixes.
+**Usage:** "We're four majors behind on Electron, so we no longer get Chromium security patches."
+**Related:** Electron, Electron ABI, Chromium embedded build, embedded browser security
+**Plain:** Electron gets a big update roughly every two months, and only the newest three versions still get fixes.
+**Simple:** Milk with a printed date: skip shopping for too long and what you have goes off.
+
+### Tauri sidecar (sidecar binary, bundled executable)
+**Meaning:** An extra executable shipped inside a desktop app and started by it, such as a Python backend or FFmpeg. It needs a build per platform, must be signed too, and must be stopped when the app exits.
+**Usage:** "Ship the converter as a sidecar and kill it when the window closes."
+**Related:** Tauri, sidecar container, nested code signing, utility process
+**Plain:** A helper program packed inside an app that the app starts when it needs it.
+**Simple:** A tow truck carrying its own small forklift for jobs the truck cannot do.
+
+### tauri.conf.json (Tauri configuration)
+**Meaning:** The main Tauri config file that sets the app identifier, windows, build commands, bundle formats, security policy and updater settings. Permissions are usually defined separately in capability files.
+**Usage:** "Set the content security policy in tauri.conf.json before the release build."
+**Related:** Tauri, capability, bundle identifier, release manifest
+**Plain:** The settings file that describes a Tauri app: its name, its windows and how it is packaged.
+**Simple:** The order form for a custom van: size, doors, paint and name on the side.
+
+### WRY and TAO (Tauri webview and window libraries)
+**Meaning:** The Rust libraries underneath Tauri: WRY gives one interface over WebView2, WKWebView and WebKitGTK, while TAO creates windows and handles their events.
+**Usage:** "That rendering bug comes from WebKitGTK, not from WRY."
+**Related:** Tauri, webview, WebView2, WebKitGTK
+**Plain:** Two building blocks inside Tauri: one shows web content and the other manages the window around it.
+**Simple:** One company supplies the window glass, the other the frame it sits in.

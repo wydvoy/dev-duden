@@ -636,3 +636,52 @@
 **Related:** malfind (Volatility plugin), Memory forensics, virtual memory (address space), Code injection
 **Plain:** A map Windows keeps for each running program describing every area of its memory, whether it holds code and where it came from. Odd areas can reveal hidden code.
 **Simple:** A building floor plan labelling each room's use; a room with no label and a locked door deserves a look.
+
+### E01 format (EnCase evidence file, Expert Witness Format)
+**Meaning:** A widely supported forensic disk image format that stores the copied sectors with compression, case notes and built-in checksums plus an acquisition hash. Compared with a raw image it is smaller and can verify itself.
+**Usage:** "Take the image as E01, so the hash and case number travel inside the file."
+**Related:** Forensic acquisition (imaging), raw image, Hash verification (forensic), FTK Imager
+**Plain:** A file type for exact disk copies used as evidence. It also carries case details and a check that nothing changed.
+**Simple:** A sealed evidence bag with the label and the tamper strip built in.
+
+### raw image (dd image, .dd, .001)
+**Meaning:** A plain sector-by-sector copy of a disk or partition without metadata or compression. Almost every tool can read it, but it is as large as the source and its hash must be documented separately.
+**Usage:** "Convert it to a raw image, that old carving tool can't read E01."
+**Related:** E01 format, Bit-by-bit image (disk image), Hash verification (forensic), File carving
+**Plain:** An exact copy of a disk in the simplest possible form, with no extra information added.
+**Simple:** A plain photocopy of every page, blank ones included, with no cover sheet.
+
+### file slack (slack space in forensics)
+**Meaning:** The unused area between the end of a file and the end of its last allocated cluster. It may still hold fragments of an earlier file, so examiners search it even though normal file copies leave it out.
+**Usage:** "The document is gone, but part of it survived in the file slack of a newer one."
+**Related:** Unallocated space, File carving, Deleted-file recovery, Bit-by-bit image (disk image)
+**Plain:** Files are stored in fixed-size blocks. The unused end of a block can still contain bits of an older file.
+**Simple:** A new short song taped over a long one: at the end you still hear the old one.
+
+### alternate data stream (ADS)
+**Meaning:** An NTFS feature that lets a file carry extra named streams that normal directory listings and file sizes do not show. Windows uses one for the Mark of the Web; attackers use them to hide data.
+**Usage:** "The text file looks empty, but dir /r shows an alternate data stream with an executable in it."
+**Related:** Sysmon Event ID 15 (FileCreateStreamHash), Zone.Identifier, NTFS artefacts (file-system metadata), Mark of the Web (MOTW)
+**Plain:** A Windows file can carry a hidden attachment that ordinary file lists do not display.
+**Simple:** An envelope with a second pocket sewn inside, which the scales at the post office ignore.
+
+### LaunchAgents and LaunchDaemons artefacts (macOS persistence)
+**Meaning:** Property list files that tell macOS launchd what to start: agents run in a user session, daemons run system-wide. They are the first place to look for macOS malware persistence, together with login and background items.
+**Usage:** "There is a new plist in LaunchAgents pointing to a hidden folder in the user's home."
+**Related:** Autostart locations (ASEPs), persistence hunting, FSEvents (macOS file system events), launchd
+**Plain:** Small settings files that tell a Mac which programs to start by itself. Malware often adds one.
+**Simple:** The standing order list at a hotel desk, with one wake-up call nobody booked.
+
+### Timesketch
+**Meaning:** An open source web tool from Google for collaborative timeline analysis. Investigators upload timelines, for example from plaso, and search, tag and comment on events together.
+**Usage:** "Load both hosts into Timesketch and tag every event you can tie to the intruder."
+**Related:** plaso (log2timeline), Timeline analysis (super timeline), Event timeline (incident chronology)
+**Plain:** A shared web page where investigators arrange events from many computers on one time line.
+**Simple:** A detective's wall of dated notes, which the whole team can pin to at once.
+
+### Hayabusa and Chainsaw (EVTX hunting tools)
+**Meaning:** Two open source command line tools that search Windows event log files quickly with Sigma rules. They suit triage when logs were exported from hosts and no SIEM data exists.
+**Usage:** "No SIEM at that site, so run Hayabusa over the exported logs and start with the critical hits."
+**Related:** EVTX (Windows event log file format), Sigma, Windows Event Logs, Forensic triage (targeted collection)
+**Plain:** Fast tools that search saved Windows logs for known signs of an attack.
+**Simple:** Running a metal detector over the haystack before anyone starts pulling out straw.

@@ -361,3 +361,87 @@
 **Related:** Stablecoin, ERC-20 (Fungible Token), proof of reserves (PoR), Minting (Token Mint)
 **Plain:** USDC and USDT are the most popular stablecoins: digital tokens meant to always be worth one US dollar, backed by money their issuing companies hold.
 **Simple:** Like casino chips worth exactly one dollar each, because the cashier keeps a real dollar behind the counter for every chip.
+
+### Uniswap v4 hooks (pool hooks)
+**Meaning:** External contracts attached to a Uniswap v4 pool that run at defined points, such as before or after a swap. They enable custom fees, orders or oracles, but a faulty or malicious hook can put a pool's users at risk.
+**Usage:** "Implement the dynamic fee as a hook, and audit it like any other contract that touches funds."
+**Related:** Uniswap, liquidity pool, concentrated liquidity, reentrancy
+**Plain:** Small add-ons that change how a trading pool behaves before or after each trade.
+**Simple:** A referee who may step in before and after every move in a board game.
+
+### tick (concentrated liquidity price tick)
+**Meaning:** A discrete price point at which liquidity positions can start or end in a concentrated liquidity pool. Tick spacing limits which points are usable, and a swap that crosses many initialised ticks costs more gas.
+**Usage:** "Round the user's price range to the pool's tick spacing before you mint the position."
+**Related:** concentrated liquidity, Uniswap, price impact
+**Plain:** One of the fixed price steps where trading money can be placed or removed.
+**Simple:** The holes in a belt: you can fasten it only at certain points.
+
+### StableSwap (Curve invariant)
+**Meaning:** A market maker formula introduced by Curve for assets that should trade near the same value. It keeps slippage very low around the peg, but the price moves sharply once the pool becomes strongly unbalanced.
+**Usage:** "Use a StableSwap pool for the two dollar tokens, constant product would waste most of the liquidity."
+**Related:** Constant Product, stablecoin, depeg, liquidity pool
+**Plain:** A trading formula for tokens worth nearly the same, such as two digital dollars. Swaps between them cost little.
+**Simple:** Changing a ten-euro note into coins: simple until the till has almost no coins left.
+
+### Aave
+**Meaning:** A decentralised lending protocol in which suppliers earn interest and borrowers take overcollateralised loans from shared pools. It popularised flash loans and uses a health factor to decide when a position can be liquidated.
+**Usage:** "Supply the collateral to Aave, then alert when the health factor drops below 1.3."
+**Related:** Lending/Collateral, health factor, flash loan, liquidation
+**Plain:** A service where people lend and borrow digital money without a bank. Borrowers must leave a larger deposit.
+**Simple:** A pawnshop with no clerk, where the rules on the wall run themselves.
+
+### DAI and USDS (Sky, formerly MakerDAO)
+**Meaning:** Dollar stablecoins from one protocol, backed by a shared pool of crypto, USDC and Treasury exposure. DAI came from MakerDAO, which rebranded as Sky in 2024 and introduced USDS as an upgraded token. The two exist side by side as separate contracts and convert one-to-one through an official converter.
+**Usage:** "Check which one the user holds, DAI and USDS have different contract addresses."
+**Related:** Collateralized Debt Position, stablecoin, USDC and USDT
+**Plain:** Two digital dollars backed by the same pool of assets. DAI is the older token, USDS is the newer one, and you can swap one for the other.
+**Simple:** Old and new versions of a voucher, both accepted at par but printed with different numbers.
+
+### yield tokenization (principal token and yield token, Pendle)
+**Meaning:** Splitting a yield-bearing asset into a principal token, redeemable at maturity, and a yield token that receives the income until then. Holders can lock in a fixed rate or speculate on future yield.
+**Usage:** "Buying the principal token at a discount gives us a fixed rate until maturity."
+**Related:** Yield Strategy, liquid staking token, ERC-4626
+**Plain:** An investment is split into two parts: the original amount and the earnings. Each can be sold separately.
+**Simple:** Selling an orchard's trees to one person and this year's apples to another.
+
+### bonding curve
+**Meaning:** A formula in a contract that sets a token's price from its supply, so each purchase raises the price and each sale lowers it. Token launch platforms use it to provide trading before a normal liquidity pool exists.
+**Usage:** "The token trades on a bonding curve until it reaches the threshold, then liquidity moves to a DEX."
+**Related:** Automated Market Maker, memecoin, price impact
+**Plain:** A built-in rule makes a token more expensive as more are bought and cheaper as they are sold.
+**Simple:** Concert tickets where every ticket sold makes the next one cost a little more.
+
+### pull oracle (Pyth, on-demand price update)
+**Meaning:** An oracle design in which signed price updates are kept off-chain and the user's transaction submits one when needed. Prices can be fresher and cheaper than constant pushing, but contracts must check age and confidence.
+**Usage:** "With a pull oracle, reject any price older than 30 seconds."
+**Related:** oracle, Chainlink, oracle staleness check
+**Plain:** Price data is brought to the chain only when somebody needs it, instead of being posted all the time.
+**Simple:** Phoning for the time when you need it, rather than having someone call you every minute.
+
+### oracle staleness check (heartbeat check)
+**Meaning:** A validation that a price feed's last update is recent enough before a contract uses it. Without it, a stalled feed can let users borrow or liquidate at an outdated price.
+**Usage:** "Compare updatedAt with the feed's heartbeat, we're missing an oracle staleness check."
+**Related:** oracle, pull oracle, oracle manipulation, bad debt
+**Plain:** The program checks that a price is fresh before using it.
+**Simple:** Looking at the date on the milk before pouring it into your coffee.
+
+### slippage tolerance (minAmountOut, swap deadline)
+**Meaning:** The limits a trader attaches to a swap: a minimum amount to receive and a time after which it must fail. Setting the minimum to zero or using a meaningless deadline leaves the trade open to sandwich attacks and bad execution.
+**Usage:** "Never hardcode minAmountOut to zero, compute it from a quote and the user's slippage tolerance."
+**Related:** slippage, sandwich attack, token swap
+**Plain:** You state the worst price you will accept and how long the offer stands. Otherwise the trade is cancelled.
+**Simple:** Telling a friend: buy the tickets only if they cost under 50 and only before noon.
+
+### prediction market (outcome tokens)
+**Meaning:** A market where people trade shares that pay out depending on a future event, so prices act as rough probability estimates. The critical part is resolution: who or what decides the outcome and how disputes are handled. Rules differ by country.
+**Usage:** "Write the resolution source into the prediction market before opening it, or the payout will be disputed."
+**Related:** oracle, synthetic asset, automated market maker
+**Plain:** People buy and sell shares in what they think will happen. The price shows how likely the crowd considers it.
+**Simple:** A betting pool where the odds move each time a friend changes their mind.
+
+### on-ramp and off-ramp (fiat on-ramp)
+**Meaning:** Services that convert ordinary money into crypto assets and back, usually with identity checks and payment processing. Apps commonly embed a provider, so fees, supported countries and failed payments become part of the user experience.
+**Usage:** "Users drop out at the on-ramp because card verification takes five minutes."
+**Related:** CEX, stablecoin, USDC and USDT
+**Plain:** The entrance and exit between normal bank money and digital coins.
+**Simple:** The exchange desk at a fairground where cash becomes ride tokens, and leftover tokens become cash.

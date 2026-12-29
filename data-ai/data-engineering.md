@@ -881,3 +881,122 @@
 **Related:** Streaming (stream processing), Apache Flink (Flink), Exactly-once processing, windowing (tumbling, sliding, session windows)
 **Plain:** Processing a live flow of events while remembering what came before, such as a running total, so each new event can be judged in context.
 **Simple:** Like a scorekeeper at a match who remembers the score so far, rather than only noting each new goal.
+
+### Trino (distributed SQL query engine)
+**Meaning:** An open-source SQL engine that queries data where it lies, in data lakes, databases and other sources, without storing it itself. It grew out of Presto and suits interactive analytics and joins across systems.
+**Usage:** "Join the Iceberg table with the Postgres customer table in Trino, no copy needed."
+**Related:** query engine, data lake, Iceberg, foreign data wrapper
+**Plain:** A program that can ask questions across many data stores at once without moving the data.
+**Simple:** An interpreter in a meeting: speaks with everyone but keeps no files.
+
+### ClickHouse
+**Meaning:** An open-source, column-oriented database for analytics that aggregates billions of rows quickly and accepts high insert rates. It is made for append-heavy data in large batches, not for many single-row updates or transactions.
+**Usage:** "Move the event dashboard from Postgres to ClickHouse and insert in batches."
+**Related:** columnar storage, OLAP vs OLTP, cloud data warehouse, materialized view
+**Plain:** A database built for adding up enormous amounts of data very fast.
+**Simple:** A counting machine for coins: unbeatable for totals, useless for finding one specific coin.
+
+### managed ingestion tools (Fivetran, Airbyte)
+**Meaning:** Products with ready-made connectors that copy data from apps and databases into a warehouse on a schedule and handle schema changes. They save building and maintaining API scripts, but usage-based pricing can grow with the volume.
+**Usage:** "Don't write a CRM sync, use Airbyte and spend the time on the models."
+**Related:** ELT, data ingestion, change data capture, schema drift
+**Plain:** Ready-made services that copy data from your apps into one central place.
+**Simple:** A removals firm that already knows the way to every building in town.
+
+### DuckLake
+**Meaning:** An open lakehouse format from the DuckDB team that stores table metadata in a regular SQL database and the data in Parquet files. Commits become database transactions instead of many small metadata files. Version 1.0 appeared in April 2026.
+**Usage:** "With DuckLake the catalog is just our Postgres, no extra metadata files on S3."
+**Related:** Iceberg, lakehouse, DuckDB, Parquet
+**Plain:** A way to manage big data files with an ordinary database keeping track of them.
+**Simple:** One tidy ledger at the front desk, not sticky notes on every box.
+
+### SQLMesh
+**Meaning:** An open-source framework for SQL data transformations that parses the SQL, tracks which model versions changed and builds virtual development environments without copying all data. It is an alternative to dbt and now a Linux Foundation project.
+**Usage:** "SQLMesh shows that only two downstream models need rebuilding."
+**Related:** dbt, column lineage, backfill, incremental load
+**Plain:** A tool for managing data calculations that knows exactly what must be redone after a change.
+**Simple:** A spreadsheet that recalculates only the cells affected by your edit.
+
+### merge-on-read vs copy-on-write (deletion vectors)
+**Meaning:** Two ways for lake tables to handle updates. Copy-on-write rewrites the affected files, so reads stay fast. Merge-on-read only records the changes, for example in deletion vectors, so writes are cheap but reads must combine them until compaction.
+**Usage:** "The CDC table gets updates every minute, so use merge-on-read and compact hourly."
+**Related:** table format, compaction, Hudi, write amplification
+**Plain:** Either rewrite the file at every change, or note the change and combine it when reading.
+**Simple:** Reprint the whole menu at each price change, or stick on labels until the next print run.
+
+### data vault (hubs, links, satellites)
+**Meaning:** A warehouse modelling method that splits data into hubs for business keys, links for relationships and satellites for descriptive history. It records changes fully and adds sources easily, but creates many tables and needs a simpler layer on top for reporting.
+**Usage:** "Keep the raw history in the data vault and build star schemas on top for the dashboards."
+**Related:** star schema, slowly changing dimension, data modeling, data mart
+**Plain:** A way to store business data that keeps all history and copes well with new sources.
+**Simple:** Card boxes for people, for deals between them and for details, where every change adds a card and none is thrown away.
+
+### one big table (OBT, wide table)
+**Meaning:** A modelling style that joins facts and dimensions into one wide, denormalized table so that analysts rarely need joins. Works well on columnar engines, but changed attributes mean rebuilding it and definitions get duplicated.
+**Usage:** "The dashboard only needs orders, so give them one big table."
+**Related:** star schema, denormalization, columnar storage, semantic layer
+**Plain:** Everything in one wide table, so nobody has to combine several.
+**Simple:** A one-pot dish: simple to serve, but you cannot swap just the potatoes.
+
+### conformed dimension (shared dimension)
+**Meaning:** A dimension, such as customer or date, defined once and used identically by several fact tables or data marts. Only then can numbers from sales and support be compared side by side.
+**Usage:** "Sales and support count customers differently, we need a conformed customer dimension."
+**Related:** dimension table, fact table, data mart, master data management
+**Plain:** One shared definition, such as who counts as a customer, that every report uses.
+**Simple:** Clocks in all stations set to the same time.
+
+### additive measure (semi-additive measure)
+**Meaning:** A figure in a fact table that can be summed across every dimension, such as revenue. Semi-additive ones, such as stock level, cannot be summed over time, and ratios cannot be summed at all.
+**Usage:** "You summed the daily balances, but that's a semi-additive measure, take the last value."
+**Related:** fact table, grain, aggregate function, semantic layer
+**Plain:** Some numbers can simply be added up, others give nonsense if you do.
+**Simple:** Daily takings add up over a week. Daily body weight does not.
+
+### master data management (MDM, golden record)
+**Meaning:** Processes and systems that keep one agreed, clean version of core business data such as customers and products across all applications. The merged best version is called the golden record.
+**Usage:** "Three systems, three addresses: MDM has to decide which one goes into the golden record."
+**Related:** entity resolution, data steward, conformed dimension, data governance
+**Plain:** Making sure the whole company uses the same correct data about a customer or product.
+**Simple:** One family address book, not five phones with different numbers for grandma.
+
+### entity resolution (record linkage, identity resolution)
+**Meaning:** Deciding which records in one or more sources refer to the same real person, company or thing, although names and spellings differ. Matching too loosely merges different people; matching too strictly leaves duplicates.
+**Usage:** "Entity resolution merged two people with the same name and birthday, raise the threshold."
+**Related:** master data management, deduplication, fuzzy search, false positive
+**Plain:** Working out that two entries in a list are really the same person.
+**Simple:** Realising that Bob from the gym and Robert from work are one man.
+
+### data silo
+**Meaning:** Data held in one department's system that others cannot find or use, because of missing interfaces, formats or ownership. It leads to duplicate work and contradictory numbers.
+**Usage:** "Support tickets are a data silo, product never sees them."
+**Related:** data mesh, data catalog, data warehouse, reverse ETL
+**Plain:** Useful information stuck in one team where nobody else can get at it.
+**Simple:** Every flatmate buys salt because nobody looks in the others' cupboards.
+
+### data swamp
+**Meaning:** A data lake that has filled up with undocumented, unowned and unreliable data, so nobody can find or trust anything. A catalog, clear owners and quality checks prevent it.
+**Usage:** "Without owners per table this lake will be a data swamp by summer."
+**Related:** data lake, data catalog, data governance, data quality
+**Plain:** A big data store so messy that nobody can use it any more.
+**Simple:** An attic where everything was just put down for now.
+
+### zero-ETL
+**Meaning:** A cloud provider feature that replicates operational data into an analytics system continuously without a self-built pipeline. The work does not vanish: modelling and cleaning still happen afterwards, and it usually ties you to one vendor's services.
+**Usage:** "Zero-ETL gets the orders into the warehouse, but we still need the transformation models."
+**Related:** change data capture, ELT, OLAP vs OLTP, vendor lock-in
+**Plain:** The data arrives in the analysis system by itself, with no copying process to build.
+**Simple:** Groceries get delivered to the door, but dinner still has to be cooked.
+
+### streaming database (Materialize, RisingWave)
+**Meaning:** A database that keeps the results of SQL queries continuously up to date as new events arrive, instead of recomputing them on request. It suits live dashboards and alerts; the running state costs memory or storage.
+**Usage:** "Define it as a view in the streaming database and the fraud score updates within a second."
+**Related:** materialized view, stream processing, Apache Flink, change data capture
+**Plain:** A database whose answers update themselves as new data comes in.
+**Simple:** A scoreboard that is always current, compared with counting the goals whenever someone asks.
+
+### HyperLogLog (approximate distinct count)
+**Meaning:** A probabilistic algorithm that estimates how many distinct values a dataset contains with a few kilobytes of memory and a small error. Sketches from different days can be merged, which exact counts do not allow.
+**Usage:** "Store a HyperLogLog sketch per day so we can get monthly unique users without rescanning."
+**Related:** cardinality, bloom filter, aggregate function, Redis data structures
+**Plain:** A trick for estimating how many different visitors there were without keeping a full list.
+**Simple:** If someone reports ten heads in a row, you can guess they have been flipping coins for a long time.

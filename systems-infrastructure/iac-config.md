@@ -524,3 +524,115 @@
 **Related:** Terraform State, Terraform import, Terraform Plan
 **Plain:** Notes in Terraform files that say a resource was renamed or should be forgotten, so the tool doesn't delete and rebuild real things by mistake.
 **Simple:** Filing a change-of-address form so your post follows you instead of being returned to sender.
+
+### Terraform dependency lock file (.terraform.lock.hcl)
+**Meaning:** A file that records the exact provider versions and checksums chosen at init, so every machine uses the same ones. It belongs in version control. It locks providers only, not remote modules, and may need hashes for several platforms.
+**Usage:** "CI fails on the checksum because the lock file has only macOS hashes, add the Linux ones."
+**Related:** Terraform provider version constraints, Terraform Provider, lockfile, Terraform Module
+**Plain:** A list of the exact versions of the extensions used, so everyone gets the same ones.
+**Simple:** Noting the exact paint code so the next tin matches the wall.
+
+### Terraform lifecycle block (prevent_destroy, ignore_changes)
+**Meaning:** Settings that alter how Terraform treats a resource: create a replacement before destroying the old one, refuse plans that would destroy it, or ignore changes to certain attributes. Deleting the resource block also removes its destroy protection, and ignoring too much hides real drift.
+**Usage:** "Put prevent_destroy on the database, so a change that forces a replacement fails the plan."
+**Related:** Terraform Plan, Configuration Drift, Terraform destroy, Terraform moved and removed blocks
+**Plain:** Rules for single parts, such as never delete this one or build the new one before removing the old.
+**Simple:** A "do not demolish" plaque on one building in the renovation plan.
+
+### resource targeting (terraform apply -target)
+**Meaning:** Limiting a plan or apply to selected resources and what they depend on. It is an emergency tool for recovery, because routine use leaves the rest of the state out of step with the code.
+**Usage:** "Use -target to repair the network first, then run a full plan right after."
+**Related:** Terraform Apply, Terraform State, Configuration Drift, Terraform Graph
+**Plain:** Only one part of the planned changes is carried out, and the rest is left for later.
+**Simple:** Fixing just the leaking tap while the rest of the renovation waits.
+
+### Terraform provisioner (local-exec, remote-exec)
+**Meaning:** A block that runs a script locally or on a new machine when a resource is created. HashiCorp calls it a last resort, since its effects are not in the state and a failure leaves the resource tainted. Cloud-init, prebuilt images or Ansible are better places.
+**Usage:** "Replace the remote-exec provisioner with cloud-init, it breaks whenever SSH comes up late."
+**Related:** cloud-init, machine image, Ansible, Terraform taint
+**Plain:** A script that runs once when something is created. The tool does not know what the script changed.
+**Simple:** Asking the delivery driver to also hang the pictures, with nobody checking the result.
+
+### terraform test (.tftest.hcl)
+**Meaning:** Terraform's built-in test command, which runs plans or real applies from test files and checks assertions. Providers can be mocked. Tests that apply create real, billable resources and must clean them up.
+**Usage:** "Cover the naming rules with terraform test in plan mode, that needs no cloud account."
+**Related:** IaC Testing, Terraform Module, mock, Terraform validate
+**Plain:** An automatic check that a building plan for servers produces what it is supposed to.
+**Simple:** Baking one test cake before sending the recipe to every branch.
+
+### ephemeral values (Terraform ephemeral resources, write-only arguments)
+**Meaning:** Values that Terraform uses during a run but never writes to the plan or state file, intended for passwords and tokens. Ordinary sensitive values are only hidden in the output and still sit in the state in plain text.
+**Usage:** "Marking it sensitive isn't enough, use an ephemeral value so the password never reaches the state."
+**Related:** Terraform State, Secret manager, Dynamic secrets, Terraform remote state storage
+**Plain:** Secrets are used briefly and then forgotten instead of being stored in the records.
+**Simple:** Whispering the safe code to the locksmith instead of writing it on the invoice.
+
+### Atlantis (Terraform pull request automation)
+**Meaning:** A self-hosted service that runs Terraform plans on pull requests, posts the result as a comment and applies on command after approval. Its credentials can change all infrastructure, so anyone able to edit code in a pull request must be trusted.
+**Usage:** "Comment atlantis apply once the plan is approved, nobody runs it from a laptop any more."
+**Related:** Terraform Plan, state locking, HCP Terraform VCS workflow, IaC GitOps
+**Plain:** Planned changes to servers are shown and approved in the same place where the code is reviewed.
+**Simple:** The architect's drawing pinned to the building application, signed before any digging starts.
+
+### Checkov and tfsec (IaC security scanners)
+**Meaning:** Tools that scan Terraform, CloudFormation or Kubernetes files for risky settings such as public buckets or open ports, before anything is deployed. The tfsec checks have moved into Trivy. They see the code, not what someone changed by hand later.
+**Usage:** "Checkov blocked the merge because the new security group allows SSH from anywhere."
+**Related:** IaC Linting, policy as code, Trivy and Grype, Security group
+**Plain:** They check the plans for your servers for security mistakes before anything is built.
+**Simple:** A fire inspector who reads the blueprint and spots the missing exit.
+
+### LocalStack (local AWS emulator)
+**Meaning:** A tool that imitates many AWS services in a container on your own machine, so code and infrastructure definitions can be tried without an AWS account. Since March 2026 current releases need a LocalStack account and token, and the open-source repository is archived. Behaviour, permissions and limits differ from AWS in places.
+**Usage:** "It passed against LocalStack but failed in AWS, because the real role lacked the permission."
+**Related:** S3, AWS Lambda, integration test, Terraform Provider
+**Plain:** An imitation of the cloud on your own computer for practising and testing.
+**Simple:** A flight simulator: great for practice, but you never feel real wind.
+
+### SOPS (encrypted secrets in Git, age)
+**Meaning:** A tool that encrypts only the values in YAML, JSON or env files and leaves the keys readable, using a cloud KMS, age or PGP. Secrets can be versioned beside the code, and diffs still show which entry changed.
+**Usage:** "Edit the file through SOPS and commit it, Flux decrypts it in the cluster."
+**Related:** Sealed Secrets, KMS, Flux, Secret manager
+**Plain:** Passwords can be stored next to the code because only the secret parts are scrambled.
+**Simple:** A form with blacked-out answers: you see which questions exist, not what was written.
+
+### Packer (machine image builder)
+**Meaning:** A HashiCorp tool that builds machine images for clouds and hypervisors from one template: it starts a temporary machine, runs the setup and saves the result. Servers then boot ready to use instead of installing software at start.
+**Usage:** "Bake the agent into the image with Packer, scaling out takes four minutes too long."
+**Related:** machine image, immutable infrastructure, VM Template / Gold Image, Ansible
+**Plain:** It creates a finished template from which identical servers can be started right away.
+**Simple:** Cooking and freezing meals on Sunday instead of starting from raw ingredients every evening.
+
+### Ansible role and collection (Ansible Galaxy)
+**Meaning:** A role bundles tasks, handlers, templates and default variables for one purpose in a fixed folder layout. A collection packages roles, modules and plugins for distribution, often through Ansible Galaxy. Pin versions, as with any dependency.
+**Usage:** "Move the nginx tasks into an Ansible role, three playbooks have copied them already."
+**Related:** Ansible, inventory, configuration templating, Version pinning
+**Plain:** Reusable building blocks for setting up servers, which can be shared with others.
+**Simple:** A ready-made toolbox labelled "bathroom" that any plumber in the firm can grab.
+
+### Ansible Vault
+**Meaning:** Ansible's built-in encryption for variable files or single values, unlocked with a password at run time. It is not related to HashiCorp Vault, a secrets server. Whoever has the password can read every version in the Git history.
+**Usage:** "Encrypt the group variables with Ansible Vault and give CI the password as a masked variable."
+**Related:** Ansible, SOPS, Secret manager, HashiCorp Vault
+**Plain:** Secret settings for server setup are stored in scrambled form and opened with a password.
+**Simple:** A locked drawer in the shared filing cabinet, with one key for the whole team.
+
+### HashiCorp Vault (OpenBao)
+**Meaning:** A secrets server that stores credentials, issues short-lived ones on demand and encrypts data as a service, with policies and an audit log. OpenBao is its open-source fork. After a restart Vault is sealed and must be unsealed before it answers.
+**Usage:** "The app gets a database login from Vault that expires after an hour."
+**Related:** Dynamic secrets, Secret manager, Secret rotation, KMS
+**Plain:** A central, guarded safe for passwords that hands out temporary ones and notes who asked.
+**Simple:** A cloakroom attendant who gives out numbered keys and collects them again after closing.
+
+### pets vs cattle (snowflake server)
+**Meaning:** A comparison for how servers are treated. Pets are named, hand-tuned and nursed back to health, while cattle are numbered, identical and replaced. A snowflake server is a pet whose manual changes nobody can reproduce.
+**Usage:** "That build host is a pet: nobody dares to reboot it and nobody knows how it was set up."
+**Related:** immutable infrastructure, Configuration Drift, idempotent provisioning, Autoscaling group
+**Plain:** Some servers are cared for one by one, others are simply replaced when they break.
+**Simple:** A family heirloom watch you repair versus a biro you throw away.
+
+### NixOS and Nix flakes (declarative Linux)
+**Meaning:** NixOS is a Linux distribution whose whole system is built from one declarative configuration, with atomic upgrades and rollback from the boot menu. Flakes pin the inputs of Nix projects in a lock file. The language and error messages take time to learn.
+**Usage:** "The update broke the display, so I booted the previous NixOS generation and was back in a minute."
+**Related:** Immutable OS, desired state, reproducible build, Package manager
+**Plain:** A computer system described completely in one file. After a failed change you simply return to the earlier version.
+**Simple:** Rebuilding the same sandcastle from a mould instead of patching it by hand.

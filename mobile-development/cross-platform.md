@@ -1483,3 +1483,164 @@
 **Related:** Core Location, Battery Impact (Mobile Perf), screen orientation, HealthKit
 **Plain:** The tiny measuring parts inside a phone that notice movement, tilting, direction and air pressure. Apps read them to count steps or tilt a game.
 **Simple:** A spirit level in your pocket: the phone feels which way it's tilted, just like the bubble shows a level.
+
+### Expo Go
+**Meaning:** A ready-made app for opening Expo projects by scanning a code, without building native code first. It contains a fixed set of native modules and, on iPhone, supports only one Expo SDK version at a time, so many projects need a development build.
+**Usage:** "That library has native code, so it won't load in Expo Go."
+**Related:** Expo, development build, Fast Refresh, EAS Build
+**Plain:** A viewer app that lets developers try their project on a phone straight away, within certain limits.
+**Simple:** A demo kitchen where you can test any recipe, as long as it uses the ingredients already there.
+
+### development build (Expo dev client)
+**Meaning:** A debug version of your own app that includes the Expo developer tools and all of the project's native modules. It works like Expo Go but matches the real app much more closely.
+**Usage:** "Make a new development build after adding the camera module, because a reload won't be enough."
+**Related:** Expo Go, EAS Build, Continuous Native Generation, Autolinking
+**Plain:** A test version of your app with developer tools inside, used while building it.
+**Simple:** A driving-school car: your future car, plus an extra set of pedals for the instructor.
+
+### Continuous Native Generation (CNG, expo prebuild)
+**Meaning:** An Expo approach where the iOS and Android folders are generated from the app config and plugins whenever needed, not edited by hand. Upgrades get simpler, but manual native edits are lost on a clean regenerate.
+**Usage:** "We use Continuous Native Generation, so put that change in a config plugin, not in the iOS folder."
+**Related:** config plugin, Expo, Bare Workflow, development build
+**Plain:** The phone-specific project files are created automatically from settings, so nobody maintains them by hand.
+**Simple:** Reprinting a document from its template instead of correcting each printed copy in pen.
+
+### config plugin (Expo config plugin)
+**Meaning:** A JavaScript function that changes the generated native projects during prebuild, for example adding a permission or an entitlement. Libraries ship them so users never open native project files.
+**Usage:** "Write a small config plugin to add the background mode to Info.plist."
+**Related:** Continuous Native Generation, Expo, Info.plist, AndroidManifest.xml
+**Plain:** A small script that adds the right phone-specific settings whenever the project files are generated.
+**Simple:** A standing note to the baker that every cake leaving the oven gets a candle.
+
+### Expo Router
+**Meaning:** A file-based router for React Native and web built on React Navigation. Each file in the app directory becomes a screen with its own URL, so deep links work without a separate mapping.
+**Usage:** "Add a file under the app folder and Expo Router gives you the screen and its deep link."
+**Related:** Navigation, Expo, Deep Linking, GoRouter
+**Plain:** Turns files in a folder into app screens, each with its own address.
+**Simple:** A street where building a house automatically gives it a house number.
+
+### FlatList (SectionList)
+**Meaning:** React Native's built-in list component that renders only the rows near the visible area. It needs stable keys, and long or complex lists can still show blank space during fast scrolling.
+**Usage:** "Don't map over a thousand items in a ScrollView, use a FlatList."
+**Related:** FlashList, RecyclerView, lazy list, React Native
+**Plain:** Shows a long scrolling list by drawing only the rows near what you can see.
+**Simple:** A theatre that builds only the scenery in front of the audience.
+
+### FlashList
+**Meaning:** An open-source React Native list component that recycles row views instead of creating new ones, as a mostly drop-in replacement for FlatList. Rows that keep local state need care, because their views are reused.
+**Usage:** "Scrolling got much smoother after we switched the feed to FlashList."
+**Related:** FlatList, cell reuse, RecyclerView, JS Thread / UI Thread
+**Plain:** A faster scrolling list for phone apps that reuses rows as they leave the screen.
+**Simple:** A sushi belt that refills the same plates instead of buying new ones each lap.
+
+### Reanimated (React Native Reanimated)
+**Meaning:** A React Native library that runs animations and gesture logic in worklets on the UI thread. Movement stays smooth even while the JavaScript thread is busy.
+**Usage:** "Move the drag logic into Reanimated so it doesn't stutter while the data loads."
+**Related:** Worklet, JS Thread / UI Thread, gesture recognizer, Lottie
+**Plain:** A tool that keeps app animations smooth even while the app is busy with other work.
+**Simple:** A drummer who keeps the beat while the singer deals with a broken microphone.
+
+### AsyncStorage
+**Meaning:** A simple asynchronous key-value store for React Native, now a community package. It is not encrypted, so tokens and other secrets belong in the platform keychain or keystore instead.
+**Usage:** "Don't keep the refresh token in AsyncStorage, because it's stored in plain text."
+**Related:** MMKV, UserDefaults, SharedPreferences, insecure data storage
+**Plain:** A simple way for an app to remember small things on the phone. It is not a safe place for secrets.
+**Simple:** Sticky notes on the fridge: handy for reminders, wrong for your bank PIN.
+
+### MMKV
+**Meaning:** A fast key-value storage library based on memory-mapped files, created for WeChat. In React Native it offers synchronous reads and is often used in place of AsyncStorage.
+**Usage:** "Read the theme from MMKV so there's no flash before the first render."
+**Related:** AsyncStorage, DataStore, memory-mapped file, SharedPreferences
+**Plain:** A very quick way for apps to store and read small pieces of information on the phone.
+**Simple:** A notepad open on your desk rather than a folder in the archive.
+
+### NativeWind
+**Meaning:** A library that brings Tailwind CSS utility classes to React Native by turning class names into native styles. Teams use it to share styling habits between web and mobile.
+**Usage:** "With NativeWind the web team can style mobile screens using the classes they already know."
+**Related:** Tailwind CSS, React Native, Flexbox, Expo
+**Plain:** Lets developers style phone apps using the same short codes they use for websites.
+**Simple:** Cooking abroad with your home recipes because the shop labels everything in your language.
+
+### Lynx (ReactLynx)
+**Meaning:** An open-source cross-platform UI framework from ByteDance that renders native interfaces from web-style markup and CSS. It splits work between a main thread for UI and a background thread for app logic.
+**Usage:** "We tried Lynx for one screen because its first frame doesn't wait for the app logic."
+**Related:** React Native, JS Thread / UI Thread, Fabric, Flutter
+**Plain:** A toolkit from the company behind TikTok for building phone apps with web-style code.
+**Simple:** A waiter brings bread at once while the kitchen is still cooking the meal.
+
+### Skip (Swift to Android)
+**Meaning:** A toolchain for building Android apps from a Swift and SwiftUI codebase, by compiling Swift natively or translating it to Kotlin. SwiftUI screens become Jetpack Compose on Android.
+**Usage:** "Skip let us ship Android from our SwiftUI code, but the custom views needed Compose versions."
+**Related:** Swift SDK for Android, SwiftUI, Jetpack Compose, Kotlin Multiplatform
+**Plain:** A tool for making an Android app out of code written for iPhone.
+**Simple:** An interpreter who gives your speech in another language, using that audience's own expressions.
+
+### Swift SDK for Android
+**Meaning:** The official toolchain, first released with Swift 6.3, for cross-compiling Swift code to run natively on Android. It is often used for shared logic, which Kotlin or Java reaches through generated bindings.
+**Usage:** "Compile the sync engine with the Swift SDK for Android and keep the UI in Compose."
+**Related:** Swift, NDK, JNI, Skip
+**Plain:** Lets code written in Apple's Swift language run inside Android apps.
+**Simple:** The same engine fitted into two different makes of car.
+
+### klib (Kotlin library artifact)
+**Meaning:** The file format Kotlin uses to package compiled multiplatform libraries for native and web targets, holding intermediate code and metadata rather than machine code. A library must publish one for each target you use.
+**Usage:** "The build fails because that library has no klib for the iOS simulator target."
+**Related:** Kotlin/Native, Kotlin Multiplatform, CInterop, Source Sets
+**Plain:** A packaged building block for Kotlin apps that run on several kinds of devices.
+**Simple:** Flat-pack furniture: finished parts that still get assembled at each destination.
+
+### FutureBuilder and StreamBuilder (Flutter)
+**Meaning:** Flutter widgets that rebuild from the latest state of a one-off async result or an ongoing stream. Creating the future inside build is a classic mistake that restarts the work on every rebuild.
+**Usage:** "Create the future in initState, because this FutureBuilder refetches on every rebuild."
+**Related:** setState, StatefulWidget and StatelessWidget, Riverpod, BuildContext
+**Plain:** Parts of a Flutter screen that update themselves when awaited data arrives.
+**Simple:** An airport board shows waiting, then boarding, as news about the flight comes in.
+
+### AnimationController (Flutter)
+**Meaning:** A Flutter object that drives an animation by producing values over a set duration on each screen frame. It needs a ticker provider and must be disposed, or it leaks.
+**Usage:** "Dispose the AnimationController, or it keeps ticking after the page closes."
+**Related:** StatefulWidget and StatelessWidget, RepaintBoundary, Lottie, Frame Budget
+**Plain:** The part of a Flutter app that starts, stops and times an animation.
+**Simple:** A conductor sets the tempo and must also signal the orchestra to stop.
+
+### slivers (CustomScrollView, Flutter)
+**Meaning:** Scrollable building blocks in Flutter that lay out only the part near the viewport. Combining them in a CustomScrollView allows collapsing headers, grids and lists in one scroll area.
+**Usage:** "Use slivers so the header collapses and the grid stays lazy in the same scroll view."
+**Related:** lazy list, CoordinatorLayout, Widgets, RepaintBoundary
+**Plain:** Pieces of a scrolling Flutter page that are only built as you get near them.
+**Simple:** A long scarf made of different patterns, knitted just ahead of where you are looking.
+
+### build_runner (Dart code generation, Freezed)
+**Meaning:** The Dart tool that runs code generators, such as those for JSON parsing or Freezed data classes, and writes extra Dart files. Outdated output is a common cause of puzzling compile errors.
+**Usage:** "Rerun build_runner, because the generated model is missing the new field."
+**Related:** Dart, KSP / KAPT, source generator, pubspec.yaml
+**Plain:** A helper that writes repetitive code automatically from short descriptions.
+**Simple:** A rubber stamp that prints the return address so you don't write it on every envelope.
+
+### Lottie
+**Meaning:** A JSON-based animation format and set of players for showing vector animations, typically exported from After Effects, in mobile and web apps. Files are usually small and scale cleanly, though not every effect is supported.
+**Usage:** "Export the success tick as Lottie instead of a GIF, so it stays sharp on every screen."
+**Related:** Rive, Reanimated, Skia, AnimationController
+**Plain:** A small file format for smooth animations in apps that stay sharp at any size.
+**Simple:** Sending sheet music instead of a recording: tiny, and performed fresh each time.
+
+### Rive
+**Meaning:** A design tool and runtime for interactive vector animations driven by state machines. App code changes inputs, and the animation blends between states by itself.
+**Usage:** "The Rive character reacts to the password field through a single input."
+**Related:** Lottie, animation state machine, AnimationController, Skia
+**Plain:** A tool for animations that respond to what the user does, rather than just playing from start to end.
+**Simple:** A puppet that reacts when you pull its strings, not a film of a puppet.
+
+### Trusted Web Activity (TWA)
+**Meaning:** A way to show your own web app full screen inside an Android app through the user's browser, so it can be listed in Google Play. Digital Asset Links must prove you own both the site and the app.
+**Usage:** "We put the PWA in the Play Store as a Trusted Web Activity."
+**Related:** Custom Tabs, Digital Asset Links, progressive web app, WebView
+**Plain:** A way to put a website into the Play Store as an app, once you have proved that the site is yours.
+**Simple:** A food truck gets a stall in the mall after showing it owns the brand.
+
+### Appium
+**Meaning:** An open-source automation server for testing mobile and desktop apps through the WebDriver protocol. Separate drivers use each platform's own tools underneath, so one test language covers several systems.
+**Usage:** "Our Appium suite runs the same login test on Android and iOS."
+**Related:** XCUITest, UI Automator, Maestro, Detox
+**Plain:** A tool that operates apps the way a person would, to check that they work.
+**Simple:** A universal remote that presses the right buttons on TVs of different brands.

@@ -468,3 +468,143 @@
 **Related:** eBPF (Extended Berkeley Packet Filter), Container runtime telemetry, seccomp, Detection rule (analytic)
 **Plain:** A free tool that watches what programs inside containers are doing and raises an alert when something looks wrong, like someone opening a command window.
 **Simple:** A motion sensor inside a sealed shipping container that alerts you if anyone opens a box.
+
+### Event ID 4672 (special privileges assigned to new logon)
+**Meaning:** A Windows Security event written when a logon receives sensitive privileges such as SeDebugPrivilege, which in practice marks administrator-level sessions. It is noisy for SYSTEM, so it is usually joined with 4624 by logon ID.
+**Usage:** "Join 4672 to 4624 on the logon ID and list admin sessions outside the jump hosts."
+**Related:** Event ID 4624 / 4625 (logon success / failure), logon type (Windows logon types), lateral movement detection
+**Plain:** A Windows log entry that shows someone signed in with powerful rights.
+**Simple:** The guest book gets a gold star next to every visitor who was handed a master key.
+
+### Event ID 4648 (logon with explicit credentials)
+**Meaning:** A Windows Security event logged when a process signs in with credentials typed or supplied separately from the current user, as runas or some scheduled tasks do. It is recorded on the source machine and names the target server, which helps trace lateral movement.
+**Usage:** "4648 on the workstation shows it used another account against the file server."
+**Related:** Event ID 4624 / 4625 (logon success / failure), lateral movement detection, run as administrator
+**Plain:** A log entry showing that a program signed in as someone other than the current user.
+**Simple:** You are logged as entering with your own badge, then opening a room with a colleague's.
+
+### Event ID 4698 (scheduled task created)
+**Meaning:** A Windows Security event recording a new scheduled task, including its full XML with the command and trigger. It needs the auditing of other object access events enabled, and is a standard source for persistence detection.
+**Usage:** "The 4698 XML shows the task runs a script from a temp folder every ten minutes."
+**Related:** scheduled task, Scheduled-task artefacts, audit policy (Advanced Audit Policy), persistence hunting
+**Plain:** A log entry written when someone sets up a program to run automatically at certain times.
+**Simple:** The building log notes that someone booked a nightly visit, with the exact hour and room.
+
+### Event ID 4728 / 4732 (member added to security group)
+**Meaning:** Windows Security events for adding a member to a security-enabled global group (4728) or local group (4732); 4756 covers universal groups. Additions to privileged groups such as Domain Admins deserve an immediate alert.
+**Usage:** "Alert on 4728 for Domain Admins at any hour, that group changes twice a year."
+**Related:** Event ID 4720 (user account created), lateral movement detection, ITDR (Identity Threat Detection and Response)
+**Plain:** Log entries that show someone was added to a group with certain rights.
+**Simple:** A new name appears on the list of people allowed into the vault.
+
+### Event ID 4740 (account locked out)
+**Meaning:** A Windows Security event logged when an account is locked after too many failed logons. It includes the caller computer name, which leads to either an attack source or a device with an old saved password.
+**Usage:** "The 4740 caller is the user's old tablet, so this is a stale password and not an attack."
+**Related:** brute-force detection (failed login threshold), password spraying detection, Event ID 4624 / 4625 (logon success / failure)
+**Plain:** A log entry written when an account is blocked after too many wrong passwords.
+**Simple:** The cash machine keeps your card after three wrong PINs, and prints which machine it was.
+
+### Event ID 4768 / 4771 (Kerberos TGT request / pre-authentication failure)
+**Meaning:** Domain controller events for a requested ticket-granting ticket (4768) and a failed Kerberos pre-authentication (4771), often a wrong password. Requests without pre-authentication or with weak encryption hint at AS-REP roasting.
+**Usage:** "Many accounts with one 4771 each from the same address looks like spraying over Kerberos."
+**Related:** Event ID 4769 (Kerberos service ticket request), AS-REP roasting, password spraying detection, Kerberos
+**Plain:** Log entries from the central login server: someone asked for a login ticket, or failed the first check.
+**Simple:** The ticket booth notes each day pass it sells, and each person who showed the wrong ID.
+
+### Event ID 4776 (NTLM credential validation)
+**Meaning:** A Windows Security event logged when a computer validates credentials with NTLM, on the domain controller for domain accounts. It shows the account and source workstation name, and is a good way to find remaining NTLM use.
+**Usage:** "List 4776 sources for a month before we switch NTLM off, something old will still depend on it."
+**Related:** NTLM (NT LAN Manager), NTLM relay, Event ID 4768 / 4771, pass-the-hash
+**Plain:** A log entry showing that the older Windows login method was used to check a password.
+**Simple:** A tally of customers still paying by cheque, before the shop stops accepting them.
+
+### Event ID 5140 / 5145 (network share access)
+**Meaning:** Windows Security events for file sharing: 5140 records access to a share, 5145 checks each file or folder requested inside it. 5145 is very high volume, but reveals remote tool copies and named pipe access through IPC$.
+**Usage:** "5145 is too loud for every server, enable it on the file servers and filter for ADMIN$."
+**Related:** lateral movement via SMB, Named-pipe events, PsExec (remote service execution), audit policy (Advanced Audit Policy)
+**Plain:** Log entries that show who opened a shared folder over the network, and which files they asked for.
+**Simple:** The library records who entered the reading room, and separately every single book they touched.
+
+### SACL auditing (System Access Control List, Event ID 4663)
+**Meaning:** Marking chosen files, registry keys or directory objects with a system access control list so Windows logs access attempts, typically as Event ID 4663. Applied narrowly it gives precise alerts; applied broadly it floods the log.
+**Usage:** "Put a SACL on that one credentials file and alert on any 4663 for it."
+**Related:** audit policy (Advanced Audit Policy), honeytoken, Canary / honey detection, file integrity monitoring (FIM)
+**Plain:** Telling Windows to write a log entry whenever someone touches particular files.
+**Simple:** Dusting one drawer handle with dye, so whoever opens it leaves a mark.
+
+### Sysmon Event ID 12 / 13 / 14 (RegistryEvent)
+**Meaning:** Sysmon events for registry changes: 12 for keys and values created or deleted, 13 for values set, 14 for renames. They are central for spotting persistence and disabled security settings, and need tight filters.
+**Usage:** "Sysmon 13 caught the value that switched off the security product."
+**Related:** Registry-set event, Run key (registry persistence), Sysmon configuration, COM hijacking
+**Plain:** Log entries showing that Windows settings were added, changed, renamed or removed.
+**Simple:** A change log for the building's control panel: who added, turned or relabelled a switch.
+
+### Sysmon Event ID 15 (FileCreateStreamHash)
+**Meaning:** A Sysmon event recording the creation of a named alternate data stream, including the Zone.Identifier mark that browsers attach to downloads. It helps to show where a file came from and to find data hidden in streams.
+**Usage:** "Event 15 has the Zone.Identifier with the download address, so we know the source site."
+**Related:** alternate data stream (ADS), Mark of the Web (MOTW), Sysmon Event ID 11 (FileCreate)
+**Plain:** A log entry for hidden notes attached to files, such as the note that a file was downloaded.
+**Simple:** The courier slip stuck to the bottom of the box, still showing the sender.
+
+### Sysmon Event ID 17 / 18 (PipeEvent)
+**Meaning:** Sysmon events for named pipes: 17 when a pipe is created, 18 when a process connects to one. Attack frameworks and remote execution tools often use recognisable pipe names, though these can be changed.
+**Usage:** "The pipe name in event 17 matches the default of a known C2 framework."
+**Related:** Named-pipe events, named pipe impersonation, C2 framework, PsExec (remote service execution)
+**Plain:** Log entries about private channels programs open to talk to each other.
+**Simple:** Noticing which walkie-talkie channel was opened, and who tuned in.
+
+### Sysmon Event ID 19 / 20 / 21 (WmiEvent)
+**Meaning:** Sysmon events recording the three parts of a WMI subscription: the filter (19), the consumer (20) and the binding between them (21). New permanent subscriptions are rare on most machines, so these events make strong alerts.
+**Usage:** "Event 21 bound a consumer that runs a script, and no management tool of ours does that."
+**Related:** WMI event subscription (permanent WMI subscription), WMI activity telemetry, WMI repository artefacts
+**Plain:** Log entries that show someone set up a rule for running something when an event happens in Windows.
+**Simple:** Records of a trap being built: the tripwire, the falling weight, and the string between them.
+
+### Sysmon Event ID 23 / 26 (FileDelete)
+**Meaning:** Sysmon events for deleted files. Event 23 also saves a copy of the deleted file in a protected archive folder, while 26 only logs the deletion. The archive can fill disks if filters are loose.
+**Usage:** "They deleted the dropper, but event 23 archived it, so we still have the sample."
+**Related:** Deleted-file recovery, Sysmon Event ID 11 (FileCreate), artifact removal, Sysmon configuration
+**Plain:** Log entries for deleted files. One variant also keeps a copy of what was deleted.
+**Simple:** A paper shredder that secretly photocopies each page first.
+
+### Sysmon Event ID 25 (ProcessTampering)
+**Meaning:** A Sysmon event raised when a process image is changed in a way typical of hiding techniques such as process hollowing or herpaderping. Some legitimate software, including browsers, can trigger it, so the image needs checking.
+**Usage:** "Event 25 on a system process with an odd parent, that points to hollowing."
+**Related:** process hollowing, Process injection evidence, In-memory scanning (EDR memory scan)
+**Plain:** A log entry warning that a running program was swapped for something else while keeping its name.
+**Simple:** The guard's uniform and badge are right, but the person inside has changed.
+
+### CrowdStrike Falcon
+**Meaning:** A cloud-managed endpoint security platform with a lightweight sensor for detection, response and prevention, extended with identity, cloud and log modules. A faulty content update in July 2024 crashed about 8.5 million Windows machines, which made staged rollouts of security content a common demand.
+**Usage:** "Contain the host in Falcon first, then open a remote session for triage."
+**Related:** Endpoint Detection and Response (EDR), XDR (extended detection and response), Host isolation (endpoint isolation), BSOD (blue screen of death, stop error)
+**Plain:** A widely used security product for company computers, managed through the cloud. One faulty update caused a worldwide outage in 2024.
+**Simple:** A security firm guards thousands of buildings, and one wrong memo locks everybody out on the same morning.
+
+### Microsoft Defender XDR (formerly Microsoft 365 Defender)
+**Meaning:** Microsoft's suite that combines signals from Defender for Endpoint, Office 365, Identity and Cloud Apps into shared incidents in one portal. Analysts search the raw events with KQL in advanced hunting.
+**Usage:** "The phishing mail, the sign-in and the laptop alert are already one incident in Defender XDR."
+**Related:** XDR (extended detection and response), Microsoft Sentinel, Endpoint Detection and Response (EDR)
+**Plain:** A Microsoft product that joins warnings from email, accounts and computers into one story.
+**Simple:** One detective gets the postal, door and camera reports, instead of three who never talk.
+
+### Wazuh
+**Meaning:** An open source security platform with agents and a central server that combines log analysis, file integrity monitoring, vulnerability detection and SIEM-style dashboards. It costs no licence fee, but needs people to run and tune it.
+**Usage:** "For the small site we run Wazuh: agents on every host, rules tuned to our own log sources."
+**Related:** HIDS (host-based intrusion detection system), Security Information and Event Management (SIEM), file integrity monitoring (FIM), osquery
+**Plain:** Free security software that watches many computers and collects their warnings in one place.
+**Simple:** A donated alarm system: the equipment is free, the night watch is still yours to staff.
+
+### Tetragon
+**Meaning:** An eBPF-based runtime security tool from the Cilium project that observes process, file and network activity in the Linux kernel and can also enforce policy there, for example by killing a process. It adds Kubernetes context such as pod and namespace.
+**Usage:** "Tetragon shows which pod opened the connection and can kill the process before it finishes."
+**Related:** eBPF-based telemetry, Falco, Container runtime telemetry, Kubernetes
+**Plain:** A tool that watches programs from deep inside a Linux system and can stop forbidden actions immediately.
+**Simple:** A referee standing on the pitch who can stop play, not a reporter in the stands.
+
+### file integrity monitoring (FIM)
+**Meaning:** Recording a trusted baseline of important files, usually by hash, and alerting when their content, owner or permissions change. PCI DSS expects such change detection. Without filtering of planned updates it quickly becomes noise.
+**Usage:** "FIM flagged a new PHP file in the web root with no deployment that day."
+**Related:** web shell (webshell), Baseline, HIDS (host-based intrusion detection system), Hash verification (forensic)
+**Plain:** A system remembers what important files looked like and warns when one changes.
+**Simple:** Photographing your desk every evening and comparing it with the photo each morning.

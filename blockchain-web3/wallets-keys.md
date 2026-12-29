@@ -452,3 +452,80 @@
 **Related:** Phishing / Address Poisoning, Private Key, CREATE / CREATE2
 **Plain:** A crypto address picked to contain a recognizable word or pattern, found by trying random keys until one fits.
 **Simple:** Like buying a personalised car number plate, except you get it by rolling dice millions of times.
+
+### x402 (HTTP 402 payments)
+**Meaning:** An open protocol that uses HTTP status 402 for machine-readable payments. The server states its price, the client retries with a signed payment, and the server or a facilitator verifies and settles it, often in stablecoins. It is aimed at APIs and software agents.
+**Usage:** "Put the report endpoint behind x402 so agents can pay per request without an account."
+**Related:** USDC and USDT, ERC-8004, EIP-712, relayer
+**Plain:** A way for programs to pay for a web page or service automatically, without signing up first.
+**Simple:** A turnstile that names its price and opens as soon as you drop in the coin.
+
+### EIP-5792 (wallet_sendCalls, atomic batching)
+**Meaning:** A wallet interface that lets an app submit several calls together, ask which capabilities the wallet supports and track the batch's status. Approve and swap can become one confirmation, but apps need a fallback for wallets without it.
+**Usage:** "Check wallet_getCapabilities, then send approve and deposit in one wallet_sendCalls batch."
+**Related:** EIP-1193 provider, account abstraction, ERC-7702, paymaster
+**Plain:** An app can hand your wallet several steps at once, so you confirm just one time.
+**Simple:** Signing one delivery note for five parcels instead of one note for each.
+
+### ERC-1271 (contract signature validation, isValidSignature)
+**Meaning:** A standard function through which a smart contract confirms whether a signature is valid for it. Apps that only use ecrecover reject smart contract wallets, because a contract address has no private key of its own.
+**Usage:** "Login fails for Safe users because we never call ERC-1271."
+**Related:** smart contract wallet, ecrecover, Safe, ERC-6492
+**Plain:** A way to check a signature from a wallet that is itself a program and not a single key.
+**Simple:** Phoning a company to ask whether a letter was authorised, instead of comparing one person's handwriting.
+
+### ERC-6492 (signatures for undeployed accounts)
+**Meaning:** A signature wrapper that lets apps verify messages from a smart account that has a known address but is not deployed yet. It includes the deployment data, so a verifier can simulate deployment and then run the ERC-1271 check.
+**Usage:** "New passkey users can't sign in until we support ERC-6492, their account isn't deployed yet."
+**Related:** ERC-1271, smart contract wallet, CREATE / CREATE2
+**Plain:** It lets apps check signatures from a wallet that has an address but does not yet exist on the chain.
+**Simple:** Accepting mail for a house still on the drawing board because the building plans are attached.
+
+### modular smart account (ERC-7579)
+**Meaning:** A smart contract wallet whose features, such as validators, executors, hooks and fallback handlers, are installable modules. ERC-7579 standardises their interface so modules can work across wallet vendors; a malicious module can take over the account.
+**Usage:** "Install the session key validator as an ERC-7579 module instead of forking the wallet."
+**Related:** smart contract wallet, session key, ERC-4337, account abstraction
+**Plain:** A wallet that can be extended with add-ons. Each add-on has to be trusted, because it may gain control.
+**Simple:** A pocketknife with swappable tools, one of which could cut you if badly made.
+
+### xpub (extended public key)
+**Meaning:** A BIP-32 public key plus chain code from which all non-hardened child addresses can be derived without private keys. It enables watch-only wallets and shop payment addresses, but anyone who has it can see the related transaction history.
+**Usage:** "Give the shop server the xpub, never the seed, so it can create addresses but not spend."
+**Related:** BIP-32, watch-only wallet, HD wallet, output descriptor
+**Plain:** A key that can create and watch your receiving addresses but cannot spend. Sharing it reveals your history.
+**Simple:** A window onto your letterbox: others can see all your post but cannot take it.
+
+### output descriptor (Bitcoin wallet descriptor)
+**Meaning:** A text string that states exactly which scripts and keys a Bitcoin wallet uses, including derivation paths and a checksum. For a multisig wallet, back it up beside the seeds, since seeds alone may not show how to rebuild the addresses.
+**Usage:** "Save the output descriptor with the multisig backup, not just the seed phrases."
+**Related:** xpub, Miniscript, multisig, BIP-32
+**Plain:** A line of text that explains how a Bitcoin wallet is built, so it can be restored properly.
+**Simple:** Keeping the assembly instructions in the same box as the furniture parts.
+
+### MuSig2 and FROST (Schnorr multi-party signing)
+**Meaning:** Protocols that let several parties create one ordinary Schnorr signature. MuSig2 requires every participant, while FROST needs only a chosen threshold. On chain the result looks like a single signer, which saves space and improves privacy.
+**Usage:** "Use FROST for the three-of-five treasury key and MuSig2 where both parties always sign."
+**Related:** Schnorr, Taproot, threshold signature scheme, multisig
+**Plain:** Several people sign together, but outsiders see only one normal signature.
+**Simple:** A band whose members each play one note, while the audience hears a single chord.
+
+### coin selection (UTXO selection, change output)
+**Meaning:** How a wallet chooses which unspent outputs to use as inputs, sending any excess back in a change output. The choice affects fees and privacy, because inputs spent together appear to share an owner.
+**Usage:** "Tune coin selection to avoid creating change when an exact match exists."
+**Related:** UTXO, address clustering, dust limit, PSBT
+**Plain:** The wallet picks which pieces of bitcoin to spend and gets change back.
+**Simple:** Choosing notes and coins from your purse: exact money leaves no change jingling in your pocket.
+
+### dust limit (dust output)
+**Meaning:** The value below which nodes normally refuse to relay a Bitcoin output, because spending it would cost a large share of its worth or more. The threshold is a relay policy, not a consensus rule, and depends on the output type. Wallets normally add such tiny change to the fee instead.
+**Usage:** "The change is below the dust limit, so the wallet adds it to the miner fee."
+**Related:** UTXO, coin selection, Dust Attack, transaction fee
+**Plain:** The smallest amount the network will normally pass along. Anything less is hardly worth the cost of spending it.
+**Simple:** Posting a one-cent coin in an envelope that needs a full-price stamp.
+
+### silent payments (BIP 352)
+**Meaning:** A Bitcoin protocol with one reusable public address from which each sender derives a unique on-chain address, without contacting the recipient. It improves privacy, but receiving wallets must scan transactions, which takes more work.
+**Usage:** "Put a silent payments address on the donation page so gifts can't be linked to each other."
+**Related:** stealth address, xpub, Taproot, address clustering
+**Plain:** You can publish one address, yet every payment lands at a different hidden one.
+**Simple:** A single published phone number that rings a different secret phone for each caller.

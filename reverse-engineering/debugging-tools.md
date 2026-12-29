@@ -449,3 +449,73 @@ Interactive debuggers, disassemblers and instrumentation frameworks used to reas
 **Related:** assembler, disassembler, Unicorn engine, binary patching
 **Plain:** A free toolkit that turns human-readable assembly commands into the raw number codes a processor runs, for many types of processors.
 **Simple:** Like typing a sentence and getting it back in Morse code, ready to send.
+
+### idalib (IDA as a library, headless IDA)
+**Meaning:** Hex-Rays' library that runs IDA's analysis engine and decompiler inside your own Python or C++ program, without the graphical interface. It arrived with IDA 9.0 and suits batch jobs, pipelines and AI agents.
+**Usage:** "Use idalib in the nightly job instead of scripting the GUI."
+**Related:** IDAPython, Ghidra headless analyzer, PyGhidra, reversing MCP server
+**Plain:** It lets your own program use the analysis tool IDA without opening its windows.
+**Simple:** Using the engine of a car to drive a pump, without the car around it.
+
+### PyGhidra
+**Meaning:** The Python 3 interface to Ghidra, included since version 11.3. It opens Ghidra's programming interface to normal Python scripts and packages, inside the program or from outside. Older Ghidra scripts used Jython, which stops at Python 2.7.
+**Usage:** "Rewrite the script for PyGhidra, then we can use the normal Python packages."
+**Related:** GhidraScript, Ghidra headless analyzer, idalib, Ghidra
+**Plain:** A way to control the analysis tool Ghidra with ordinary, modern Python.
+**Simple:** Giving an old machine a standard plug so all your new tools fit.
+
+### Ghidra Server (shared project, multi-user Ghidra)
+**Meaning:** A server component that lets several people work on the same Ghidra project with user accounts, check-out, check-in and version history. Changes to names, types and comments are merged on check-in.
+**Usage:** "Check in your types to the Ghidra Server so the rest of the team sees them."
+**Related:** Ghidra, version control, analysis database, Lumina
+**Plain:** A shared store where several people can analyse the same program and combine their notes.
+**Simple:** A shared family recipe book that records who changed which page.
+
+### Ghidra Version Tracking
+**Meaning:** A Ghidra tool that matches functions and data between two versions of a program and carries over names, comments and types. It saves redoing the work after an update.
+**Usage:** "Run Version Tracking against the new build before you rename anything by hand."
+**Related:** BinDiff, Diaphora, Function ID, binary diffing
+**Plain:** After a program is updated, this tool transfers your earlier notes to the new version.
+**Simple:** Moving your handwritten notes into the new edition of a textbook.
+
+### ret-sync (debugger and disassembler sync)
+**Meaning:** An open source set of plugins that links a debugger such as WinDbg, GDB or x64dbg with IDA, Ghidra or Binary Ninja. The disassembly follows the current instruction, so notes and live state stay side by side.
+**Usage:** "Start ret-sync, then stepping in WinDbg moves the cursor in Ghidra too."
+**Related:** WinDbg, x64dbg, rebasing, debugger plugin
+**Plain:** A link that keeps two tools at the same spot: one runs the program, the other shows its code.
+**Simple:** Karaoke: the highlighted text follows the music.
+
+### GDB remote serial protocol (RSP, gdbstub)
+**Meaning:** The simple text protocol GDB uses to control a target through a serial line or network connection: read registers, read memory, set breakpoints, continue. Emulators, debug probes and consoles implement it, so many tools can attach the same way.
+**Usage:** "The emulator speaks RSP, so point GDB or Ghidra at its port."
+**Related:** gdbserver, QEMU gdbstub kernel debugging, OpenOCD, remote debugging
+**Plain:** A common language by which a debugger controls a program on another device.
+**Simple:** The hand signals between a crane driver and the person on the ground.
+
+### Decompiler Explorer (Dogbolt)
+**Meaning:** A website that runs an uploaded binary through several decompilers and shows the results side by side. It is good for comparing output on small samples, but uploaded files leave your control.
+**Usage:** "Throw the test binary into Dogbolt and see which decompiler gets the loop right."
+**Related:** decompiler, Compiler Explorer, RetDec, Hex-Rays decompiler
+**Plain:** A website that shows how different tools translate the same program back into readable code.
+**Simple:** Asking several translators for the same sentence and comparing their versions.
+
+### CyberChef
+**Meaning:** A free browser tool for chaining data operations such as Base64, XOR, decompression, hashing and decryption into a recipe. Analysts use it to try decodings quickly without writing a script.
+**Usage:** "Paste the blob into CyberChef, From Base64 and then Gunzip should do it."
+**Related:** XOR encryption, string decryption, ImHex
+**Plain:** A web toolbox where you line up steps to decode or convert data.
+**Simple:** A kitchen assembly line: peel, cut, fry, and you can swap the steps around.
+
+### patchelf
+**Meaning:** A small tool that changes the loader path, library search path or needed libraries of an existing ELF binary without recompiling. It helps to run a program with a specific libc or to repair moved libraries.
+**Usage:** "Use patchelf to point the binary at the libc from the target system."
+**Related:** ELF format, dynamic linker, DT_NEEDED, rpath
+**Plain:** A tool that changes where a finished Linux program looks for its libraries.
+**Simple:** Correcting the address on a letter without rewriting the letter.
+
+### strings (strings tool)
+**Meaning:** A command-line tool that prints runs of readable characters found in any file. It is often the first look at an unknown binary, but it misses encrypted and stack-built text, and the GNU version skips UTF-16 unless told otherwise.
+**Usage:** "Run strings on it first, there may be a version number or a URL in there."
+**Related:** string reference, stack strings, FLOSS, xxd / hexdump
+**Plain:** A tool that fishes readable words out of any file.
+**Simple:** Shining a torch into a dark box to read whatever labels happen to show.

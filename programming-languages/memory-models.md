@@ -550,3 +550,10 @@
 **Related:** mutable vs immutable (mutability), pass by value vs pass by reference, deep copy
 **Plain:** Either a copy gives you your own separate version, or both names point to the same single thing that both see change.
 **Simple:** Photocopying a document versus sharing an online document link: edits to the photocopy stay private, edits online everyone sees.
+
+### memory-safe language
+**Meaning:** A language whose normal code cannot read or write invalid memory, thanks to garbage collection, bounds checks or compile-time ownership rules, for example Rust, Go, Java, C# and Swift. Security agencies recommend them for new software; unsafe blocks and native libraries can still break the guarantee.
+**Usage:** "Write the new parser in a memory-safe language, since it handles untrusted files."
+**Related:** memory safety, Rust, ownership, use-after-free
+**Plain:** A programming language that prevents a whole group of dangerous mistakes in how programs use memory.
+**Simple:** A kitchen knife with a finger guard: you can still cook badly, but you won't lose a finger.

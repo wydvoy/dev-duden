@@ -603,3 +603,10 @@
 **Related:** Signed Distance Field (SDF), Voxel Grid, Occupancy Grid, marching cubes (isosurface extraction)
 **Plain:** A 3D map split into small cubes, where each cube remembers how far it is from the nearest wall or object, and on which side.
 **Simple:** Like a room where every floor tile has a sticker saying how many steps away the nearest wall is.
+
+### teach and repeat (visual teach and repeat)
+**Meaning:** A navigation method in which a robot is driven along a route once and then follows it by itself by comparing current sensor data with the recording. No globally accurate map is needed, but it stays on taught routes.
+**Usage:** "The farm robot only runs the same rows, teach and repeat is plenty."
+**Related:** Localization, Place Recognition, Teleoperation, autonomous docking
+**Plain:** You show the robot a route once, and afterwards it drives it alone.
+**Simple:** Walking a child to school once, and the next day they lead the way.

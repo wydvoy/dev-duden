@@ -392,3 +392,24 @@
 **Related:** TLS certificate, Subject Alternative Name (SAN), hostname verification, DNS Wildcard
 **Plain:** One security certificate that covers every direct sub-address of a website, like shop.example.com and blog.example.com, instead of one per name.
 **Simple:** A master key for every flat on one floor, but not for the floors above.
+
+### ACME challenge (HTTP-01, DNS-01, TLS-ALPN-01)
+**Meaning:** The test by which a certificate authority checks that you control a domain before issuing. HTTP-01 fetches a file over port 80, TLS-ALPN-01 checks a special TLS handshake, and DNS-01 looks for a TXT record and is the usual choice for wildcard certificates.
+**Usage:** "The host isn't reachable from outside, so use the DNS-01 challenge."
+**Related:** Let's Encrypt / ACME, wildcard certificate, TXT Record, CAA record
+**Plain:** Before you get a certificate, you must prove that the domain is yours by placing a given token there.
+**Simple:** Proving a car is yours by flashing its lights on request.
+
+### short-lived certificate (47-day certificate)
+**Meaning:** A certificate valid for days or weeks, which limits the damage of a stolen key and makes revocation less important. CA/Browser Forum rules cut the maximum for public TLS certificates to 200 days in March 2026, then 100 days in 2027 and 47 days in 2029, so manual renewal stops being practical.
+**Usage:** "With 47-day certificates coming, any renewal that still needs a ticket is a future outage."
+**Related:** Certificate Renewal, Let's Encrypt / ACME, certificate expiry monitoring, CRL
+**Plain:** Security certificates expire ever sooner, so renewing them must happen automatically.
+**Simple:** A day pass instead of a permanent badge: if it is lost, it is worthless by tomorrow.
+
+### hybrid key exchange (X25519MLKEM768)
+**Meaning:** A key exchange combining a classical algorithm with a post-quantum one, so the session stays safe as long as either holds. Major browsers use X25519 with ML-KEM-768 in TLS 1.3. The larger ClientHello can trip old middleboxes that expect it in one packet.
+**Usage:** "Enable the hybrid key exchange now, recorded traffic could be decrypted once quantum computers arrive."
+**Related:** Quantum-Resistant Cryptography, Key Exchange, TLS 1.3, ClientHello
+**Plain:** Two different locks protect the connection. Even if a future computer breaks one, the other still holds.
+**Simple:** A bike secured with both a chain and a frame lock, so a thief needs two tools.

@@ -414,3 +414,87 @@ Terms for fundamental system design patterns, constraints and trade-offs.
 **Related:** Hyrum's law, input validation, protocol, backward compatibility
 **Plain:** A rule of thumb: send things exactly by the book, but be forgiving about what you receive from others.
 **Simple:** Write your letters neatly, but still try to read a friend's messy handwriting.
+
+### system design (high-level design)
+**Meaning:** Deciding how a system's parts, data, interfaces and infrastructure fit together to meet its functional and quality requirements. In interviews it means designing a large service aloud, where clarifying requirements and trade-offs counts more than one right answer.
+**Usage:** "In the system design interview, ask for the read-write ratio before you draw a cache."
+**Related:** back-of-the-envelope estimation, trade-off, scalability, software requirements
+**Plain:** Planning how all the big pieces of a computer system work together.
+**Simple:** A city planner placing roads, pipes and schools before any house is built.
+
+### back-of-the-envelope estimation (rough capacity estimate)
+**Meaning:** A quick calculation with rounded numbers to see whether a design is plausible, such as requests per second or storage per year. It should catch being wrong by a factor of ten, not by ten percent.
+**Usage:** "Back-of-the-envelope: a million users, ten photos, two megabytes, so 20 terabytes."
+**Related:** capacity planning, system design, throughput, headroom
+**Plain:** A rough sum to check whether an idea can work at all.
+**Simple:** Counting guests times two slices before you order pizza.
+
+### service-oriented architecture (SOA)
+**Meaning:** An architecture in which business functions are offered as reusable services over a network, classically integrated through a central enterprise service bus. Microservices took over the idea with smaller, independently deployed services and simpler messaging.
+**Usage:** "The old SOA routes everything through one bus, so one bad rule stops all teams."
+**Related:** microservices, message broker, gateway, monolith
+**Plain:** Building company software from shared services that programs call over a network.
+**Simple:** A town with one post office, one bakery and one bank that everybody uses.
+
+### distributed monolith
+**Meaning:** A system split into services that still must be changed, tested or deployed together. It has the network failures and operations of microservices without their independence.
+**Usage:** "Six repos released in one fixed order is a distributed monolith."
+**Related:** microservices, modular monolith, coupling, bounded context
+**Plain:** Software cut into pieces that still cannot be changed on their own.
+**Simple:** Houses built apart but sharing one light switch.
+
+### big ball of mud
+**Meaning:** A system without a recognizable structure, in which everything depends on everything else. It typically grows from years of quick fixes, and each change has surprising side effects.
+**Usage:** "Draw a boundary around invoicing first, we can't untangle the big ball of mud at once."
+**Related:** spaghetti code, coupling, modularity, strangler fig pattern
+**Plain:** Software that has grown with no plan, where everything is tangled up.
+**Simple:** A drawer of cables: pull one and five others come out.
+
+### convention over configuration
+**Meaning:** A design approach in which a framework assumes sensible defaults from names and locations, so only exceptions need settings. It saves code but can confuse people who do not know the conventions.
+**Usage:** "Name the file users.controller and it just works, convention over configuration."
+**Related:** Ruby on Rails, boilerplate code, principle of least astonishment, web framework
+**Plain:** Following standard habits so you need to set up only what is different.
+**Simple:** Forks left, knives right: nobody needs a note at the table.
+
+### fallacies of distributed computing
+**Meaning:** A list of false assumptions about networks collected at Sun Microsystems, among them that the network is reliable, latency is zero, bandwidth is infinite and the network is secure.
+**Usage:** "This design believes in the first fallacy of distributed computing, there's no timeout anywhere."
+**Related:** partition, timeout, fault tolerance, network round trip
+**Plain:** A list of wrong beliefs people have about computer networks.
+**Simple:** Planning a trip as if there were no traffic, no tolls and no closed roads.
+
+### accidental vs essential complexity
+**Meaning:** A distinction between two sources of difficulty: essential complexity belongs to the problem itself, accidental complexity comes from our tools and choices. Only the second kind can be removed without changing what the software does.
+**Usage:** "Tax rules are essential complexity, our four config formats are accidental."
+**Related:** KISS, overengineering, tech debt, Brooks's law
+**Plain:** Some things are hard by nature, others only because we made them hard.
+**Simple:** Climbing a mountain is hard, doing it in flip-flops is your own fault.
+
+### vertical slice architecture (feature folders)
+**Meaning:** Organizing code by feature, with the request handling, logic and data access for one use case together, instead of by technical layer. A change then touches one place, though some duplication between slices is accepted.
+**Usage:** "With vertical slice architecture, deleting the export feature means deleting one folder."
+**Related:** clean architecture, cohesion, vertical slice, modular monolith
+**Plain:** Keeping everything for one feature together instead of sorting code by type.
+**Simple:** Meal kits with all ingredients in one box, not one shelf for all salt and one for all rice.
+
+### architecture fitness function (architecture test)
+**Meaning:** An automated check that a system still has a wanted architectural property, such as no forbidden dependencies or a maximum response time. It runs in the pipeline, so the design does not erode unnoticed.
+**Usage:** "Add a fitness function that fails the build when the domain imports the web layer."
+**Related:** CI check, layered architecture, tech debt, ADR
+**Plain:** An automatic test that the software still follows its planned structure.
+**Simple:** A spirit level fixed to the wall that beeps when it starts to lean.
+
+### diagrams as code (Mermaid, PlantUML)
+**Meaning:** Writing diagrams as text that a tool renders, so they live next to the code and changes can be reviewed as diffs. Layout control is weaker than in a drawing tool.
+**Usage:** "Draw the login flow in Mermaid in the README so it gets updated in the same pull request."
+**Related:** sequence diagram, UML, C4 model, docs as code
+**Plain:** Describing a drawing in text and letting the computer draw it.
+**Simple:** Dictating directions to someone who sketches the map for you.
+
+### flowchart
+**Meaning:** A diagram of a process with shapes for steps, diamonds for decisions and arrows for the order. It works well for short procedures and becomes unreadable for large programs.
+**Usage:** "Make a flowchart of the refund rules, the text has three contradictions."
+**Related:** sequence diagram, finite state machine, diagrams as code, pseudocode
+**Plain:** A drawing of steps and yes-or-no questions connected by arrows.
+**Simple:** A quiz in a magazine: answer, follow the arrow, end at your result.

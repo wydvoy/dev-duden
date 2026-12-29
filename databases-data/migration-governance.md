@@ -325,3 +325,17 @@ Changing schemas safely while the system runs, and the retention, classification
 **Related:** test fixture, ORM migrations, Staging environment
 **Plain:** Starter data loaded into a new database so it is ready to use or test right away.
 **Simple:** A new board game comes with the pieces already set up for the first game.
+
+### NOT VALID constraint (VALIDATE CONSTRAINT)
+**Meaning:** A PostgreSQL technique for large tables: the constraint is first added without checking existing rows, which needs only a short lock, and then checked with VALIDATE CONSTRAINT while the table stays in use.
+**Usage:** "Add the foreign key as NOT VALID in this release and validate it tonight."
+**Related:** online schema change, check constraint, foreign key, metadata lock
+**Plain:** New entries follow the rule at once, old ones are checked later in peace.
+**Simple:** A club checks new members at the door today and goes through the old files next week.
+
+### pg_cron and pg_partman (in-database maintenance)
+**Meaning:** Two PostgreSQL extensions. pg_cron runs scheduled SQL inside the database, and pg_partman creates and drops partitions automatically. Together they often handle retention, but failed jobs need monitoring or nobody notices.
+**Usage:** "The insert failed because pg_partman had stopped creating new partitions."
+**Related:** partitioning for retention, database extension, range partitioning
+**Plain:** Helpers that carry out regular tidying jobs inside the database.
+**Simple:** A robot vacuum on a timer: great, until it is stuck under the sofa unnoticed.

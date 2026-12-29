@@ -204,3 +204,73 @@ Everyday terms for windows, menus, dialogs and other desktop interface building 
 **Related:** preferences storage (settings file, registry, plist), multi-monitor support, window manager (WM), HiDPI display (Retina display, high pixel density)
 **Plain:** The app remembers where its window was and how big it was, and opens it the same way next time.
 **Simple:** Your car seat sliding back to your saved position when you get in.
+
+### command line launcher (CLI companion, shell command)
+**Meaning:** A small command shipped with a desktop app that opens files or folders in it from a terminal, usually passing arguments to the running instance.
+**Usage:** "Install the command line launcher so you can open the project from the terminal."
+**Related:** single-instance lock, launch arguments, PATH environment variable, second-instance event
+**Plain:** A short typed command that opens something in a desktop program.
+**Simple:** A side door that leads straight into the workshop without going through the shop.
+
+### modeless dialog (non-modal window)
+**Meaning:** A secondary window that stays open while the user keeps working in the main one, such as find and replace. A modal dialog, by contrast, blocks its parent until it is closed.
+**Usage:** "Make find and replace a modeless dialog so people can edit while it's open."
+**Related:** message box, NSPanel, sheet, child window
+**Plain:** An extra window you can leave open while carrying on in the main window.
+**Simple:** A recipe card propped on the counter while you keep cooking.
+
+### ribbon (Office-style ribbon)
+**Meaning:** A wide, tabbed toolbar that groups commands by task and replaces separate menus and toolbars. It makes commands easier to find but takes vertical space.
+**Usage:** "Put the export commands on their own ribbon tab instead of a fourth toolbar."
+**Related:** toolbar, tab control, menu bar, command palette
+**Plain:** The broad strip of grouped buttons at the top of programs such as word processors.
+**Simple:** A toolbox whose trays are sorted by job: painting, plumbing, wiring.
+
+### wizard (setup assistant, step-by-step dialog)
+**Meaning:** A sequence of pages that guides the user through a task one decision at a time, with back and next buttons. It helps with rare, complex tasks and slows down frequent ones.
+**Usage:** "Use a wizard for the first import, then let regular users skip it."
+**Related:** first-run experience, NSIS, message box, progress bar
+**Plain:** A series of simple steps that leads you through something complicated.
+**Simple:** A recipe with one photo per step instead of a full page of text.
+
+### dirty state (unsaved changes indicator, modified flag)
+**Meaning:** A flag recording that a document differs from its saved version, which drives the title bar marker and the save prompt on closing. Undoing back to the saved point should clear it.
+**Usage:** "The dirty state isn't cleared after undo, so we ask people to save nothing."
+**Related:** autosave, undo/redo stack, document-based app, message box
+**Plain:** The program's note to itself that you have changes you have not saved yet.
+**Simple:** The raised flag on a mailbox showing there is something still to deal with.
+
+### invalidation (dirty rectangle, InvalidateRect)
+**Meaning:** Marking part of a window as needing repaint, so the system redraws only that region later. Invalidating too much wastes time, and too little leaves stale pixels.
+**Usage:** "Invalidate just the changed cell, not the whole grid."
+**Related:** window message, owner-drawn control, double buffering, compositor
+**Plain:** Telling the computer which part of a window is out of date so it redraws only that part.
+**Simple:** Repainting the scratched door instead of the whole car.
+
+### hit testing (WM_NCHITTEST)
+**Meaning:** Working out which element lies under a point, such as a click. Custom windows must also report title bar and resize edges correctly, or dragging and snapping break.
+**Usage:** "Snap layouts don't appear because our hit testing never reports the maximise button."
+**Related:** custom title bar, client area, mouse capture, visual tree
+**Plain:** Finding out exactly what you clicked on.
+**Simple:** A dart lands on the board and someone checks which segment it is in.
+
+### caret (text cursor, insertion point)
+**Meaning:** The blinking marker showing where typed text will appear, distinct from the mouse cursor. Custom text controls must report its position so input methods and magnifiers can follow it.
+**Usage:** "Report the caret position, or the input method window opens in the corner."
+**Related:** IME, NSTextView, accessibility API, text shaping
+**Plain:** The blinking line that shows where the next letter will go.
+**Simple:** A finger held on the page at the spot where you will continue writing.
+
+### kiosk mode (single-app mode)
+**Meaning:** Running one app full screen with system navigation blocked, for terminals, signage and exams. The operating system's assigned access or lock task feature is needed for real enforcement.
+**Usage:** "The app's own kiosk mode can be escaped, so configure assigned access as well."
+**Related:** full-screen handling, managed app policies, BrowserWindow, Supervised Device
+**Plain:** Locks a device to one program, as on a ticket machine.
+**Simple:** A TV in a waiting room with the channel buttons taped over.
+
+### FlaUI (Windows UI automation testing)
+**Meaning:** An open-source .NET library for testing Windows desktop apps through UI Automation, covering Win32, WinForms, WPF and more. Stable automation IDs make such tests far less brittle.
+**Usage:** "The FlaUI tests broke because the buttons have no automation IDs."
+**Related:** UI Automation, Appium, Accessibility Insights, end-to-end test
+**Plain:** A tool that clicks through Windows programs automatically to check that they work.
+**Simple:** A robot diner who orders every dish to check the kitchen still gets it right.

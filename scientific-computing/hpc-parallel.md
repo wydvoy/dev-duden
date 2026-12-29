@@ -608,3 +608,80 @@
 **Related:** task graph, work stealing, heterogeneous computing, load balancing
 **Plain:** Software that breaks a program into many small jobs with known order rules, then hands each job to whatever processor is free.
 **Simple:** Like a restaurant ticket system: dishes go to whichever cook is free, as long as the sauce is done before plating.
+
+### Open MPI and MPICH (MPI implementations)
+**Meaning:** The two best-known open-source implementations of the MPI standard; many vendor versions are based on MPICH. A program should be started with the launcher of the implementation it is linked against, or every process may believe it is rank 0 of 1.
+**Usage:** "All ranks report size 1: you built with MPICH but launched with Open MPI's mpirun."
+**Related:** MPI, MPI ABI, mpirun, software modules / environments
+**Plain:** Two different products that follow the same rulebook for computers working together. Mixing parts of both usually fails.
+**Simple:** Two brands of walkie-talkie: each works well, but not when paired with the other brand.
+
+### MPI ABI (standard MPI binary interface)
+**Meaning:** A common binary interface for MPI libraries, added to the standard with MPI 5.0 in 2025. Programs compiled against it can switch between compatible MPI libraries without recompiling, which helps containers and language bindings.
+**Usage:** "Build the container against the MPI ABI and use the cluster's own library at runtime."
+**Related:** MPI, Open MPI and MPICH, containerised HPC jobs, performance portability
+**Plain:** An agreement that lets finished programs use different MPI products without being rebuilt.
+**Simple:** A standard light bulb socket: change the brand of bulb without rewiring the lamp.
+
+### mpirun (mpiexec, MPI launcher)
+**Meaning:** The command that starts the processes of an MPI program across nodes and connects them. The MPI standard recommends the name mpiexec; on Slurm clusters srun often takes its place. It also controls how ranks are placed and bound to cores.
+**Usage:** "Use mpirun -n 4 on your laptop and srun on the cluster."
+**Related:** rank, MPI, sbatch / srun / qsub, rank mapping / task affinity
+**Plain:** The start button for a program that runs as many cooperating copies.
+**Simple:** A conductor's downbeat that makes every musician start the same piece together.
+
+### eager and rendezvous protocol (eager limit)
+**Meaning:** Two ways MPI libraries send messages. Small ones go out at once into a buffer on the receiving side; large ones wait until the receiver is ready. Code that relies on eager sending can suddenly deadlock with bigger data.
+**Usage:** "It hangs above 64 KB because the sends switch from the eager to the rendezvous protocol."
+**Related:** blocking communication, deadlock, latency, point-to-point communication
+**Plain:** Short messages are sent straight away, while long ones first ask whether the other side is ready.
+**Simple:** A postcard goes straight in the letterbox, but for a sofa the courier calls first.
+
+### communicator splitting (MPI_Comm_split)
+**Meaning:** Dividing a group of MPI processes into smaller groups with their own numbering, for example one per node, per matrix row or per coupled model. Collective operations then involve only that group.
+**Usage:** "Use communicator splitting to get one group per node and let its first rank do the I/O."
+**Related:** communicator, rank, collective operation, process grid
+**Plain:** A large team of processes is divided into smaller teams that can talk among themselves.
+**Simple:** Breakout rooms in a video call: each group has its own conversation and its own speaker order.
+
+### OpenMP tasks (task construct, taskloop)
+**Meaning:** OpenMP units of work that any thread in the team can run later, suited to recursion, trees and irregular loops that a plain parallel for can't express. Dependencies can be declared; very small tasks lose to overhead.
+**Usage:** "Create OpenMP tasks for the tree traversal and stop spawning below depth 10."
+**Related:** OpenMP, task parallelism, fork-join parallelism, load imbalance
+**Plain:** Pieces of work are put in a pool, and whichever helper is free takes the next one.
+**Simple:** Chores on slips of paper in a jar: whoever is done draws another.
+
+### OpenCL (Open Computing Language)
+**Meaning:** A Khronos standard for running compute kernels on CPUs, GPUs, FPGAs and other accelerators from many vendors. It is widely supported but has lost ground in HPC to CUDA, HIP and SYCL, and Apple has deprecated it.
+**Usage:** "The FPGA board still wants OpenCL, everything else moved to SYCL."
+**Related:** CUDA, SYCL / oneAPI, HIP / ROCm, heterogeneous computing
+**Plain:** A common language for having different kinds of computer chips do calculations.
+**Simple:** A recipe written so that it works on gas, electric and camping stoves alike.
+
+### Chapel (parallel programming language)
+**Meaning:** An open-source parallel language, started at Cray, with built-in constructs for distributed arrays, data parallelism and tasks across many nodes. Code reads like a single global program instead of explicit message passing.
+**Usage:** "The Chapel version distributes the array in one line, our MPI version needs two hundred."
+**Related:** PGAS, SPMD, data parallelism, Julia
+**Plain:** A programming language made for supercomputers. The programmer describes the whole job, and the language spreads it over many computers.
+**Simple:** Telling a foreman "paint the fence" instead of giving every painter a separate plan.
+
+### Fortran coarrays (coarray Fortran)
+**Meaning:** Parallel features built into Fortran since the 2008 standard, where copies of a program, called images, access each other's data with square brackets. A lighter alternative to MPI for some codes, depending on compiler support.
+**Usage:** "The halo exchange is two lines with Fortran coarrays."
+**Related:** Fortran, PGAS, one-sided communication, halo exchange
+**Plain:** A built-in way for several running copies of a Fortran program to read and write each other's data directly.
+**Simple:** Colleagues with open desks: you may take a file from desk 3 without writing a request.
+
+### GPUDirect RDMA (GPU-direct networking)
+**Meaning:** An NVIDIA technology that lets network adapters read and write GPU memory directly, without a detour through CPU memory. It lowers latency and raises bandwidth between GPUs on different nodes, if driver, adapter and PCIe layout fit.
+**Usage:** "Bandwidth halves when GPUDirect RDMA is off, because everything is staged through the host."
+**Related:** RDMA, GPU-aware MPI, InfiniBand, NCCL
+**Plain:** Graphics cards in different computers exchange data directly over the network, without the main processor passing it on.
+**Simple:** A direct flight instead of changing planes with all your luggage.
+
+### mini-app (proxy app)
+**Meaning:** A small program that imitates the main computation pattern of a large scientific code. It is used to test new hardware, compilers and programming models without porting hundreds of thousands of lines.
+**Usage:** "Port the mini-app to the new GPU first, then we decide about the full code."
+**Related:** benchmarking methodology, performance portability, HPL / HPCG benchmarks, stencil computation
+**Plain:** A small stand-in for a huge program that behaves similarly. Experiments with it are quick and cheap.
+**Simple:** A test kitchen tries the new oven with one tray before the whole bakery switches.

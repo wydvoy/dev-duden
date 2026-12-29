@@ -508,3 +508,171 @@
 **Related:** Direct3D 12 (D3D12, DirectX 12), indirect draw (ExecuteIndirect), GPU-driven rendering
 **Plain:** A way for the graphics chip to decide on its own what extra work to do next, without asking the main processor.
 **Simple:** A kitchen where cooks hand dishes straight to the next station, without waiting for the head chef.
+
+### resizable BAR (ReBAR, Smart Access Memory)
+**Meaning:** A PCI Express feature that lets the CPU address all of the graphics card's memory instead of a small window, typically 256 MB. Engines can write directly into video memory and skip some staging copies, if CPU, board and driver support it.
+**Usage:** "With resizable BAR we write instance data straight to VRAM, otherwise we fall back to an upload heap."
+**Related:** GPU memory heaps, staging buffer, write-combined memory, readback
+**Plain:** A setting that gives the main processor access to all of the graphics card's memory at once, instead of a small part.
+**Simple:** Opening the whole warehouse door instead of passing goods through a small hatch.
+
+### validation layers (D3D12 debug layer, Vulkan validation)
+**Meaning:** Optional software between an app and a graphics API that checks for wrong usage, such as missing barriers or invalid parameters, and reports it. Drivers skip most of these checks, and the layers are too slow for release builds.
+**Usage:** "Run it with validation layers first, it may only work by luck on that driver."
+**Related:** Vulkan, Direct3D 12, resource barrier, render capture
+**Plain:** A checking tool that watches how a program talks to the graphics card and reports mistakes. It is used only during development.
+**Simple:** A driving instructor in the passenger seat who comments on every missed mirror check.
+
+### device lost (device removed, DXGI_ERROR_DEVICE_REMOVED)
+**Meaning:** The state in which the graphics device can no longer be used, for example after a GPU hang, driver update or unplugged external GPU. The app must recreate the device and all its resources or exit cleanly.
+**Usage:** "Handle device lost by saving, rebuilding the device and reloading the level."
+**Related:** device object, GPU breadcrumbs, GPU resource lifetime, crash handler
+**Plain:** The connection to the graphics card has broken off. The program has to start its graphics from scratch or close.
+**Simple:** The projector dies mid-talk: a new one must be connected and every slide loaded again.
+
+### GPU breadcrumbs (GPU crash markers, DRED)
+**Meaning:** Small markers a command list writes to memory as the GPU executes it, so after a hang the last finished step is known. D3D12's Device Removed Extended Data, or DRED, can record them automatically.
+**Usage:** "The GPU breadcrumbs end at the particle dispatch, so look for an endless loop there."
+**Related:** device lost, command list, render capture, crash handler
+**Plain:** The graphics card leaves small marks as it works. After a crash, they show how far it got.
+**Simple:** A hiker signs the book at each hut, so rescuers know where to start looking.
+
+### GPU residency (residency management, MakeResident)
+**Meaning:** Whether a resource is currently in memory the GPU can access. In Direct3D 12 the app decides what to evict and bring back; going over the video memory budget causes paging and heavy stutter.
+**Usage:** "We're 500 MB over budget, so residency thrashes every time the camera turns."
+**Related:** GPU memory budget, eviction, texture streaming pool, sparse resource
+**Plain:** The question whether some data is currently in the graphics card's own memory or has been moved out to make room.
+**Simple:** A small desk: the folder you need may be on it or back in the cabinet.
+
+### sparse resource (tiled resource, reserved resource, partially resident texture)
+**Meaning:** A texture or buffer with a large virtual size where only some tiles are backed by real GPU memory. It is the hardware basis for virtual texturing, sparse shadow maps and volumes; updating the tile mappings can be slow.
+**Usage:** "The shadow map is a 16K sparse resource, but only the visible tiles have memory."
+**Related:** virtual memory, GPU residency, texture streaming pool, bindless rendering
+**Plain:** A huge image that exists in full only on paper. Memory is used just for the pieces that are really needed.
+**Simple:** A hotel with a thousand room numbers that only furnishes the rooms guests have booked.
+
+### transient resource (transient attachment)
+**Meaning:** A render target or buffer that is only needed for part of one frame. A frame graph can place several of them in the same memory when their lifetimes don't overlap, saving a lot of video memory.
+**Usage:** "Mark the blur targets as transient resources so they share memory with the shadow atlas."
+**Related:** frame graph, resource aliasing, memoryless attachment, render target view
+**Plain:** A picture the graphics card needs only briefly within a frame. Afterwards its space is used for something else.
+**Simple:** One meeting room booked by three teams in a row, instead of building three rooms.
+
+### memoryless attachment (lazily allocated memory, tile memory)
+**Meaning:** A render target on tile-based GPUs that exists only in fast on-chip tile memory and never gets system memory. It suits depth or MSAA data that isn't needed after the pass, saving memory and bandwidth.
+**Usage:** "Make the MSAA color target a memoryless attachment, only the resolved image is stored."
+**Related:** load/store action, transient resource, render pass, multisample anti-aliasing
+**Plain:** Temporary picture data stays inside the graphics chip and is never written to main memory. This saves power on phones.
+**Simple:** Doing the sum in your head and writing down only the result.
+
+### Vulkan dynamic rendering (VK_KHR_dynamic_rendering)
+**Meaning:** A way to start rendering in Vulkan by naming the attachments directly, without creating render pass and framebuffer objects beforehand. It became core in Vulkan 1.3 and makes pipeline management much simpler.
+**Usage:** "We dropped 2,000 lines of render pass caching after moving to dynamic rendering."
+**Related:** Vulkan, render pass, framebuffer, pipeline state object
+**Plain:** A newer, simpler way to tell the graphics card where to draw. Fewer things have to be prepared in advance.
+**Simple:** Telling the taxi driver the address as you get in, instead of filing a route plan the day before.
+
+### graphics pipeline library (GPL, VK_EXT_graphics_pipeline_library)
+**Meaning:** A Vulkan extension that compiles parts of a graphics pipeline separately and links them quickly later. Shaders can be compiled when loaded instead of at first draw, which greatly reduces stutter; DXVK relies on it.
+**Usage:** "With graphics pipeline library support the first-use hitch is gone."
+**Related:** pipeline cache, pipeline state object, shader compilation, shader variant explosion
+**Plain:** Parts of the drawing instructions are prepared in advance and joined quickly when needed. The game then stutters less.
+**Simple:** Prefabricated wall sections that are bolted together on site in a morning.
+
+### Vulkan descriptor heap (VK_EXT_descriptor_heap)
+**Meaning:** A Vulkan extension from 2026 that puts descriptors directly into two memory heaps, one for samplers and one for all other resources, instead of descriptor sets. It is intended to replace VK_EXT_descriptor_buffer and resembles the Direct3D 12 model.
+**Usage:** "The new backend uses the Vulkan descriptor heap where available and descriptor sets everywhere else."
+**Related:** descriptor binding, bindless rendering, Vulkan, Direct3D 12
+**Plain:** A newer way to give the graphics card its list of images and buffers. The list is kept in ordinary memory that the program manages itself.
+**Simple:** Replacing filled-in request forms with one open shelf where everything has a number.
+
+### buffer device address (GPU pointer, BDA)
+**Meaning:** A 64-bit GPU address of a buffer that shaders can store, pass around and read through like a pointer. It allows linked data and simpler binding, but a wrong address can hang the GPU instead of just reading zero.
+**Usage:** "Pass one buffer device address in push constants and let the shader find the rest."
+**Related:** bindless rendering, storage buffer, vertex pulling, device lost
+**Plain:** The graphics card gets the exact memory location of data and can go there directly. A wrong location can crash it.
+**Simple:** Giving someone GPS coordinates instead of a guided tour.
+
+### vertex pulling (programmable vertex fetching)
+**Meaning:** Reading vertex data from buffers inside the vertex shader using the vertex index, instead of describing a fixed vertex layout to the API. It enables custom packing and suits bindless, GPU-driven rendering.
+**Usage:** "Vertex pulling lets us mix compressed and full vertices without a new pipeline."
+**Related:** buffer object, storage buffer, GPU-driven rendering, buffer device address
+**Plain:** The drawing program fetches the corner points of a shape itself, instead of having them delivered in a fixed form.
+**Simple:** A buffet where you take what you need, instead of a set menu brought to your seat.
+
+### specialization constant (function constant)
+**Meaning:** A constant in compiled shader code whose value is set when the pipeline is created, so the driver can optimize for it. Vulkan calls it a specialization constant, Metal a function constant. It avoids shipping many shader variants, though each value still needs its own pipeline.
+**Usage:** "Make the sample count a specialization constant instead of four separate shaders."
+**Related:** shader permutation management, pipeline state object, shader variant explosion, shader compilation
+**Plain:** A value left open in a finished graphics program and filled in just before use. One program can then serve several cases.
+**Simple:** A printed form letter with one blank that is filled in before mailing.
+
+### shader reflection (shader resource reflection)
+**Meaning:** Reading a compiled shader's inputs, buffers, textures and constant layouts from its metadata. Engines use it to build pipeline layouts, material editors and C++ structs automatically.
+**Usage:** "Generate the binding layout with shader reflection so it can't drift from the shader source."
+**Related:** shader compilation, descriptor binding, material system, uniform buffer
+**Plain:** A program looks into a finished graphics program to learn which data it needs. Nobody has to write that list by hand.
+**Simple:** Reading the ingredients on the packet instead of asking the baker.
+
+### copy queue (transfer queue, DMA queue)
+**Meaning:** A GPU queue dedicated to copying data, running alongside graphics and compute. It is ideal for uploading streamed textures without disturbing the frame, but needs a fence before the data is used.
+**Usage:** "Textures go through the copy queue, and the material switches once the fence signals."
+**Related:** command queue submission, staging buffer, GPU timeline, async compute
+**Plain:** A separate lane on the graphics card just for moving data. Drawing can continue undisturbed.
+**Simple:** A goods lift next to the passenger lift.
+
+### draw sort key (render sort key, draw bucket)
+**Meaning:** A packed integer describing a draw call's pass, material, pipeline and depth, so sorting these numbers produces an efficient draw order. Which field takes the highest bits decides what is grouped first.
+**Usage:** "Put the pipeline above depth in the draw sort key, state changes cost us more than overdraw."
+**Related:** draw call, transparency sorting, pipeline state object, render proxy
+**Plain:** Every item to be drawn gets a number that encodes its properties. Sorting the numbers puts similar items next to each other.
+**Simple:** Postcodes on letters: sort the numbers and all mail for one street ends up together.
+
+### D3D12 Agility SDK (DirectX 12 Agility SDK)
+**Meaning:** A package that lets a game ship a newer Direct3D 12 runtime with itself instead of waiting for a Windows update. Players on older supported Windows versions get new API features, although many still need matching drivers.
+**Usage:** "Update the Agility SDK in the build and check that the new feature is reported on our test cards."
+**Related:** Direct3D 12, platform capability query, work graphs, advanced shader delivery
+**Plain:** Games can bring the latest graphics software along. They don't have to wait until Windows itself is updated.
+**Simple:** Bringing your own good knife to a holiday flat, instead of hoping the kitchen has one.
+
+### advanced shader delivery (ASD, SODB, PSDB)
+**Meaning:** A Microsoft system that ships shaders already compiled for the player's hardware with the game download. Developers supply a State Object Database (SODB), which is compiled offline into Precompiled Shader Databases (PSDB). It targets first-run stutter, but needs store and driver support.
+**Usage:** "Upload the SODB with the package so players get advanced shader delivery."
+**Related:** D3D12 Agility SDK, pipeline cache, shader compilation, graphics pipeline library
+**Plain:** Graphics programs arrive ready-made for your device together with the game. The first start is faster and stutters less.
+**Simple:** A meal delivered cooked and hot, instead of a box of ingredients and a recipe.
+
+### wgpu (Rust WebGPU implementation)
+**Meaning:** An open-source graphics library in Rust that implements the WebGPU API on top of Vulkan, Metal, Direct3D 12 and OpenGL, and also runs in browsers. Bevy uses it, and it powers WebGPU in Firefox.
+**Usage:** "We build the tool on wgpu so the same renderer runs on desktop and web."
+**Related:** WebGPU, Dawn, WGSL, graphics abstraction layer
+**Plain:** A free building block for programs that draw graphics. The same code works on different computers and in the browser.
+**Simple:** One remote control that works with every brand of television in the house.
+
+### Dawn (Chromium WebGPU implementation)
+**Meaning:** Google's open-source C++ implementation of WebGPU, used by Chromium-based browsers and usable as a standalone native library. It translates calls to Direct3D, Metal or Vulkan.
+**Usage:** "Link Dawn for the native build and use the browser's WebGPU on the web."
+**Related:** WebGPU, wgpu, WGSL, graphics abstraction layer
+**Plain:** The part of Chrome that lets web pages use the graphics card. Other programs can use it too.
+**Simple:** An interpreter who works for one big hotel but can also be hired for private events.
+
+### WGSL (WebGPU Shading Language)
+**Meaning:** The shading language of WebGPU, a text format with a Rust-like syntax and strict checks for safe use on the web. Browsers translate it into the platform's native shader format.
+**Usage:** "The browser build needs WGSL, so we generate it from our existing shaders."
+**Related:** WebGPU, shader compilation, wgpu, Dawn
+**Plain:** The language used to write graphics programs for modern web browsers.
+**Simple:** The one official language at an international airport, whatever is spoken outside.
+
+### bgfx (cross-platform rendering library)
+**Meaning:** An open-source rendering library with a C and C++ API that hides Direct3D, Metal, Vulkan and OpenGL behind one draw-call-based interface. Suited to small engines and tools that don't need every modern API feature.
+**Usage:** "For a two-person engine, bgfx saves us writing four backends."
+**Related:** graphics abstraction layer, RHI, draw sort key, SDL GPU API
+**Plain:** A free library that lets one graphics program run on many kinds of devices.
+**Simple:** A power strip that hides which kind of wall socket the building has.
+
+### SDL GPU API (SDL3 GPU, SDL_GPU)
+**Meaning:** The graphics interface in SDL 3 that covers modern rendering and compute over Vulkan, Direct3D 12 and Metal. It offers command buffers and pipelines with far less setup than the native APIs, but shaders must be supplied in each backend's format.
+**Usage:** "The SDL GPU API is enough for our 2.5D renderer, no need for raw Vulkan."
+**Related:** graphics abstraction layer, bgfx, wgpu, command list
+**Plain:** A part of a popular free game library that draws modern graphics on many systems with much less preparation.
+**Simple:** A semi-automatic camera: more control than a phone, less fiddling than a studio setup.

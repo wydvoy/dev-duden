@@ -785,3 +785,157 @@ Browser fundamentals: the DOM and BOM, the render tree, the event loop, workers,
 **Related:** DSP (Digital Signal Processing), audio bank (sound bank), WebRTC (Web Real-Time Communication)
 **Plain:** The Web Audio API lets a web page make, mix and change sound, such as adding echo or drawing a sound wave, right in the browser.
 **Simple:** A mixing desk inside the browser: plug in sounds, turn knobs for volume and effects, and send the result to the speakers.
+
+### debouncing and throttling (debounce, throttle)
+**Meaning:** Two ways to limit how often a handler runs. Debouncing waits until events have stopped for a set time, while throttling runs at most once per interval during a steady stream of events.
+**Usage:** "Debounce the search box by 300 milliseconds and throttle the scroll handler."
+**Related:** event listener, requestAnimationFrame, INP, polling
+**Plain:** Two ways to stop a program reacting to every tiny event: wait for a pause, or react only every so often.
+**Simple:** A lift door that waits until people stop walking in, versus a bus that leaves every ten minutes.
+
+### Navigation API (window.navigation)
+**Meaning:** A browser API for single-page routing that fires one navigate event for links, form submissions, back and forward and scripted navigation. An app can intercept it, unlike the older History API, which needs link click handlers.
+**Usage:** "Move the router to the Navigation API and delete the global click listener."
+**Related:** History API, client-side routing, View Transitions API, SPA
+**Plain:** A browser feature that tells a web app about every move between pages in one place.
+**Simple:** One receptionist who sees every visitor, instead of a guard at each door.
+
+### contenteditable (editable region)
+**Meaning:** An HTML attribute that lets users edit an element's content directly in the page. It is the base of many rich text editors, but browsers differ in the markup they produce, so editors usually keep their own document model.
+**Usage:** "Don't store raw contenteditable HTML, let the editor library normalise it first."
+**Related:** rich text editor, HTML attribute, HTML sanitisation, DOM manipulation
+**Plain:** A switch that lets people type straight into a part of a web page.
+**Simple:** Handing out a printed page with a pencil and saying "write on it".
+
+### Page Visibility API (visibilitychange)
+**Meaning:** A browser API that reports whether a tab is visible or hidden and fires an event when that changes. Apps use it to pause polling or video and to save state, since the change to hidden is often the last reliable event.
+**Usage:** "Stop polling on visibilitychange, background tabs are half our traffic."
+**Related:** sendBeacon, bfcache, polling, requestAnimationFrame
+**Plain:** A way for a page to know whether you are looking at it or have switched to another tab.
+**Simple:** A street performer who takes a break when the audience walks away.
+
+### sendBeacon (Beacon API, navigator.sendBeacon)
+**Meaning:** A browser method that queues a small POST request to be sent in the background, even as the page is being left. It suits analytics, but the script cannot read the response.
+**Usage:** "Send the metrics with sendBeacon when the page becomes hidden, not on unload."
+**Related:** Page Visibility API, RUM, fetch
+**Plain:** A way for a page to post a last small message while you are leaving it.
+**Simple:** Dropping a postcard in the box on the way to the airport.
+
+### File System Access API (showOpenFilePicker)
+**Meaning:** A browser API that lets a web app, after the user picks a file or folder, read it and save changes back to the same place. Support for the pickers is limited to some browsers, so apps need a download fallback.
+**Usage:** "Use the File System Access API where available, otherwise fall back to a download."
+**Related:** OPFS, File API, PWA, browser compatibility
+**Plain:** A way for a website to open a file from your computer and save it back, once you allow it.
+**Simple:** Lending a colleague one folder from your cabinet, not the key to the office.
+
+### OPFS (Origin Private File System)
+**Meaning:** A storage area private to a site's origin, with fast file access from web workers and no permission prompt. It is not visible as normal files to the user and commonly backs in-browser databases such as SQLite compiled to WebAssembly.
+**Usage:** "Put the SQLite file in OPFS and run the queries in a worker."
+**Related:** IndexedDB, File System Access API, Web worker, WebAssembly
+**Plain:** A hidden storage space a website can use on your device for its own files.
+**Simple:** A staff locker at work: yours to use, but not on show in the lobby.
+
+### Web Locks API (navigator.locks)
+**Meaning:** A browser API that lets tabs and workers of the same origin request a named lock and run code while holding it. It prevents several tabs from doing the same work, such as refreshing a token at once.
+**Usage:** "Wrap the token refresh in a web lock so only one tab does it."
+**Related:** mutex, SharedWorker, BroadcastChannel API, token refresh
+**Plain:** A way for several open tabs of a site to take turns.
+**Simple:** The key to a petrol station toilet: only one person can hold it.
+
+### Web Share API (navigator.share)
+**Meaning:** A browser API that opens the operating system's share sheet for a link, text or files. It needs a user action such as a click, and support varies by platform.
+**Usage:** "Show the native share button when navigator.share exists, otherwise copy the link."
+**Related:** Clipboard API, PWA, browser compatibility
+**Plain:** A way for a website to open your device's normal share menu.
+**Simple:** Handing a letter to the hotel desk and letting them choose the courier.
+
+### React Context (context provider)
+**Meaning:** A React feature that passes a value from a provider to any component below it without threading props through each level. Every consumer re-renders when the value changes, so fast-changing state is often better kept elsewhere.
+**Usage:** "Put the theme in React Context, but keep the cursor position out of it."
+**Related:** prop drilling, global state, Zustand, unnecessary re-render
+**Plain:** A way to share information with many parts of a page without handing it down step by step.
+**Simple:** A notice board everyone in the building can read, instead of whispering from floor to floor.
+
+### custom hook (React custom hook)
+**Meaning:** A JavaScript function, named with the prefix use, that calls other React hooks to package reusable stateful logic. Each component that calls it gets its own independent state.
+**Usage:** "Move the resize logic into a custom hook called useElementSize."
+**Related:** Hooks, side effect, higher-order component, component state
+**Plain:** A reusable bundle of behaviour that several parts of a page can use.
+**Simple:** A recipe card: everyone cooks from the same card but has their own pot.
+
+### stale closure (stale state in callbacks)
+**Meaning:** A bug where a function keeps using variables captured when it was created, although newer values exist. In React it often comes from a timer or effect with a missing dependency.
+**Usage:** "The counter sticks at one because the interval has a stale closure over count."
+**Related:** lambda capture, custom hook, side effect
+**Plain:** A mistake where code keeps working with old information it remembered earlier.
+**Simple:** Shopping from last week's list while the new one hangs on the fridge.
+
+### useMemo and useCallback (React memoization)
+**Meaning:** React hooks that cache a computed value or a function between renders until a dependency changes. They help with expensive work or memoized children, but add noise when used everywhere.
+**Usage:** "Drop that useMemo, adding two numbers is cheaper than comparing the dependencies."
+**Related:** memoization, unnecessary re-render, React Compiler, custom hook
+**Plain:** A way to keep a result and reuse it as long as nothing it depends on has changed.
+**Simple:** Keeping yesterday's sum on a sticky note until one of the numbers changes.
+
+### React portal (createPortal)
+**Meaning:** A React feature that renders a component's output into a different DOM node while keeping it in the same place in the React tree. Modals use it to escape clipping parents, and events still bubble to the React parent.
+**Usage:** "Render the dropdown through a portal, the table's overflow is cutting it off."
+**Related:** dialog element, stacking context, CSS overflow, event bubbling
+**Plain:** A way to show part of a page somewhere else while it still belongs to its original section.
+**Simple:** A presenter on a big screen outside the hall who still answers to the event inside.
+
+### React transition (startTransition, useTransition)
+**Meaning:** A React mechanism that marks a state update as non-urgent, so rendering it can be interrupted by typing or clicking. The old view stays on screen, with a pending flag, until the new one is ready.
+**Usage:** "Wrap the filter update in startTransition so typing stays responsive."
+**Related:** React Suspense, INP, optimistic UI, View Transitions API
+**Plain:** A way to tell a page that some updates can wait while it answers you first.
+**Simple:** A cashier who serves the customer at the till before restocking shelves.
+
+### reactive signals (fine-grained reactivity)
+**Meaning:** Reactive values that record which computations read them, so a change updates only those dependents instead of re-rendering a whole component tree. Solid, Preact, Angular and Svelte runes use this model.
+**Usage:** "With signals, only the price text updates when the quantity changes."
+**Related:** reactivity, Virtual DOM, SolidJS, unnecessary re-render
+**Plain:** Values that know who uses them and tell exactly those parts when they change.
+**Simple:** A newsletter sent to subscribers only, rather than knocking on every door.
+
+### Zustand (React state store)
+**Meaning:** A small state management library for React that keeps state in a store outside the component tree and exposes it through a hook with selectors. It needs far less setup than classic Redux and no provider.
+**Usage:** "Use Zustand for the editor state and leave server data in the query cache."
+**Related:** Redux, React Context, global state, TanStack Query
+**Plain:** A small tool for keeping a web app's shared information in one place.
+**Simple:** A shared fridge in a flat: anyone can take what they need or put something back.
+
+### server state vs client state
+**Meaning:** A distinction between data owned by a backend, of which the browser holds a possibly outdated copy, and data that lives only in the interface, such as an open menu. Server state needs caching, refetching and invalidation; client state does not.
+**Usage:** "Half our Redux store is server state, move it to a query library."
+**Related:** TanStack Query, stale-while-revalidate, component state, optimistic UI
+**Plain:** The difference between information borrowed from a server and information that only exists on your screen.
+**Simple:** The library's book on your desk versus the bookmark you put in it.
+
+### rich text editor (WYSIWYG editor)
+**Meaning:** A text field that lets users format content visually with headings, lists, links and images. Production editors keep a structured document model, and saved HTML must still be sanitized before display.
+**Usage:** "Store the rich text editor content as JSON and render HTML from it."
+**Related:** contenteditable, HTML sanitisation, CMS, CRDT
+**Plain:** A writing box on a website with buttons for bold, lists and pictures.
+**Simple:** Writing in a word processor instead of on a typewriter.
+
+### WebMCP (page tools for AI agents)
+**Meaning:** A proposed browser API with which a page can expose its functions as described tools that AI agents call directly, instead of guessing from the visual interface. It is still experimental, so sites need to work without it.
+**Usage:** "Expose the booking search through WebMCP so an agent doesn't have to click through the calendar."
+**Related:** MCP, tool calling, browser compatibility, accessibility tree
+**Plain:** A proposed way for websites to tell AI assistants what they can do and how to ask for it.
+**Simple:** A restaurant handing a delivery service an order form instead of making it read the menu through the window.
+
+### browser extension (add-on, Manifest V3)
+**Meaning:** A small program installed into the browser that can change pages, add buttons or react to browser events within the permissions it declares. Current Chrome extensions use Manifest V3, which replaces persistent background pages with service workers and bans remotely hosted code.
+**Usage:** "Our browser extension only needs access to the active tab, don't request all sites."
+**Related:** content script, service worker, web app manifest, least privilege
+**Plain:** A small extra you install in your browser to give it new abilities.
+**Simple:** A clip-on lamp for a book: the book stays the same, you just read it better.
+
+### content script (extension content script)
+**Meaning:** A browser extension script that runs inside web pages and can read and change their DOM. It lives in an isolated JavaScript world and passes messages to the extension's other parts for privileged work.
+**Usage:** "The content script finds the price, then messages the service worker to do the lookup."
+**Related:** browser extension, DOM manipulation, postMessage, service worker
+**Plain:** The part of a browser add-on that works directly on the page you are viewing.
+**Simple:** An interpreter sitting at the table with you, phoning the office when something needs approval.

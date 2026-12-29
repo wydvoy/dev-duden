@@ -43,3 +43,24 @@ Terms for functional safety standards and certification in embedded systems.
 **Related:** functional safety, risk management, requirements traceability
 **Plain:** A rulebook for how software in medical devices must be planned, built, tested and maintained, with stricter rules for riskier devices.
 **Simple:** Like stricter hygiene rules for an operating theatre than for a waiting room.
+
+### Cyber Resilience Act (CRA)
+**Meaning:** An EU regulation setting cybersecurity duties for products with digital elements, including connected devices and their firmware. Manufacturers have had to report actively exploited vulnerabilities and severe incidents since 11 September 2026; most other duties apply from 11 December 2027.
+**Usage:** "For the Cyber Resilience Act we need a support period and a way to ship security updates."
+**Related:** SBOM, OTA, CE Marking, Secure boot
+**Plain:** A European law that makes makers of digital products responsible for keeping them secure.
+**Simple:** Like the duty to recall a car with faulty brakes, but for software holes in gadgets.
+
+### RoHS (Restriction of Hazardous Substances)
+**Meaning:** An EU directive limiting substances such as lead, mercury and cadmium in electronic equipment. It is why most products use lead-free solder, which melts at higher temperatures than leaded solder.
+**Usage:** "That connector isn't RoHS compliant, so we can't ship it in the EU."
+**Related:** soldering, CE Marking, bill of materials
+**Plain:** A European rule that keeps certain poisonous materials out of electronics.
+**Simple:** The list of ingredients banned from children's toys.
+
+### pre-certified radio module (modular approval, FCC ID)
+**Meaning:** A shielded wireless module that already holds radio approvals such as an FCC modular grant. Using it as specified saves much testing, but the finished product still needs its own checks, and changing the antenna can void the approval.
+**Usage:** "Take the pre-certified module, a custom RF design adds months of testing."
+**Related:** antenna matching, EMI/EMC, CE Marking, ESP32
+**Plain:** A ready-made radio part that has already passed official tests. This saves time and money.
+**Simple:** Buying a tested car seat instead of sewing your own and arranging the crash tests.

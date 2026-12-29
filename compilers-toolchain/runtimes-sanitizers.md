@@ -529,3 +529,31 @@
 **Related:** incremental garbage collection (incremental GC), write barrier, mark and sweep, concurrent garbage collection
 **Plain:** A way for automatic memory clean-up to keep track of its progress by sorting items into three groups: not checked, being checked and done.
 **Simple:** Sorting mail into three trays: unopened, opened but not answered, and fully handled, so you can stop and resume any time.
+
+### GWP-ASan (sampling heap checker)
+**Meaning:** A sampling allocator feature that places a small random share of heap allocations next to guard pages, to catch use-after-free and overflows in production at very low cost. A single machine rarely hits a bug, but a large fleet does; despite the name, it is not AddressSanitizer.
+**Usage:** "GWP-ASan reported a use-after-free from the field that our tests never triggered."
+**Related:** AddressSanitizer, heap buffer overflow, use-after-free, guard page
+**Plain:** A safety check that watches only a few random spots, so it's cheap enough to run for real users.
+**Simple:** Random ticket inspections: most rides go unchecked, but across a whole city cheaters get caught.
+
+### TypeSanitizer (TySan)
+**Meaning:** A Clang sanitizer that detects violations of C and C++ strict aliasing rules at runtime by tracking the type of each memory location in shadow memory. It finds bugs that otherwise appear only as strange behavior at high optimization levels.
+**Usage:** "Run the codec under TypeSanitizer before we remove -fno-strict-aliasing."
+**Related:** strict aliasing rule, type-based alias analysis, sanitizer, shadow memory
+**Plain:** A checker that notices when a program treats stored data as a different kind than it is.
+**Simple:** A cloakroom attendant who objects when you hand in an umbrella ticket and ask for a coat.
+
+### RealtimeSanitizer (RTSan)
+**Meaning:** A Clang sanitizer that reports calls with unpredictable duration, such as memory allocation, locks or system calls, inside functions marked nonblocking. It is aimed at audio and other real-time code.
+**Usage:** "RealtimeSanitizer caught a hidden malloc in the audio callback."
+**Related:** sanitizer, audio callback, allocator, real-time operating system
+**Plain:** A checker that finds actions that might take too long in code that must never be late.
+**Simple:** A referee on a relay team who blows the whistle if anyone stops to tie their shoes.
+
+### Clang Static Analyzer (scan-build)
+**Meaning:** A tool that explores possible paths through C, C++ and Objective-C code without running it, to find bugs such as null dereferences and leaks. It reports the path that leads to each bug; it is slower than normal warnings and can raise false alarms.
+**Usage:** "The Clang Static Analyzer shows a path where the buffer is freed twice after an early return."
+**Related:** clang-tidy, symbolic execution, abstract interpretation, warning flags
+**Plain:** A tool that thinks through what a program could do and points out where it might go wrong.
+**Simple:** A chess player who sees the losing move several turns ahead without playing the game.

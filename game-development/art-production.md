@@ -134,3 +134,38 @@ Terms for game art roles, tools, file formats and the art pipeline.
 **Related:** high-poly and low-poly (polycount), draw call, texture memory (texture budget), technical artist (tech art)
 **Plain:** Limits on how detailed and heavy the art in each scene can be, so the game runs smoothly.
 **Simple:** Like a weight limit for luggage: you can pack what you like as long as the bag stays under it.
+
+### character artist
+**Meaning:** The artist who builds playable characters, enemies and creatures from concept to game-ready model: sculpt, retopology, UVs, baking, textures and often clothes and hair. Close work with rigging and animation keeps the result able to move.
+**Usage:** "Ask the character artist for a rough mesh now, so animation can test the cape early."
+**Related:** environment artist, digital sculpting, retopology, technical animator
+**Plain:** The person who builds the people and creatures of a game in 3D.
+**Simple:** Like a puppet maker who carves the figure, sews its clothes and leaves room for the strings.
+
+### environment artist (prop artist, world artist)
+**Meaning:** The artist who creates the places in a game: modular buildings, terrain, props, materials and their arrangement in the level. In larger teams props, materials and world assembly are separate specialities.
+**Usage:** "The environment artist can start the art pass once the blockout has survived two playtests."
+**Related:** set dressing, modular kit, art pass, level design
+**Plain:** The person who builds and decorates the places you walk through in a game.
+**Simple:** Like a film set builder: the actors come and go, but every wall and teacup is theirs.
+
+### lighting artist
+**Meaning:** The artist who places and tunes light, exposure, fog and colour in levels and cutscenes to guide players, set mood and stay within the performance budget. The work depends on finished materials, so it is often squeezed near the end.
+**Usage:** "Give the lighting artist final materials first, or the whole level gets lit twice."
+**Related:** motivated lighting, light baking, color script, post process volume
+**Plain:** The person who decides where light falls in a game and how each place feels.
+**Simple:** Like the lighting technician at a concert: same stage, but suddenly it's intimate, eerie or wild.
+
+### technical animator (rigger, tech animator)
+**Meaning:** A specialist between animation and code who builds rigs, skinning, export tools and in-engine animation graphs. The role solves deformation problems and keeps animations cheap enough to run.
+**Usage:** "The technical animator can add twist bones, so animators don't have to fake the forearm."
+**Related:** rigging, technical artist, animation state graph, control rig
+**Plain:** The person who gives game characters their digital skeleton and makes their animations work in the engine.
+**Simple:** Like the person who strings the puppet, so that the puppeteer can make it dance.
+
+### UI artist and UX designer (game UI/UX roles)
+**Meaning:** Two related roles: the UX designer decides what information players need and how menus flow, and the UI artist gives it its look, icons and motion. In small teams one person does both.
+**Usage:** "Let the UX designer test the inventory in grey boxes before the UI artist paints a single icon."
+**Related:** HUD, art bible, UI animation, focus testing
+**Plain:** One person plans how a game's menus work, the other makes them look good.
+**Simple:** Like an architect who decides where the doors go and a decorator who chooses the handles.

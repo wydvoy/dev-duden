@@ -644,3 +644,52 @@
 **Related:** reliable vs unreliable channels (ordered delivery), UDP (User Datagram Protocol), Mirror (Unity networking library)
 **Plain:** Tools that make a fast but unreliable way of sending internet data more dependable, letting a game choose which messages must arrive.
 **Simple:** Like posting most letters normally but sending the important ones by tracked mail.
+
+### network clock synchronization (server time sync)
+**Meaning:** Estimating the server's clock on each client from round-trip times, and gently adjusting it, so that both refer to the same tick. Prediction, interpolation and timed events depend on it, and sudden jumps show up as stutter.
+**Usage:** "Slew the clock by a few percent instead of snapping it, or everyone sees a hitch."
+**Related:** simulation tick number, ping / RTT, client prediction, interpolation delay
+**Plain:** Making sure a player's device and the server agree on what time it is in the game.
+**Simple:** Like two friends on the phone counting down to midnight, allowing for the delay on the line.
+
+### predicted projectile (client-predicted projectile)
+**Meaning:** A projectile shown immediately on the shooter's client while the server spawns the real one, with the two matched or merged later. Without it, slow shots feel delayed by a full round trip, but wrong predictions make shots vanish.
+**Usage:** "Predict the rocket locally and fast-forward the server's copy by half the ping."
+**Related:** client prediction, projectile physics, favor-the-shooter, server reconciliation
+**Plain:** The game shows your shot at once and checks with the server afterwards.
+**Simple:** Like a waiter who puts your drink down right away and enters the order into the till later.
+
+### latency masking (latency hiding, wind-up masking)
+**Meaning:** Covering network delay with animations, sounds or effects that start instantly while the client waits for the server's answer. A short wind-up can absorb the round trip so that players never notice it.
+**Usage:** "Give the spell a 150 millisecond wind-up; that hides most of the latency for free."
+**Related:** input-to-photon latency, VFX anatomy, client prediction, telegraphing
+**Plain:** Playing a small animation while the game waits for the server, so nobody notices the wait.
+**Simple:** Like a lift with mirrors in the lobby: the wait is the same, but you're busy fixing your hair.
+
+### lag switch (artificial lag)
+**Meaning:** A device or program used to interrupt one's own connection on purpose, so that opponents freeze or cannot react while the cheater keeps acting. Authoritative servers limit it by not accepting late or bunched inputs without checks.
+**Usage:** "His inputs arrive in bursts right before every fight; that looks like a lag switch."
+**Related:** packet loss, jitter, and latency, server validation, favor-the-shooter, cheating / anti-cheat
+**Plain:** Deliberately breaking your own connection to gain an unfair advantage.
+**Simple:** Like shouting pause in a snowball fight only when you're about to be hit.
+
+### maphack (information cheat, hidden data exposure)
+**Meaning:** A cheat class that reveals data the client already has but should not show, such as enemies behind walls or under the fog of war. The lasting remedy is not sending such data at all until it is needed.
+**Usage:** "If the client never gets hidden positions, a maphack has nothing to show."
+**Related:** interest management, fog of war, aimbot and wallhack, client-authoritative
+**Plain:** Cheating by showing hidden information that your device already received.
+**Simple:** Like a card dealer who sends every hand to every player and just asks them not to look.
+
+### reconnect handling (rejoin match, grace period)
+**Meaning:** Letting a player who lost connection return to the running match within a time limit, with their state kept and the world sent again. In the meantime a bot may take over, or the character stands idle.
+**Usage:** "Hold the slot for three minutes on disconnect, and only then count it as leaving."
+**Related:** late join / join in progress, leaver penalty, session, bots
+**Plain:** The game keeps your place for a while if your internet drops, so that you can come back.
+**Simple:** Like a friend who guards your cinema seat with a jacket while you get popcorn.
+
+### priority accumulator (network update prioritization)
+**Meaning:** A netcode scheme for deciding which objects are sent when a packet cannot hold all updates: each object gains priority the longer it waits, weighted by importance and distance. Without that growth, unimportant objects would never be updated.
+**Usage:** "Far crates never update under load; use a priority accumulator so they get a turn."
+**Related:** bandwidth budget, interest management, replication graph / dormancy, delta compression
+**Plain:** A fair way to choose which updates go first when not everything fits.
+**Simple:** Like an emergency room: urgent cases first, but waiting long enough also moves you up.

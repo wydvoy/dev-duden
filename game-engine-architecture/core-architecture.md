@@ -578,3 +578,66 @@
 **Related:** prefab, flyweight pattern, entity spawning (spawn)
 **Plain:** Making new things by copying an existing example that is already set up, rather than building each from scratch.
 **Simple:** Photocopying a filled-in form instead of writing out each copy by hand.
+
+### spiral of death (fixed timestep spiral)
+**Meaning:** A failure of fixed-timestep loops where simulating one step takes longer than the step itself, so each frame has to catch up more steps than the last. Limiting the catch-up steps or the frame time breaks it.
+**Usage:** "One slow frame triggered the spiral of death; clamp the accumulator to five physics steps."
+**Related:** fixed timestep, accumulator, delta time clamping, frame timing budget
+**Plain:** The game falls behind and tries to catch up, but catching up takes so long that it falls even further behind.
+**Simple:** Answering each day's unread mail takes two days, so the pile grows faster the harder you work.
+
+### delta time clamping (max delta time)
+**Meaning:** Limiting the elapsed time passed to a frame update, for example after a breakpoint or loading stall. The game briefly runs slower than real time instead of making one huge step that sends objects through walls.
+**Usage:** "Without delta time clamping the player falls through the floor when you drag the window."
+**Related:** delta time, spiral of death, variable timestep, frame-rate independence
+**Plain:** After a long pause, the game pretends that only a short time has passed. This avoids one giant jump that would break things.
+**Simple:** After a power cut, an electric clock carries on from where it stopped instead of racing its hands to catch up.
+
+### semi-fixed timestep (capped substeps)
+**Meaning:** A loop that splits a frame's elapsed time into steps no longer than a chosen maximum, with a shorter one for the remainder. It keeps physics stable, but because step sizes vary it isn't deterministic.
+**Usage:** "A semi-fixed timestep is fine for single player, but rollback needs a truly fixed one."
+**Related:** fixed timestep, variable timestep, delta time clamping, determinism
+**Plain:** Time is cut into pieces that never exceed a set length, and the last piece may be shorter. It is more stable, but not exactly repeatable.
+**Simple:** Cutting a plank into one metre pieces, with a shorter leftover at the end.
+
+### simulation and presentation separation (sim-view split)
+**Meaning:** Keeping the game's rules and state free of any rendering, audio or UI code, so the visible layer only reads state and reacts to events. It enables headless servers, replays and tests without graphics.
+**Usage:** "Because of the simulation and presentation separation we can run ten thousand matches overnight without a GPU."
+**Related:** headless build, determinism, render extraction, replay system
+**Plain:** The part that decides what happens is kept apart from the part that shows it. The game can then run even without a screen.
+**Simple:** A chess match follows the same rules whether it's played on a board, by post or just announced aloud.
+
+### game state stack (application state stack, screen stack)
+**Meaning:** A stack of high-level states such as menu, gameplay and pause, where the top one gets input and lower ones can stay frozen or visible. Popping a state returns to the previous one unchanged.
+**Usage:** "Push the inventory on the game state stack instead of adding another isPaused flag."
+**Related:** update order, engine events, loading screen, gameplay framework
+**Plain:** Screens such as menu, game and pause are piled on top of each other. Closing the top one brings you back to the one below.
+**Simple:** Opening a cookbook on top of your newspaper: close it and you're back at the same article.
+
+### deferred event queue (queued events, event queue pattern)
+**Meaning:** Storing events and handling them at a defined point in the frame instead of calling listeners immediately. It avoids reentrancy and ordering bugs, but listeners react later and the sender may already be gone.
+**Usage:** "Put damage events on the deferred event queue so a death handler can't modify the list we're iterating."
+**Related:** event bus, reentrancy guard, deferred commands, tick groups
+**Plain:** Messages are collected first and dealt with together at a fixed moment. Nothing gets interrupted halfway through.
+**Simple:** Questions go on a list and are answered at the end of the talk, not shouted in between.
+
+### layered configuration (config hierarchy, INI hierarchy)
+**Meaning:** Resolving engine settings from several sources in a fixed order, such as engine defaults, project, platform, user file and command line, where later layers override earlier ones. It helps to log which layer won.
+**Usage:** "The value is right in the project file, but the platform layer in the layered configuration overrides it."
+**Related:** engine configuration, console variable, engine profiles, configuration scripting
+**Plain:** Settings come from several places with a clear order of importance. The most specific one wins.
+**Simple:** A dress code: the company sets the basics, the department adds rules, and today's event has the last word.
+
+### background throttling (unfocused frame limit)
+**Meaning:** Lowering an application's frame rate or update rate while its window is unfocused or minimized to save power and heat. It has to be disabled for servers, network hosts and unattended test runs.
+**Usage:** "The second client only lags because background throttling caps it at 5 frames per second."
+**Related:** frame pacing, window and event loop, frame skip policy, engine profiles
+**Plain:** A game slows itself down while you use another window. That saves energy, but can confuse tests that run several copies.
+**Simple:** A shop that dims its lights and escalators while no customers are inside.
+
+### engine fork (modified engine source, engine divergence)
+**Meaning:** A studio's own changed copy of an engine's source code. It allows deep fixes and custom features, but every change makes merging the next official release harder, so teams keep edits small and clearly marked.
+**Usage:** "Our engine fork is two versions behind because the renderer changes conflict on every merge."
+**Related:** engine versioning, engine and game code separation, plugin architecture, engine build tool
+**Plain:** A team keeps its own altered version of a game engine. It can change anything, but adopting official updates becomes more work.
+**Simple:** A tailored suit fits perfectly, but you can't swap in next season's sleeves from the shop.

@@ -580,3 +580,94 @@
 **Related:** CUDA, Kernel (CUDA kernel), torch.compile (graph compilation)
 **Plain:** A programming tool for writing fast code for graphics chips using a language close to Python, without the hardest low-level details.
 **Simple:** Like a power tool that lets a hobbyist build furniture that once needed a master carpenter's hand tools.
+
+### SGLang
+**Meaning:** An open-source serving engine for language and multimodal models, known for RadixAttention, which automatically reuses cached prefixes across requests, and for fast structured output. It is a common alternative to vLLM.
+**Usage:** "Our agents share long prefixes, so SGLang gave us a much better cache hit rate."
+**Related:** vLLM, prefix caching, structured output, inference engine
+**Plain:** Software for running AI models for many users at once, which avoids repeating work it already did.
+**Simple:** A tour guide who tells the shared intro once and then answers each visitor separately.
+
+### MLX
+**Meaning:** Apple's open-source array and machine learning framework for Apple silicon, where CPU and GPU share one memory. It is widely used to run and fine-tune language models locally on Macs.
+**Usage:** "Grab the MLX build of the model, it runs faster on the MacBook than the generic one."
+**Related:** on-device inference, GGUF, unified memory, quantization
+**Plain:** Software from Apple for running AI models well on Mac computers.
+**Simple:** A recipe rewritten for the exact oven you have at home.
+
+### min-p sampling
+**Meaning:** A sampling rule that drops every token whose probability is below a set fraction of the most likely token's probability. The cutoff adapts: strict when the model is sure, loose when many options are plausible.
+**Usage:** "Use min-p at 0.05 for the story generator, top-p lets too much junk through at that temperature."
+**Related:** top-p sampling, top-k sampling, softmax temperature, sampling
+**Plain:** The AI ignores words that are far less likely than its best guess.
+**Simple:** Inviting only runners who finished close to the winner, however many that turns out to be.
+
+### post-training quantization (PTQ)
+**Meaning:** Reducing the numeric precision of a model after training, with no further training and at most a small calibration dataset. It is quick and cheap, but accuracy can suffer at very low bit widths.
+**Usage:** "Try post-training quantization to 4 bits first and only train again if the evals drop."
+**Related:** quantization, quantization-aware training, calibration data, GPTQ
+**Plain:** Shrinking a finished AI model by storing its numbers less precisely.
+**Simple:** Saving a finished photo as a smaller file, without taking the picture again.
+
+### quantization-aware training (QAT)
+**Meaning:** Training or fine-tuning a model while simulating low-precision arithmetic, so it learns to cope with rounding errors. It usually keeps more quality at low bit widths than quantizing afterwards but needs a training run.
+**Usage:** "The 4-bit version only holds up because the vendor did quantization-aware training."
+**Related:** post-training quantization, quantization, fine-tuning, INT4 quantization
+**Plain:** The AI model practises with rough numbers during training, so it still works well when shrunk.
+**Simple:** Rehearsing on the small stage you will actually perform on.
+
+### KV cache offloading
+**Meaning:** Moving cached attention keys and values from GPU memory to CPU memory, disk or a shared store and loading them back when a conversation continues. It avoids recomputing long prompts, as long as the transfer is faster than a new prefill.
+**Usage:** "With KV cache offloading a user who returns after ten minutes doesn't pay for the full prefill again."
+**Related:** KV cache, prefix caching, VRAM, prefill
+**Plain:** Parking the AI's notes about a conversation in cheaper storage and fetching them when it goes on.
+**Simple:** Moving a half-finished puzzle onto a tray instead of taking it apart.
+
+### multi-token prediction (MTP)
+**Meaning:** Training a model with extra heads that predict several upcoming tokens instead of one. At inference those predictions can act as drafts for speculative decoding, which speeds up generation without a separate draft model.
+**Usage:** "Enable the MTP heads for speculative decoding, they ship with the checkpoint."
+**Related:** speculative decoding, draft model, next-token prediction, latency
+**Plain:** The AI guesses several words ahead at once, which can make it faster.
+**Simple:** Reading music a few bars ahead instead of one note at a time.
+
+### OpenAI-compatible API
+**Meaning:** An endpoint that accepts the same request and response format as OpenAI's API, so existing clients work after changing the base URL, key and model name. Compatibility is often partial, especially for tools, caching and reasoning options.
+**Usage:** "vLLM exposes an OpenAI-compatible API, so just point the base URL at our server."
+**Related:** LLM API, LLM gateway, vLLM, adapter pattern
+**Plain:** Many AI services understand the same request format, so programs can switch between them easily.
+**Simple:** Third-party coffee capsules that fit the same machine, more or less.
+
+### model router service (OpenRouter, LiteLLM)
+**Meaning:** A hosted service or library that gives access to many model providers through one API, with shared billing or keys, fallbacks and usage tracking. Provider-specific features and data terms can differ behind the same model name.
+**Usage:** "Go through OpenRouter for the comparison, then we don't need five provider accounts."
+**Related:** LLM gateway, model routing, OpenAI-compatible API, fallback model
+**Plain:** One access point for AI models from many different companies.
+**Simple:** A travel site that books any airline, though baggage rules still depend on who flies you.
+
+### fallback model
+**Meaning:** A second model that takes over when the first is overloaded, rate limited or fails. Prompts and output parsing must be tested with both, because a silent switch can change quality and format.
+**Usage:** "If the primary returns overloaded twice, go to the fallback model and log it."
+**Related:** model routing, LLM gateway, retries, graceful degradation
+**Plain:** A backup AI that steps in when the main one is not available.
+**Simple:** The understudy who knows the lines but plays the part a little differently.
+
+### model alias and snapshot (pinned model version)
+**Meaning:** An alias is a model name that a provider can point to newer versions, while a dated or fixed snapshot always means the same version. Pinning a snapshot avoids surprise behaviour changes but requires planned upgrades.
+**Usage:** "Pin the snapshot in production and let only staging follow the alias."
+**Related:** model versioning, model deprecation, prompt regression
+**Plain:** You can ask for the newest version of an AI, or for one exact version that never changes.
+**Simple:** Ordering the soup of the day versus ordering the tomato soup.
+
+### model deprecation (model retirement)
+**Meaning:** A provider's announcement that a hosted model will be shut down on a given date, after which requests to it fail. Teams need to move to a successor and rerun their evals, since prompts may behave differently.
+**Usage:** "The model is retired in March, so schedule the eval run against its successor now."
+**Related:** model alias and snapshot, prompt regression, deprecation, eval suite
+**Plain:** An AI model gets an end date, after which it can no longer be used.
+**Simple:** Your usual bus line is discontinued: the new one goes the same way but stops elsewhere.
+
+### tokens per minute limit (TPM, RPM, usage tier)
+**Meaning:** A provider's cap on how many tokens and requests an account may use per minute, often rising with its usage tier. Long prompts can hit the token limit well before the request limit, resulting in 429 errors.
+**Usage:** "We're at 5 percent of the request limit but over on tokens per minute, shorten the context."
+**Related:** rate limiting, exponential backoff, Batch API
+**Plain:** The AI service limits how much text you can send each minute.
+**Simple:** A lift with a weight limit: three people with pianos fill it faster than ten without.

@@ -867,3 +867,45 @@
 **Related:** AAC (Advanced Audio Coding), loudness normalization, adaptive bitrate streaming (ABR)
 **Plain:** Versions of a common audio format designed to keep music and speech sounding good even with very little data.
 **Simple:** Like a skilled sketch artist who captures a face with just a few lines when paper is scarce.
+
+### AV2 (AOMedia Video 2)
+**Meaning:** The successor to AV1 from the Alliance for Open Media, with version 1.0 of the specification published in 2026. It targets better compression under a royalty-free policy, but adoption depends on fast encoders and new hardware decoders.
+**Usage:** "Track AV2, but keep shipping AV1 and H.264 until devices can decode it in hardware."
+**Related:** AV1, VVC, royalty-free codec, hardware decoder
+**Plain:** A newer way to shrink video even further than before. Many devices still need time to support it.
+**Simple:** A better way of folding clothes that your old suitcase does not have straps for yet.
+
+### JPEG XS
+**Meaning:** A lightweight, visually lossless codec with latency of a few video lines, designed for live production and professional video over IP. It uses far more bandwidth than delivery codecs in exchange for very low delay and complexity.
+**Usage:** "Send the camera feeds as JPEG XS, H.264 would add too much delay for the switcher."
+**Related:** mezzanine codec, SMPTE ST 2110, intra-only codec
+**Plain:** It shrinks professional video only a little, but almost instantly and without visible loss.
+**Simple:** Squeezing a sponge lightly as it passes, rather than stopping to wring it dry.
+
+### BD-rate (Bjontegaard delta rate)
+**Meaning:** The average bitrate difference between two encoders at equal measured quality, calculated from their rate-distortion curves. A negative value means the tested encoder needs less bitrate; the result depends on the content and quality metric.
+**Usage:** "The new preset gives a BD-rate of minus 6 percent on VMAF, but encodes twice as slowly."
+**Related:** rate-distortion optimization, VMAF, PSNR, convex hull
+**Plain:** A number showing how much less data one video encoder needs for the same picture quality.
+**Simple:** Comparing two cars by the fuel each needs for the same trips at the same speeds.
+
+### IAMF (Immersive Audio Model and Formats, Eclipsa Audio)
+**Meaning:** An open, royalty-free specification from the Alliance for Open Media for immersive audio that adapts to the listener's speakers or headphones. It supports channel-based and scene-based audio, and version 2, published in 2026, adds audio objects. Eclipsa Audio is the consumer brand name built on it.
+**Usage:** "Offer an IAMF track next to the stereo mix and let the player choose."
+**Related:** Dolby Atmos, object-based audio, binaural audio, AV1
+**Plain:** An open format for surround sound that adjusts itself to your speakers or headphones.
+**Simple:** Furniture plans that rearrange themselves to suit whichever room you live in.
+
+### ALAC (Apple Lossless Audio Codec)
+**Meaning:** Apple's lossless audio codec, open source since 2011 and usually stored in M4A files. It serves the same purpose as FLAC and is mostly chosen for compatibility with Apple software.
+**Usage:** "Convert the FLAC archive to ALAC for the iPhone library, no quality is lost."
+**Related:** FLAC, lossless compression, AAC
+**Plain:** A way to make music files smaller without losing any sound, used mainly on Apple devices.
+**Simple:** A vacuum bag for a duvet: smaller in the cupboard, exactly the same on the bed.
+
+### Ogg (Ogg container, .ogg)
+**Meaning:** An open container format from the Xiph.Org Foundation, most often holding Opus or Vorbis audio. The file extension therefore does not tell you which codec is inside.
+**Usage:** "The file is Ogg, but check whether it's Opus or Vorbis before you blame the decoder."
+**Related:** Opus, container, WebM, demuxing
+**Plain:** An open type of file wrapper for sound. Different kinds of compressed audio can sit inside it.
+**Simple:** A plain lunchbox: you recognise the box, but must open it to see the sandwich.

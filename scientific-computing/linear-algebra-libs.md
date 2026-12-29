@@ -846,3 +846,59 @@
 **Related:** algebraic multigrid (AMG), PETSc (Portable, Extensible Toolkit for Scientific Computation), preconditioner, MPI (Message Passing Interface)
 **Plain:** Free collections of software that help scientists solve gigantic equation systems on supercomputers.
 **Simple:** Like a big shared garage of specialist power tools that many workshops borrow from.
+
+### Givens rotation (plane rotation)
+**Meaning:** An orthogonal rotation in a plane of two coordinates, used to turn a single matrix entry into zero. Handy for sparse or nearly triangular matrices and for updating a QR factorization, where a Householder reflection would touch too much.
+**Usage:** "GMRES applies one Givens rotation per iteration to keep the Hessenberg matrix triangular."
+**Related:** Householder reflection, QR factorisation, GMRES, orthogonal / unitary matrix
+**Plain:** A small turn that affects only two rows of a table and makes one chosen number zero.
+**Simple:** Turning a crooked picture until one edge lines up, without touching the other pictures.
+
+### Woodbury matrix identity (Sherman-Morrison formula)
+**Meaning:** A formula that updates a matrix inverse or linear solve after a low-rank change, without starting over. Sherman-Morrison is the rank-one case. Repeated updates lose accuracy, so refactorize from time to time.
+**Usage:** "Only three rows changed, so apply the Woodbury matrix identity instead of refactoring."
+**Related:** matrix inverse, low-rank approximation, LU factorisation, quasi-Newton methods
+**Plain:** If only a small part of a big calculation changes, this formula corrects the old answer instead of computing everything again.
+**Simple:** One guest cancels, so you adjust the seating plan instead of redoing it from scratch.
+
+### Frobenius norm
+**Meaning:** The square root of the sum of all squared matrix entries, as if the matrix were one long vector. It is cheap to compute and common in error measures, but larger than or equal to the spectral norm, which measures maximum stretching.
+**Usage:** "Report the relative error in the Frobenius norm, we don't need an SVD for that."
+**Related:** norm, singular value decomposition, low-rank approximation, matrix inverse
+**Plain:** One number that says how large all the entries of a table are together.
+**Simple:** Judging a storm by the total rain over all gauges, not by the single wettest one.
+
+### Hadamard product (elementwise product)
+**Meaning:** Multiplying two arrays of the same shape entry by entry, unlike the matrix product. In NumPy the * operator does this for arrays, while @ is matrix multiplication, a classic source of bugs when porting MATLAB code.
+**Usage:** "That should be a matrix product, but * gives the Hadamard product here."
+**Related:** GEMM, broadcasting, einsum, outer product
+**Plain:** Two tables of equal size are multiplied box by box.
+**Simple:** Multiplying a price list by a quantity list, line by line.
+
+### truncated SVD (TSVD)
+**Meaning:** Keeping only the largest singular values and their vectors. It gives the best low-rank approximation of a given rank and also stabilizes ill-conditioned problems by discarding directions dominated by noise.
+**Usage:** "A truncated SVD with 40 modes keeps 99 percent of the energy."
+**Related:** singular value decomposition, low-rank approximation, Tikhonov regularization, Frobenius norm
+**Plain:** Only the most important patterns of a big table are kept and the rest is dropped. The table becomes much smaller but stays almost the same.
+**Simple:** A song summary with melody and beat only: you still recognize it at once.
+
+### GraphBLAS (graph algorithms in linear algebra)
+**Meaning:** A standard API that expresses graph algorithms as sparse matrix operations over custom add and multiply rules called semirings. Breadth-first search, for example, becomes repeated matrix-vector products.
+**Usage:** "Rewrite the reachability step in GraphBLAS and let the sparse kernels do the threading."
+**Related:** sparse matrix, SpMV, SpMM
+**Plain:** Networks of points and connections are stored as tables, so fast table calculations can answer questions about them.
+**Simple:** A flight network written as a grid of yes and no, where one multiplication shows all trips with one stop.
+
+### Python array API standard (array API, DLPack)
+**Meaning:** A common specification of array functions that libraries such as NumPy, CuPy and PyTorch can follow, so one piece of code runs on different backends. DLPack complements it by sharing array memory between libraries without copying.
+**Usage:** "Write it against the array API standard and the same function should run on CuPy too."
+**Related:** NumPy, CuPy, broadcasting, SciPy
+**Plain:** An agreement on how number tables are handled in Python. The same program can then use different calculation packages.
+**Simple:** Car makers agreeing on where the pedals go, so you can drive any model.
+
+### CuPy (NumPy on GPUs)
+**Meaning:** An open-source Python library that offers NumPy and SciPy style arrays running on GPUs, mainly through CUDA and also ROCm. Porting is often just a changed import, but small arrays and frequent transfers make it slower than the CPU.
+**Usage:** "Swap NumPy for CuPy and keep the data on the GPU until the end."
+**Related:** NumPy, CUDA, host-device transfer, Python array API standard
+**Plain:** A Python package that does familiar number crunching on the graphics card. It pays off for large amounts of data.
+**Simple:** A freight train instead of a van: brilliant for tons of cargo, silly for one parcel.

@@ -855,3 +855,38 @@ Card compliance, tokenisation, strong customer authentication, payment lifecycle
 **Related:** Dunning (dunning management), Recurring billing (subscription billing), retry policy (service retry)
 **Plain:** Smart retries means trying a failed subscription payment again later, at a time it's more likely to go through, instead of giving up.
 **Simple:** Calling a friend back in the evening instead of during work hours because they're more likely to pick up.
+
+### PSD3 and PSR (EU payment services reform)
+**Meaning:** The EU package that will replace PSD2: a directive on licensing and supervision, and a directly applicable regulation on conduct, fraud liability and authentication. Parliament adopted it in December 2026, and most rules apply 21 months after the texts enter into force.
+**Usage:** "Read the PSR fraud liability rules now, but keep building to PSD2 until they apply."
+**Related:** PSD2, SCA, open banking, SEPA
+**Plain:** New EU rules for payment companies that will take the place of the current ones.
+**Simple:** A new highway code that has been voted through, while drivers still follow the old one for now.
+
+### agentic commerce (agent checkout)
+**Meaning:** Shopping in which an AI agent finds, selects and pays for goods on a person's behalf. Open questions are how the agent proves its mandate, which limits apply and who is liable for a wrong purchase, and several competing protocols address them.
+**Usage:** "For agentic commerce we need a clean product feed and a checkout API before anything else."
+**Related:** WebMCP, tool calling, payment intent, API
+**Plain:** Letting an AI assistant shop and pay for you.
+**Simple:** Sending a teenager to the shop with a list and a fixed amount of cash.
+
+### Wero
+**Meaning:** A European payment wallet run by the European Payments Initiative, built on instant account-to-account transfers. It started with payments between people and is expanding to online shops in participating countries.
+**Usage:** "Add Wero next to cards for customers in Germany."
+**Related:** instant payments, SEPA, digital wallet, open banking
+**Plain:** A European way to pay by phone straight from your bank account.
+**Simple:** Handing cash across the table, except the notes travel from bank to bank.
+
+### Tap to Pay (SoftPOS)
+**Meaning:** Accepting contactless cards and wallets directly on an ordinary phone, with no separate card reader. The app must use a certified provider's kit, since the phone acts as the payment terminal.
+**Usage:** "The market stalls can use Tap to Pay on their phones instead of renting terminals."
+**Related:** POS, digital wallet, NFC, PCI DSS
+**Plain:** Using a normal phone as the card machine.
+**Simple:** A market seller who holds out their own phone, and you tap your card on it.
+
+### interchange-plus pricing (IC++)
+**Meaning:** A pricing model in which the merchant pays actual interchange and card network costs plus a fixed, visible markup from the processor. It is more transparent than one blended rate, but harder to forecast.
+**Usage:** "At our volume, interchange-plus is cheaper than the flat rate."
+**Related:** interchange, scheme fee, merchant service charge, acquirer
+**Plain:** Paying the real card costs plus a known extra, instead of one flat fee.
+**Simple:** A builder who bills materials at cost and adds a stated fee for the work.

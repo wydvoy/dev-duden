@@ -85,3 +85,101 @@ Terms for search engine optimization and how pages get found.
 **Related:** query string, web analytics, attribution, URL
 **Plain:** Extra tags at the end of a link that tell a website's statistics tool where a visitor came from, like a certain email or advert.
 **Simple:** Like a coupon code printed in one magazine, so the shop knows which magazine sent the customer.
+
+### SERP (search engine results page)
+**Meaning:** The page a search engine shows for a query, with ads, organic links, rich results, maps and AI answers. Features that answer the question directly can reduce clicks even when the ranking stays the same.
+**Usage:** "We're still first, but the SERP now shows an AI answer above us."
+**Related:** SEO, rich results, AI Overviews, featured snippet
+**Plain:** The page of results you see after searching.
+**Simple:** A shop shelf at eye level: being on it matters, but so does what stands in front.
+
+### rich results (rich snippets)
+**Meaning:** Search results with extra elements such as ratings, prices, images or event dates, drawn from a page's structured data. Valid markup makes a page eligible but guarantees nothing, and search engines retire result types.
+**Usage:** "Add product markup so prices can show up as rich results."
+**Related:** structured data, SERP, SEO, featured snippet
+**Plain:** Search results that show extras such as stars, prices or pictures.
+**Simple:** A menu entry with a photo and a price next to plain lines of text.
+
+### featured snippet (position zero)
+**Meaning:** A passage a search engine extracts from a page and shows prominently as the answer to a query. Clear headings followed by a direct answer can help, but the choice is up to the search engine.
+**Usage:** "Answer the question in the first two sentences if you want the featured snippet."
+**Related:** SERP, AI Overviews, rich results, semantic HTML
+**Plain:** A short answer from a website shown at the top of the search page.
+**Simple:** A librarian reading one paragraph aloud instead of handing you the book.
+
+### AI Overviews (AI search summaries)
+**Meaning:** AI-generated summaries shown at the top of some Google searches, with links to sources. Sites can be cited yet get fewer visits, so impressions and clicks drift apart.
+**Usage:** "Impressions are up and clicks are down since AI Overviews appeared for our guides."
+**Related:** SERP, generative engine optimization, featured snippet, RAG
+**Plain:** Answers written by AI at the top of the search results.
+**Simple:** A friend who read five reviews and tells you the gist, so you skip them.
+
+### generative engine optimization (GEO, AEO)
+**Meaning:** Work aimed at having content found, quoted and linked by AI search and chat assistants. Much of it overlaps with normal SEO: crawlable pages, clear answers, original facts and consistent information.
+**Usage:** "Before buying a GEO tool, check whether our robots.txt blocks the assistants."
+**Related:** SEO, AI Overviews, AI crawler, llms.txt
+**Plain:** Making a website more likely to be used and named in AI answers.
+**Simple:** Being the expert reporters call because your quotes are short and clear.
+
+### llms.txt
+**Meaning:** A proposed convention: a Markdown file at the site root that gives language models a short overview and links to clean versions of key pages. It is mostly used for documentation; Google Search says it ignores the file, so it does not affect rankings there.
+**Usage:** "Generate llms.txt from the docs index so coding assistants find the right page."
+**Related:** robots.txt, generative engine optimization, sitemap, Markdown
+**Plain:** A file that tells AI tools what a website offers and where to read it.
+**Simple:** A one-page site plan left at the gate for delivery drivers.
+
+### AI crawler (AI bot)
+**Meaning:** An automated client that collects pages for training AI models, for an AI search index or to answer one user's request. Operators use different user agents for these purposes, and robots.txt is a request, not a barrier.
+**Usage:** "Block the training AI crawler but let the search one through."
+**Related:** robots.txt, web scraping, bot detection, generative engine optimization
+**Plain:** A program that visits websites to gather text for AI systems.
+**Simple:** A visitor photocopying shelves of books for a library you'll never see.
+
+### backlink (inbound link)
+**Meaning:** A link from another website to yours. Search engines treat links from relevant, trusted sites as a sign of value, and bought or exchanged link schemes can lead to penalties.
+**Usage:** "One backlink from the framework's docs did more than fifty directory entries."
+**Related:** SEO, nofollow, E-E-A-T, SERP
+**Plain:** A link on someone else's website that leads to yours.
+**Simple:** A respected chef telling guests to try your restaurant.
+
+### nofollow (rel=nofollow, sponsored, ugc)
+**Meaning:** A link attribute telling search engines not to count the link as an endorsement. The related values sponsored and ugc mark paid links and user-written ones; Google treats all three as hints.
+**Usage:** "Add rel=ugc nofollow to links in comments, spammers lose interest."
+**Related:** backlink, SEO, rel="noopener" / rel="noreferrer", robots.txt
+**Plain:** A note on a link that says "I am not recommending this".
+**Simple:** Mentioning a restaurant in a story while adding that you never ate there.
+
+### noindex (robots meta tag)
+**Meaning:** A directive in a meta tag or the X-Robots-Tag header that keeps a page out of search results. The crawler must be able to fetch the page to see it, so also blocking it in robots.txt defeats the purpose.
+**Usage:** "Staging got indexed, add noindex and remove the robots.txt block."
+**Related:** robots.txt, crawlability and indexability, meta tag, canonical URL
+**Plain:** An instruction telling search engines not to list a page.
+**Simple:** An unlisted phone number: the line works, but it isn't in the directory.
+
+### crawl budget
+**Meaning:** The number of URLs a search engine is willing and able to fetch from a site in a period. It matters mainly for very large sites, where endless filter combinations can use it up before important pages are seen.
+**Usage:** "Faceted filters burn our crawl budget, block the combinations nobody searches for."
+**Related:** crawlability and indexability, robots.txt, sitemap, canonical URL
+**Plain:** How much of a website a search engine will read in a given time.
+**Simple:** A museum visitor with one hour: too many side rooms and they miss the masterpiece.
+
+### E-E-A-T (experience, expertise, authoritativeness, trustworthiness)
+**Meaning:** Criteria from Google's guidelines for human quality raters that describe what makes content credible. It is not a single ranking score, but it guides what the ranking systems try to reward.
+**Usage:** "Name the author and show the test data, health pages are judged hard on E-E-A-T."
+**Related:** SEO, backlink, generative engine optimization, structured data
+**Plain:** A checklist for whether a page comes from someone who knows the subject and can be trusted.
+**Simple:** Choosing a mountain guide by climbs done, training, reputation and honesty.
+
+### Google Search Console (GSC)
+**Meaning:** Google's free tool that shows site owners which queries bring impressions and clicks, which pages are indexed and what errors exist. It reports search performance, not what visitors do on the site.
+**Usage:** "Search Console says crawled, currently not indexed for half the glossary."
+**Related:** sitemap, crawlability and indexability, SERP, Core Web Vitals
+**Plain:** A free tool that shows how your website appears in Google Search.
+**Simple:** A shop owner's report on who looked at the window, not on who bought.
+
+### soft 404
+**Meaning:** A page that tells visitors nothing was found but returns a success status such as 200. Search engines may keep crawling it and treat it as an error; returning a real 404 or 410 fixes it.
+**Usage:** "Deleted products redirect to the homepage and count as soft 404s."
+**Related:** status code, crawl budget, SPA, crawlability and indexability
+**Plain:** A "not found" page that tells computers everything is fine.
+**Simple:** A shop with empty shelves and an "open" sign on the door.

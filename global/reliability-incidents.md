@@ -246,3 +246,24 @@ Terms for SLO/SLI management, incident response and reliability engineering.
 **Related:** SLO, SLI, penalty, remediation
 **Plain:** A formal contract between a provider and a customer sets out the expected level of service and what the customer gets if it isn't met. Internal targets and measurements support it.
 **Simple:** Your gym contract promises the pool is open daily; when it's closed for a week, you get a month free.
+
+### five whys (5 whys)
+**Meaning:** A root cause technique that asks "why" repeatedly until the answer is something the team can fix. It is quick, but follows a single chain, while incidents usually have several contributing causes.
+**Usage:** "The five whys ended at human error, so ask why the tool allowed it."
+**Related:** RCA, postmortem, Swiss cheese model, action item
+**Plain:** Asking "why" again and again until you reach the real cause.
+**Simple:** A child asking "but why?" until you admit you forgot to buy batteries.
+
+### Swiss cheese model
+**Meaning:** A picture of accidents in which each safeguard is a slice with holes, and harm occurs when the holes line up. It moves attention from one culprit to several weak layers.
+**Usage:** "Review, tests and the canary all missed it, a Swiss cheese model incident."
+**Related:** five whys, redundancy, blast radius, postmortem
+**Plain:** Accidents happen when several small gaps in protection line up.
+**Simple:** Several leaky umbrellas held on top of each other: you only get wet where all the holes meet.
+
+### normalization of deviance
+**Meaning:** The gradual process in which a team gets used to broken rules or warnings because nothing bad has happened yet. The term comes from a study of the Challenger space shuttle disaster.
+**Usage:** "We've ignored that red check for months, that's normalization of deviance."
+**Related:** alert fatigue, Swiss cheese model, flaky test, postmortem
+**Plain:** Slowly accepting something unsafe as normal because it went well so far.
+**Simple:** Driving with the warning light on until you no longer see it.

@@ -127,3 +127,45 @@ Vector, matrix and geometry terms used every day in gameplay code.
 **Related:** damage formula, critical hit, probability over many attempts, balance spreadsheet
 **Plain:** What you get on average if you try very often.
 **Simple:** Knowing that a coin toss for two euros is worth one euro.
+
+### atan2 (angle from direction)
+**Meaning:** A function that returns the angle of a direction from its y and x components, covering the full circle and avoiding division by zero. Mind the argument order, y first in most languages, and the jump between plus and minus 180 degrees.
+**Usage:** "Rotate the turret with atan2, then wrap the difference, or it spins the long way round."
+**Related:** polar coordinates, angle wrapping, signed angle, trigonometry
+**Plain:** A maths function that turns a direction, such as three right and four up, into an angle.
+**Simple:** Like reading a compass bearing from the instruction three streets east, four streets north.
+
+### arc-length parameterization (constant speed on a spline)
+**Meaning:** Mapping distance travelled to a curve's parameter, usually through a table of sampled lengths, so that objects move along a spline at even speed. It is also needed to space out fences or lamps evenly.
+**Usage:** "The camera rushes through the bend; build an arc-length table and move by metres."
+**Related:** Catmull-Rom spline, Bezier Curve, rail camera, spline tools
+**Plain:** A trick to move along a curved path at a steady speed.
+**Simple:** Like putting distance markers on a winding road, so that every kilometre really is a kilometre.
+
+### local space and world space (object space)
+**Meaning:** Two ways of giving positions: relative to an object's own origin and axes, or relative to the whole scene. Mixing them up is a frequent bug, for example when a child object is set to world coordinates as if they were local.
+**Usage:** "You assigned a world position to the local one, so the hat floats two streets away."
+**Related:** transform, local-to-world transform, model-view-projection, basis vectors
+**Plain:** Saying where something is from its owner's point of view or from the world's point of view.
+**Simple:** The steering wheel is always at the front of the car, but whether that points north or south depends on how you parked.
+
+### plane equation (signed distance to plane)
+**Meaning:** A flat surface described by its normal and an offset. Inserting a point gives its signed distance, which tells on which side it lies, and this is the basis of frustum culling, clipping, water levels and portals.
+**Usage:** "Six plane tests per bounding sphere and you know whether the object is in view."
+**Related:** frustum, surface normal, vector projection, bounding sphere
+**Plain:** A formula for a flat surface that tells you how far a point is in front of it or behind it.
+**Simple:** Like water level at the pool: the number tells how far above or below the surface you are.
+
+### uniform random point in a circle (square root trick)
+**Meaning:** Choosing random points evenly inside a disc by multiplying the disc's radius by the square root of a random number from 0 to 1. Without it points crowd together in the middle, because small rings have less area than large ones.
+**Usage:** "All the loot lands in the middle; you forgot the square root on the radius."
+**Related:** recoil and spread, polar coordinates, Poisson disk sampling, weighted random selection
+**Plain:** A small trick for scattering things evenly in a circle, not bunched in the centre.
+**Simple:** Like sprinkling cheese on pizza: the outer ring is bigger, so it needs more of it.
+
+### bell curve randomness (Gaussian random, dice sum)
+**Meaning:** Random values that cluster around an average, produced by a Gaussian function or simply by adding several dice. It suits heights, damage and weapon spread better than flat randomness, in which extremes are as common as the middle.
+**Usage:** "Roll three dice instead of one for villager height, and giants become rare."
+**Related:** input randomness vs output randomness, expected value, pseudo-random distribution, normal distribution
+**Plain:** Randomness in which middle values are common and extreme ones rare.
+**Simple:** Throw two dice: sevens turn up all the time, double sixes hardly ever.

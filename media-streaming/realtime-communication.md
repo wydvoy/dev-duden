@@ -685,3 +685,59 @@
 **Related:** WebRTC (Web Real-Time Communication), WebM, getUserMedia, WebCodecs
 **Plain:** A built-in browser tool that records your camera, microphone or screen into a video or audio file right inside a web page.
 **Simple:** Like pressing record on a camcorder, except the camcorder is your browser tab capturing your webcam.
+
+### LiveKit
+**Meaning:** An open-source WebRTC platform with an SFU server written in Go, client SDKs and a framework for realtime voice and video AI agents. It can be self-hosted or used as a managed cloud.
+**Usage:** "Run LiveKit for the rooms and let the voice agent join as another participant."
+**Related:** SFU, WebRTC, mediasoup, real-time voice model
+**Plain:** Ready-made building blocks for adding live voice and video calls to an app.
+**Simple:** Renting a finished conference centre, with rooms and microphones, instead of pouring concrete.
+
+### mediasoup
+**Meaning:** A low-level open-source SFU library for Node.js and Rust, with media handling in C++ worker processes. It deliberately leaves signalling and room logic to the application.
+**Usage:** "mediasoup gives us full control, but we have to write the signalling ourselves."
+**Related:** SFU, LiveKit, WebRTC signalling
+**Plain:** A building block for group video calls. It moves the video around, and developers add the rest.
+**Simple:** A powerful engine delivered without a car: fast, but you build the steering.
+
+### Jitsi Meet (Jitsi Videobridge)
+**Meaning:** An open-source video conferencing application that runs in the browser and can be self-hosted. Its media server, Jitsi Videobridge, is an SFU that forwards participants' streams.
+**Usage:** "Self-host Jitsi Meet if the calls must stay on our own servers."
+**Related:** SFU, WebRTC, LiveKit
+**Plain:** A free video meeting tool that an organisation can run on its own computers.
+**Simple:** Having a meeting room in your own house instead of booking one in a hotel.
+
+### SFrame (Secure Frame, end-to-end encrypted media)
+**Meaning:** A lightweight format, standardised in RFC 9605, for end-to-end encryption of whole media frames in group calls. An SFU can forward the media without the keys, although key distribution must be solved separately.
+**Usage:** "With SFrame the SFU still forwards video, but server-side recording stops working."
+**Related:** SFU, SRTP, WebRTC Encoded Transform, key exchange
+**Plain:** It locks call audio and video so that even the server passing them along cannot see or hear them.
+**Simple:** A courier delivering a locked box without ever holding the key.
+
+### WebRTC Encoded Transform (insertable streams, RTCRtpScriptTransform)
+**Meaning:** A browser API that lets code in a worker read and change encoded audio or video frames before packetisation and after reassembly. Typical uses are end-to-end encryption and attaching per-frame metadata.
+**Usage:** "Move the frame encryption to WebRTC Encoded Transform so it runs in a worker."
+**Related:** SFrame, transceiver, Web Worker
+**Plain:** It lets a web app step in and change call video after it is compressed but before it is sent.
+**Simple:** A checkpoint on the conveyor belt where each packed box can be opened or sealed again.
+
+### RED (redundant audio data, RFC 2198)
+**Meaning:** An RTP payload format that carries copies of earlier audio frames alongside the current one. A lost packet can be recovered from the next packet without retransmission, at the cost of extra bitrate.
+**Usage:** "Enable RED for Opus, voices stay clear even with heavy packet loss."
+**Related:** FEC, Opus, packet loss concealment, RTX
+**Plain:** Each packet of speech also includes the previous bit, so a lost one can be filled in.
+**Simple:** A series that begins each episode with a recap, in case you missed the last one.
+
+### SIP signalling (Session Initiation Protocol)
+**Meaning:** A text-based signalling protocol for setting up, changing and ending voice and video calls. It negotiates media through SDP while the audio usually travels separately over RTP, and it is the main bridge between WebRTC apps and telephone networks.
+**Usage:** "Connect the voice agent to a phone number through a SIP trunk."
+**Related:** SDP, RTP, G.711, signalling
+**Plain:** The set of messages phone systems use to ring, answer and hang up. The voice itself travels separately.
+**Simple:** The receptionist who connects two callers and then leaves the conversation.
+
+### G.711 (PCMU, PCMA, mu-law and A-law)
+**Meaning:** A telephony codec that carries 8 kHz audio at 64 kbit/s using logarithmic companding. It is simple and almost universally supported in phone systems, but limited to narrowband sound.
+**Usage:** "The transcripts are worse on phone calls because G.711 only gives us 8 kHz audio."
+**Related:** SIP signalling, Opus, sampling rate
+**Plain:** The classic sound format of telephone calls. It works almost everywhere but sounds muffled.
+**Simple:** Listening to an orchestra through a closed door: you follow the tune, but the sparkle is gone.

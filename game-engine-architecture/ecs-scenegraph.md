@@ -536,3 +536,73 @@
 **Related:** occlusion culling, portal culling, binary space partitioning (BSP)
 **Plain:** A list made ahead of time of which areas can possibly be seen from each place, so the game skips drawing the rest.
 **Simple:** In a house, from the kitchen you can only see the hall and dining room, so ignore the bedrooms.
+
+### slot map (handle map)
+**Meaning:** A container that stores values in an array and returns keys made of an index and a generation counter. Lookups, inserts and removals take constant time, and a key to a removed item is detected instead of reaching a new item in the same slot.
+**Usage:** "Store projectiles in a slot map so a stale handle returns nothing instead of someone else's bullet."
+**Related:** generational index, sparse set, entity handle, handle-based references
+**Plain:** A storage system that gives out numbered tickets. If the item is gone, the old ticket is recognized as invalid even when the place is used again.
+**Simple:** A cloakroom ticket with today's date: yesterday's number 12 doesn't get you today's coat.
+
+### EnTT (C++ ECS library)
+**Meaning:** A header-only C++ entity component system library built around sparse sets, also offering events, reflection and resource handling. Common in custom engines, and used in Minecraft Bedrock Edition.
+**Usage:** "We use EnTT groups for the hot transform and velocity loop."
+**Related:** sparse set, component pool, view, flecs
+**Plain:** A free, ready-made building block that programmers use to organize all the objects in a game world efficiently.
+**Simple:** Buying a well-designed shelving system instead of building every shelf from raw planks.
+
+### Flecs (C and C++ ECS library)
+**Meaning:** An open-source entity component system written in C with a C++ API, based on archetypes. It is known for built-in entity relationships, hierarchies, a rich query language and a web-based explorer.
+**Usage:** "With Flecs we query every ship docked to a planet of this faction directly."
+**Related:** archetype, entity relationships, component query, EnTT
+**Plain:** A free toolkit for organizing game objects that is especially good at describing how objects are connected to each other.
+**Simple:** A guest list that also records who came with whom, so you can ask for any family at once.
+
+### cached query (query cache)
+**Meaning:** An ECS query that remembers which archetypes match and is updated only when new archetypes appear. Repeated iteration becomes cheap, at the cost of some memory and slower archetype creation.
+**Usage:** "Create the cached query once at startup, not inside the update function."
+**Related:** component query, archetype, view, structural change
+**Plain:** The system remembers where the matching items are instead of searching again every time.
+**Simple:** After the first visit you know which aisles hold your groceries and go straight there.
+
+### archetype fragmentation (chunk fragmentation)
+**Meaning:** Having entities spread over many archetypes that each hold only a few, so memory chunks stay nearly empty and iteration loses its speed. Many tag combinations or shared component values are the usual cause.
+**Usage:** "Unique shared values per unit caused archetype fragmentation: 4,000 chunks with one entity each."
+**Related:** archetype, chunked storage, shared component, enableable components
+**Plain:** Objects are sorted into so many small groups that almost every container is nearly empty. Going through them becomes slow.
+**Simple:** Fifty moving boxes with one sock in each, instead of two boxes that are full.
+
+### exclusive system (exclusive world access)
+**Meaning:** An ECS system that gets full, direct access to the world and therefore can't run in parallel with any other. It is flexible, for example for scene loading, but every other system has to wait.
+**Usage:** "Save loading is an exclusive system, so keep it out of the regular frame."
+**Related:** system scheduler, read-write sets, structural change, entity command buffer
+**Plain:** A piece of work that may touch everything, so all other work has to stop while it runs.
+**Simple:** Polishing the whole dance floor: it only works while nobody is dancing.
+
+### system order ambiguity (ambiguity detection)
+**Meaning:** Two ECS systems that access the same data, at least one writing, without a declared order between them. The scheduler may choose either order, so results can differ between runs; some engines can report such pairs.
+**Usage:** "Turn on ambiguity detection, movement and knockback fight over velocity."
+**Related:** system ordering constraints, read-write sets, system scheduler, determinism
+**Plain:** Two steps change the same thing, and nobody said which comes first. The result can differ from one time to the next.
+**Simple:** A recipe that lists salting and tasting without saying which comes first.
+
+### entity remapping (entity reference remapping)
+**Meaning:** Replacing entity IDs stored inside components when a scene or prefab is loaded, copied or streamed in, because the new entities get different IDs. Forgotten fields then point to the wrong entity.
+**Usage:** "The cloned turret aims with the original's barrel; that field is missing from entity remapping."
+**Related:** entity handle, scene instantiation, prefab, serialized script state
+**Plain:** When a group of linked objects is copied, all links are updated to point at the copies instead of the originals.
+**Simple:** Photocopying a family tree for new people: every "child of" line must name the new parents.
+
+### dynamic AABB tree (dynamic bounding volume tree)
+**Meaning:** A binary tree of bounding boxes that supports inserting, moving and removing objects at runtime. Boxes are stored slightly enlarged so small movements need no update. Common in physics broadphases and spatial queries.
+**Usage:** "Moving objects go in the dynamic AABB tree, static geometry gets its own prebuilt one."
+**Related:** bounding volume, spatial partitioning, octree, uniform grid
+**Plain:** Objects are sorted into boxes within larger boxes, and moving objects can change place quickly. It helps to find what is near what.
+**Simple:** Parcels in crates in containers, with some padding so a parcel can shift without repacking the ship.
+
+### streaming source (streaming origin)
+**Meaning:** A point, usually the player or camera, around which world cells are loaded and unloaded. Extra sources can be placed ahead of time, for example at a teleport target, so the area is ready on arrival.
+**Usage:** "Add a second streaming source at the fast travel point before the fade out."
+**Related:** zone-based streaming, level streaming, world partitioning, priority loading
+**Plain:** The spot in a game world around which everything must be loaded. Usually that is where the player stands.
+**Simple:** The circle of light around a person with a lantern: whatever is near them becomes visible.

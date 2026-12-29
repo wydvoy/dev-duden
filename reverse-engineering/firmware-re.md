@@ -883,3 +883,45 @@ Extracting, identifying and debugging code that runs on embedded devices, bootlo
 **Related:** JFFS2, NAND OOB / ECC stripping (spare-area removal), NAND vs NOR flash, firmware extraction
 **Plain:** A way of storing files on a common type of memory chip, used in older Android phones, that keeps labels for each piece in a hidden side area.
 **Simple:** Like storing photos with a sticky note on the back of each one saying which album it belongs to.
+
+### SPI flash programmer (flashrom, CH341A, SOIC clip)
+**Meaning:** The usual low-cost way to read or write a board's SPI flash: a programmer such as the CH341A, a clip on the chip and software such as flashrom. Check the voltage first, because 1.8 V chips can be damaged by 3.3 V.
+**Usage:** "Read the chip twice with flashrom and compare the dumps before you trust the clip."
+**Related:** SPI, flash dump, in-system programming, chip-off
+**Plain:** A small device and a clamp that read out a memory chip directly on the board.
+**Simple:** Jumper cables for a chip: clamp on, transfer, take off again.
+
+### ChipWhisperer
+**Meaning:** An open source hardware and software platform for learning and testing power analysis and glitching attacks on microcontrollers. It combines synchronous power measurement with precise clock and voltage faults.
+**Usage:** "Test our bootloader on the ChipWhisperer to see whether a glitch skips the signature check."
+**Related:** power analysis, voltage glitching, clock glitching, side-channel
+**Plain:** A test kit for checking how chips react to power tricks and small disturbances.
+**Simple:** A driving simulator that lets you practise skids before you meet real ice.
+
+### decapping (chip decapsulation, die imaging)
+**Meaning:** Removing a chip's package, usually with acid, to look at the silicon under a microscope. It is used to identify chips, read mask ROMs optically and study circuits. It needs a lab and normally destroys the part.
+**Usage:** "The ROM can't be dumped electrically, so they decapped it and read the bits from photos."
+**Related:** bootrom dump, chip-off, readout protection, SoC
+**Plain:** Opening a chip and photographing its inside to see how it is built.
+**Simple:** Slicing a fossil open to study it: very revealing, but you can't put it back.
+
+### unblob
+**Meaning:** An open source firmware extraction tool that recognises many archive, compression and file system formats and unpacks them recursively. It checks the exact start and end of each part, which gives fewer false hits than plain signature scanning.
+**Usage:** "Binwalk finds a hundred fake zlib streams, try unblob on it."
+**Related:** binwalk, extraction, carving, SquashFS
+**Plain:** A tool that takes a firmware file apart, layer by layer, into its files.
+**Simple:** Unpacking nested gift boxes until only real gifts are left.
+
+### EDL mode (Qualcomm Emergency Download, 9008 mode)
+**Meaning:** A recovery mode in the boot ROM of Qualcomm chips that accepts a signed loader over USB to read or write storage. It is meant for repairs and unbricking, and it matters for security because it runs before the normal system.
+**Usage:** "The phone shows up as 9008, so it's in EDL and we can reflash it with the vendor's loader."
+**Related:** ROM bootloader, fastboot, secure boot, unsigned firmware / custom firmware
+**Plain:** An emergency mode in many phones that allows repairs even when nothing else starts.
+**Simple:** The small hand crank that still opens a garage door when the motor is dead.
+
+### UEFITool (UEFI image parser)
+**Meaning:** An open source viewer that shows the structure of a PC firmware image: volumes, files, drivers and variables. It lets analysts search and extract single modules, for example to study a driver or compare two BIOS versions.
+**Usage:** "Extract that DXE driver with UEFITool and load it in Ghidra."
+**Related:** UEFI, firmware image, option ROM, binwalk
+**Plain:** A program that shows what is inside a computer's start-up software and lets you take out single parts.
+**Simple:** A cutaway model of a building where you can lift out each room.

@@ -456,3 +456,101 @@ Terms for common gameplay mechanics such as health, cooldowns, loot and progress
 **Related:** save systems, cheating / anti-cheat, checksum, server authority
 **Plain:** Players changing the game's saved files to give themselves extra money or items.
 **Simple:** Like changing the number in your own bank passbook with a pen.
+
+### item affixes (prefixes and suffixes, item rolls)
+**Meaning:** Randomly generated modifiers added to an item, such as bonus fire damage or life on hit, traditionally shown as prefixes and suffixes in its name. Each affix has a weight and a value range, which makes otherwise equal items different.
+**Usage:** "Move speed can't roll on gloves; check the affix pool for that slot."
+**Related:** loot table, item rarity tiers, weighted random selection, reroll
+**Plain:** Random bonuses on found equipment, so two swords of the same kind are rarely identical.
+**Simple:** Like ice cream with surprise toppings: the same scoop, but yours has nuts and mine has sprinkles.
+
+### item sockets and gems (socketing)
+**Meaning:** Slots in equipment into which players insert gems or runes for chosen bonuses. Socketing lets found gear be customised and gives a use for extra drops, with removal rules acting as a currency sink.
+**Usage:** "If gems can be removed for free, sockets stop being a decision."
+**Related:** equipment and gear, item affixes, character build, virtual currency sinks and faucets
+**Plain:** Holes in weapons or armour where players place special stones to add powers.
+**Simple:** Like a charm bracelet: the band stays the same, and you decide which charms hang on it.
+
+### set bonus (item set, armor set)
+**Meaning:** An extra effect gained by wearing several items from the same named set, often growing with each piece. It gives players a clear goal, but strong sets can crowd out every other build.
+**Usage:** "The four-piece set bonus is so strong that nobody looks at other gloves any more."
+**Related:** equipment and gear, character build, dominant strategy, synergy
+**Plain:** An extra reward for wearing matching pieces of equipment together.
+**Simple:** Like a loyalty stamp card: the single coffees are nice, but the full card gets you the free one.
+
+### transmog (transmogrification, glamour, vanity slot)
+**Meaning:** A feature that lets an item take on the look of another while keeping its own stats. Players stop choosing between looking good and being strong, and appearance collecting becomes a goal of its own.
+**Usage:** "Ship transmog with the raid, or everyone will run around in clown colours for the best stats."
+**Related:** cosmetics, equipment and gear, collection design, character creator
+**Plain:** A way to make your strongest gear look like any other outfit you own.
+**Simple:** Like wearing a warm ugly coat that looks to everyone else like your favourite jacket.
+
+### salvage and dismantle (scrapping items)
+**Meaning:** Breaking unwanted items down into crafting materials or currency. It clears inventories and gives bad drops a small value, and works as an item sink that keeps an economy from flooding.
+**Usage:** "Give players a salvage-all button for common items; nobody enjoys forty clicks."
+**Related:** crafting system, virtual currency sinks and faucets, inventory UX, loot table
+**Plain:** Taking apart things you don't need to get useful parts back.
+**Simple:** Like pulling the buttons and zips off an old coat before you throw the cloth away.
+
+### soulbound items (bind on pickup, bind on equip)
+**Meaning:** Items locked to one character or account, either when picked up or when first equipped, so they cannot be traded. Binding protects progression and the economy from resale, at the cost of less player trading.
+**Usage:** "Make the raid drops bind on pickup, or the best sword is on the auction house by noon."
+**Related:** auction house, gold farming and RMT, entitlement, equipment and gear
+**Plain:** Items that belong to you for good and cannot be sold or given to another player.
+**Simple:** Like a train ticket with your name printed on it: useful to you, worthless to anyone else.
+
+### personal loot (instanced loot, need or greed)
+**Meaning:** A rule by which each player in a group gets their own drops that others cannot see or take, unlike shared loot that must be divided by rolls or a leader. It avoids arguments but removes the shared decision.
+**Usage:** "Use personal loot in public groups, so strangers don't fight over one helmet."
+**Related:** loot table, raid, instanced content, co-op
+**Plain:** Everyone in the group gets their own reward instead of sharing a single pile.
+**Simple:** Like party bags at a birthday: every child gets one, so nobody grabs from the same bowl.
+
+### player trading (trade window)
+**Meaning:** Direct exchange of items or currency between players, usually confirmed by both sides in a secure window. It builds a social economy but invites scams, duplication exploits and real-money sales, so logs and atomic transfers are needed.
+**Usage:** "Reset both confirmations whenever an offer changes, or scammers will swap the item at the last second."
+**Related:** auction house, item duplication exploit, soulbound items, transaction
+**Plain:** Swapping items with another player, with both sides agreeing before anything changes hands.
+**Simple:** Like two kids swapping stickers who both let go at exactly the same moment.
+
+### item stash (shared storage, player bank)
+**Meaning:** Storage outside the character's carried inventory, often shared between all characters on an account. Its size shapes how much players hoard, and extra tabs are a common item for sale.
+**Usage:** "Let crafting pull straight from the stash so people stop shuttling ore back and forth."
+**Related:** inventory system, encumbrance, inventory UX, loot table
+**Plain:** A safe chest where players keep items they don't want to carry around.
+**Simple:** Like the garage at home: the car boot is for today, the garage is for maybe one day.
+
+### corpse run (body recovery, death drop)
+**Meaning:** A death penalty in which currency, experience or gear stays where the character died and must be fetched, often with permanent loss on a second death. It adds tension and makes players return to the spot that beat them.
+**Usage:** "The corpse run is fine, but never drop the body behind a one-way door."
+**Related:** soulslike, respawn, checkpoint, loss aversion
+**Plain:** After dying you must go back to where it happened to collect what you lost.
+**Simple:** Like dropping your wallet in a haunted house and having to go back in to get it.
+
+### offline progress (idle earnings, AFK gains)
+**Meaning:** Rewards calculated for the time a player was away, usually from the last saved timestamp and capped at a number of hours. It drives returning visits, and server time is needed because device clocks can be changed.
+**Usage:** "Cap offline progress at eight hours and use server time, or people will just move the clock forward."
+**Related:** idle game, appointment mechanics, retention metrics, server clock
+**Plain:** The game keeps earning for you while it is closed and pays out when you come back.
+**Simple:** Like a vegetable patch that keeps growing while you're on holiday, up to the size of the bed.
+
+### auto-battle (auto-play)
+**Meaning:** A mode in which the game fights or plays by itself using the player's team and settings. It turns play into preparation and collection, common in mobile RPGs, but also shows when the manual fights lack interesting choices.
+**Usage:** "If everyone leaves auto-battle on, the problem is the combat, not the button."
+**Related:** auto battler, energy system, meaningful choice, grinding
+**Plain:** The computer plays the fights for you while you only prepare the team.
+**Simple:** Like a washing machine: you load it and choose the programme, and then you go and do something else.
+
+### relationship system (affinity, friendship meter, romance)
+**Meaning:** A system that tracks how characters feel about the player through gifts, dialogue choices and shared quests, and unlocks scenes, bonuses or romance at set levels. Hidden or unclear thresholds make it feel like guesswork.
+**Usage:** "Gifts raise affinity too fast; the wedding is possible in the first spring."
+**Related:** companion, reputation system, cozy game, dialogue system
+**Plain:** A hidden or visible score of how much a game character likes you, which unlocks new scenes.
+**Simple:** Like a neighbour who starts with a nod, then a chat, and one day hands you a spare key.
+
+### time loop (loop-based game)
+**Meaning:** A structure in which the world resets after a fixed time or on death while the player keeps knowledge, and sometimes a few tools. Progress lies in understanding the schedule, so information replaces levels as the reward.
+**Usage:** "In our time loop only knowledge carries over, so every clue must be worth a full lap."
+**Related:** roguelike and roguelite, NPC schedules, metroidvania, narrative design
+**Plain:** A game in which the same stretch of time repeats and you use what you learned to do better.
+**Simple:** Like replaying the same school day until you know exactly when the pop quiz comes.

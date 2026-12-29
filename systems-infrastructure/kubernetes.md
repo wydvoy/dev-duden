@@ -825,3 +825,185 @@
 **Related:** External secret / secret store CSI, IaC GitOps, hardcoded secrets
 **Plain:** A way to lock passwords so they can be safely stored alongside code, with only the live system able to unlock them.
 **Simple:** A letter in a locked box that only the recipient's key opens, so the postman can carry it safely.
+
+### native sidecar (restartable init container)
+**Meaning:** An init container with restart policy Always, which starts before the app containers, keeps running beside them and stops after them. It solves old problems of ordinary sidecars, such as jobs that never finish because the proxy is still running.
+**Usage:** "Convert the proxy to a native sidecar, then the job completes instead of hanging forever."
+**Related:** Sidecar container, Init container, Job, service mesh
+**Plain:** A helper program that reliably starts before the main one and ends after it.
+**Simple:** A stagehand who arrives before the actors and leaves only after the last bow.
+
+### in-place pod resize (in-place vertical scaling)
+**Meaning:** Changing the CPU and memory requests and limits of a running pod without recreating it, stable since Kubernetes 1.35. A resize can still be deferred when the node has no room, and many runtimes do not notice changed memory on their own.
+**Usage:** "Give the pod more CPU during warm-up with an in-place resize, then shrink it again."
+**Related:** VPA, Resource requests, Resource limits, QoS class
+**Plain:** A running program gets more or less computing power without being restarted.
+**Simple:** Letting out a jacket while the customer is still wearing it.
+
+### CPU throttling (CFS throttling)
+**Meaning:** Pausing a container's threads for the rest of a scheduling period once it has used up its CPU limit. Average usage can look low while latency spikes, because a multi-threaded process burns its quota in a few milliseconds.
+**Usage:** "CPU sits at 30 percent, but the p99 is awful because of CPU throttling. Raise the limit."
+**Related:** cpu.max, Resource limits, percentile, Resource requests
+**Plain:** A program that uses up its share of computing time is stopped briefly until the next round begins.
+**Simple:** A pocket money budget per day: spend it by nine and you wait until tomorrow.
+
+### preStop hook (termination delay)
+**Meaning:** A command or wait that the kubelet runs in a container before sending the stop signal. A pause of a few seconds is common, because load balancers may still send requests to a pod that is already terminating.
+**Usage:** "Add a five second preStop hook, the 502s at every rollout come from traffic to dying pods."
+**Related:** Graceful termination, EndpointSlice, Readiness probe, Rollout / rolling update
+**Plain:** A short pause before a program is stopped, so the last visitors are not cut off.
+**Simple:** Locking the shop door first and serving those inside before switching off the lights.
+
+### Kubernetes version skew (version skew policy)
+**Meaning:** The rules on how far component versions may differ in a cluster. The kubelet must not be newer than the API server and may be up to three minor versions older. It dictates the order of upgrades: control plane first, one minor version at a time.
+**Usage:** "The nodes are already three minor versions behind, so version skew blocks the control plane upgrade."
+**Related:** kubelet, API server, Kubernetes node, Node drain
+**Plain:** Parts of the system may only be a few versions apart, so they must be updated in the right order.
+**Simple:** Teaching the new rulebook to the referee first, then to the players.
+
+### Kubernetes events (kubectl get events)
+**Meaning:** Short-lived records of what happened to objects, such as failed scheduling, image pull errors or probe failures. They are often the fastest explanation for a stuck pod but are deleted after about an hour by default, so export them if you need history.
+**Usage:** "Don't guess, describe the pod and read the Kubernetes events at the bottom."
+**Related:** Pending pod, ImagePullBackOff, kubectl, Audit log
+**Plain:** A short running log in which the system notes what it did or why something failed.
+**Simple:** The scribbled notes on a ward whiteboard, wiped clean at every shift change.
+
+### CNI plugin (Cilium, Calico, Flannel)
+**Meaning:** The component that gives pods their addresses and connects them across nodes. Flannel is simple, Calico is known for network policies and BGP routing, and Cilium builds on eBPF. A plugin without policy support silently ignores NetworkPolicy objects.
+**Usage:** "The NetworkPolicy does nothing because the CNI plugin on that cluster doesn't enforce it."
+**Related:** CNI, NetworkPolicy, eBPF Observability, overlay vs underlay network
+**Plain:** An add-on that wires up the network between all the small program units in a cluster.
+**Simple:** Different phone companies for the same office tower: all connect calls, only some can block numbers.
+
+### HTTPRoute (GRPCRoute)
+**Meaning:** The Gateway API object with which an application team maps hostnames, paths and headers to services, including weighted traffic splits. It attaches to a Gateway run by the platform team, and the Gateway decides which namespaces may attach.
+**Usage:** "Shift ten percent to the new version by changing the weights in the HTTPRoute."
+**Related:** Gateway API, Ingress, Canary Deployment, Service
+**Plain:** A rule that says which web address leads to which program and how visitors are divided up.
+**Simple:** A sign in the lobby: deliveries to the left, one visitor in ten to the new desk.
+
+### Ingress NGINX retirement (ingress-nginx end of life)
+**Meaning:** The end of the community-maintained ingress-nginx controller, which stopped getting releases and security fixes after March 2026. The Ingress API itself and other controllers, including the separate one from F5 NGINX, are not affected.
+**Usage:** "We still run ingress-nginx, so plan the move to Gateway API or another controller now."
+**Related:** Ingress controller, Gateway API, HTTPRoute, HAProxy, Traefik and Caddy
+**Plain:** A very widely used entry gate for cluster traffic is no longer maintained and should be replaced.
+**Simple:** The lock maker has closed: your door still shuts, but nobody fixes a flaw found tomorrow.
+
+### MetalLB (bare-metal load balancer)
+**Meaning:** A component that provides LoadBalancer Services on clusters without a cloud provider. It hands out addresses from a pool and announces them by ARP, NDP or BGP. In the simple layer 2 mode, all traffic for an address enters through one node.
+**Usage:** "On our own hardware the Service stays pending until MetalLB has an address pool."
+**Related:** LoadBalancer Service, BGP, gratuitous ARP, bare metal server
+**Plain:** It gives programs a reachable address when no cloud is there to do so.
+**Simple:** Without a post office in the village, one resident volunteers to receive everyone's parcels.
+
+### Kyverno and Gatekeeper (Kubernetes policy engines)
+**Meaning:** Admission controllers that check, change or reject objects by rules, such as forbidding images without a signature. Kyverno policies are Kubernetes resources, while Gatekeeper uses the Rego language of OPA. If the engine is down, its failure policy decides whether deployments stop.
+**Usage:** "Run the Kyverno policy in audit mode for a week before it starts rejecting deployments."
+**Related:** Admission controller, policy as code, ValidatingAdmissionPolicy, Pod Security Admission
+**Plain:** A gatekeeper checks every new program against the house rules before it may start.
+**Simple:** Airport security for deployments: liquids over the limit stay behind.
+
+### ValidatingAdmissionPolicy (VAP, CEL admission rules)
+**Meaning:** A built-in Kubernetes object that validates requests with short expressions in the CEL language, evaluated inside the API server. It replaces many webhooks, so there is no extra service whose outage could block the cluster.
+**Usage:** "That check is one line of CEL, use a ValidatingAdmissionPolicy instead of running a webhook."
+**Related:** Validating admission webhook, Kyverno and Gatekeeper, API server, Admission controller
+**Plain:** Simple rules for new objects are checked by the cluster itself, without an additional program.
+**Simple:** A turnstile that measures height itself instead of phoning someone to ask.
+
+### device plugin and DRA (Dynamic Resource Allocation, GPU scheduling)
+**Meaning:** Two ways for Kubernetes to give pods hardware such as GPUs. A device plugin advertises a simple count of devices per node. DRA lets workloads claim devices by their properties and share them, similar to how storage is claimed.
+**Usage:** "With DRA the pod can ask for any GPU with 40 GB instead of just one GPU."
+**Related:** Resource requests, partitioned GPU / MIG, PersistentVolumeClaim, kube-scheduler
+**Plain:** They allow programs in a cluster to request special hardware such as graphics chips.
+**Simple:** Asking the rental desk for "a car" versus "an automatic with seven seats".
+
+### VolumeSnapshot (CSI snapshot)
+**Meaning:** A Kubernetes object that requests a point-in-time copy of a persistent volume from the storage system. New volumes can be created from it. It usually stays in the same storage system and is therefore not a full backup.
+**Usage:** "Take a VolumeSnapshot before the migration so we can bring the volume back in minutes."
+**Related:** PersistentVolumeClaim, Volume driver / CSI, Velero, Snapshot
+**Plain:** A quick copy of a program's storage as it is at this moment, to go back to if needed.
+**Simple:** A photo of the chessboard before a daring move, so you can set it up again.
+
+### Velero (Kubernetes backup)
+**Meaning:** An open-source tool that backs up Kubernetes objects and volumes to object storage and restores them, also into another cluster. Application consistency needs hooks or the database's own dump, and a restore should be rehearsed.
+**Usage:** "We rebuilt the staging cluster from last night's Velero backup as a test."
+**Related:** VolumeSnapshot, etcd, restore drill, Object storage
+**Plain:** It saves everything a cluster needs so that it can be rebuilt elsewhere.
+**Simple:** Packing the furniture and the floor plan, so the flat can be recreated in another town.
+
+### Rook and Longhorn (Kubernetes-native storage)
+**Meaning:** Storage systems that run inside the cluster and pool the nodes' disks into replicated volumes. Rook operates Ceph, while Longhorn is a simpler block storage system. Draining nodes carelessly can then endanger data, not just capacity.
+**Usage:** "Wait until Longhorn has rebuilt the replicas before you drain the next node."
+**Related:** Ceph, PersistentVolume, StorageClass, Node drain
+**Plain:** The computers of a cluster combine their disks and keep several copies of the data.
+**Simple:** Neighbours each storing a copy of the street's documents in case one house burns down.
+
+### Knative
+**Meaning:** A Kubernetes layer for serverless workloads. Knative Serving scales HTTP services by request, down to zero, and splits traffic between revisions, while Eventing routes events to them. It adds components that must be operated.
+**Usage:** "The internal tools get used twice a day, Knative can keep them at zero otherwise."
+**Related:** serverless, KEDA, cold start, serverless containers
+**Plain:** Programs in your own cluster start only when someone needs them and disappear afterwards.
+**Simple:** Corridor lights with a motion sensor instead of lamps burning all night.
+
+### KubeVirt (virtual machines on Kubernetes)
+**Meaning:** An extension that runs virtual machines as Kubernetes objects next to containers, using KVM underneath. It helps teams move legacy systems and VMware workloads onto one platform, provided the nodes offer hardware virtualisation.
+**Usage:** "The licence server only runs on Windows, so KubeVirt hosts it as a VM in the same cluster."
+**Related:** virtual machine, Hardware Virtual Machine, CRD, VMware ESXi and vSphere
+**Plain:** Whole virtual computers are managed with the same tool as modern packaged programs.
+**Simple:** A container port that also accepts whole cars, handled by the same cranes and paperwork.
+
+### virtual cluster (vCluster)
+**Meaning:** A Kubernetes control plane running inside a namespace of a host cluster, while its pods are scheduled on the host's nodes. Each team gets its own API server and custom resources without paying for a full cluster, but shares the kernel and nodes.
+**Usage:** "Give every pull request a virtual cluster so CRD changes can't collide."
+**Related:** Kubernetes multi-tenancy, Namespace, CRD, control plane
+**Plain:** A cluster within a cluster: each team believes it has its own, although the machines are shared.
+**Simple:** Shop-in-shop: every brand has its own till and staff, all under one roof.
+
+### descheduler
+**Meaning:** A component that evicts running pods whose placement no longer fits, for example after nodes were added or affinity rules changed. The scheduler decides only once per pod, so without it a cluster slowly becomes unbalanced.
+**Usage:** "The new nodes stay empty until something restarts, so let the descheduler even things out."
+**Related:** kube-scheduler, pod eviction, Topology spread constraints, PDB
+**Plain:** It moves programs around later on when they are unevenly distributed.
+**Simple:** An usher who re-seats the audience after more rows have been opened.
+
+### Helm hook (pre-install, pre-upgrade hooks)
+**Meaning:** A chart resource with an annotation that makes Helm run it at a set point of a release, such as a database migration job before an upgrade. A failed hook fails the release. Hook resources are not tracked as part of the release, so uninstalling the chart may leave them behind.
+**Usage:** "The migration runs as a pre-upgrade Helm hook, so a failed migration stops the rollout."
+**Related:** Helm, Helm chart, Job, Rollback / revision history
+**Plain:** A task that is automatically carried out before or after installing a new version.
+**Simple:** Laying dust sheets before the painters start, as a fixed step in the job order.
+
+### App of Apps and ApplicationSet (Argo CD)
+**Meaning:** Two ways to manage many Argo CD applications together. In the App of Apps pattern, one parent application contains the definitions of many others, so a whole cluster can be bootstrapped from a single object. ApplicationSet generates such applications from a list, clusters or folders.
+**Usage:** "Apply the App of Apps on the empty cluster and it installs everything else itself."
+**Related:** Argo CD, GitOps Pipeline, Kustomize, Cluster API
+**Plain:** One master entry lists all other programs, and installing it brings everything along.
+**Simple:** A shopping list whose first item says "and everything on the other lists".
+
+### k9s (Kubernetes terminal UI)
+**Meaning:** A terminal interface for browsing clusters, following logs, opening shells and editing or deleting objects by keyboard. Its speed cuts both ways: check the active context before pressing delete.
+**Usage:** "Open k9s, filter for the namespace and you'll see which pod keeps restarting."
+**Related:** kubectl, kubeconfig / context, CrashLoopBackOff, top and htop
+**Plain:** A clear live overview of a cluster in the text window, operated with single keys.
+**Simple:** The control room monitors instead of walking to each camera.
+
+### OpenShift and Rancher (Kubernetes platforms)
+**Meaning:** Enterprise platforms built on Kubernetes. Red Hat OpenShift is an opinionated distribution with builds, registry, routes and strict security defaults, and SUSE Rancher manages many clusters from different sources. Images that run as root often fail on OpenShift at first.
+**Usage:** "The chart works everywhere except OpenShift, because the container insists on running as root."
+**Related:** managed Kubernetes, Kubernetes cluster, platform engineering, Rootless container
+**Plain:** Ready-made packages around Kubernetes with management tools and support from a company.
+**Simple:** A fully equipped camper van instead of an engine, a chassis and a manual.
+
+### kubeadm (cluster bootstrapping tool)
+**Meaning:** The official tool for creating and upgrading a conforming Kubernetes cluster on machines you provide. It sets up the control plane and join tokens but leaves networking, load balancing and the machines themselves to you.
+**Usage:** "We built it with kubeadm to learn, but production goes on a managed service."
+**Related:** control plane, Cluster API, CNI plugin, local Kubernetes cluster
+**Plain:** A tool that turns several ordinary computers into a cluster. Some parts you must still add yourself.
+**Simple:** Flat-pack furniture with good instructions, tools not included.
+
+### HashiCorp Nomad
+**Meaning:** A workload scheduler that runs containers, plain binaries and batch jobs from a single small binary. It is simpler to operate than Kubernetes but has a much smaller ecosystem, and it is source-available, not open source, since the 2023 licence change.
+**Usage:** "Half our jobs are plain Java programs, so Nomad fits better than wrapping it all for Kubernetes."
+**Related:** container orchestration, Kubernetes cluster, Docker Swarm, OpenTofu
+**Plain:** A program that distributes tasks across many computers, with fewer parts than the best-known alternative.
+**Simple:** A small-town dispatcher with one radio, not an international control tower.

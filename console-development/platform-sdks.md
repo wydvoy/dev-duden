@@ -363,3 +363,52 @@
 **Related:** asset streaming, hardware decompression unit (decompression block), NVMe, I/O queue
 **Plain:** A system that lets games load lots of small pieces of data from a fast drive very quickly, without tying up the main processor.
 **Simple:** Like a conveyor belt from the warehouse straight to the shelves, instead of staff carrying boxes one at a time.
+
+### GDKX (GDK with Xbox Extensions)
+**Meaning:** The extended edition of the Microsoft Game Development Kit that adds what is needed to build for Xbox consoles. Unlike the public GDK for PC games, it is available only to developers approved through a Microsoft programme.
+**Usage:** "The PC build uses the public GDK; only the console agents have GDKX installed."
+**Related:** Microsoft GDK, ID@Xbox, development kit, provisioning
+**Plain:** The version of Microsoft's game toolkit that also covers Xbox consoles and is only given to approved studios.
+**Simple:** The public cookbook is in every shop, but the chapter for the restaurant kitchen goes only to hired cooks.
+
+### MicrosoftGame.config (game config manifest)
+**Meaning:** The XML manifest of a Microsoft GDK title. It declares identity, version, executables, store and title IDs, shell images and optional features, and the tools generate the app package manifest from it.
+**Usage:** "Sign-in fails because the title ID in MicrosoftGame.config belongs to the old sandbox."
+**Related:** Microsoft GDK, package manifest, title ID, MSIXVC
+**Plain:** A settings file that tells Xbox and Windows the game's name, version, icons and features.
+**Simple:** The label on a parcel: sender, contents and handling notes, read before anyone opens the box.
+
+### ID@Xbox (independent developer programme)
+**Meaning:** Microsoft's programme that lets independent developers self-publish digital games on Xbox and Windows. Members get access to the console tools and Xbox services, and since December 2026 they can activate a retail console as a development kit instead of waiting for dedicated hardware.
+**Usage:** "Our ID@Xbox application is approved, so we can activate the office console as a kit today."
+**Related:** GDKX, platform concept approval, development kit
+**Plain:** A programme that lets small studios release their own games on Xbox without a big publisher.
+**Simple:** A market that gives small home bakers their own stall instead of making them sell through a supermarket.
+
+### Xbox Developer Mode (Dev Mode, retail dev mode)
+**Meaning:** A mode that turns a retail Xbox into a test device for Universal Windows Platform apps after activation with a developer account. Retail games do not run until the console is switched back. It is separate from the newer option for ID@Xbox members to activate a retail console as a development kit.
+**Usage:** "Developer Mode is fine for the media app, but the GDK game needs a real development kit."
+**Related:** development kit, retail kit, homebrew, ID@Xbox
+**Plain:** A setting that lets you test your own apps on an ordinary Xbox bought in a shop.
+**Simple:** A cinema closed for rehearsals: you can try your own show on the stage, but no films run until it reopens.
+
+### GameInput (Microsoft GameInput API)
+**Meaning:** A Microsoft input API for Windows and Xbox that delivers gamepads, keyboards, mice, sticks and wheels through one consistent stream of readings. PC games that use the redistributable version should install it with their setup.
+**Usage:** "Move to GameInput so wheels and gamepads go through the same code path."
+**Related:** XInput, DirectInput, Microsoft GDK, input abstraction layer
+**Plain:** One common way for games on Windows and Xbox to read all kinds of controllers.
+**Simple:** One reception desk that takes calls, letters and visitors instead of three separate offices.
+
+### GNM and GNMX (PlayStation 4 graphics APIs)
+**Meaning:** The publicly known names of the PlayStation 4's graphics interfaces: GNM is the thin low-level API close to the GPU, and GNMX is a more convenient layer on top. Documentation is limited to licensed developers.
+**Usage:** "The talk compares GNM's explicit control with what Vulkan gives you on PC."
+**Related:** graphics API, driver overhead, explicit versus implicit graphics APIs, NVN
+**Plain:** The names of the tools PlayStation 4 games use to talk to the graphics chip, one basic and one easier.
+**Simple:** A manual and an automatic gearbox for the same engine.
+
+### NVN (Nintendo Switch graphics API)
+**Meaning:** The publicly known name of the low-level graphics API that NVIDIA created for the Nintendo Switch. Engines often support it next to Vulkan, which the console also offers; the detailed documentation is only for licensed developers.
+**Usage:** "The renderer has a Vulkan backend for PC and an NVN backend for Switch."
+**Related:** graphics API, GNM and GNMX, platform backend, pipeline state object
+**Plain:** The name of a graphics interface built specially for the Nintendo Switch.
+**Simple:** A steering wheel designed for exactly one car, so it fits better than a universal one.

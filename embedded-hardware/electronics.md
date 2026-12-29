@@ -678,3 +678,325 @@
 **Related:** battery (Li-ion, coin cell), voltage regulator (linear vs switching), USB device/host/OTG
 **Plain:** A system where a USB-C charger and device agree on how much power to send, so larger devices like laptops can charge over USB.
 **Simple:** Like a waiter asking how hungry you are before deciding the portion size.
+
+### capacitor (farad, capacitance)
+**Meaning:** A component that stores charge between two conductors and resists sudden voltage changes. It is used for smoothing, timing and coupling; electrolytic types are polarized, and ceramic types lose capacitance as DC voltage rises.
+**Usage:** "The 10 uF ceramic is closer to 4 uF at that voltage, so add another capacitor."
+**Related:** Decoupling capacitor, RC filter, Bulk capacitance, ESR/ESL
+**Plain:** A part that stores a little electricity and releases it quickly. It helps keep the supply steady.
+**Simple:** A water tank on the roof that keeps the shower running evenly when the mains pressure dips.
+
+### AC vs DC (alternating current, direct current)
+**Meaning:** Direct current flows in one direction, as from a battery, while alternating current reverses periodically, as in mains power. Electronics run on DC, so mains devices contain a converter that rectifies and regulates the supply.
+**Usage:** "That adapter outputs AC, so the board needs a rectifier or a different supply."
+**Related:** Voltage, bridge rectifier, voltage regulator, transformer
+**Plain:** Battery electricity always flows one way. Wall socket electricity changes direction many times a second.
+**Simple:** A river flows one way; a saw blade moves back and forth. Both can get work done.
+
+### series vs parallel circuit
+**Meaning:** In series, components share one path, so the same current flows through each and the voltage divides. In parallel, they share the same voltage and the current splits; resistances add in series, capacitances add in parallel.
+**Usage:** "Put the two cells in series for more voltage, in parallel for more runtime."
+**Related:** Kirchhoff's laws, voltage divider, battery, resistor
+**Plain:** Parts can be connected one after another or side by side. This changes how voltage and current are shared.
+**Simple:** One checkout queue passing every till in turn, versus several tills open side by side.
+
+### short circuit vs open circuit
+**Meaning:** A short circuit is an unintended low-resistance path that lets excessive current flow. An open circuit is a broken path in which no current flows; a multimeter's continuity test helps find both with the power off.
+**Usage:** "The rail reads two ohms to ground, there's a short circuit under that chip."
+**Related:** multimeter, fuse, Current, soldering
+**Plain:** In a short circuit, electricity takes a dangerous shortcut. In an open circuit, the path is broken and nothing flows.
+**Simple:** A burst pipe versus a closed valve: far too much water, or none at all.
+
+### fuse (polyfuse, resettable PTC fuse)
+**Meaning:** A protective part that interrupts the circuit when current stays too high. A classic fuse melts and must be replaced, while a polyfuse rises sharply in resistance and recovers after cooling; both react too slowly to protect most chips.
+**Usage:** "Put a polyfuse on the USB input so a shorted cable can't cook the board."
+**Related:** short circuit vs open circuit, Inrush current, TVS diode, eFuse
+**Plain:** A part that cuts the electricity when too much flows, so nothing overheats or burns.
+**Simple:** The safety binding on a ski that lets go before your leg breaks.
+
+### relay (electromechanical relay, solid-state relay)
+**Meaning:** An electrically controlled switch that lets a low-power signal switch a separate, larger load. Mechanical relays use a coil and contacts, need a flyback diode and wear out; solid-state relays are silent but leak slightly and get warm.
+**Usage:** "Never drive the relay coil straight from a GPIO, use a transistor and a flyback diode."
+**Related:** optocoupler, diode, transistor, low-side switch
+**Plain:** A switch that is flipped by a small electrical signal. It lets a tiny chip turn a big lamp on and off.
+**Simple:** A light finger on the elevator button moves a cabin that weighs tons.
+
+### low-side switch (high-side switch, load switch)
+**Meaning:** A transistor that turns a load on or off. A low-side switch sits between load and ground and is easy to drive from logic; a high-side switch sits between supply and load, keeping the load's ground connected.
+**Usage:** "Use a high-side switch for the sensor, otherwise it back-powers through the data lines."
+**Related:** transistor, logic level, Back-powering, gate driver
+**Plain:** An electronic switch placed either before or after the device it controls. The position affects safety and wiring.
+**Simple:** You can stop a garden hose at the tap or by blocking the nozzle end.
+
+### gate driver
+**Meaning:** A chip that supplies the short, strong current pulses needed to switch power MOSFETs or IGBTs quickly. Without enough drive current, the transistors linger half-on and overheat; many drivers also add dead time and high-side supply.
+**Usage:** "The FETs run hot because the GPIO is too weak, add a gate driver."
+**Related:** transistor, Dead time, H-Bridge, IGBT
+**Plain:** A helper chip that pushes big electronic switches on and off fast enough so they don't overheat.
+**Simple:** A stagehand yanking the heavy curtain open in one pull instead of inch by inch.
+
+### IGBT (insulated-gate bipolar transistor)
+**Meaning:** A power transistor with a voltage-controlled gate that handles high voltages and currents, used in motor drives, inverters and induction cookers. It switches more slowly than MOSFETs, and silicon carbide MOSFETs increasingly replace it.
+**Usage:** "At 800 volts and that current we compare IGBT modules with SiC."
+**Related:** transistor, gate driver, Servo Drive, H-Bridge
+**Plain:** A heavy-duty electronic switch for strong motors and high voltages.
+**Simple:** A lock gate on a canal: slower than a door, but it holds back a whole river.
+
+### bridge rectifier (full-wave rectifier)
+**Meaning:** Four diodes arranged so that current leaves in one direction whichever way the input swings, turning AC into pulsing DC. A capacitor then smooths the ripple, and two diode drops are lost along the way.
+**Usage:** "After the bridge rectifier there's still ripple, make the bulk capacitor bigger."
+**Related:** AC vs DC, diode, Bulk capacitance, transformer
+**Plain:** Four one-way valves for electricity. They turn back-and-forth current into current that flows one way.
+**Simple:** A ratchet screwdriver: your hand twists both ways, the screw turns only one.
+
+### transformer (isolation transformer)
+**Meaning:** Two or more coils coupled by a magnetic field that convert AC voltage by their turns ratio and can isolate the two sides electrically. It does not pass steady DC, so switching supplies chop DC into fast pulses first.
+**Usage:** "The flyback transformer gives us both the 5 V rail and the mains isolation."
+**Related:** AC vs DC, inductor, optocoupler, DC-DC converter
+**Plain:** Two coils that pass energy to each other without touching. They can raise or lower the voltage.
+**Simple:** Bicycle gears: the chain wheel sizes trade speed against force.
+
+### 555 timer
+**Meaning:** A classic chip that generates delays or a steady square wave using a few resistors and capacitors. It is still a favorite in teaching and simple circuits, although a small microcontroller now does the same with better accuracy.
+**Usage:** "You don't need firmware for a blinker, a 555 timer does it."
+**Related:** RC filter, comparator, hardware timer, duty cycle
+**Plain:** A simple, decades-old chip that makes things blink, beep or wait. No programming is needed.
+**Simple:** A metronome: wind it up, set the speed, and it ticks by itself.
+
+### duty cycle (on-time ratio)
+**Meaning:** The share of each period in which a signal is on, given in percent. With PWM it sets the average power, so 25% duty at 12 V behaves like roughly 3 V for a load that is slow enough to average it.
+**Usage:** "Cap the fan at 80% duty cycle, it's too loud above that."
+**Related:** PWM, prescaler, Motor Driver, LED
+**Plain:** How much of the time something is switched on. Half on and half off means 50 percent.
+**Simple:** Pedaling for one minute and coasting for three still keeps the bike rolling, just more slowly.
+
+### active-low signal (nRESET, CS#)
+**Meaning:** A signal that counts as asserted when it is at the low voltage level. Names carry a bar, an n prefix or a # suffix, and overlooking it inverts the logic, for example by holding a chip in reset forever.
+**Usage:** "Reset is active-low, so driving it to zero keeps the chip off."
+**Related:** logic level, Chip select, Pull-up resistor, Open drain
+**Plain:** A signal that means "yes" when the voltage is low, not high. It is easy to get backwards.
+**Simple:** A fridge light switch: pressing it in turns the light off, letting go turns it on.
+
+### quiescent current (Iq, standby current)
+**Meaning:** The current a regulator or chip draws just to stay powered, with no load. In battery devices that sleep most of the time it can dominate total consumption, more than the active bursts.
+**Usage:** "The LDO's quiescent current alone empties the coin cell in four months."
+**Related:** LDO, Low-power sleep modes, power profiling, battery
+**Plain:** The small amount of electricity a part uses while doing nothing. Over months it can drain a battery.
+**Simple:** A dripping tap that wastes more in a year than one bath.
+
+### current sensing (shunt resistor, current-sense amplifier)
+**Meaning:** Measuring current through the tiny voltage drop across a very low resistance, usually with a dedicated amplifier. A larger shunt gives a clearer signal but wastes more power; Hall sensors are a contactless alternative.
+**Usage:** "Raise the current-sense gain, the shunt only gives us two millivolts at idle."
+**Related:** Ohm's law, op-amp, Current Loop, power profiling
+**Plain:** Measuring how much electricity flows by watching the tiny effect it has on a very small resistor.
+**Simple:** Guessing a river's flow from how much the water rises behind a low stone sill.
+
+### snubber (RC snubber)
+**Meaning:** A small circuit, often a resistor and capacitor in series, placed across a switch or coil to damp voltage spikes and ringing. It reduces interference and stress on the switch but turns some energy into heat.
+**Usage:** "There's 40 volts of ringing on the switch node, try an RC snubber."
+**Related:** EMI/EMC, diode, DC-DC converter, inductor
+**Plain:** A small add-on that calms the voltage spikes that occur when something is switched off suddenly.
+**Simple:** The soft-close damper that stops a kitchen drawer from slamming.
+
+### reverse polarity protection
+**Meaning:** A circuit that prevents damage when power is connected the wrong way round. A series diode is simple but wastes voltage, so many designs use a P-channel MOSFET as a nearly lossless one-way switch.
+**Usage:** "Someone will plug that battery in backwards, so add reverse polarity protection."
+**Related:** diode, transistor, fuse, Dropout voltage
+**Plain:** A safeguard so nothing breaks if plus and minus are swapped by mistake.
+**Simple:** A plug shaped so that it only fits the socket one way.
+
+### battery capacity and C-rate (mAh)
+**Meaning:** Capacity in milliamp-hours says how much charge a cell holds; the C-rate relates current to that capacity, so 1C empties a 2000 mAh cell in about an hour at 2 A. Usable capacity shrinks at high current and low temperature.
+**Usage:** "That's a 5C load on a small cell, no wonder the voltage collapses."
+**Related:** battery, battery fuel gauge, Current, Energy vs power
+**Plain:** One number says how much a battery holds. The other says how fast it is being emptied or charged.
+**Simple:** The size of a water bottle versus how hard you squeeze it.
+
+### CC/CV charging (constant current, constant voltage)
+**Meaning:** The standard way to charge lithium-ion cells: a fixed current until the voltage limit is reached, commonly 4.2 V per cell, then a fixed voltage while the current tapers off. Exceeding the limit damages the cell and can cause fire.
+**Usage:** "The last 20% takes ages because the charger is in the constant voltage phase."
+**Related:** battery, battery management system, battery fuel gauge, USB Power Delivery
+**Plain:** Lithium batteries are charged fast at first and then gently until full. Overdoing it is dangerous.
+**Simple:** Pouring a beer: quickly at first, then slowly near the rim so it doesn't spill.
+
+### battery fuel gauge (coulomb counter)
+**Meaning:** A chip or algorithm that estimates a battery's remaining charge by counting current in and out, usually corrected by a voltage model. Reading voltage alone is misleading because lithium cells stay nearly flat for most of their discharge.
+**Usage:** "The percentage jumps because we only read voltage, we need a real fuel gauge."
+**Related:** battery capacity and C-rate, current sensing, battery management system
+**Plain:** A part that works out how full the battery is by tracking what goes in and out.
+**Simple:** Knowing your bank balance by noting every deposit and payment, not by weighing your wallet.
+
+### supercapacitor (ultracapacitor)
+**Meaning:** A capacitor with very high capacitance that charges in seconds and lasts for a huge number of cycles, but stores far less energy than a battery of the same size. It often bridges short power losses, such as while saving data.
+**Usage:** "The supercapacitor gives us two seconds to write the log after power is pulled."
+**Related:** capacitor, Power-loss safety, battery, energy harvesting
+**Plain:** A part between a capacitor and a battery. It charges very fast but does not hold much.
+**Simple:** A sprinter: explosive for ten seconds, no use for a marathon.
+
+### solenoid (solenoid valve)
+**Meaning:** A coil that pulls a metal plunger when energized, producing a short linear push or pull for locks, valves and latches. It needs a driver transistor and a flyback diode, and overheats if held on beyond its duty rating.
+**Usage:** "Drop to holding current after 100 ms or the lock solenoid will overheat."
+**Related:** low-side switch, diode, Linear Actuator, duty cycle
+**Plain:** A coil that turns electricity into a quick push or pull. Electric door locks often use one.
+**Simple:** The click of an apartment door when someone buzzes you in.
+
+### buzzer (piezo, active vs passive buzzer)
+**Meaning:** A simple sound maker. An active buzzer has a built-in oscillator and beeps when powered, while a passive one needs a square wave from the microcontroller and can therefore play different tones.
+**Usage:** "It only clicks because that's a passive buzzer, feed it a PWM tone."
+**Related:** PWM, duty cycle, hardware timer, GPIO
+**Plain:** A small part that beeps. One kind beeps by itself, the other has to be told which tone to make.
+**Simple:** A doorbell with one fixed chime versus a whistle you have to blow yourself.
+
+### seven-segment display
+**Meaning:** A numeric display with seven bars per digit, each lit separately. Several digits usually share segment lines and are refreshed one after another so quickly that the eye sees them all lit.
+**Usage:** "The digits flicker because the seven-segment refresh is only 30 Hz."
+**Related:** LED, multiplexer, shift register, display module
+**Plain:** The classic digital clock display, where each number is made of up to seven glowing bars.
+**Simple:** Laying out numbers with matchsticks.
+
+### addressable LED (WS2812, NeoPixel)
+**Meaning:** An LED with a built-in controller, chained so that one data line sets the color of each one separately. WS2812 types need tightly timed pulses and long strips need power fed in at several points.
+**Usage:** "The end of the strip turns orange, inject 5 V there as well."
+**Related:** LED, PIO, SPI, logic level
+**Plain:** A light strip where every lamp can have its own color, controlled through a single wire.
+**Simple:** A line of people passing notes: each takes the top one and hands the rest on.
+
+### rotary encoder (knob encoder)
+**Meaning:** A knob that turns without end stops and outputs two offset signals, so software can count steps and detect direction. Cheap mechanical ones bounce, so they need filtering or a timer's encoder mode.
+**Usage:** "The menu skips entries because the rotary encoder isn't debounced."
+**Related:** Quadrature Encoder, Debounce, Potentiometer, hardware timer
+**Plain:** A knob you can turn forever. The device counts the clicks and notices which way you turn.
+**Simple:** A combination lock dial that clicks past each number in either direction.
+
+### photoresistor and photodiode (light sensor, LDR)
+**Meaning:** Two basic light sensors. A photoresistor changes resistance slowly with brightness and is fine for day or night detection; a photodiode turns light into a small current and reacts fast enough for communication and pulse measurement.
+**Usage:** "An LDR is too slow for that, use a photodiode with an amplifier."
+**Related:** ADC, voltage divider, op-amp, infrared proximity sensor
+**Plain:** Parts that notice how bright it is. One is cheap and slow, the other fast and precise.
+**Simple:** Someone slowly squinting awake versus a goalkeeper reacting to the shot.
+
+### PIR sensor (passive infrared motion sensor)
+**Meaning:** A motion detector that reacts to changes in infrared heat across its field of view, typically from a moving person. It uses little power, but misses someone sitting still and can be triggered by warm air.
+**Usage:** "The lights go out in meetings because the PIR sensor can't see people sitting still."
+**Related:** thermal camera, infrared proximity sensor, wake-up source, radar
+**Plain:** A sensor that notices moving body heat. It switches on many hallway and outdoor lights.
+**Simple:** A guard who spots anyone walking past but overlooks a person standing like a statue.
+
+### thermocouple
+**Meaning:** A temperature sensor made of two different metals joined at a tip, which creates a tiny voltage depending on the temperature difference to the other end. It covers very high temperatures but needs an amplifier and cold-junction compensation.
+**Usage:** "Use a type K thermocouple for the kiln, a thermistor would melt."
+**Related:** thermistor, ADC, op-amp, current loop signal
+**Plain:** Two joined metal wires that produce a tiny voltage when heated. They can measure very hot things such as ovens.
+**Simple:** The probe a blacksmith can leave in the forge, where a fever thermometer would be ruined.
+
+### MEMS sensor (micro-electromechanical system)
+**Meaning:** A sensor with microscopic moving parts etched into silicon, such as the accelerometers, gyroscopes and microphones in phones. It is small and cheap, but drifts with temperature and can be disturbed by vibration or board stress.
+**Usage:** "The MEMS gyro offset moved after reflow, so calibrate after assembly."
+**Related:** IMU, Accelerometer, IMU Bias, barometer
+**Plain:** A sensor with moving parts so tiny that they fit inside a chip. Phones use them to sense motion and sound.
+**Simple:** A seismograph shrunk until it fits on a grain of rice.
+
+### sigma-delta vs SAR ADC
+**Meaning:** Two common ADC designs. A SAR converter finds each sample by binary search, quickly and with little delay; a sigma-delta converter oversamples and filters, giving high resolution at lower speed and more latency.
+**Usage:** "For the load cell take a 24-bit sigma-delta, the internal SAR ADC is too coarse."
+**Related:** ADC, ENOB, Load Cell, oversampling
+**Plain:** Two ways of turning a voltage into a number. One is quick, the other slower but finer.
+**Simple:** A rapid higher-or-lower guessing game versus averaging a thousand careful looks.
+
+### oversampling (ADC oversampling and decimation)
+**Meaning:** Sampling faster than needed and averaging the results to reduce noise and gain effective resolution. Four times the samples yields about one extra bit, but only if the signal contains enough random noise.
+**Usage:** "Turn on 16x oversampling and we get roughly two more usable bits."
+**Related:** ADC, ENOB, Quantization noise, sigma-delta vs SAR ADC
+**Plain:** Measuring many times and taking the average, so the result is steadier and finer.
+**Simple:** Weighing a wriggling puppy ten times and taking the average.
+
+### differential signaling (differential pair)
+**Meaning:** Sending a signal as the voltage difference between two opposite lines, so noise that hits both cancels out at the receiver. USB, Ethernet, CAN and RS-485 use it; on a PCB the two traces should run close together with matched length.
+**Usage:** "Keep the USB differential pair together and don't route it across a split ground plane."
+**Related:** RS-485, CAN, Characteristic impedance, Crosstalk
+**Plain:** A signal is sent over two wires as opposites. Interference affects both equally, so it can be removed.
+**Simple:** Two people in the same rocking boat still see clearly which of them is taller.
+
+### wire gauge (AWG, cross-section)
+**Meaning:** The thickness of a wire, given as an AWG number, where a smaller number means thicker wire, or in square millimeters. Too thin a wire drops voltage and heats up under load.
+**Usage:** "That motor pulls 20 amps, 24 AWG will melt, use 12 AWG."
+**Related:** Current, Ohm's law, fuse, Power
+**Plain:** How thick a wire is. Strong currents need thick wires, or the wire gets hot.
+**Simple:** A crowd leaving a stadium through one narrow door versus a wide gate.
+
+### JST connector (JST-PH, JST-XH)
+**Meaning:** A loose name for several small wire-to-board connector series from the company JST, used for batteries, sensors and fans. The series differ in pin spacing, and battery polarity is not standardized, so check before plugging in.
+**Usage:** "Check the polarity first, this battery's JST is wired the other way round."
+**Related:** battery, reverse polarity protection, breakout board, Qwiic / STEMMA QT
+**Plain:** Small plastic plugs for cables in gadgets. They look alike, but not all of them fit or are wired the same.
+**Simple:** Zippers look the same until you try joining halves from two different jackets.
+
+### EDA software (KiCad, Altium, electronic design automation)
+**Meaning:** Programs for drawing schematics, laying out circuit boards and checking them before manufacture. KiCad is the leading open-source option, Altium Designer a common commercial one; chip design uses its own EDA tools.
+**Usage:** "The project is in KiCad, so review the schematic there before I order boards."
+**Related:** Schematic / ERC, PCB, Gerber files, design rule check
+**Plain:** Software for drawing circuits and planning circuit boards on the computer.
+**Simple:** What a word processor is for letters, but for circuit boards.
+
+### SPICE simulation (LTspice, ngspice)
+**Meaning:** Computing a circuit's voltages and currents from component models before building it. It is good for filters, amplifiers and power stages, but its results are only as good as the models and leave out layout effects.
+**Usage:** "Run the filter through LTspice before you order those inductors."
+**Related:** EDA software, Kirchhoff's laws, RC filter, op-amp
+**Plain:** Trying out a circuit on the computer to see how it behaves before soldering anything.
+**Simple:** A dress rehearsal that shows missed cues before the audience arrives.
+
+### design rule check (DRC, PCB)
+**Meaning:** An automatic check that a board layout keeps the manufacturer's limits, such as minimum trace width, spacing and hole size. A clean result means the board can be made, not that the circuit works.
+**Usage:** "DRC is clean, but load the fab's own rules before you export the Gerbers."
+**Related:** Schematic / ERC, DFM/DFT/DFA, Gerber files, EDA software
+**Plain:** The software checks that nothing on the board is too thin or too close together to be manufactured.
+**Simple:** A spell checker: it catches typos, not a silly argument.
+
+### trace width (current capacity of a PCB trace)
+**Meaning:** How wide a copper track on a PCB is. Width, copper thickness and allowed temperature rise set how much current it can carry, and together with the stackup it sets the impedance of fast signals.
+**Usage:** "That 3-amp rail is on a 0.2 mm trace, widen it or use a pour."
+**Related:** copper pour, Characteristic impedance, PCB stackup, wire gauge
+**Plain:** How wide the copper lines on a circuit board are. Lines carrying more current need to be wider.
+**Simple:** A footpath is fine for hikers, but trucks need a road.
+
+### copper pour (ground plane, polygon)
+**Meaning:** A large filled copper area on a PCB layer, usually connected to ground. It gives currents a short return path, reduces noise and spreads heat; thermal relief spokes keep connected pads solderable.
+**Usage:** "Pour ground on the bottom layer and don't cut it with that one long trace."
+**Related:** Return path, PCB stackup, EMI/EMC, thermal vias
+**Plain:** Filling empty areas of a circuit board with copper so electricity and heat can spread easily.
+**Simple:** A wide town square where people can cross directly instead of squeezing through alleys.
+
+### solder paste and stencil
+**Meaning:** Paste made of solder powder and flux is spread through openings in a thin metal stencil onto the pads, then parts are placed and the board is heated. Too much or too little paste is a leading cause of assembly defects.
+**Usage:** "The QFN floats because the stencil opening on the center pad is too big."
+**Related:** soldering, QFN, Footprint / land pattern, PCBA
+**Plain:** A gray paste is wiped through a template onto the board. When heated, it melts and holds the parts.
+**Simple:** Dusting sugar through a paper template to make a pattern on a cake.
+
+### PCBA (PCB assembly, pick-and-place assembly)
+**Meaning:** A circuit board with its components mounted, or the service that does it. The factory needs Gerbers, a bill of materials and a placement file; wrong part rotation in that file is a classic first-order mistake.
+**Usage:** "The PCBA house asks if U3 is rotated, check the placement file."
+**Related:** PCB, Gerber files, solder paste and stencil, bill of materials
+**Plain:** The finished board with all parts soldered on, or the service of having that done by a factory.
+**Simple:** Buying the wardrobe already assembled instead of as a box of panels.
+
+### conformal coating
+**Meaning:** A thin protective layer of acrylic, silicone or similar over an assembled board that keeps out moisture, dust and corrosion. Connectors and test points must be masked, and it makes later repair harder.
+**Usage:** "The outdoor units corrode, so let's add conformal coating but mask the connectors."
+**Related:** PCBA, IP rating, Accelerated life test, Test point
+**Plain:** A thin clear layer painted over the electronics to protect them from damp and dirt.
+**Simple:** Clear nail varnish for a circuit board.
+
+### heat sink (thermal pad, thermal vias)
+**Meaning:** A metal part with a large surface that carries heat away from a component into the air. On small boards copper areas and thermal vias do the same job; the contact layer between chip and metal matters as much as the metal itself.
+**Usage:** "Without a heat sink the regulator hits 110 degrees at full load."
+**Related:** Thermal resistance / junction temperature, Thermal throttling, copper pour, LDO
+**Plain:** A piece of metal that draws heat out of a hot part and gives it off to the air.
+**Simple:** An elephant's big ears, which help it cool down.
+
+### bill of materials (BOM, hardware parts list)
+**Meaning:** The list of every component on a board, with manufacturer part numbers, quantities and approved alternatives. It drives cost and purchasing, and one obsolete or long-lead part on it can delay the whole product.
+**Usage:** "One BOM line has a 40-week lead time, find a second source."
+**Related:** PCBA, Schematic / ERC, DFM/DFT/DFA, Footprint / land pattern
+**Plain:** The shopping list for building a device, with every single part on it.
+**Simple:** A recipe's ingredient list: one missing spice and dinner has to wait.

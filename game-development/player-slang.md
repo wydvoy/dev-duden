@@ -225,3 +225,80 @@ Player and community slang that developers use when talking about their games.
 **Related:** carry (hard carry), MOBA, camping
 **Plain:** A surprise attack on an enemy player who is alone, often by several attackers.
 **Simple:** Like friends jumping out at someone in a game of tag before they can run.
+
+### clutch (clutch play)
+**Meaning:** Winning a decisive moment under pressure, for example as the last player left on the team. Designers support clutches with spectating, sound and round formats that keep an outnumbered player's chances alive.
+**Usage:** "Mute the team chat in a one versus three, so people can concentrate on the clutch."
+**Related:** tactical shooter, spectator mode, comeback mechanic, team wipe
+**Plain:** Saving the round at the last moment when everything seemed lost.
+**Simple:** Like scoring the winning penalty when your whole team has gone quiet behind you.
+
+### feeding (inting, intentional feeding)
+**Meaning:** Dying repeatedly to the enemy, which strengthens them with gold or experience; inting means doing it on purpose. Detection has to separate a bad day from sabotage, usually by patterns across many matches.
+**Usage:** "He's 0 and 12, but he's trying; that's feeding, not inting, so no ban."
+**Related:** toxic behaviour, snowballing, MOBA, leaver penalty
+**Plain:** Losing to the other team so often that they become stronger because of it.
+**Simple:** Like dropping your sandwiches in front of the same seagull until it's the size of a goose.
+
+### last hitting (denying)
+**Meaning:** Landing the final blow on a computer-controlled minion to receive its reward; denying means stopping the opponent from doing so. It creates skill and tension in quiet phases of a match.
+**Usage:** "New players miss half the gold because nobody told them about last hitting."
+**Related:** MOBA, lanes, soft currency / hard currency, skill ceiling and skill floor
+**Plain:** Only the player who makes the final hit gets the reward, so timing is everything.
+**Simple:** Like a piñata: everyone may swing, but the one who cracks it gets the first handful.
+
+### wallbang (shooting through walls)
+**Meaning:** Hitting an opponent through a surface that bullets can penetrate. It rewards map knowledge and sound cues, and requires material rules players can learn by looking.
+**Usage:** "If that wood can be wallbanged, it must look thinner than the concrete next to it."
+**Related:** penetration and ricochet, tactical shooter, sound propagation, crosshair placement
+**Plain:** Shooting someone through a thin wall.
+**Simple:** Like poking a friend through a curtain because their shoes stick out underneath.
+
+### crosshair placement (pre-aiming)
+**Meaning:** Keeping the aim point at head height where an enemy is likely to appear, so that little movement is needed. It explains why some players seem to react faster than they do, and why level heights and angles matter.
+**Usage:** "You don't need faster hands, just better crosshair placement at the corners."
+**Related:** crosshair, sightlines, tactical shooter, peeker's advantage
+**Plain:** Aiming at the right spot before anyone is there.
+**Simple:** Like a goalkeeper who already stands in the right corner when the ball is kicked.
+
+### tilt (tilted)
+**Meaning:** A state of frustration in which a player's decisions get worse and lead to further losses. Matchmaking, short breaks, softer defeat screens and visible progress can lessen it, and thereby quitting.
+**Usage:** "After three losses offer a relaxed mode, because tilted players just uninstall."
+**Related:** rage quit, skill-based matchmaking, retention metrics, toxic behaviour
+**Plain:** Being so annoyed after losing that you play worse and worse.
+**Simple:** Like slamming a drawer that won't close, and now the handle is off too.
+
+### Nuzlocke (challenge run, self-imposed rules)
+**Meaning:** A self-made set of stricter rules, originally for a creature-collecting game in which a fainted creature counts as dead. Such challenge runs extend a game's life and often inspire official modes.
+**Usage:** "Half our streams are Nuzlockes; let's build the rules in as an option."
+**Related:** creature collector, ironman mode, replayability, speedrunning
+**Plain:** Playing a game with extra hard rules you've set for yourself.
+**Simple:** Like cooking dinner with only five ingredients just to see if you can.
+
+### randomizer (item randomizer)
+**Meaning:** A modification that shuffles the locations of items, enemies or doors in an existing game, with logic that keeps it completable. It makes a memorised game new again and depends on well-understood progression rules.
+**Usage:** "The randomizer put the boat behind the lake; the logic missed that dependency."
+**Related:** modding and mod support, lock-and-key generation, world seed, sequence breaking
+**Plain:** A mod that mixes up where everything is hidden, so that an old game feels new.
+**Simple:** Like someone rearranging all your kitchen cupboards overnight, but leaving a promise that dinner is still possible.
+
+### asset flip
+**Meaning:** A game assembled from bought or template assets with little original work and sold quickly. Using store assets is normal; the accusation is about missing design, consistency and care.
+**Usage:** "Keep the asset store trees, but unify the materials, or reviews will shout asset flip."
+**Related:** asset store, CC0 asset library, art direction, review bombing
+**Plain:** A cheap game thrown together from ready-made parts, with hardly any own ideas.
+**Simple:** Like selling a microwave meal as home cooking without even taking off the label.
+
+### remaster and remake (demake)
+**Meaning:** Three ways of reviving a game: a remaster improves the original's resolution and assets, a remake rebuilds it, often with changed gameplay, and a demake recreates a game as if for older hardware.
+**Usage:** "Calling it a remaster is wrong if we're rewriting the combat; that's a remake."
+**Related:** porting, HD texture pack, spiritual successor, PS1-style rendering
+**Plain:** Polishing an old game, building it anew, or making a new game look old.
+**Simple:** Restoring grandma's sofa, building a new one from the same plan, or knitting a dollhouse version.
+
+### spiritual successor
+**Meaning:** A new game that carries on the ideas and feel of an older one without using its name or story, often because the rights lie elsewhere. It attracts fans of the original, but borrowed elements must stay clear of protected material.
+**Usage:** "We can't use the old name, so pitch it as a spiritual successor with a new world."
+**Related:** game hook, remaster and remake, intellectual property, comparable titles
+**Plain:** A new game made in the spirit of an old favourite, but with a different name.
+**Simple:** Like the chef of a closed restaurant opening a new place: another sign, the same kind of soup.

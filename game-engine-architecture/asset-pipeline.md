@@ -326,3 +326,108 @@
 **Related:** virtual file system (VFS), asset packaging (bundling, pak), DLC
 **Plain:** Plugging a bundle of game files into the game while it runs, so the game can use them as if they had always been there.
 **Simple:** Like slotting a new cartridge into a console; its contents just appear in the menu.
+
+### GPU decompression (GDeflate, GPU Zstandard)
+**Meaning:** Unpacking compressed asset data with compute shaders on the graphics card instead of on CPU cores. DirectStorage supports it with the GDeflate format and, since version 1.4, Zstandard. It frees the CPU, but competes with rendering for GPU time.
+**Usage:** "Move texture streaming to GPU decompression, the CPU is pegged at 90 percent while we cross a zone border."
+**Related:** asset streaming, async IO, async compute, asset packaging
+**Plain:** Letting the graphics card unpack compressed game files instead of the main processor. That speeds up loading but uses some of the power needed for drawing.
+**Simple:** The kitchen is swamped, so the big team in the dining hall unpacks the delivery crates.
+
+### Oodle (Kraken, Oodle Texture)
+**Meaning:** A family of commercial compression libraries for games, made by RAD Game Tools, now part of Epic Games. Kraken is its general codec with very fast decoding, and Oodle Texture encodes textures so that they compress better afterwards.
+**Usage:** "Switching the pak files from zlib to Oodle Kraken cut both the download and the load time."
+**Related:** asset packaging, texture compression blocks, GPU decompression, pak file mounting
+**Plain:** A set of tools that shrinks game files and unpacks them again very quickly. Many games use it to reduce downloads and loading times.
+**Simple:** A vacuum bag for winter clothes that also pops open instantly when you need the coat.
+
+### Zen Storage Server (Zenserver, Unreal Zen)
+**Meaning:** Unreal Engine's storage service for derived data and cooked output. It can run locally or as a shared server for a team, and can stream cooked data to a target device instead of copying loose files.
+**Usage:** "Point the team at the shared Zen Storage Server so nobody recompiles the same shaders."
+**Related:** derived data, asset cook, incremental cooking, cook on the fly
+**Plain:** A storage service that keeps prepared game data ready for the whole team. Work that one computer has already done does not need to be repeated.
+**Simple:** One colleague chops the vegetables once, and everyone cooks from the same fridge.
+
+### virtual assets (content virtualization, asset virtualization)
+**Meaning:** Keeping only the small metadata part of an asset in the synced file while its large source data stays in shared storage and is fetched on demand. Syncs get much faster, but the editor depends on that storage being reachable.
+**Usage:** "With virtual assets a fresh sync takes minutes, because the raw texture data stays on the server until someone needs it."
+**Related:** asset metadata, bulk data, derived data, asset database
+**Plain:** Team members download only small descriptions of large files. The heavy content is fetched later, and only if someone really needs it.
+**Simple:** A library catalogue at home; the actual book is brought from the archive when you request it.
+
+### cook on the fly (cook by the book)
+**Meaning:** Converting assets for the target platform only when the running game asks for them, served from a development machine. The opposite, cooking by the book, prepares everything before launch and is used for shipping builds.
+**Usage:** "Use cook on the fly while you tune this level, a full cook takes an hour."
+**Related:** asset cook, incremental cooking, Zen Storage Server, build variants
+**Plain:** Preparing game files at the moment the game asks for them, instead of preparing all of them first. It is handy for testing but not for the finished product.
+**Simple:** A sandwich shop making each order fresh, compared with a caterer who prepares every tray the night before.
+
+### load-in-place (in-place loading, memory-ready format)
+**Meaning:** Storing cooked data in exactly the layout the game uses in memory, so loading is one large read plus some pointer fixing. It is very fast, but the files are tied to one platform and one version of the code.
+**Usage:** "The mesh format is load-in-place, so there is no per-vertex parsing at runtime."
+**Related:** asset serialization format, pointer fixup, asset cook, endianness and portable formats
+**Plain:** Files are saved in the same form the running game needs. They can be used almost immediately after reading, without translation.
+**Simple:** A ready-assembled wardrobe carried into the room, instead of a flat pack you must build.
+
+### pointer fixup (pointer patching, offset-to-pointer conversion)
+**Meaning:** Converting offsets stored in a loaded data blob into real memory addresses once the blob's location is known. Using relative pointers instead avoids this step.
+**Usage:** "The crash is in pointer fixup: the material table offset is stale because we changed the struct."
+**Related:** load-in-place, asset serialization format, virtual memory, alignment
+**Plain:** Saved data cannot know where it will end up in memory, so it stores distances instead of addresses. After loading, those are turned into real locations.
+**Simple:** A note says "three doors to the left"; only when you stand in the street do you know the house number.
+
+### bulk data (bulk payload)
+**Meaning:** The large raw part of an asset, such as texture mips, vertex buffers or audio samples, stored apart from its small header. The engine can load the header at once and stream the payload later.
+**Usage:** "Keep the top mips in separate bulk data so opening the menu doesn't pull 200 MB."
+**Related:** asset metadata, texture streaming pool, asset streaming, virtual assets
+**Plain:** The big, heavy part of a game file, kept separate from its short description. The game can read the description first and fetch the rest when needed.
+**Simple:** The label on a moving box can be read in a second, while the heavy contents stay in the van.
+
+### import settings (import presets, import rules)
+**Meaning:** Per-asset or per-folder options that control how a source file is converted, such as compression, scale, color space or mesh LODs. Presets and automatic rules keep them consistent across thousands of files.
+**Usage:** "The normal maps look wrong because the import settings still treat them as sRGB."
+**Related:** asset import, asset hooks, asset metadata, asset validation
+**Plain:** Options that tell the game editor how to convert a file when it comes in. Shared rules make sure similar files are treated the same way.
+**Simple:** Washing instructions on a label: the same machine, but wool and towels need different programs.
+
+### source asset vs runtime asset (source data, runtime data)
+**Meaning:** The distinction between the editable file an artist works in and the optimized version the game loads. Only the source must be kept safe, because runtime data can always be rebuilt from it.
+**Usage:** "Don't edit the runtime asset, change the source file and reimport."
+**Related:** asset import, asset cook, intermediate format, derived data
+**Plain:** Artists edit one version of a file, and the game uses another, smaller version made from it. The second can be recreated at any time from the first.
+**Simple:** The film negative and the printed photo: you can reprint the photo, but not the negative.
+
+### asset stripping (unused asset stripping)
+**Meaning:** Leaving assets and code out of a build when nothing reachable from the shipped levels references them. Content loaded only by a name built at runtime can be stripped by mistake.
+**Usage:** "The boss music is missing on device because asset stripping saw no reference to it."
+**Related:** asset dependency tracking, asset packaging, hard and soft asset references, reference viewer
+**Plain:** Files that the finished game never uses are left out to save space. Something loaded in an unusual way can be left out by accident.
+**Simple:** Packing a suitcase from a list: whatever isn't on the list stays home, even if you forgot to write it down.
+
+### size map (asset size audit)
+**Meaning:** A breakdown of how much disk space or memory each asset and its dependencies take, often drawn as nested boxes. It quickly shows a small object that drags in hundreds of megabytes.
+**Usage:** "The size map shows the main menu keeps three full character sets loaded."
+**Related:** asset dependency tracking, memory budget, reference viewer, hard and soft asset references
+**Plain:** A report that shows which game files use the most space, including everything they pull in with them.
+**Simple:** Checking a phone bill line by line and finding one forgotten subscription that costs more than all calls.
+
+### serialization version upgrade (custom version, asset upgrade path)
+**Meaning:** Writing a format version into saved assets and keeping code that converts older versions when they are loaded. Without it, changing a data structure breaks every file saved before.
+**Usage:** "Bump the version and add an upgrade path, otherwise all old prefabs lose their damage values."
+**Related:** asset serialization format, content versioning, type-tagged serialization, reflection-based serialization
+**Plain:** Files carry a number that says which version of the format they use. New software can then translate old files instead of failing on them.
+**Simple:** A bank that still accepts old notes and swaps them for new ones at the counter.
+
+### FlatBuffers (schema-based binary format)
+**Meaning:** An open-source serialization library where a schema generates code that reads fields directly from the binary buffer, with no separate parsing step. It suits game data that must load fast and still allow new fields.
+**Usage:** "Item definitions are FlatBuffers, so we just map the file and read."
+**Related:** asset serialization format, load-in-place, reflection-based serialization, memory-mapped file
+**Plain:** A way to store data so a program can read single values straight from the file, without converting the whole file first.
+**Simple:** A phone book you can open at the right page, instead of having to retype it before use.
+
+### Assimp (Open Asset Import Library)
+**Meaning:** An open-source C++ library that reads many 3D file formats into one common scene structure. Popular in custom engines and tools, while shipped games usually load their own cooked format instead.
+**Usage:** "Use Assimp in the converter only, the runtime should never see an FBX file."
+**Related:** asset import, intermediate format, source asset vs runtime asset, asset cook
+**Plain:** A free building block that lets programs open many kinds of 3D model files in the same way.
+**Simple:** A universal travel adapter: many plug shapes go in, one familiar socket comes out.

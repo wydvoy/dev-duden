@@ -144,3 +144,45 @@
 **Related:** retopology (retopo), skinning, polygon mesh, smoothing groups (hard and soft edges)
 **Plain:** How the tiny flat pieces that make up a 3D model are laid out. A tidy layout bends and looks smooth when the character moves.
 **Simple:** Like the seams on clothing: well-placed seams let a sleeve bend at the elbow without bunching.
+
+### shape language
+**Meaning:** Using basic shapes to express character: circles tend to feel friendly, squares stable and triangles dangerous or fast. Applied consistently, it separates factions, enemies and places at a glance.
+**Usage:** "The healers are all circles, so why does this one have spikes? It breaks our shape language."
+**Related:** silhouette readability, art bible, concept art, enemy archetypes
+**Plain:** Choosing round, square or pointed shapes on purpose to make things feel friendly, solid or dangerous.
+**Simple:** Think of a teddy bear and a shark: soft circles say hug me, sharp triangles say keep away.
+
+### hero asset (hero prop)
+**Meaning:** An object that players see up close or that matters to the story, and which therefore gets far more polygons, texture space and time than background items. Naming hero assets early protects the art budget.
+**Usage:** "The locket is a hero asset, so it gets its own 2K texture; the plates share an atlas."
+**Related:** art budget, set dressing, key art, texel density
+**Plain:** An especially important object in a game that gets extra care and detail.
+**Simple:** Like the wedding cake at a party: it gets three days of work while the crisps go in a bowl.
+
+### roughness breakup (roughness variation)
+**Meaning:** Uneven shininess painted into a surface, such as smudges, wear and damp spots, instead of a single roughness value. It is often what makes a material look real, because highlights change as the camera moves.
+**Usage:** "The metal looks like plastic because there's no roughness breakup; add fingerprints and wipe marks."
+**Related:** roughness map, edge wear, grime mask, metalness / roughness workflow
+**Plain:** Making a surface shinier in some spots and duller in others, as real things are.
+**Simple:** Like a phone screen held to the light: the glass is one piece, but the fingerprints give it away.
+
+### foliage card (leaf card, alpha card)
+**Meaning:** A flat piece of geometry with a cut-out texture of leaves or grass, arranged in groups to fake dense vegetation cheaply. Large empty areas around the leaves waste fill rate, so cards are cut close to the shape.
+**Usage:** "Trim the foliage cards tighter; half the overdraw is empty pixels."
+**Related:** alpha testing, quad overdraw, hair cards, foliage translucency
+**Plain:** A flat picture of leaves on a simple shape, used many times to make a full bush.
+**Simple:** Like a stage forest of painted cardboard trees that looks thick from the seats.
+
+### matte painting and backdrop (distant vista art)
+**Meaning:** A painted or composited image, or a set of simple distant meshes, showing scenery the player can never reach. It adds scale at low cost, but must match the game's fog, light direction and horizon.
+**Usage:** "The backdrop mountains are lit from the left and our sun is on the right."
+**Related:** vista, sky dome, draw distance, aerial perspective
+**Plain:** A picture of far-off scenery placed behind the playable world.
+**Simple:** Like the painted harbour behind a theatre stage: nobody can sail there, but the town feels real.
+
+### per-instance variation (color variation, instance random)
+**Meaning:** Small random differences in colour, size, rotation or wear between copies of the same object, driven by instance data or world position. It breaks up repetition without extra textures or materials.
+**Usage:** "Add per-instance hue variation to the roof tiles, because the whole village looks stamped."
+**Related:** GPU instancing, detail normal and macro variation, procedural scattering, vertex colors
+**Plain:** Giving each copy of an object a slightly different look so that it doesn't seem copied.
+**Simple:** Like a tray of homemade biscuits: one recipe, but no two are exactly the same brown.

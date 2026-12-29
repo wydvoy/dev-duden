@@ -1131,3 +1131,164 @@
 **Related:** target triple, cross-compilation, ABI (Application Binary Interface)
 **Plain:** A naming pattern for compiler tools that spells out the processor, maker, operating system and data rules they build for.
 **Simple:** Like a shipping label stating country, city and street, so the parcel reaches exactly the right place.
+
+### out-of-source build (build directory)
+**Meaning:** Writing all generated files to a directory separate from the source tree. It keeps the checkout clean, allows debug and release builds side by side, and lets you reset by deleting one folder.
+**Usage:** "Do an out-of-source build with cmake -B build, so nothing generated ends up in git."
+**Related:** CMake, clean build, build variant, generated build files
+**Plain:** Everything the computer produces goes into its own folder, away from the originals.
+**Simple:** Cooking on a separate counter so the pantry stays tidy.
+
+### usage requirements (CMake PUBLIC, PRIVATE, INTERFACE)
+**Meaning:** The include paths, flags and libraries that a CMake target passes on to whatever links to it. PRIVATE applies only to the target itself, INTERFACE only to its users, and PUBLIC to both.
+**Usage:** "Link zlib as PRIVATE, because our headers don't expose it and users shouldn't inherit it."
+**Related:** CMake, transitive dependency, include path, build target
+**Plain:** Rules that say which settings a component keeps for itself and which it passes on to its users.
+**Simple:** House rules: some for residents, some for guests, some for everybody.
+
+### FetchContent (CMake FetchContent)
+**Meaning:** A CMake module that downloads a dependency at configure time and builds it as part of your project. It is simple and uses the same compiler flags everywhere, but it lengthens clean builds, and the first project to declare a dependency decides its version.
+**Usage:** "Pin FetchContent to a commit hash, so a moved tag can't change our build."
+**Related:** CMake, find_package, C/C++ package manager, vendoring
+**Plain:** A way for a build to fetch and build the parts it needs by itself.
+**Simple:** A meal kit that orders its own missing ingredients before cooking starts.
+
+### find_package (CMake find_package)
+**Meaning:** The CMake command that locates an installed library through a package's own config file or a Find module and provides targets to link. When it fails, CMAKE_PREFIX_PATH usually needs to point to the install location.
+**Usage:** "find_package picks up the system OpenSSL, so set the prefix path to our build."
+**Related:** CMake, pkg-config, FetchContent, library search path
+**Plain:** A command that looks for a needed component already installed on the computer.
+**Simple:** Checking the garage for a ladder before buying one.
+
+### phony target (.PHONY)
+**Meaning:** A make target that names an action such as clean or test rather than a file. Declaring it .PHONY makes it run every time, even if a file with the same name exists.
+**Usage:** "make test says up to date because there's a test folder; mark it as a phony target."
+**Related:** make, Makefile, build target, timestamp-based rebuild
+**Plain:** A command name in a build file that doesn't stand for a real file.
+**Simple:** Calling "lights off!" in a theatre: it's an instruction, so nobody goes looking for a box with that label.
+
+### pattern rule (make automatic variables, `$@`, `$<`, `$^`)
+**Meaning:** A make rule with a % placeholder, such as %.o: %.c, that covers every matching file. Automatic variables fill in the details: `$@` is the target, `$<` the first prerequisite and `$^` all of them.
+**Usage:** "Replace the twelve compile lines with one pattern rule."
+**Related:** Makefile, build rule, build target, depfile
+**Plain:** One instruction that applies to all files of a kind, with blanks filled in automatically.
+**Simple:** A form letter: one text, with the name and address filled in for each recipient.
+
+### depfile (-MMD, .d file)
+**Meaning:** A small file, written by the compiler, that lists every header a source file included. Build tools such as make and Ninja read it so that editing a header rebuilds exactly the files that use it; without it, builds go stale.
+**Usage:** "Header edits don't trigger a rebuild because the Makefile never includes the depfiles."
+**Related:** dependency tracking, incremental build, stale output, ninja
+**Plain:** A list the compiler writes down of everything a file depends on, so later changes are noticed.
+**Simple:** The ingredient list on a sauce: when one ingredient is recalled, you know which jars to replace.
+
+### Bzlmod (MODULE.bazel)
+**Meaning:** Bazel's external dependency system, in which each project declares its direct dependencies in MODULE.bazel and Bazel resolves versions, usually through the Bazel Central Registry. It replaced the WORKSPACE file, which was removed in Bazel 9.
+**Usage:** "We can't move to Bazel 9 until the last WORKSPACE rules are ported to Bzlmod."
+**Related:** Bazel, WORKSPACE, external repository, lockfile
+**Plain:** The way the build tool Bazel keeps track of the outside components a project needs.
+**Simple:** A shared shopping list where the shop works out one brand that suits every recipe.
+
+### Buck2
+**Meaning:** Meta's open-source build system, a Rust rewrite of Buck whose language rules are all written in Starlark. It keeps the whole build in one incremental graph and is designed around remote execution.
+**Usage:** "Buck2 only rebuilt the two affected targets, and the remote workers did the compiling."
+**Related:** Buck, Bazel, Starlark, remote execution
+**Plain:** A tool from Meta that builds very large software projects quickly by redoing only what changed.
+**Simple:** A kitchen brigade that only remakes the one dish that was changed.
+
+### Pants (Pants build)
+**Meaning:** An open-source build system for monorepos, strongest for Python and also supporting Go, Java, Scala, Kotlin and Docker. It infers most dependencies from import statements, so build files stay short.
+**Usage:** "Pants figured out the test's dependencies from its imports, so there's nothing to list by hand."
+**Related:** Bazel, monorepo build, impacted targets, build graph
+**Plain:** A tool that builds and tests many related projects together and works out for itself what belongs to what.
+**Simple:** A librarian who reads the footnotes to see which books belong together.
+
+### Nix (Nix flakes)
+**Meaning:** A package manager and build tool in which each package is built in isolation from declared inputs and stored under a path containing a hash. Versions can coexist, and a shell or whole system can be recreated from a file; flakes pin the inputs with a lockfile.
+**Usage:** "Run nix develop and you'll get the same compiler and linker versions as CI."
+**Related:** hermetic build, reproducible build, lockfile, sandbox
+**Plain:** A tool that sets up software so exactly that it comes out the same on every computer.
+**Simple:** A vending machine where each slot is numbered by recipe, so one code always gives the same snack.
+
+### Cargo workspace
+**Meaning:** A set of Rust packages that share one Cargo.lock and one target directory and can be built and tested together. Dependency versions and lints can be declared once at the top.
+**Usage:** "Move the tools into the Cargo workspace, so they reuse the compiled dependencies."
+**Related:** Cargo, crate, lockfile, Monorepo
+**Plain:** Several Rust projects that live together and share their building blocks.
+**Simple:** Flatmates with one fridge instead of a fridge in every room.
+
+### Cargo features (feature unification)
+**Meaning:** Named options in a Rust package that switch optional code and dependencies on at compile time. When several crates enable different features of one dependency, Cargo generally builds it once with all of them, so features must only add things, never exclude each other.
+**Usage:** "Something in the tree enables that Cargo feature, so our minimal build still pulls in OpenSSL."
+**Related:** Cargo, conditional source selection, crate, transitive dependency
+**Plain:** On-off options that decide which parts of a component are included when it is built.
+**Simple:** Ordering pizza for the table: everyone's extra toppings end up on the same pizza.
+
+### build tags (Go build constraints, //go:build)
+**Meaning:** Conditions at the top of a Go file that decide whether it is compiled, for example only on Linux or only for integration tests. File name endings such as _windows.go work the same way.
+**Usage:** "Put the slow tests behind an integration build tag, so go test stays fast."
+**Related:** conditional source selection, preprocessor, Go, target platform
+**Plain:** Labels that say in which situations a file should be included in the program.
+**Simple:** Pages in a manual marked "only for the diesel model".
+
+### go.mod (Go modules, go.sum)
+**Meaning:** The file that names a Go module, its minimum Go version and its dependencies; go.sum records their checksums. Go uses minimal version selection: it picks the lowest version that satisfies everyone, so builds don't change just because something new was released.
+**Usage:** "Run go mod tidy, because go.mod still lists a package we removed."
+**Related:** lockfile, version constraint, transitive dependency, Go
+**Plain:** A file that lists which outside components a Go project needs, and in which versions.
+**Simple:** A team that agrees on the oldest edition of the textbook that still covers everyone's homework.
+
+### pyproject.toml
+**Meaning:** The standard configuration file of a Python project, holding its metadata, dependencies and build backend as well as settings for tools such as linters and test runners. It replaces most uses of setup.py and setup.cfg.
+**Usage:** "Move the linter settings into pyproject.toml, so there's one config file left."
+**Related:** build backend, uv, TOML, wheel
+**Plain:** One file that describes a Python project: its name, what it needs and how to build it.
+**Simple:** The label on the front of a machine: model, parts needed, and who services it.
+
+### pip
+**Meaning:** Python's standard package installer, which downloads packages from the Python Package Index and installs them into the current environment. A plain requirements file does not pin indirect dependencies unless you freeze or lock it.
+**Usage:** "Run pip inside the virtual environment, or you'll change the system Python."
+**Related:** virtual environment, wheel, uv, lockfile
+**Plain:** The usual command for adding extra components to Python.
+**Simple:** An app store you use by typing the app's name.
+
+### uv
+**Meaning:** A fast Python package and project manager written in Rust. It covers installing packages, creating virtual environments, lockfiles, running tools and downloading Python versions, combining jobs that used to need pip, venv, pipx and pyenv.
+**Usage:** "CI setup dropped from two minutes to ten seconds after we switched from pip to uv."
+**Related:** pip, virtual environment, lockfile, Ruff
+**Plain:** A quick all-in-one tool for setting up Python projects.
+**Simple:** A Swiss army knife replacing a drawer full of single-purpose gadgets.
+
+### manylinux wheel
+**Meaning:** A prebuilt Python package whose compiled parts run on many Linux distributions, because they are built against an old glibc and bundle other libraries. The tag names the glibc version; Alpine, which uses musl, needs musllinux wheels instead.
+**Usage:** "There's no manylinux wheel for ARM, so pip is compiling the package from source."
+**Related:** wheel, glibc, native extension build, ABI compatibility
+**Plain:** A ready-made Python component that works on most kinds of Linux without being built first.
+**Simple:** A travel plug designed for the oldest sockets, so it also fits the new ones.
+
+### Rolldown
+**Meaning:** A JavaScript bundler written in Rust with a Rollup-compatible plugin API, built on the Oxc parser and transformer. It is the bundler inside Vite 8, where it replaced the earlier combination of esbuild and Rollup.
+**Usage:** "After the Vite upgrade, one old plugin broke because Rolldown handles that hook differently."
+**Related:** bundler, Vite, Oxc, tree shaking
+**Plain:** A fast tool that packs a website's many code files into a few.
+**Simple:** One removal firm handling both packing and driving, instead of two that must coordinate.
+
+### Turbopack
+**Meaning:** An incremental JavaScript bundler written in Rust, developed for Next.js, where it became the default bundler in version 16. It caches work at the level of individual functions; most webpack loaders work, but webpack plugins do not. Next.js 17, planned for early 2027, is set to drop webpack entirely.
+**Usage:** "Our build uses a custom webpack plugin, so we can't switch to Turbopack yet."
+**Related:** webpack, Rolldown, incremental build, hot module replacement
+**Plain:** A fast tool that prepares website code and redoes only the parts that changed.
+**Simple:** A tailor who re-sews one button instead of remaking the coat.
+
+### Rspack
+**Meaning:** A JavaScript bundler written in Rust that aims to be largely compatible with webpack's configuration, loaders and plugins. Teams use it to speed up large webpack projects without rewriting their build setup.
+**Usage:** "Try Rspack first, since it can reuse most of our webpack config."
+**Related:** webpack, bundler, Turbopack, Loader
+**Plain:** A faster stand-in for an older tool that packs website code.
+**Simple:** Swapping the engine but keeping the same dashboard and pedals.
+
+### just (justfile)
+**Meaning:** A command runner that keeps a project's common commands as named recipes in a justfile. It looks like make, but it does not track files or timestamps, so it is not a build system.
+**Usage:** "Type just test instead of remembering that long docker command."
+**Related:** make, phony target, npm scripts, shell
+**Plain:** A tool that lets a team start long commands by a short name.
+**Simple:** Speed-dial buttons for commands nobody wants to type out.

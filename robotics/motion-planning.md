@@ -763,3 +763,24 @@
 **Related:** visibility graph, Roadmap, Path Planning, Signed Distance Field (SDF)
 **Plain:** A network of paths that run as far as possible from all obstacles, so the robot stays safely in the middle.
 **Simple:** Like walking down the exact middle of a hallway to stay clear of both walls.
+
+### allowed collision matrix (ACM)
+**Meaning:** A table that says which pairs of robot links or objects the planner may ignore in collision checks, such as neighboring links or a gripper touching the object it holds. An overly generous one hides real crashes.
+**Usage:** "Allow gripper and cup in the collision matrix, or the grasp always counts as a crash."
+**Related:** Collision Checking, planning scene, SRDF, Self-Collision
+**Plain:** A list of things that may touch, so the planner doesn't report them as crashes.
+**Simple:** A referee who knows that teammates may hug but opponents may not shove.
+
+### MoveIt Servo (realtime arm servoing)
+**Meaning:** A MoveIt component that turns a stream of velocity or pose commands into smooth joint motion in real time, with checks for collisions and singularities. It is used for joystick control and visual servoing instead of full planning.
+**Usage:** "For the joystick use MoveIt Servo, planning every nudge is far too slow."
+**Related:** MoveIt, visual servoing, Teleoperation, Singularity
+**Plain:** It lets a robot arm follow live commands smoothly instead of planning a complete route first.
+**Simple:** Steering a remote-control car directly instead of programming a route.
+
+### footstep planning
+**Meaning:** Choosing where and when a legged robot places its feet, given terrain, reach and balance. The body motion is then planned around these contacts, or both are optimized together.
+**Usage:** "Footstep planning avoids the cable, the body controller does the rest."
+**Related:** legged robot, gait, zero moment point, elevation map
+**Plain:** Working out where a walking robot should put its feet so it doesn't trip or fall.
+**Simple:** Picking your stones before crossing a stream.

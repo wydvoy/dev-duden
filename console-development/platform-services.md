@@ -685,3 +685,52 @@
 **Related:** cross-platform play (cross-play), matchmaking, user settings (platform preferences), certification
 **Plain:** An option that lets players choose not to be matched with people playing on other kinds of consoles or computers.
 **Simple:** Like choosing to play cards only with people from your own club rather than anyone in the park.
+
+### gamertag and XUID (Xbox user identifiers)
+**Meaning:** The two identities of an Xbox user: the gamertag is the visible, changeable name, while the XUID is the permanent numeric ID. Store data against the XUID, and use the gamertag only for display.
+**Usage:** "The leaderboard lost their score because we used the gamertag instead of the XUID as the key."
+**Related:** online ID and account ID, player identity, profile, leaderboards
+**Plain:** An Xbox player has a public name that can change and a hidden number that never does.
+**Simple:** Your nickname may change every year, but your passport number identifies you.
+
+### gamerscore (Xbox achievement points)
+**Meaning:** The points an Xbox player collects through achievements across all games. Each game has a fixed budget, traditionally 1,000 points for the base game, and later content gets its own allowance. In December 2026 Xbox announced a smaller class for short games with 250 points.
+**Usage:** "We have 40 gamerscore left, so the last two achievements get 20 each."
+**Related:** achievements, achievement/trophy compliance, trophies
+**Plain:** Points an Xbox player earns for completing challenges in games.
+**Simple:** A stamp booklet that every shop in town adds stamps to, each with its own maximum.
+
+### platinum trophy (completion trophy)
+**Meaning:** The top PlayStation trophy, awarded automatically when a player has earned all other trophies of a game's base set. A single unobtainable or bugged trophy blocks it, so every trophy condition needs testing.
+**Usage:** "If the online trophy can't be earned after server shutdown, nobody gets the platinum trophy."
+**Related:** trophies, trophy sync, achievement/trophy compliance
+**Plain:** The highest award of a PlayStation game, given when you have earned all its other awards.
+**Simple:** The certificate you receive only when every single stamp of the hiking trail is in your book.
+
+### friend code (Nintendo friend code)
+**Meaning:** A 12-digit number used to send friend requests on Nintendo systems without searching for a public name. It limits unwanted contact, but adds friction, so games often add rooms, nearby play or links.
+**Usage:** "Let players join by room code so they don't have to exchange friend codes first."
+**Related:** friends list, invitations, player identity, lobby
+**Plain:** A number you give someone so they can add you as a friend on a Nintendo console.
+**Simple:** An unlisted phone number: nobody finds you in a directory, so you must hand it out yourself.
+
+### Remote Play (home streaming, PlayStation Remote Play)
+**Meaning:** Streaming a game from the player's own console or PC to another device over the network. The game still runs on the original machine, so it must cope with added latency, small screens and possibly missing touchpad or motion input.
+**Usage:** "The parry window feels unfair over Remote Play, so test it with 80 ms added."
+**Related:** cloud gaming, input latency, text size and readability, touchpad and touchscreen input
+**Plain:** Playing the game that runs on your console at home on your phone or another screen.
+**Simple:** Phoning someone at home to press the buttons for you while they hold a camera to the screen, just much faster.
+
+### Steam Cloud (Auto-Cloud)
+**Meaning:** Valve's file synchronisation for saves and settings. Developers either call the Steam Remote Storage API or configure Auto-Cloud with file paths and patterns, and must keep machine-specific settings out of the synced files.
+**Usage:** "Exclude the graphics config from Steam Cloud, or the Deck inherits the desktop's 4K setting."
+**Related:** cloud saves, save conflict, Steamworks, save sync
+**Plain:** Steam copies your saved games to the internet so you can continue on another computer.
+**Simple:** A shared family calendar: write it down in one place and it appears on every phone.
+
+### console ban (device ban, hardware ban)
+**Meaning:** Blocking a specific console from online services because of tampering, fraud or serious cheating. It targets the hardware identity rather than the account, so later owners are affected too, and games must handle the refused sign-in gracefully.
+**Usage:** "The test unit shows a console ban, so every network call fails with the same error."
+**Related:** hardware identity, modchip, sign-in, service errors
+**Plain:** A certain console is no longer allowed online, no matter who uses it.
+**Simple:** A stolen car's number plate on a list: every barrier stays closed, whoever is driving.

@@ -57,3 +57,24 @@ Terms for testing web apps, from unit tests to browser automation.
 **Related:** unit test, ARIA role, Mock Service Worker (MSW)
 **Plain:** A set of tools for testing web pages by looking for things the way a person would, such as a button labeled Save, instead of hidden technical names.
 **Simple:** Checking a shop by asking a customer to find the checkout sign, not by reading the building's wiring plan.
+
+### Vitest
+**Meaning:** A test runner that reuses a project's Vite configuration and offers an API largely compatible with Jest. It can also run component tests in a real browser through its browser mode.
+**Usage:** "The project is on Vite already, so use Vitest and skip a second build config."
+**Related:** Vite, Jest, jsdom, test runner
+**Plain:** A tool that automatically checks whether pieces of web code work.
+**Simple:** A taste test in the same kitchen where the food is cooked.
+
+### jsdom (simulated DOM)
+**Meaning:** A JavaScript implementation of many browser standards that lets tests run against a DOM inside Node.js. It does no layout or painting, so size, visibility and scrolling need a real browser.
+**Usage:** "That test can never see an overlap, jsdom has no layout."
+**Related:** Vitest, DOM, headless browser, Testing Library
+**Plain:** A pretend browser used for quick checks without opening a real one.
+**Simple:** Rehearsing a play with chairs instead of the real set.
+
+### component testing (component test)
+**Meaning:** Testing a single UI component on its own, rendered with chosen props and user interactions. It sits between unit and end-to-end tests: faster than driving the whole app and closer to real use than testing functions.
+**Usage:** "Cover the date picker states with component testing and keep one end-to-end booking."
+**Related:** Testing Library, Storybook, unit test, integration test
+**Plain:** Checking one part of an interface by itself, such as a form field.
+**Simple:** Trying a tap on the workbench before plumbing it into the house.

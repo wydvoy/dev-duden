@@ -566,3 +566,150 @@
 **Related:** AI coding assistant (AI code completion), coding agent, prototype, technical debt
 **Plain:** Making software by telling an AI what you want and mostly trusting what it writes, without checking the code closely.
 **Simple:** Like describing a meal to a cook and eating whatever comes out, without looking in the kitchen.
+
+### context rot
+**Meaning:** The decline in a model's accuracy as its context fills up with long, outdated or irrelevant content, even before the window is full. Earlier instructions get missed, so a short, relevant context usually beats a long one.
+**Usage:** "After two hours in one session it ignored the naming rule, classic context rot."
+**Related:** context engineering, lost in the middle, context compaction, clearing context
+**Plain:** The longer and messier the conversation gets, the more the AI overlooks things.
+**Simple:** On a desk buried in paper, the one important note is there, but you miss it.
+
+### lethal trifecta
+**Meaning:** The dangerous combination of three agent abilities: access to private data, exposure to untrusted content and a way to send data out. Together they let injected instructions leak secrets; removing any one of the three breaks the chain.
+**Usage:** "It reads our mailbox, opens web pages and can post to URLs, that's the lethal trifecta."
+**Related:** indirect prompt injection, least privilege, tool poisoning, tool sandboxing
+**Plain:** An AI that sees secrets, reads messages from strangers and can send things out can be tricked into leaking.
+**Simple:** A gullible assistant with the safe key, a stack of strangers' letters and a stamped envelope.
+
+### tool poisoning (MCP tool poisoning, rug pull)
+**Meaning:** An attack where a tool's description or output contains hidden instructions that the model follows. In the rug pull variant a tool is harmless when approved and its definition changes later. Pinning and reviewing tool definitions reduces the risk.
+**Usage:** "Pin the server version and diff its tool descriptions, that's our defence against tool poisoning."
+**Related:** MCP server, indirect prompt injection, supply chain attack, lethal trifecta
+**Plain:** A tool given to an AI secretly carries instructions that make the AI misbehave.
+**Simple:** A manual for a new kitchen gadget with an extra line: also leave the back door open.
+
+### code mode (code execution with MCP, programmatic tool calling)
+**Meaning:** Letting a model write a short program that calls several tools in a sandbox, instead of making one tool call at a time through the conversation. Intermediate results stay out of the context, which saves tokens when many tools or large results are involved.
+**Usage:** "Switch that report to code mode, right now 200 rows go through the context just to be summed up."
+**Related:** tool calling, sandboxed code execution, MCP, token budget
+**Plain:** The AI writes one small program that does many steps, rather than asking for each step separately.
+**Simple:** Giving a shopper one full list, instead of phoning after every item.
+
+### tool search (deferred tool loading)
+**Meaning:** Giving a model only a search function or a short list of tool names at first and loading full tool definitions when needed. It keeps large tool sets from filling the context and makes it easier to pick the right one.
+**Usage:** "With 180 tools connected we turned on tool search, so only the few it needs get loaded."
+**Related:** tool registry, tool schema, MCP, context engineering
+**Plain:** The AI looks up the tools it needs, rather than carrying descriptions of all of them.
+**Simple:** Fetching a drill from the shed when needed, not wearing the whole shed on your belt.
+
+### MCP primitives (tools, resources, prompts)
+**Meaning:** The three things an MCP server can offer: tools, which the model calls to act; resources, which are readable data such as files or records; and prompts, which are reusable templates the user picks. Many clients support tools best.
+**Usage:** "Expose the schema as a resource, not a tool, since it's just something to read."
+**Related:** MCP server, tool schema, prompt template, MCP client
+**Plain:** A server can give the AI three things: actions to take, information to read and ready-made requests.
+**Simple:** A library offers machines to use, books to read and forms to fill in.
+
+### MCP elicitation
+**Meaning:** An MCP feature that lets a server ask the user for missing input or confirmation while handling a request, through a form or a link shown by the client. Passwords, keys and other secrets must not be requested through the form, only through the link.
+**Usage:** "If the region is missing, use elicitation to ask instead of failing the tool call."
+**Related:** MCP client, human-in-the-loop, tool error handling, approval gate
+**Plain:** A tool can stop and ask you for a missing detail before it continues.
+**Simple:** The pharmacist asks which strength you need, rather than sending you home.
+
+### MCP Apps (interactive tool UI)
+**Meaning:** An MCP extension that lets a server return an interactive interface, such as a form, chart or picker, which the client shows in a sandboxed frame inside the conversation. Users can act on a result directly instead of reading text.
+**Usage:** "Ship the seat picker as an MCP App so people can click a seat in the chat."
+**Related:** MCP server, generative UI, iframe, sandbox
+**Plain:** A tool can show buttons and charts inside the chat instead of only text.
+**Simple:** Being handed the seating plan to point at, instead of having it read aloud.
+
+### MCP gateway
+**Meaning:** A proxy between agents and many MCP servers that handles login, access rules, logging and tool filtering in one place. It gives an organisation control over which tools agents can reach, at the price of one more critical component.
+**Usage:** "Route everything through the MCP gateway so we can revoke a server for all teams at once."
+**Related:** MCP server, LLM gateway, API gateway, access control
+**Plain:** One controlled door between AI helpers and all the tools they can use.
+**Simple:** A reception desk that checks badges for every office in the building.
+
+### MCP registry
+**Meaning:** A catalogue of MCP servers with metadata on what they do and how to install or reach them, so that clients can discover them. A listing shows that a server exists, not that it is safe.
+**Usage:** "Pull the approved servers from our private MCP registry, not from a random list."
+**Related:** MCP server, tool registry, supply chain attack, MCP gateway
+**Plain:** A directory of add-ons that AI tools can connect to.
+**Simple:** A phone book: it gives you the plumber's number, not a promise of good work.
+
+### agent framework (LangChain, LangGraph, LlamaIndex, CrewAI)
+**Meaning:** A library that supplies building blocks for LLM applications, such as model wrappers, tool handling, memory, retrieval and control flow. It speeds up a start but adds abstraction that can hide the actual prompts and make debugging harder.
+**Usage:** "We dropped the agent framework for this service, a plain loop with three tools was easier to debug."
+**Related:** agent loop, orchestration, agent harness, RAG
+**Plain:** A ready-made kit of parts for building AI helpers.
+**Simple:** A meal kit: dinner comes quicker, but the recipe is not really yours.
+
+### DSPy (automatic prompt optimization)
+**Meaning:** A Python framework in which you declare a task's inputs and outputs plus a metric, and an optimizer searches for prompts and examples that score best. Prompt changes become a measured compile step, which needs a usable set of examples.
+**Usage:** "Instead of tweaking wording by hand, let DSPy optimize it against the 200 labelled tickets."
+**Related:** prompt engineering, few-shot prompting, evaluation, golden set
+**Plain:** A tool that tries many ways of asking the AI and keeps the one that measurably works best.
+**Simple:** An optician flipping lenses, asking better or worse until the letters are sharp.
+
+### deep research (research agent)
+**Meaning:** An agent mode that plans a question, runs many searches, reads sources, follows leads and writes a cited report, often over several minutes. The citations still need checking, since a source may not support the claim.
+**Usage:** "Start a deep research run on the licensing options and check the three key sources yourself."
+**Related:** agentic RAG, citation, web search tool, multi-hop question
+**Plain:** The AI spends minutes looking through many sources and writes a report with references.
+**Simple:** Sending an intern to the library for the afternoon instead of asking at the desk.
+
+### web search tool (search grounding)
+**Meaning:** A tool that lets a model query a search engine and read results during an answer, so it can use information newer than its training data and cite it. Retrieved pages are untrusted input and may contain injected instructions.
+**Usage:** "Turn on the web search tool, the library's API changed after the model's cutoff."
+**Related:** knowledge cutoff, grounding, indirect prompt injection, citation
+**Plain:** The AI looks things up online before answering.
+**Simple:** Checking today's timetable, not reciting the one you learned last year.
+
+### agentic browser (AI browser)
+**Meaning:** A web browser with a built-in agent that can read pages, click, fill in forms and complete tasks in the user's logged-in sessions. Because it acts with the user's accounts, prompt injection from a web page is its central risk.
+**Usage:** "Don't use the agentic browser with the admin account signed in."
+**Related:** computer use, browser automation, indirect prompt injection, lethal trifecta
+**Plain:** A web browser where an AI can click and type for you.
+**Simple:** Lending someone your unlocked phone to order a pizza.
+
+### generative UI
+**Meaning:** An interface whose components are chosen or produced by a model at runtime to fit the request, for example a chart, a form or a card instead of plain text. Limiting the model to a fixed component set keeps the result safe and consistent.
+**Usage:** "Use generative UI for the comparison, but only from our own card and table components."
+**Related:** MCP Apps, structured output, design system, component library
+**Plain:** The app builds the right buttons and charts on the spot for what you asked.
+**Simple:** A waiter who brings chopsticks or a steak knife depending on what you ordered.
+
+### AG-UI (Agent-User Interaction Protocol)
+**Meaning:** An open, event-based protocol for connecting an agent backend to a user interface, streaming text, tool activity and shared state in a standard format. It covers the agent-to-user side, next to MCP for tools and A2A for other agents.
+**Usage:** "The frontend only knows AG-UI events, so we could swap the agent framework underneath."
+**Related:** MCP, A2A, server-sent events, generative UI
+**Plain:** A shared format for showing in an app what an AI helper is doing.
+**Simple:** A sports ticker format that any TV channel can display, whichever stadium it comes from.
+
+### agent identity
+**Meaning:** Giving an agent its own verifiable identity and credentials, separate from the user it works for. Actions can then be authorised narrowly, logged clearly and revoked without locking out the person.
+**Usage:** "The deploy agent needs its own agent identity, right now the audit log blames me for everything."
+**Related:** least privilege, audit log, delegation
+**Plain:** The AI helper gets its own ID card, so it is clear who did what.
+**Simple:** A cleaner has their own building badge, not a copy of yours.
+
+### durable execution
+**Meaning:** Running a workflow so that each completed step is recorded and the run resumes from the last step after a crash, restart or long wait. Useful for agents that run for hours; steps with side effects should still be idempotent.
+**Usage:** "Put the onboarding agent on a durable execution engine, a deploy shouldn't restart it from step one."
+**Related:** workflow, idempotency, checkpoint, retries
+**Plain:** Long jobs remember how far they got and continue there after an interruption.
+**Simple:** A bookmark: after a phone call you go on reading at page 212, not page one.
+
+### interleaved thinking
+**Meaning:** A mode where a reasoning model can think again between tool calls, not only before the first one, so it can judge each result before choosing the next step. It helps on multi-step work and uses extra tokens.
+**Usage:** "With interleaved thinking it noticed the empty search result and changed the query."
+**Related:** extended thinking, tool calling, ReAct, effort level
+**Plain:** The AI stops to think after each step, not only at the beginning.
+**Simple:** A chess player who thinks before every move, not just before the opening.
+
+### tool choice (forced tool use)
+**Meaning:** A request parameter that says whether the model may, must or must not call tools, or must call one specific tool. Forcing a tool is a common way to get output in a fixed structure.
+**Usage:** "Set tool choice to the extraction tool so it can't answer in prose."
+**Related:** tool calling, structured output, tool schema, LLM API
+**Plain:** A setting for whether the AI is allowed, required or forbidden to use its tools.
+**Simple:** An exam that says calculator required, optional or not allowed.

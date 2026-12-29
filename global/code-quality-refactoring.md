@@ -295,3 +295,45 @@ Terms for technical debt, quality metrics and safe improvement.
 **Related:** coupling (tight coupling, loose coupling), encapsulation, code smell (smell, code rot)
 **Plain:** A piece of code should only deal with its close neighbours, not reach deep into other parts' insides.
 **Simple:** You pay the cashier, you don't reach into their wallet to make change yourself.
+
+### overengineering (gold plating)
+**Meaning:** Building something more complex or flexible than its real needs justify, such as a plugin system for one plugin. The cost comes back with every later change.
+**Usage:** "Three services for a contact form is overengineering."
+**Related:** YAGNI, KISS, second-system effect, premature optimization
+**Plain:** Making something far more complicated than it has to be.
+**Simple:** Building a crane to hang up a picture.
+
+### no-code and low-code (visual development)
+**Meaning:** Building software mainly by configuring visual blocks, with low-code allowing custom code where blocks end. It is quick for forms and internal tools, while testing, version control and leaving the platform tend to be harder.
+**Usage:** "Do the intake form in a no-code tool, but keep the pricing logic in the backend."
+**Related:** vendor lock-in, vibe coding, CMS, proof of concept
+**Plain:** Making apps by clicking parts together instead of writing programs.
+**Simple:** Building with toy bricks: fast, as long as the shape you want exists as a brick.
+
+### cognitive complexity
+**Meaning:** A code metric that estimates how hard code is for a person to follow, adding penalties for nesting and broken flow. Unlike cyclomatic complexity, a flat switch counts little and deeply nested ifs count a lot.
+**Usage:** "Cognitive complexity is 38 because of the nesting, return early and it halves."
+**Related:** cyclomatic complexity, guard clause, maintainability, lint
+**Plain:** A score for how hard a piece of code is to understand.
+**Simple:** A sentence with five brackets inside brackets: short, but you read it three times.
+
+### Boy Scout rule (leave it cleaner)
+**Meaning:** The habit of leaving code a little better than you found it whenever you touch it. Keep the cleanup small and separate from the behavior change, or the review becomes confusing.
+**Usage:** "Boy Scout rule: rename that variable while you're in there, but in its own commit."
+**Related:** refactoring, tech debt, code smell, code review
+**Plain:** Tidying up a little each time you work on something.
+**Simple:** Taking one extra piece of litter with you on every walk.
+
+### shotgun surgery
+**Meaning:** A code smell in which one change forces many small edits in many places. It means that knowledge belonging together has been scattered.
+**Usage:** "Adding a currency touches 14 files, that's shotgun surgery."
+**Related:** code smell, cohesion, single source of truth, god object
+**Plain:** When one small change means fixing many different places.
+**Simple:** Changing your phone number and having to tell forty people one by one.
+
+### primitive obsession
+**Meaning:** A code smell in which plain strings and numbers stand for concepts with their own rules, such as money, email addresses or IDs. Small dedicated types prevent mix-ups and keep the validation in one place.
+**Usage:** "Passing user ID and order ID as two strings is primitive obsession, someone swapped them."
+**Related:** code smell, DDD, input validation, primitive type
+**Plain:** Using plain text and numbers where a proper type would prevent mistakes.
+**Simple:** Jars with no labels: salt and sugar look the same until dinner.

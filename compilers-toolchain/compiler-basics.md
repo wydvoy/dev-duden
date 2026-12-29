@@ -211,3 +211,45 @@ Everyday terms for compilers, build outputs and the steps from source to executa
 **Related:** strict aliasing rule, undefined behavior (UB)
 **Plain:** Reading the raw data stored as one type as if it were another type, like viewing a number's bits as a different kind of number.
 **Simple:** Like reading a barcode as a phone number: same lines, different interpretation.
+
+### warning flags (-Wall, -Wextra, -Werror)
+**Meaning:** Compiler options that turn on diagnostics for suspicious code. Despite its name, -Wall does not enable all warnings, which is why -Wextra is usually added; -Werror makes warnings fail the build, which is useful in CI but breaks when a newer compiler adds new ones.
+**Usage:** "Keep -Werror in CI only, so users with newer compilers can still build the release."
+**Related:** build warning, compiler flags, diagnostics, clang-tidy
+**Plain:** Settings that make the tool point out code that is allowed but looks wrong.
+**Simple:** A spellchecker's strictness slider, from obvious typos to "are you sure about this comma?"
+
+### -march=native (CPU-specific build)
+**Meaning:** A GCC and Clang option that uses every instruction the building machine's processor supports. The code can be faster, but the binary may crash with an illegal instruction on older or different processors, so it is wrong for software you distribute.
+**Usage:** "The Docker image was built with -march=native and dies with SIGILL on the older nodes."
+**Related:** baseline target, target features, function multiversioning, compiler flags
+**Plain:** A setting that tailors a program to exactly the processor it was built on.
+**Simple:** A suit cut for one person: perfect on them, bursting at the seams on others.
+
+### trusting trust attack (Ken Thompson hack)
+**Meaning:** The idea, described by Ken Thompson in 1984, that a compromised compiler can insert a backdoor into programs, and into new versions of itself, without any trace in the source code. Defences include bootstrapping from a tiny auditable seed and comparing results from independent compilers.
+**Usage:** "Reading the source isn't enough here; trusting trust means the compiler binary matters too."
+**Related:** self-hosting compiler, diverse double-compiling, supply-chain security, reproducible build
+**Plain:** A tool that builds software could secretly add something bad, even though the software's text looks clean.
+**Simple:** A photocopier that adds a hidden line to every contract, including the plans for new photocopiers.
+
+### diverse double-compiling (DDC)
+**Meaning:** A check for a tampered compiler: build the compiler's source with a second, independent compiler, then use the result to compile the same source again and compare it with the original binary. A bit-identical match is strong evidence that the binary corresponds to its source; it requires deterministic builds.
+**Usage:** "We run diverse double-compiling on the bootstrap compiler before publishing it."
+**Related:** trusting trust attack, deterministic build, self-hosting compiler, reproducible build
+**Plain:** A tool is rebuilt with help from an unrelated tool. If the results are identical, hidden changes are very unlikely.
+**Simple:** Having a second, unrelated translator check whether the first one slipped in a sentence.
+
+### Miri
+**Meaning:** An interpreter for Rust's intermediate representation that runs tests and detects undefined behavior, such as out-of-bounds access, invalid aliasing or data races, in unsafe code. It is far slower than native execution and checks only the paths that actually run.
+**Usage:** "Run the unsafe list code under Miri, because it passes the tests but may still break aliasing rules."
+**Related:** undefined behavior, unsafe Rust, UndefinedBehaviorSanitizer, interpreter
+**Plain:** A tool that runs Rust code slowly and carefully to find hidden rule violations.
+**Simple:** A slow-motion replay that shows the foul nobody saw at full speed.
+
+### verified compiler (CompCert)
+**Meaning:** A compiler with a machine-checked mathematical proof that the generated code behaves as the source program specifies. CompCert does this for most of C and is used where certification matters; it optimizes less than GCC or Clang, and the proof does not cover bugs in your own code.
+**Usage:** "For the control unit we use a verified compiler, so a miscompile is off the list of risks."
+**Related:** miscompile, equivalence checking, functional safety, compiler
+**Plain:** A translation tool for code that has been proven, not just tested, to translate faithfully.
+**Simple:** A calculator that comes with a proof that every button does what it says.

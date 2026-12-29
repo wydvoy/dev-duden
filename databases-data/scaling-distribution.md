@@ -493,3 +493,59 @@ Vocabulary for growing a database beyond one node: copying data, splitting it, r
 **Related:** hash sharding, range sharding, full resharding, read replica
 **Plain:** Tools that spread one big MySQL or Postgres database across many servers. The app still talks to it as if it were a single database.
 **Simple:** A mail sorting office that sends each letter to the right branch, so customers still use one address.
+
+### database branching
+**Meaning:** Creating an isolated copy of a database, with schema and often data, in seconds by sharing unchanged storage pages with the original. Useful for previews and migration tests; branches from production contain real personal data unless it is masked.
+**Usage:** "Every pull request gets its own database branch, so we test the migration on real volumes."
+**Related:** Neon, copy-on-write B-tree, migration rehearsal, dynamic data masking
+**Plain:** A quick copy of the database for trying things out without touching the original.
+**Simple:** Laying tracing paper over a drawing: you only add what changes.
+
+### serverless database (scale to zero)
+**Meaning:** A managed database that adjusts compute to demand and may pause completely when idle, billed by use. Good for irregular load. The catch is a delay after a pause, and steady heavy load can cost more than a fixed server.
+**Usage:** "The staging database scales to zero at night, production keeps a minimum size."
+**Related:** managed database, cold start, compute separation, Neon
+**Plain:** A database that grows and shrinks with demand and may switch off when idle.
+**Simple:** A taxi instead of your own car: great now and then, expensive as a daily commute.
+
+### Paxos
+**Meaning:** A family of consensus algorithms that lets a group of nodes agree on a value although some may fail, as long as a majority responds. It is the classic foundation in this field but hard to understand, which was a motivation for creating Raft.
+**Usage:** "The config store uses Paxos, so three of five nodes are enough to go on."
+**Related:** consensus, quorum, leader election, partition tolerance
+**Plain:** A method for several computers to agree on one answer, even if some fail.
+**Simple:** A committee that can decide as long as more than half of the members pick up the phone.
+
+### causal consistency
+**Meaning:** A consistency level that guarantees everybody sees related operations in the right order, so nobody sees a reply before the message it answers. Unrelated operations may appear in different orders. Weaker than strong consistency, but it stays available during partitions.
+**Usage:** "With causal consistency a comment never shows up before its post."
+**Related:** eventual consistency, vector clock, read-your-writes consistency, monotonic reads and bounded staleness
+**Plain:** Things that build on each other always appear in the right order.
+**Simple:** You never hear the punchline before the joke.
+
+### monotonic reads and bounded staleness
+**Meaning:** Two promises for reading from replicas. Monotonic reads means a client never goes back to older data than it has already seen; bounded staleness means data is at most a given time or number of versions behind.
+**Usage:** "The order vanished after a refresh because reads jump between replicas, we need monotonic reads."
+**Related:** replica lag, read replica, read-your-writes consistency, causal consistency
+**Plain:** What you have seen once does not disappear again, or is at most a little out of date.
+**Simple:** A news feed that may lag a minute but never jumps back to yesterday.
+
+### logical decoding (publication and subscription)
+**Meaning:** PostgreSQL's way of turning the write-ahead log into a stream of row changes. It feeds change data capture tools and logical replication, where a publication names the tables and a subscription receives them. An unused slot makes the log pile up.
+**Usage:** "Debezium reads through logical decoding, so watch the slot's lag."
+**Related:** logical replication, replication slot, change data capture, WAL
+**Plain:** The database reports every change as a readable stream to other systems.
+**Simple:** A stock ticker that reports every trade as it happens.
+
+### major version upgrade (pg_upgrade, blue-green upgrade)
+**Meaning:** Moving a database to a new main version, whose data format may differ. pg_upgrade converts it in place with short downtime; a blue-green upgrade replicates to a new cluster and switches over. Test extensions and query plans first.
+**Usage:** "Do the major version upgrade by logical replication, then we're only down for the switch."
+**Related:** logical replication, cutover, plan regression, database extension
+**Plain:** Moving the database to a new generation without losing anything or closing for long.
+**Simple:** Building the new bridge beside the old one and rerouting traffic one night.
+
+### schema per tenant (pooled vs siloed tenancy)
+**Meaning:** Giving each customer their own schema or database instead of a tenant column in shared tables. Isolation and single restores get easier, but thousands of schemas slow down migrations. Shared tables scale better and need strict filters or row-level security.
+**Usage:** "With 5,000 customers, schema per tenant makes every migration a night shift."
+**Related:** multi-tenancy, row-level security, noisy neighbor, schema migration
+**Plain:** Each customer gets their own set of tables instead of sharing.
+**Simple:** Detached houses versus flats: more privacy, but far more roofs to repair.

@@ -511,3 +511,31 @@
 **Related:** VPN (virtual private network), WireGuard, OpenVPN
 **Plain:** Pretend network cards created by software. A VPN program uses them to catch the computer's network traffic and send it through its secure connection.
 **Simple:** A fake mailbox where a courier picks up and drops off your mail instead of the regular post office.
+
+### PPTP (Point-to-Point Tunneling Protocol)
+**Meaning:** An early VPN protocol from the 1990s whose authentication and encryption are considered broken. Old routers still offer it, but it should be replaced with WireGuard, OpenVPN or IPsec.
+**Usage:** "The old router only speaks PPTP, so replace the router, don't enable it."
+**Related:** VPN, WireGuard, L2TP over IPsec, GRE
+**Plain:** An outdated technique for private connections that no longer offers real protection.
+**Simple:** A diary lock from childhood: it looks like security, but any paperclip opens it.
+
+### AllowedIPs (WireGuard cryptokey routing)
+**Meaning:** The WireGuard setting that ties each peer's public key to a list of address ranges. It acts as routing table for outgoing packets and as access filter for incoming ones, so overlapping or missing ranges are the usual reason a tunnel connects but carries no traffic.
+**Usage:** "The handshake works but nothing pings, so AllowedIPs is probably missing the remote subnet."
+**Related:** WireGuard, split tunneling, Route Table, longest prefix match
+**Plain:** A list saying which addresses belong to which partner in the private connection. It steers what goes out and checks what comes in.
+**Simple:** A mail room chart naming which courier serves each department, and refusing their parcels from anywhere else.
+
+### exit node (VPN exit)
+**Meaning:** The machine in a mesh VPN or the Tor network through which traffic leaves for the public internet. Websites see its address, and its operator can observe traffic that is not encrypted separately.
+**Usage:** "Use the office box as exit node while travelling, then the supplier's IP allowlist still works."
+**Related:** mesh VPN, Tor, split tunneling, public IP address
+**Plain:** The last station of a private connection, from which your traffic enters the open internet under that station's address.
+**Simple:** Letters collected from many people and posted in one town all carry that town's postmark.
+
+### localhost tunnel (ngrok, Cloudflare Tunnel)
+**Meaning:** A service that makes a local or private server reachable from the internet by keeping an outbound connection to a public relay. No port forwarding is needed, which is handy for webhooks and demos but easily exposes an unprotected development server.
+**Usage:** "Open a localhost tunnel so the payment provider can deliver its webhook to my laptop."
+**Related:** Port Forwarding, Reverse Proxy, webhook, SSH tunneling
+**Plain:** It gives a program running on your own computer a public web address through an outside service.
+**Simple:** A friend with a shop window displays your work, so nobody has to come to your basement.

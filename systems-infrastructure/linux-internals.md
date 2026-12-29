@@ -720,3 +720,80 @@
 **Related:** load average, I/O wait, swap, USE method
 **Plain:** Simple text tools that show how busy a server's processor, memory and disks are, either live or as a history of the past hours.
 **Simple:** Like a car dashboard showing speed, fuel and engine heat, plus a trip recorder you can replay later.
+
+### Linux distribution (distro: Debian, Ubuntu, RHEL, Alpine)
+**Meaning:** A complete operating system made of the Linux kernel, a package manager, an init system and selected software. Distributions differ in release rhythm, support period, package format and C library, which is why binaries do not always run on another one.
+**Usage:** "Pick the distro by support period, we don't want to migrate the servers again next year."
+**Related:** Package manager, kernel, systemd, musl / uClibc
+**Plain:** A ready-to-use package of the Linux core plus tools. There are many, each with its own habits.
+**Simple:** Different bakeries selling bread from the same flour.
+
+### inode exhaustion (no free inodes)
+**Meaning:** A state where a file system cannot create files although space is free, because all inodes are used up, typically by millions of tiny files. The error says no space left on device, and only df -i reveals the cause.
+**Usage:** "The disk is 40 percent full but writes fail, run df -i, it's inode exhaustion from the session files."
+**Related:** Inode, ext4 and XFS, disk quota, file system
+**Plain:** There is still room on the disk, but the table of contents has no free lines left.
+**Simple:** A car park with plenty of space but no tickets left in the machine.
+
+### systemd slice and scope (systemd cgroup tree)
+**Meaning:** Unit types that group processes in the cgroup tree. A slice is a branch with shared limits for CPU, memory and I/O, and a scope wraps processes started by something other than systemd, such as a login session or container.
+**Usage:** "Put the batch jobs into their own slice with a memory cap so they can't starve the database."
+**Related:** cgroup v2, systemd, cpu.weight, memory.max
+**Plain:** Programs are sorted into groups, and each group gets a joint limit for computing power and memory.
+**Simple:** Family data plans: everybody in the plan shares one allowance.
+
+### systemd sandboxing (ProtectSystem, NoNewPrivileges)
+**Meaning:** Unit file options that restrict a service, for example by making the system read-only, hiding home directories or filtering system calls. The command systemd-analyze security scores each unit. It is a cheap win for services that do not run in containers.
+**Usage:** "Add ProtectSystem=strict and see what breaks, the exporter only needs to write to one folder."
+**Related:** Unit file, seccomp, Capability, Least privilege
+**Plain:** A few extra lines lock a background program into its own area, so a break-in does less harm.
+**Simple:** Giving the plumber access to the bathroom only and locking the other rooms.
+
+### PAM (Pluggable Authentication Modules)
+**Meaning:** The Linux framework that programs such as login, sudo and sshd use for authentication, with stacked modules for passwords, directories or second factors. A mistake in its files can lock everyone out, so keep a root session open while editing.
+**Usage:** "Add the one-time code module to the PAM stack for sshd, and keep a second root shell open."
+**Related:** sudo, sshd hardening, LDAP, multi-factor authentication
+**Plain:** An interchangeable set of checks that decides whether someone may log in.
+**Simple:** A nightclub with several doormen in a row, whom the owner can swap or reorder.
+
+### GRUB and systemd-boot (Linux bootloaders)
+**Meaning:** Programs started by the firmware that load the kernel and initramfs and pass on boot parameters. GRUB supports old BIOS machines, many file systems and a scriptable menu, while systemd-boot is a simple menu for UEFI only.
+**Usage:** "Pick the previous kernel in the GRUB menu, the new one doesn't find the disk."
+**Related:** Linux boot process, kernel command line, initramfs, unified kernel image
+**Plain:** The small program that starts the operating system when the computer is switched on.
+**Simple:** The conductor who raises the baton: brief, but without it the orchestra stays silent.
+
+### unified kernel image (UKI)
+**Meaning:** A single UEFI executable that contains the Linux kernel, initramfs and command line. Because it is signed as a whole, Secure Boot also covers the initramfs and parameters, which are normally left unverified. Changing a boot parameter means building a new image or using a signed add-on.
+**Usage:** "With a UKI nobody can slip in a modified initramfs while the disk is encrypted."
+**Related:** initramfs, Secure Boot, GRUB and systemd-boot, kernel command line
+**Plain:** Everything needed to start the system is packed into one sealed file.
+**Simple:** A sealed ready meal instead of loose ingredients someone could tamper with.
+
+### chroot and pivot_root (changing the root directory)
+**Meaning:** Ways to give a process a different root directory. A chroot affects only path lookup and is no security boundary for a root process, while container runtimes use pivot_root in a mount namespace to swap the whole root file system. Chroot remains useful for repairing an unbootable system.
+**Usage:** "Boot the live USB, mount the disk, chroot into it and reinstall the bootloader."
+**Related:** Mount namespace, Container, rootfs, GRUB and systemd-boot
+**Plain:** A program is made to see one folder as if it were the entire disk.
+**Simple:** A film set that looks like a whole street until someone walks round the back.
+
+### device mapper (dm)
+**Meaning:** The kernel framework that builds virtual block devices on top of others. LVM, disk encryption with LUKS, multipath and integrity checks all use it, so they can be stacked. A block device named dm-0 is one of these layers.
+**Usage:** "iostat only shows dm-3, check with lsblk which logical volume that is."
+**Related:** LVM, disk encryption, multipath I/O, Block storage
+**Plain:** A layer that combines, encrypts or divides real disks and presents the result as a new disk.
+**Simple:** A wardrobe door in front of several shelves: you see one piece, not what holds it up.
+
+### zswap
+**Meaning:** A compressed cache in memory for pages on their way to swap. Pages that fit stay compressed in RAM, and only the oldest go to disk. Unlike zram, which acts as a swap device of its own, it sits in front of an existing swap device.
+**Usage:** "Use zswap on the servers with a swap disk and zram on the boards without one."
+**Related:** zram, swap, vm.swappiness, Page cache
+**Plain:** Rarely used memory is squeezed together first, before it has to move to the slow disk.
+**Simple:** Vacuum-packing winter clothes in the wardrobe before renting a storage unit.
+
+### tmux (terminal multiplexer, screen)
+**Meaning:** A program that keeps terminal sessions running on a machine independently of your connection, split into windows and panes. After a dropped SSH connection you simply attach again. For permanent services, systemd is the right tool.
+**Usage:** "Start the migration inside tmux, so a dropped VPN doesn't kill it halfway."
+**Related:** SSH, systemd, shell, daemon
+**Plain:** Text sessions keep running on the remote computer even if your connection breaks.
+**Simple:** A slow cooker that keeps simmering after you leave the house, so you can come back and check on it any time.

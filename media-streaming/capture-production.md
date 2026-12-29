@@ -664,3 +664,45 @@
 **Related:** NDI (Network Device Interface), PTP (Precision Time Protocol), SDI (serial digital interface)
 **Plain:** A professional TV standard for sending top-quality video and sound over computer networks, with each part sent separately but kept perfectly in time.
 **Simple:** Like sending a film's picture, music and subtitles on separate lanes of a highway, all arriving in perfect step.
+
+### HDR gain map (Ultra HDR, adaptive HDR photo)
+**Meaning:** Extra image data stored with a standard-range photo that tells a display how much to brighten each area to recreate the HDR version. Older software shows the normal image, while re-encoding tools that drop the map silently remove the HDR.
+**Usage:** "The resizer strips the HDR gain map, so uploads look flat on new phones."
+**Related:** HDR, tone mapping, dynamic range, modern image formats
+**Plain:** A normal photo with hidden notes about where it should glow. Screens that understand the notes show brighter highlights.
+**Simple:** A colouring page with faint marks saying where to add glitter if you have some.
+
+### EDID (Extended Display Identification Data)
+**Meaning:** A data block a display sends to a source over HDMI or DisplayPort describing supported resolutions, refresh rates and audio formats. Missing or wrong EDID through adapters and capture devices leads to black screens or low resolutions.
+**Usage:** "The splitter reports a 1080p EDID, that's why the console won't offer 4K."
+**Related:** HDMI capture, HDCP, capture card
+**Plain:** A short description a screen sends to tell the connected device what it can show.
+**Simple:** A guest handing the cook a card that lists what they can and cannot eat.
+
+### HDMI ARC and eARC (Audio Return Channel)
+**Meaning:** An HDMI feature that sends audio from a TV back to a soundbar or receiver over the same cable used for video. The enhanced version, eARC, has enough bandwidth for uncompressed multichannel and lossless formats.
+**Usage:** "Atmos falls back to the compressed version because that port only supports ARC, not eARC."
+**Related:** Dolby Atmos, Dolby Digital, lip-sync measurement
+**Plain:** The TV can send its sound back to the speakers through the cable that is already there.
+**Simple:** A one-way street that gains a small return lane for the sound.
+
+### Dante (networked audio)
+**Meaning:** A proprietary audio-over-IP technology from Audinate that carries many uncompressed channels with low latency over standard Ethernet. Venues and studios use it to replace analogue cabling with network routing.
+**Usage:** "Prioritise the Dante traffic on that switch, we're hearing dropouts when backups run."
+**Related:** AES67, SMPTE ST 2110, audio clock, QoS
+**Plain:** A system that carries professional sound over normal network cables instead of thick audio cables.
+**Simple:** Replacing dozens of garden hoses with one pipe that keeps every drink separate.
+
+### AES67
+**Meaning:** An interoperability standard for high-performance audio over IP that defines common timing, transport and stream formats. It lets products from different audio networking systems exchange streams, but leaves discovery largely to other methods.
+**Usage:** "Turn on AES67 mode so the console can receive streams from the other vendor's boxes."
+**Related:** Dante, SMPTE ST 2110, RTP, audio clock
+**Plain:** A shared rulebook that lets professional network sound gear from different makers work together.
+**Simple:** A common language that lets chefs from different countries run one kitchen.
+
+### NMOS (Networked Media Open Specifications)
+**Meaning:** A family of open specifications from AMWA for discovering, connecting and controlling devices in IP-based media facilities. It complements ST 2110, which moves the media but does not say how devices are found or connected.
+**Usage:** "The receiver supports ST 2110, but without NMOS we have to enter every multicast address by hand."
+**Related:** SMPTE ST 2110, router (broadcast routing), AES67
+**Plain:** Common rules that help studio devices find each other on a network and connect.
+**Simple:** The phone book and switchboard for a building where the phone lines are already laid.

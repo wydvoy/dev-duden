@@ -979,3 +979,24 @@
 **Related:** HDF5, mesh generation, finite element method (FEM), computational fluid dynamics (CFD)
 **Plain:** Standard file types that simulation programs use to save the shape they computed on (the mesh) and the results, so other tools can open them.
 **Simple:** Like PDF for documents: a shared format so a simulation saved by one program can be opened and viewed by another.
+
+### xarray (labelled multidimensional arrays)
+**Meaning:** A Python library that adds named dimensions, coordinates and attributes to NumPy-like arrays, so data is selected by time or latitude instead of by index position. It reads NetCDF and Zarr and works with Dask for data larger than memory.
+**Usage:** "With xarray it's just temp.sel(time='2024-07').mean('lon')."
+**Related:** NetCDF, Zarr, NumPy, Dask / Ray
+**Plain:** A tool for large tables with many directions, where each direction has a name. You ask for "July" instead of "column 7".
+**Simple:** Drawers labelled "socks" and "shirts" instead of drawer 1 and drawer 2.
+
+### JupyterHub (multi-user notebook server)
+**Meaning:** A server that gives many users their own Jupyter sessions through the browser, on a shared machine, cluster or Kubernetes. Institutes use it so nobody has to install software or copy large datasets.
+**Usage:** "Students log in to JupyterHub and get the course environment with the data already mounted."
+**Related:** Jupyter notebook, interactive job, Open OnDemand, environment capture
+**Plain:** A central service where many people can open their own calculation notebook in the browser, with everything already installed.
+**Simple:** A school computer room, except that you can enter it from any browser.
+
+### GeoTIFF (Cloud Optimized GeoTIFF, COG)
+**Meaning:** A TIFF image format with embedded map projection and position, standard for satellite images and elevation data. The Cloud Optimized variant arranges tiles and overviews so clients can fetch just a part over HTTP.
+**Usage:** "Serve the scenes as Cloud Optimized GeoTIFF and read only the tiles we need."
+**Related:** coordinate systems / grid mapping, Zarr, chunking, object storage
+**Plain:** An image file that also knows which place on Earth it shows.
+**Simple:** A holiday photo with exact map coordinates written on the back of every corner.

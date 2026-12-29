@@ -778,3 +778,87 @@ Rendering strategies, hydration, bundlers, module systems, and package managemen
 **Related:** component library (UI kit), design system, visual regression testing (visual diff testing)
 **Plain:** A workshop app where developers build and show each piece of a website's interface on its own, in every state, outside the real site.
 **Simple:** Like a showroom displaying each furniture piece separately, in every color, before it goes into homes.
+
+### CSR (client-side rendering)
+**Meaning:** Building the page's HTML in the browser with JavaScript after a mostly empty document has loaded. It suits logged-in apps, but the first content appears later and crawlers that skip JavaScript see little.
+**Usage:** "CSR is fine for the dashboard, the marketing pages should be static."
+**Related:** SSR, SPA, SSG, hydration
+**Plain:** Building the page on your device instead of sending it ready-made.
+**Simple:** Flat-pack furniture: the box arrives fast, but you can't sit until it's assembled.
+
+### PPR (partial prerendering)
+**Meaning:** A rendering approach that serves a prebuilt static shell at once and streams the dynamic parts of the same page as they become ready. In Next.js it is part of the Cache Components model.
+**Usage:** "With PPR the product page is instant and only the stock level streams in."
+**Related:** Streaming SSR, SSG, React Suspense, Next.js
+**Plain:** Showing the fixed parts of a page immediately and filling in the personal parts a moment later.
+**Simple:** A printed form where only your name and seat number are stamped in at the counter.
+
+### React Compiler
+**Meaning:** A build-time tool that analyzes React components and inserts memoization automatically, so most manual useMemo, useCallback and memo calls become unnecessary. It relies on components following the Rules of React.
+**Usage:** "Turn on the React Compiler and fix the lint errors, it skips components that break the rules."
+**Related:** useMemo and useCallback, unnecessary re-render, Babel, React
+**Plain:** A tool that makes React apps skip needless work without the programmer marking where.
+**Simple:** A dishwasher that notices which plates are still clean and leaves them out.
+
+### Astro
+**Meaning:** A web framework for content-heavy sites that renders to HTML and ships no client JavaScript by default. Interactive parts are islands, which can use React, Vue, Svelte or other UI libraries.
+**Usage:** "Rebuild the docs in Astro, only the search box needs JavaScript."
+**Related:** Islands architecture, SSG, Partial hydration, metaframework
+**Plain:** A tool for building fast, mostly text-based websites.
+**Simple:** A printed magazine with one small touchscreen glued in where it matters.
+
+### Nuxt
+**Meaning:** A Vue metaframework with file-based routing, server rendering, static generation and server API routes. It plays the role for Vue that Next.js plays for React.
+**Usage:** "Use Nuxt if you want Vue with server rendering out of the box."
+**Related:** Vue, Next.js, SSR, metaframework
+**Plain:** A toolkit for building complete websites with Vue.
+**Simple:** If Vue is the engine, Nuxt is the whole car around it.
+
+### React Router (Remix)
+**Meaning:** A routing library for React that can also act as a full framework with data loaders, form actions and server rendering. Remix merged its framework features into React Router version 7.
+**Usage:** "Load the order in the React Router loader so the page renders with data."
+**Related:** client-side routing, Next.js, SSR, metaframework
+**Plain:** A tool that decides which screen of a React app belongs to which web address.
+**Simple:** A switchboard operator who connects each number to the right desk.
+
+### SolidJS (Solid)
+**Meaning:** A JavaScript UI library with JSX syntax and signals. Components run once, and later changes update the exact DOM nodes that depend on them, without a virtual DOM.
+**Usage:** "In Solid, don't destructure props, you lose the reactivity."
+**Related:** reactive signals, JSX, Virtual DOM, React
+**Plain:** A tool for building fast web interfaces that change only what needs changing.
+**Simple:** Replacing one light bulb instead of rewiring the room.
+
+### Rollup
+**Meaning:** A JavaScript module bundler built around ES modules and known for clean output and tree shaking. It is popular for publishing libraries, and its plugin interface shaped those of Vite and Rolldown.
+**Usage:** "Bundle the library with Rollup and keep React as an external dependency."
+**Related:** bundler, tree shaking, Rolldown, peer dependency
+**Plain:** A tool that packs many code files into a few tidy ones.
+**Simple:** A careful packer who leaves out everything you won't wear on the trip.
+
+### shadcn/ui
+**Meaning:** A collection of React components whose source is copied into your project by a command-line tool instead of installed as a dependency. You own and restyle the code, and you also carry later updates yourself.
+**Usage:** "Add the shadcn/ui dialog and change it right in our components folder."
+**Related:** headless UI components, utility-first CSS, component library, design system
+**Plain:** Ready-made interface parts that you copy into your project and then own.
+**Simple:** A bakery that gives you the recipe instead of selling you the cake.
+
+### headless UI components (unstyled components)
+**Meaning:** Components that provide behavior, keyboard support and accessibility for things like menus and dialogs, but no visual styling. Libraries such as Radix and React Aria let teams keep their own look.
+**Usage:** "Use a headless combobox, the keyboard handling alone would take us a week."
+**Related:** shadcn/ui, component library, combobox pattern, headless CMS
+**Plain:** Interface parts that work correctly but leave the looks to you.
+**Simple:** A dress form with moving joints: you choose the fabric.
+
+### runtime schema validation (boundary validation)
+**Meaning:** Checking at run time that data matches a declared shape, usually at boundaries such as requests, forms and environment variables. Libraries such as Zod also derive the TypeScript type, which on its own disappears at run time.
+**Usage:** "Parse the API response with a Zod schema, a type assertion checks nothing."
+**Related:** JSON schema, input validation, type checker, DTO
+**Plain:** Checking that incoming information has the right form before the program uses it.
+**Simple:** A bouncer with a checklist at the door, not just a sign listing the rules.
+
+### barrel file (index re-export file)
+**Meaning:** A module, often index.ts, that only re-exports other modules so callers can import from one path. Large ones can slow down dev servers and tests and make tree shaking harder.
+**Usage:** "Importing one icon through the barrel file loads all two thousand."
+**Related:** ES modules, tree shaking, bundle size, module graph
+**Plain:** A file that just collects and passes on the contents of many other files.
+**Simple:** Asking for one key and being handed the caretaker's whole key ring.

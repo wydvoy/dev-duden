@@ -608,3 +608,129 @@
 **Related:** hot reload (live code reloading), XAML, live visual tree, debugger
 **Plain:** A developer tool that shows layout changes in a running Windows app instantly, without closing and restarting it.
 **Simple:** Like rearranging furniture while guests are still sitting in the room, without asking them to leave.
+
+### C++/WinRT
+**Meaning:** A header-based C++17 projection for using and writing Windows Runtime APIs in standard C++, replacing the older C++/CX extensions.
+**Usage:** "Call the notification API from the native module with C++/WinRT."
+**Related:** WinRT, projection, COM, Windows App SDK
+**Plain:** A way to use modern Windows features from ordinary C++ code.
+**Simple:** A bilingual menu that lets you order in your own language without changing the kitchen.
+
+### CsWin32
+**Meaning:** A Microsoft source generator that creates P/Invoke signatures and types for the Win32 functions you list, from official metadata. It avoids hand-copied and often wrong declarations.
+**Usage:** "Add SetWindowPos to the CsWin32 list instead of copying a signature from a forum."
+**Related:** P/Invoke, source generator, Win32 API, HWND
+**Plain:** A tool that writes the connecting code between C# programs and Windows functions automatically.
+**Simple:** Ordering a key cut from the maker's code instead of filing one by eye.
+
+### MVVM Toolkit (CommunityToolkit.Mvvm)
+**Meaning:** A lightweight .NET library whose source generators write observable properties and commands from attributes. It works across WPF, WinUI, MAUI and Avalonia.
+**Usage:** "With the MVVM Toolkit this whole property is just an attribute on a partial property."
+**Related:** MVVM, INotifyPropertyChanged, ICommand, source generator
+**Plain:** A library that writes the repetitive code connecting a program's data to its screen.
+**Simple:** A form with your address preprinted, so you fill in only what is new.
+
+### attached property (XAML attached property)
+**Meaning:** A XAML property defined by one class but set on other elements, such as Grid.Row on a button inside a Grid. It lets parents store layout data on children that know nothing about them.
+**Usage:** "Set the row with the attached property, since Button has no Row of its own."
+**Related:** dependency property, XAML, ResourceDictionary, attached behavior
+**Plain:** A setting that one element places on another, for example telling a button which row of a grid to sit in.
+**Simple:** A luggage tag: the airline adds the destination, though the suitcase was never made with one.
+
+### value converter (IValueConverter)
+**Meaning:** A small class used in XAML bindings that turns a source value into what the UI needs, such as a boolean into a visibility. In WinUI, function binding with x:Bind often makes one unnecessary.
+**Usage:** "Add a value converter so an empty list hides the panel."
+**Related:** data binding, x:Bind, XAML, DataTemplate
+**Plain:** Code that translates stored data into something the screen can show, such as yes or no into visible or hidden.
+**Simple:** A currency exchange desk between what you hold and what the shop accepts.
+
+### VisualStateManager (visual states)
+**Meaning:** A XAML feature that defines named states for a control, such as pressed or narrow, and switches properties between them. Adaptive layouts use it with window width triggers.
+**Usage:** "Let the VisualStateManager collapse the side panel below 640 pixels."
+**Related:** XAML, DataTemplate, foldables and large screens, media query
+**Plain:** Defines how a control or page looks in each situation and switches between those looks.
+**Simple:** A stage crew with fixed lighting plans for day, night and storm.
+
+### airspace problem (HwndHost, WebView airspace)
+**Meaning:** A WPF limitation where a native window embedded through HwndHost always draws over WPF content in the same area. Menus or overlays placed above an embedded browser therefore disappear behind it.
+**Usage:** "The popup hides behind the browser control: classic airspace problem."
+**Related:** WPF, HWND, WebView2, XAML Islands
+**Plain:** When old-style content is embedded in a WPF window, nothing can be drawn on top of it.
+**Simple:** A fish tank set into a wall: posters go around it, never across the glass.
+
+### XAML Islands (DesktopWindowXamlSource)
+**Meaning:** A technology for hosting modern WinUI XAML controls inside an existing Win32-based desktop window. It allows gradual modernisation without a full rewrite.
+**Usage:** "Host just the new settings page with XAML Islands and leave the MFC app alone."
+**Related:** WinUI 3, Windows App SDK, airspace problem, strangler fig pattern
+**Plain:** Lets an older Windows program show modern-looking parts inside its existing windows.
+**Simple:** Fitting a new kitchen into an old house without rebuilding the walls.
+
+### Control.Invoke (BeginInvoke, InvokeRequired)
+**Meaning:** The WinForms way to run code on the thread that owns a control. Touching a control from another thread throws a cross-thread exception under the debugger and is unsafe anywhere.
+**Usage:** "Wrap the label update in Control.Invoke, because the callback runs on a worker thread."
+**Related:** WinForms, UI dispatcher, SynchronizationContext, BackgroundWorker
+**Plain:** Passes screen updates to the one part of the program that is allowed to change the window.
+**Simple:** Only the referee may change the scoreboard, so the players pass on the score.
+
+### BackgroundWorker
+**Meaning:** An older .NET component for WinForms and WPF that runs work on a pool thread and reports progress and completion back on the UI thread. New code normally uses async and await with Task.Run instead.
+**Usage:** "Replace the BackgroundWorker with async and IProgress when you touch that form."
+**Related:** Control.Invoke, SynchronizationContext, async/await, progress bar
+**Plain:** An older helper that lets a Windows program do long jobs without freezing its window.
+**Simple:** A runner sent to the archive who calls in with updates while you keep serving.
+
+### RegisterHotKey (Win32 global hotkey)
+**Meaning:** A Win32 function that reserves a system-wide key combination and sends WM_HOTKEY when it is pressed, even while another app has focus. It fails if another program already owns the combination.
+**Usage:** "RegisterHotKey returned false because the screenshot tool already owns that shortcut."
+**Related:** globalShortcut, window message, Windows hook, keyboard accelerator
+**Plain:** Lets a Windows program respond to a key combination even when you are using another program.
+**Simple:** Booking a radio channel: once someone has it, you must pick another.
+
+### Windows hook (SetWindowsHookEx)
+**Meaning:** A Win32 mechanism for observing events such as keyboard or mouse input before they reach their target. A slow low-level hook delays input system-wide, and security tools watch for misuse.
+**Usage:** "Our low-level keyboard hook does too much work, so typing lags in every app."
+**Related:** RegisterHotKey, raw input, hooking, window message
+**Plain:** A way for a program to see key presses or clicks before other programs do.
+**Simple:** A sorting clerk who glances at every letter first: if the clerk is slow, all post is late.
+
+### AppUserModelID (AUMID)
+**Meaning:** An identifier Windows uses to group an app's windows, taskbar button, jump list and toast notifications. A mismatch between shortcut and process gives duplicate taskbar icons or missing toasts.
+**Usage:** "Toasts don't show until the shortcut carries the same AppUserModelID as the process."
+**Related:** toast notification, jump list, Start menu entry, package identity
+**Plain:** A name tag that tells Windows which windows and notifications belong to the same program.
+**Simple:** Matching luggage labels that let the airline know three bags belong to one passenger.
+
+### HRESULT (GetLastError, Win32 error code)
+**Meaning:** A 32-bit status value returned by COM and many Windows APIs, encoding success or failure, a facility and a code. Older Win32 calls instead signal failure and leave details for GetLastError.
+**Usage:** "Log the HRESULT in hex, because 0x80070005 tells us it's access denied."
+**Related:** COM, Win32 API, exit code, exception
+**Plain:** A number Windows returns to say whether something worked and, if not, why.
+**Simple:** The error code on a washing machine that you look up in the manual.
+
+### ANSI and Unicode Win32 functions (A and W suffix)
+**Meaning:** Many Win32 functions exist in two versions: names ending in A use the legacy code page and those ending in W use UTF-16. Calling the A version garbles characters outside the code page.
+**Usage:** "File names with Japanese characters fail because we call CreateFileA, so use the W version."
+**Related:** Win32 API, UTF-16, MAX_PATH, code page
+**Plain:** Older and newer versions of the same Windows function, where only the newer handles all languages properly.
+**Simple:** A typewriter with only local letters beside one that can print every alphabet.
+
+### Restart Manager (Windows Restart Manager)
+**Meaning:** A Windows API that finds which processes hold files an installer must replace, closes them and restarts them afterwards. Using it can avoid a reboot during updates.
+**Usage:** "Let the Restart Manager close the running app rather than failing on a locked DLL."
+**Related:** locked file, PendingFileRenameOperations, MSI, deferred restart
+**Plain:** Helps an installer find and close the programs blocking an update, then start them again.
+**Simple:** A road crew that asks the owners of parked cars to move, then lets them back.
+
+### Windows ML (WinML)
+**Meaning:** Microsoft's framework for running AI models locally on Windows, built on ONNX Runtime and delivered with the Windows App SDK. It uses the CPU, GPU or NPU through execution providers that Windows can supply and update.
+**Usage:** "Ship the ONNX model and let Windows ML choose the NPU when there is one."
+**Related:** ONNX, Windows App SDK, NPU, on-device runtimes
+**Plain:** Lets Windows programs run AI on the computer itself, using the best chip available.
+**Simple:** A dispatcher gives each parcel to whichever van, bike or truck is fastest that day.
+
+### ConPTY (Windows pseudoconsole)
+**Meaning:** A Windows API that lets a program host console applications through input and output pipes, translating them to terminal escape sequences. Windows Terminal and editor terminals are built on it.
+**Usage:** "The embedded terminal uses ConPTY, so PowerShell and WSL both work in it."
+**Related:** console window, WSL, terminal emulator, pseudo-terminal
+**Plain:** Lets a modern program show and control old-style text windows inside itself.
+**Simple:** A translator booth that lets an old radio play talk to a modern studio.

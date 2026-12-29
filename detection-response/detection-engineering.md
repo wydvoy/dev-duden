@@ -587,3 +587,45 @@
 **Related:** MITRE ATT&CK framework, detection coverage, attack surface, threat model
 **Plain:** A free reference listing ways to defend computer systems, each linked to the attacks it helps stop. It helps teams describe their defences in common terms.
 **Simple:** A list of locks, alarms and guard dogs, each labelled with which burglary tricks it stops.
+
+### honeytoken (canary token, Canarytoken)
+**Meaning:** A fake piece of data, such as an API key, document or account, that nobody should ever use and that raises an alert when touched. It costs little and has very few false positives.
+**Usage:** "Put a honeytoken AWS key in the old wiki, any use of it means someone is reading our docs."
+**Related:** honeypot, Canary / honey detection, deception technology, High-fidelity detection
+**Plain:** A fake password or file placed as bait. If anyone uses it, you know there is an intruder.
+**Simple:** A marked banknote in the till: whoever spends it gives themselves away.
+
+### Sigma correlation (Sigma correlation rule)
+**Meaning:** An extension of the Sigma format that links several events or rules, for example counting events per user, counting distinct values or requiring several rules to match within a time window. Backends differ in which types they support.
+**Usage:** "Use a Sigma correlation: more than twenty distinct users failing from one address in ten minutes."
+**Related:** Sigma, Correlation rule, Threshold-based analytic, Rule conversion (Sigma backend)
+**Plain:** A shared way to describe alarms that need several events together, not just one.
+**Simple:** One cough is nothing; ten coughs in the same classroom before lunch calls for a note.
+
+### YARA-X
+**Meaning:** The Rust rewrite of YARA by VirusTotal, stable since version 1.0 in June 2025. It is largely rule-compatible with better error messages and safer parsing. Classic YARA still gets fixes, but new development goes into YARA-X.
+**Usage:** "Run the old rule set through YARA-X, it flags the few patterns the new parser rejects."
+**Related:** YARA rule, VirusTotal, malware analysis, Rule validation (shakeout)
+**Plain:** The newer version of a popular tool that recognises harmful files by patterns.
+**Simple:** The same recipes cooked on a new stove: nearly all work, a few need adjusting.
+
+### insider threat (insider risk)
+**Meaning:** Risk from people with legitimate access, whether malicious, careless or impersonated by someone who stole their account. Detection relies on context such as role, unusual volume and leaving dates, and must respect privacy and labour law.
+**Usage:** "He resigned on Monday and copied the whole repository on Tuesday, treat it as an insider threat case."
+**Related:** UEBA (user and entity behavior analytics), DLP (data loss prevention), logic bomb, Exfiltration analytic
+**Plain:** Danger from someone who already has permitted access, on purpose or by mistake.
+**Simple:** The locks are perfect, but the person taking the silverware has a key and a staff badge.
+
+### DLP (data loss prevention)
+**Meaning:** Tools and policies that find sensitive data and warn about or block its movement through email, uploads, USB drives or chat and AI tools. Rules that are too strict get bypassed or drown analysts in false positives.
+**Usage:** "Start DLP with warnings only, blocking every file with a long number will stop accounting."
+**Related:** Exfiltration analytic, insider threat, Data classification, False positive rate (FPR)
+**Plain:** Software that notices when confidential information is about to leave the company, and warns or stops it.
+**Simple:** A museum gate that beeps when a tagged painting passes, but not when visitors do.
+
+### CDR (cloud detection and response)
+**Meaning:** Detection and response for cloud environments, combining control plane logs, identities and workload signals to spot attacks such as stolen access keys creating new resources. CSPM looks for weak settings; CDR looks for someone abusing them.
+**Usage:** "CSPM told us the role was too broad, CDR told us someone was using it at 3 a.m."
+**Related:** CSPM (Cloud Security Posture Management), CNAPP (CWPP), AWS CloudTrail (cloud audit logs), XDR (extended detection and response)
+**Plain:** Watching rented cloud systems for signs of an attack in progress, and reacting to it.
+**Simple:** A building inspector lists the weak windows; the night guard sees someone climbing through one.

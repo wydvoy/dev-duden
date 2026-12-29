@@ -510,3 +510,59 @@
 **Related:** SPI (serial peripheral interface), DMA (direct memory access), file system (filesystem)
 **Plain:** The connection a device uses to read memory cards or to talk to add-on chips like Wi-Fi in the same way.
 **Simple:** Like the card slot in a camera, plus the same plug shape reused for other small add-ons.
+
+### I2C address conflict (address scan, i2cdetect)
+**Meaning:** Two devices on one I2C bus answering to the same 7-bit address, which leads to garbled reads. Fixes are an address pin or solder jumper, a second bus, or an I2C multiplexer; a bus scan shows which addresses respond.
+**Usage:** "Both sensors sit at 0x68, so pull AD0 high on one of them."
+**Related:** I2C, ACK/NACK, multiplexer, pinout
+**Plain:** Two devices share the same number on a common line, so both answer at once.
+**Simple:** Calling "Alex" in a room with two of them.
+
+### I3C (Improved Inter-Integrated Circuit)
+**Meaning:** A MIPI two-wire bus designed as the successor to I2C for sensors, with higher speed, dynamic addresses and in-band interrupts that save extra wires. Many I2C devices can share the bus, but clock stretching is not supported.
+**Usage:** "With I3C the sensor signals over the bus itself, so we save four interrupt pins."
+**Related:** I2C, SPI, SDA/SCL, Clock stretching
+**Plain:** A newer, faster version of a common two-wire connection for sensors.
+**Simple:** Upgrading a village road to two lanes while old tractors may still use it.
+
+### SMBus / PMBus
+**Meaning:** Two protocols built on I2C for system management. SMBus adds stricter timing, timeouts and packet checks; PMBus builds on it with standard commands for power converters, such as setting a voltage or reading current.
+**Usage:** "Read the rail current over PMBus instead of soldering in a shunt."
+**Related:** I2C, CRC-16 / CRC-32, DC-DC converter, battery fuel gauge
+**Plain:** Stricter versions of a simple two-wire connection, used to monitor batteries and power supplies.
+**Simple:** Radio talk with fixed phrases and "over": the same radio, but clearer rules.
+
+### PDM microphone (pulse-density modulation)
+**Meaning:** A digital MEMS microphone that outputs a fast one-bit stream whose density of ones follows the sound pressure. The microcontroller must filter and decimate it into normal PCM samples, often in a dedicated peripheral.
+**Usage:** "Use the PDM peripheral, filtering the microphone in software eats half the CPU."
+**Related:** I2S, MEMS sensor, oversampling, FIR / IIR filter
+**Plain:** A tiny microphone that sends sound as a very fast stream of on and off signals.
+**Simple:** Shading a drawing with dots: the denser the dots, the darker the area.
+
+### CANopen / SAE J1939
+**Meaning:** Higher-layer protocols on top of CAN. CANopen structures devices around an object dictionary and is common in automation and motor drives; J1939 uses 29-bit identifiers and standard parameter groups for trucks and heavy machinery.
+**Usage:** "The drive speaks CANopen, so set the target velocity through its object dictionary."
+**Related:** CAN, CAN arbitration, Servo Drive, DBC file
+**Plain:** CAN only carries messages. These two standards define what the messages mean, for machines or for trucks.
+**Simple:** The postal service delivers letters; an agreed form decides what goes in which box.
+
+### DBC file (CAN database)
+**Meaning:** A text file that describes the messages on a CAN network: identifiers, signal positions, scaling, units and senders. Tools use it to turn raw bytes into named values, and an outdated copy silently decodes them wrong.
+**Usage:** "Load the right DBC and those bytes turn into wheel speeds."
+**Related:** CAN, CAN FD, Protocol decode, Scaling / engineering units
+**Plain:** A dictionary that says what the raw numbers on a vehicle's internal network mean.
+**Simple:** The legend on a map, without which the symbols tell you nothing.
+
+### UDS (Unified Diagnostic Services, ISO 14229)
+**Meaning:** The standard request and response protocol workshop and factory tools use to talk to vehicle control units: read fault codes, read data, run tests and flash software. Sensitive services require a diagnostic session and security access.
+**Usage:** "The ECU rejects the flash request because UDS security access wasn't granted."
+**Related:** ECU, CAN, OBD-II, flashing
+**Plain:** The common language that garage equipment uses to question a car's computers.
+**Simple:** A doctor's standard checkup questions, asked in the same order at every practice.
+
+### OBD-II (on-board diagnostics)
+**Meaning:** The legally required diagnostic interface in modern cars, with a standard 16-pin connector for reading emission-related fault codes and live values. It covers a limited common set; deeper functions use UDS or maker-specific services.
+**Usage:** "Plug an OBD-II reader in and see which trouble code is behind the engine light."
+**Related:** UDS, ECU, CAN, Telemetry
+**Plain:** A socket in most modern cars where a reader can be plugged in to see what is wrong.
+**Simple:** The little hatch where the meter reader checks your electricity use.

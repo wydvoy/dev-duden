@@ -659,3 +659,17 @@ Terms for observing a program while it runs: breakpoints, tracing, stepping, API
 **Related:** symbolic execution, taint analysis, SMT solver, deobfuscation
 **Plain:** A free programming library that follows how data moves through a running program and can work out what inputs lead where.
 **Simple:** Like tracing a dye dropped in a river to see every stream it eventually reaches.
+
+### Z3 (Z3 theorem prover)
+**Meaning:** Microsoft Research's open source SMT solver, often used from Python. Reversers describe a check as equations and let Z3 find a matching input, or use it to prove that two expressions are equal, for example to simplify obfuscated code.
+**Usage:** "Put the twelve conditions into Z3 and it gives you a valid serial in a second."
+**Related:** SMT solver, symbolic execution, angr, MBA obfuscation
+**Plain:** A program that finds values fitting a whole list of conditions at once.
+**Simple:** A sudoku solver: you give it the rules and the known numbers, and it fills in the rest.
+
+### path explosion (state explosion)
+**Meaning:** The main limit of symbolic execution: every branch can double the number of paths to follow, and loops multiply them further. Tools reduce it by merging states, starting closer to the target or replacing library functions with summaries.
+**Usage:** "Hook the CRC loop, otherwise angr dies of path explosion."
+**Related:** symbolic execution, concolic execution, angr, Z3
+**Plain:** Trying every possible route through a program quickly becomes far too much work.
+**Simple:** A maze where each junction doubles the number of routes you still have to try.

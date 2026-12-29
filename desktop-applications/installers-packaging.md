@@ -622,3 +622,38 @@
 **Related:** Snap, confinement (Snap confinement), channels (Snap/Flatpak), Flatpak
 **Plain:** A tool that turns a recipe file into a Snap, a Linux app package that carries its own parts and runs in a protected space, and uploads it to the Snap store.
 **Simple:** Like a shipping form that lists what goes in the box, how to pack it, and which shelf it goes on in the warehouse.
+
+### App Installer file (.appinstaller)
+**Meaning:** An XML file that tells Windows where an MSIX package is hosted and how often to check for updates. It allows updates from your own server without the Store or a custom updater.
+**Usage:** "Host the appinstaller file on the intranet and Windows handles the updates."
+**Related:** MSIX, update server, Microsoft Store, ClickOnce
+**Plain:** A small file that shows Windows where to get an app and where to look for new versions.
+**Simple:** A magazine subscription card: the shop knows where to fetch each new issue.
+
+### package with external location (sparse package)
+**Meaning:** A small signed MSIX, often a sparse package holding little more than a manifest, that gives an app installed the traditional way a package identity. The app's files stay where the existing installer put them, and features that require identity become available.
+**Usage:** "Register a sparse package so our MSI app can use background tasks and the modern context menu."
+**Related:** package identity, MSIX, unpackaged app, IExplorerCommand
+**Plain:** Gives an older-style Windows program an official identity without changing how it is installed.
+**Simple:** A member's card for someone who already lives in the building.
+
+### Azure Artifact Signing (formerly Trusted Signing)
+**Meaning:** Microsoft's managed code signing service, which keeps keys in the cloud and issues short-lived certificates, so no hardware token is needed. New files still have to earn SmartScreen reputation.
+**Usage:** "Sign in CI with Azure Artifact Signing instead of plugging in the USB token."
+**Related:** cloud signing, SmartScreen, Authenticode signing, OV code signing certificate
+**Plain:** A Microsoft service that puts a trusted digital signature on Windows programs.
+**Simple:** A notary who stamps your papers on request, so you never carry the stamp.
+
+### Intune Win32 app (.intunewin)
+**Meaning:** A way to deploy traditional Windows installers through Microsoft Intune by wrapping them with install and uninstall commands plus detection rules. A wrong detection rule leads to endless reinstalls or false failures.
+**Usage:** "IT needs a silent switch and a detection rule to publish us as an Intune Win32 app."
+**Related:** silent install, MDM, MSI, enterprise update control
+**Plain:** How company IT departments send a normal Windows program to many computers at once.
+**Simple:** A caretaker delivers a chair to every office and checks each room to see that it arrived.
+
+### Nuitka
+**Meaning:** A compiler that translates Python programs to C and builds executables or standalone folders. Unlike PyInstaller, which bundles bytecode, it produces compiled code, at the cost of long build times.
+**Usage:** "Nuitka fixed our slow startup, but the CI build takes twenty minutes."
+**Related:** PyInstaller, self-contained deployment, AOT Compilation, PySide6
+**Plain:** Turns a Python program into a normal application that runs without installing Python.
+**Simple:** Printing a translated book instead of posting the original with an interpreter.

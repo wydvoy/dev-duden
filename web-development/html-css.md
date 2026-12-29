@@ -386,3 +386,101 @@ Terms for HTML structure, CSS styling and page layout.
 **Related:** HTML element (HTML tag), HTML attribute, HTML (HyperText Markup Language), semantic HTML
 **Plain:** A web page building block that stands alone and holds nothing inside it, such as a line break or an image.
 **Simple:** Like a road sign: one post that says everything, with nothing between a start and an end.
+
+### flexbox (CSS flexible box layout, display: flex)
+**Meaning:** A CSS layout mode that arranges children along one axis, row or column, and distributes free space with properties such as justify-content, align-items, gap and flex-grow. It suits one-dimensional layouts; CSS Grid handles rows and columns together.
+**Usage:** "Make the toolbar a flexbox with gap and push the logout button right with margin-left auto."
+**Related:** CSS Grid, display property, CSS box model, subgrid
+**Plain:** A way to line up items on a web page in one row or column and share out the leftover space between them.
+**Simple:** People on a park bench who shuffle along so the spare space between them is shared evenly.
+
+### CSS anchor positioning (anchor-name, position-anchor)
+**Meaning:** CSS that places a positioned element relative to another element, the anchor, and can try fallback positions when it would overflow the viewport. It replaces much of the JavaScript once needed for tooltips, menus and popovers.
+**Usage:** "Drop the positioning library, anchor positioning flips the menu above the button when there is no room below."
+**Related:** Popover API, CSS positioning, tooltip, dialog element
+**Plain:** A way to pin one thing on a page, such as a menu, to another, such as its button.
+**Simple:** A price tag tied to a vase: move the vase and the tag comes along.
+
+### scroll-driven animation (scroll timeline, view timeline)
+**Meaning:** A CSS or Web Animations effect whose progress follows scroll position instead of time, through animation-timeline with scroll() or view(). It can run without scroll event handlers, which keeps the main thread free.
+**Usage:** "Use a scroll-driven animation for the reading progress bar instead of listening to scroll events."
+**Related:** CSS animation, Web Animations API, IntersectionObserver, reduced motion
+**Plain:** Movement on a page that advances as you scroll and stops when you stop.
+**Simple:** A flip book: the picture only moves while your thumb turns the pages.
+
+### subgrid (CSS subgrid)
+**Meaning:** A CSS Grid value that lets a nested grid adopt the row or column tracks of its parent grid. Contents of separate cards can then align with each other without fixed heights.
+**Usage:** "Use subgrid so the card titles, text and buttons line up across the whole row."
+**Related:** CSS Grid, flexbox, container query
+**Plain:** A way for boxes inside boxes on a page to follow the same lines as the outer layout.
+**Simple:** Several forms printed on the same ruled paper, so every signature line sits at the same height.
+
+### :is() and :where() (selector list pseudo-classes)
+**Meaning:** CSS pseudo-classes that match an element if any selector in their list matches, which shortens repetitive rules. They differ in specificity: :is() takes that of its most specific argument, :where() always counts as zero.
+**Usage:** "Write the library defaults with :where() so any app class can override them."
+**Related:** CSS specificity, pseudo-class, :has() selector, CSS selector
+**Plain:** Shorthand for giving several kinds of page elements the same styling rule.
+**Simple:** One sign saying "dogs, cats and rabbits on a lead" instead of three separate signs.
+
+### @scope rule (scoped styles)
+**Meaning:** A CSS at-rule that limits selectors to a part of the document, from a root element down to an optional lower boundary. It reduces style leaks without naming conventions or a build step.
+**Usage:** "Use @scope with the slot as the lower limit so card styles stop before the embedded content."
+**Related:** cascade layers, CSS Modules, BEM, Shadow DOM
+**Plain:** A rule that makes styling apply only inside one section of a page.
+**Simple:** House rules that apply from the front door to the garden gate, and nowhere else.
+
+### @property (registered custom property)
+**Meaning:** A CSS at-rule that registers a custom property with a type, an initial value and an inheritance setting. Because the browser then knows the type, it can animate the value and reject invalid ones.
+**Usage:** "The gradient angle won't animate until you register it with @property as an angle."
+**Related:** CSS custom properties, CSS animation, CSS transition
+**Plain:** A way to tell the browser what kind of value a named style setting holds, such as a color or an angle.
+**Simple:** Labelling a jar "sugar, grams" so nobody pours in milk.
+
+### @starting-style (entry transition)
+**Meaning:** A CSS at-rule that defines the values an element transitions from when it first appears, for example when display changes from none. Without it, a newly shown element jumps straight to its final style.
+**Usage:** "Add @starting-style with opacity 0 so the dialog fades in when it opens."
+**Related:** CSS transition, dialog element, Popover API, display property
+**Plain:** A setting that says how something should look just before it appears, so it can appear smoothly.
+**Simple:** A dancer who first takes a pose offstage and then glides into view.
+
+### OKLCH color (oklch())
+**Meaning:** A CSS color notation that describes a color by perceived lightness, chroma and hue. Equal lightness steps look roughly equal across hues, which makes palettes and theme variants more predictable than with HSL.
+**Usage:** "Define the palette in oklch() so all the 600 shades have the same visual weight."
+**Related:** design tokens, contrast ratio, CSS custom properties, color-mix()
+**Plain:** A way of writing colors by how light, how vivid and which tint they look to the eye.
+**Simple:** Paint cards sorted by how bright they look to you, not by which pigments were mixed.
+
+### color-mix() (CSS color mixing)
+**Meaning:** A CSS function that blends two colors in a chosen color space, such as 20% white into the brand color. It can derive hover, border and tint colors from one variable without a preprocessor.
+**Usage:** "Generate the hover color with color-mix() from the brand variable instead of hardcoding it."
+**Related:** OKLCH color, CSS custom properties, CSS preprocessor, design tokens
+**Plain:** A way to make a new color on a web page by blending two others.
+**Simple:** Stirring a spoon of cream into coffee to get exactly the brown you want.
+
+### prefers-color-scheme (dark mode media query)
+**Meaning:** A CSS media feature that reports whether the user has asked for a light or dark appearance. Together with the color-scheme property, which also themes scrollbars and form controls, it lets a site follow the system setting.
+**Usage:** "Default to prefers-color-scheme, then let the toggle override it and store the choice."
+**Related:** media query, CSS custom properties, design tokens
+**Plain:** How a website finds out whether you prefer light or dark screens.
+**Simple:** A waiter who already knows if you take still or sparkling water.
+
+### CSS aspect-ratio (aspect-ratio property)
+**Meaning:** A CSS property that keeps a preferred width-to-height ratio for a box, such as 16 / 9. Reserving the space before media arrives helps prevent layout shift.
+**Usage:** "Set aspect-ratio on the video wrapper so the text below doesn't jump."
+**Related:** CLS, responsive images, object-fit, CSS box model
+**Plain:** A setting that keeps a box on a page in the same shape at any size.
+**Simple:** A picture frame that grows and shrinks but always stays the same shape.
+
+### object-fit (cover, contain)
+**Meaning:** A CSS property that controls how an image or video fills its box when their proportions differ. The value cover crops to fill the box, contain shows everything and may leave empty bands.
+**Usage:** "Avatars look squashed, add object-fit: cover."
+**Related:** aspect-ratio, responsive images, CSS overflow
+**Plain:** A setting that decides whether a picture is cropped or shrunk to fit its frame.
+**Simple:** Putting a wide photo in a square frame: trim the sides, or leave blank strips.
+
+### text truncation (text-overflow: ellipsis, line clamp)
+**Meaning:** Cutting text that does not fit and showing an ellipsis, with text-overflow for one line or line-clamp for several. Hidden text needs another way to be read, and flex children often need min-width: 0 before it works.
+**Usage:** "Clamp the description to two lines and show the full text on the detail page."
+**Related:** CSS overflow, flexbox, tooltip, responsive web design
+**Plain:** Shortening long text on a page with three dots at the end.
+**Simple:** A newspaper teaser that stops mid-story and sends you to page five.

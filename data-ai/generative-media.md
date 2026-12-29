@@ -608,3 +608,66 @@
 **Related:** VAE (variational autoencoder), Tokenizer, autoencoder
 **Plain:** A model that turns a picture or sound into a short list of code numbers from a fixed codebook, and can rebuild the original from that list.
 **Simple:** Like painting by numbers: the picture is stored as a grid of numbers, each meaning one of a fixed set of colors.
+
+### ComfyUI
+**Meaning:** An open-source, node-based interface for building image, video and audio generation workflows by connecting models, prompts and processing steps. Workflows can be saved, shared and called through an API; third-party nodes run code and need trust.
+**Usage:** "Send me the ComfyUI workflow JSON so I get the same upscaling chain."
+**Related:** generation pipeline, Stable Diffusion, ControlNet, LoRA for images
+**Plain:** A program where you build an image-making process by linking boxes together.
+**Simple:** A model railway: you lay the track, and every picture runs the same route.
+
+### DreamBooth and textual inversion (subject personalization)
+**Meaning:** Two ways to teach an image model a specific subject from a few pictures. DreamBooth fine-tunes the model's weights; textual inversion only learns a new embedding for a word, which gives a much smaller file but less fidelity.
+**Usage:** "Textual inversion didn't capture the mascot's face, so train a DreamBooth LoRA."
+**Related:** LoRA for images, trigger word, fine-tuning, consistency
+**Plain:** Teaching an image AI what one particular thing looks like from a few photos.
+**Simple:** Showing a portrait painter five photos of your dog before asking for a picture.
+
+### trigger word (activation token)
+**Meaning:** A word used in the captions while training an image LoRA, which must appear in the prompt to call up the learned subject or style. An unusual word avoids mixing with concepts the model already knows.
+**Usage:** "The style isn't kicking in because you left out the trigger word."
+**Related:** LoRA for images, prompt, LoRA strength
+**Plain:** A special word that makes the image AI use what it was taught.
+**Simple:** A dog trained on a certain command does not react to a similar one.
+
+### few-step distillation (LCM, Turbo and Lightning models)
+**Meaning:** Training a diffusion model to reach in one to a few steps what normally takes dozens. Generation becomes nearly instant, often with less variety or fine detail and with guidance settings that differ from the original model.
+**Usage:** "Use the Turbo version for live preview and the full model for the final render."
+**Related:** sampling steps, distillation, diffusion model, CFG
+**Plain:** A version of an image AI trained to finish in a few quick steps.
+**Simple:** A practised caricaturist who needs five strokes where others need fifty.
+
+### instruction-based image editing (natural language image editing)
+**Meaning:** Changing an existing image with a plain text instruction, such as making it evening, while the rest should stay the same, without drawing a mask. Repeated edits can slowly alter faces and fine detail.
+**Usage:** "Use the editing model to swap the background, a new generation would change the product."
+**Related:** image-to-image, inpainting, consistency, reference image
+**Plain:** You tell the AI what to change in a picture, and it changes only that.
+**Simple:** Telling a hairdresser just the fringe, please.
+
+### turn detection (endpointing)
+**Meaning:** Deciding in a voice conversation whether the speaker has finished or is only pausing. Simple systems wait for a fixed silence; semantic ones also consider the words. Too eager cuts people off, too slow feels sluggish.
+**Usage:** "Users get cut off while reading their customer number, make turn detection more patient."
+**Related:** real-time voice model, barge-in, latency
+**Plain:** The voice assistant works out whether you are done talking or just thinking.
+**Simple:** A good listener knows that and then... means there is more to come.
+
+### barge-in (interruption handling)
+**Meaning:** Letting a caller interrupt a voice agent while it is speaking. Playback has to stop at once, and the conversation history should contain only what the user actually heard.
+**Usage:** "Without barge-in people have to sit through the whole menu."
+**Related:** turn detection, real-time voice model, echo cancellation, latency
+**Plain:** You can interrupt the talking computer and it stops to listen.
+**Simple:** A polite salesperson falls silent the moment you raise your hand.
+
+### Whisper (speech recognition model)
+**Meaning:** A family of open-weight speech recognition models from OpenAI that transcribes many languages and can translate speech into English. It is a common starting point for local transcription, but may invent text during silence or noise.
+**Usage:** "Cut the silent parts before Whisper, otherwise it makes up sentences."
+**Related:** speech-to-text, word error rate, speaker diarization, turn detection
+**Plain:** A freely available AI that turns speech into written text.
+**Simple:** A stenographer who scribbles something even when nobody is talking.
+
+### SynthID
+**Meaning:** Google DeepMind's technology for embedding an invisible watermark in AI-generated images, audio, video and text, which a matching detector can find later. Other companies, including OpenAI, have adopted it too. It only marks content from systems that use it, so a missing mark proves nothing.
+**Usage:** "The detector found SynthID, so the picture came from a tool that uses it."
+**Related:** watermarking, content credentials, deepfake, AI-generated content disclosure
+**Plain:** An invisible mark that shows a picture or sound was made with certain AI tools.
+**Simple:** The hidden thread in a banknote: you do not see it, but the machine does.

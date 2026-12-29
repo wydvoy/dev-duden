@@ -746,3 +746,150 @@
 **Related:** RMW, DDS, Discovery, Middleware
 **Plain:** A lightweight communication system that robot programs can use instead of the default one, especially over slow or unreliable networks.
 **Simple:** Like switching from shouting across a room to passing notes through one reliable messenger.
+
+### rclcpp / rclpy (ROS client libraries)
+**Meaning:** The C++ and Python libraries used to write ROS 2 nodes. Both sit on the shared C library rcl, so concepts match; rclcpp suits high-rate or low-latency work, while rclpy is quicker to write.
+**Usage:** "Prototype it in rclpy, then move the point cloud node to rclcpp."
+**Related:** ROS 2, Node, Executor, RMW
+**Plain:** The toolkits for writing robot programs in ROS 2, one for C++ and one for Python.
+**Simple:** The same board game with instructions in two languages.
+
+### ROS 2 workspace (source install/setup.bash, overlay)
+**Meaning:** A folder with a src directory whose packages are built together with colcon. Sourcing its setup file adds them to the current shell as an overlay on top of the installed ROS 2; a forgotten source step is the classic "package not found" cause.
+**Usage:** "Package not found? You didn't source the workspace in this terminal."
+**Related:** colcon, Package, ament, rosdep
+**Plain:** The project folder for your robot programs. Each new terminal must be told where to find it.
+**Simple:** Signing in at the library desk before you can borrow anything, every time you come in.
+
+### rosdep
+**Meaning:** A command-line tool that installs the system dependencies listed in the package.xml files of a workspace. It maps generic keys to the right package names for each operating system.
+**Usage:** "Run rosdep install over src first, the build is just missing a system library."
+**Related:** Manifest, colcon, ROS 2 workspace, Package
+**Plain:** A tool that reads what a robot project needs and installs it for you.
+**Simple:** Handing your shopping list to someone who knows every store's name for each item.
+
+### ROS 2 distribution (Kilted, Lyrical)
+**Meaning:** A named, versioned set of ROS 2 packages tied to particular operating system versions. Even-year releases such as Humble, Jazzy and Lyrical Luth (2026) are long-term support; odd-year ones such as Kilted Kaiju (2025) get much shorter support.
+**Usage:** "Go straight to Lyrical, Kilted has been out of support since the end of November."
+**Related:** Humble, Jazzy, Rolling, ROS 2
+**Plain:** A yearly bundle of robot software that is known to work together. Some editions are supported for much longer.
+**Simple:** Train timetables: pick the edition valid for years, not the one that expires at Christmas.
+
+### Fast DDS / Cyclone DDS
+**Meaning:** Two open-source DDS implementations commonly used beneath ROS 2, selected with the RMW_IMPLEMENTATION variable. They differ in tuning and discovery behavior, and mixing them in one system can cause hard-to-explain communication gaps.
+**Usage:** "Set both machines to Cyclone DDS before you debug anything else."
+**Related:** DDS, RMW, Discovery, Zenoh
+**Plain:** Two different engines that deliver messages between robot programs. All parts should use the same one.
+**Simple:** Two parcel services: both deliver, but tracking gets messy if half goes with each.
+
+### QoS mismatch (incompatible QoS, best effort vs reliable)
+**Meaning:** A state where a ROS 2 publisher and subscriber find each other but exchange no data because their quality settings conflict, such as a best-effort publisher with a reliable subscriber. Checking the topic with verbose output shows both profiles.
+**Usage:** "The lidar publishes best effort and you subscribe reliable, that's a QoS mismatch."
+**Related:** QoS, Publisher, Subscriber, Topic
+**Plain:** Sender and receiver are connected but demand different delivery rules, so nothing arrives.
+**Simple:** You wait at home for a signed delivery, while the sender only ships plain postcards.
+
+### message_filters (time synchronizer)
+**Meaning:** A ROS library that groups messages from several topics by timestamp and passes them to one callback, for example matching camera and depth images. The approximate policy tolerates small offsets; it stays silent if stamps never line up.
+**Usage:** "The callback never fires because the two cameras' stamps are half a second apart."
+**Related:** Stamp, Time Synchronization, Sensor Fusion, Subscriber
+**Plain:** A helper that collects data from several sensors and hands over only what was recorded at the same moment.
+**Simple:** Pairing socks after the wash: only matching ones go into the drawer together.
+
+### simulation time (use_sim_time, /clock)
+**Meaning:** A ROS mode in which nodes take the time from the /clock topic, fed by a simulator or bag playback, instead of the system clock. If one node misses the setting, transforms seem to lie far in the past or future.
+**Usage:** "The tf errors come from one node that doesn't have use_sim_time set."
+**Related:** Clock, rosbag, tf2, real-time factor
+**Plain:** Robot programs follow the simulator's clock instead of the real one. All of them must agree.
+**Simple:** A film set where every clock shows 8 pm, although it is noon outside.
+
+### real-time factor (RTF)
+**Meaning:** The ratio of simulated time to real time. At 1.0 the simulator keeps pace with reality, below that it runs slower; learning setups aim far above it, while tests with real hardware in the loop need a steady 1.0.
+**Usage:** "The real-time factor drops to 0.4 with four cameras, turn off the shadows."
+**Related:** simulation time, Gazebo, Isaac Sim, Hardware-in-the-Loop
+**Plain:** It tells whether a simulator runs slower or faster than real life.
+**Simple:** Watching a video at half speed or at double speed.
+
+### MCAP
+**Meaning:** An open container file format for timestamped, multi-channel log data that can hold ROS and other message types along with their schemas. It is the default rosbag2 storage format since ROS 2 Iron and is made for fast seeking and recovery.
+**Usage:** "Send me the MCAP and I'll scrub to the moment it stopped."
+**Related:** rosbag, ros2 bag, Foxglove, Message
+**Plain:** A file type for robot recordings. It stores all sensor data together with the time it was recorded.
+**Simple:** A flight recorder that keeps every instrument on the same timeline.
+
+### Foxglove
+**Meaning:** A platform and app for viewing robot data, live or from recordings, in panels for 3D scenes, images, plots and logs. It reads MCAP and ROS bags and connects to running robots, also from machines without ROS installed.
+**Usage:** "Open the bag in Foxglove and put the velocity plot next to the camera."
+**Related:** rviz, MCAP, rqt, ROS bridge
+**Plain:** A program that shows what a robot saw and did, with images, maps and graphs side by side.
+**Simple:** A sports broadcast control room with every camera and statistic on the wall.
+
+### Isaac ROS
+**Meaning:** NVIDIA's collection of ROS 2 packages with GPU-accelerated perception and mapping, such as visual SLAM, tag detection and depth processing, aimed at Jetson and NVIDIA GPUs. It is separate from the simulator Isaac Sim.
+**Usage:** "Swap the AprilTag node for the Isaac ROS one, the CPU is maxed out."
+**Related:** Jetson, Isaac Sim, Visual SLAM, ROS 2
+**Plain:** Ready-made robot building blocks from NVIDIA that run much faster on its graphics chips.
+**Simple:** Swapping the hand whisk for an electric mixer while keeping the recipe.
+
+### joint_trajectory_controller (JTC)
+**Meaning:** The standard ros2_control controller that follows a time-stamped series of joint positions, velocities or accelerations and interpolates between them. MoveIt normally sends its planned arm motions to it as an action.
+**Usage:** "MoveIt plans fine but nothing moves, check that the joint_trajectory_controller is active."
+**Related:** ros2_control, MoveIt, Trajectory, Action
+**Plain:** The program part that makes a robot arm follow a planned movement on time.
+**Simple:** A conductor who keeps every musician on the right note at the right beat.
+
+### hardware interface (ros2_control hardware component)
+**Meaning:** The plugin in ros2_control that reads states from and writes commands to the actual motors and sensors. Swapping in a mock or simulated version lets the same controllers run without the robot.
+**Usage:** "Write a hardware interface for the CAN drives and the controllers stay the same."
+**Related:** ros2_control, Pluginlib, CAN Bus, URDF
+**Plain:** The translator between general robot software and one particular set of motors.
+**Simple:** A game controller driver: the game stays the same, whichever gamepad you plug in.
+
+### SRDF (Semantic Robot Description Format)
+**Meaning:** An XML file that complements a URDF with planning information for MoveIt: joint groups, end effectors, named poses and link pairs that need no collision check. The setup assistant generates it.
+**Usage:** "Add a named home pose to the SRDF so we can call it from code."
+**Related:** URDF, MoveIt, Self-Collision, allowed collision matrix
+**Plain:** Extra notes about a robot for the movement planner, such as which joints make up the arm.
+**Simple:** A body chart where someone has circled "arm" and "hand" and noted "elbow may touch the side".
+
+### teleop_twist_keyboard / twist_mux
+**Meaning:** Two small ROS tools for driving mobile robots. The first turns key presses into velocity commands; twist_mux chooses between several command sources by priority, so a joystick can override navigation.
+**Usage:** "Give the joystick a higher priority in twist_mux so you can always take over."
+**Related:** Twist, Teleoperation, Nav2, Mode Switching
+**Plain:** One tool steers a robot with the keyboard. The other decides whose command counts when several arrive.
+**Simple:** A driving school car: whoever has the instructor's pedals wins.
+
+### BehaviorTree.CPP (Groot)
+**Meaning:** A widely used C++ library that runs robot behavior trees described in XML, with Groot as its graphical editor and monitor. Nav2 uses it for its navigation logic, so behavior can be changed without recompiling.
+**Usage:** "Open the tree in Groot, the recovery branch never gets ticked."
+**Related:** Behavior Tree, Nav2, Finite State Machine, Recovery Behavior
+**Plain:** A toolkit for describing a robot's decisions as a tree diagram that can be edited easily.
+**Simple:** A choose-your-own-adventure book you can rearrange without rewriting every page.
+
+### SLAM Toolbox (slam_toolbox)
+**Meaning:** A ROS 2 package for 2D lidar SLAM, commonly used with Nav2. It can build maps live, save and continue them later, and localize in an existing map using a pose graph.
+**Usage:** "Drive one loop with slam_toolbox, save the map, then hand it to Nav2."
+**Related:** SLAM, Nav2, Pose Graph, map server
+**Plain:** Software that lets a robot draw a floor plan while driving around, and keep improving it later.
+**Simple:** Sketching a map of a new building as you walk it, then correcting it on the second round.
+
+### robot_localization (EKF node)
+**Meaning:** A ROS package that fuses odometry, IMU, GPS and other pose sources with an extended or unscented Kalman filter. It publishes the odom or map transform; wrong covariances or two nodes publishing the same transform are the usual trouble.
+**Usage:** "Turn off the drive controller's tf, robot_localization already publishes odom."
+**Related:** Extended Kalman Filter, Sensor Fusion, REP 105 frames, Odometry
+**Plain:** A ready-made tool that combines several sensors into one best guess of where the robot is.
+**Simple:** Asking three friends for the time and trusting the one with the better watch a bit more.
+
+### cv_bridge / image_transport
+**Meaning:** Two ROS packages for camera data: cv_bridge converts between ROS image messages and OpenCV images, and image_transport sends images raw or compressed. A wrong encoding such as RGB instead of BGR shows up as swapped colors.
+**Usage:** "Faces look blue because cv_bridge delivers BGR and you display it as RGB."
+**Related:** OpenCV, Image, Topic, Frame Rate
+**Plain:** Two helpers that carry camera pictures between robot programs and turn them into a usable form.
+**Simple:** A photo lab that prints your negatives, but only if you name the right film type.
+
+### TurtleBot
+**Meaning:** A series of affordable mobile robots designed as the reference platform for learning ROS. Many navigation and SLAM tutorials assume one, and simulated versions make it possible to follow along without hardware.
+**Usage:** "Do the Nav2 tutorial on a simulated TurtleBot before touching our robot."
+**Related:** Nav2, Differential Drive Kinematics, Gazebo, SLAM
+**Plain:** A small wheeled robot that many people use to learn robot programming.
+**Simple:** The recorder in music class: simple, affordable, and every lesson book is written for it.

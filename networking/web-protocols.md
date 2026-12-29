@@ -567,3 +567,150 @@
 **Related:** Header: Host, SNI (Server Name Indication), Reverse Proxy
 **Plain:** One web server hosting many different websites at the same address, telling them apart by the website name the visitor asked for.
 **Simple:** One building with many company names on the doorbell panel; the receptionist routes you by the name you give.
+
+### Status: 303 See Other
+**Meaning:** A redirect telling the client to fetch another URL with GET, whatever method it used before. It is the clean answer to a form submission, since reloading the result page does not send the form again.
+**Usage:** "Return 303 after the POST so refreshing the confirmation page can't place a second order."
+**Related:** Status: 302 Found, Method: POST, Status: 307 Temporary Redirect / 308 Permanent Redirect
+**Plain:** After you submit something, the server sends you to a separate result page. Reloading that page does not submit again.
+**Simple:** You drop your form in the box and are sent to another counter to collect the receipt.
+
+### Status: 408 Request Timeout
+**Meaning:** The server's response when the client took too long to send its complete request. The fault lies on the slow client side, whereas 504 means that a proxy waited too long for a backend.
+**Usage:** "The 408s come from phones on poor connections that stall halfway through the upload."
+**Related:** Status: 504 Gateway Timeout, Slow POST, timeout, Header: Connection
+**Plain:** The server gave up waiting because your request did not arrive completely in time.
+**Simple:** The clerk closes the window because you are still rummaging for your documents.
+
+### Status: 412 Precondition Failed
+**Meaning:** The response when a condition in the request headers, such as If-Match with an ETag, is not met. APIs use it for optimistic locking, so that a client cannot overwrite a version it has not seen.
+**Usage:** "Send If-Match with the ETag, and treat a 412 as someone else edited the document first."
+**Related:** Header: ETag, optimistic locking, Status: 409 Conflict, Header: If-None-Match
+**Plain:** The change is rejected because the item was altered in the meantime.
+**Simple:** "Repaint it only if it is still blue," but somebody has already painted it green.
+
+### Status: 413 Content Too Large (Payload Too Large)
+**Meaning:** The response when a request body exceeds the size a server accepts. The limit often sits in a proxy in front of the application, so the application log shows nothing.
+**Usage:** "Uploads over a megabyte return 413 from nginx, raise the body limit there, not in the app."
+**Related:** Reverse Proxy, Nginx, Header: Content-Length, multipart upload
+**Plain:** The file or message you sent is bigger than the server allows.
+**Simple:** The parcel does not fit through the letterbox, so it never reaches the person inside.
+
+### Status: 421 Misdirected Request
+**Meaning:** The response when a request arrives on a connection to a server that cannot answer for that host. It mostly appears when HTTP/2 clients reuse one connection for several hostnames covered by the same certificate.
+**Usage:** "The wildcard certificate made the browser coalesce connections, so the second host answered with 421."
+**Related:** HTTP/2, Header: Host, wildcard certificate, SNI
+**Plain:** The request landed at a server that is not responsible for this site. The browser should try again over a new connection.
+**Simple:** Asking at the right building but the wrong company's reception desk.
+
+### Status: 451 Unavailable For Legal Reasons
+**Meaning:** The response when a server withholds a resource because of a legal demand, such as a court order or a regional block. The number refers to the novel Fahrenheit 451.
+**Usage:** "Return 451 for the blocked countries, a 404 would hide that this is a legal block."
+**Related:** Status: 403 Forbidden, Status: 404 Not Found, GeoDNS
+**Plain:** The page exists but may not be shown to you for legal reasons.
+**Simple:** A library book still in the catalogue, with a note saying a judge had it removed.
+
+### Status: 418 I'm a teapot
+**Meaning:** A joke status code from an April Fools' specification for controlling coffee pots over HTTP. It has no real meaning, though some sites return it to bots and many libraries include it.
+**Usage:** "The scraper gets a 418, so the site has clearly flagged us as a bot."
+**Related:** HTTP, Status: 403 Forbidden, 429 Too Many Requests
+**Plain:** A joke answer from the early web in which a server claims to be a teapot.
+**Simple:** Asking a teapot for an espresso and being politely told what it is.
+
+### Header: Content-Disposition
+**Meaning:** A response header telling the browser whether to display content in the page or download it as an attachment, optionally with a suggested file name. In multipart forms it also names each field.
+**Usage:** "Set Content-Disposition to attachment, otherwise user-uploaded HTML opens right on our domain."
+**Related:** Header: Content-Type, Media Type, multipart upload, cross-site scripting
+**Plain:** It tells the browser whether to open a file or save it, and under which name.
+**Simple:** The note on a dish saying "eat here" or "wrap to take away".
+
+### Header: Alt-Svc (alternative service)
+**Meaning:** A response header with which a server announces that the same site is also reachable by another protocol, host or port. Browsers use it to discover HTTP/3, so the very first visit may still run over HTTP/2.
+**Usage:** "HTTP/3 only kicks in on the second load because the browser has to see Alt-Svc first."
+**Related:** HTTP/3, QUIC, HTTPS and SVCB records, ALPN
+**Plain:** The server mentions that it can also be reached by a faster route, which the browser then uses next time.
+**Simple:** A shop assistant mentioning the side entrance, so you skip the queue on your next visit.
+
+### hop-by-hop header (end-to-end header)
+**Meaning:** An HTTP/1.1 header meant only for the next connection, such as Connection or Transfer-Encoding, which proxies must not forward. Disagreement between proxy and backend over these headers is a known source of request smuggling.
+**Usage:** "Our proxy forwarded the Upgrade header blindly, although it is a hop-by-hop header."
+**Related:** Reverse Proxy, Upgrade, Chunked Transfer Encoding, request smuggling
+**Plain:** Some instructions are only for the next station on the way and must be removed there.
+**Simple:** A sticky note for the courier that should come off before the parcel reaches the customer.
+
+### PROXY protocol
+**Meaning:** A small header that a load balancer puts at the start of a TCP connection to tell the backend the original client address. Both sides must enable it, since a backend that does not expect it sees garbage, and one that trusts anyone can be fed false addresses.
+**Usage:** "The backend logs only showed the balancer's IP until we turned on PROXY protocol."
+**Related:** L4 vs L7 load balancing, Header: X-Forwarded-For, HAProxy, Reverse Proxy
+**Plain:** The distributor in front tells the server who is really calling. Otherwise every visitor seems to come from the distributor.
+**Simple:** The secretary says "it's your sister on line two" before putting the call through.
+
+### load balancing algorithm (round robin, least connections)
+**Meaning:** The rule by which a load balancer picks a backend for each request or connection, such as round robin, least connections, hashing or picking the better of two random choices. Round robin suits uniform work, and least connections copes better with requests of uneven length.
+**Usage:** "Switch to least connections, because round robin keeps feeding the node stuck on a slow report."
+**Related:** L4 vs L7 load balancing, sticky sessions, consistent hashing, target group
+**Plain:** The method for deciding which server gets the next request.
+**Simple:** Joining the shortest queue at the supermarket versus being sent to the tills strictly in turn.
+
+### direct server return (DSR)
+**Meaning:** A load balancing setup in which requests pass through the balancer but servers answer clients directly. The balancer handles only the small inbound part, which suits downloads and video, at the price of trickier network configuration and no response inspection.
+**Usage:** "With direct server return the balancer pushes one gigabit in while the servers send forty out."
+**Related:** L4 vs L7 load balancing, asymmetric routing, Anycast, loopback
+**Plain:** Requests go through a distributor, but the servers send their large replies straight to the visitor.
+**Simple:** You order at the counter, and the kitchen brings the food directly to your table.
+
+### HAProxy, Traefik and Caddy (reverse proxies)
+**Meaning:** Popular open-source alternatives to nginx for routing and balancing web traffic. HAProxy is known for high-performance balancing, Traefik discovers services from containers automatically, and Caddy obtains TLS certificates by default.
+**Usage:** "For three containers on one box I'd take Caddy, the certificates just take care of themselves."
+**Related:** Reverse Proxy, Nginx, Ingress controller, Let's Encrypt / ACME
+**Plain:** Programs that receive visitors for one or more websites and pass them to the right server.
+**Simple:** Different doormen: one is fast with crowds, one learns new tenants himself, one brings his own ID checks.
+
+### MASQUE (CONNECT-UDP, HTTP/3 proxying)
+**Meaning:** A set of IETF standards for tunnelling UDP and IP traffic through an HTTP proxy, usually over HTTP/3. Privacy relays and VPN products use it because the tunnel resembles ordinary web traffic.
+**Usage:** "The new client uses MASQUE, so it gets through hotel Wi-Fi that blocks our old VPN port."
+**Related:** CONNECT Tunneling, HTTP/3, QUIC, VPN
+**Plain:** A way to carry any kind of internet traffic inside a normal-looking web connection.
+**Simple:** Sending your mail inside the supermarket's own delivery van, which every gate already lets through.
+
+### SMTP (Simple Mail Transfer Protocol)
+**Meaning:** The protocol for sending email between servers and from clients to their provider. Port 25 is used between servers and 465 or 587 for authenticated submission. Many clouds block outbound port 25 to limit spam.
+**Usage:** "Mail times out from the new VM because the cloud blocks outbound SMTP on port 25."
+**Related:** IMAP and POP3, SPF / DKIM / DMARC, MX Record, MTA-STS
+**Plain:** The language mail servers use to pass emails on to one another.
+**Simple:** The network of vans between post offices, while the mailbox at your door is another matter.
+
+### IMAP and POP3 (mail retrieval protocols)
+**Meaning:** Protocols for reading mail from a server. IMAP keeps messages on the server and syncs folders and read state across devices, while POP3 traditionally downloads messages to one device and deletes them from the server.
+**Usage:** "Her phone shows an empty inbox because the old desktop still pulls everything over POP3."
+**Related:** SMTP, email client, MX Record, TLS
+**Plain:** Two ways to fetch your emails. One keeps everything in sync on all devices, the other moves mail to a single device.
+**Simple:** IMAP is reading at the library, POP3 is taking the only copy home.
+
+### FTP and SFTP (file transfer protocols, FTPS)
+**Meaning:** FTP is an old file transfer protocol that sends passwords and data unencrypted over separate control and data connections, and FTPS adds TLS to it. SFTP is a different protocol that runs over SSH on a single connection.
+**Usage:** "The partner says FTP but gave us port 22 and a key, so they mean SFTP."
+**Related:** SSH, rsync, TLS, Telnet
+**Plain:** Ways to copy files to and from a server. The old one is unprotected, the newer one runs through a secure connection.
+**Simple:** FTP is a postcard anyone can read along the way, SFTP is a locked briefcase.
+
+### Telnet
+**Meaning:** An old protocol for remote text terminals that sends everything, including passwords, unencrypted on port 23. SSH replaced it for logins, but the client is still handy for checking whether a TCP port answers.
+**Usage:** "Just telnet to port 5432 to see whether the firewall lets us through at all."
+**Related:** SSH, netcat, TCP, well-known ports
+**Plain:** An early way to control another computer by text, without any protection against listening in.
+**Simple:** Shouting instructions across a crowded square instead of speaking on a private line.
+
+### RDP (Remote Desktop Protocol)
+**Meaning:** Microsoft's protocol for viewing and controlling a Windows desktop over the network, by default on port 3389. Exposing that port to the internet is a common way in for ransomware, so it belongs behind a VPN or gateway.
+**Usage:** "Close RDP to the internet today and put it behind the VPN, the login log is full of guesses."
+**Related:** VPN, VDI, Bastion host, brute-force attack
+**Plain:** It shows you the screen of a distant Windows computer and lets you use it as if you sat there.
+**Simple:** Operating a crane from a cabin on the other side of the harbour.
+
+### LDAP (Lightweight Directory Access Protocol, Active Directory)
+**Meaning:** A protocol for querying and changing directory services that hold users, groups and devices in a tree. Microsoft's Active Directory is the best-known server. Plain LDAP on port 389 is unencrypted unless TLS is started, and LDAPS uses 636.
+**Usage:** "Sync the group membership from LDAP nightly instead of maintaining a second user list."
+**Related:** single sign-on, Kerberos, RADIUS and TACACS+, LDAP injection
+**Plain:** The way programs look up people and groups in a company's central directory.
+**Simple:** A staff phone book organised by site, department and team that every door system can consult.

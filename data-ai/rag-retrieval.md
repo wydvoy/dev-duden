@@ -580,3 +580,73 @@
 **Related:** Product quantization (PQ), Matryoshka embeddings, Vector database
 **Plain:** Storing each number in the meaning summaries with fewer digits so the search index takes far less memory, at a small cost in accuracy.
 **Simple:** Rounding prices to the nearest dollar to fit the list on one page, then checking exact prices for finalists.
+
+### agentic search (grep-based retrieval)
+**Meaning:** Letting an agent find information by running its own searches, such as grep, file listing and opening files, over several rounds, instead of looking it up once in a prebuilt vector index. There is no index to maintain, at the price of more steps and tokens.
+**Usage:** "For the repo we dropped the vector index, agentic search with grep is always up to date."
+**Related:** agentic RAG, codebase indexing, iterative retrieval, keyword search
+**Plain:** The AI looks for things itself, step by step, not relying on a prepared index.
+**Simple:** Hunting for your keys room by room, guided by what you find.
+
+### maximal marginal relevance (MMR)
+**Meaning:** A selection method that picks results which are relevant to the query but different from those already chosen. It stops the context being filled with near-identical passages; one parameter balances relevance against diversity.
+**Usage:** "Four of the five chunks say the same thing, turn on MMR."
+**Related:** reranking, top-k retrieval, deduplication, chunk
+**Plain:** Choosing search results that fit the question but do not all repeat each other.
+**Simple:** Picking five holiday photos: the best ones, but not five of the same sunset.
+
+### SPLADE (learned sparse retrieval)
+**Meaning:** A retrieval model that turns text into a sparse set of weighted vocabulary terms, including related words that do not appear in it. It works with an inverted index like BM25 but handles synonyms better, at the cost of running a model.
+**Usage:** "SPLADE finds the laptop document for a notebook query, which BM25 misses."
+**Related:** sparse retrieval, BM25, inverted index, hybrid search
+**Plain:** Keyword search that also knows related words.
+**Simple:** A shop assistant who hears sofa and also shows you what is labelled couch.
+
+### FAISS (vector similarity library)
+**Meaning:** An open-source library from Meta for fast similarity search and clustering of dense vectors, with many index types and GPU support. It is a library, not a database: storage, filtering and updates are up to you.
+**Usage:** "For two million static vectors a FAISS index file is enough, no vector database needed."
+**Related:** vector index, HNSW, IVF index, vector database
+**Plain:** A software building block for quickly finding similar items among millions.
+**Simple:** An engine without a car: very fast, but you build the seats and doors.
+
+### DiskANN (disk-based vector index)
+**Meaning:** An approximate nearest neighbour approach that keeps most of a graph index on SSD and only compressed vectors in memory. It allows very large vector collections on one machine with far less RAM than an in-memory index.
+**Usage:** "A billion vectors won't fit in RAM, so use a DiskANN index."
+**Related:** HNSW, vector index, product quantization, vector database
+**Plain:** Searching huge collections of data from a disk without needing lots of expensive memory.
+**Simple:** Keeping the card catalogue on your desk and the books in the basement.
+
+### vector database products (Pinecone, Qdrant, Weaviate, Milvus)
+**Meaning:** Dedicated systems that store embeddings with metadata and serve filtered similarity search at scale. Pinecone is a managed service; Qdrant, Weaviate and Milvus are open source with hosted options. With smaller data, an extension such as pgvector is often enough.
+**Usage:** "Start with pgvector and move to Qdrant only when filtering or scale hurts."
+**Related:** vector database, pgvector, metadata filter, HNSW
+**Plain:** Special databases that find things by similarity.
+**Simple:** You need a separate wine cellar only when the kitchen shelf is really full.
+
+### needle in a haystack test (NIAH)
+**Meaning:** A test that hides one fact in a very long text and asks the model to find it, varying length and position. Passing shows basic long-context recall but not that the model can combine many facts.
+**Usage:** "It aces needle in a haystack at 500k tokens but still mixes up the two contracts."
+**Related:** lost in the middle, context window, context rot, recall
+**Plain:** A test of whether the AI can find one hidden sentence in a huge text.
+**Simple:** Hiding one odd line in a phone book and timing how fast someone spots it.
+
+### visual document retrieval (ColPali)
+**Meaning:** Searching documents by embedding images of whole pages with a vision-language model, instead of extracting text first. Tables, charts and layout stay searchable without fragile parsing, but multi-vector page embeddings need more storage.
+**Usage:** "Our PDFs are mostly tables, so ColPali on page images beats the OCR pipeline."
+**Related:** ColBERT, multimodal RAG, OCR, document parser
+**Plain:** Finding a page by how it looks, not only by its extracted text.
+**Simple:** Remembering that the figure was in the blue chart at the top right.
+
+### layout-aware parsing (document layout analysis)
+**Meaning:** Extracting a document's text together with its structure, such as headings, columns, tables and reading order. Plain extraction often mixes columns and flattens tables, which quietly ruins the chunks built from it.
+**Usage:** "Switch to layout-aware parsing, the two-column papers come out interleaved."
+**Related:** document parser, OCR, chunking, structured output
+**Plain:** Reading a document so that tables and columns stay intact.
+**Simple:** Reading a newspaper straight across all columns gives nonsense.
+
+### embedding model migration (re-embedding)
+**Meaning:** Switching to another embedding model, which requires embedding the whole corpus again because vectors from different models cannot be compared. Usually a second index is built and tested before queries are moved over.
+**Usage:** "New embedding model means re-embedding all 4 million chunks, so build the index in parallel."
+**Related:** embedding model, index versioning, cutover, embedding pipeline
+**Plain:** If you change how the AI measures meaning, everything has to be measured again.
+**Simple:** If half the map is in miles and half in kilometres, distances make no sense.

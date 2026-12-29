@@ -498,3 +498,24 @@ Core Web Vitals, the critical rendering path, loading strategies, and budgets.
 **Related:** FCP (First Contentful Paint), LCP (Largest Contentful Paint), Lighthouse, PageSpeed Insights and WebPageTest
 **Plain:** Speed Index measures how quickly a web page looks filled in as it loads, not just when it finishes.
 **Simple:** Two kitchens finishing at the same time, but one serves starters early, so guests feel fed sooner.
+
+### soft navigation (SPA navigation)
+**Meaning:** A page change that a single-page app makes with JavaScript, without loading a new document. Core Web Vitals were built for full loads and do not count these views separately; Chrome now has an API for measuring them, and its field data reports them as experimental metrics.
+**Usage:** "The product view looks fast in the report because soft navigations aren't counted separately."
+**Related:** SPA, Core Web Vitals, Navigation API, RUM
+**Plain:** Moving to another view inside a web app without the browser loading a new page.
+**Simple:** Changing the scenery on stage while the audience stays seated.
+
+### font subsetting (unicode-range)
+**Meaning:** Removing unneeded characters from a font file, or splitting it into parts loaded through unicode-range only when needed. It shrinks downloads a lot, but a missing character appears in a fallback font.
+**Usage:** "Subset the font to Latin and drop it from 200 to 20 kilobytes."
+**Related:** web font, font loading, FOIT / FOUT, variable font
+**Plain:** Shipping only the letters of a typeface that a page really uses.
+**Simple:** Packing the four spices you'll cook with, not the whole rack.
+
+### variable font (font variations)
+**Meaning:** A single font file that contains a continuous range of styles, such as every weight from thin to black. It can replace several files, though for one or two weights static files may be smaller.
+**Usage:** "Load one variable font instead of five weights and set font-weight freely."
+**Related:** web font, font subsetting, font loading, CSS custom properties
+**Plain:** One font file that can appear in many thicknesses or widths.
+**Simple:** A dimmer switch instead of a drawer full of different bulbs.

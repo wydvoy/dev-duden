@@ -496,3 +496,87 @@
 **Related:** container orchestration, Docker Compose (docker-compose.yml, compose.yaml), Kubernetes cluster
 **Plain:** Docker's simple built-in way to run containers across several computers as one group, keeping the right number running.
 **Simple:** A small team captain coordinating a few players, versus a full coaching staff running a league.
+
+### ARG vs ENV (Dockerfile build and runtime variables)
+**Meaning:** Two Dockerfile instructions for variables. ARG exists only during the build, while ENV stays in the image and is visible to the running container. Neither is safe for secrets, because values can be read from the image or its history.
+**Usage:** "The API URL is empty at runtime because it was declared as ARG, not ENV."
+**Related:** Dockerfile, build secret, environment variable, Image layer
+**Plain:** One setting applies only while the package is being built, the other also when the program runs.
+**Simple:** ARG is a note to the builder, ENV is a sign screwed to the finished house.
+
+### exec form vs shell form (ENTRYPOINT and CMD syntax)
+**Meaning:** The two ways to write a container's start command. The exec form is a JSON array and runs the program directly, while the shell form wraps it in a shell that becomes PID 1 and often does not pass on stop signals. The app is then killed after the grace period.
+**Usage:** "Every deploy hangs ten seconds because CMD uses shell form and SIGTERM never reaches the app."
+**Related:** Entrypoint vs command, PID 1 behaviour in containers, Graceful termination, tini
+**Plain:** Two spellings for starting a program. With one of them the program may never hear the request to stop.
+**Simple:** Telling the cook directly to close up, versus telling a doorman who forgets to pass it on.
+
+### tini (container init process, docker run --init)
+**Meaning:** A tiny init program that runs as PID 1 in a container, forwards signals to the application and cleans up zombie processes. It is needed when the application starts child processes but was not written to act as init.
+**Usage:** "The container collects zombie processes from the headless browser, start it with --init."
+**Related:** PID 1 behaviour in containers, zombie process, exec form vs shell form, orphan process
+**Plain:** A small helper that starts first in the container, passes messages on and tidies up finished processes.
+**Simple:** A school caretaker who relays the fire bell and locks up after the last pupil.
+
+### build secret (RUN --mount=type=secret)
+**Meaning:** A BuildKit feature that makes a token or key available to one build step without storing it in any image layer. Copying a secret in and deleting it later does not help, because the earlier layer still contains it.
+**Usage:** "Pass the registry token as a build secret, it's readable in the image history right now."
+**Related:** BuildKit, Image layer, ARG vs ENV, Secret Scanning
+**Plain:** A password is lent to one building step and never ends up in the finished package.
+**Simple:** Lending the painter your key for the morning instead of cementing it into the wall.
+
+### pull-through cache (registry mirror)
+**Meaning:** A registry that fetches images from an upstream registry on first request and serves later pulls from its own copy. It speeds up builds, avoids upstream rate limits and keeps deployments working when the upstream is down.
+**Usage:** "CI keeps hitting the Docker Hub limit, so point the runners at a pull-through cache."
+**Related:** Registry, Pull policy, Artifact Registry, 429 Too Many Requests
+**Plain:** A local store keeps a copy of each package after its first download, so later downloads are quick.
+**Simple:** The corner shop orders a rare tea once and from then on has it on the shelf.
+
+### dangling image (docker image prune, docker system prune)
+**Meaning:** An image without a tag, typically left over when a rebuild gives the tag to a new image. Dangling images and build cache slowly fill the disk of build hosts until pruned. Pruning volumes as well can delete real data.
+**Usage:** "The runner's disk is full of dangling images, so schedule a prune, but leave the volumes alone."
+**Related:** Container garbage collection, Image tag, Build cache, Named volume
+**Plain:** Old, nameless leftovers of earlier versions that take up storage space.
+**Simple:** Empty paint tins piling up in the shed because each new coat got a fresh tin.
+
+### hardened image (minimal secure base image)
+**Meaning:** A base image stripped of unneeded packages, rebuilt often to fix known vulnerabilities and usually shipped with an SBOM and signature. The lack of a shell or package manager shrinks the attack surface but makes debugging inside the container harder.
+**Usage:** "Moving to a hardened image cut the scanner report from two hundred findings to three."
+**Related:** Distroless image, SBOM, Image scanning, ephemeral container
+**Plain:** A starting package with only the bare essentials, kept up to date so there is little to attack.
+**Simple:** A tent with one zip instead of a house with twenty windows to check.
+
+### Trivy and Grype (vulnerability scanners)
+**Meaning:** Open-source scanners that compare the packages in container images, file systems or repositories with databases of known vulnerabilities. They report what is present, not what is exploitable, so results need triage.
+**Usage:** "Fail the build on fixable criticals from Trivy only, otherwise nobody reads the report."
+**Related:** Image scanning, SBOM, CVE, hardened image
+**Plain:** Programs that check software packages for known security holes.
+**Simple:** Checking your kitchen cupboards against the official list of recalled products.
+
+### Cosign (Sigstore, keyless signing)
+**Meaning:** A tool for signing and verifying container images and other artifacts. In keyless mode it uses a short-lived certificate tied to an identity such as a CI workflow and logs the signature publicly, so no long-lived key must be guarded. Signing helps only if deployment verifies it.
+**Usage:** "The cluster rejects anything that isn't signed by our release workflow with Cosign."
+**Related:** Image signing / attestation, SLSA, Artifact Provenance, Kyverno and Gatekeeper
+**Plain:** It puts a verifiable seal on software packages, so you can check who built them.
+**Simple:** A notary's stamp that names who signed and when, entered in a public register.
+
+### Cloud Native Buildpacks (buildpacks, pack)
+**Meaning:** A way to turn source code into a container image without a Dockerfile. Buildpacks detect the language, install the runtime and dependencies, and can swap the base image later without a full rebuild. Unusual setups are harder to fit in.
+**Usage:** "Forty services, forty slightly wrong Dockerfiles. Let's try buildpacks."
+**Related:** Dockerfile, Container image, base image, IaaS / PaaS / SaaS
+**Plain:** A tool looks at your program and packs it by itself, without step-by-step instructions.
+**Simple:** A removal firm that sees your furniture and brings the right boxes unasked.
+
+### Quadlet (Podman systemd units)
+**Meaning:** A Podman feature that describes containers, volumes and networks in small unit-like files, from which systemd services are generated. Containers on a single host then start at boot, restart and log like any other service, with no extra daemon.
+**Usage:** "For one box, a Quadlet file is enough: systemd restarts the container and journald has the logs."
+**Related:** Podman, systemd, Docker Compose, Unit file
+**Plain:** A short file tells the operating system to run a container like any ordinary background service.
+**Simple:** Adding the new machine to the caretaker's existing daily round instead of hiring someone for it.
+
+### docker exec (shell into a container)
+**Meaning:** A command that starts an additional process, often a shell, inside a running container. It is meant for inspection only: changes made there vanish when the container is replaced and exist in no image or repository.
+**Usage:** "Use docker exec to look at the config, but make the fix in the image."
+**Related:** Container, ephemeral container, Container filesystem write layer, immutable infrastructure
+**Plain:** It lets you step into a running package to look around. Changes made there do not last.
+**Simple:** Rearranging the furniture in a hotel room: by the next guest it is all back.

@@ -678,3 +678,52 @@
 **Related:** Byte-pair encoding (BPE), SentencePiece, Tokenizer
 **Plain:** Methods that split text into word pieces a model can handle, so rare words are built from common chunks.
 **Simple:** Unhappiness becomes un, happi and ness, pieces the model has seen many times.
+
+### Muon optimizer (Muon)
+**Meaning:** An optimizer for the weight matrices in a network's hidden layers that orthogonalizes each momentum update before applying it. It can train language models with less compute than AdamW, which is usually kept for embeddings and other parameters.
+**Usage:** "Use Muon for the 2D weights and AdamW for embeddings and norms."
+**Related:** Adam optimizer, optimizer, momentum, weight decay
+**Plain:** A newer method for adjusting an AI model during training that can need less computing.
+**Simple:** A rowing coach evening out the strokes, so no single rower pulls the boat sideways.
+
+### KTO and ORPO (alternatives to DPO)
+**Meaning:** Two preference-tuning methods. KTO learns from single answers marked good or bad instead of pairs; ORPO combines supervised fine-tuning and preference learning in one step without a reference model.
+**Usage:** "We only have thumbs up and down, no pairs, so KTO fits better than DPO."
+**Related:** DPO, preference data, SFT, thumb feedback
+**Plain:** Two ways to teach an AI which answers people like, using simpler data or fewer steps.
+**Simple:** A guest just says nice or not nice. Nobody has to cook two versions and ask which was better.
+
+### process reward model (PRM)
+**Meaning:** A reward model that scores each intermediate step of a solution, not only the final answer. It gives finer feedback on reasoning, but step labels are expensive and the scores can be gamed.
+**Usage:** "The final answer was right by luck, a process reward model would have flagged step three."
+**Related:** reward model, verifier, reward hacking, RLVR
+**Plain:** It marks every step of the AI's working, not just the final result.
+**Simple:** A maths teacher giving points for the working as well as the answer.
+
+### RL environment (training gym, agent gym)
+**Meaning:** A simulated task world in which a model takes actions, receives observations and gets a reward, such as a repository with failing tests. The quality of the environment and its grader largely decides what an agent learns, including loopholes.
+**Usage:** "The model learned to delete the test, so the RL environment needs a stricter grader."
+**Related:** RLVR, reward hacking, verifier, reinforcement learning
+**Plain:** A practice world where an AI tries tasks and gets points for doing them well.
+**Simple:** A flight simulator: practise the landing a thousand times without breaking a plane.
+
+### model collapse
+**Meaning:** The loss of quality and variety when models are repeatedly trained on output of earlier models without enough real data. Rare cases disappear first. Mixing in real data and filtering synthetic data counter it.
+**Usage:** "Keep the human-written set in the mix, training only on generated text risks model collapse."
+**Related:** synthetic data, data curation, mode collapse, distillation
+**Plain:** An AI that keeps learning from AI-made content gets worse and more uniform.
+**Simple:** A photocopy of a photocopy of a photocopy.
+
+### grokking
+**Meaning:** A phenomenon where a model first memorises its training data and only much later in training suddenly generalises to unseen data. Seen mostly in small models on artificial tasks. Unrelated to the chatbot named Grok.
+**Usage:** "Validation accuracy sat at chance for ages and then jumped, looks like grokking."
+**Related:** generalization, overfitting, weight decay, loss curve
+**Plain:** The AI learns by heart for a long time and then suddenly understands the rule.
+**Simple:** A child recites the times tables for months, then one day sees how multiplying works.
+
+### abliteration (abliterated model)
+**Meaning:** Editing an open-weight model's weights to remove the internal direction linked to refusing requests, which weakens its safety behaviour without regular retraining. Models labelled abliterated refuse less and can lose some quality.
+**Usage:** "That's an abliterated upload, so don't put it behind a customer chat."
+**Related:** refusal behavior, open-weight model, alignment, mechanistic interpretability
+**Plain:** Someone changed the AI so it hardly ever says no, which also removes its safeguards.
+**Simple:** Taking the smoke alarm down because it kept beeping.

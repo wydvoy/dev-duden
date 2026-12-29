@@ -332,3 +332,17 @@ How bytes are laid out, found, merged and made durable underneath the database: 
 **Related:** Parquet, Columnar storage, predicate pushdown, zone maps (min/max index, block range index)
 **Plain:** A file format for big data tables that stores each column together and compressed. That makes reading only some columns fast.
 **Simple:** Storing a class register by subject column, so checking everyone's maths mark means reading one strip, not every row.
+
+### WiredTiger and MyISAM (engine examples)
+**Meaning:** Two storage engines behind known databases. WiredTiger is MongoDB's default, with document-level concurrency and compression. MyISAM is MySQL's old engine without transactions or crash safety, replaced as the default by InnoDB.
+**Usage:** "That legacy table is still MyISAM, convert it to InnoDB before the next crash."
+**Related:** InnoDB, storage engine, crash recovery, MVCC
+**Plain:** The machinery inside databases that actually stores the data, one modern and one outdated.
+**Simple:** Two cars that look alike, but only one has brakes and airbags.
+
+### database on object storage (S3-backed database)
+**Meaning:** A design in which the durable data lives in cheap object storage while compute nodes hold only caches. Storage is almost unlimited and nodes are replaceable, but writes have higher latency unless a fast log or batching sits in front.
+**Usage:** "It's a database on object storage, so losing a node only costs us a warm cache."
+**Related:** object storage, compute separation, LSM tree, cold cache
+**Plain:** The data sits in cheap cloud storage, and the computers in front can be swapped at any time.
+**Simple:** A shop with a small sales floor and a huge warehouse out of town.

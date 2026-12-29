@@ -531,3 +531,52 @@
 **Related:** Threat intelligence (TI, CTI), threat model, Risk Assessment, Threat actor
 **Plain:** A big-picture view of the dangers a type of organisation currently faces online, used to decide what to protect first.
 **Simple:** A weather forecast for crime in your neighbourhood: which risks are rising and what to lock first.
+
+### defanging (IOC defanging)
+**Meaning:** Rewriting a malicious address so it cannot be clicked or resolved by accident, for example hxxp and a dot in square brackets. Tools have to refang it, meaning restore it, before searching or blocking.
+**Usage:** "Defang the domains before you paste them in chat, the preview bot already visited one."
+**Related:** Indicator of compromise (IOC), Threat advisory (intel report), Dissemination
+**Plain:** Changing a dangerous web address slightly so nobody can open it by mistake, while people can still read it.
+**Simple:** Showing a snake in class only after its venom has been removed.
+
+### abuse.ch (URLhaus, MalwareBazaar, ThreatFox)
+**Meaning:** A long-running community project offering free threat data: URLhaus for malware links, MalwareBazaar for samples and ThreatFox for indicators. Its feeds are built into many security products.
+**Usage:** "Look up the hash in MalwareBazaar, someone has probably tagged the family already."
+**Related:** Intelligence feed, VirusTotal, MISP (MISP threat sharing platform), Indicator of compromise (IOC)
+**Plain:** A free public service that collects dangerous links and harmful files, so others can block them.
+**Simple:** A neighbourhood noticeboard where everyone pins photos of the current scams.
+
+### GreyNoise
+**Meaning:** A service that records which internet addresses scan or attack everyone at random, using a worldwide sensor network. Analysts use it to put aside background noise and focus on activity aimed at them.
+**Usage:** "GreyNoise says that address scans the whole internet, so it is not about us, close it."
+**Related:** Alert triage, alert enrichment, honeypot, port scanning (port scan)
+**Plain:** A service that tells you whether a suspicious visitor bothers everyone on the internet or only you.
+**Simple:** Learning that the leaflet in your letterbox went to the whole city, not just to you.
+
+### bulletproof hosting (BPH)
+**Meaning:** Hosting providers that knowingly ignore abuse reports and takedown requests, so criminals can run phishing, malware or C2 servers there. Blocking their network ranges can work better than reporting single servers.
+**Usage:** "Abuse mails are pointless, that range is bulletproof hosting, block the whole network."
+**Related:** takedown (domain or infrastructure takedown), C2 infrastructure tracking, fast flux, domain and IP reputation (reputation score)
+**Plain:** Companies that rent servers to anyone and ignore all complaints about crime.
+**Simple:** A landlord who never answers the police and advertises exactly that.
+
+### fast flux (fast-flux DNS)
+**Meaning:** Hiding a malicious server by changing the IP addresses behind its domain very often, usually across many compromised machines. Blocking single addresses fails, so defenders look for short TTLs and many unrelated addresses.
+**Usage:** "Sixty addresses in an hour with tiny TTLs, that domain is fast flux, so block the name."
+**Related:** passive DNS (pDNS), Botnet, Domain Generation Algorithm (DGA), DNS hunting
+**Plain:** A criminal website constantly changes the computer it runs on, so blocking one computer does not help.
+**Simple:** A shell game stall that moves to a new corner every few minutes under the same name.
+
+### ORB network (operational relay box network, covert network)
+**Meaning:** A mesh of compromised routers, IoT devices and rented servers that attackers, notably state-linked groups, use to relay traffic. Connections appear to come from ordinary local addresses that change often, which weakens IP-based blocking and attribution.
+**Usage:** "The logins come from home routers in our own city, which fits an ORB network, so IP blocks won't last."
+**Related:** Botnet, nation-state actor (state-sponsored threat actor), Attribution, Indicator decay (expiry)
+**Plain:** Attackers route their traffic through many hijacked home devices, so it seems to come from ordinary people nearby.
+**Simple:** Passing a letter through a dozen strangers' hands, so the postmark is always local.
+
+### data leak site (DLS, ransomware leak site)
+**Meaning:** A website, usually on Tor, where an extortion group names victims and publishes stolen data to force payment. A listing is a claim by criminals, so it should be verified before it is treated as fact.
+**Usage:** "We are on their leak site with a countdown, now verify whether the sample files are really ours."
+**Related:** double extortion, ransomware-as-a-service (RaaS), Dark-web monitoring, ransomware negotiation
+**Plain:** A criminal web page that lists victims and threatens to publish their stolen files.
+**Simple:** A blackmailer's shop window, with one sample photo and a ticking clock.

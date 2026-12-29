@@ -354,3 +354,80 @@
 **Related:** editor utility scripts, asset pipeline, command-line build tooling (batch mode)
 **Plain:** Using the Python programming language to control art and game-making programs automatically instead of clicking by hand.
 **Simple:** A player piano plays the song from a paper roll, so nobody has to press each key.
+
+### Dear ImGui (ImGui)
+**Meaning:** A widely used open-source C++ immediate-mode GUI library for debug overlays, profilers and in-house tools. It produces vertex buffers that any renderer can draw. It is not aimed at polished player-facing menus.
+**Usage:** "Throw a Dear ImGui slider on it so design can tune the jump height live."
+**Related:** immediate mode GUI, in-game editor, debug visualizers, panel layout
+**Plain:** A free toolkit for quickly adding small tool windows with sliders and buttons to a program. Developers use it for testing, not for the final menus.
+**Simple:** Sticky notes on a prototype: quick, practical and never meant for the shop window.
+
+### ImGuizmo (ImGui gizmo library)
+**Meaning:** A small open-source add-on for Dear ImGui that draws and handles move, rotate and scale handles on top of a 3D view. It saves custom editors from writing their own manipulators.
+**Usage:** "ImGuizmo gives us translate and rotate handles in an afternoon."
+**Related:** Dear ImGui, manipulator, gizmo, editor viewport
+**Plain:** A free add-on that gives a 3D editor arrows and rings for moving and turning objects.
+**Simple:** Clip-on handles for a heavy crate, so you don't have to build your own.
+
+### picking buffer (ID buffer, hit proxies)
+**Meaning:** An off-screen image where every object is drawn in a unique color or ID, so reading the pixel under the cursor tells which object was clicked. It is pixel-exact even for thin shapes, but needs a GPU readback.
+**Usage:** "Clicking through a gap in the fence still selects the fence, because the picking buffer ignores alpha testing."
+**Related:** selection model, editor viewport, readback, manipulator
+**Plain:** A hidden picture in which every object has its own color. Looking up the color under the mouse reveals which object was clicked.
+**Simple:** Paint by numbers in reverse: you point at a spot, read its number and know the shape.
+
+### selection outline (selection highlight)
+**Meaning:** A colored contour around selected objects in an editor viewport, usually made by drawing them into a mask and detecting its edges. Often a dimmer version shows parts hidden behind other objects.
+**Usage:** "Draw the selection outline after tonemapping, or it glows with the bloom."
+**Related:** selection model, overlay rendering, picking buffer, editor viewport
+**Plain:** A colored line around the thing you clicked, so you can see what is selected.
+**Simple:** Running a highlighter around one name on a crowded class photo.
+
+### gizmo space (local space vs world space, coordinate space toggle)
+**Meaning:** The setting for whether a transform gizmo's axes follow the selected object's rotation, its parent or the fixed world axes. It decides which way an object moves when an arrow is dragged.
+**Usage:** "Switch the gizmo space to local, then slide the drawer out along its own axis."
+**Related:** manipulator, gizmo, local-to-world transform, snapping
+**Plain:** A choice whether "forward" means the object's own forward or a fixed direction in the world.
+**Simple:** "Take a step forward" versus "take a step north": it matters which way you're facing.
+
+### editor mode (tool mode)
+**Meaning:** A switchable state of an editor that replaces viewport input, toolbars and shortcuts for one task, such as landscape sculpting, foliage painting or mesh editing. Clicks mean something different in each mode.
+**Usage:** "You can't select actors because you're still in foliage editor mode."
+**Related:** editor extensibility, editor viewport, procedural placement tools, selection model
+**Plain:** The editor can switch between jobs such as placing objects or shaping land. The mouse does something different in each.
+**Simple:** A sewing machine set to buttonholes: same pedal, very different result.
+
+### node graph editor (graph editor)
+**Meaning:** An editor surface where users connect boxes with wires to describe logic, materials, animation or effects. The graph is usually compiled into code, bytecode or a data structure before it runs.
+**Usage:** "Expose the noise function in the node graph editor so artists can mix it themselves."
+**Related:** animation graph, material system, script bindings, procedural placement tools
+**Plain:** People build behavior by connecting boxes with lines instead of typing code. The computer then translates the drawing into something it can run.
+**Simple:** Plugging guitar pedals together with cables until the sound is right.
+
+### curve editor (animation curve editor)
+**Meaning:** A tool panel for shaping how a value changes over time or over another input by placing keys and adjusting tangents. Used for animation, damage falloff, particle size and camera easing.
+**Usage:** "Give design a curve editor for recoil instead of three magic numbers."
+**Related:** property grid, curve compression, node graph editor, data-driven design
+**Plain:** A small graph you can bend by hand to decide how something grows, slows down or fades.
+**Simple:** Drawing the slope of a slide first, and then riding it exactly as drawn.
+
+### multi-user editing (collaborative editing, concurrent level editing)
+**Meaning:** Several people working in the same editor session or level at once, with changes sent to everyone live. It needs locking or conflict rules, and a clear moment when the result is saved to version control.
+**Usage:** "We dressed the town in one multi-user editing session, with four artists and no merge conflicts."
+**Related:** transactional editing, source-control-friendly assets, undo/redo stack, editor state persistence
+**Plain:** Several people build the same game world at the same time and see each other's changes immediately.
+**Simple:** Four people decorating one Christmas tree together, instead of each decorating a copy.
+
+### editor source control integration (file checkout in editor)
+**Meaning:** Built-in version control features in an engine editor: checking out or locking files, showing who edits them, submitting and comparing revisions. It matters most for binary assets that can't be merged.
+**Usage:** "The red icon comes from the source control integration: someone else has the map locked."
+**Related:** source-control-friendly assets, asset browser, multi-user editing, transactional editing
+**Plain:** The editor itself shows who is working on which file and saves versions of it. That prevents two people from overwriting each other.
+**Simple:** A sign-out sheet next to the company car keys.
+
+### property override (instance override)
+**Meaning:** A value on a placed instance that differs from its prefab, template or class default. Editors mark it, often in bold, and offer revert or apply. A forgotten override blocks later changes to the template.
+**Usage:** "The torch didn't get brighter because that instance has a property override on intensity."
+**Related:** prefab, property grid, property binding, entity template
+**Plain:** One copy has its own setting that differs from the shared original. Later changes to the original no longer reach that setting.
+**Simple:** One office employee has a special contract, so the general pay rise doesn't apply to them.

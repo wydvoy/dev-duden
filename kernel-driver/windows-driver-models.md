@@ -683,3 +683,66 @@
 **Related:** system call, SSDT (System Service Descriptor Table), ProbeForRead / ProbeForWrite
 **Plain:** Two names for the same Windows system services. One version trusts the caller is the system itself, the other double-checks as if a normal program called.
 **Simple:** Like a staff door and a public entrance to the same office: staff skip the security check, visitors don't.
+
+### remove lock (IO_REMOVE_LOCK)
+**Meaning:** A WDM counter that delays device removal until all outstanding I/O has finished. A driver acquires it before working on a request and releases it afterwards. Without it, a request can touch a device object that is already gone.
+**Usage:** "The crash on unplug happens because the ioctl path never takes the remove lock."
+**Related:** Surprise Removal, Rundown Protection, IRP, Device Object
+**Plain:** A check that lets a device driver shut down only after every running task is finished.
+**Simple:** The last person out locks the door, but only after everyone has signed out.
+
+### EPROCESS and ETHREAD (KPROCESS, KTHREAD)
+**Meaning:** The internal Windows kernel structures that represent a process and a thread, with their IDs, tokens, lists and scheduling state. They are opaque and their layout changes between builds, so drivers should use documented functions instead of fixed offsets.
+**Usage:** "The driver hardcodes an EPROCESS offset, that's why it crashes after every feature update."
+**Related:** Task Structure, KPCR and KPRCB, PEB, TEB
+**Plain:** Windows' own record cards for every running program and each of its threads.
+**Simple:** A hospital's patient file: the staff work from it, and the form changes with each new edition.
+
+### KPCR and KPRCB (Kernel Processor Control Region)
+**Meaning:** Per-processor data blocks in the Windows kernel that hold things like the current thread, the DPC queue and processor state. On x64 the kernel reaches them through the GS register, and debuggers show them with !pcr and !prcb.
+**Usage:** "Look at the KPRCB of the stuck core to see which DPC it is running."
+**Related:** EPROCESS and ETHREAD, swapgs, DPC, Per-CPU Variable
+**Plain:** A private notebook Windows keeps for each processor core, with what that core is doing right now.
+**Simple:** Each cook's own order slip at their station.
+
+### PreviousMode (ExGetPreviousMode)
+**Meaning:** A per-thread value that tells a Windows kernel routine whether the current request came from user mode or kernel mode. System services check user pointers and access rights only for user-mode callers, so wrong assumptions about it lead to privilege bugs.
+**Usage:** "Calling the Zw version sets the previous mode to kernel, so the parameter checks are skipped."
+**Related:** Zw vs Nt routines, ProbeForRead / ProbeForWrite, EPROCESS and ETHREAD
+**Plain:** A note on each request saying whether it came from an ordinary program or from the operating system itself.
+**Simple:** A wristband that tells staff whether you are a guest to check or a colleague.
+
+### KeBugCheckEx (deliberate system crash)
+**Meaning:** The kernel routine that stops Windows with a blue screen, a stop code and four parameters. Drivers should call it only when continuing would corrupt data. For most errors, failing the request is right.
+**Usage:** "Don't call KeBugCheckEx for a missing device, just return an error status."
+**Related:** Bugcheck Code, Bugcheck Parameters, BSOD, BUG_ON / WARN_ON
+**Plain:** The function that halts Windows on purpose when carrying on would cause worse damage.
+**Simple:** Pulling the emergency brake on a train.
+
+### driver package isolation (run from driver store, DIRID 13)
+**Meaning:** The Windows rule that a driver package keeps to its own places: files run from the driver store, settings live under device or service registry keys, and state goes to system-provided locations. In the INF, DIRID 13 points files to the driver store.
+**Usage:** "The INF still copies to System32, so change the destination to DIRID 13 for package isolation."
+**Related:** DriverStore, INF, Windows Drivers principles
+**Plain:** A driver keeps all its files and settings in its own folder, so updates and removal stay clean.
+**Simple:** A camper who keeps everything in their own tent instead of leaving gear all over the site.
+
+### Inflight Trace Recorder (IFR, KMDF log)
+**Meaning:** A small circular log that KMDF and UMDF keep in memory for each driver, recording recent framework events and errors. It is stored in crash dumps, and the WinDbg command !wdfkd.wdflogdump shows it.
+**Usage:** "Dump the IFR first, it usually says which WDF call failed."
+**Related:** WPP software tracing / TraceLogging, KMDF, WinDbg, Ring Buffer
+**Plain:** A built-in black box that keeps the last events of a driver, so you can read them after a crash.
+**Simple:** A dashcam that always keeps only the last few minutes.
+
+### windows-drivers-rs (Rust drivers on Windows)
+**Meaning:** Microsoft's open source Rust crates for building WDM, KMDF and UMDF drivers, including bindings to the driver kit and build tooling. Much code still needs unsafe blocks, because safe wrappers for the frameworks are still being developed.
+**Usage:** "We prototyped the filter with windows-drivers-rs, but half of it is still unsafe calls into WDF."
+**Related:** Rust for Linux, KMDF, WDK, UMDF
+**Plain:** Microsoft's toolkit for writing Windows drivers in the language Rust, which prevents many memory mistakes.
+**Simple:** New power tools with better guards, though some of the guards have not been fitted yet.
+
+### Windows handle table (kernel handle, OBJ_KERNEL_HANDLE)
+**Meaning:** The per-process table that maps handle values to kernel objects and the access rights granted when they were opened. A driver that opens a handle without OBJ_KERNEL_HANDLE may put it into a user process, where the program can use or close it.
+**Usage:** "Set OBJ_KERNEL_HANDLE, otherwise the handle ends up in the caller's handle table."
+**Related:** Object Manager, ObReferenceObject / ObDereferenceObject, EPROCESS and ETHREAD, ObRegisterCallbacks
+**Plain:** Each program has a numbered list of the things it has opened and what it may do with them.
+**Simple:** Cloakroom tickets: the number is useless elsewhere, but here it gets you your coat.

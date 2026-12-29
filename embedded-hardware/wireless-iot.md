@@ -57,3 +57,31 @@ Terms for wireless protocols and connected IoT devices.
 **Related:** Thread / Matter, Bluetooth / BLE, mesh network
 **Plain:** A wireless system where smart-home gadgets pass messages along to each other to reach farther while using little power.
 **Simple:** Like people in a line passing a note hand to hand to reach the far end of a hall.
+
+### ESP-NOW
+**Meaning:** Espressif's connectionless protocol for sending short packets directly between ESP chips over Wi-Fi radio, without a router. Wake-up and sending are fast, which suits battery sensors, but only Espressif devices understand it.
+**Usage:** "Send the reading over ESP-NOW and go back to sleep, joining Wi-Fi takes too long."
+**Related:** ESP32, duty cycling, Low-power sleep modes, MQTT
+**Plain:** A way for certain small boards to send each other short messages directly, without a Wi-Fi network.
+**Simple:** Calling across the garden fence instead of phoning.
+
+### UWB (ultra-wideband)
+**Meaning:** A short-range radio technique using very short pulses over a wide band to measure distance to about ten centimeters by signal travel time. It is used for digital car keys, item trackers and indoor positioning.
+**Usage:** "Bluetooth signal strength is too vague for that, use UWB ranging."
+**Related:** Time of Flight, RSSI, GNSS receiver module, Bluetooth / BLE
+**Plain:** A radio technique that can tell very precisely how far away something is, even indoors.
+**Simple:** Counting the seconds between lightning and thunder to judge the distance.
+
+### link budget (radio link margin)
+**Meaning:** The sum of transmit power, antenna gains and losses along a radio path compared with the receiver's sensitivity. What is left over is the margin; with too little, the link fails when a wall, rain or a hand gets in the way.
+**Usage:** "We only have 6 dB left in the link budget, a metal enclosure will kill it."
+**Related:** RSSI, antenna matching, LoRa / LoRaWAN, Path loss
+**Plain:** A calculation showing whether a radio signal will still be strong enough when it arrives.
+**Simple:** Checking the fuel will last: full tank, minus hills and headwind, plus a reserve.
+
+### Home Assistant
+**Meaning:** An open-source smart-home platform that runs locally and connects devices from many vendors for dashboards and automations. Embedded developers often integrate gadgets through MQTT discovery, ESPHome or Matter.
+**Usage:** "Publish the MQTT discovery message and Home Assistant adds the sensor by itself."
+**Related:** ESPHome, MQTT, Thread / Matter, Zigbee
+**Plain:** Free software that brings lamps, sensors and heating from different makers together in one app at home.
+**Simple:** One universal remote replacing the six on your coffee table.

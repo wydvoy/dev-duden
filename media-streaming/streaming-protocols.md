@@ -748,3 +748,24 @@
 **Related:** HTTP/3, QUIC, WebSocket, Media over QUIC (MoQ)
 **Plain:** A modern way for web pages to exchange data with a server very quickly in both directions, where one lost message does not hold up the rest.
 **Simple:** Like several separate checkout lanes instead of one; if one customer's card fails, the other lanes keep moving.
+
+### Enhanced RTMP (E-RTMP)
+**Meaning:** An extension of RTMP and FLV, developed by the Veovera Software Organization, that adds signalling for codecs such as HEVC, AV1, VP9 and Opus, and for multiple tracks. Encoder and server must both support the features used; standard RTMP video was effectively tied to older codecs such as H.264.
+**Usage:** "The ingest accepts HEVC only over Enhanced RTMP, so update the encoder first."
+**Related:** RTMP, Enhanced Broadcasting, FLV, AV1
+**Plain:** An update to an old live video method so that it can carry newer, more efficient video types.
+**Simple:** An old railway line fitted with new signals so that modern trains can use it.
+
+### MediaMTX
+**Meaning:** An open-source, ready-to-run media server and proxy that receives and republishes live streams across protocols such as RTSP, RTMP, SRT, WebRTC and HLS. It is popular for making IP cameras viewable in a browser.
+**Usage:** "Put MediaMTX in front of the RTSP cameras and read them over WebRTC in the dashboard."
+**Related:** RTSP, media server, WHEP, transmuxing
+**Plain:** A program that takes in a live video in one format and offers it in several others.
+**Simple:** A travel adapter with every type of socket, but for live video.
+
+### Shaka Packager
+**Meaning:** An open-source command-line tool and library that packages encoded media for DASH and HLS and can encrypt it with common encryption. It does not transcode, so the input must already be encoded.
+**Usage:** "Encode with FFmpeg, then let Shaka Packager write the CMAF segments and both manifests."
+**Related:** packager, CMAF, CENC, FFmpeg
+**Plain:** A tool that slices finished videos into pieces for streaming and can lock them. It does not change the picture.
+**Simple:** A worker who cuts, wraps and labels cheese but never makes any.

@@ -787,3 +787,66 @@ Terminology of the relational model: structure, keys, constraints, normalization
 **Related:** surrogate key, auto-increment column (identity column, sequence, SERIAL), B-tree index
 **Plain:** Giving each record a very long, practically unique code as its ID, which any computer can create without checking with others.
 **Simple:** Like stamping parcels with a code made from the time and random letters, so no two depots ever clash.
+
+### database schema (namespace, search_path)
+**Meaning:** In PostgreSQL and SQL Server, a named group of tables inside a database, such as public or billing. PostgreSQL's search_path decides which one is used when no name is given. In MySQL, schema is simply another word for database.
+**Usage:** "It created the table in public because the search_path wasn't set."
+**Related:** schema, multi-tenancy, database role, namespace
+**Plain:** A named folder for tables within a database.
+**Simple:** Two people called Anna in different departments: you need the department to know which one.
+
+### system catalog (information_schema)
+**Meaning:** The built-in tables and views in which a database describes itself: its tables, columns, indexes and rights. information_schema is the standardised view of this; pg_catalog is PostgreSQL's own, more detailed version.
+**Usage:** "Query information_schema to find every column named email."
+**Related:** schema, database client, schema diff, column
+**Plain:** The database's own list of everything it contains.
+**Simple:** The table of contents that the book updates itself.
+
+### database extension (CREATE EXTENSION)
+**Meaning:** An add-on package that gives a database new types, functions or index methods, such as PostGIS or pgvector for PostgreSQL. Hosted services allow only certain extensions, and they need their own updates.
+**Usage:** "Check that the managed service supports the extension before we rely on it."
+**Related:** PostgreSQL, pgvector, PostGIS and spatial index
+**Plain:** An add-on that teaches a database new abilities.
+**Simple:** A new blade for the food processor.
+
+### PostGIS and spatial index
+**Meaning:** PostGIS extends PostgreSQL with geographic types and functions such as distance and contains. A spatial index, usually a GiST index over bounding boxes, finds nearby objects without checking each one.
+**Usage:** "Use ST_DWithin so the spatial index is used, not a distance calculation for every shop."
+**Related:** GiST index, database extension
+**Plain:** It lets a database answer questions such as what is near this place.
+**Simple:** Looking at one square of the city map instead of measuring to every address.
+
+### exclusion constraint (range types)
+**Meaning:** A PostgreSQL constraint that forbids two rows from conflicting by a given comparison, typically overlapping time ranges for the same room. It prevents double bookings in the database itself, even with simultaneous requests.
+**Usage:** "Put an exclusion constraint on room and time range, the check in the app has a race."
+**Related:** unique constraint, GiST index, check constraint, lost update
+**Plain:** A rule in the database that makes overlapping bookings impossible.
+**Simple:** A single key per hotel room: whoever has it blocks everyone else for those nights.
+
+### deferrable constraint
+**Meaning:** A constraint that can be checked at commit instead of after each statement. It allows temporary violations within a transaction, for example two rows that reference each other or swapping two unique positions.
+**Usage:** "Make the position constraint deferrable so we can swap two items in one transaction."
+**Related:** constraint, foreign key, transaction, commit
+**Plain:** The rule is checked only at the end, not after every little step.
+**Simple:** While you swap two chairs, one spot is briefly empty. It only counts once you are done.
+
+### tablespace
+**Meaning:** A named storage location where a database keeps the files of certain tables or indexes. It was often used to spread load over disks; with cloud storage it is needed less, and losing one can make the whole database unusable.
+**Usage:** "The archive partitions are in a tablespace on the slower disk."
+**Related:** partitioning, tiered storage, page, restore
+**Plain:** A chosen place on disk for part of the database.
+**Simple:** Winter clothes in the cellar, everyday ones in the wardrobe.
+
+### unlogged table
+**Meaning:** A PostgreSQL table whose changes are not written to the write-ahead log, which makes writes faster. After a crash it is emptied, and it is not replicated, so it only suits data that can be rebuilt.
+**Usage:** "Make the import staging table unlogged, if it crashes we just load it again."
+**Related:** WAL, temporary table, staging area, crash recovery
+**Plain:** A faster table that is lost if the database crashes.
+**Simple:** Writing in sand: quick, but gone after the first wave.
+
+### files in the database (BLOB storage)
+**Meaning:** Storing images or documents as binary values in a table. Backups and permissions stay in one place, but the database, its cache and backups grow quickly. Usually files go to object storage and the table keeps only the key.
+**Usage:** "Move the PDFs to object storage, 80 percent of our backup is BLOBs."
+**Related:** object storage, TOAST, presigned URL, backup
+**Plain:** Saving whole files inside the database, which quickly makes it heavy.
+**Simple:** Keeping your bicycle in the filing cabinet instead of a note saying where it stands.

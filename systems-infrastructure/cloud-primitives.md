@@ -625,3 +625,101 @@
 **Related:** availability zone (AZ, region), FinOps (cloud financial operations), shared responsibility model
 **Plain:** A checklist of good practices from cloud providers covering safety, reliability, cost and speed. Teams use it to review whether their setup is built well.
 **Simple:** A building inspector's checklist for fire safety, plumbing and wiring before you move in.
+
+### static stability
+**Meaning:** A design property where a system keeps working in its current state when a dependency, usually a control plane, fails. In practice, enough capacity already runs in every zone, so that losing one needs no emergency launch of new instances.
+**Usage:** "If a zone dies we can't count on launching instances, so go for static stability and overprovision."
+**Related:** Availability zone, control plane, cell-based architecture, Capacity reservation
+**Plain:** The system survives a failure without having to change anything first, because the reserves are already running.
+**Simple:** Carrying the spare tyre in the boot instead of counting on a garage being open.
+
+### cell-based architecture (cells)
+**Meaning:** Splitting a service into several complete, independent copies, each serving a fixed part of the customers. A bad deployment, overload or poisoned request then hurts one cell only. The thin router in front of the cells must be extremely simple.
+**Usage:** "Deploy to one cell first, so a bad release hits five percent of tenants at most."
+**Related:** Blast Radius, shuffle sharding, sharding, static stability
+**Plain:** The service exists several times over, and each copy looks after its own group of customers.
+**Simple:** A ship with watertight compartments: one floods, the others keep it afloat.
+
+### shuffle sharding
+**Meaning:** Assigning each customer a small random combination of servers instead of a fixed group. Two customers rarely share the whole combination, so one abusive tenant can take down its own set but hardly anyone else's.
+**Usage:** "With eight workers and two per tenant, shuffle sharding leaves few customers overlapping completely."
+**Related:** cell-based architecture, sharding, noisy neighbor, Blast Radius
+**Plain:** Each customer gets their own mix of machines, so trouble with one customer hardly ever hits another completely.
+**Simple:** Dealing every player two cards from the deck: hardly anyone holds exactly the same hand.
+
+### just-in-time access (JIT access)
+**Meaning:** Granting elevated permissions only on request, for a limited time and with a record, instead of permanently. A stolen account then holds little of value. The approval path must work at three in the morning, or people will build shortcuts.
+**Usage:** "Nobody has standing production admin any more, it's just-in-time access for an hour with a reason."
+**Related:** Least privilege, Break-glass access, Temporary credentials, IAM role
+**Plain:** Special rights are handed out only when needed and expire by themselves.
+**Simple:** A hotel key card that opens the pool only during the hour you booked.
+
+### multipart upload
+**Meaning:** Sending a large object to storage in separately uploaded parts that are assembled at the end. Parts run in parallel and can be retried individually. Abandoned uploads keep costing storage until a lifecycle rule deletes them.
+**Usage:** "Half the bucket bill was unfinished multipart uploads, so we added a rule to abort them after a week."
+**Related:** Object storage, Presigned URL, Lifecycle policy, retry
+**Plain:** A big file is sent in pieces. If one piece fails, only that piece is sent again.
+**Simple:** Moving a bookshelf in labelled boxes instead of carrying it full.
+
+### bucket event notification (object storage events)
+**Meaning:** A message that object storage emits when an object is created or deleted, used to trigger a function or fill a queue. Events can arrive more than once or out of order, and a function writing back to the same bucket can trigger itself endlessly.
+**Usage:** "The thumbnail function writes into the same prefix, so every bucket event triggers another one."
+**Related:** Object storage, AWS Lambda, managed message queue, at-least-once delivery
+**Plain:** The storage reports by itself when a new file arrives, so another program can process it.
+**Simple:** A bell on the shop door that rings whenever someone walks in.
+
+### managed message queue (Amazon SQS, SNS, Google Pub/Sub)
+**Meaning:** A cloud service that stores messages between a sender and its consumers without a broker to operate. Queues such as SQS hand each message to one worker, while topics such as SNS copy it to all subscribers. Delivery is usually at least once, so consumers need idempotency.
+**Usage:** "Put a managed queue between checkout and invoicing so an invoice outage can't block orders."
+**Related:** message broker, at-least-once delivery, idempotency, dead-letter queue
+**Plain:** A mailbox in the cloud where one program leaves tasks and another picks them up when it has time.
+**Simple:** The order rail in a kitchen: waiters clip tickets on, cooks take them when free.
+
+### serverless containers (AWS Fargate, Google Cloud Run)
+**Meaning:** Services that run a container image without servers or a cluster to manage and bill for the resources used. Some, such as Cloud Run, can scale to zero. They suit web services and jobs, but give less control over networking, hardware and long-running processes.
+**Usage:** "We don't need Kubernetes for four services, serverless containers will do."
+**Related:** serverless, Container image, cold start, managed Kubernetes
+**Plain:** You hand over a packaged program and the provider runs it, without you seeing a server.
+**Simple:** Catering instead of a kitchen: you supply the recipe and pay per plate served.
+
+### placement group (affinity and spread placement)
+**Meaning:** A setting that influences where a cloud puts virtual machines: close together for low latency, or on separate hardware so one failure hits fewer of them. Tightly packed groups may fail to launch when nearby capacity runs out.
+**Usage:** "Put the three quorum nodes in a spread placement group so one rack can't take out two."
+**Related:** Availability zone, InfiniBand, quorum, Pod anti-affinity
+**Plain:** You tell the cloud whether your machines should stand next to each other or well apart.
+**Simple:** Seating a string quartet side by side, but never putting both pilots on the same bus.
+
+### Arm server instance (AWS Graviton, Google Axion)
+**Meaning:** A cloud machine with an Arm processor instead of x86, usually offered at better price for the performance. Images and native dependencies must be built for arm64, and an x86 image fails with an exec format error.
+**Usage:** "Switching to Arm instances cut the bill, once CI built the images for both architectures."
+**Related:** multi-arch image, instance type, rightsizing, x86-64
+**Plain:** Rented computers with a different, often more economical kind of processor. Programs must be prepared for it.
+**Simple:** An electric car: cheaper to run, but you need the right plug.
+
+### cloud repatriation (cloud exit)
+**Meaning:** Moving workloads from a public cloud back to owned or rented hardware, mostly to cut costs for steady, predictable load. The comparison must include staff, spare capacity and replacement of the services the cloud provided.
+**Usage:** "Repatriation makes sense for the video storage, but not for the workloads that spike."
+**Related:** colocation, bare metal server, Egress / data transfer cost, lift and shift
+**Plain:** A company moves its systems from rented cloud services back onto its own machines.
+**Simple:** Buying a car after years of taxis, because you now commute the same route every day.
+
+### sovereign cloud
+**Meaning:** A cloud offering designed so that data, operations and legal control stay within a certain country or region, for example through local staff and a separate operating company. Offers differ widely, and a data centre location alone does not decide which laws apply to the operator.
+**Usage:** "The ministry requires a sovereign cloud, so check who operates it, not just where the disks are."
+**Related:** Data residency, Region, shared responsibility model, customer-managed key
+**Plain:** A cloud service that is meant to stay under the control and law of a particular country.
+**Simple:** Keeping the archive in your own town hall, with local staff holding the keys.
+
+### cloud budget alert (billing alarm)
+**Meaning:** A notification sent when actual or forecast spending passes a threshold. Cost data often arrives hours late and the alert stops nothing by default, so it limits a runaway bill but does not cap it.
+**Usage:** "Set a cloud budget alert on day one, that forgotten GPU instance ran for three weeks."
+**Related:** FinOps, Cost allocation tags, Service quota, Unit economics / cost per request
+**Plain:** A warning when the costs of rented computers rise above a set amount. It does not switch anything off.
+**Simple:** The low fuel light: it warns you, but the engine keeps burning petrol.
+
+### S3-compatible storage (Ceph RGW, Garage, SeaweedFS)
+**Meaning:** Object storage that offers the same API as Amazon S3, so existing tools and libraries only need a different endpoint. Compatibility is rarely complete. MinIO was long the usual self-hosted choice, but its open-source repository was archived in 2026.
+**Usage:** "Any S3-compatible storage works as backup target, just check that it supports object lock."
+**Related:** S3, Object storage, Ceph, Egress / data transfer cost
+**Plain:** Storage from other makers that understands the same commands as the best-known cloud storage.
+**Simple:** Third-party building bricks that click onto the famous ones, mostly without a gap.

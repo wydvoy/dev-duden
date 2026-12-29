@@ -707,3 +707,45 @@
 **Related:** point light attenuation, overdraw reduction (overdraw optimization, fill-rate optimization), frame budget
 **Plain:** How much extra work the computer does when many lights shine on the same spot. More overlapping lights means each pixel takes longer to draw.
 **Simple:** Five people shining torches on the same desk: every torch uses up batteries, but the desk barely gets any brighter.
+
+### color temperature (Kelvin, warm and cool light)
+**Meaning:** A description of how warm or cool a light looks, measured in kelvin: candles are around 1,900 K, daylight around 5,500 to 6,500 K. Contrary to everyday language, lower values are warmer orange and higher values are bluer.
+**Usage:** "Set the lamps to 2,700 kelvin and the moon to something cool, and the room finally reads as night."
+**Related:** light units, warm and cool contrast, white balance, practical light
+**Plain:** A number that says whether light looks orange like a candle or blue like an overcast sky.
+**Simple:** A glowing coal is orange, and a hotter welding spark is bluish white: the hotter the glow, the bluer it looks.
+
+### warm and cool contrast (complementary light)
+**Meaning:** Lighting a scene with a warm and a cool colour against each other, such as orange lamps in blue dusk. It separates subject from background and guides attention, but loses its power if both cover equal areas.
+**Usage:** "Make the exit the only warm light in a cool corridor and nobody will get lost."
+**Related:** color temperature, composition, color script, signposting
+**Plain:** Mixing orange and blue light so that one stands out clearly against the other.
+**Simple:** Like a lit window in a snowy street: your eye goes there before you decide to look.
+
+### high-key and low-key lighting
+**Meaning:** Two overall lighting styles: high-key is bright with soft shadows and little contrast, low-key is mostly dark with strong contrast and a few lit areas. The choice sets the mood, but low-key scenes still need readable gameplay.
+**Usage:** "Low-key is right for the crypt, as long as the enemies keep a rim light."
+**Related:** three-point lighting, value hierarchy, rim light, exposure adaptation
+**Plain:** One style is bright and cheerful with few shadows, the other dark and dramatic with only small lit areas.
+**Simple:** A toothpaste advert compared with a detective film.
+
+### negative fill (light subtraction)
+**Meaning:** Removing or blocking bounce and ambient light on one side of a subject so that shadows deepen and form becomes clearer. In engines it is done with dark cards, lower ambient light or volumes that exclude the skylight.
+**Usage:** "The face is flat; instead of another lamp, try negative fill on the left."
+**Related:** fill light, three-point lighting, ambient light, light linking
+**Plain:** Making one side darker on purpose instead of adding more light.
+**Simple:** Like drawing the curtain on one side of the room so that a face looks less flat.
+
+### catchlight (eye light)
+**Meaning:** The small reflection of a light source in a character's eye. Without it, eyes look dull or dead, so cutscenes often add a dedicated light that affects only the eyes.
+**Usage:** "She looks lifeless in the close-up; give her a catchlight."
+**Related:** eye shading, light linking, three-point lighting, uncanny valley
+**Plain:** The tiny bright spot in an eye that makes a character look alive.
+**Simple:** Look at a photo with the glint painted out of the eyes: the smile stays, but nobody seems home.
+
+### light rig (character light rig)
+**Meaning:** A saved set of lights placed around a character or camera, often moving with it, for menus, cutscenes and portraits. It gives consistent results across scenes but must be blended with the level's own light.
+**Usage:** "Attach the hero light rig in dialogue scenes and fade it out when control returns."
+**Related:** three-point lighting, light layers, cine camera, look development
+**Plain:** A ready-made group of lights that travels with a character so that they always look good.
+**Simple:** Like a photographer's assistants who follow the star around with lamps and reflectors.

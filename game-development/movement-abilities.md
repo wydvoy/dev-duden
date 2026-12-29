@@ -141,3 +141,66 @@ Names for the moves and movement systems players use, from wall jumps to driftin
 **Related:** flight simulator, invert Y, turn rate, 3D navigation for flying AI
 **Plain:** The way a player steers something in the air, either simple or realistic.
 **Simple:** A kite that steadies itself, compared with a real plane.
+
+### blink and teleport dash (short-range teleport)
+**Meaning:** An instant move to a nearby point, skipping the space between. The code must test the destination for walls, floors and other characters, and design has to decide whether it passes through obstacles and projectiles.
+**Usage:** "Blink put me inside the wall; sweep a capsule to the target before you move the player."
+**Related:** double jump and dash, sweeps / raycasts, depenetration, invincibility frames
+**Plain:** A move that makes a character vanish and appear a short distance away.
+**Simple:** Like cutting a few frames out of a film, so the actor is suddenly on the other side of the room.
+
+### rocket jump (explosive jump)
+**Meaning:** Using the knockback of one's own explosion to jump far higher or farther than normal, paying with health. It began as an exploit of shooter physics and became a celebrated skill that some games support on purpose.
+**Usage:** "Reduce self-damage on the launcher so rocket jumping stays worth the risk."
+**Related:** knockback, bunny hopping and strafe jumping, splash damage, emergence
+**Plain:** Shooting an explosive at your own feet to be thrown up to a high place.
+**Simple:** Like jumping off a seesaw at the moment someone heavy lands on the other end.
+
+### wavedash (wavedashing)
+**Meaning:** A movement technique, best known from platform fighters, in which a diagonal air dodge into the ground turns into a slide while the character stays free to act. It shows how a physics side effect can deepen a game.
+**Usage:** "Wavedashing wasn't planned, but it's why people still play the old version."
+**Related:** frame data, cancel window, momentum preservation, fighting game
+**Plain:** A trick of dodging into the ground so the character slides and can attack straight away.
+**Simple:** Like a sock slide across a polished floor that ends with you already swinging the pillow.
+
+### slide cancel (movement cancel)
+**Meaning:** Cutting a slide short with another action to keep its speed boost while skipping the slow recovery. Players chain it to move faster than sprinting, so designers often add a cooldown or stamina cost.
+**Usage:** "Slide cancelling is faster than sprinting now, so give the slide a short cooldown."
+**Related:** crouch and slide, animation cancelling, sprint
+**Plain:** A trick that stops a slide early, so you keep the speed without the slow stand-up.
+**Simple:** Like hopping off a moving escalator one step before the end to save a second.
+
+### zipline
+**Meaning:** A cable that carries a character quickly between two points, used as a shortcut, a combat route or a one-way descent. Design decisions include whether players can shoot, jump off or be hit while riding.
+**Usage:** "Let people drop off the zipline early, otherwise snipers just wait at the end."
+**Related:** traversal mechanics, spline tools, shortcuts, flanking routes
+**Plain:** A rope that players can slide along to cross a gap quickly.
+**Simple:** Like the cable ride at the adventure playground: quick and fun, but everyone sees you coming.
+
+### gravity flip (gravity switching)
+**Meaning:** A mechanic that turns the direction of gravity, for example so that the ceiling becomes the floor. Controls, camera and level geometry must work in every orientation, which roughly doubles the surfaces to test.
+**Usage:** "With gravity flip the ceiling is a floor, so it needs collision and art too."
+**Related:** gravity, camera-relative movement, environmental puzzle, precision platformer
+**Plain:** A game trick in which down suddenly becomes up and you walk on the ceiling.
+**Simple:** Like turning a snow globe over and seeing the little houses' roofs become the ground.
+
+### rewind mechanic (time rewind)
+**Meaning:** Letting players reverse recent time to undo a mistake or solve puzzles, usually by recording positions and states in a ring buffer and playing them backwards. Memory use grows with the number of objects and seconds stored.
+**Usage:** "Store ten seconds of transforms per object for rewind, and interpolate between the samples."
+**Related:** ring buffer, ghost replay, time scale, game state
+**Plain:** A power that runs the last few seconds backwards, so you can try again.
+**Simple:** Like pulling a pencil line back into the pencil and drawing it again, better this time.
+
+### prone and lean (stances)
+**Meaning:** Lying flat and leaning around corners, two stances of tactical shooters beyond standing and crouching. Both change the hitbox, camera height and accuracy, and prone in particular needs body alignment on slopes.
+**Usage:** "Prone on stairs looks broken; block it there or align the body to the slope."
+**Related:** crouch and slide, peek behavior, tactical shooter, hitbox and hurtbox
+**Plain:** Lying down or leaning around a corner to be harder to see and hit.
+**Simple:** Like peeking round the kitchen door in hide and seek: one eye out, the rest of you safe.
+
+### tech and wake-up roll (ukemi, quick recovery)
+**Meaning:** A timed input on hitting the ground that lets a character recover quickly or roll away instead of lying helpless. It gives the knocked-down player a choice and the attacker a guess.
+**Usage:** "Add a tech roll so getting knocked down isn't four seconds of watching."
+**Related:** mixups and okizeme, knockback, invincibility frames, input buffering
+**Plain:** A well-timed button press that gets you back on your feet right after falling.
+**Simple:** Like a judo student who slaps the mat, rolls and is standing again before the thud is over.

@@ -409,3 +409,45 @@ The non-relational families (document, key-value, wide-column and graph) and the
 **Related:** DynamoDB (Amazon DynamoDB), partition key, clustering key (sort key), secondary index in NoSQL (global secondary index, GSI)
 **Plain:** Storing many kinds of records, like customers and orders, together in one table, arranged so the records you need together can be fetched in one go.
 **Simple:** Like filing a customer's letters, invoices and receipts in the same folder so you grab everything at once.
+
+### read concern and write concern (MongoDB)
+**Meaning:** MongoDB settings for how safely a read or write counts as done. Write concern majority waits until most members have the data, so it survives a failover; read concern majority returns only such data. Weaker settings are faster but can lose or show data that is rolled back.
+**Usage:** "Payments get write concern majority, page views don't need it."
+**Related:** consistency level, replica set, quorum, durability
+**Plain:** How many copies must confirm before saved counts as saved.
+**Simple:** Telling one colleague about the meeting, or waiting until most of the team has nodded.
+
+### unbounded array (document growth)
+**Meaning:** A document design mistake in which an embedded list, such as comments, grows without limit. Documents become slow to load and update and can hit the size limit, 16 MB in MongoDB. Referencing or splitting into buckets avoids it.
+**Usage:** "Move the log entries out, that's an unbounded array inside the device document."
+**Related:** embedding, referencing, document, aggregate-oriented model
+**Plain:** A list inside a record that never stops growing until the record gets too big.
+**Simple:** A guest book glued into your passport.
+
+### index mapping and analyzer (Elasticsearch)
+**Meaning:** The mapping defines each field's type in a search index; the analyzer defines how text is split and normalised into terms. A field's type cannot simply be changed later, so a mistake usually means reindexing.
+**Usage:** "The SKU was mapped as text and got split at the hyphen, it has to be a keyword field."
+**Related:** Elasticsearch, inverted index, stemming / lemmatization
+**Plain:** Settings for how a search engine reads and stores each field.
+**Simple:** Deciding whether a hyphenated surname is filed as one name or two.
+
+### faceted search (facets, aggregations)
+**Meaning:** Search results with filters and counts per category, such as brand and price range, that update with every selection. Counting across large result sets is expensive, so search engines use dedicated columnar structures for it.
+**Usage:** "Show the facet counts for size and colour next to the results."
+**Related:** Elasticsearch, aggregation pipeline, search engines for apps, metadata filter
+**Plain:** Filters beside the search results that show how many hits each option has.
+**Simple:** A shoe shop where each shelf shows how many pairs it has in your size.
+
+### fuzzy search (edit distance matching)
+**Meaning:** Search that also finds terms with small differences such as typos, often measured by the number of changed letters or shared three-letter groups. Too much tolerance brings irrelevant hits, especially for short words.
+**Usage:** "Allow one typo from five letters on, otherwise fuzzy search turns cat into car."
+**Related:** trigram index, Levenshtein distance, full-text search index, search engines for apps
+**Plain:** Search that still finds the right thing when you mistype.
+**Simple:** The post still delivers a letter with a misspelt street name.
+
+### RDF triple store (SPARQL)
+**Meaning:** A graph database that stores facts as subject, predicate and object and is queried with SPARQL. Common for linked open data and ontologies such as Wikidata, whereas application graphs more often use property graphs.
+**Usage:** "Pull the list of cities from Wikidata with a SPARQL query."
+**Related:** graph store, knowledge graph, Neo4j, Cypher
+**Plain:** A database of simple three-part statements that can be linked across the web.
+**Simple:** Flashcards saying Paris, is capital of, France.

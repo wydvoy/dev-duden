@@ -290,3 +290,31 @@ In-memory caches between clients and the database: patterns for loading, invalid
 **Related:** cache-aside (lazy loading), write-through cache, write-back cache
 **Plain:** New data is saved straight to the main storage and only copied into the fast cache when someone actually reads it.
 **Simple:** Filing new papers straight in the archive and only putting one on your desk once someone asks for it.
+
+### distributed lock (Redis lock, Redlock)
+**Meaning:** A lock shared by several processes or machines, often a Redis key with an expiry time. If the holder pauses longer than the expiry, two may work at once, so critical writes also need a fencing token or a database constraint.
+**Usage:** "The distributed lock expired during a long pause and the job ran twice."
+**Related:** fencing, advisory lock, TTL, leader election
+**Plain:** A sign saying in use that several computers respect.
+**Simple:** A toilet door sign that flips back to free after ten minutes, whether you are done or not.
+
+### Redis pipelining and Lua scripts
+**Meaning:** Two ways to run several Redis commands together. Pipelining sends many at once to save round trips, but others can run in between; a Lua script runs as one atomic step on the server and blocks others meanwhile.
+**Usage:** "Use a Lua script for the rate limiter, with a pipeline another client can slip in between."
+**Related:** atomicity, Redis, rate limiting
+**Plain:** Sending many small jobs together, or as one block that nobody can interrupt.
+**Simple:** Handing over the whole shopping list at once, or having the shop closed just for you.
+
+### Redis pub/sub vs Streams
+**Meaning:** Two messaging options in Redis. Pub/sub delivers only to clients connected at that moment and stores nothing; Streams keep messages, support consumer groups and let clients catch up after a disconnect.
+**Usage:** "Notifications got lost during the deploy because we use pub/sub, switch to Streams."
+**Related:** consumer group, message queue, event streaming, at-least-once delivery
+**Plain:** One is a live announcement, the other keeps messages until they are read.
+**Simple:** A station announcement compared with a letter in your letterbox.
+
+### request-scoped cache (DataLoader, per-request memoization)
+**Meaning:** A cache that lives only for one request. A loader such as DataLoader also collects single lookups and fetches them in one batch, which removes N+1 queries. As it is discarded afterwards, data rarely gets stale and does not leak between users.
+**Usage:** "Create the loader per request, a global one would show user A's data to user B."
+**Related:** N+1 query problem, memoization, first-level cache, eager loading
+**Plain:** The program remembers answers only while handling one request and asks for several at once.
+**Simple:** A waiter collects the whole table's order in one trip, then tears off the note.

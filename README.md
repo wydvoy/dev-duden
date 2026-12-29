@@ -32,31 +32,31 @@ Every entry appears on [dict.dev](https://dict.dev), so a merged pull request sh
 
 | Folder | Entries | Covers |
 | --- | ---: | --- |
-| global/ | 748 | debugging, testing, performance, incidents, CI/CD, architecture, interface design, correctness properties, work orchestration, software business and SaaS |
-| game-development/ | 2408 | game design, combat, level design, genres, player slang, Unity, Unreal and Godot, browser games, Blender, VR and AR, publishing and marketing, AI-assisted development, game feel, player motivation, rendering, ray tracing and GI, lighting and shadow bugs, AA and upscalers, animation, physics, VFX, world building, environment art, netcode, optimization |
-| kernel-driver/ | 592 | Windows and Linux kernel, IRQL, pool, bugchecks, verifier, signing, filtering, DMA |
-| security-exploitation/ | 674 | vulnerability classes, memory corruption, mitigations, exploitation techniques, web exploitation, post-exploitation |
-| reverse-engineering/ | 785 | disassembly, dynamic analysis, anti-analysis, hooking, patching, file formats, firmware RE |
-| networking/ | 704 | transport, DNS, TLS, routing, VPN, DDoS, packet analysis |
-| systems-infrastructure/ | 699 | Linux, containers, Kubernetes, cloud, observability, SRE, IaC |
-| web-development/ | 934 | frontend, APIs, auth, browser and server security, caching, web performance |
-| data-ai/ | 939 | training, inference, agents, RAG, evals, data engineering |
-| embedded-hardware/ | 527 | firmware/RTOS, buses and JTAG, MCUs, secure boot, industrial IoT |
-| mobile-development/ | 829 | Android, iOS, app analysis, stores, cross-platform |
-| databases-data/ | 542 | SQL, query plans, transactions, sharding, storage engines, caching |
-| compilers-toolchain/ | 886 | parsing, IR, codegen, linking, debug formats, runtimes, JIT, build systems |
-| programming-languages/ | 588 | memory models, concurrency, type systems, error handling, metaprogramming, FFI, idioms |
-| media-streaming/ | 714 | codecs, encoding, streaming protocols, DRM, WebRTC, delivery |
-| desktop-applications/ | 917 | Windows/cross-platform/macOS frameworks, installers, auto-update, OS integration, desktop security |
-| robotics/ | 715 | ROS, kinematics, SLAM, planning, control, sensors, autonomy safety |
-| blockchain-web3/ | 580 | consensus, smart contracts, L2, MEV, wallets, DeFi, token standards |
-| scientific-computing/ | 885 | HPC, numerical methods, simulation, linear algebra, schedulers, precision |
-| detection-response/ | 591 | SOC/SIEM, detection engineering, threat intel, hunting, IR, forensics, SOAR |
-| recompilation-porting/ | 508 | binary translation, decompilation-to-source, ABI/API mapping, graphics translation, porting strategy, asset conversion, equivalence testing |
-| game-engine-architecture/ | 473 | engine layers, ECS, rendering backends, job systems, allocators, asset pipelines, plugins, editor tooling |
-| console-development/ | 624 | devkits, platform SDKs, console OS, certification, platform graphics, store packaging, platform services, hardware budgets |
+| global/ | 907 | debugging, testing, performance, incidents, CI/CD, architecture, interface design, correctness properties, work orchestration, product planning, engineering laws, software business and SaaS |
+| game-development/ | 2658 | game design, combat, level design, genres, player slang, Unity, Unreal and Godot, browser games, Roblox, GameMaker, Blender, VR and AR, publishing and marketing, AI-assisted development, game feel, player motivation, rendering, ray tracing and GI, lighting and shadow bugs, AA and upscalers, animation, physics, VFX, world building, environment art, netcode, optimization |
+| kernel-driver/ | 668 | Windows and Linux kernel, IRQL, pool, bugchecks, verifier, signing, filtering, DMA |
+| security-exploitation/ | 751 | vulnerability classes, memory corruption, mitigations, exploitation techniques, web exploitation, post-exploitation |
+| reverse-engineering/ | 854 | disassembly, dynamic analysis, anti-analysis, hooking, patching, file formats, firmware RE |
+| networking/ | 806 | transport, DNS, TLS, routing, VPN, DDoS, packet analysis |
+| systems-infrastructure/ | 835 | Linux, containers, Kubernetes, cloud, observability, SRE, IaC |
+| web-development/ | 1055 | frontend, APIs, auth, browser and server security, caching, web performance |
+| data-ai/ | 1076 | training, inference, agents, coding agents, RAG, evals, data engineering |
+| embedded-hardware/ | 636 | firmware/RTOS, buses and JTAG, MCUs, secure boot, maker boards, industrial IoT |
+| mobile-development/ | 921 | Android, iOS, app analysis, stores, cross-platform |
+| databases-data/ | 623 | SQL, query plans, transactions, sharding, storage engines, caching |
+| compilers-toolchain/ | 963 | parsing, IR, codegen, linking, debug formats, runtimes, JIT, build systems |
+| programming-languages/ | 715 | memory models, concurrency, type systems, error handling, metaprogramming, FFI, idioms, Python, JavaScript, Rust, Go, C++, C#, Java, Kotlin, Swift |
+| media-streaming/ | 797 | codecs, encoding, streaming protocols, DRM, WebRTC, delivery, creator and podcast tools |
+| desktop-applications/ | 1010 | Windows/cross-platform/macOS frameworks, installers, auto-update, OS integration, desktop security |
+| robotics/ | 796 | ROS, kinematics, SLAM, planning, control, sensors, robot learning, industrial robots, autonomy safety |
+| blockchain-web3/ | 671 | consensus, smart contracts, L2, MEV, wallets, DeFi, token standards |
+| scientific-computing/ | 948 | HPC, numerical methods, simulation, linear algebra, schedulers, precision |
+| detection-response/ | 661 | SOC/SIEM, detection engineering, threat intel, hunting, IR, forensics, SOAR |
+| recompilation-porting/ | 593 | binary translation, decompilation-to-source, ABI/API mapping, graphics translation, porting strategy, asset conversion, compatibility layers, equivalence testing |
+| game-engine-architecture/ | 566 | engine layers, ECS, rendering backends, job systems, allocators, asset pipelines, plugins, editor tooling |
+| console-development/ | 708 | devkits, platform SDKs, console OS, certification, platform graphics, store packaging, platform services, hardware budgets, retro consoles |
 
-Total: 17,862 entries across 261 files in 23 categories.
+Total: 20,218 entries across 291 files in 23 categories.
 
 ## License
 

@@ -606,3 +606,17 @@
 **Related:** static typing (static type system), type safety, progress and preservation, gradual typing (optional typing)
 **Plain:** A guarantee that if the type checker approves a program, the program will never hit a type mix-up while running.
 **Simple:** A safety inspector whose approval truly means the building won't collapse, not just that the paperwork looks right.
+
+### typestate (typestate pattern)
+**Meaning:** Encoding an object's current state in its type, so that operations invalid in that state do not compile. In Rust it is typically done with ownership and a type parameter: calling connect consumes a disconnected client and returns a connected one.
+**Usage:** "Use typestate for the builder so nobody can call send before the address is set."
+**Related:** phantom type, state pattern, ownership, builder pattern
+**Plain:** The program's rules only offer the actions that make sense right now, and using the wrong one is caught before the program runs.
+**Simple:** A washing machine door that cannot be opened while there is water inside.
+
+### effect system (algebraic effects)
+**Meaning:** A type system extension that tracks which side effects a function may perform, such as I/O, exceptions or state, as part of its type. Languages with algebraic effect handlers, such as Koka and OCaml 5, let callers decide how an effect is carried out; OCaml does not track them in types.
+**Usage:** "With an effect system, the compiler would have told us that this pure-looking helper writes to disk."
+**Related:** side effect, pure function, monad, continuation
+**Plain:** A way for a language to show what a piece of code may do besides calculate, such as reading files.
+**Simple:** A food label that must list every allergen, even traces.

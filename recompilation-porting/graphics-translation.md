@@ -491,3 +491,52 @@ Terms for moving rendering between graphics APIs, shader models, and fixed-funct
 **Related:** OpenGL (OpenGL ES), Vulkan, gl4es, DXVK
 **Plain:** A free graphics driver that lets programs written for the older OpenGL graphics system run on devices that only support the newer Vulkan system.
 **Simple:** Like an old remote that still works because a small adapter translates its signals for a new TV.
+
+### RT64 (Nintendo 64 renderer)
+**Meaning:** An open-source renderer for Nintendo 64 emulators and recompiled ports that interprets the console's display lists on modern graphics APIs. It supports high resolutions, widescreen, frame interpolation and texture packs without changing the game's own drawing code.
+**Usage:** "RT64 needs matching IDs on these matrices, or the interpolation smears the camera cut."
+**Related:** N64Recomp, display list, high frame rate interpolation, HD texture pack
+**Plain:** A graphics program that shows Nintendo 64 games sharply and smoothly on modern computers.
+**Simple:** An orchestra playing an old music box tune from the original punched strip.
+
+### ubershader fallback (emulator ubershaders)
+**Meaning:** Emulating a console's configurable graphics pipeline with one large shader that reads the settings at runtime, used until the specialised shader has compiled. It avoids compile stutter but costs much more GPU time.
+**Usage:** "Use the ubershader fallback only until the async compile is done; it halves the frame rate on laptops."
+**Related:** uber shader, shader cache, fixed-function to shader conversion, stutter
+**Plain:** A slow but universal graphics program steps in until the fast, specialised one is ready.
+**Simple:** A substitute teacher who can cover every subject until the specialist arrives.
+
+### high frame rate interpolation (HFR, transform interpolation)
+**Meaning:** Drawing extra frames between unchanged game logic steps by interpolating object and camera transforms. Unlike changing the tick rate it keeps the gameplay timing, but objects need stable identities and teleports or camera cuts must be excluded.
+**Usage:** "Logic stays at 20 Hz; HFR interpolation gives us 120 fps without touching the physics."
+**Related:** frame rate unlock, RT64, update-rate preservation, fixed timestep
+**Plain:** The port draws extra in-between pictures so that motion looks smoother while the game itself runs at its old pace.
+**Simple:** A flip book where an artist adds pages between the originals: smoother, but the story takes equally long.
+
+### display list (graphics command list, GBI)
+**Meaning:** On consoles such as the Nintendo 64 and GameCube, a list of drawing commands in memory that the graphics processor works through. Ports and recompilers either interpret these lists at runtime or convert them to modern draw calls.
+**Usage:** "Dump the display list for that frame and check where the texture is set."
+**Related:** RSP microcode, command buffer, RT64, draw call translation
+**Plain:** A to-do list of drawing steps that the game hands to the graphics chip.
+**Simple:** A shopping list handed to someone else, who works through it line by line.
+
+### Mesa (Mesa 3D Graphics Library)
+**Meaning:** The open-source project that provides most OpenGL and Vulkan drivers on Linux, for example RADV for AMD and ANV for Intel, plus software renderers and layered drivers such as Zink. Its version often explains differences between Linux machines.
+**Usage:** "Include the Mesa version in the bug report; the artefact is gone in the newest release."
+**Related:** lavapipe, Zink, DXVK, driver overhead
+**Plain:** The free software that connects games on Linux to most graphics cards.
+**Simple:** The plumbing in a rented house: nobody thinks about it until an old pipe makes the shower behave strangely.
+
+### lavapipe (Mesa software Vulkan)
+**Meaning:** Mesa's Vulkan driver that renders on the CPU instead of a GPU. It is slow, but it allows rendering tests on servers without graphics hardware and helps to tell application errors from GPU driver bugs.
+**Usage:** "Run the golden image tests on lavapipe so the CI runner needs no GPU."
+**Related:** SwiftShader, Mesa, WARP, headless testing
+**Plain:** A program that draws 3D graphics with the ordinary processor, without a graphics card.
+**Simple:** Digging a ditch with a spade: slow, but it works where no digger can go.
+
+### WARP (Windows Advanced Rasterization Platform)
+**Meaning:** Microsoft's software rasteriser for Direct3D, included in Windows. It serves as a fallback without a usable GPU and as a comparison device in tests: if an error also appears on WARP, the hardware driver is probably not the cause.
+**Usage:** "Repeat the test on WARP; if the triangle is still missing, it's our bug."
+**Related:** lavapipe, SwiftShader, headless testing, GPU crash
+**Plain:** A part of Windows that draws 3D graphics without a graphics card.
+**Simple:** A spare bicycle in the garage: much slower than the car, but it always starts.

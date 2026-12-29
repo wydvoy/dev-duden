@@ -559,3 +559,10 @@
 **Related:** GPU-aware MPI (CUDA-aware MPI), PCI Express (PCIe, PCI), InfiniBand (IB), collective communication
 **Plain:** A very fast direct cable connection between graphics chips so they can share data much quicker than over the usual path.
 **Simple:** Like a private hallway between two offices instead of going through the crowded main lobby.
+
+### Open OnDemand (HPC web portal)
+**Meaning:** An open-source web portal for HPC clusters where users manage files, submit jobs and start Jupyter, RStudio or remote desktops in the browser. It lowers the entry barrier for people without command line experience.
+**Usage:** "Tell new users to start with Open OnDemand, they don't need SSH for a notebook."
+**Related:** job scheduler, interactive job, compute node / login node / data-transfer node, JupyterHub
+**Plain:** A website through which people use a supercomputer without typing commands.
+**Simple:** A hotel lobby with a friendly desk, instead of having to find the staff entrance yourself.

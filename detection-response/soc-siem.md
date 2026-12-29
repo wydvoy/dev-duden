@@ -678,3 +678,52 @@
 **Related:** Normalization, security data lake, security data pipeline (log pipeline), STIX (Structured Threat Information eXpression)
 **Plain:** A shared format that security products can use to write their records, so data from many tools looks the same and is easier to combine.
 **Simple:** Everyone agreeing to write dates the same way, so calendars from different families line up.
+
+### alert storm (alert flood)
+**Meaning:** A sudden burst of alerts from one cause, such as a bad rule, a failing sensor or a real widespread attack. Grouping and rate limits keep the queue usable, because a real threat can hide in the flood.
+**Usage:** "The new rule caused an alert storm, group it by host and check nothing else slipped in."
+**Related:** Alert fatigue, Deduplication (grouping), Aggregation, Noisy alert
+**Plain:** So many warnings arrive at once that nobody can check them properly.
+**Simple:** Every car alarm in the street goes off in the thunder, including the one being broken into.
+
+### AI SOC agent (agentic SOC, AI SOC analyst)
+**Meaning:** An AI agent that investigates alerts on its own by gathering context, querying data and writing a verdict for people to review. It shortens triage, but attacker-controlled log text can influence it, so permissions and evidence trails matter.
+**Usage:** "The AI SOC agent closed it as benign, but show me the queries it ran before we trust that."
+**Related:** Auto-triage (automated triage), Human-in-the-loop (HITL), Prompt injection, Alert triage
+**Plain:** An AI helper that does the first investigation of security warnings and explains its conclusion.
+**Simple:** A fast junior detective who fills in the case file, while the chief still signs it.
+
+### ECS (Elastic Common Schema)
+**Meaning:** An open specification of common field names, such as source.ip and process.name, for logs and events in Elasticsearch. Shared names let one query or rule cover many products. Elastic donated it to OpenTelemetry in 2023 to bring it closer to the semantic conventions, but the two remain separate.
+**Usage:** "Map the firewall fields to ECS, then the prebuilt rules will match."
+**Related:** Normalization, OCSF (Open Cybersecurity Schema Framework), Common Information Model (CIM), ELK stack (Elastic Stack)
+**Plain:** A shared list of field names, so logs from different products can be searched the same way.
+**Simple:** Agreeing that every form says "surname", so nobody searches for "family name" or "last name" too.
+
+### Google Security Operations (Google SecOps, formerly Chronicle)
+**Meaning:** Google Cloud's SIEM and SOAR platform for storing and searching large volumes of security data. It normalizes logs into the Unified Data Model and expresses detections as YARA-L rules.
+**Usage:** "The SecOps parser puts the username in the wrong UDM field, so the YARA-L rule never fires."
+**Related:** Security Information and Event Management (SIEM), Security Orchestration, Automation and Response (SOAR), Normalization, Correlation rule
+**Plain:** Google's service for collecting security logs, searching them and reacting to attacks.
+**Simple:** A giant library that rewrites every incoming book in one format before shelving it.
+
+### unified audit log (Microsoft 365 UAL, Purview Audit)
+**Meaning:** The Microsoft 365 record of user and admin activity across services such as Exchange, SharePoint and Teams, searched through Purview Audit. It is the key source for mailbox compromise cases, and how long it reaches back depends on the licence.
+**Usage:** "Export the unified audit log now, the inbox rule was created months ago and retention is running out."
+**Related:** business email compromise (BEC), sign-in logs (identity provider logs), illicit consent grant (OAuth consent phishing), Retention policy
+**Plain:** A diary of who did what in a company's Microsoft email, files and chats.
+**Simple:** A hotel's record of every key card use, which is thrown away after a few months.
+
+### MSSP (managed security service provider)
+**Meaning:** A company that runs security tools for customers, such as firewalls, SIEM and monitoring, and forwards alerts. An MDR provider goes further and also investigates and responds, so contracts should state who acts on an alert.
+**Usage:** "Our MSSP emailed the alert at 2 a.m. and nobody was awake, we need someone who can isolate hosts."
+**Related:** MDR (managed detection and response), Security Operations Center (SOC), Triage SLA, SOC analyst
+**Plain:** An outside company that watches over other companies' security equipment.
+**Simple:** An alarm company that phones you about the burglar, but does not drive over.
+
+### Security Onion
+**Meaning:** A free Linux platform for threat hunting and network security monitoring that bundles tools such as Suricata, Zeek and Elasticsearch with packet capture and case handling. It is popular for labs, training and small to medium networks.
+**Usage:** "Put Security Onion on a mirror port, and by tomorrow we have alerts and packets."
+**Related:** Zeek (formerly Bro), Suricata, full packet capture (FPC), NDR (network detection and response)
+**Plain:** A free package of network monitoring tools that work together after one installation.
+**Simple:** A starter aquarium set with tank, pump and lamp in one box.

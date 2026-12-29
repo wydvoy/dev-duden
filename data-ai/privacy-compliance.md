@@ -664,3 +664,38 @@
 **Related:** Launch gate, DPIA, Governance
 **Plain:** A checkpoint where privacy, legal and security staff examine how a new feature handles information before release. Problems block launch until fixed or formally accepted.
 **Simple:** A new location-sharing feature waits until reviewers confirm it's off by default and location history is deleted after a week.
+
+### shadow AI
+**Meaning:** The use of AI tools at work without the knowledge or approval of the organisation, for example pasting customer data into a private chatbot account. Bans alone rarely work; approved tools and clear rules do more.
+**Usage:** "Half the team uses personal accounts, so shadow AI is our real data risk."
+**Related:** data processing agreement, zero data retention, AI literacy
+**Plain:** Staff use AI tools at work that nobody has checked or allowed.
+**Simple:** Taking confidential papers to the copy shop because the office copier is locked.
+
+### zero data retention (ZDR)
+**Meaning:** An agreement with an AI provider that prompts and outputs are not stored after the request has been processed. It is usually contractual, may exclude certain features and is different from a promise not to train on the data.
+**Usage:** "Check whether the batch endpoint is covered, zero data retention often excludes features that store data."
+**Related:** data retention, data processing agreement, LLM API, training-data provenance
+**Plain:** The AI company promises not to keep what you send it.
+**Simple:** A translator who shreds the letter once the translation is handed over.
+
+### AI literacy (AI literacy duty)
+**Meaning:** The knowledge people need to use AI systems sensibly, including limits and risks. The EU AI Act has addressed it since February 2025 for organisations that provide or deploy AI; the 2026 amendments softened the wording to supporting its development.
+**Usage:** "The onboarding covers AI literacy: what the tool may be used for and when to check its output."
+**Related:** AI Act / model regulation, shadow AI, automation bias, human oversight
+**Plain:** Knowing enough about AI to use it sensibly and spot its mistakes.
+**Simple:** You do not need to be a mechanic to drive, but you should know what the brake does.
+
+### NIST AI RMF and ISO/IEC 42001 (AI governance frameworks)
+**Meaning:** Two reference points for managing AI risk. The NIST AI Risk Management Framework is voluntary US guidance built on the functions govern, map, measure and manage. ISO/IEC 42001 is an international standard for an AI management system that can be certified.
+**Usage:** "The customer asks for ISO 42001, so our NIST AI RMF mapping is a good start but no certificate."
+**Related:** model governance, AI Act / model regulation, model risk management, SOC 2
+**Plain:** Two guides for handling the risks of AI. One is advice, the other can earn you a certificate.
+**Simple:** A healthy-eating guide versus an inspected kitchen with a certificate on the wall.
+
+### AI bill of materials (AIBOM, ML-BOM)
+**Meaning:** A machine-readable inventory of what an AI system is made of, such as models, datasets, versions, licences and dependencies. It extends the software bill of materials so that affected systems can be found when a component turns out to be a problem.
+**Usage:** "Add the base model and its licence to the AIBOM before release."
+**Related:** SBOM, model card, training-data provenance, supply chain attack
+**Plain:** A list of every ingredient in an AI product.
+**Simple:** The ingredients label that tells you which jars to recall when one spice was bad.

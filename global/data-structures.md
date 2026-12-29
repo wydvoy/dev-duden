@@ -274,3 +274,24 @@ Common data structures and what they are good for.
 **Related:** linked list (singly, doubly linked list), sorted set (ordered map, TreeMap), randomized algorithm (Monte Carlo and Las Vegas algorithms)
 **Plain:** A sorted list with extra shortcut lanes on top that let you jump far ahead, so finding an item takes only a few steps.
 **Simple:** Like express and local trains: take the express to get close, then switch to the local for the exact stop.
+
+### count-min sketch
+**Meaning:** A probabilistic table of counters, updated through several hash functions, that estimates how often items occur in a stream. It can overestimate but never underestimate, and its memory is fixed.
+**Usage:** "Find the hot keys with a count-min sketch, we can't keep a counter per key."
+**Related:** bloom filter, hash collision, hash function, hot spot
+**Plain:** A small table that estimates how often each thing has appeared.
+**Simple:** Tally sheets shared by several names: a count may be too high, never too low.
+
+### multiset (bag, counter)
+**Meaning:** A collection like a set that also remembers how many times each element occurs. It is often built as a map from element to count.
+**Usage:** "Two words are anagrams if their letters form the same multiset."
+**Related:** set data structure, associative array, hash table, sorted set
+**Plain:** A collection that keeps track of how many of each item it holds.
+**Simple:** A fruit bowl: three apples and two pears, in no particular order.
+
+### suffix array (suffix tree)
+**Meaning:** An array of all suffix positions of a text in alphabetical order, which allows fast search for any substring. A suffix tree offers similar power with more memory.
+**Usage:** "Index the genome with a suffix array so substring search doesn't scan it all."
+**Related:** trie, string matching, binary search, longest common subsequence
+**Plain:** A sorted list of all the endings of a text, used to find any piece quickly.
+**Simple:** A book index that lists every point in the text where you could start reading.

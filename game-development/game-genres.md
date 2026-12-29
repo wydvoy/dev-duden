@@ -442,3 +442,129 @@ Terms for common game genres and the conventions behind them.
 **Related:** asymmetric gameplay (asymmetric multiplayer), hidden information, party game, voice chat
 **Plain:** Group games where a few players are secretly traitors, and everyone else must talk it out and vote to find them.
 **Simple:** Like a dinner-party murder mystery where one guest is secretly the culprit.
+
+### stealth game
+**Meaning:** A genre in which avoiding detection matters more than winning fights, built on patrol routes, light, noise, hiding places and tense escapes. Clear enemy senses and fair feedback are essential, or getting caught feels random.
+**Usage:** "It's a stealth game, so show the guard's vision cone before the first mission punishes anyone."
+**Related:** stealth system, vision cone, alert level escalation, immersive sim
+**Plain:** A type of game in which you sneak past enemies instead of fighting them head on.
+**Simple:** Like creeping to the fridge at night without waking anyone or stepping on the creaky floorboard.
+
+### creature collector (monster taming, monster collector)
+**Meaning:** A genre in which players catch, train and combine creatures, usually for team battles. Depth comes from creature types, evolution, breeding and the pull of completing the collection.
+**Usage:** "A creature collector needs at least a hundred creatures, so plan the art budget first."
+**Related:** collection design, RPG, elemental damage and weaknesses, summons
+**Plain:** A type of game about finding creatures, collecting them and training them to compete.
+**Simple:** Like trading cards that grow, learn tricks and come along on your walk.
+
+### Sokoban (box-pushing puzzle)
+**Meaning:** A grid puzzle style in which the player pushes boxes onto target spots and cannot pull them, so careless moves can make a level unsolvable. It gave its name to a whole family of block-pushing puzzles.
+**Usage:** "It's a Sokoban at heart, so add unlimited undo before you design more levels."
+**Related:** puzzle game, softlock and hardlock, grid and hex movement, environmental puzzle
+**Plain:** A puzzle where you push boxes into the right places, but can never pull them back.
+**Simple:** Like moving a fridge down a narrow hallway: push it into the corner and it stays there.
+
+### falling block puzzle (tile-matching stacker)
+**Meaning:** A puzzle genre in which pieces drop from the top and must be arranged to clear lines or groups before the stack reaches the ceiling. Rising speed turns simple placement into pressure.
+**Usage:** "For the falling block puzzle, use a seven-piece shuffle bag so nobody waits forever for the long bar."
+**Related:** puzzle game, shuffle bag, arcade game, difficulty curve
+**Plain:** A puzzle in which shapes keep falling and you fit them together before the screen fills up.
+**Simple:** Like loading a dishwasher while someone keeps handing you plates faster and faster.
+
+### hidden object game (HOG)
+**Meaning:** A casual genre in which players find listed items in crowded, detailed scenes, often linked by a mystery story and light puzzles. Hint timers and penalties for random clicking shape the difficulty.
+**Usage:** "The hidden object scenes are too dark on phones; raise the contrast around the key items."
+**Related:** puzzle game, point-and-click adventure, hint system, visual noise
+**Plain:** A game in which you search a busy picture for a list of things.
+**Simple:** Like hunting for your keys in the messiest drawer of the house, but on purpose.
+
+### god game
+**Meaning:** A strategy genre in which the player shapes a world or guides a population from above with great powers, but usually controls people only indirectly. Much of the fun comes from watching how the inhabitants react.
+**Usage:** "In a god game you don't order villagers around; you flood the valley and see what they do."
+**Related:** city builder and colony sim, emergence, simulation, RTS and 4X
+**Plain:** A game in which you play an all-powerful being who shapes a world and influences its people.
+**Simple:** Like looking after an ant farm: you change the sand and the food, and the ants decide the rest.
+
+### arcade game (arcade-style)
+**Meaning:** A game built for short, immediately understandable sessions with simple controls, rising difficulty and scores, as on coin-operated machines. Arcade-style also describes handling that favours fun over realism, for example in racing.
+**Usage:** "Keep it arcade: one button, instant restart and a high score on the first screen."
+**Related:** score and high score, lives and continues, racing game, attract mode
+**Plain:** A quick, simple game in the style of the old coin machines: easy to start, hard to master.
+**Simple:** Like a carnival ring toss: you get it in seconds and want one more try right away.
+
+### boomer shooter (retro FPS)
+**Meaning:** A modern first-person shooter in the style of 1990s classics, with very fast movement, mazelike levels, secrets, large arsenals and crowds of enemies, and usually no reloading or regenerating health.
+**Usage:** "It's a boomer shooter, so drop the sprint button and make the default speed ridiculous."
+**Related:** FPS and TPS, arena shooter, PS1-style rendering, bunny hopping and strafe jumping
+**Plain:** A new shooting game made to feel like those of the 1990s: fast, loud and full of secrets.
+**Simple:** Like a new band that plays old-school rock on purpose, with the amps turned all the way up.
+
+### rail shooter (on-rails shooter, light gun game)
+**Meaning:** A shooter in which movement follows a fixed path and the player mainly aims and fires. Because the camera is scripted, designers control every encounter exactly; the format suits light gun machines and VR.
+**Usage:** "Make the mine cart level a rail shooter so the team can script every ambush."
+**Related:** rail camera, set piece, VR locomotion and comfort, arcade game
+**Plain:** A shooting game that moves you along a set route while you only do the aiming.
+**Simple:** Like a ghost train where you sit in the car and squirt water at the skeletons.
+
+### real-time tactics (RTT)
+**Meaning:** A strategy genre about commanding a limited set of units in real-time battles, without the base building and resource gathering of real-time strategy. Positioning, unit abilities and avoiding losses matter most.
+**Usage:** "No bases, twelve soldiers, every loss permanent: that's real-time tactics, not an RTS."
+**Related:** RTS and 4X, tactics RPG, formation movement, stealth game
+**Plain:** A game about leading a small force in live battles, without building towns or armies first.
+**Simple:** Like coaching a football team during the match, with no transfers and no stadium to run.
+
+### programming game (automation puzzle game)
+**Meaning:** A genre in which players solve tasks by writing code or building logical machines, then watch the solution run. Results are often compared by speed, size or cost, so an ugly working solution invites another attempt.
+**Usage:** "Show a histogram of cycle counts after each level; that's what keeps people in a programming game."
+**Related:** automation and production chains, puzzle game, visual scripting, sandbox design
+**Plain:** A game in which you win by giving a machine the right instructions.
+**Simple:** Like writing directions for a robot to make a sandwich and laughing when it butters the plate.
+
+### educational game (serious game, edutainment)
+**Meaning:** A game whose main goal is teaching or training rather than pure entertainment; serious game is the wider term, including medical, safety and military training. It works best when the learning is part of the mechanics, not a quiz between levels.
+**Usage:** "In a good educational game the maths is the weapon, not the toll gate before the fun."
+**Related:** teach by doing, core loop, simulation
+**Plain:** A game made to teach or train something. The best ones hide the learning inside the play.
+**Simple:** Like learning fractions by sharing a pizza instead of filling in a worksheet.
+
+### vehicular combat (car combat)
+**Meaning:** A genre in which vehicles fight each other with mounted weapons, ramming and pickups in arenas or on tracks. It has to balance driving feel against the need to aim while moving at speed.
+**Usage:** "In vehicular combat, auto-aim sideways a little, because nobody can steer and aim perfectly."
+**Related:** vehicle physics, racing game, aim assist, combat arena
+**Plain:** A game in which cars or other vehicles battle each other with weapons.
+**Simple:** Like bumper cars in which somebody bolted a paintball gun onto the bonnet.
+
+### precision platformer
+**Meaning:** A platformer built around exact jumps, short deadly rooms and instant retries, so failure costs seconds. It lives on tight controls, consistent rules and generous hidden help such as coyote time.
+**Usage:** "For a precision platformer the restart has to be instant; two seconds of black screen kills it."
+**Related:** platformer, coyote time, wall jump and wall slide, checkpoint
+**Plain:** A jumping game with very hard, very short challenges that you retry again and again.
+**Simple:** Like threading a needle fifty times, with a fresh thread already in your hand after every miss.
+
+### masocore and kaizo (rage game)
+**Meaning:** Styles of extremely hard games that deliberately trick or punish players, with hidden traps and near-impossible jumps, usually with fast retries. Kaizo comes from brutally modified platformer levels made by fans.
+**Usage:** "One invisible block is a joke, ten are kaizo; know which audience you're building for."
+**Related:** precision platformer, ROM hack, difficulty curve, rage quit
+**Plain:** Games that are unfair on purpose, made for players who enjoy extreme challenges and nasty surprises.
+**Simple:** Like a chair that a friend pulls away each time you sit, until spotting the trick becomes the game.
+
+### open-world survival craft (OWSC)
+**Meaning:** A market label for games that combine an open world, survival needs, gathering, crafting and base building, often in co-op. The mix sells well but demands a lot of content, server work and long-term balancing.
+**Usage:** "Every publisher wants an open-world survival craft right now, but our team is six people."
+**Related:** survival game, base building, crafting system, open world
+**Plain:** A type of game in which you explore a big world, gather materials, build a home and stay alive, often with friends.
+**Simple:** Like camping with no shop nearby: first a fire, then a hut, and a year later a castle.
+
+### friendslop (chaotic co-op game)
+**Meaning:** A half-joking player label for cheap, simple co-op games whose appeal is the funny chaos of playing with friends, often with proximity voice chat. Polish matters less than moments people want to clip and share.
+**Usage:** "It's friendslop in the best sense: four players, one heavy sofa, proximity chat."
+**Related:** co-op, proximity voice chat, party game, emergent narrative
+**Plain:** A joking name for cheap, silly games that are fun mainly because you play them with friends.
+**Simple:** Like a wobbly pedal boat: a poor vehicle, but hilarious with four friends on board.
+
+### minigame (mini-game)
+**Meaning:** A small self-contained game inside a larger one, such as lockpicking, fishing or card playing, with its own rules and controls. It varies the pace, but becomes a chore if it is forced too often.
+**Usage:** "Let players skip the lockpicking minigame once their skill is high enough."
+**Related:** pacing, quick time event, core loop, party game
+**Plain:** A little game inside a bigger game, such as fishing or picking a lock.
+**Simple:** Like the crossword in a newspaper: a small break that isn't why you bought the paper.

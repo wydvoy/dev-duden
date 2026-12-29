@@ -986,3 +986,262 @@
 **Related:** Android Auto and Android TV, App widget (Jetpack Glance, RemoteViews), Health Services
 **Plain:** A version of Android made for smartwatches, with apps designed for a tiny screen and quick glances.
 **Simple:** Glancing at your wrist to see your step count or the next bus time without taking your phone out.
+
+### Compose Modifier (Modifier chain)
+**Meaning:** An ordered chain of instructions passed to a composable that sets its size, padding, background, click handling and more. Order matters: padding before background gives a different result from padding after it.
+**Usage:** "Move the clickable modifier before the padding so the whole row reacts to taps."
+**Related:** composable function, Jetpack Compose, view modifier, ConstraintLayout
+**Plain:** A list of adjustments applied to something on screen, such as its size, spacing and colour. They are applied in order, so the order changes the result.
+**Simple:** Putting on socks then shoes looks different from shoes then socks, though the items are the same.
+
+### Compose side effects (LaunchedEffect, DisposableEffect, SideEffect)
+**Meaning:** APIs for running work outside the pure drawing of a composable. LaunchedEffect starts a coroutine that restarts when its keys change, and DisposableEffect adds a cleanup step for when the composable leaves the screen.
+**Usage:** "Load the profile in a LaunchedEffect keyed on the user ID, not directly in the composable body."
+**Related:** Recomposition, composable function, remember and mutableStateOf, Coroutine
+**Plain:** Controlled ways for a screen to start extra work, such as loading data, without starting it again on every redraw.
+**Simple:** A shop light that switches on when you open and off when you leave, not each time a customer looks in.
+
+### derivedStateOf
+**Meaning:** A Compose function that computes state from other state and only notifies readers when the computed result changes. It helps when the input changes far more often than the output, such as scroll position against a yes or no flag.
+**Usage:** "Wrap the show-button check in derivedStateOf so scrolling doesn't recompose the screen on every pixel."
+**Related:** Recomposition, remember and mutableStateOf, lazy list, Compose stability
+**Plain:** Works out a value from others and only reports when the answer really changes, which avoids needless redrawing.
+**Simple:** A fuel light ignores every drop used and only comes on once the tank is actually low.
+
+### CompositionLocal
+**Meaning:** A Compose mechanism that makes a value available to everything below a point in the UI tree without passing it through each function. It suits themes and context; overuse hides dependencies.
+**Usage:** "Read the spacing scale from a CompositionLocal rather than adding a parameter to every component."
+**Related:** theme and style, state hoisting, InheritedWidget, SwiftUI environment
+**Plain:** A way to share a setting with a whole section of the screen at once, rather than handing it to each part separately.
+**Simple:** The thermostat sets the temperature for a whole floor, so nobody carries heat from room to room.
+
+### Compose stability (stable and unstable types)
+**Meaning:** The Compose compiler's judgement of whether a type's changes can be tracked. With strong skipping, unstable parameters are compared by instance instead of by equality, so newly created but equal objects still cause recomposition.
+**Usage:** "The compiler report marks this list as unstable, so switch to an immutable collection."
+**Related:** Recomposition, strong skipping mode, derivedStateOf, Jetpack Compose
+**Plain:** Whether the system can tell for sure that some data has not changed. If it cannot, it may redraw parts of the screen for nothing.
+**Simple:** A sealed jar needs no checking, but an open one has to be looked into every time.
+
+### strong skipping mode
+**Meaning:** A Compose compiler mode, on by default since Kotlin 2.0.20, that lets composables with unstable parameters skip recomposition and automatically remembers lambdas. It removes much manual tuning of stability.
+**Usage:** "Since strong skipping became the default we could delete most of our hand-remembered lambdas."
+**Related:** Compose stability, Recomposition, remember and mutableStateOf, Kotlin
+**Plain:** A setting that lets the app leave more unchanged parts of the screen alone, so less is redrawn.
+**Simple:** A cleaner who skips any room whose door has not been opened since yesterday.
+
+### rememberSaveable
+**Meaning:** A Compose function like remember that also stores the value in saved instance state, so it survives rotation and system-initiated process death. Only small, saveable values belong there.
+**Usage:** "Use rememberSaveable for the search text, or it's gone when the user rotates the phone."
+**Related:** remember and mutableStateOf, SavedState, Process Death, Configuration Change
+**Plain:** Keeps small bits of information on screen, such as typed text, even if the phone is rotated or the system closes the app in the background.
+**Simple:** A bookmark left in the book still marks your page after someone else closes it.
+
+### collectAsStateWithLifecycle
+**Meaning:** A function that turns a Kotlin Flow into Compose state and collects only while the screen is at least in the started state by default. It avoids wasted work when the app is in the background.
+**Usage:** "Swap collectAsState for collectAsStateWithLifecycle so location updates stop when the app is backgrounded."
+**Related:** Kotlin Flow, StateFlow, Activity lifecycle, remember and mutableStateOf
+**Plain:** Lets a screen follow live data only while it is visible, which saves battery and data.
+**Simple:** A TV that pauses the programme when you leave the room and resumes when you return.
+
+### Compose BOM (Compose Bill of Materials)
+**Meaning:** A Gradle artifact that pins a tested set of Compose library versions, so individual Compose dependencies can be declared without version numbers.
+**Usage:** "Bump the Compose BOM and all the UI libraries move together."
+**Related:** Jetpack Compose, version catalog, build.gradle.kts, Android Gradle Plugin
+**Plain:** One version number that picks matching versions of many related building blocks.
+**Simple:** Ordering a set menu instead of checking which starter, main and dessert go together.
+
+### Navigation 3 (Nav3, NavDisplay)
+**Meaning:** A Jetpack navigation library for Compose in which the app owns the back stack as an ordinary observable list, and NavDisplay renders it. It can show several destinations at once, which suits large screens.
+**Usage:** "With Navigation 3, going back is just removing the last key from our list."
+**Related:** Navigation component, back stack, NavigationStack, foldables and large screens
+**Plain:** A way to manage which screen is shown, where the app itself keeps the simple list of screens the user has visited.
+**Simple:** A stack of index cards on your desk: add one to go forward, lift one off to go back.
+
+### Unidirectional Data Flow (UDF)
+**Meaning:** A UI pattern where state flows down from a state holder to the screen and events flow back up. Because only one place changes the state, screens are easier to test and debug.
+**Usage:** "Keep to unidirectional data flow: the button sends an event, and only the ViewModel changes state."
+**Related:** ViewModel, state hoisting, MVI, StateFlow
+**Plain:** Information travels in one direction to the screen, and user actions travel back in the other. Only one place is allowed to change the data.
+**Simple:** Diners send orders to the kitchen, and only the kitchen sends out plates.
+
+### MVI (Model-View-Intent)
+**Meaning:** A UI architecture where user actions become intent objects, a reducer combines each with the current state, and the view renders one immutable state object. It is predictable but adds boilerplate.
+**Usage:** "We picked MVI for checkout because every screen state can be replayed from its intents."
+**Related:** Unidirectional Data Flow, MVVM, Redux, StateFlow
+**Plain:** A strict way of building screens: each user action is recorded as a request, which produces a complete new picture of the screen.
+**Simple:** A chess notation sheet: every move is written down, and the board always follows from the moves.
+
+### UI state class (UiState)
+**Meaning:** One immutable object or sealed type that describes everything a screen needs to draw, such as loading, content or error. Modelling it well makes contradictory combinations impossible.
+**Usage:** "Make the UI state a sealed interface so we can't show the spinner and the error together."
+**Related:** ViewModel, StateFlow, Unidirectional Data Flow, sealed class
+**Plain:** A single description of what the screen should show right now, for example loading, finished or failed.
+**Simple:** A traffic light has one current colour, so drivers never have to interpret red and green together.
+
+### coroutine dispatcher (Dispatchers.Main, Dispatchers.IO)
+**Meaning:** The part of Kotlin coroutines that decides which thread or thread pool runs the code. Main is for UI work, IO for blocking disk and network calls, and Default for heavy computation.
+**Usage:** "Wrap the file read in the IO dispatcher so it doesn't block the main thread."
+**Related:** Coroutine, Suspend Function, Main Thread, lifecycleScope and viewModelScope
+**Plain:** Decides which worker inside the app handles a task, so slow jobs do not freeze the screen.
+**Simple:** A post office clerk sends parcels to one counter and quick stamp sales to another.
+
+### bottom sheet (modal bottom sheet)
+**Meaning:** A panel that slides up from the bottom edge to show extra content or actions. A modal sheet blocks the screen behind it, while a standard one stays alongside it.
+**Usage:** "Put the sort options in a bottom sheet instead of a full screen."
+**Related:** navigation drawer, Material Design, snackbar, gesture recognizer
+**Plain:** A panel that slides up from the bottom of the phone screen with more options.
+**Simple:** Pulling out a kitchen drawer for a spoon without leaving the worktop.
+
+### floating action button (FAB)
+**Meaning:** A prominent button that floats above the content and triggers a screen's main action, such as composing a message. Material guidelines suggest reserving it for the most important action.
+**Usage:** "Drop the second floating action button, because the screen only has one primary action."
+**Related:** Material Design, bottom sheet, snackbar, bottom navigation bar
+**Plain:** The eye-catching button hovering over a screen for its main action, such as writing a new message.
+**Simple:** The big stop button on a bus pole: one obvious control for the one thing you usually need.
+
+### snackbar
+**Meaning:** A brief message at the bottom of the screen that can carry one action, such as Undo. Unlike a toast, it belongs to the app's own layout and can respond to a tap.
+**Usage:** "Show a snackbar with Undo after archiving instead of asking for confirmation first."
+**Related:** Toast, bottom sheet, floating action button, Material Design
+**Plain:** A short message at the bottom of the screen that disappears by itself and may offer a button such as Undo.
+**Simple:** A waiter says the plate is being cleared, giving you a second to say you are not finished.
+
+### bottom navigation bar (navigation bar, tab bar)
+**Meaning:** A row of three to five top-level destinations fixed at the bottom of a phone screen, within thumb reach. On larger screens it is often replaced by a rail or sidebar.
+**Usage:** "Six items is too many for the bottom navigation bar, so move settings under profile."
+**Related:** navigation drawer, Tab Bar Controller, foldables and large screens, floating action button
+**Plain:** The row of icons at the bottom of an app for switching between its main sections.
+**Simple:** The labelled floor buttons in a lift, always in the same place whichever floor you are on.
+
+### window size class (compact, medium, expanded)
+**Meaning:** A set of width and height breakpoints that sorts the app's window into broad sizes, so layouts follow available space rather than device type. It covers split screen and foldables as well as tablets.
+**Usage:** "Switch to two panes on the expanded window size class, not on an is-tablet check."
+**Related:** foldables and large screens, Size Classes, ConstraintLayout, bottom navigation bar
+**Plain:** A simple label for how much room an app has, so it can pick a suitable layout on any device.
+**Simple:** Clothes labelled small, medium and large rather than cut for each named customer.
+
+### Android photo picker
+**Meaning:** A system screen where users choose specific photos or videos to share with an app. The app gets access only to those items and needs no media permission.
+**Usage:** "Use the photo picker for avatars and drop the storage permission completely."
+**Related:** MediaStore, Scoped Storage, Runtime Permission, Activity Result API
+**Plain:** A built-in gallery that lets you hand an app only the pictures you choose, not your whole collection.
+**Simple:** Showing a guest three prints from an album instead of handing over the album.
+
+### Credential Manager (Android Jetpack library)
+**Meaning:** A Jetpack API that brings passkeys, saved passwords and federated sign-in together in one system sheet. It replaces several older sign-in libraries.
+**Usage:** "Move login to Credential Manager so passkeys and Google sign-in share one prompt."
+**Related:** Credential Provider, passkey, BiometricPrompt, Sign in with Apple
+**Plain:** One standard sign-in window on Android that offers all the ways you can log in to an app.
+**Simple:** One key cabinet by the door in place of keys scattered across five drawers.
+
+### Health Connect
+**Meaning:** Android's shared on-device service and API that lets fitness and health apps read and write shared data, such as steps and sleep, under per-type user permissions. Data is stored on the device.
+**Usage:** "Read the step count from Health Connect instead of integrating every watch brand."
+**Related:** HealthKit, Runtime Permission, Health App Rules, Wear OS
+**Plain:** A shared place on Android where health apps can exchange data, with the user deciding which app sees what.
+**Simple:** A family notice board where you decide who may read or pin each kind of note.
+
+### ML Kit
+**Meaning:** Google's mobile SDK with ready-made on-device features such as barcode scanning, text recognition, face detection and translation. No machine learning knowledge is needed to use it.
+**Usage:** "Use ML Kit for the barcode scanner rather than training our own model."
+**Related:** Core ML, on-device runtimes, CameraX and Camera2, Vision framework
+**Plain:** A toolbox that lets apps read text, scan barcodes or translate directly on the phone.
+**Simple:** A ready-made cake mix instead of growing the wheat yourself.
+
+### Gemini Nano (AICore)
+**Meaning:** Google's small language model that runs on supported Android devices through the AICore system service, so apps can summarise or rewrite text locally. Availability varies by device, so a fallback is needed.
+**Usage:** "Summarise with Gemini Nano where it's available and call the server everywhere else."
+**Related:** ML Kit, Foundation Models framework, on-device runtimes, AppFunctions
+**Plain:** A small AI model built into some Android phones that can work with text without sending it to the internet.
+**Simple:** A pocket phrasebook: it knows less than a full library but works with no signal.
+
+### AppFunctions (Android AppFunctions)
+**Meaning:** An Android platform API and Jetpack library, available from Android 16, for exposing app actions as functions that authorised assistants and agents can discover and run on the device. The Jetpack library reached 1.0 in November 2026, though parts of the API are still experimental.
+**Usage:** "Expose create-note as an AppFunction so an assistant can call it without opening the UI."
+**Related:** App Intents, Intent, Gemini Nano, Model Context Protocol
+**Plain:** A way for an app to tell an assistant what it can do, so the assistant can carry out tasks in it for you.
+**Simple:** A restaurant gives a concierge its menu so orders can be placed without the guest visiting.
+
+### Material 3 Expressive
+**Meaning:** An update to Google's Material 3 design system with springier motion, more shapes, stronger typography and new components. It extends Material 3 rather than replacing it, and its Compose components became stable in Material 3 version 1.5.
+**Usage:** "The new button groups come from Material 3 Expressive, so check them against our theme."
+**Related:** Material Design, dynamic color, floating action button, Liquid Glass
+**Plain:** A livelier version of Google's design style, with bouncier movement and bolder shapes and text.
+**Simple:** The same band playing the same song with more energy and brighter stage lights.
+
+### Koin
+**Meaning:** A lightweight dependency injection framework for Kotlin that is configured in plain Kotlin code. It is popular in Kotlin Multiplatform projects. Classic setups reveal missing dependencies only at runtime, while the newer Koin compiler plugin can check them at build time.
+**Usage:** "Koin works in our shared module, where Hilt is not an option."
+**Related:** Hilt and Dagger, Dependency Injection, Kotlin Multiplatform, Shared Module
+**Plain:** A tool that hands each part of an app the other parts it needs, set up with ordinary code.
+**Simple:** A stagehand who passes each actor the right prop, following a handwritten list.
+
+### Ktor
+**Meaning:** A Kotlin framework for building HTTP clients and servers with coroutines. Its client runs on Android, iOS, desktop and web, which makes it a common networking choice in shared Kotlin code.
+**Usage:** "Use the Ktor client in the shared module so both apps get the same networking code."
+**Related:** Retrofit, OkHttp, Kotlin Multiplatform, Kotlinx Serialization
+**Plain:** A toolkit for sending and receiving data over the internet that works on many kinds of devices.
+**Simple:** A travel adapter that lets one plug work in every country.
+
+### Room migration (schema migration)
+**Meaning:** Code or an auto-generated step that moves a Room database from one schema version to the next without losing data. If one is missing, the app crashes on open unless destructive fallback is enabled.
+**Usage:** "You added a column without a Room migration, so existing users will crash on update."
+**Related:** Room, SQLite, Core Data migration, data migration on update
+**Plain:** Instructions for changing the layout of an app's stored data during an update, so nothing the user saved is lost.
+**Simple:** Moving files into a new cabinet with extra drawers without throwing any of them away.
+
+### Gradle wrapper (gradlew)
+**Meaning:** A small script and settings file committed with a project that download and run the exact Gradle version it needs. Everyone, including CI, then builds with the same version.
+**Usage:** "Run the build through the Gradle wrapper, not the version installed on your machine."
+**Related:** Android Gradle Plugin, build.gradle.kts, version catalog, reproducible build
+**Plain:** A small starter file that fetches the right version of the build tool, so it works the same on every computer.
+**Simple:** A board game that comes with its own dice, so nobody plays with odd ones.
+
+### Android Lint
+**Meaning:** The static analysis tool in the Android build that flags problems such as missing translations, API calls newer than the minimum version and accessibility issues. Existing findings can be parked in a baseline file.
+**Usage:** "Android Lint caught a call that would crash on our minimum API level."
+**Related:** lint, Static Analysis, detekt, Android API level
+**Plain:** An automatic check that reads an app's code and warns about likely mistakes before anyone runs it.
+**Simple:** A proofreader marking errors in a manuscript before it goes to print.
+
+### detekt (ktlint)
+**Meaning:** detekt is a static analyser for Kotlin that reports code smells and complexity, while ktlint checks and fixes formatting. Many Android projects run both in CI.
+**Usage:** "The build failed because detekt found a function above the complexity limit."
+**Related:** Android Lint, Kotlin, SwiftLint, lint
+**Plain:** Tools that automatically check Kotlin code for messy structure and inconsistent style.
+**Simple:** One inspector checks whether the house is sound, another whether the paint is even.
+
+### Play Feature Delivery (dynamic feature module)
+**Meaning:** A Google Play mechanism for splitting an app into modules delivered at install, on demand or under conditions. It cuts the initial download but adds loading and failure states to handle.
+**Usage:** "Ship the AR viewer through Play Feature Delivery so only people who open it download it."
+**Related:** AAB, Split APK, On-Demand Resources, Play Asset Delivery
+**Plain:** Lets an app download some features only when they are needed, so the first install is smaller.
+**Simple:** Buying the basic train set and ordering the bridge only when you want it.
+
+### Play Asset Delivery (asset packs)
+**Meaning:** A Google Play feature that delivers large game assets in packs at install time, shortly after it or on demand, hosted by Play. It replaced the older expansion files.
+**Usage:** "Move the late-game levels to an on-demand pack with Play Asset Delivery."
+**Related:** Play Feature Delivery, AAB, On-Demand Resources, CDN
+**Plain:** A way for the Play Store to send big files, such as game levels, separately from the app itself.
+**Simple:** A series box where later volumes are posted to you as you get near them.
+
+### in-app updates (Play In-App Updates API)
+**Meaning:** A Play library that prompts users to update without leaving the app. The flexible flow downloads in the background, while the immediate flow blocks the app until the update is done.
+**Usage:** "Trigger an immediate in-app update for the broken payment version and a flexible one otherwise."
+**Related:** Force Upgrade, Staged Rollout, Google Play Store, optional update
+**Plain:** A prompt inside an Android app that lets you update it on the spot.
+**Simple:** A mechanic swaps your tyres in the car park while you carry on shopping.
+
+### Custom Tabs (Chrome Custom Tabs)
+**Meaning:** An Android feature that opens a web page in the user's browser inside the app, with custom colours and shared login cookies. It is safer than a WebView for third-party pages and sign-in.
+**Usage:** "Open the OAuth login in Custom Tabs, since the provider blocks embedded WebViews."
+**Related:** WebView, SFSafariViewController, OAuth, Trusted Web Activity
+**Plain:** Opens a web page over an app using your real browser, so you stay signed in and the app cannot read what you type.
+**Simple:** A shop calls a bank clerk to your table, so you never hand your PIN to the shop.
+
+### Android XR
+**Meaning:** Google's Android-based operating system for headsets and glasses. Existing Android apps can run as flat panels, while spatial features are added with the Jetpack XR libraries, Unity or OpenXR.
+**Usage:** "Our tablet layout already runs as a panel on Android XR, so spatial features can come later."
+**Related:** visionOS, Wear OS, OpenXR, foldables and large screens
+**Plain:** A version of Android for headsets and smart glasses, which can also show ordinary Android apps.
+**Simple:** A familiar theatre company performing on a round stage instead of a flat one.

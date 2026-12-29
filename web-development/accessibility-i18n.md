@@ -624,3 +624,17 @@ WCAG, ARIA, assistive technology, keyboard and focus patterns, and localisation 
 **Related:** Internationalisation (i18n), gettext (.po / .mo files), Localisation (l10n)
 **Plain:** An online tool where all the text of an app is kept so translators can work on it, and the finished translations flow back into the app.
 **Simple:** Like a shared workshop where translators pick up sentences, translate them and drop them back on the assembly line.
+
+### focus not obscured (WCAG 2.4.11)
+**Meaning:** A WCAG 2.2 level AA criterion: an element that receives keyboard focus must not be completely hidden by other content the page puts on top, such as sticky headers or cookie banners.
+**Usage:** "Tab down the list, the sticky footer covers the link, that fails focus not obscured."
+**Related:** sticky header, focus indicator, keyboard navigation, success criterion
+**Plain:** A rule that the item you have reached with the keyboard must stay at least partly visible.
+**Simple:** A presenter's pointer is no use when someone stands in front of the spot.
+
+### accessible authentication (WCAG 3.3.8)
+**Meaning:** A WCAG 2.2 level AA criterion: signing in must not depend on a memory or puzzle test unless there is an alternative or help. Allowing password managers and pasting is the simplest way to meet it.
+**Usage:** "Blocking paste in the password field breaks accessible authentication."
+**Related:** passkey, CAPTCHA, magic link, cognitive accessibility
+**Plain:** A rule that logging in must not require remembering or solving things without help.
+**Simple:** A door that also opens with a key, not only with a riddle.

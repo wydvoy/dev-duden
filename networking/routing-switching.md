@@ -704,3 +704,241 @@
 **Related:** overlay vs underlay network, EVPN (Ethernet VPN), VLAN, MTU
 **Plain:** A way to build many separate virtual local networks that stretch across a large data centre by wrapping their traffic inside ordinary internet packets.
 **Simple:** Putting a sealed envelope for one office inside a courier bag, so it crosses town and arrives unopened.
+
+### CIDR aggregation (route summarization, supernetting)
+**Meaning:** Combining several adjacent prefixes into one shorter prefix, so that routers advertise and store a single route. It keeps routing tables small but needs address blocks that were planned contiguously.
+**Usage:** "Give each region one contiguous block so route summarization leaves a single entry on the core."
+**Related:** CIDR block, longest prefix match, VLSM, Route Table
+**Plain:** Many neighbouring address ranges are announced as one big range. That keeps the lists in network devices short.
+**Simple:** Writing "all of Mill Street" on the delivery plan instead of listing forty house numbers.
+
+### VLSM (variable-length subnet masking)
+**Meaning:** Dividing one address block into subnets of different sizes, so that a two-host link gets a tiny subnet and an office floor a large one. It avoids the waste of giving every segment the same size.
+**Usage:** "With VLSM we carve a /30 for each router link and still have a /23 left for the Wi-Fi."
+**Related:** subnet mask, CIDR aggregation, Subnet, IPAM
+**Plain:** An address range is cut into pieces of different sizes, each fitting its purpose.
+**Simple:** Cutting a cake into slices to match each guest's appetite instead of equal ones.
+
+### NTP (Network Time Protocol, chrony)
+**Meaning:** A protocol that keeps computer clocks in sync with reference servers, typically to within milliseconds. Drifting clocks break certificate checks, one-time codes, log correlation and anything that compares timestamps between machines.
+**Usage:** "Logins fail on that host because NTP was blocked and its clock is four minutes off."
+**Related:** PTP, UDP, Certificate, time zone
+**Plain:** Computers regularly ask a trusted time source for the correct time. If their clocks drift apart, logins and logs go wrong.
+**Simple:** Everyone in the heist film saying "synchronise watches" before they split up.
+
+### PTP (Precision Time Protocol, IEEE 1588)
+**Meaning:** A time synchronisation protocol for local networks that reaches sub-microsecond accuracy by timestamping packets in network hardware. It is used in trading, telecoms, broadcast and industrial control, where NTP is too coarse.
+**Usage:** "The capture nodes need PTP with hardware timestamps, because NTP jitter is larger than what we measure."
+**Related:** NTP, network interface card, Jitter, Latency
+**Plain:** A far more exact way to keep clocks on one network in step, using support built into the hardware.
+**Simple:** NTP is a wall clock; PTP is the photo-finish camera at the hundred metre line.
+
+### DHCP lease (lease time, DHCP reservation)
+**Meaning:** The limited period for which a DHCP server assigns an IP address to a device, which renews it while connected. A reservation ties a fixed address to a MAC address. Long leases can exhaust the pool on networks with many short visits.
+**Usage:** "Drop the guest Wi-Fi DHCP lease to an hour, we ran out of addresses by lunchtime."
+**Related:** DHCP, IP address, MAC address, DHCP relay
+**Plain:** A device only borrows its network address for a set time and must renew it. Important devices can always get the same one.
+**Simple:** A gym locker you may use for the day, while staff have lockers with their names on.
+
+### DHCP relay (IP helper)
+**Meaning:** A router function that forwards DHCP broadcasts from one subnet to a server in another. Without it, every VLAN would need its own DHCP server, because broadcasts do not cross routers.
+**Usage:** "Clients in the new VLAN get no address because nobody configured the DHCP relay on its gateway."
+**Related:** DHCP, DHCP lease, VLAN, broadcast domain
+**Plain:** A helper passes a new device's request for an address on to a server in another part of the network.
+**Simple:** A teacher carrying a pupil's note to the office because pupils may not leave the classroom.
+
+### APIPA (169.254.0.0/16, IPv4 link-local address)
+**Meaning:** The range from which a device picks its own IPv4 address when no DHCP server answers. Seeing a 169.254 address on a client nearly always means DHCP failed. Clouds also use one address of the range for instance metadata.
+**Usage:** "The laptop has a 169.254 address, so it never reached DHCP. Check the port's VLAN."
+**Related:** DHCP, private IP address, Metadata service, IPv6 link-local address
+**Plain:** An emergency address a device gives itself when nobody hands it a proper one. It usually signals a network problem.
+**Simple:** Writing your own name badge with a marker because the registration desk is empty.
+
+### gratuitous ARP (GARP)
+**Meaning:** An ARP message that a host broadcasts unasked to announce its own IP and MAC address mapping. Failover systems send it so that neighbours and switches immediately direct a moved virtual IP to the new machine.
+**Usage:** "Failover took a minute because the firewall ignored the gratuitous ARP and kept the old MAC."
+**Related:** ARP, FHRP, Failover, MAC address
+**Plain:** A device announces to everyone nearby which address now belongs to it, without being asked.
+**Simple:** Shouting across the office "I have moved to desk 12" before anyone goes to the old one.
+
+### unique local address (ULA, fc00::/7)
+**Meaning:** The IPv6 counterpart of private IPv4 addresses, meant for traffic inside a site and not routed on the internet. In practice addresses start with fd followed by a random site prefix, so that merged networks are unlikely to collide.
+**Usage:** "Use a unique local address for the database subnet so it stays stable if the provider prefix changes."
+**Related:** private IP address, IPv6, IPv6 link-local address, SLAAC
+**Plain:** Internal addresses for the newer internet standard that only work within your own network.
+**Simple:** Extension numbers that work inside the company but cannot be dialled from outside.
+
+### IPv6 prefix delegation (DHCPv6-PD)
+**Meaning:** A mechanism by which a provider assigns a whole IPv6 prefix to a customer's router, which then splits it into subnets for the networks behind it. If the provider changes the prefix, all public addresses behind the router change too.
+**Usage:** "The ISP only delegates a /64, so prefix delegation leaves nothing for a separate guest network."
+**Related:** DHCPv6, SLAAC, IPv6, Subnet
+**Plain:** The provider hands your router a whole block of addresses to share out among your devices.
+**Simple:** The council assigns you a street, and you number the houses on it yourself.
+
+### IPv6 privacy extensions (temporary addresses)
+**Meaning:** A feature where a host uses randomly generated, regularly replaced IPv6 addresses for outgoing connections, so it cannot be tracked by a constant interface identifier. It makes address-based allowlists for client devices unreliable.
+**Usage:** "Don't allowlist that laptop by IPv6 address, privacy extensions will rotate it by tomorrow."
+**Related:** SLAAC, IPv6, MAC address, allowlist
+**Plain:** Your device regularly changes its visible address so that websites cannot recognise it by that address.
+**Simple:** Using a new forwarding address every day so no shop can build a file on you.
+
+### 464XLAT (CLAT, PLAT)
+**Meaning:** A technique that lets IPv4-only apps work on an IPv6-only network. The device translates IPv4 packets to IPv6 and the provider translates them back to IPv4 at the edge. Many mobile networks rely on it.
+**Usage:** "The phone has no IPv4 address at all, the old app only works through 464XLAT."
+**Related:** NAT64 / DNS64, dual stack, IPv6, CGNAT
+**Plain:** Old apps speak only the older address format, so the phone and the provider translate for them in both directions.
+**Simple:** Two interpreters at either end of the line so two callers never notice the language in between.
+
+### policy-based routing (PBR, policy routing)
+**Meaning:** Choosing the next hop by criteria such as source address, port or application instead of only the destination. It can send guest traffic out over a cheaper line, but it makes paths harder to predict and debug.
+**Usage:** "Policy-based routing pushes the backup traffic over the second uplink, whatever the routing table says."
+**Related:** Route Table, static route, asymmetric routing, SD-WAN
+**Plain:** Traffic is sent along different paths depending on who sends it or what it is, not only where it goes.
+**Simple:** Lorries and cars heading to the same town are signposted onto different roads.
+
+### asymmetric routing (asymmetric path)
+**Meaning:** A situation where packets of one connection take a different path in each direction. It is common and harmless on the internet, but stateful firewalls and NAT devices drop traffic when they see only half of the conversation.
+**Usage:** "The SYN goes out through one firewall and the reply returns through the other, classic asymmetric routing."
+**Related:** stateless vs stateful firewall, ECMP, policy-based routing, Unicast Reverse Path Forwarding
+**Plain:** Data travels there one way and back another. Security devices that see only one half may block it.
+**Simple:** A doorman who never saw you leave refuses to let you back in.
+
+### route redistribution
+**Meaning:** Importing routes from one routing protocol or source into another, for example static routes into OSPF. Redistribution in both directions without filters or tags can create routing loops.
+**Usage:** "Tag the routes at redistribution so they can't leak back from BGP into OSPF."
+**Related:** OSPF, BGP, routing loop, route map
+**Plain:** Routes learned by one system are passed on to another that speaks a different protocol. Without care they circulate forever.
+**Simple:** A rumour translated for the next village, then retold to the first one as fresh news.
+
+### route map and prefix list (routing policy)
+**Meaning:** Router configuration that filters routes and changes their attributes. A prefix list matches address ranges, and a route map applies permit, deny and set rules to the matches. On BGP sessions they are the main guard against leaking routes.
+**Usage:** "Put a prefix list on every customer session so they can only announce their own blocks."
+**Related:** BGP, BGP hijack / route leak, LOCAL_PREF, route redistribution
+**Plain:** Rules that decide which routes a router accepts or passes on, and how much it likes them.
+**Simple:** A guest list plus instructions for the bouncer about who gets the good tables.
+
+### OSPF area (area 0, backbone area)
+**Meaning:** A subdivision of an OSPF network whose routers share a detailed topology only among themselves. Other areas receive summaries through the backbone, area 0, which limits recalculation when a link fails.
+**Usage:** "Put each branch in its own OSPF area so a flapping link there doesn't trigger recalculation everywhere."
+**Related:** OSPF, CIDR aggregation, link-state vs distance-vector routing
+**Plain:** A large network is divided into districts. Each knows its own streets in detail and only the main roads of the others.
+**Simple:** A tram map detailed for your own district, with neighbouring districts shown as single stops.
+
+### BFD (Bidirectional Forwarding Detection)
+**Meaning:** A lightweight protocol in which two routers exchange frequent small packets to detect a dead path quickly, often in under a second. Routing protocols subscribe to it instead of waiting for their own slower timers.
+**Usage:** "Without BFD the BGP session needed the full hold time before it noticed the circuit was dead."
+**Related:** BGP, OSPF, Failover, eBGP vs iBGP
+**Plain:** Two devices constantly check that the link between them is alive, so a break is noticed almost at once.
+**Simple:** Two climbers tugging the rope every few seconds instead of shouting once every few minutes.
+
+### IP transit (transit provider, tier 1 network)
+**Meaning:** A paid service in which a network carries a customer's traffic to and from the whole internet. Peering, by contrast, covers only the two networks and their customers. Tier 1 networks reach everything through peering without buying transit.
+**Usage:** "Half our IP transit bill is traffic to one CDN, so let's peer with them at the exchange."
+**Related:** Peering, IXP, ASN, BGP
+**Plain:** A smaller network pays a larger one to connect it with the rest of the internet.
+**Simple:** Peering is swapping goods with a neighbour. Transit is paying a freight company that delivers worldwide.
+
+### looking glass (BGP looking glass)
+**Meaning:** A public web page or server that lets outsiders run read-only commands such as ping, traceroute and BGP route lookups from inside another operator's network. It shows how others see your prefix.
+**Usage:** "Their looking glass still shows the old AS path, so the withdrawal hasn't reached them."
+**Related:** BGP, AS path, traceroute, ASN
+**Plain:** A page where a network operator lets you look at the internet from its point of view.
+**Simple:** Phoning a friend across the valley to ask whether your lighthouse is visible from there.
+
+### bogon (martian address)
+**Meaning:** An address that should never appear as a source on the public internet, such as private, reserved or unallocated ranges. Operators filter bogons at the border, but outdated lists block address space that has since been assigned.
+**Usage:** "Drop bogons at the edge, but use a maintained feed, not the list from 2012."
+**Related:** Ingress Filtering, private IP address, IP spoofing, BCP38
+**Plain:** A sender address that cannot be genuine on the internet, so its traffic is thrown away.
+**Simple:** A letter whose return address is a street that was never built.
+
+### east-west and north-south traffic
+**Meaning:** East-west traffic flows between servers inside a data centre or cluster, and north-south traffic enters or leaves it. Microservices shifted most volume to east-west, which perimeter firewalls never see.
+**Usage:** "Our firewall only inspects north-south traffic, so a compromised pod can roam east-west freely."
+**Related:** microsegmentation, spine-leaf topology, service mesh, zero trust
+**Plain:** One kind of traffic stays between machines inside the building, the other passes through the front door.
+**Simple:** Colleagues walking between offices versus visitors coming through reception.
+
+### jumbo frame (MTU 9000)
+**Meaning:** An Ethernet frame with a payload above the usual 1500 bytes, commonly 9000. It lowers per-packet overhead for storage and cluster traffic, but every device on the segment must support the same size or large packets vanish.
+**Usage:** "Small pings work and big transfers hang, so one switch in the path isn't set for jumbo frames."
+**Related:** MTU, Path MTU Discovery, iSCSI, Ethernet
+**Plain:** Larger data packages mean less wrapping per item, but every station on the way must be able to handle them.
+**Simple:** Moving house with a lorry instead of a car, until you reach the low bridge.
+
+### autonegotiation and duplex mismatch
+**Meaning:** Autonegotiation lets two Ethernet ports agree on speed and duplex mode. If one side is fixed by hand and the other negotiates, one may use half and the other full duplex, giving a link that works but is slow and full of errors.
+**Usage:** "The port shows late collisions at any load, so check for a duplex mismatch before swapping the cable."
+**Related:** Ethernet, ethtool, switch, Packet Loss
+**Plain:** Two connected devices agree on how fast they talk and whether both may talk at once. If they disagree, the link crawls.
+**Simple:** One caller uses a phone, the other a walkie-talkie, and they keep cutting each other off.
+
+### SFP module (transceiver, SFP+, QSFP)
+**Meaning:** A small pluggable transceiver that gives a switch, router or network card its physical interface, such as fibre or copper. The form factor hints at the speed class, and some vendors refuse modules that are not coded for their brand.
+**Usage:** "The link is down because one end has a single-mode SFP and the other a multi-mode one."
+**Related:** switch, Ethernet, network interface card, twisted pair cable
+**Plain:** A small plug-in piece that decides which kind of cable a network device can use.
+**Simple:** An interchangeable camera lens: same body, different glass for different distances.
+
+### twisted pair cable (Cat 5e, Cat 6, Cat 6A, RJ45)
+**Meaning:** Copper network cable whose wire pairs are twisted to cancel interference, graded in categories by the speed and distance they support. Runs are normally limited to 100 metres, and Cat 6A carries 10 gigabit over that full length.
+**Usage:** "The office is wired with Cat 5e, so 10 gigabit to the desks means pulling new cable."
+**Related:** Ethernet, PoE, SFP module, switch
+**Plain:** The ordinary network cable. Its category tells you how fast and how far it can carry data.
+**Simple:** Like water pipes sold in standard widths: the wider grade lets more through over the same distance.
+
+### modem, ONT and router (home internet equipment)
+**Meaning:** The modem or optical network terminal (ONT) converts the provider's signal on cable, telephone line or fibre into Ethernet, while the router shares that connection and separates the home network. Many providers combine them in one box, which can cause double NAT behind your own router.
+**Usage:** "Put the provider box in bridge mode so it acts as a modem only and our router gets the public address."
+**Related:** router, NAT, PPPoE, ISP
+**Plain:** One device translates the signal from the street, the other distributes the internet around the home.
+**Simple:** The modem is the water main connection, the router is the plumbing that feeds every tap.
+
+### ISP (internet service provider)
+**Meaning:** A company that sells access to the internet and assigns customers their addresses. It controls the last mile and its own peering, so a site can be slow for the customers of one provider and fine for everyone else.
+**Usage:** "Only customers of one ISP are affected, so look at the peering before you touch the servers."
+**Related:** IP transit, Peering, CGNAT, modem
+**Plain:** The company that connects your home or office to the internet.
+**Simple:** The company that maintains the road from your driveway to the motorway.
+
+### PPPoE (Point-to-Point Protocol over Ethernet)
+**Meaning:** A protocol many DSL and some fibre providers use to log a customer in with a username and password over Ethernet. Its 8 byte header lowers the usual MTU to 1492, which breaks some connections when path MTU discovery is blocked.
+**Usage:** "Set the MTU to 1492 on the PPPoE interface or some sites will hang after the handshake."
+**Related:** MTU, Path MTU Discovery, ISP, modem
+**Plain:** A way for your router to log in at the internet provider. It uses a little of the space in each data package.
+**Simple:** Stapling an entry pass to every letter, which leaves slightly less room for the letter itself.
+
+### IPAM (IP address management, NetBox)
+**Meaning:** Planning and recording which subnets and addresses are in use, by whom and for what, in a dedicated tool instead of a spreadsheet. As a source of truth it feeds automation and prevents overlapping ranges.
+**Usage:** "Request the range through IPAM, because the last hand-picked VPC block overlapped with the office."
+**Related:** CIDR block, Subnet, network automation, VPC peering
+**Plain:** A central register of which network addresses are taken and which are free.
+**Simple:** The seating plan of a theatre, so the same seat is never sold twice.
+
+### network automation (NetDevOps, network as code)
+**Meaning:** Generating and deploying device configuration from versioned data and templates with tools such as Ansible or Nornir, instead of typing commands on each device. Changes become reviewable and repeatable, but a wrong template hits every device at once.
+**Usage:** "With network automation, adding a VLAN is a pull request, not an evening of SSH sessions."
+**Related:** Infrastructure as Code, IPAM, NETCONF and YANG, Ansible
+**Plain:** Network devices are configured by programs from a central description instead of by hand, one after another.
+**Simple:** Sending one recipe to all branches instead of phoning every cook.
+
+### NETCONF and YANG (RESTCONF)
+**Meaning:** NETCONF is a protocol for reading and changing network device configuration as structured data with transactions, and YANG is the language that models this data. RESTCONF offers the same models over HTTP. Scripts no longer need to parse command-line output.
+**Usage:** "Use NETCONF with candidate commit, so a half-applied change never reaches the router."
+**Related:** network automation, gNMI, SNMP, SDN
+**Plain:** A standard way for programs to read and change network device settings, with a fixed description of every setting.
+**Simple:** A form with labelled boxes instead of a handwritten letter that someone has to interpret.
+
+### gNMI (streaming telemetry)
+**Meaning:** A gRPC-based interface for configuring network devices and subscribing to their state. Devices push updates as values change, which gives finer resolution than polling counters over SNMP every few minutes.
+**Usage:** "SNMP polling missed the burst, so we subscribe to the interface counters over gNMI."
+**Related:** gRPC, SNMP, NETCONF and YANG, microburst
+**Plain:** Network devices report their state continuously by themselves instead of waiting to be asked.
+**Simple:** A live sports ticker instead of phoning the stadium every five minutes for the score.
+
+### out-of-band management (OOB, console server)
+**Meaning:** Administrative access to devices over a separate path, such as a dedicated management network or a mobile-connected console server. It still works when the production network is down, for instance after a bad routing change.
+**Usage:** "We locked ourselves out with that firewall rule and only got back in through out-of-band management."
+**Related:** BMC, Management Plane Protection, Bastion host, SSH
+**Plain:** A separate emergency entrance for administrators that works even when the normal network has failed.
+**Simple:** The fire service key for the lift, which works when the normal buttons do not.

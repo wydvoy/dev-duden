@@ -568,3 +568,24 @@ Recovering undocumented wire formats, state machines and cryptography from captu
 **Related:** RPC (remote procedure call), IDL (interface definition language), COM (Component Object Model), named pipe
 **Plain:** Working out the hidden list of commands a Windows program accepts from other programs, so you can call or test those commands yourself.
 **Simple:** Like reconstructing a restaurant's secret menu by studying what the kitchen knows how to cook.
+
+### FlatBuffers and Cap'n Proto (zero-copy serialization)
+**Meaning:** Binary formats that lay data out so a program can read fields directly from the buffer without a decoding step. For reversers the signs are offsets, small tables and alignment padding instead of a stream of tagged fields.
+**Usage:** "These are offsets into a table, not protobuf tags, so it's probably FlatBuffers."
+**Related:** protobuf, serialization format, MessagePack, alignment
+**Plain:** Data formats that can be read in place, without unpacking them first.
+**Simple:** A bento box: open the lid and take what you want, no unpacking needed.
+
+### CAN bus reversing (DBC file, SavvyCAN)
+**Meaning:** Finding out which messages on a vehicle's CAN bus carry which signals, by recording traffic, operating one function and looking for changed bits. Results are stored in a DBC file, which maps IDs and bits to names and units.
+**Usage:** "Press the brake ten times and see which ID toggles, then add it to the DBC."
+**Related:** CAN bus, differential analysis, packet capture
+**Plain:** Working out what the messages between a car's parts mean by using a feature and watching what changes.
+**Simple:** Finding the right fuse by turning on the lamp and flipping one at a time.
+
+### Lua dissector (Wireshark Lua plugin)
+**Meaning:** A Wireshark protocol decoder written in Lua instead of C. It needs no compiling, so it suits documenting an unknown protocol while you work it out. It runs slower than a built-in dissector.
+**Usage:** "Put what we know so far into a Lua dissector so the whole team can read the captures."
+**Related:** dissector, Wireshark, message format, dissector development
+**Plain:** A short script that teaches a network analysis tool to understand a new language.
+**Simple:** Subtitles you add line by line as you learn the foreign film's language.

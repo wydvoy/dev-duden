@@ -424,3 +424,73 @@
 **Related:** IPC (inter-process communication), socket API (Berkeley sockets, bind, listen, accept, connect)
 **Plain:** A way for two programs on the same computer to talk to each other through a special file, without going through the network.
 **Simple:** Passing a note to a coworker through an internal mail slot instead of sending it by the postal service.
+
+### 0-RTT (early data, zero round-trip resumption)
+**Meaning:** A TLS 1.3 and QUIC feature that lets a returning client send application data in its first flight, saving a round trip. Early data can be replayed by an attacker, so servers should accept it only for requests that are safe to repeat.
+**Usage:** "Allow 0-RTT for GET requests only, a replayed payment POST would be a disaster."
+**Related:** TLS 1.3, QUIC, Session Resumption, replay attack
+**Plain:** A returning visitor can send the request right away without greeting first. Someone could copy that request and send it again.
+**Simple:** A regular ordering "the usual" from the doorway instead of waiting to be seated.
+
+### retransmission timeout (RTO)
+**Meaning:** The time a TCP sender waits for an acknowledgement before resending data, calculated from measured round-trip times and doubled after each failure. Hitting it is far more expensive than fast retransmit, because the sender falls back to a tiny window.
+**Usage:** "The slow requests all cluster just above 200 milliseconds, which smells like a retransmission timeout."
+**Related:** Retransmission, fast retransmit / fast recovery, Exponential Backoff, Congestion Window
+**Plain:** How long the sender waits for a confirmation before sending again. Each failed attempt makes it wait longer.
+**Simple:** Texting "did you get this?" after a minute, then two, then four.
+
+### segmentation offload (TSO, GSO, GRO)
+**Meaning:** Letting the network card or a late stage of the kernel split large buffers into packets, and merge received ones, so the stack handles fewer units. Captures on the host may therefore show packets far larger than the MTU.
+**Usage:** "Those 60 KB packets in tcpdump are just segmentation offload, on the wire they are normal size."
+**Related:** MTU, Checksum Offload, network interface card, tcpdump
+**Plain:** The network hardware cuts big chunks of data into small packages, so the processor has less to do.
+**Simple:** Handing the baker a whole loaf to slice by machine instead of cutting each slice yourself.
+
+### elephant flow (mice flows)
+**Meaning:** A long-lived connection carrying a very large share of the traffic, as opposed to the many short mice flows. Because load balancing usually hashes per connection, two elephant flows on one link can congest it while others sit idle.
+**Usage:** "Two backup jobs hashed onto the same uplink, a textbook elephant flow problem."
+**Related:** ECMP, link aggregation, receive side scaling, Congestion Window
+**Plain:** One huge transfer that uses most of a line while many small ones compete for the rest.
+**Simple:** A wide-load transporter on one motorway lane, with all the small cars stuck behind it.
+
+### microburst
+**Meaning:** A traffic spike lasting microseconds to milliseconds that fills switch buffers and drops packets, although the average utilisation looks low. Ordinary per-minute graphs do not show it.
+**Usage:** "The link averages 20 percent, but a microburst overflows the buffer every time the job fans out."
+**Related:** incast, Tail Drop, Packet Loss, gNMI
+**Plain:** A very short flood of data that overwhelms a device even though it looks almost idle on average.
+**Simple:** A quiet cafe where a whole coach party orders in the same ten seconds.
+
+### incast (TCP incast)
+**Meaning:** Congestion that occurs when many servers answer one requester at the same moment and overflow the buffer of its switch port. It is typical of storage clusters and of queries that fan out to many shards.
+**Usage:** "Adding shards made it slower: all replies arrive together and we hit incast on the aggregator."
+**Related:** microburst, Tail Drop, ECN, fan-out
+**Plain:** Many machines reply to one at the same time and its connection cannot take it.
+**Simple:** A teacher asks a question and the whole class shouts the answer at once.
+
+### L4S (Low Latency, Low Loss, Scalable throughput)
+**Meaning:** An internet architecture, described in RFC 9330, that keeps queues very short by marking packets early with ECN and having senders react in small steps. It targets cloud gaming, calls and other interactive traffic and needs support in sender and bottleneck.
+**Usage:** "Enable L4S on the access gateway and the game stream stops spiking when someone uploads."
+**Related:** ECN, bufferbloat, AQM, TCP congestion control
+**Plain:** A method that keeps waiting lines in the network very short, so calls and games stay responsive during downloads.
+**Simple:** Traffic lights that slow cars early and gently, so a jam never forms at the junction.
+
+### SO_LINGER (linger option)
+**Meaning:** A socket option controlling what close does with unsent data. With a timeout of zero, closing drops the data and sends a reset instead of the normal shutdown, which avoids TIME_WAIT but can lose the end of a response.
+**Usage:** "Clients see connection reset on large replies because someone set SO_LINGER to zero."
+**Related:** TCP RST, TCP connection states, socket API, SO_REUSEADDR / SO_REUSEPORT
+**Plain:** A setting that decides whether a program waits for its last data to be delivered before hanging up.
+**Simple:** Slamming down the phone mid-sentence instead of finishing with goodbye.
+
+### kTLS (kernel TLS)
+**Meaning:** An operating system feature that performs TLS encryption of established connections inside the kernel, while the handshake stays in user space. Servers can then send files without copying them through the application, and some network cards take over the encryption.
+**Usage:** "With kTLS the file server can use sendfile again, even though everything is encrypted."
+**Related:** TLS record layer, segmentation offload, zero-copy, TLS termination
+**Plain:** The operating system itself encrypts the data on its way out, which saves needless copying.
+**Simple:** The post room seals the envelopes itself instead of sending each one back upstairs first.
+
+### Happy Eyeballs
+**Meaning:** An algorithm in which a client tries IPv6 and IPv4 connections nearly in parallel, giving IPv6 a small head start, and uses whichever connects first. It hides broken IPv6 from users, and often from operators too.
+**Usage:** "IPv6 has been dead for a week, but Happy Eyeballs quietly fell back so nobody complained."
+**Related:** dual stack, IPv6, AAAA Record, TCP Handshake
+**Plain:** Your device tries the new and the old kind of address almost together and takes the faster one.
+**Simple:** Calling two taxi firms seconds apart and getting into whichever car arrives first.

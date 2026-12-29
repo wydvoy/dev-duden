@@ -939,3 +939,115 @@ Terms for understanding a binary without running it: disassembly, decompilation,
 **Related:** Swift, demangling, Mach-O, objc_msgSend (Objective-C message dispatch)
 **Plain:** Taking apart apps written in Apple's Swift language, which stores names and types in a compressed, coded way that must be decoded first.
 **Simple:** Like reading a package's shipping label written in abbreviations you first have to expand.
+
+### stack strings (inline-built strings)
+**Meaning:** Text that a program puts together on the stack piece by piece with move instructions instead of storing it whole. It can come from the compiler or be used to hide text, and the normal strings tool misses it.
+**Usage:** "No URLs in the data section, they are built as stack strings, so run FLOSS."
+**Related:** strings, string encryption, FLOSS, stack variable
+**Plain:** Words are assembled letter by letter only while the program runs, so a simple search does not find them.
+**Simple:** A ransom note glued together from single letters at the last minute.
+
+### division by magic number (reciprocal multiplication)
+**Meaning:** A compiler trick that replaces division by a constant with a multiplication by a precomputed number and a shift. In disassembly it looks like odd constants, and decompilers usually turn it back into a division.
+**Usage:** "That 0xCCCCCCCD with a shift is just a division by 10, not a hash."
+**Related:** constant folding, optimization level detection, crypto identification, LEA
+**Plain:** Computers divide slowly, so compilers multiply by a special number instead. In machine code this looks mysterious.
+**Simple:** Taking 20 percent off by multiplying by 0.8 instead of working out the discount.
+
+### finding main (CRT startup code)
+**Meaning:** Locating the program's own main function behind the start-up code that the compiler's runtime runs at the entry point. Clues are the call that receives argc, argv and the environment and the exit call after it. On Linux, main is an argument to __libc_start_main.
+**Usage:** "Don't reverse the CRT startup code, follow the first argument of __libc_start_main."
+**Related:** entry point, startup code, OEP, library identification
+**Plain:** A program first runs some standard set-up code. The interesting part starts later and has to be found.
+**Simple:** Skipping the opening credits to get to where the film begins.
+
+### value set analysis (VSA)
+**Meaning:** A static analysis that estimates which values and addresses each register and memory location can hold at every point. Decompilers use it to resolve jump tables, stack access and indirect calls. The result is an approximation.
+**Usage:** "VSA shows the index is at most seven, so the jump table has eight entries."
+**Related:** data flow, jump table, indirect jump
+**Plain:** The tool works out which values a variable could possibly have, without running the program.
+**Simple:** Knowing a die shows one to six without having to roll it.
+
+### program slicing (backward slice, forward slice)
+**Meaning:** Reducing code to only the instructions that affect a chosen value (backward) or are affected by it (forward). It answers questions such as where a length comes from without reading the whole function.
+**Usage:** "Take a backward slice from the memcpy size to see whether the packet controls it."
+**Related:** def-use chain, data flow, taint analysis, cross-reference
+**Plain:** Showing only those parts of a program that have to do with one particular value.
+**Simple:** Following one thread through a tapestry and ignoring all the others.
+
+### Function ID (FID, Ghidra function identification)
+**Meaning:** Ghidra's database of hashes for known library functions. During analysis, matching functions get their real names, much like IDA's FLIRT signatures. You can build your own databases from libraries you compile.
+**Usage:** "Build a Function ID database from that SDK so its library code gets named automatically."
+**Related:** FLIRT signature, BSim, library identification, Ghidra
+**Plain:** Ghidra recognises common ready-made functions by their fingerprint and labels them for you.
+**Simple:** An app that names a song from a few seconds of music.
+
+### type libraries for reversing (TIL files, GDT archives)
+**Meaning:** Collections of structures, enums and function prototypes that a disassembler applies to a binary. IDA uses TIL files and Ghidra uses data type archives with the ending .gdt. The right one gives system calls correct parameter names and types.
+**Usage:** "Load the driver kit type library, then the IRP fields show up by name."
+**Related:** local types, header file, type propagation, structure recovery
+**Plain:** Ready-made descriptions of data formats that make analysed code much easier to read.
+**Simple:** A phrasebook for one country: with it, the signs suddenly make sense.
+
+### XOR encryption (single-byte XOR, repeating-key XOR)
+**Meaning:** A very simple scheme that combines data with a short key using XOR, common in malware, games and firmware. It is weak: zero bytes reveal the key, and one known piece of text is often enough to recover it.
+**Usage:** "The config is full of 0x5A bytes, so it's probably XOR with that value over zeros."
+**Related:** crypto identification, string decryption, entropy, keystream reuse
+**Plain:** A very weak way of scrambling data with a short secret. Applying it twice gives back the original.
+**Simple:** A light switch: flip it once and it is off, flip it again and it is back.
+
+### RC4 key scheduling (KSA recognition)
+**Meaning:** The set-up loop of the RC4 cipher, easy to spot in disassembly: an array is filled with 0 to 255 and then shuffled with the key. RC4 has no fixed constant tables, so analysts find it by these loops instead of by signatures.
+**Usage:** "Two loops up to 256 and a swap, that's the RC4 key schedule."
+**Related:** FindCrypt, crypto identification, substitution box, keystream reuse
+**Plain:** A typical pattern of steps that gives away one particular old encryption method.
+**Simple:** Recognising a card trick by the way the deck is shuffled.
+
+### substitution box (S-box recognition)
+**Meaning:** A fixed lookup table used by ciphers such as AES. Its known values, 63 7C 77 7B at the start for AES, make the algorithm easy to find in a binary, unless the code computes the table at run time or uses CPU instructions.
+**Usage:** "Search for the AES S-box bytes, their cross-reference leads straight to the encrypt function."
+**Related:** FindCrypt, crypto identification, white-box cryptography, RC4 key scheduling
+**Plain:** A fixed table inside an encryption method. Finding it in a program reveals which method is used.
+**Simple:** Spotting a restaurant chain by the pattern on its napkins.
+
+### white-box cryptography
+**Meaning:** Implementing a cipher so that the key is never visible in memory, usually by merging it into large lookup tables. DRM and payment apps use it. It raises the effort, but many published schemes have been broken by analysis or fault and power-style attacks.
+**Usage:** "There is no key in memory, this is a white-box AES with half a megabyte of tables."
+**Related:** substitution box, obfuscation, power analysis, VMProtect / Themida virtualization
+**Plain:** A secret key is mixed into the program so thoroughly that you cannot simply read it out.
+**Simple:** Baking the secret ingredient into the cake instead of keeping the jar on the shelf.
+
+### PEB walking (module list traversal, PEB_LDR_DATA)
+**Meaning:** Finding loaded DLLs by reading the module lists in the process environment block instead of calling an API. Shellcode and packers do it to locate functions without imports. In x64 code the sign is a read from gs:[60h].
+**Usage:** "It reads gs:[60h] and loops over a list, so that's PEB walking before the API hashing."
+**Related:** PEB, API hashing, segment registers in x64, dynamic API resolution
+**Plain:** A program looks up its loaded libraries in an internal list rather than asking Windows for them.
+**Simple:** Reading the guest list over the receptionist's shoulder instead of asking.
+
+### JavaScript deobfuscation (webcrack, unminify)
+**Meaning:** Making minified or obfuscated JavaScript readable: unpacking bundles, restoring string arrays, simplifying expressions and renaming variables, mostly by transforming the syntax tree. Original names return only if a source map exists.
+**Usage:** "Check for a source map first, otherwise run the bundle through a deobfuscator."
+**Related:** deobfuscation, source map, Electron app reversing, string decryption
+**Plain:** Turning deliberately unreadable website code back into something people can follow.
+**Simple:** Untangling headphone cables: nothing new is added, you can just see where each goes.
+
+### Flutter app reversing (Dart AOT, blutter)
+**Meaning:** Analysing Flutter apps, whose Dart code is compiled ahead of time into a native library, libapp.so on Android. Normal Java tools show almost nothing, so specialised tools such as blutter recover names and object pools for a matching Dart version.
+**Usage:** "The Java part is empty because it's Flutter, look at libapp.so with blutter."
+**Related:** Android native library reversing, jadx, Frida, decompilation
+**Plain:** Apps built with Flutter hide their logic in a different file than usual, so special tools are needed.
+**Simple:** A house where the front door is painted on and the real one is round the back.
+
+### React Native app reversing (Hermes bytecode, JS bundle)
+**Meaning:** Analysing React Native apps by extracting their JavaScript bundle. Older apps contain minified text, and newer ones usually Hermes bytecode, which needs a disassembler or decompiler made for its version.
+**Usage:** "The bundle starts with the Hermes magic, so a JavaScript beautifier won't help."
+**Related:** Hermes, JavaScript deobfuscation, jadx, apktool
+**Plain:** Taking apart apps written in JavaScript, whose code is often stored in a compact special form.
+**Simple:** Opening a letter and finding it written in shorthand.
+
+### installer unpacking (Inno Setup, NSIS, MSI extraction)
+**Meaning:** Taking the files and scripts out of a setup program without running it, with tools such as innoextract, 7-Zip or lessmsi. The install script can also show registry changes and hidden steps.
+**Usage:** "Don't run the setup, unpack it and look at the script first."
+**Related:** unpacking, overlay, triage, PyInstaller extraction
+**Plain:** Getting the contents out of an installation program without installing anything.
+**Simple:** Looking into a parcel through a side flap instead of unpacking it on your table.
