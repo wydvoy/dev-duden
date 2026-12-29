@@ -211,3 +211,94 @@ Terms for building levels, spaces and encounters players move through.
 **Related:** choke point, sightline, cover, level design
 **Plain:** A spot in a game map where players get attacked from many sides with nowhere to hide.
 **Simple:** Like walking into a courtyard while people throw snowballs at you from every window.
+
+### test gym (metrics gym, playground level)
+**Meaning:** A simple level holding every jump distance, slope, wall height and enemy type side by side, used to tune controls and check nothing broke after a change.
+**Usage:** "Run through the test gym after each movement tweak, the four-metre gap must stay jumpable."
+**Related:** character metrics, blockout, tuning knobs, automated gameplay testing
+**Plain:** A practice level where the developers try out every move.
+**Simple:** A driving school's training ground with cones and a small hill.
+
+### bubble diagram (level flow diagram)
+**Meaning:** A quick drawing of areas as circles and connections as lines, made before building, to check order, loops and dead ends.
+**Usage:** "Two of the rooms in the bubble diagram have only one door, add a loop."
+**Related:** level flow, beat chart, blockout, lock and key
+**Plain:** A sketch of a level as circles joined by lines.
+**Simple:** Drawing your family's flat as bubbles before you choose the furniture.
+
+### interest curve (intensity curve)
+**Meaning:** A plan of how exciting an experience is over time: a strong start, rises with pauses between them, a peak near the end and a short calm after it.
+**Usage:** "There are three big fights in a row, put a quiet room in the interest curve."
+**Related:** difficulty curve, beat chart, set piece, silence and dynamic contrast
+**Plain:** A line showing when a game is exciting and when it is calm.
+**Simple:** A roller coaster: slow climbs make the drops better.
+
+### introduce, develop, twist, conclude (kishotenketsu level structure)
+**Meaning:** A four-step way to build a level around one idea: show it safely, use it more seriously, turn it round in a surprising way and finish with a last test.
+**Usage:** "Show the conveyor belt without a pit first, the twist comes in room three."
+**Related:** teach by doing, difficulty curve, beat chart, environmental puzzle
+**Plain:** Teach one idea, make it harder, surprise the player with it, then finish.
+**Simple:** Learning a dance step, then doing it faster, then backwards, then on stage.
+
+### vista (reveal view, landmark shot)
+**Meaning:** A framed view, often after a narrow passage, that shows a goal or landmark and gives the player direction and reward.
+**Usage:** "Bend the tunnel so the vista opens on the castle and not on the car park."
+**Related:** weenie, leading lines, golden path, composition
+**Plain:** A beautiful view, placed so that you see where to go.
+**Simple:** Coming round a mountain bend and suddenly seeing the sea.
+
+### framing with architecture and light
+**Meaning:** Using doorways, arches, lines and brighter areas to lead the eye to what matters, instead of arrows and markers.
+**Usage:** "Kill the marker, put a warm lamp in the doorway and dim the hall."
+**Related:** leading lines, signposting, rim light, value hierarchy
+**Plain:** Using light and shapes to show players where to look.
+**Simple:** A spotlight on the singer in a dark theatre.
+
+### denied space and foreshadowing (seen but unreachable)
+**Meaning:** Showing a place or reward before it can be reached, which creates a goal and makes the later arrival satisfying.
+**Usage:** "Let them see the chest behind the bars in the first minute."
+**Related:** gating, backtracking, vista, metroidvania
+**Plain:** Letting you see something that you can't get yet.
+**Simple:** A cake in the shop window an hour before opening.
+
+### negative space (rest area, visual rest)
+**Meaning:** Deliberately empty or calm areas in a level or picture that make the important parts stand out and give the player time to breathe.
+**Usage:** "The room is full of props, leave some negative space around the lever."
+**Related:** clutter, composition, interest curve, set dressing
+**Plain:** Empty room left on purpose.
+**Simple:** The white margin that makes a page easy to read.
+
+### level loop (loop-back design)
+**Meaning:** A layout that leads back to a known place by a new route, saving a dull walk back and helping players understand how the space fits together.
+**Usage:** "End the mine with a lift to the entrance, that closes the level loop."
+**Related:** shortcuts, backtracking, hub world, level flow
+**Plain:** A path that brings you back to where you began.
+**Simple:** A round walk instead of going back along the same road.
+
+### combat space readability (arena readability)
+**Meaning:** Making it clear within a second where enemies, cover, exits and dangers are, through contrast, lighting, height and few distracting details.
+**Usage:** "I died because the archers blend into the brick, lighten the wall behind them."
+**Related:** readability, silhouette readability, combat arena, visual noise
+**Plain:** Seeing at a glance what matters in a fight.
+**Simple:** A football pitch: green floor, white lines, bright shirts.
+
+### visual noise (busy detail)
+**Meaning:** Too much fine detail or contrast everywhere, so that players can't tell the important from the decoration. Simplifying surfaces is often better than adding highlights.
+**Usage:** "Lower the contrast in the grass texture, the visual noise hides the pickups."
+**Related:** clutter, readability, value hierarchy, negative space
+**Plain:** So much detail that you can't find the important thing.
+**Simple:** Looking for your keys on a very messy desk.
+
+### gated tutorial area (safe first level)
+**Meaning:** An opening space that lets players try each action without danger and moves on only after they have used it, ideally without text boxes.
+**Usage:** "The first gap has a floor under it, so nobody dies while learning to jump."
+**Related:** first-time user experience, teach by doing, gating, difficulty curve
+**Plain:** A safe beginning where you learn the controls.
+**Simple:** The shallow end of the pool.
+
+### diegetic guidance (wayfinding through the world)
+**Meaning:** Leading players with things that belong to the world, such as wind, birds, footprints or light, instead of interface markers.
+**Usage:** "The wind blowing towards the goal is the best diegetic guidance I've seen."
+**Related:** signposting, diegetic interface, breadcrumbing, framing with architecture and light
+**Plain:** The world itself shows you the way.
+**Simple:** Following the smell of bread to the bakery.

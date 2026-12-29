@@ -312,3 +312,31 @@
 **Related:** variable jump height, air control, invincibility frames (i-frames), coyote time (ledge grace period)
 **Plain:** Two common moves in action games: jumping again while already in the air, and a quick burst of speed in one direction.
 **Simple:** Like pushing off a floating step mid-jump, or a sudden sprint burst to dodge a ball.
+
+### animation-driven vs code-driven movement
+**Meaning:** Whether the animation's root motion or the game's code decides how a character moves. Animation-driven looks grounded, while code-driven reacts faster and is simpler online.
+**Usage:** "Keep walking code-driven and use root motion only for attacks."
+**Related:** root motion, in-place animation, responsiveness, foot planting / foot locking
+**Plain:** Does the picture lead the movement, or does the code?
+**Simple:** Dancing to the music, or having the music follow your feet.
+
+### backwards walk bug (reversed walk cycle)
+**Meaning:** An animation fault in which the legs step the opposite way to the movement, caused by a mirrored axis, a negative playback speed or a model facing the wrong direction.
+**Usage:** "The farmer moonwalks; the model faces plus Z, so rotate it 180 degrees at import."
+**Related:** walk cycle and run cycle, Y-up vs Z-up, stride scaling and foot sliding, animation clip
+**Plain:** The legs walk one way while the body goes the other.
+**Simple:** Moonwalking by accident.
+
+### squash on landing (landing recovery)
+**Meaning:** A short compression of the body, a dip of the camera, dust and sound when a character touches down, scaled by fall speed. It gives jumps weight without taking control away.
+**Usage:** "Scale the landing squash by fall speed, a small hop shouldn't kick up dust."
+**Related:** squash and stretch, weight, step events, camera damping
+**Plain:** The body dips for a moment when it lands.
+**Simple:** Bending your knees after jumping off a wall.
+
+### game polish checklist (polish pass list)
+**Meaning:** A list of the small things that separate a prototype from a finished game: sounds for every action, transitions, empty states, pause, settings, error cases and first and last minutes.
+**Usage:** "Go through the polish checklist: there's still no sound on the back button."
+**Related:** art pass, juice, vertical slice, quality of life feature
+**Plain:** A list of small details to check before a game feels finished.
+**Simple:** Checking for toothpaste on your shirt before the interview.
