@@ -475,3 +475,80 @@
 **Related:** NIST SP 800-61 (Computer Security Incident Handling Guide), Containment phase, Eradication phase, Lessons learned phase
 **Plain:** A six-step plan for handling security incidents: get ready, spot the problem, stop it spreading, remove it, get back to normal, and learn from it.
 **Simple:** Handling a kitchen fire: keep an extinguisher, notice smoke, close the door, put it out, clean up, then fix the faulty toaster.
+
+### patient zero (first compromised host)
+**Meaning:** The first system or account compromised in an incident. Finding it reveals the entry route and the true start date, so you know which logs and backups can still be trusted.
+**Usage:** "The alerts start on Monday, but patient zero was a contractor laptop three weeks earlier."
+**Related:** Initial access (initial access vector), Scoping (determining incident scope), Dwell time, Incident timeline (response timeline)
+**Plain:** The first computer or account the attacker got into. Everything else spread from there.
+**Simple:** Tracing a cold through the office back to the first person who sneezed.
+
+### krbtgt reset (double krbtgt password reset)
+**Meaning:** Changing the password of the Active Directory krbtgt account twice, so that forged golden tickets stop working. Two changes are needed because the previous password stays valid; rushing the second one breaks legitimate tickets and replication.
+**Usage:** "Do the second krbtgt reset only after replication is done and the old tickets have expired."
+**Related:** golden ticket, Kerberos, Credential reset (forced password reset), Eradication phase
+**Plain:** Changing the secret that signs all login tickets on a company network. It must be done twice to shut out forged tickets.
+**Simple:** The door accepts this year's and last year's stamp, so the stamp must change twice.
+
+### out-of-band communication (OOB comms)
+**Meaning:** Coordinating an incident over a channel independent of the affected environment, such as a separate chat tenant or phone tree. Intruders with mailbox or chat access otherwise read the response plan.
+**Usage:** "They have an admin mailbox, so move to out-of-band communication before we discuss containment."
+**Related:** Incident bridge (war room), Communications lead, business email compromise (BEC)
+**Plain:** Using a separate way to talk during an attack, in case the intruder is reading the normal one.
+**Simple:** A thief has stolen one of the police radios, so the officers switch to their phones.
+
+### GDPR 72-hour breach notification (Article 33 notification)
+**Meaning:** The GDPR duty to report a personal data breach to the supervisory authority without undue delay and, where feasible, within 72 hours of becoming aware, unless a risk to people is unlikely. Details may follow in stages, and high risk also means informing the people affected.
+**Usage:** "Send the first notice with what we know now, Article 33 lets us add details after the 72 hours."
+**Related:** Regulatory notification, NIS2 incident reporting, Impact assessment, Decision log
+**Plain:** EU law gives companies about three days to tell the authorities when personal data has leaked and people could be harmed.
+**Simple:** Reporting a car accident promptly with the basic facts, and sending the repair report later.
+
+### NIS2 incident reporting (24/72 hour reporting)
+**Meaning:** The staged reporting duty for essential and important entities under the EU NIS2 directive: an early warning within 24 hours of becoming aware of a significant incident, a notification within 72 hours and a final report within one month of that notification.
+**Usage:** "The early warning is due in 24 hours, it only has to say whether we suspect an attack and whether other countries could be affected."
+**Related:** GDPR 72-hour breach notification, CRA vulnerability reporting, Regulatory notification, CSIRT / CERT (response team)
+**Plain:** EU rules make important organisations report serious cyber incidents in steps: a quick warning, then details, then a full report.
+**Simple:** A ship sends a short distress call first, a position report next, and the full log later.
+
+### CRA vulnerability reporting (Cyber Resilience Act reporting)
+**Meaning:** The EU Cyber Resilience Act duty, applying since 11 September 2026, for makers of products with digital elements to report actively exploited vulnerabilities and severe incidents. Deadlines are 24 hours for a warning and 72 hours for a notification, through ENISA's Single Reporting Platform.
+**Usage:** "A customer confirms exploitation in the wild, so the CRA clock for the 24 hour warning is running."
+**Related:** NIS2 incident reporting, 0day / N-day, security advisory, Regulatory notification
+**Plain:** Companies selling digital products in the EU must quickly report flaws that attackers are already using.
+**Simple:** A toy maker must alert the authorities the day it learns children are getting hurt, before the fix exists.
+
+### SEC Form 8-K Item 1.05 (material cybersecurity incident disclosure)
+**Meaning:** The US rule requiring listed companies to disclose a cybersecurity incident within four business days after deciding it is material. The clock starts at the materiality decision, which must itself be made without unreasonable delay.
+**Usage:** "Legal decides on materiality today, and from then we have four business days for the 8-K."
+**Related:** Regulatory notification, Impact assessment, Stakeholder notification, GDPR 72-hour breach notification
+**Plain:** Companies on the US stock market must publicly report a serious cyberattack within days of judging it important to investors.
+**Simple:** The countdown starts when the referee calls the foul, not when the shirt was pulled.
+
+### cyber insurance
+**Meaning:** Insurance that covers costs of security incidents such as forensics, recovery, legal help and business interruption. Policies require controls like MFA, contain exclusions, and often demand early notice and the use of approved response firms.
+**Usage:** "Call the cyber insurance hotline before hiring anyone, the policy only pays for approved firms."
+**Related:** IR retainer (incident response retainer), ransomware response, Incident response plan
+**Plain:** Insurance against the cost of cyberattacks. It pays only if you met the security conditions and followed the rules.
+**Simple:** Fire insurance that asks about your smoke detectors, and refuses to pay if they had no batteries.
+
+### ransomware negotiation (ransom negotiation)
+**Meaning:** Communication with an extortion group, usually by specialists, to buy time, verify stolen data and possibly reduce the demand. Paying gives no guarantee of deletion or working recovery, and payments to sanctioned groups can be illegal.
+**Usage:** "The negotiator asks for proof of data first, which gives us two more days to test the backups."
+**Related:** ransomware response, double extortion, decryptor (decryption tool), Attacker communications handling
+**Plain:** Specialists talk to the criminals to gain time and facts, whether or not the victim ever pays.
+**Simple:** A trained negotiator keeps the kidnapper talking while the others search the building.
+
+### decryptor (decryption tool)
+**Meaning:** A program that restores files encrypted by ransomware, supplied by the attackers after payment or released free when researchers or police obtain the keys. It is often slow and can damage files, so work on copies.
+**Usage:** "Check whether a free decryptor exists for this family before anyone talks about paying."
+**Related:** ransomware, ransomware negotiation, immutable backup, malware family
+**Plain:** A tool that unlocks files that ransomware had scrambled. Sometimes experts publish one for free.
+**Simple:** The burglar's key fits, but it scratches the lock, so try it on the spare door first.
+
+### NIST CSF (NIST Cybersecurity Framework)
+**Meaning:** A voluntary framework from NIST that organises security outcomes. Version 2.0, from 2024, has six functions: Govern, Identify, Protect, Detect, Respond and Recover. It describes what to achieve, not which product or control to use.
+**Usage:** "We score well on Protect in the CSF, and badly on Detect and Recover."
+**Related:** NIST SP 800-61 (Computer Security Incident Handling Guide), IR lifecycle (NIST phases), MITRE ATT&CK framework
+**Plain:** A widely used outline of what good cybersecurity covers, from planning through to recovering after an attack.
+**Simple:** A school report with six subjects, showing where you are strong and where you need tutoring.

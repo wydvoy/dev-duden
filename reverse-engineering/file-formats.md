@@ -736,3 +736,10 @@ How executables and libraries are laid out on disk and in memory: PE, ELF, Mach-
 **Related:** TLS callbacks (thread-local storage callbacks), PE (Portable Executable), thread-local storage (TLS), break on entry (initial breakpoint, entry breakpoint)
 **Plain:** A section of a Windows program file that sets up per-thread storage and can list code to run even before the program's normal start.
 **Simple:** Like an opening act listed on the ticket that plays before the main band takes the stage.
+
+### Rich header
+**Meaning:** An undocumented block between the DOS stub and the PE header, written by Microsoft's linker, that lists the build tools and how many objects each produced. It is lightly XOR-encoded and helps to link related binaries, but can be forged or removed.
+**Usage:** "Both samples have the same Rich header, so they probably came from the same build setup."
+**Related:** DOS header, PE header, compiler fingerprinting, imphash
+**Plain:** A hidden note in Windows programs that records which tools built them.
+**Simple:** The maker's marks under a table that show which workshop's tools were used.

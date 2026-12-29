@@ -1287,3 +1287,220 @@
 **Related:** FFT (fast Fourier transform), spectral method, compression, a-trous filter (edge-avoiding wavelet filter)
 **Plain:** A way of analyzing a signal that shows both which frequencies are present and when they happen, at several levels of detail.
 **Simple:** Like sheet music, which shows which notes play and exactly when, instead of just listing all the notes used.
+
+### differential-algebraic equation (DAE)
+**Meaning:** A system that mixes differential equations with algebraic constraints that must hold at every moment, as in circuits, multibody mechanics and chemical processes. Many need implicit solvers, consistent starting values and sometimes index reduction.
+**Usage:** "The pendulum in Cartesian coordinates is a DAE, so an ordinary explicit solver drifts off the rod."
+**Related:** ordinary differential equation, BDF, constrained optimization, SUNDIALS
+**Plain:** Equations that describe change over time, combined with rules that must be fulfilled at every moment.
+**Simple:** A train moves according to its engine, but it must also stay on the rails every second.
+
+### event detection (zero-crossing detection)
+**Meaning:** Finding the exact time during an ODE integration when a condition is met, such as a ball touching the ground, by locating the sign change of a function. The solver can then stop or change the state there.
+**Usage:** "Add event detection for the bounce, otherwise the ball sinks into the floor for one step."
+**Related:** ODE solver, root finding, dense output, adaptive time stepping
+**Plain:** The simulation finds the precise moment something happens, not just the nearest calculation step.
+**Simple:** A photo finish that shows exactly when the runner crossed the line, not just between which two pictures.
+
+### dense output (continuous extension)
+**Meaning:** An interpolant supplied by an ODE solver that gives accurate values between its steps. Results can be sampled at any time without forcing the solver to take smaller steps.
+**Usage:** "Use dense output for the plot instead of setting a tiny maximum step."
+**Related:** ODE solver, adaptive time stepping, event detection, spline interpolation
+**Plain:** The solver can report good values for any moment, even between the points it actually calculated.
+**Simple:** A smooth line through a hiker's logged points tells you roughly where they were at noon.
+
+### shooting method (multiple shooting)
+**Meaning:** Solving a boundary value problem by guessing the missing initial values, integrating to the other end and correcting the guess until the end condition fits. Multiple shooting splits the interval to make it less sensitive.
+**Usage:** "Single shooting blows up on this orbit transfer, use multiple shooting with ten segments."
+**Related:** initial value problem / boundary value problem, root finding, ODE solver, Newton method
+**Plain:** You guess how to start, see where you end up and correct the start until you hit the target.
+**Simple:** Throwing a paper ball at a bin and adjusting the angle after every miss.
+
+### IMEX method (implicit-explicit time stepping)
+**Meaning:** A time integration scheme that treats the stiff part of an equation implicitly and the rest explicitly. It allows larger steps than a fully explicit method and often avoids solving a full nonlinear system.
+**Usage:** "Diffusion goes implicit and advection explicit, a classic IMEX method."
+**Related:** explicit vs implicit time stepping, stiffness, splitting methods, Runge-Kutta method
+**Plain:** The difficult part of a calculation is handled with a careful, costly method, and the easy part with a quick one.
+**Simple:** You hand-wash the silk shirt and throw everything else in the machine.
+
+### strong stability preserving method (SSP, SSP Runge-Kutta)
+**Meaning:** A time integrator that keeps the nonlinear stability properties of simple forward Euler steps, such as not creating new oscillations near shocks. The standard partner for TVD and WENO schemes.
+**Usage:** "Use a third-order SSP Runge-Kutta with the limiter, the classic scheme overshoots at the shock."
+**Related:** total variation diminishing, WENO scheme, Runge-Kutta method, shock capturing
+**Plain:** A way of stepping through time that doesn't add false wiggles near sudden jumps.
+**Simple:** Copying a drawing in several passes without ever adding a line that wasn't there.
+
+### WENO scheme (weighted essentially non-oscillatory)
+**Meaning:** A high-order reconstruction that blends several candidate stencils and gives those crossing a discontinuity almost no weight. It stays accurate in smooth regions without strong oscillations at shocks, at a higher cost per cell.
+**Usage:** "Fifth-order WENO keeps the vortices that our second-order scheme smears out."
+**Related:** flux limiter, shock capturing, MUSCL scheme, stencil
+**Plain:** A precise method that automatically avoids looking across sudden jumps, where the result would go wrong.
+**Simple:** Asking several witnesses and mostly ignoring those whose view was blocked by a wall.
+
+### MUSCL scheme (slope reconstruction)
+**Meaning:** A finite volume technique that raises accuracy to second order by replacing the constant value in each cell with a limited linear slope before fluxes are computed. The limiter prevents overshoots near jumps.
+**Usage:** "Switch from first-order upwind to MUSCL, the contact surface is too smeared."
+**Related:** finite volume method, flux limiter, Godunov scheme / Riemann solver, WENO scheme
+**Plain:** Each small cell gets a slope instead of one flat value, so the picture becomes sharper without many more cells.
+**Simple:** Replacing stair steps with short ramps gives a truer picture of the hill.
+
+### material point method (MPM)
+**Meaning:** A simulation method in which particles carry mass, velocity and deformation, while forces are computed on a temporary background grid each step. It handles snow, sand, mud and large deformation without tangled meshes.
+**Usage:** "The mesh tangles in the landslide case, try the material point method."
+**Related:** particle-in-cell (PIC) method, mesh-free / meshless method, smoothed-particle hydrodynamics, constitutive model
+**Plain:** The material is made of many small points that briefly meet on a grid to work out the forces. It is good for snow and sand.
+**Simple:** Dancers remember their own moves, but line up on floor tiles each beat to see who bumps whom.
+
+### domain decomposition solver (Schwarz method, FETI)
+**Meaning:** A solver or preconditioner that splits a problem into subdomains, solves them in parallel and iterates until the interfaces agree. A small coarse problem is usually needed to stay efficient with many subdomains.
+**Usage:** "Iterations grow with the core count because our Schwarz method has no coarse level."
+**Related:** domain decomposition, preconditioner, Schur complement, algebraic multigrid
+**Plain:** A large problem is cut into regions that are solved separately. The regions then compare their borders and correct themselves until everything fits.
+**Simple:** Neighbors each paint their stretch of a long mural and keep adjusting the edges until they match.
+
+### MINRES (minimal residual method)
+**Meaning:** A Krylov solver for symmetric systems that may be indefinite, where conjugate gradients can fail. It minimizes the residual with short recurrences, so memory use stays constant.
+**Usage:** "The Stokes system is symmetric but indefinite, so take MINRES instead of CG."
+**Related:** Krylov subspace method, conjugate gradient method, GMRES, saddle-point problem
+**Plain:** A step-by-step method for a certain kind of large equation system that a more common method can't handle reliably.
+**Simple:** A mountain bike for the stretch of road where the faster racing bike would slip.
+
+### Anderson acceleration (Anderson mixing)
+**Meaning:** A way to speed up fixed-point iterations by combining several previous iterates so that their combined residual is as small as possible. It often helps coupled or self-consistent calculations without needing a Jacobian.
+**Usage:** "With Anderson acceleration the coupling converges in 8 iterations instead of 60."
+**Related:** Picard iteration, quasi-Newton methods, nonlinear solver, multiphysics coupling
+**Plain:** Instead of only using the last attempt, the method mixes several earlier attempts cleverly to get to the answer sooner.
+**Simple:** Tuning a recipe by comparing your last five batches, not just the latest one.
+
+### augmented Lagrangian method (method of multipliers)
+**Meaning:** A constrained optimization method that adds both a multiplier term and a quadratic penalty for violated constraints. It reaches accurate solutions without the extreme penalty values that ruin conditioning.
+**Usage:** "Pure penalty contact is too soft or too stiff, use an augmented Lagrangian method."
+**Related:** constrained optimization, ADMM, contact mechanics, conditioning
+**Plain:** Breaking a rule costs points, and the cost is adjusted each round until the rules are respected.
+**Simple:** A landlord raises the late fee step by step until the rent arrives on time.
+
+### ADMM (alternating direction method of multipliers)
+**Meaning:** An optimization algorithm that splits a problem into easier parts, solves them in turn and uses multipliers to force agreement. It suits distributed and large-scale convex problems, reaching moderate accuracy quickly and high accuracy slowly.
+**Usage:** "Split the data term and the sparsity term and let ADMM alternate between them."
+**Related:** convex optimization, augmented Lagrangian method, quadratic programming, splitting methods
+**Plain:** A big problem is split into simpler ones that take turns. A shared correction makes sure that their answers agree in the end.
+**Simple:** Two people plan a trip, one choosing dates and one hotels, until both plans fit together.
+
+### interior-point method (barrier method)
+**Meaning:** An optimization method that approaches the solution through the inside of the allowed region, using a barrier that grows near the limits. It solves large linear and convex problems in few but expensive iterations.
+**Usage:** "For this one-off large model the interior-point method beats simplex, but it can't warm start well."
+**Related:** linear programming, convex optimization, constrained optimization, sparse direct solver
+**Plain:** The search for the best solution stays inside the allowed area and is pushed away from its edges until the end.
+**Simple:** Steering a boat through a canal by keeping off the walls until you reach the dock.
+
+### branch and bound (branch and cut)
+**Meaning:** A search method for discrete optimization that splits a problem into cases and discards every case whose best possible result can't beat the solution already found. Adding cutting planes gives branch and cut.
+**Usage:** "Branch and bound found a good schedule in a minute and spent an hour proving it optimal."
+**Related:** mixed-integer programming, linear programming, optimality gap, simulated annealing
+**Plain:** All possibilities are divided into groups, and whole groups are dropped when they can't be better than the best find so far.
+**Simple:** Searching for the cheapest flight, you skip an airline whose lowest fare already exceeds your best offer.
+
+### optimality gap (MIP gap)
+**Meaning:** The relative difference between the best solution found and the best bound proven possible. Solvers stop when it falls below a limit, so a result with a 2 percent gap may already be optimal, just not proven.
+**Usage:** "Set the optimality gap to one percent, the last bit takes hours."
+**Related:** branch and bound, mixed-integer programming, convergence tolerance, HiGHS
+**Plain:** It says how far the current answer could be from the best one at most.
+**Simple:** You paid 102 euros, and you know that nobody could have got it below 100.
+
+### simulated annealing (SA)
+**Meaning:** A randomized optimization method that sometimes accepts worse solutions, with a probability that shrinks as a temperature value is lowered. This helps it leave local minima, but gives no practical guarantee of the best result.
+**Usage:** "Simulated annealing places the sensors well enough, and it's 40 lines of code."
+**Related:** Metropolis-Hastings and Gibbs sampling, evolutionary algorithm, numerical optimization, branch and bound
+**Plain:** A search that is allowed to try worse options at first and becomes stricter over time. This way it doesn't get stuck too early.
+**Simple:** Shaking a box of puzzle pieces hard at first and then more and more gently until they settle.
+
+### evolutionary algorithm (genetic algorithm, CMA-ES)
+**Meaning:** An optimization method that keeps a population of candidate solutions and improves it by selection, mutation and recombination. It needs no gradients and tolerates noise, but uses many evaluations. CMA-ES also adapts the shape of its search distribution.
+**Usage:** "The simulator has no gradients, so let CMA-ES tune the eight parameters overnight."
+**Related:** numerical optimization, Nelder-Mead method, simulated annealing, multi-objective optimisation
+**Plain:** Many solutions compete, and the best are combined and slightly changed to form the next generation.
+**Simple:** Breeding roses: keep the prettiest, cross them and repeat every season.
+
+### HiGHS (linear and mixed-integer solver)
+**Meaning:** An open-source solver for linear, mixed-integer and convex quadratic programs. SciPy uses it for linprog and milp, and many modeling tools support it. Commercial solvers such as Gurobi are often faster on hard integer models.
+**Usage:** "Prototype with HiGHS, and buy a Gurobi license only if the nightly plan takes too long."
+**Related:** linear programming, mixed-integer programming, branch and bound, optimality gap
+**Plain:** Free software that finds the best plan when there are many limits, for example for schedules or transport.
+**Simple:** A tireless planner who fits all deliveries into the fewest trucks and never forgets a rule.
+
+### inverse problem (parameter identification)
+**Meaning:** Working backwards from observed effects to the causes or parameters that produced them, as in tomography or seismic imaging. Often ill-posed: small measurement errors can change the answer a lot, so extra assumptions are needed.
+**Usage:** "Finding the conductivity from surface temperatures is an inverse problem, so we need regularization."
+**Related:** well-posed problem / ill-posed problem, Tikhonov regularization, full-waveform inversion, adjoint method
+**Plain:** From the result, you try to find out what caused it. Several causes may fit almost equally well.
+**Simple:** Guessing the shape of an animal only from its shadow on the wall.
+
+### Tikhonov regularization (ridge regularization)
+**Meaning:** Stabilizing an ill-posed or ill-conditioned problem by adding a penalty on the size or roughness of the solution. A larger weight gives smoother but more biased results, so the weight has to be chosen carefully.
+**Usage:** "Without Tikhonov regularization the deconvolution just amplifies the noise."
+**Related:** inverse problem, least-squares problem, conditioning / condition number, truncated SVD
+**Plain:** A calculation is told to prefer calm, simple answers. That stops small errors from causing wild results.
+**Simple:** Training wheels: a bit less freedom, but no more falling over at every bump.
+
+### Gaussian process regression (GP regression, kriging)
+**Meaning:** Predicting unknown values from data by treating the function as a random process with a chosen covariance. It returns an uncertainty with every prediction, but exact training cost grows with the cube of the number of points.
+**Usage:** "Use Gaussian process regression as the emulator, we only have 80 simulation runs and need error bars."
+**Related:** surrogate model, radial basis function interpolation, uncertainty quantification, Bayesian optimization
+**Plain:** A method that estimates values between measurements and also says how sure it is. The further from a measurement, the less sure it gets.
+**Simple:** A local who describes nearby streets confidently, but says "I think" about the far side of town.
+
+### radial basis function interpolation (RBF interpolation)
+**Meaning:** Interpolating scattered data with a weighted sum of functions that depend only on the distance to each data point. It needs no grid and works in many dimensions, but the full system is dense and can be badly conditioned.
+**Usage:** "Transfer the pressure between the two meshes with radial basis function interpolation."
+**Related:** spline interpolation, Gaussian process regression, mesh-free / meshless method, conditioning
+**Plain:** Estimating values between irregularly placed points, where every point influences its surroundings according to distance.
+**Simple:** Campfires in a field: how warm you are depends on how far each fire is.
+
+### PCHIP (monotone cubic interpolation, shape-preserving interpolation)
+**Meaning:** Piecewise cubic interpolation that chooses slopes so the curve doesn't overshoot between data points. Smoother than straight lines and safer than an ordinary cubic spline for data such as concentrations that must not go negative.
+**Usage:** "The spline dips below zero between samples, use PCHIP."
+**Related:** spline interpolation, Runge's phenomenon, curve fitting, SciPy
+**Plain:** A smooth curve through all points that never swings above or below its neighbors without reason.
+**Simple:** A careful driver follows the bends smoothly without ever drifting off the lane.
+
+### bilinear and trilinear interpolation (multilinear interpolation)
+**Meaning:** Estimating a value inside a grid cell from its corners by linear interpolation along each axis in turn: four corners in 2D, eight in 3D. Fast and continuous, but with visible kinks at cell borders.
+**Usage:** "Sample the wind field with trilinear interpolation at the particle position."
+**Related:** spline interpolation, regridding / remapping, mesh / grid, semi-Lagrangian scheme
+**Plain:** A value inside a square or cube is mixed from the values at its corners. The nearest corner counts most.
+**Simple:** Standing in a room with a different radiator in each corner: the closest one decides most of what you feel.
+
+### spectral window (window function, Hann window, Hamming window)
+**Meaning:** A weighting curve that fades a signal segment out at both ends before a Fourier transform to reduce spectral leakage. The price is a wider main peak, so closely spaced frequencies are harder to separate.
+**Usage:** "Apply a Hann window before the FFT, the segment doesn't contain whole periods."
+**Related:** spectral leakage, FFT, power spectral density, filtering
+**Plain:** A piece of a signal is faded in and out before its frequencies are measured. Otherwise the hard cut creates false tones.
+**Simple:** Fading a song in and out, so the clip doesn't start and end with a loud click.
+
+### power spectral density (PSD, Welch's method)
+**Meaning:** How a signal's power is distributed over frequency, per unit of frequency. It is often estimated with Welch's method, which averages the spectra of overlapping windowed segments to reduce noise.
+**Usage:** "The power spectral density shows a peak at 50 Hz, so it's mains hum."
+**Related:** FFT, spectral window, spectral leakage, Nyquist-Shannon sampling theorem
+**Plain:** A chart that shows how strongly each frequency is present in a signal.
+**Simple:** The dancing bars on a stereo that show how much bass and treble the music has.
+
+### Savitzky-Golay filter (polynomial smoothing)
+**Meaning:** Smoothing data by fitting a low-degree polynomial to a sliding window and taking its value at the center. It preserves peak height and width better than a moving average and can also deliver derivatives.
+**Usage:** "Use a Savitzky-Golay filter on the spectra, the moving average flattens the peaks."
+**Related:** FIR / IIR filter, curve fitting, numerical differentiation, least-squares problem
+**Plain:** Noisy measurements are smoothed piece by piece with small fitted curves, so real peaks stay visible.
+**Simple:** Tracing a shaky line with a flexible ruler, which removes the wobble but keeps the bends.
+
+### Laplace transform (s-domain)
+**Meaning:** An integral transform that turns linear differential equations with constant coefficients into algebraic equations in a complex variable s. It underlies transfer functions in control engineering; the Z-transform is its counterpart for sampled signals.
+**Usage:** "Take the Laplace transform and read the damping straight from the poles."
+**Related:** Fourier transform, ordinary differential equation, linear system, convolution
+**Plain:** A mathematical translation that turns hard equations about change into simpler ones. The answer is then translated back.
+**Simple:** You translate a riddle into a language where the answer is obvious, then translate that answer back.
+
+### Green's function (impulse response, fundamental solution)
+**Meaning:** The response of a linear problem to a single point source. The solution for any source follows by summing or integrating these responses, which is the basis of boundary element methods.
+**Usage:** "We know the Green's function for the half-space, so no volume mesh is needed."
+**Related:** boundary element method, convolution, Poisson equation
+**Plain:** If you know the effect of one single point, you can add up many such effects to get the whole picture.
+**Simple:** Know the ripple of one raindrop on a pond, and you can add up the pattern of a whole shower.

@@ -440,3 +440,45 @@
 **Related:** provenance (build provenance), SBOM (software bill of materials), supply chain security (software supply chain, SBOM)
 **Plain:** A graded checklist that proves software was built honestly from the right source code. Higher levels mean it is harder for anyone to tamper with the build.
 **Simple:** Food safety grades on a restaurant door: higher grades mean stricter checks on how meals are made.
+
+### pinning actions to a commit SHA
+**Meaning:** Referencing third-party CI actions by full commit hash instead of a movable tag such as v4. In several supply chain attacks tags were redirected to malicious code that read secrets from the build. Update bots can keep the hashes current.
+**Usage:** "Pin that action to a commit SHA, whoever controls the tag controls our release token."
+**Related:** GitHub Actions, Secret Scanning, dependency update bot, SLSA
+**Plain:** You refer to one exact, unchangeable version of outside code instead of a label that can be moved.
+**Simple:** Ordering by serial number, because a label on the shelf can be swapped overnight.
+
+### reusable workflow and composite action
+**Meaning:** Two ways to share CI logic. A reusable workflow is called as a whole and brings its own jobs and runners, while a composite action bundles several steps into one step inside an existing job.
+**Usage:** "Three repos share only the setup steps, so make it a composite action, not a reusable workflow."
+**Related:** GitHub Actions, Pipeline Template, Job, Pipeline as Code
+**Plain:** Repeated build steps are stored once and used by many projects.
+**Simple:** A composite action is a sauce you add to your dish, a reusable workflow is a complete delivered meal.
+
+### OIDC cloud login in CI (keyless deployment)
+**Meaning:** Letting a pipeline exchange a signed identity token for short-lived cloud credentials, so no permanent access key is stored in CI. The trust rule must check repository and branch, or other pipelines on the same platform could use the role.
+**Usage:** "Delete the stored access key, the deploy job now signs in to the cloud over OIDC."
+**Related:** OIDC federation, Assume role / STS, CI/CD variables, Temporary credentials
+**Plain:** The build system proves who it is and gets access for a few minutes instead of owning a permanent key.
+**Simple:** Showing your ID for a visitor badge that expires at noon, instead of keeping a copied key.
+
+### service container (CI database container)
+**Meaning:** A helper container such as a database that the CI system starts next to a job and removes afterwards. It gives integration tests a real, clean dependency. Without a health check, tests may start before the database is ready.
+**Usage:** "Run the tests against Postgres in a service container instead of mocking the queries."
+**Related:** GitHub Actions, GitLab CI/CD, integration test, container healthcheck
+**Plain:** For the duration of a test, a fresh database is started beside it and thrown away afterwards.
+**Simple:** A practice dummy for a first aid course, clean for each class.
+
+### Tekton and Argo Workflows (Kubernetes-native pipelines)
+**Meaning:** Pipeline engines that define steps as Kubernetes objects and run each task in a pod. Tekton focuses on CI/CD building blocks, and Argo Workflows is also popular for data and machine learning jobs. Passing files between steps needs a shared volume or artifact store.
+**Usage:** "The training pipeline already runs in the cluster, so Argo Workflows is the natural fit."
+**Related:** CRD, Pod, CI/CD Tool, Argo CD
+**Plain:** Work steps run one after another as small programs directly in the cluster.
+**Simple:** A factory line where each station is a pop-up booth that disappears once its step is done.
+
+### Argo Rollouts and Flagger (progressive delivery controllers)
+**Meaning:** Kubernetes controllers that shift traffic to a new version step by step, compare metrics such as error rate, and go back automatically when they worsen. The result is only as good as the metric, and low traffic gives no meaningful comparison.
+**Usage:** "Argo Rollouts stopped the canary at 20 percent because the error rate doubled."
+**Related:** progressive delivery, Canary Deployment, Rollback, Deployment
+**Plain:** A new version gets visitors little by little. If errors rise, the old one takes over again by itself.
+**Simple:** Testing bath water with a toe, then a foot, and pulling back if it burns.

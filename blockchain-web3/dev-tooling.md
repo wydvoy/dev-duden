@@ -99,3 +99,52 @@ Terms for the languages, frameworks and tools used to build and test smart contr
 **Related:** gas estimation (eth_estimateGas), mainnet fork (fork testing), Approval Phishing
 **Plain:** Transaction simulation runs a blockchain transaction in a pretend mode first, showing what would happen, like which tokens move, before anyone commits to it.
 **Simple:** Like a store showing your basket total and delivery date before you press Pay.
+
+### Ethereum JSON-RPC (eth_call, eth_sendRawTransaction)
+**Meaning:** The standard request interface of Ethereum clients. Methods such as eth_call run a contract read without a transaction, while eth_sendRawTransaction submits a signed one; providers may differ in limits and support for tracing methods.
+**Usage:** "Try it with eth_call first, you get the revert reason without paying gas."
+**Related:** JSON-RPC, RPC node provider, eth_getLogs, gas estimation
+**Plain:** The common set of questions and commands an app can send to an Ethereum computer.
+**Simple:** A restaurant menu with numbered dishes: every branch understands an order for number seven.
+
+### eth_getLogs (log query)
+**Meaning:** The JSON-RPC method that returns contract events matching a block range, address and topics. Providers cap the range or result size, so indexers split the history into chunks and re-read recent blocks to handle reorganisations.
+**Usage:** "eth_getLogs times out over the full history, so page through it in block ranges."
+**Related:** event topics and indexed parameters, blockchain indexer, reorg
+**Plain:** A command that searches the blockchain's event history. Very large searches must be split up.
+**Simple:** Asking an archive for one month of newspapers at a time because the trolley holds no more.
+
+### transaction trace (debug_traceTransaction, call trace)
+**Meaning:** A detailed replay of a transaction showing internal calls, opcodes, gas use and state changes that the receipt does not contain. It requires a node with tracing enabled and access to the needed historical state.
+**Usage:** "The receipt just says reverted, pull the transaction trace to see which inner call failed."
+**Related:** transaction receipt, Ethereum JSON-RPC, archive node, opcodes
+**Plain:** A step-by-step replay that shows what happened inside a transaction and where it failed.
+**Simple:** Slow-motion replay of a domino run, showing exactly which piece failed to fall.
+
+### Echidna and Medusa (property-based contract fuzzers)
+**Meaning:** Smart contract fuzzers that generate sequences of calls to try to break properties the developer has written. Medusa is the newer, Go-based tool with parallel fuzzing, and both can find bugs that need several steps.
+**Usage:** "Give Echidna the rule that total shares never exceed deposits and let it run overnight."
+**Related:** Fuzzing (Contract Fuzzing), invariant testing, Halmos and Certora Prover, Foundry
+**Plain:** Tools that try thousands of random actions to break a rule you have set for your contract.
+**Simple:** Letting a hundred toddlers loose on a toy to see whether it really is unbreakable.
+
+### Halmos and Certora Prover (contract verification tools)
+**Meaning:** Tools that check stated properties mathematically instead of with sample inputs. Halmos symbolically executes Foundry-style tests, while Certora Prover checks rules written in its own specification language. Results are only as good as the rules and assumptions.
+**Usage:** "Fuzzing found nothing, so prove the share accounting with Halmos or the Certora Prover."
+**Related:** formal verification, symbolic execution, Echidna and Medusa, invariant testing
+**Plain:** Tools that try to prove a contract always obeys a rule, rather than testing a few cases.
+**Simple:** Proving with geometry that a table cannot wobble, rather than leaning on it a few times.
+
+### wagmi (React hooks for Ethereum)
+**Meaning:** A TypeScript library, built on viem, with React hooks and other framework bindings for connecting wallets, reading contracts and sending transactions. Wallet connection kits such as RainbowKit build on it.
+**Usage:** "Use wagmi's hooks for the connection state instead of touching window.ethereum yourself."
+**Related:** ethers.js / viem / web3.js, connect wallet, EIP-6963
+**Plain:** A set of building blocks that helps website developers add crypto wallets and contract functions.
+**Simple:** A pre-wired light switch: you fit it to the wall without dealing with the cables behind it.
+
+### Dune (on-chain SQL analytics)
+**Meaning:** A platform that decodes blockchain data into tables that can be queried with SQL and shared as dashboards. It is suited to analysis rather than live application back ends, and results depend on how contracts and wallets are labelled.
+**Usage:** "Check weekly active wallets on Dune before we build our own indexer."
+**Related:** blockchain analytics, blockchain indexer, TVL
+**Plain:** A website for searching blockchain data and turning it into charts.
+**Simple:** A public library's reading room for ledgers, with a clerk who draws graphs on request.

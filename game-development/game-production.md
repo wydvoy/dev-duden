@@ -274,3 +274,73 @@ Terms for how games are planned, built and shipped as a team.
 **Related:** bug triage, severity, zero bug release, technical debt
 **Plain:** Labels a team gives to bugs it has decided to leave in the game, either for good or until a later update.
 **Simple:** Like moving into a new flat with a squeaky door you decide to live with for now.
+
+### gameplay programmer
+**Meaning:** The programmer who implements what the player does and feels: movement, combat, abilities, cameras and interactions, together with designers. The code changes often, so tunable values and fast iteration matter more than perfect architecture.
+**Usage:** "Pair the gameplay programmer with the designer for a day; the jump will be right by evening."
+**Related:** game feel, tuning knobs, engine programmer, player verbs
+**Plain:** The person who writes the code for what happens when you press a button in a game.
+**Simple:** Like a toy maker who keeps bending the spring until the frog jumps just right.
+
+### engine and tools programmer (engine programmer, tools programmer)
+**Meaning:** Engine programmers build the underlying systems such as rendering, memory, streaming and platform support, while tools programmers build editors and pipelines for the team. Both have the other developers as their users.
+**Usage:** "The tools programmer saved each artist twenty minutes a day with one import button."
+**Related:** game engine, asset pipeline, gameplay programmer, technical artist
+**Plain:** Programmers who build the machinery behind a game and the tools colleagues use to make it.
+**Simple:** One builds the kitchen, one sharpens the knives, and the others can finally cook.
+
+### systems designer and economy designer (numbers designer)
+**Meaning:** Designers who create the rules and numbers behind a game, such as combat, progression, crafting, rewards and prices, and test how they interact. Spreadsheets and simulations are as much their tools as the editor.
+**Usage:** "Ask the systems designer whether the new sword breaks the upgrade curve before we ship it."
+**Related:** balance spreadsheet, core loop, damage formula, virtual currency sinks and faucets
+**Plain:** People who design the rules, numbers and rewards that hold a game together.
+**Simple:** Like whoever invents a board game's prices and dice rules, instead of drawing the board.
+
+### compatibility testing (hardware matrix testing)
+**Meaning:** Running a game on a chosen range of graphics cards, drivers, operating systems, screens and controllers to find problems limited to certain setups. The selection is based on what players really own.
+**Usage:** "It only crashes on one laptop GPU; add that model to the compatibility matrix."
+**Related:** device tiers / hardware tiers, test plan and test cases, QA tester, crash reporting
+**Plain:** Trying a game on many different computers and devices to see where it breaks.
+**Simple:** Like trying a new key in every door of the building, not just in your own.
+
+### monkey testing (random input testing)
+**Meaning:** Automatically sending random inputs to a game for hours to provoke crashes, soft locks and leaks that planned tests miss. Recording the random seed or the inputs is vital, or a found crash cannot be repeated.
+**Usage:** "The monkey test found a crash after six hours of opening and closing the map."
+**Related:** soak test, automated gameplay testing, fuzzing, exploratory testing
+**Plain:** Letting a program press random buttons to see whether the game falls over.
+**Simple:** Like handing the remote control to a toddler: if it survives the afternoon, it's robust.
+
+### performance test run (automated flythrough, perf test)
+**Meaning:** An automated trip through a level along fixed paths or positions that records frame time and memory for every build. Comparing the results shows which change made the game slower.
+**Usage:** "The nightly perf run shows the market dropped three milliseconds since Tuesday's build."
+**Related:** frame budget, build farm / CI for games, regression test, rail camera
+**Plain:** A robot tour through the game that measures how smoothly each place runs.
+**Simple:** Like driving the same test route every night and noting the fuel used, so a leak shows at once.
+
+### playtest survey (post-playtest questionnaire)
+**Meaning:** A short set of questions given after a play session, mixing ratings with open answers. It captures feelings and memory, but should be compared with what observers saw, because players often misjudge why they struggled.
+**Usage:** "Eighty percent say it was easy in the survey, but the recordings show them stuck for ten minutes."
+**Related:** playtesting, games user research, focus testing, play heatmap
+**Plain:** Questions players answer after trying a game, to learn how it felt.
+**Simple:** Like asking guests about dinner while also checking what they left on their plates.
+
+### kill your darlings (cutting features)
+**Meaning:** The advice to remove ideas one loves when they do not serve the game. In production it is a scope decision: a cut made early is cheap, while a cut near release wastes art, code and testing.
+**Usage:** "The boat level is beautiful and nobody finishes it; time to kill our darlings."
+**Related:** scope creep, cut content, design pillars, focus testing
+**Plain:** Being willing to throw away your favourite idea if the whole gets better without it.
+**Simple:** Like taking your cleverest joke out of a wedding speech because it stops the story dead.
+
+### asset list (asset tracker, content list)
+**Meaning:** A table of everything a game needs, such as models, sounds, animations and texts, with owner, status, priority and estimate. It turns a vague vision into countable work and exposes impossible scope early.
+**Usage:** "The asset list says 240 props and one prop artist, so let's cut before we start."
+**Related:** asset pipeline, outsourcing, art budget, game producer
+**Plain:** A list of every picture, sound and model that a game needs, and who is making it.
+**Simple:** Like the shopping list for a feast: writing it down is when you notice the oven is too small.
+
+### work for hire (contract development)
+**Meaning:** An arrangement in which a studio builds a game or part of one for a client for a fee, while the client normally owns the result. It pays the bills with low risk, but brings little or no share of later success.
+**Usage:** "Work for hire keeps the lights on this year, but we want our own IP next."
+**Related:** publisher and developer, outsourcing, milestone payment, intellectual property
+**Plain:** Making a game for someone else for a fixed payment, while they keep the rights.
+**Simple:** Like painting a house for money: you get paid, but you don't get to live in it.

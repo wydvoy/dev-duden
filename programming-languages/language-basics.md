@@ -533,3 +533,52 @@ The basic building blocks shared by most programming languages.
 **Related:** tagged union, union type (union type), type punning, struct (structure, record type)
 **Plain:** A storage slot that can hold one of several kinds of values, but only one at a time, and it doesn't remember which kind it holds.
 **Simple:** One small locker used for either shoes or a coat; if you forget which you put in, you might reach for the wrong thing.
+
+### closure
+**Meaning:** A function together with the variables it uses from the scope where it was created, which stay available even after that scope has returned. Closures enable callbacks and private state, but they can also keep large objects alive or share one loop variable by accident.
+**Usage:** "The handler is a closure over the user object, so that object stays in memory until we remove the listener."
+**Related:** lambda capture, scope, higher-order function, first-class
+**Plain:** A piece of code that remembers the values around it when it was made. It can still use them later, somewhere else.
+**Simple:** A packed lunch: you left the kitchen hours ago, but what you took from it is still with you.
+
+### namespace (code namespace)
+**Meaning:** A named scope that groups identifiers so the same name can be used in different parts of a program without conflict. Languages express it with namespaces, packages or modules; importing everything from one brings the collisions back.
+**Usage:** "Move those helpers into their own namespace, because `Log` now clashes with the vendor library."
+**Related:** scope, identifier, package, module
+**Plain:** A way to group names in a program so two things can share a name without being mixed up.
+**Simple:** Two streets named Main Street cause no confusion once you add the city.
+
+### tuple (pair)
+**Meaning:** A fixed-size, ordered group of values that may have different types, usually accessed by position or by unpacking. It is handy for returning several values; once the positions need explaining, a named struct is clearer.
+**Usage:** "Return a tuple of status and body for now, but make it a struct if we add a third value."
+**Related:** struct, destructuring, product type, return value
+**Plain:** A small fixed bundle of values kept in a set order, such as a name and an age.
+**Simple:** Map coordinates: always two numbers, and swapping them puts you in the wrong country.
+
+### function signature (method signature)
+**Meaning:** The part of a function's declaration that tells callers how to use it: its name, parameter types and order, and usually its return type and declared errors. Changing it can break every caller; what counts for overloading differs by language, and Java ignores the return type.
+**Usage:** "Keep the function signature as it is and add a second function, or every plugin will stop compiling."
+**Related:** function, parameter vs argument, function overloading, arity
+**Plain:** The outside description of a piece of code: what it is called, what it needs and what it gives back.
+**Simple:** The plug shape on an appliance: change it and none of the old sockets fit.
+
+### arity
+**Meaning:** The number of arguments a function or operator takes: unary for one, binary for two, variadic for any number. In some languages, such as Erlang and Elixir, functions with the same name but different arity are different functions.
+**Usage:** "The callback is called with three arguments but its arity is two, so the index gets dropped."
+**Related:** variadic function, currying, parameter vs argument, function overloading
+**Plain:** How many inputs a piece of code expects.
+**Simple:** A seesaw needs two riders, a swing needs one, and a bus takes as many as turn up.
+
+### main function (program entry function)
+**Meaning:** The function a program's own code starts in, such as main in C, Rust, Go and Java. The runtime sets things up before calling it, so global constructors and library initialization may already have run by then, and its result often becomes the exit code.
+**Usage:** "Keep the main function tiny: parse the arguments, build the app and return its exit code."
+**Related:** entry point, startup code, exit code, standard streams
+**Plain:** The place where a program begins its own work.
+**Simple:** The front door on opening day: staff already switched on the lights, but visitors start here.
+
+### zero-cost abstraction
+**Meaning:** A high-level language feature that compiles to code as efficient as an equivalent handwritten low-level version, so you pay nothing at runtime for using it. It is a design goal of C++ and Rust; compile time, binary size and unoptimized builds can still pay a price.
+**Usage:** "Iterators are a zero-cost abstraction in release builds, but the debug build of this loop is ten times slower."
+**Related:** monomorphization, inline function, iterator, C++
+**Plain:** A convenient way of writing code that does not make the finished program any slower.
+**Simple:** A shortcut on the map that is no longer than the route an expert would have walked anyway.

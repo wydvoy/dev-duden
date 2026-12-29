@@ -99,3 +99,66 @@ Terms for story, dialogue and narrative systems in games.
 **Related:** dialogue system, branching narrative, storylets, scripting language
 **Plain:** A simple text format writers use to write game conversations with choices, which the game can then run directly.
 **Simple:** Like a play script with notes like 'if the hero said yes, skip to scene 4'.
+
+### audio log (collectible note, found document)
+**Meaning:** Story told through found recordings, letters or notes that players pick up at their own pace. Audio logs can play while exploring, but logs that explain everything replace showing with telling.
+**Usage:** "Let the audio log keep playing while they walk, otherwise everyone skips it."
+**Related:** environmental storytelling, lore and codex, collectibles, narrative design
+**Plain:** Notes and recordings lying around in a game that tell you what happened there.
+**Simple:** Like finding old letters in an attic and slowly working out the family secret.
+
+### illusion of choice (false choice)
+**Meaning:** Options that seem to matter but lead to the same outcome, used to give players a sense of influence without the cost of full branches. It works while reactions acknowledge the pick and collapses when players compare notes.
+**Usage:** "Both doors lead to the same room, but at least let the guard comment on the choice."
+**Related:** branching narrative, player agency, meaningful choice, branch and bottleneck
+**Plain:** A decision that feels important although the result is the same either way.
+**Simple:** Like asking a toddler whether they want to go to bed hopping or walking.
+
+### branch and bottleneck (foldback structure)
+**Meaning:** A story structure in which paths split and then rejoin at key events, while variables remember what the player did. It keeps content manageable and still lets later scenes react to earlier choices.
+**Usage:** "Use branch and bottleneck: three ways into the castle, one throne room, different dialogue."
+**Related:** branching narrative, illusion of choice, story flags, golden path
+**Plain:** The story splits into several paths that all meet again at important moments.
+**Simple:** Like a hike with several trails that all pass through the same mountain hut for lunch.
+
+### story flags (narrative state, quest variables)
+**Meaning:** Stored values that record what has happened, such as a met character or a kept promise, and which dialogue and quests check. Without naming rules and a list they become contradictory and hard to test.
+**Usage:** "The baker greets you as a stranger because nobody sets the met-baker flag in the side quest."
+**Related:** dialogue system, quest system, save systems, storylets
+**Plain:** Little notes the game keeps about what you've done, so characters can react later.
+**Simple:** Like a waiter's notepad: no onions, birthday, already paid. Everyone who reads it knows how to act.
+
+### exposition (info dump)
+**Meaning:** Information about the world and earlier events that players need to understand the story. Delivered in long blocks it becomes an info dump, so good games spread it across play, conflict and places.
+**Usage:** "Cut the two-minute exposition; let the burned village and one line from the smith do the job."
+**Related:** environmental storytelling, lore and codex, teach by doing, cutscene
+**Plain:** Background facts the audience needs to follow the story.
+**Simple:** Like explaining the family tree at a wedding: one hint at a time, or people's eyes glaze over.
+
+### three-act structure (setup, confrontation, resolution)
+**Meaning:** A classic plot model that introduces the situation, escalates the conflict and then resolves it. In games the long middle dominates, so quests and gameplay need their own smaller arcs to keep it moving.
+**Usage:** "Act two is twenty hours long, so give every region its own little three-act structure."
+**Related:** story beat, hero's journey, interest curve, beat chart
+**Plain:** A story in three parts: beginning, struggle and ending.
+**Simple:** Cat climbs tree, cat can't get down, firefighter arrives: that's all three acts.
+
+### hero's journey (monomyth)
+**Meaning:** A story pattern in which a hero leaves an ordinary world, faces trials with helpers and enemies and returns changed. It fits levelling and quests well, but followed step by step it feels predictable.
+**Usage:** "We're following the hero's journey so closely that testers predicted the mentor's death."
+**Related:** three-act structure, story beat, quest system, character arc
+**Plain:** An old story pattern: someone leaves home, survives adventures and comes back a different person.
+**Simple:** Like a school exchange year in epic form: a nervous goodbye, odd food, new friends, and a changed you.
+
+### character arc
+**Meaning:** The inner change of a character over a story, for example from selfish to loyal. In games it must fit with what the player does in between, or the character's growth feels like it happens to someone else.
+**Usage:** "Her arc is about trust, so let the player hand her the key instead of showing it in a cutscene."
+**Related:** story beat, companion, ludonarrative dissonance, hero's journey
+**Plain:** How a person in a story changes on the inside from beginning to end.
+**Simple:** Like the grumpy neighbour who, by the last page, is baking you a cake.
+
+### MacGuffin
+**Meaning:** An object everyone in the story wants and that drives the plot, although what it actually is hardly matters. In games players expect an object they chased for hours to do something, so a pure MacGuffin can disappoint.
+**Usage:** "The crystal is a MacGuffin right now; at least let players use it in the last level."
+**Related:** fetch quest, story beat, exposition, main quest and side quests
+**Plain:** A thing all the characters chase, whose exact purpose hardly matters.
+**Simple:** Like the last chair in musical chairs: nobody needs that chair, but everyone runs.

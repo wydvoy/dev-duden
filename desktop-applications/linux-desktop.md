@@ -57,3 +57,80 @@ Terms for Linux display servers, desktop environments and app packaging.
 **Related:** XDG directories (Linux), MIME type, portal (Flatpak portal), default app
 **Plain:** A Linux command that opens a file or web link in whatever app you normally use for it.
 **Simple:** Telling a receptionist "please pass this to whoever handles invoices" rather than naming a person.
+
+### GObject (GLib)
+**Meaning:** The C object system beneath GTK and GNOME, providing classes, properties, signals and reference counting. Introspection data generated from it lets languages such as Python, Rust and JavaScript use the same libraries.
+**Usage:** "The Python bindings come from GObject introspection, so nobody writes them by hand."
+**Related:** GTK, signal-slot, reference counting, QObject
+**Plain:** The foundation that lets GNOME building blocks work together and be used from many programming languages.
+**Simple:** A shared set of brick studs, so pieces from different boxes click together.
+
+### GSettings (dconf)
+**Meaning:** GNOME's API for app and desktop preferences, based on typed schemas and usually stored in the dconf database. A missing or uncompiled schema makes the app abort at startup.
+**Usage:** "It crashes on launch because the GSettings schema wasn't compiled during install."
+**Related:** preferences storage, registry key, GTK, defaults
+**Plain:** The place where many Linux desktop programs keep their settings, with rules for what each may contain.
+**Simple:** A form that accepts only a number in the age box.
+
+### Blueprint (GTK markup compiler)
+**Meaning:** A concise markup language for GTK interfaces that compiles to GtkBuilder XML. It is much easier to read and edit by hand than the XML it generates.
+**Usage:** "Write the new dialog in Blueprint rather than by hand in GtkBuilder XML."
+**Related:** GTK, libadwaita, XAML, QML
+**Plain:** A short, readable way to describe windows and buttons for Linux apps.
+**Simple:** Writing a shopping list instead of filling in the shop's twenty-field order form.
+
+### GNOME Shell extension
+**Meaning:** A JavaScript add-on that changes the GNOME desktop itself, for example by adding panel items. It runs inside the shell process and often needs updating for new GNOME releases.
+**Usage:** "The tray icon is only there because the distro ships a GNOME Shell extension for it."
+**Related:** desktop environment, appindicator, plugin, compositor
+**Plain:** An add-on that changes how the GNOME desktop looks or works.
+**Simple:** A custom dashboard fitted in your car that may not fit next year's model.
+
+### Kirigami
+**Meaning:** A KDE framework of Qt Quick components for apps that adapt between phone and desktop, following KDE's interface guidelines.
+**Usage:** "Kirigami moves the sidebar into a drawer on narrow windows for us."
+**Related:** Qt Quick, QML, libadwaita, desktop environment
+**Plain:** A set of ready-made parts for KDE apps that fit both small and large screens.
+**Simple:** A folding table that suits both a balcony and a dining room.
+
+### layer shell (wlr-layer-shell)
+**Meaning:** A Wayland protocol extension that lets panels, docks, wallpapers and overlays attach to screen edges in fixed layers. Support varies: GNOME's compositor does not implement it.
+**Usage:** "The launcher uses layer shell, so it won't work on GNOME."
+**Related:** Wayland, wlroots, compositor, always on top
+**Plain:** A set of rules that lets things like taskbars and wallpapers sit at fixed places on some Linux desktops.
+**Simple:** Theatre scenery: the backdrop hangs behind and the curtain in front, whatever the actors do.
+
+### wlroots (Sway, Hyprland)
+**Meaning:** A modular C library of building blocks for writing Wayland compositors. Sway is built on it, and Hyprland began with it before moving to its own backend.
+**Usage:** "Screen capture works on wlroots compositors through a different protocol than on GNOME."
+**Related:** Wayland, compositor, tiling window manager, layer shell
+**Plain:** A kit of parts that developers use to build their own Linux desktop window systems.
+**Simple:** A car chassis that small workshops buy to build their own models on.
+
+### tiling window manager (i3, Sway, Hyprland)
+**Meaning:** A window manager that arranges windows side by side to fill the screen without overlap, mostly controlled from the keyboard. Apps should cope with sudden resizes and sizes they did not ask for.
+**Usage:** "Our dialog looks broken in a tiling window manager because it assumes a fixed size."
+**Related:** window manager, Wayland, wlroots, window snapping / tiling integration
+**Plain:** A desktop that automatically lines up windows like tiles so none cover each other.
+**Simple:** A tray with compartments that adjust themselves whenever you add another dish.
+
+### display manager (login manager, GDM, SDDM)
+**Meaning:** The Linux service that shows the graphical login screen, authenticates the user and starts the chosen desktop session. Users often pick between desktops or session types there.
+**Usage:** "Choose the Plasma session in the display manager before you log in."
+**Related:** desktop environment, Wayland, systemd, session lock / unlock handling
+**Plain:** The program that shows the login screen on a Linux computer and then starts the desktop.
+**Simple:** A hotel receptionist who checks your name and shows you to your chosen room.
+
+### fractional scaling (display scaling at 125 or 150 percent)
+**Meaning:** Scaling the interface by a non-integer factor for displays between standard and double density. Apps without proper support are scaled as a bitmap and look blurry.
+**Usage:** "The app is blurry at 150 percent because it runs through XWayland without fractional scaling."
+**Related:** HiDPI display, DPI awareness, Wayland, XWayland
+**Plain:** Makes everything on screen a bit bigger by an in-between amount, such as one and a half times.
+**Simple:** Trousers offered in half sizes, because one is too tight and the next too loose.
+
+### glibc compatibility (glibc version mismatch)
+**Meaning:** A Linux binary needs a glibc at least as new as the symbol versions it was linked against, so software built on a new distribution fails on older ones. Building on an old base system avoids it.
+**Usage:** "Build the AppImage on the oldest supported distro, or users hit a glibc version error."
+**Related:** AppImage, Flatpak, ABI, musl
+**Plain:** A Linux program built on a new system may refuse to run on an older one.
+**Simple:** A document saved in this year's format that last year's program cannot open.

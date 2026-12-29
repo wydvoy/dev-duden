@@ -734,3 +734,52 @@
 **Related:** retargeting, T-pose vs A-pose (reference pose for retargeting), IK/FK (Inverse/Forward Kinematics), retargeting ground offset
 **Plain:** A tool that copies animations from one character to another with a different body shape, so a short character's hands still land in the right spot.
 **Simple:** Like tailoring one dance routine for a taller partner so their hands still meet in the same place.
+
+### line of action
+**Meaning:** An imaginary curve running through a pose from head to foot that gives it direction and energy. Strong poses follow one clear curve, and reversing it between key poses makes movement feel powerful.
+**Usage:** "His punch looks stiff because the line of action is straight; bend him back like a bow first."
+**Related:** pose-to-pose vs straight-ahead animation, arcs, silhouette readability, anticipation
+**Plain:** One sweeping line through a body that makes a pose look lively.
+**Simple:** Draw a letter C, then hang a stick figure on it: it already looks as if it's throwing something.
+
+### contact, down, passing and up poses (walk cycle keys)
+**Meaning:** The four key poses of each step: heel contact, lowest point as weight lands, one leg passing the other, and highest point. Setting these before adding in-betweens gives a walk weight and rhythm.
+**Usage:** "The walk floats because the down pose isn't lower than the contact."
+**Related:** walk cycle and run cycle, blocking pass and spline pass, timing and spacing, foot planting
+**Plain:** The four main moments of a step that animators draw first.
+**Simple:** Pause a video of someone walking four times per step, and you've got the whole recipe.
+
+### moving hold
+**Meaning:** A pose that is held but keeps drifting slightly, with breath, small settling or a slow push further into the pose. A completely frozen 3D character looks dead at once, while drawn animation tolerates still frames better.
+**Usage:** "Don't freeze him for twelve frames; give it a moving hold with a bit of settle."
+**Related:** idle animation, timing and spacing, additive animation, 12 principles of animation
+**Plain:** Holding a pose while still moving a tiny bit, so the character doesn't look frozen.
+**Simple:** Like a street performer playing a statue: look closely and the chest still rises.
+
+### bone influences per vertex (max skin influences)
+**Meaning:** The number of bones allowed to move one vertex, commonly four in real-time work, with eight available for faces or detailed cloth. Extra influences are dropped or cost more, and the remaining weights must add up to one.
+**Usage:** "The export cut it to four influences and now the shoulder dents; clean the weights by hand."
+**Related:** skin weights, skinning / vertex skinning, linear blend skinning vs dual quaternion skinning, facial rig with blendshapes
+**Plain:** How many digital bones may pull on one point of a character's skin.
+**Simple:** Like a tent canvas point tied to four ropes: a fifth rope hardly helps and still has to be carried.
+
+### root bone (skeleton root)
+**Meaning:** The top bone of a skeleton, usually on the ground between the feet, from which all others descend. Root motion is read from it, so it must be separate from the hips and keep clean orientation and scale.
+**Usage:** "The character slides because the motion is on the pelvis, not on the root bone."
+**Related:** root motion, bone, retargeting, skeletal animation
+**Plain:** The main bone of a digital skeleton that carries the whole character.
+**Simple:** Like the base of a chess piece: move the base and everything on top comes along.
+
+### weapon hand IK (left-hand IK, off-hand IK)
+**Meaning:** Using inverse kinematics to keep the support hand on a weapon's grip whatever its size, with a target point on each weapon. It avoids separate animations for every gun but must fade out during reloads.
+**Usage:** "Fade the left-hand IK during the reload, or the hand stays glued to the barrel."
+**Related:** two-bone IK solver, socket, animation montage, aim offset
+**Plain:** The game moves a character's second hand so that it always grips the weapon correctly.
+**Simple:** Like a parent's hand that keeps finding the bike saddle whatever size the bike is.
+
+### first-person arms (FP arms, viewmodel animation)
+**Meaning:** Separate arm and weapon models animated for the first-person camera, often drawn with their own field of view. They can be exaggerated because only the player sees them, while others see the full third-person body.
+**Usage:** "The reload looks great in the first-person arms, but the third-person body doesn't reload at all."
+**Related:** first-person camera, camera stacking, weapon sway and bob, animation montage
+**Plain:** The hands and weapon you see at the bottom of the screen, made only for your own view.
+**Simple:** Like a puppet theatre where only the hands are finished, because the audience never sees the rest.

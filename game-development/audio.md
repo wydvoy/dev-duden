@@ -545,3 +545,52 @@
 **Related:** adaptive music, procedural audio, musical quantization, granular synthesis
 **Plain:** Music that the game makes up as you play.
 **Simple:** Wind chimes: always in tune, never twice the same.
+
+### sound concurrency (max instances, voice limiting per sound)
+**Meaning:** A rule that limits how many copies of the same sound or group may play at once and what happens beyond that, such as stopping the oldest. It prevents twenty explosions from becoming one distorted wall of noise.
+**Usage:** "Set footstep concurrency to six and drop the quietest; the crowd is eating all our voices."
+**Related:** voice stealing and virtual voices, audio priority and distance culling, object pooling, compression, limiting, and gating
+**Plain:** A limit on how often the same sound can play at the same time.
+**Simple:** Like a teacher who lets three children speak at once at most, so you can still understand something.
+
+### leitmotif (character theme)
+**Meaning:** A short recurring musical phrase linked to a character, place or idea. By changing its tempo, instrument or key, the score can remind players of someone or hint at a twist without a word.
+**Usage:** "Play the villain's leitmotif on a music box in the first village; attentive players will notice."
+**Related:** adaptive music, music stem, foreshadowing, stinger
+**Plain:** A little tune that belongs to a character and returns whenever they matter.
+**Simple:** Like recognising a friend by their knock before you open the door.
+
+### soundscape (ambient sound design)
+**Meaning:** The complete acoustic picture of a place: constant background, random details such as birds or creaks, and distant events, layered and changing with time or weather. It tells players where they are even with closed eyes.
+**Usage:** "The forest soundscape needs silence before the wolf, so mute the birds ten seconds earlier."
+**Related:** ambience bed, audio spline emitters, silence and dynamic contrast, reverb zone
+**Plain:** All the background sounds that together make a place feel real.
+**Simple:** Close your eyes at a railway station: rolling cases, a far-off announcement, pigeons. You know exactly where you are.
+
+### walla (crowd murmur)
+**Meaning:** Unintelligible background chatter recorded or assembled to suggest a crowd. Single recognisable words stand out badly when looped, so it is kept vague and enriched with occasional separate shouts or laughs.
+**Usage:** "One voice in the walla says pizza every eleven seconds; cut it out."
+**Related:** ambience bed, barks, soundscape, loop points and crossfade loops
+**Plain:** The murmur of many people talking, in which no single word can be understood.
+**Simple:** Like a restaurant heard through the wall: plenty of voices, not one sentence.
+
+### whoosh and riser (movement and tension sounds)
+**Meaning:** Two building blocks of sound design: a whoosh is a short air sound for fast movement such as swings or menu changes, and a riser is a sound that climbs in pitch or volume to build tension before a hit.
+**Usage:** "The whoosh has to peak just before the blade connects, not after."
+**Related:** sound layering, stinger, transient and tail, slash trail mesh
+**Plain:** One is the swish of something moving fast, the other a rising sound that says something is about to happen.
+**Simple:** A whoosh is the swing of a skipping rope; a riser is the roller coaster clanking up to the top.
+
+### scratch VO (temp voice, placeholder dialogue)
+**Meaning:** Quick temporary voice recordings by the team, or synthetic voices, used to test timing, length and clarity of lines before actors are booked. Each file must be tracked so that none ships by accident.
+**Usage:** "Record scratch VO this week, because half these lines will be rewritten after the playtest."
+**Related:** voice-over pipeline, placeholder audio, barks, cutscene
+**Plain:** Rough voice recordings used until the real actors record the lines.
+**Simple:** Like humming the melody to the band before the singer arrives.
+
+### AudioWorklet (browser audio thread)
+**Meaning:** A Web Audio feature that runs custom JavaScript or WebAssembly audio processing on the audio rendering thread. It replaces the old ScriptProcessorNode and avoids crackle when the main thread is busy.
+**Usage:** "Move the synth into an AudioWorklet; every garbage collection currently clicks."
+**Related:** Web Audio API, procedural audio, audio unlock, WebAssembly
+**Plain:** A way for web pages to create sound in a separate lane, so that it doesn't stutter.
+**Simple:** Like giving the drummer a separate room, so that arguments in the kitchen don't break the beat.

@@ -356,3 +356,59 @@
 **Related:** microVM (Firecracker), hypervisor, library OS, container
 **Plain:** A program packaged with just the bare minimum of operating system it needs, so it runs as a tiny, fast, single-purpose virtual computer.
 **Simple:** Like a food truck carrying only what one dish needs, instead of a full restaurant kitchen.
+
+### confidential VM (AMD SEV-SNP, Intel TDX)
+**Meaning:** A virtual machine whose memory is encrypted by the processor, so that the hypervisor and cloud operator cannot read it. Remote attestation proves to the owner that it really runs in this mode. It does not protect against flaws in the guest itself.
+**Usage:** "Release the key only after the confidential VM has passed attestation."
+**Related:** Confidential computing, TEE, Hypervisor Type 1, KMS
+**Plain:** A rented virtual computer whose working memory even the landlord cannot look into.
+**Simple:** A hotel room whose safe not even the manager can open.
+
+### virtiofs (shared folder for VMs)
+**Meaning:** A file system that lets a virtual machine use a directory of its host with near-local behaviour and speed, built for virtualisation and not on a network protocol. Container tools on macOS use it to share source folders with their Linux VM.
+**Usage:** "File watching got much faster after we switched the dev VM's shared folder to virtiofs."
+**Related:** Virtio, Bind mount, NFS, QEMU
+**Plain:** The computer and the virtual computer inside it use the same folder.
+**Simple:** A drawer that opens from both the kitchen and the dining room.
+
+### QEMU guest agent
+**Meaning:** A small service inside a virtual machine through which the host can ask for its addresses, shut it down cleanly or freeze its file systems for a consistent snapshot. Without it, a snapshot looks like the state after a power cut.
+**Usage:** "Install the guest agent, otherwise the backup snapshots are only crash-consistent."
+**Related:** Guest Additions / Tools, VM Snapshot, Proxmox VE, libvirt
+**Plain:** A helper inside the virtual computer that carries out polite requests from outside.
+**Simple:** An interpreter inside the submarine who can say "hold still, we are taking a photo".
+
+### CPU ready time (CPU ready, RDY)
+**Meaning:** The time a virtual machine was ready to run but had to wait for a physical core. High values mean the host is overcommitted, and the guest itself only notices unexplained slowness. Giving the machine more virtual CPUs often makes it worse.
+**Usage:** "The VM looks idle inside, but CPU ready is at 15 percent on the host."
+**Related:** VM Resource Overcommit, steal time, VMware ESXi and vSphere, rightsizing
+**Plain:** How long a virtual computer has to queue until a real processor is free for it.
+**Simple:** Standing dressed at the edge of the pool because every lane is occupied.
+
+### hyperconverged infrastructure (HCI)
+**Meaning:** A design where each server supplies both computing power and storage, and software pools the local disks of all nodes into shared storage. It avoids a separate SAN and grows node by node, but ties both kinds of growth together.
+**Usage:** "With HCI we add a node when storage runs low, even though we don't need more CPU."
+**Related:** SAN, Ceph, Proxmox VE, VMware ESXi and vSphere
+**Plain:** Every server brings computing power and storage, and software makes one large system from them.
+**Simple:** A potluck where each guest brings a chair and a dish, so capacity grows with every arrival.
+
+### OpenStack
+**Meaning:** An open-source platform for running your own infrastructure cloud, with services for virtual machines, networks, storage and identity. It is used by telecoms, research and hosting companies, and it takes an experienced team to operate.
+**Usage:** "We need self-service VMs for sixty teams on our own hardware, that's OpenStack territory."
+**Related:** IaaS / PaaS / SaaS, Ceph, Hardware Virtual Machine, multi-cloud and hybrid cloud
+**Plain:** Software for building your own rental service for virtual computers.
+**Simple:** A kit for opening your own car rental firm, not just renting one car.
+
+### Incus (LXD fork)
+**Meaning:** A community-led manager for system containers and virtual machines, forked from LXD in 2023 after Canonical took LXD under its own control. It offers images, profiles, storage pools, clustering and one command line for both kinds of instance.
+**Usage:** "Spin up an Incus container for the test, it behaves like a full machine but starts in a second."
+**Related:** system containers, virtual machine, Proxmox VE, LXC
+**Plain:** One tool manages both lightweight and full virtual computers.
+**Simple:** A campsite office renting out both tents and cabins at the same desk.
+
+### P2V and V2V migration (physical to virtual, virt-v2v)
+**Meaning:** Converting a physical server into a virtual machine, or moving a VM from one hypervisor to another. Disk drivers and network names are the usual pitfalls: without the right storage driver in place, the copied system does not boot.
+**Usage:** "Install the virtio drivers before the V2V run, or Windows will blue-screen on the new host."
+**Related:** virtual machine, Virtio, OVF / OVA, lift and shift
+**Plain:** A computer is transferred as it is into a virtual one, or from one virtual environment to another.
+**Simple:** Transplanting a tree with all its roots: it survives only if the new soil fits.

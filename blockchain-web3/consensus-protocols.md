@@ -830,3 +830,45 @@
 **Related:** execution client and consensus client (EL and CL clients), JSON-RPC, Fork Choice Rule, JWT (JSON Web Token)
 **Plain:** The Engine API is the private channel two halves of an Ethereum node use to talk: one asks the other to check and build blocks.
 **Simple:** Like the intercom between a restaurant's front desk and its kitchen, with a password so nobody else can place orders.
+
+### PeerDAS (Peer Data Availability Sampling, EIP-7594)
+**Meaning:** An Ethereum feature, activated with the Fusaka upgrade in December 2025, in which nodes store and check only sampled columns of erasure-coded blob data. It allows more rollup data per block without each node downloading everything.
+**Usage:** "PeerDAS is what lets the network raise the blob count without crushing home stakers."
+**Related:** DA Sampling, blob, erasure coding, KZG commitment
+**Plain:** Each computer checks only small random pieces of the data, yet together they can be confident that all of it is there.
+**Simple:** Friends each checking a few pages of a book to make sure no chapter is missing.
+
+### blob base fee (blob gas price)
+**Meaning:** The separately adjusted price for blob data on Ethereum, which rises when blocks carry more blobs than the target and falls when they carry fewer. It moves independently of the normal base fee and strongly affects rollup costs.
+**Usage:** "L2 fees doubled because the blob base fee spiked, not because execution got expensive."
+**Related:** blob, base fee, rollup, PeerDAS
+**Plain:** The changing price for storing rollup data on Ethereum. More demand makes it go up.
+**Simple:** A car park with its own price board, separate from the toll on the road leading to it.
+
+### distributed validator technology (DVT)
+**Meaning:** A method of splitting one proof-of-stake validator's duties and key among several machines or operators, with a threshold needed to sign. The validator survives single failures and no participant holds the full key.
+**Usage:** "Run the validator with DVT across three regions so one outage doesn't cost us attestations."
+**Related:** validator, threshold signature scheme, slashing, staking pool
+**Plain:** Several computers jointly act as one validator, so it keeps working if one of them fails.
+**Simple:** A bank vault that opens when any three of four managers turn their keys.
+
+### BLS signature aggregation (Boneh-Lynn-Shacham)
+**Meaning:** A signature scheme whose signatures can be combined into one short signature that verifies for many signers. Ethereum's proof of stake relies on it, because checking every validator's vote separately would be too expensive.
+**Usage:** "We use BLS signature aggregation so 500 votes fit in a single 96-byte signature."
+**Related:** attestation, ECDSA, Schnorr, threshold signature scheme
+**Plain:** Many signatures are squeezed into one, which can still be checked against everyone who signed.
+**Simple:** One stamp showing that all thirty parents agreed to the trip, instead of thirty separate letters to check.
+
+### Verkle tree
+**Meaning:** A tree structure that uses vector commitments instead of plain hashes, giving much smaller proofs than a Merkle Patricia trie. Ethereum planned it as a route to stateless clients, but has set it aside in favour of a hash-based binary tree, partly because its elliptic-curve basis is not quantum-resistant.
+**Usage:** "The old roadmap relied on a Verkle tree for small witnesses, the current drafts use a binary tree."
+**Related:** Merkle tree, Merkle Patricia Trie, stateless client
+**Plain:** A way to organise data so that proving one entry is correct takes very little extra information.
+**Simple:** Proving your seat number with a ticket stub instead of bringing the whole seating plan.
+
+### stateless client (statelessness)
+**Meaning:** A node that validates blocks without storing the full state, using proofs, called witnesses, that accompany each block. It lowers hardware requirements, but someone must still hold the state and supply the proofs.
+**Usage:** "A stateless client could verify the chain on a phone because the block brings its own witness."
+**Related:** Verkle tree, full node, light client, world state
+**Plain:** A computer that checks new blocks without keeping all the data. The needed pieces arrive together with the block.
+**Simple:** An open-book exam where each question comes with exactly the page you need.

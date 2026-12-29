@@ -300,3 +300,94 @@
 **Related:** write-back cache, hardware RAID, fsync, durability
 **Plain:** A small fast memory on a disk controller that holds data briefly before saving it, with a battery so nothing is lost if power fails.
 **Simple:** Like a waiter jotting orders on a notepad before entering them, with the notepad kept even in a blackout.
+
+### S.M.A.R.T. (disk health monitoring, smartctl)
+**Meaning:** Self-monitoring data that drives report, such as reallocated sectors, wear and temperature, read with tools like smartctl. Rising error counts justify replacing a disk early, but many drives fail without any warning.
+**Usage:** "SMART shows reallocated sectors climbing, so swap the disk before the array has to rebuild."
+**Related:** SSD vs HDD, hot spare, bit rot, SSD endurance
+**Plain:** Disks keep a diary of their own health. It often, but not always, warns before they fail.
+**Simple:** A car's warning light: worth obeying, though some breakdowns come without it.
+
+### SSD endurance (TBW, DWPD, SLC, TLC, QLC)
+**Meaning:** How much data can be written to an SSD before its flash cells wear out, given as terabytes written or drive writes per day. More bits per cell, as in QLC, are cheaper but slower to write and wear out sooner.
+**Usage:** "Don't put the write-ahead log on QLC, we'd burn through its endurance in a year."
+**Related:** SSD vs HDD, write amplification, TRIM, S.M.A.R.T.
+**Plain:** Memory chips tolerate only a limited amount of writing. Cheaper ones wear out faster.
+**Simple:** A pencil eraser: every correction uses up a little of it.
+
+### multipath I/O (MPIO, dm-multipath)
+**Meaning:** Reaching the same storage volume over several cables, adapters and switches, so that one failure does not cut access and load can be spread. Without multipath software the system sees each path as a separate disk.
+**Usage:** "The LUN shows up four times because multipath isn't configured on this host."
+**Related:** SAN, LUN, device mapper, Fibre Channel
+**Plain:** Several independent routes lead to the same storage. If one breaks, the others carry on.
+**Simple:** A village with two bridges, so one closed bridge does not cut it off.
+
+### LUN (logical unit number)
+**Meaning:** The identifier of a storage volume that a SAN presents to servers, and in everyday use the volume itself. The server sees it as a local disk. Mounting one LUN on two servers without a cluster file system corrupts the data.
+**Usage:** "Ask the storage team for a 2 TB LUN and have it mapped to both cluster nodes."
+**Related:** SAN, iSCSI, Fibre Channel, Logical Volume
+**Plain:** A slice of a large central storage system that a server treats like its own disk.
+**Simple:** A numbered locker in a central depot that you use as if it stood in your office.
+
+### JBOD (just a bunch of disks, HBA mode)
+**Meaning:** Disks presented to the system individually, without a RAID controller combining them. ZFS and Ceph prefer it, since they need to see each drive directly. On its own, JBOD provides no redundancy.
+**Usage:** "Switch the controller to HBA mode, ZFS wants a JBOD and not a RAID volume."
+**Related:** software RAID vs hardware RAID, ZFS features, Ceph, RAID 0
+**Plain:** Several disks simply stand side by side, and no device combines or protects them.
+**Simple:** Musicians without a conductor, until some software steps up to the stand.
+
+### RAID write hole
+**Meaning:** A flaw in parity RAID where power loss between writing data and writing parity leaves the stripe inconsistent. The damage stays hidden until a disk fails and is rebuilt from wrong parity. A battery-backed cache, a journal or copy-on-write avoids it.
+**Usage:** "No battery on that controller, so the RAID 5 has an open write hole."
+**Related:** RAID 5, battery-backed write cache, ZFS features, Btrfs features
+**Plain:** If the power fails at the wrong moment, the safety data no longer matches. You notice only when you need it.
+**Simple:** The spare key was cut before the lock was changed, and you find out during a lockout.
+
+### NVMe over Fabrics (NVMe-oF, NVMe/TCP)
+**Meaning:** An extension that carries NVMe commands over a network such as TCP, RDMA or Fibre Channel, so that remote flash drives respond almost like local ones. The TCP variant runs on ordinary Ethernet. It is the modern alternative to iSCSI.
+**Usage:** "Try NVMe over TCP before buying RDMA cards, the network we have may be enough."
+**Related:** NVMe, iSCSI, RoCE, SAN
+**Plain:** Very fast disks in another machine can be used over the network almost as if they were built in.
+**Simple:** A pantry next door joined by a hatch instead of a trip to the shop.
+
+### DRBD (Distributed Replicated Block Device)
+**Meaning:** Linux software that mirrors a block device to another server over the network, like RAID 1 across two machines. Synchronous mode loses no confirmed write but waits for the peer. Two nodes both acting as primary cause split-brain.
+**Usage:** "The two-node cluster keeps its volume in sync with DRBD, and a third machine provides quorum."
+**Related:** Replication, RAID 1, split-brain, active-passive topology
+**Plain:** Everything written to one computer's disk is written to a second computer at the same time.
+**Simple:** A teacher writing on one blackboard while a partner copies every word next door.
+
+### ZFS ARC, L2ARC and SLOG
+**Meaning:** ZFS caching layers. ARC is the main read cache in memory, L2ARC extends it onto an SSD, and a SLOG is a fast separate device for the log of synchronous writes. A SLOG is no general write cache and does nothing for asynchronous writes.
+**Usage:** "More RAM for the ARC will help more than an L2ARC on this box."
+**Related:** ZFS features, Page cache, fsync, SSD endurance
+**Plain:** Fast intermediate stores that let a file system answer frequent requests without using the slow disks.
+**Simple:** Desk, side table and notepad: the closer the thing lies, the quicker you have it.
+
+### sparse file (thin file)
+**Meaning:** A file whose empty regions are recorded but not stored, so its apparent size exceeds the space used. Virtual disk images rely on it. Tools that ignore the holes write out every zero when copying.
+**Usage:** "The image says 100 GB but uses 8, so copy it with a tool that keeps sparse files sparse."
+**Related:** thin vs thick provisioned disk, thin provisioning, rsync, file system
+**Plain:** A file claims to be huge, but the empty parts take up no room on the disk.
+**Simple:** A book saying "pages 20 to 500 are blank" instead of printing them.
+
+### reflink (copy-on-write file clone, cp --reflink)
+**Meaning:** A copy that at first shares the data blocks of the original and stores only later changes separately. Even huge files are copied instantly on file systems such as Btrfs and XFS. It is no backup, because damage to a shared block hits both files.
+**Usage:** "Clone the database directory with reflinks, the 400 GB copy takes a second."
+**Related:** Copy-on-write, Btrfs features, ext4 and XFS, hard link
+**Plain:** A copy that takes no extra space at first, because only the differences are saved.
+**Simple:** Two readers sharing one book, each with their own transparent sheet for notes.
+
+### rclone
+**Meaning:** A command line tool that copies, syncs and mounts files on dozens of cloud storage services, much like rsync does between machines. The sync command makes the target match the source and therefore deletes extra files there.
+**Usage:** "Run rclone sync with --dry-run first, it deletes whatever the source doesn't have."
+**Related:** rsync, Object storage, backup tools, S3-compatible storage
+**Plain:** A tool that copies files between your computer and many online storage services.
+**Simple:** A courier who has the keys to every storage depot in town.
+
+### continuous data protection (CDP)
+**Meaning:** A backup method that records every change as it happens, so data can be restored to almost any moment instead of the last nightly run. It needs more storage and bandwidth and also records unwanted deletions, which you then rewind past.
+**Usage:** "With CDP we went back to 14:07, one minute before the bad import."
+**Related:** RPO, Automated backups / point-in-time recovery, Snapshot, Replication
+**Plain:** Every change is recorded, so you can return to almost any moment.
+**Simple:** A security camera recording nonstop instead of one photograph every night.

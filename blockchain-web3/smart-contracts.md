@@ -445,3 +445,87 @@
 **Related:** Solidity, EVM (Ethereum Virtual Machine), Compiler Bug / Solidity Bug, Bytecode
 **Plain:** Vyper is a programming language for Ethereum smart contracts that looks like Python and leaves out complicated features on purpose, making code easier to check.
 **Simple:** Like a kitchen with only basic utensils: fewer fancy tools means fewer ways to cut yourself.
+
+### Multicall (Multicall3)
+**Meaning:** A contract that bundles several calls into one and returns all results together. Front ends use it to read many values from the same block in one request; for state-changing calls, the target sees the Multicall contract as msg.sender.
+**Usage:** "Batch the 40 balance reads through Multicall instead of firing 40 RPC requests."
+**Related:** Ethereum JSON-RPC, ABI encoding, msg.sender and msg.value
+**Plain:** A helper that asks many questions of the blockchain in one go.
+**Simple:** One trip to the shop with a full list instead of forty trips for one item each.
+
+### Permit2
+**Meaning:** A shared token approval contract from Uniswap Labs. Users approve Permit2 once per token, then grant apps limited, expiring access through signatures. It brings permit-style approvals to tokens without native support, but users must still inspect what they sign.
+**Usage:** "Support Permit2 so users sign a message instead of sending a new approval for every app."
+**Related:** ERC-2612, allowance, approval phishing, EIP-712
+**Plain:** One approval service that many apps share. You then allow each app by signing, with limits on amount and time.
+**Simple:** A concierge who holds your key and lends it only with your signed, dated note.
+
+### precompile (precompiled contract)
+**Meaning:** A function built into the EVM client and reachable at a fixed address like a contract, used for heavy operations such as signature recovery, hashing or pairing checks. Chains can differ in which ones they offer.
+**Usage:** "Use the P-256 precompile for passkey checks, but confirm the target chain has it."
+**Related:** ecrecover, EVM, BLS signature aggregation, opcodes
+**Plain:** A built-in shortcut for difficult calculations that would cost too much in a normal contract.
+**Simple:** A calculator bolted to the exam desk for the one sum too long to do by hand.
+
+### event topics and indexed parameters
+**Meaning:** The searchable part of an EVM log. The first topic is normally the hash of the event signature, and up to three parameters marked indexed fill the others, while the remaining values go into the unsearchable data field.
+**Usage:** "Mark the owner address as indexed, otherwise we can't filter events by user."
+**Related:** Event / Log, eth_getLogs, logs bloom, Keccak256
+**Plain:** Labels on a recorded event that make it easy to find later. Only a few details can be labels.
+**Simple:** The tabs on a filing folder: three words on the outside, everything else on the pages inside.
+
+### contract size limit (EIP-170, 24 KB limit)
+**Meaning:** The cap of 24,576 bytes on deployed EVM contract code, in force on Ethereum since 2016. Larger contracts must be split, use libraries or proxies, or compile for smaller output. Ethereum's planned Glamsterdam upgrade, expected in 2027, raises the cap to 64 KiB.
+**Usage:** "We hit the contract size limit, so move the view helpers into a library."
+**Related:** bytecode, Diamond Proxy, Solidity optimizer, contract deployment
+**Plain:** A contract may only be so big. If it is too large, developers have to split it up.
+**Simple:** A suitcase over the airline's limit: repack it into two bags or leave something out.
+
+### Solidity optimizer (optimizer runs, via-IR)
+**Meaning:** The compiler stage that reduces bytecode size and gas. The runs setting expresses how often code is expected to execute, so high values favour cheaper calls and low values favour smaller deployment; via-IR compiles through Yul for broader optimisation but takes longer.
+**Usage:** "Lower the optimizer runs for the factory, it's deployed often and barely called."
+**Related:** gas optimization, contract size limit, Assembly (Yul), bytecode
+**Plain:** A compiler setting that makes a contract either cheaper to use or cheaper to publish.
+**Simple:** Packing for one trip or for daily commuting: the best bag is a different one.
+
+### NatSpec (Ethereum Natural Language Specification)
+**Meaning:** Solidity's structured comment format, with tags such as @notice, @param and @dev. The compiler can turn it into user and developer documentation, and some tools read special tags for upgrades or verification.
+**Usage:** "Add NatSpec to every external function before the audit starts."
+**Related:** Solidity, ABI encoding, contract verification
+**Plain:** A tidy way to write explanations next to contract code so that tools can turn them into documents.
+**Simple:** Care labels sewn into clothes in a layout that every laundry understands.
+
+### namespaced storage (ERC-7201)
+**Meaning:** A storage layout convention that places a module's variables in a struct at a slot derived from a unique namespace. It prevents collisions between inherited contracts in upgradeable systems and avoids the need for storage gaps.
+**Usage:** "The new library version uses namespaced storage, so our old storage gaps no longer apply."
+**Related:** storage layout, storage gap, Proxies/Upgrades, Delegatecall Storage Collision
+**Plain:** Each part of a contract gets its own marked area for data, so parts do not overwrite each other.
+**Simple:** Housemates labelling their own fridge shelves instead of guessing how much space to leave.
+
+### CREATE3 (deterministic cross-chain deployment)
+**Meaning:** A deployment pattern, not an opcode, that combines CREATE2 and CREATE so the final address depends on the factory and salt but not on the contract code. It helps get the same address on several chains even when constructor arguments differ.
+**Usage:** "Use CREATE3, the constructor takes a different router on each chain and that would change the CREATE2 address."
+**Related:** CREATE / CREATE2, factory pattern, contract address
+**Plain:** A trick for giving a program the same address on several blockchains, even if its details differ.
+**Simple:** Reserving the same house number in every town before deciding what each house looks like.
+
+### typed transaction (EIP-2718 transaction envelope)
+**Meaning:** A transaction format that begins with a type number telling clients how to read the rest. It lets Ethereum add kinds such as dynamic-fee, blob and delegation transactions without breaking older ones.
+**Usage:** "The library rejects it because it doesn't know typed transaction type 4."
+**Related:** Base Fee (EIP-1559), blob transaction, access list, ERC-7702
+**Plain:** Each transaction starts with a number that says which kind it is, so new kinds can be added safely.
+**Simple:** The form number in the corner of official paperwork that tells the clerk which rules apply.
+
+### access list (EIP-2930 access list)
+**Meaning:** An optional transaction field that declares which addresses and storage slots will be used, paying for them up front at a slightly lower price. It saves gas only when enough listed slots are actually used. The planned Glamsterdam upgrade adds a data charge that outweighs this discount.
+**Usage:** "Generate the access list with eth_createAccessList and check that it really lowers the gas."
+**Related:** SLOAD, typed transaction, gas optimization
+**Plain:** A transaction can announce which data it will need. Sometimes that makes it a little cheaper.
+**Simple:** Pre-ordering ingredients at a small discount: worthwhile only if you cook with them.
+
+### keeper (keeper bot, contract automation)
+**Meaning:** An off-chain bot or service that triggers contract functions when a time or condition is reached, because contracts cannot start themselves. Contracts should verify the condition again and tolerate late or repeated calls. Hosted services can shut down, so keep a way to trigger the function yourself.
+**Usage:** "Let a keeper call harvest daily, but make the function safe for anyone to call."
+**Related:** liquidation bot, relayer, idempotency, cron job
+**Plain:** A helper that wakes a contract at the right moment, since it cannot act by itself.
+**Simple:** A lamplighter: the lamps work fine, but somebody has to come by and light them.

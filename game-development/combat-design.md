@@ -365,3 +365,80 @@ Terms for combat mechanics, damage, enemies and fighting-game vocabulary.
 **Related:** hitstun and blockstun, frame advantage, hit stop (hitstop), fighting game
 **Plain:** Checking that your first attack really hit before you continue with a big, risky follow-up.
 **Simple:** Checking the fish is really on the hook before you start reeling it in hard.
+
+### cast time and channeling (interrupt)
+**Meaning:** A cast time is the delay before an ability takes effect, while a channelled ability works only as long as the character keeps performing it. Both open a window in which enemies can interrupt, which creates counterplay.
+**Usage:** "The heal needs a cast time; as an instant there is no way to stop it."
+**Related:** cooldown, counterplay, telegraphing, crowd control
+**Plain:** Some powers take a moment to prepare, and some work only while you keep going. Both can be broken off by an enemy.
+**Simple:** Like lighting a candle in the wind: it takes a second, and someone can blow the match out.
+
+### taunt (provoke)
+**Meaning:** An ability that forces or strongly pushes enemies to attack the user, letting a tank protect weaker allies. In competitive play it also counts as crowd control. The word also means a mocking emote.
+**Usage:** "Taunt first, then the healer can come out from behind the pillar."
+**Related:** aggro, holy trinity, crowd control, emotes
+**Plain:** A move that makes enemies attack you instead of your friends.
+**Simple:** Like waving a red scarf so the bull runs at you and not at the children.
+
+### silence, root and slow (soft crowd control)
+**Meaning:** Common limiting effects: silence blocks abilities, root stops movement and slow reduces speed, while the victim can still act in other ways. They are milder than stuns and leave room for a response.
+**Usage:** "Swap the stun for a root, so the victim can at least shoot back."
+**Related:** crowd control, stun, buffs and debuffs, counterplay
+**Plain:** Effects that take away one thing, such as moving or using powers, without freezing the player completely.
+**Simple:** Like a sprained ankle, a sore throat and wet shoes: each stops something different, none stops everything.
+
+### aura (persistent area buff)
+**Meaning:** An effect that surrounds a character or object and applies to everyone within range for as long as they stay there. Several identical auras need a stacking rule, and range checks can get expensive with many units.
+**Usage:** "Two banners in range should not double the aura; take the strongest one."
+**Related:** area of effect, buff stacking rules, support role, buffs and debuffs
+**Plain:** An invisible circle around someone that helps or harms everybody standing in it.
+**Simple:** Like standing near a campfire: you're warm while you stay close, and cold when you walk off.
+
+### chain lightning (chaining effect, arc damage)
+**Meaning:** An attack that jumps from the first target to others nearby, usually losing damage with each jump. The rules for range, maximum jumps and hitting the same target twice decide how strong it is against groups.
+**Usage:** "Limit chain lightning to four jumps, and never let it return to the same enemy."
+**Related:** area of effect, lightning effect, proc, overlap query
+**Plain:** An attack that hits one enemy and then leaps to the next ones close by.
+**Simple:** Like a yawn that travels around a meeting table, a little weaker with each person.
+
+### execute threshold (finisher below percent health)
+**Meaning:** A rule that kills or heavily damages targets below a certain health percentage. It rewards timing and helps finish tough enemies, but makes the last part of a health bar worth less than it looks.
+**Usage:** "With a twenty percent execute, the boss effectively has only eighty percent of its health."
+**Related:** riposte and execution, burst damage, health system, balance pass
+**Plain:** A special attack that finishes an enemy once it is already weak enough.
+**Simple:** Like a wobbly milk tooth: once it's loose enough, one small tug does the job.
+
+### true damage (pure damage, unmitigated damage)
+**Meaning:** Damage that ignores armour, resistances and other reductions. It works as a counter to very tanky targets, but too much of it makes defensive choices pointless.
+**Usage:** "Keep true damage rare, or nobody will buy armour again."
+**Related:** armor and armor penetration, damage formula, damage type and resistance table, counterplay
+**Plain:** Harm that goes straight through every kind of protection.
+**Simple:** Like rain that somehow gets you wet under the umbrella and through the coat.
+
+### overkill (excess damage)
+**Meaning:** Damage beyond what was needed to defeat a target. It is wasted unless a mechanic uses it, and it matters in balance, because slow heavy hits lose far more to overkill against weak enemies than fast light ones.
+**Usage:** "The cannon looks strong on paper, but half its damage is overkill on basic mobs."
+**Related:** damage per second, time to kill, burst damage, wave spawner
+**Plain:** Hitting much harder than needed, so most of the force is wasted.
+**Simple:** Like using a sledgehammer to crack a walnut: the nut was open long before the hammer stopped.
+
+### damage reflection (thorns)
+**Meaning:** An effect that returns part of the damage taken to the attacker. It punishes fast multi-hit attacks, and needs a rule that reflected damage cannot be reflected again, or two such characters create an endless loop.
+**Usage:** "Flag thorns damage as reflected, or two of these tanks will crash the server."
+**Related:** proc, counterplay, damage system, buffs and debuffs
+**Plain:** Some of the harm an enemy does to you bounces back at them.
+**Simple:** Like punching a cactus: you hit it, but your hand regrets it.
+
+### killstreak (kill streak, scorestreak)
+**Meaning:** A count of kills without dying, often rewarded with stronger tools or announced to the match. It feels great for the leader but causes snowballing, so some games reward score or total kills instead.
+**Usage:** "Turn killstreaks into scorestreaks, so capturing the flag counts too."
+**Related:** snowballing, multiplayer game modes, comeback mechanic, kill feed
+**Plain:** Defeating several opponents in a row without losing, often with a bonus for it.
+**Simple:** Like a waiter on a roll with full trays: each trip earns a bigger tip until one tray falls.
+
+### bullet magnetism (projectile magnetism)
+**Meaning:** An aim assist that bends a shot, or enlarges the target area, so that near misses count as hits. Unlike a reticle slowdown it acts after the trigger is pulled, so players rarely notice it, but it must be tuned per weapon and input.
+**Usage:** "Lower the bullet magnetism on mouse; people are getting headshots they didn't earn."
+**Related:** aim assist, hit detection, hitscan, weak point
+**Plain:** Shots that just miss are quietly nudged onto the target.
+**Simple:** Like a basketball hoop that shifts a finger's width so that your almost-good throw still drops in.

@@ -692,3 +692,87 @@
 **Related:** entitlement (title entitlement), cross-gen development (last-gen and current-gen), cross-save (cross-device saves), SKU (stock keeping unit, platform build variant)
 **Plain:** Buying a game once and getting it for more than one console or for the newer console too, sometimes for a small fee.
 **Simple:** Buying a film and getting both the DVD and the digital copy in the same box.
+
+### Smart Delivery (Xbox cross-generation delivery)
+**Meaning:** An Xbox feature that installs the best available version of a game for the player's console from a single purchase. Developers can ship separate builds or assets per console generation under the same product.
+**Usage:** "With Smart Delivery, Series S players no longer download the 4K texture set."
+**Related:** cross-buy and generation upgrade entitlement, install chunks, cross-gen development, SKU
+**Plain:** You buy a game once, and each Xbox automatically downloads the version made for it.
+**Simple:** Ordering a T-shirt once and always receiving the size that fits you.
+
+### Xbox Play Anywhere (one purchase for console and PC)
+**Meaning:** An Xbox programme in which one digital purchase covers both the console and the Windows version of a game, with shared saves and achievements. It requires integrating Xbox services in both builds.
+**Usage:** "For Xbox Play Anywhere, the PC build must read the same cloud saves."
+**Related:** cross-buy and generation upgrade entitlement, cross-save, Smart Delivery, entitlement
+**Plain:** Buy a digital game once and play it on both an Xbox and a Windows PC, with the same progress.
+**Simple:** One train ticket that is also valid on the bus.
+
+### MSIXVC (XVC, Xbox virtual container)
+**Meaning:** The streamable, encrypted container formats for Microsoft game packages: XVC on Xbox consoles and MSIXVC for PC games in the Microsoft Store ecosystem. Data is grouped into chunks so a game can start before the whole package is downloaded.
+**Usage:** "Build the MSIXVC with the new chunk layout and check the first launch time."
+**Related:** package format, install chunks, progressive install, MicrosoftGame.config
+**Plain:** The sealed box in which Microsoft delivers games, packed so that the important parts arrive first.
+**Simple:** A removal van packed so that the kettle and the beds come out first.
+
+### game-key card (download key card)
+**Meaning:** A Nintendo Switch 2 physical card that does not contain the full game but lets the console download it. The card must be inserted to play, and the first launch needs an internet connection, so download size and storage planning matter as for a digital release.
+**Usage:** "On a game-key card we save the cartridge capacity, but the box must state the download size."
+**Related:** game cartridge, disc package, digital package, install size
+**Plain:** A boxed game card that works as a key: the console downloads the game, and you keep the card inserted to play.
+**Simple:** A cloakroom token: it isn't your coat, but without it you don't get one.
+
+### virtual game card (digital game lending)
+**Meaning:** Nintendo's way of managing digital Switch purchases like physical cards: they can be loaded on one console, ejected and loaded on another, or lent to a family group member for a limited time.
+**Usage:** "Test what happens to the DLC when the virtual game card is ejected mid-session."
+**Related:** family sharing, entitlement, game-key card, digital package
+**Plain:** A downloaded game that you can take out of one console and put into another, like a real cartridge.
+**Simple:** Moving a digital train ticket from your phone to your partner's phone: only one of you can travel with it.
+
+### game cartridge (game card)
+**Meaning:** Physical game media based on read-only memory chips. It has no moving parts and loads quickly, but capacity steps are fixed and larger sizes cost more per unit, which pushes teams to compress assets or move parts into a download.
+**Usage:** "If we stay under the next cartridge size, we save money on every unit."
+**Related:** disc package, game-key card, compression, install size
+**Plain:** A small plastic card with the game stored on a chip inside.
+**Simple:** Buying storage boxes in fixed sizes: one item too many and you pay for the next larger box.
+
+### disc replication (disc manufacturing, disc pressing)
+**Meaning:** Mass production of game discs from an approved master at an authorised plant. It needs lead time for pressing, printing and shipping, so the disc build is frozen weeks before launch and later fixes go into the day-one patch.
+**Usage:** "Replication starts Monday, so anything found after that goes into the day-one patch."
+**Related:** gold master, day-one patch, disc package, street date
+**Plain:** Factories press thousands of copies of the finished game disc. After that, the disc itself cannot be changed.
+**Simple:** A book at the printer's: later typos end up on a correction slip.
+
+### street date (on-sale date, street date break)
+**Meaning:** The agreed first day on which shops may sell a physical game. Copies sold early, a street date break, can expose spoilers and put players on servers and an unpatched disc build before launch.
+**Usage:** "Assume a street date break and have the servers reject the disc version politely."
+**Related:** release date, disc replication, day-one patch, mandatory patch
+**Plain:** The day from which shops are allowed to sell the boxed game.
+**Simple:** Bakers get the festival cakes early but may not put them in the window before Sunday.
+
+### timed exclusivity (timed exclusive, console exclusive)
+**Meaning:** A deal under which a game or its content appears on one platform first and on others only after an agreed period. It affects porting schedules, announcements and which platform names may be mentioned.
+**Usage:** "The Xbox port is done, but timed exclusivity blocks the release until spring."
+**Related:** release schedule, porting, launch window, platform revenue share
+**Plain:** A game comes to one console first and may only appear on others after an agreed waiting time.
+**Simple:** A film that runs only in one cinema chain for its first three months.
+
+### platform revenue share (platform fee, store cut)
+**Meaning:** The part of each sale that the store operator keeps before paying the developer. A share of around 30 percent has long been the common reference point for digital stores, but the terms vary by store, programme and contract.
+**Usage:** "Model the forecast after platform revenue share, tax and refunds, not on the list price."
+**Related:** regional pricing, store policies, refund handling, in-game purchase
+**Plain:** The part of the price that the console's online shop keeps for itself.
+**Simple:** A gallery keeping a share of every painting it sells for the artist.
+
+### subscription catalogue deal (Game Pass deal, day-one subscription release)
+**Meaning:** An agreement to offer a game in a platform's subscription library, usually for a fee, a usage-based payment or both. Launching there on day one trades some direct sales for guaranteed income and reach, and can bring many more players to the servers.
+**Usage:** "With the subscription catalogue deal, plan for several times the launch concurrency."
+**Related:** subscription, entitlement, launch, platform revenue share
+**Plain:** The game is included in a monthly subscription, and the platform pays the studio for that.
+**Simple:** A restaurant joining an all-inclusive hotel: fewer single bills, but a much fuller dining room.
+
+### review code (press key, promo code)
+**Meaning:** A download code or early entitlement given to press and creators before release. Review builds may differ from the launch version, so teams state known issues and make sure services and the day-one patch are ready by then.
+**Usage:** "Send review codes only after the patch is live, or everyone will write about the crash."
+**Related:** embargo, day-one patch, entitlement, release candidate
+**Plain:** A free code that lets journalists play and judge the game before it goes on sale.
+**Simple:** Inviting food critics to a trial dinner a week before the restaurant opens.

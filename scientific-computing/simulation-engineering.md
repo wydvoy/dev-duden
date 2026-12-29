@@ -1252,3 +1252,38 @@
 **Related:** physics-informed neural network (PINN), neural operator (Fourier neural operator, FNO), surrogate model
 **Plain:** Mixing machine learning (programs that learn from data) with scientific knowledge and simulations, so the results are fast but still respect the laws of nature.
 **Simple:** Teaching an apprentice with both worked examples and the textbook rules, so they guess well and never break the rules.
+
+### Lennard-Jones potential (12-6 potential)
+**Meaning:** A simple formula for the energy between two neutral atoms: strong repulsion when very close, weak attraction further away, and zero in the distance. Usually cut off beyond a few atom diameters to save time.
+**Usage:** "Start with a Lennard-Jones fluid before you add charges, it's the standard test."
+**Related:** force field, molecular dynamics, neighbor list, periodic boundary conditions
+**Plain:** A formula for how two atoms attract each other from a small distance and push each other away when they get too close.
+**Simple:** Two people on a small sofa: happy to sit near, but not on each other's lap.
+
+### machine-learned interatomic potential (MLIP, neural network potential)
+**Meaning:** A model trained on quantum-mechanical calculations that predicts energies and forces between atoms. It comes near their accuracy at a tiny fraction of the cost, but can fail badly for structures unlike its training data.
+**Usage:** "The machine-learned interatomic potential exploded at 2,000 K because we only trained on room temperature."
+**Related:** force field, density functional theory, molecular dynamics, surrogate model
+**Plain:** A trained program that quickly estimates how atoms push and pull on each other. It is only reliable for situations similar to those it has seen.
+**Simple:** An apprentice who learned from a master's examples: quick and good, until something unfamiliar turns up.
+
+### coarse-grained model (coarse graining, CG model)
+**Meaning:** A simulation model that merges groups of atoms or particles into single larger beads with effective forces. It reaches much longer times and larger systems, but loses fine detail such as hydrogen bonds.
+**Usage:** "Fold it in the coarse-grained model first, then map the result back to all atoms."
+**Related:** molecular dynamics, force field, reduced-order model, Lennard-Jones potential
+**Plain:** Several small parts are treated as one bigger part. The simulation runs much faster but shows less detail.
+**Simple:** A map that draws a city as one dot is useless for finding a street, but great for planning a long trip.
+
+### SUNDIALS (CVODE, IDA, ARKODE)
+**Meaning:** An open-source suite of solvers from Lawrence Livermore National Laboratory for ODEs, DAEs and nonlinear systems, with adaptive steps and sensitivities. Many simulation tools use it internally, and it runs on parallel machines and GPUs.
+**Usage:** "Don't write your own stiff integrator, call CVODE from SUNDIALS."
+**Related:** ODE solver, differential-algebraic equation, BDF, stiffness
+**Plain:** A free, well-tested collection of programs that solve equations about change over time.
+**Simple:** Hiring an experienced removal firm instead of building your own truck.
+
+### Modelica (equation-based modeling)
+**Meaning:** An open language for modeling physical systems by stating equations and connecting components such as pumps, resistors or gears. The tool decides how to solve the equations; OpenModelica and Dymola are common implementations.
+**Usage:** "In Modelica you connect the heat pump and the tank, and the tool sorts out the equations."
+**Related:** differential-algebraic equation, functional mock-up unit, co-simulation, system dynamics
+**Plain:** A language for describing machines and systems by connecting parts. The computer works out how the parts influence each other.
+**Simple:** Building with model railway pieces: you connect the track, and the train knows where it can go.

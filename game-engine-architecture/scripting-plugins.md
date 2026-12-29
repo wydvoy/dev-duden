@@ -305,3 +305,66 @@
 **Related:** shared library (dynamic library), hot reload (live code reloading), module (mod)
 **Plain:** Either packing the whole program into one file, or keeping it as many separate pieces that can be swapped easily.
 **Simple:** A glued model ship versus a LEGO ship you can take apart and rebuild.
+
+### Luau (Roblox scripting language)
+**Meaning:** An open-source language derived from Lua 5.1 and developed by Roblox, with gradual typing, a faster interpreter, optional native code generation and strong sandboxing. Other games also embed it as a scripting or mod language.
+**Usage:** "We picked Luau over plain Lua for the type checker and the sandbox."
+**Related:** embedded scripting VM, sandboxed scripts, script debugging, capability model
+**Plain:** A programming language for games, based on the older language Lua. It finds more mistakes early and keeps foreign code locked in.
+**Simple:** A familiar bicycle, now with better gears, lights and a helmet included.
+
+### AngelScript (embedded scripting language)
+**Meaning:** A statically typed scripting library with C++-like syntax that binds easily to native functions and classes. Its popular Unreal Engine integration by Hazelight adds fast reloading of gameplay code.
+**Usage:** "With AngelScript the designers change ability code and see it in the running game."
+**Related:** embedded scripting VM, script bindings, script hot reload, Luau
+**Plain:** A small programming language that is built into games. It lets teams change game rules quickly without rebuilding everything.
+**Simple:** Changing the text on a chalkboard menu instead of reprinting the whole menu.
+
+### P/Invoke (Platform Invocation Services, DllImport)
+**Meaning:** The .NET mechanism for calling functions in native libraries from C# by declaring their signature. Engines and plugins use it to reach C or C++ code; wrong types or calling conventions cause crashes that managed code can't catch.
+**Usage:** "The P/Invoke signature uses int where the library expects a 64-bit size, hence the crash."
+**Related:** native-managed interop, C ABI, value marshalling, garbage collection bridging
+**Plain:** A way for C# programs to use functions written in another language. Both sides must describe the data in exactly the same way.
+**Simple:** Ordering abroad with a phrasebook: one wrong word and you get something very different.
+
+### interop overhead (native call overhead, marshalling overhead)
+**Meaning:** The time lost each time a script calls engine code or the reverse, through argument conversion, checks and lost optimization. Passing whole arrays in one call is much cheaper than thousands of tiny calls.
+**Usage:** "The script isn't slow, the interop overhead is: it asks for the position 20,000 times a frame."
+**Related:** value marshalling, script bindings, script profiling, native-managed interop
+**Plain:** Every switch between two programming worlds costs a little time. Doing it thousands of times adds up.
+**Simple:** Going through airport security for each sock, instead of once with the whole suitcase.
+
+### NaN boxing (NaN tagging)
+**Meaning:** A trick used by script engines to store any value in 64 bits: real numbers are kept as doubles, while pointers, integers and booleans hide in the unused bit patterns of NaN. It keeps values compact but limits pointer size.
+**Usage:** "With NaN boxing a script value fits in one register, so arrays of numbers need no allocation."
+**Related:** tagged pointer, embedded scripting VM, value marshalling, bytecode compilation
+**Plain:** The computer has many number codes that mean "not a number". Script engines use the spare ones to store other kinds of values.
+**Simple:** Using the unused room numbers of a hotel as codes for the laundry and the kitchen.
+
+### script execution budget (instruction limit, fuel metering)
+**Meaning:** A limit on how many instructions or how much time a script may use before the engine pauses or stops it. It keeps an endless loop in a mod or user script from freezing the game.
+**Usage:** "Give each mod callback a script execution budget and report the mod that exceeds it."
+**Related:** sandboxed scripts, script profiling, async scripts, WASM modules
+**Plain:** A script only gets a fixed amount of work. If it uses too much, it is stopped so the game keeps running.
+**Simple:** A parking meter: when the coins run out, you have to move on.
+
+### scripting backend (script execution backend)
+**Meaning:** The way an engine turns managed or script code into something runnable, for example JIT compilation, an interpreter or ahead-of-time compiled native code. Platforms that forbid JIT, such as iOS and consoles, narrow the choice.
+**Usage:** "It only fails with the ahead-of-time scripting backend, where that generic type was never generated."
+**Related:** tiered compilation, bytecode compilation, bytecode vs tree-walking, build variants
+**Plain:** The method used to make script code run on a device. Some devices allow only certain methods.
+**Simple:** A play can be performed live, read aloud or shown as a recording, and some venues allow only recordings.
+
+### game code DLL (hot-reloadable game library)
+**Meaning:** Building gameplay code as a shared library that a small host program loads, unloads and reloads while state stays in host-owned memory. Changing data layouts between reloads corrupts that state.
+**Usage:** "Keep all state in the host's memory block, then the game code DLL can be swapped while running."
+**Related:** dynamic loading, script hot reload, unload safety, engine and game code separation
+**Plain:** The game rules sit in a separate file that can be replaced while the game is running. The current game continues with the new rules.
+**Simple:** Swapping the driver at a pit stop while the car, fuel and position stay the same.
+
+### mod load order (load order conflict)
+**Meaning:** The sequence in which mods are applied, which decides whose change wins when several edit the same asset or value. Managers sort it by declared dependencies and user rules.
+**Usage:** "The two armor mods conflict, move the patch to the end of the mod load order."
+**Related:** mod loading, asset overrides, mod dependency resolution, mod manifest
+**Plain:** When several add-ons change the same thing, the order decides which change you see. Usually the last one wins.
+**Simple:** Painting a wall twice: people see the color that went on last.

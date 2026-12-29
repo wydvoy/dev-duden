@@ -323,3 +323,122 @@ Classic algorithms and complexity terms every developer meets.
 **Related:** quadratic time (O(n^2)), cycle detection (Floyd's tortoise and hare), binary search
 **Plain:** A trick for scanning a list with two markers at once, moving them toward each other or one behind the other, so you check it in a single pass.
 **Simple:** Two people searching a long shelf from opposite ends, meeting in the middle.
+
+### backtracking (backtracking algorithm)
+**Meaning:** A search technique that builds a solution step by step and undoes the last step as soon as it cannot lead to a valid result. It solves puzzles such as Sudoku, but the worst case is often exponential.
+**Usage:** "Use backtracking for the seating plan and prune as soon as two rivals sit together."
+**Related:** depth-first search, recursion, brute-force search, NP-complete and NP-hard
+**Plain:** Trying a path, and going back one step when it turns out wrong.
+**Simple:** Walking a maze with chalk: dead end, back to the last corner, try the next way.
+
+### sliding window technique
+**Meaning:** An algorithm pattern that moves a range over a sequence and updates the result with what enters and leaves, instead of recomputing it. It turns many nested loops over subarrays into one linear pass.
+**Usage:** "Find the longest substring without repeats with a sliding window, not two loops."
+**Related:** two pointers technique, linear time, prefix sum array, dynamic programming
+**Plain:** Looking at a list through a moving frame and only updating what changes.
+**Simple:** A train window: each second a little scenery enters and a little leaves.
+
+### prefix sum array (cumulative sum)
+**Meaning:** An array in which each entry holds the sum of all elements up to that position. After one pass, the sum of any range is a single subtraction, as long as the data does not change.
+**Usage:** "Build prefix sums once and every date range total is instant."
+**Related:** parallel prefix sum, Fenwick tree, sliding window technique, linear time
+**Plain:** A list of running totals that makes any partial sum quick to find.
+**Simple:** Milestones on a road: subtract two of them to get the distance between.
+
+### brute-force search (exhaustive search)
+**Meaning:** Solving a problem by trying every possible candidate. It is simple and correct and useful as a reference for checking a faster version, but quickly becomes infeasible as input grows.
+**Usage:** "Write the brute-force search first and test the fast version against it."
+**Related:** backtracking, exponential time, oracle, heuristic algorithm
+**Plain:** Trying every possibility until one works.
+**Simple:** Trying every key on the ring until the door opens.
+
+### heuristic algorithm (rule of thumb)
+**Meaning:** A method that finds a good enough answer quickly without a guarantee that it is the best. An approximation algorithm, in contrast, comes with a proven bound on how far off it can be.
+**Usage:** "An exact route takes hours, a heuristic gets within a few percent in a second."
+**Related:** approximation algorithm, greedy algorithm, brute-force search, travelling salesman problem
+**Plain:** A smart shortcut that usually gives a good answer, but not always the best.
+**Simple:** Joining the shortest supermarket queue: usually right, never certain.
+
+### constant time (O(1))
+**Meaning:** Running time that does not grow with the size of the input, such as reading an array element by index. It says nothing about how long that fixed time is.
+**Usage:** "The lookup is constant time, but it's a network call, so batch it."
+**Related:** Big O notation, logarithmic time, linear time, hash table
+**Plain:** A job that takes the same time however much data there is.
+**Simple:** Opening a book at a numbered page mark takes the same time in a thin or thick book.
+
+### linear time (O(n))
+**Meaning:** Running time that grows in proportion to the input: twice the data takes about twice as long. It is the best possible when every element has to be looked at.
+**Usage:** "The scan is linear time, fine for a thousand rows, not for a billion."
+**Related:** Big O notation, linear search, constant time, quadratic time
+**Plain:** A job that takes twice as long with twice as much data.
+**Simple:** Reading a stack of letters: each one adds the same few minutes.
+
+### exponential time (O(2^n))
+**Meaning:** Running time that multiplies with each additional input element, as when trying every subset of a set. Small inputs work, and somewhat larger ones take impractically long.
+**Usage:** "Trying all combinations is exponential time, at eighty items it won't finish in our lifetime."
+**Related:** brute-force search, NP-complete and NP-hard, dynamic programming, Big O notation
+**Plain:** A job that gets twice as long with every single item you add.
+**Simple:** Folding paper: each fold doubles the thickness, and soon it can't be done.
+
+### selection sort
+**Meaning:** A simple sorting algorithm that repeatedly finds the smallest remaining element and swaps it into place. It always needs quadratic time but makes few swaps.
+**Usage:** "Selection sort is fine for explaining sorting, use the library in real code."
+**Related:** insertion sort, bubble sort, quadratic time, stable sort
+**Plain:** Sorting by picking out the smallest item again and again.
+**Simple:** Lining up children by height by calling out the shortest one left each time.
+
+### quickselect (k-th smallest element)
+**Meaning:** An algorithm that finds the k-th smallest element by partitioning as in quicksort but continuing in only one side. It takes linear time on average, so a median does not require a full sort.
+**Usage:** "You only need the median, use quickselect instead of sorting it all."
+**Related:** quicksort, linear time, percentile, divide and conquer
+**Plain:** A quick way to find, say, the middle value without sorting everything.
+**Simple:** Finding the tenth tallest person by splitting the crowd and ignoring the wrong half.
+
+### Timsort
+**Meaning:** A stable sorting algorithm that finds already ordered runs in the data and merges them, combining insertion sort and merge sort. It was written for Python, which since version 3.11 uses a refined merge order called Powersort, and Java uses it for sorting objects.
+**Usage:** "Appending and re-sorting is cheap here, Timsort exploits the ordered part."
+**Related:** merge sort, insertion sort, stable sort, sorting algorithm
+**Plain:** A sorting method that takes advantage of parts that are already in order.
+**Simple:** Merging a few already sorted piles of cards instead of shuffling and starting over.
+
+### Euclidean algorithm (greatest common divisor, GCD)
+**Meaning:** An ancient method for finding the greatest common divisor of two numbers by repeatedly replacing the larger with the remainder of dividing it by the smaller. It is fast even for huge numbers.
+**Usage:** "Reduce the aspect ratio with the Euclidean algorithm, 1920 by 1080 gives 16 by 9."
+**Related:** modular arithmetic, recursion, sieve of Eratosthenes, logarithmic time
+**Plain:** A quick way to find the largest number that divides two others evenly.
+**Simple:** Finding the biggest square tile that covers a floor without cutting any.
+
+### sieve of Eratosthenes (prime sieve)
+**Meaning:** An algorithm that finds all primes up to a limit by crossing out the multiples of each prime in turn. It is much faster than testing every number separately but needs memory for the whole range.
+**Usage:** "Precompute primes up to a million with a sieve of Eratosthenes at startup."
+**Related:** Euclidean algorithm, bitset, modular arithmetic, time complexity
+**Plain:** Finding prime numbers by crossing out all multiples on a list.
+**Simple:** Striking every second, third and fifth seat off a plan until only the odd ones out remain.
+
+### knapsack problem
+**Meaning:** The problem of choosing items with given weights and values so that total value is highest without exceeding a capacity. The 0/1 version is NP-hard, yet dynamic programming handles moderate capacities well.
+**Usage:** "Picking features for a fixed budget is a knapsack problem."
+**Related:** dynamic programming, greedy algorithm, NP-complete and NP-hard, approximation algorithm
+**Plain:** Choosing the most valuable things that still fit a limit.
+**Simple:** Packing hand luggage: which items are worth their weight?
+
+### travelling salesman problem (TSP)
+**Meaning:** The problem of finding the shortest round trip that visits every city once. It is NP-hard, so large real cases are solved with heuristics or specialized solvers rather than by trying every order.
+**Usage:** "Delivery routing is a travelling salesman problem with time windows on top."
+**Related:** heuristic algorithm, shortest path problem, NP-complete and NP-hard, brute-force search
+**Plain:** Finding the shortest trip through many places and back home.
+**Simple:** A postman with thirty letters asking which order saves the most steps.
+
+### maximum flow (max-flow min-cut)
+**Meaning:** The problem of sending as much as possible from a source to a sink through a network with limited edge capacities. The largest flow equals the smallest total capacity whose removal cuts the two apart.
+**Usage:** "Assigning reviewers to papers can be modeled as maximum flow."
+**Related:** directed vs undirected graph, shortest path problem, bottleneck, greedy algorithm
+**Plain:** Finding out how much can pass through a network at once.
+**Simple:** How much water per minute can run through a town's pipes from tower to harbour.
+
+### Huffman coding
+**Meaning:** A lossless compression method that gives frequent symbols short bit codes and rare ones long codes, with no code being the start of another. It is one of the building blocks of ZIP, gzip and JPEG.
+**Usage:** "Huffman coding barely helps here, all bytes are equally common."
+**Related:** entropy coding, lossless compression, binary tree, greedy algorithm
+**Plain:** Shrinking data by giving common signs shorter codes.
+**Simple:** Morse code gives the everyday letter E a single dot.

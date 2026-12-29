@@ -78,3 +78,66 @@ Terms for zero-knowledge proofs and the systems built on them.
 **Related:** zkEVM (zero-knowledge EVM), ZK circuit (arithmetic circuit), zk-STARK, ZK coprocessor
 **Plain:** A zkVM runs normal computer programs and produces a proof that they ran correctly, so programmers don't have to write special math rules by hand.
 **Simple:** Like a notary who watches you follow any recipe and then certifies the cake was made exactly that way.
+
+### Noir (ZK language)
+**Meaning:** A Rust-like open-source language from Aztec for writing zero-knowledge programs. It hides much of the circuit detail and can work with different proving back ends, but developers must still constrain values correctly.
+**Usage:** "Write the age check in Noir and generate a Solidity verifier for the contract."
+**Related:** Circom, ZK circuit, zero-knowledge proof, under-constrained circuit
+**Plain:** A programming language for proving something is true without showing the private details.
+**Simple:** Writing the rules for a guessing game where the referee never sees the answer.
+
+### R1CS (Rank-1 Constraint System)
+**Meaning:** A way to express a computation as a list of multiplication constraints over a finite field, used by proof systems such as Groth16. The number of constraints largely determines proving time.
+**Usage:** "The hash alone adds 25,000 R1CS constraints, so switch to a circuit-friendly one."
+**Related:** ZK circuit, Groth16 and PLONK, Poseidon hash, Circom
+**Plain:** A calculation is rewritten as many small multiplication checks. More checks take longer to prove.
+**Simple:** Turning "the bill is correct" into a checklist with one tiny sum per line.
+
+### witness (ZK witness)
+**Meaning:** All the values that satisfy a zero-knowledge circuit, including private inputs and intermediate results. The prover needs it to create the proof, and the proof is meant to keep its private parts hidden.
+**Usage:** "Witness generation fails because the private input doesn't match the public hash."
+**Related:** ZK circuit, prover and verifier, zero-knowledge proof
+**Plain:** The secret values that make a proof work. The person checking the proof never sees them.
+**Simple:** Your full working on scrap paper, kept in your pocket while you hand in a certified answer.
+
+### nullifier
+**Meaning:** A unique value published when a private note or credential is used, so it cannot be used twice, without revealing which one it was. A circuit must derive it deterministically, or double spending becomes possible.
+**Usage:** "Store each nullifier and reject the vote if we've already seen it."
+**Related:** zero-knowledge proof, double spend, commitment scheme, privacy coin
+**Plain:** A used-up mark that stops something secret from being used twice without showing whose it was.
+**Simple:** A cloakroom ticket stub dropped into a box: used once, but with no name on it.
+
+### commitment scheme (cryptographic commitment)
+**Meaning:** A method for fixing a value now without revealing it and proving later what it was. It must hide the value and bind the sender to it; hashing a guessable value without randomness fails to hide it.
+**Usage:** "Collect a salted commitment for each bid, then open them all after the deadline."
+**Related:** KZG commitment, nullifier, salt, front-running
+**Plain:** You lock in an answer now and show it later. Nobody can peek early, and you cannot change it.
+**Simple:** Sealing your guess in an envelope on the table before the quiz answer is read out.
+
+### Fiat-Shamir transform (Fiat-Shamir heuristic)
+**Meaning:** A technique that makes an interactive proof non-interactive by deriving the verifier's random challenges from a hash of the transcript. Leaving any public value out of that hash can allow forged proofs.
+**Usage:** "The audit flagged our Fiat-Shamir transcript because it didn't include the public inputs."
+**Related:** zk-SNARK, prover and verifier, Keccak256
+**Plain:** A hash replaces the questions a checker would ask, so the proof can be sent in one message.
+**Simple:** An exam whose questions are generated from your own notes, so no examiner needs to be present.
+
+### Poseidon hash (ZK-friendly hash)
+**Meaning:** A hash function designed for finite-field arithmetic, which needs far fewer constraints inside zero-knowledge circuits than SHA-256 or Keccak. Outside circuits it is usually slower, and parameters must match exactly between implementations.
+**Usage:** "The roots differ because the contract and the circuit use different Poseidon parameters."
+**Related:** R1CS, Keccak256, Merkle tree, ZK circuit
+**Plain:** A fingerprint function made to be cheap to prove in private proofs.
+**Simple:** Shoes made for ice: superb on the rink, clumsy on the pavement.
+
+### under-constrained circuit (missing constraint bug)
+**Meaning:** A zero-knowledge circuit that fails to enforce every required relationship, so a dishonest prover can produce valid proofs of false statements. Normal tests often pass, because honest inputs still give correct results.
+**Usage:** "The value is assigned but never constrained, that's an under-constrained circuit."
+**Related:** ZK circuit, Circom, witness, formal verification
+**Plain:** The rules of a proof have a gap, so someone can prove something untrue.
+**Simple:** A form that asks for your age but never says it must match your passport.
+
+### recursive proof and proof aggregation (proof recursion, folding)
+**Meaning:** Techniques for combining many proofs into one, for example by proving that other proofs were verified. Folding schemes such as Nova merge the statements first and prove at the end. They lower on-chain verification cost per item.
+**Usage:** "Aggregate the 200 batch proofs into one recursive proof before posting it to L1."
+**Related:** zk-SNARK, ZK-Rollup, zkVM, recursive scaling
+**Plain:** Many proofs are combined into one small proof that covers them all.
+**Simple:** A supervisor signing one sheet that says every inspector's report was checked.

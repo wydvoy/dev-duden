@@ -843,3 +843,129 @@
 **Related:** infrared proximity sensor, Sensor Fusion, Camera Calibration, Field of View (FOV)
 **Plain:** A camera that sees heat instead of light, showing which things are warm or cold, even in the dark.
 **Simple:** Like the colorful heat pictures that show a person glowing orange against a cold blue wall.
+
+### quasi-direct drive (QDD, proprioceptive actuator)
+**Meaning:** A strong, flat motor with a low gear ratio, typically around 6:1 to 10:1. It stays easy to back-drive and lets joint torque be estimated from current, which suits legged robots; precision and holding torque are lower than with high-ratio gears.
+**Usage:** "The leg uses quasi-direct drive so it can take the landing impact."
+**Related:** backdrivability, Direct Drive, legged robot, Torque Constant
+**Plain:** A robot joint with a strong motor and very little gearing. It gives way when pushed, so it copes well with bumps.
+**Simple:** Landing with loose knees instead of locked legs.
+
+### cycloidal drive (cycloidal gearbox, RV reducer)
+**Meaning:** A compact gearbox in which an eccentric disc rolls inside a ring of pins, giving high reduction, low backlash and strong shock resistance. The larger joints of industrial robots often use it, in a two-stage form called RV reducer.
+**Usage:** "The base joint takes the shocks, so use a cycloidal drive there and strain-wave gears in the wrist."
+**Related:** Harmonic Drive, Planetary Gearbox, Backlash, Gear Ratio
+**Plain:** A strong, compact gearbox with a wobbling disc inside. It copes well with hard knocks.
+**Simple:** A coin rolling around inside a cup and turning only a little with each lap.
+
+### backdrivability
+**Meaning:** How easily a joint can be moved from its output side, by pushing the arm. Low gearing and low friction improve it; it helps with safe contact and hand guiding, but the joint may drop when power fails unless a brake holds it.
+**Usage:** "The arm isn't backdrivable, so hand guiding needs the torque sensors."
+**Related:** quasi-direct drive, Hand Guiding, holding brake, Series Elastic Actuator
+**Plain:** How easily you can push a robot's joint by hand and have the motor turn along.
+**Simple:** A bicycle wheel spins at a touch, while a screw won't turn however hard you push it.
+
+### holding brake (fail-safe motor brake)
+**Meaning:** A brake, usually spring-applied and electrically released, that holds a joint in place when power is off. It is meant for holding, not for stopping a moving axis again and again, which wears it out.
+**Usage:** "The vertical axis sinks at power-off, so the holding brake is worn."
+**Related:** Safe Torque Off, backdrivability, Servo Motor, Gravity Vector
+**Plain:** A brake that closes by itself when the power goes, so the arm doesn't fall.
+**Simple:** A truck's parking brake that clamps shut when the air pressure is lost.
+
+### commutation (trapezoidal, sinusoidal)
+**Meaning:** Switching current between motor windings so the magnetic field keeps pulling the rotor. Brushed motors do it mechanically; brushless ones need electronics and rotor position, in simple six-step form or smooth sinusoidal control.
+**Usage:** "The motor buzzes but doesn't turn, the commutation offset is wrong."
+**Related:** BLDC Motor, FOC, Hall Effect Sensor, DC Brushed Motor
+**Plain:** Turning the right coils of a motor on at the right moment so that it keeps spinning.
+**Simple:** Pushing a merry-go-round: you must shove at the right moment, every time.
+
+### cogging torque
+**Meaning:** A jerky torque in permanent magnet motors caused by magnets being attracted to the iron teeth, even with no current. It disturbs slow, precise motion; skewed or slotless designs and software compensation reduce it.
+**Usage:** "You can feel the cogging torque if you turn the shaft by hand."
+**Related:** PMSM, BLDC Motor, FOC, Direct Drive
+**Plain:** Tiny magnetic bumps you feel when turning a motor slowly by hand.
+**Simple:** The clicks you feel when turning the dial of an old radio.
+
+### microstepping
+**Meaning:** Driving a stepper motor with graded coil currents so it stops between its full steps. Motion becomes smoother and quieter, but the torque per microstep is small, so real accuracy does not improve by the same factor.
+**Usage:** "Use 16x microstepping for less noise, not for sixteen times the accuracy."
+**Related:** Stepper Motor, Motor Driver, Torque Limit, missed steps
+**Plain:** Moving a step-by-step motor in much smaller steps, so it runs more smoothly and quietly.
+**Simple:** A light dimmer instead of a plain on and off switch.
+
+### missed steps (step loss, StallGuard)
+**Meaning:** Steps a stepper motor was told to take but did not, because the load or acceleration was too high. Without an encoder the controller does not notice and every later position is off; some drivers can detect a stall from the motor current.
+**Usage:** "The print shifted halfway, the Y axis lost steps."
+**Related:** Stepper Motor, microstepping, Homing, Open Loop
+**Plain:** The motor was told to move but couldn't. The machine now believes it is somewhere it isn't.
+**Simple:** Counting stairs in the dark and missing one: from then on, your number is wrong.
+
+### regenerative braking (brake resistor, brake chopper)
+**Meaning:** Turning motion back into electricity when a motor slows down. The energy must go into the battery or a brake resistor, otherwise the bus voltage climbs until the drive shuts down with an overvoltage fault.
+**Usage:** "It trips on hard stops, the supply can't absorb the regenerative braking."
+**Related:** Bus Voltage, Servo Drive, H-Bridge, battery management system
+**Plain:** A braking motor acts as a generator. The electricity it makes has to go somewhere.
+**Simple:** A bike dynamo: it lights the lamp and makes you slower at the same time.
+
+### KV rating (motor velocity constant)
+**Meaning:** The no-load speed of a brushless motor per volt, in rpm per volt. A low KV motor turns slower but gives more torque per amp, which suits big propellers; it has nothing to do with kilovolts.
+**Usage:** "For ten-inch props take around 900 KV, that 2300 KV motor will burn."
+**Related:** Torque Constant, BLDC Motor, No-Load Speed, drone
+**Plain:** A number telling how fast a motor spins for each volt it gets.
+**Simple:** A small whisk whirls fast through cream, a big dough hook turns slowly but with force.
+
+### ball screw and lead screw
+**Meaning:** Two ways to turn rotation into straight motion. A lead screw slides on its thread, is cheap and often holds its position by itself; a ball screw rolls on balls, is efficient and precise, but can be driven backwards by the load.
+**Usage:** "With a ball screw on the Z axis you need a brake, a lead screw would hold."
+**Related:** Linear Actuator, Backlash, backdrivability, holding brake
+**Plain:** A turning threaded rod pushes a part along a straight line. The version with small balls runs more easily.
+**Simple:** A glue stick: twist the bottom and the stick moves up.
+
+### slip ring
+**Meaning:** A rotating electrical contact that passes power and signals between a fixed and an endlessly turning part, as in spinning lidars. The sliding contacts wear and can add noise, so some designs use wireless links instead.
+**Usage:** "The data drops once per turn, the slip ring is worn."
+**Related:** Mechanical LiDAR, Rotary Actuator, Encoder, gimbal
+**Plain:** A connection that lets electricity through while one side keeps spinning, without twisting the cable.
+**Simple:** The swivel on a dog leash that stops it from tangling.
+
+### hobby servo (RC servo, servo pulse)
+**Meaning:** A small motor with gears, position feedback and control electronics in one case. A repeating pulse of about 1 to 2 ms sets the angle, usually within roughly 180 degrees; continuous rotation versions treat it as speed instead.
+**Usage:** "Power the servos separately, they reset the Arduino when they all move at once."
+**Related:** Servo Motor, PWM, Arduino, smart servo
+**Plain:** A small motor you can tell which angle to turn to. Model planes and beginner robots use it.
+**Simple:** A clock hand you can order to point at three.
+
+### smart servo (Dynamixel, bus servo)
+**Meaning:** A servo with its own controller and a daisy-chained serial bus, reporting position, speed, load and temperature. Many research arms use them; each unit needs a unique ID before they are chained together.
+**Usage:** "Two servos still have ID 1, set them one at a time before you chain them."
+**Related:** hobby servo, RS-485, Daisy chain, LeRobot
+**Plain:** A motor that not only obeys but also reports its position, effort and temperature.
+**Simple:** A colleague who does the task and also tells you how it went.
+
+### proprioception (proprioceptive vs exteroceptive sensing)
+**Meaning:** Sensing the robot's own state, such as joint angles, torques and body motion, as opposed to exteroceptive sensors like cameras and lidar that observe the surroundings. Some robots walk stably on proprioception alone.
+**Usage:** "In tall grass the cameras are useless, so it walks on proprioception."
+**Related:** IMU, Encoder, Force-Torque Sensor, privileged learning
+**Plain:** The robot's sense of its own body: where its joints are and how hard they push.
+**Simple:** Touching your nose with your eyes closed.
+
+### hardware-triggered camera (trigger sync, strobe)
+**Meaning:** A camera whose exposure starts on an electrical signal instead of a software command. Several cameras, lights or an IMU can then capture the same instant, which software timestamps alone cannot guarantee.
+**Usage:** "Switch to hardware triggering, the stereo pair is 12 milliseconds apart."
+**Related:** Time Synchronization, Global Shutter, stereo rectification, conveyor tracking
+**Plain:** A signal wire tells the camera exactly when to take the picture, so all cameras shoot together.
+**Simple:** A starting pistol: every runner reacts to the same bang.
+
+### lidar deskewing (motion distortion correction)
+**Meaning:** Correcting a lidar scan for the robot's own movement while the scan was being taken. Each point is shifted using IMU or odometry data; without it walls bend and scan matching gets worse at speed.
+**Usage:** "The walls look curved in fast turns because deskewing is off."
+**Related:** Point Cloud, LiDAR Odometry, IMU, Scan Matching
+**Plain:** A scan takes a moment, and the robot moves meanwhile. This step straightens the distorted result.
+**Simple:** Straightening a panorama photo that got wavy because your hand moved.
+
+### counts per revolution (CPR, PPR, encoder ticks)
+**Meaning:** How many counts an encoder gives per shaft turn. Datasheets mix PPR, pulses on one channel, with CPR, which often counts all four edges, so a confusion makes odometry wrong by a factor of four.
+**Usage:** "It drives four times too far, you used PPR where the code expects CPR."
+**Related:** Encoder Resolution, Quadrature Encoder, Wheel Odometry, Gear Ratio
+**Plain:** How many ticks a sensor gives for one full turn. Mixing up two ways of counting gives wrong distances.
+**Simple:** Counting a dozen eggs as twelve boxes: the number is right, the unit isn't.

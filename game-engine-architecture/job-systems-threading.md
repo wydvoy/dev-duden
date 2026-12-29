@@ -361,3 +361,59 @@
 **Related:** job system, fiber job (stackful coroutine), job graph (work dependency graph)
 **Plain:** A shared number that counts down as tasks finish; when it hits zero, the tasks waiting for them can start.
 **Simple:** A teacher counts pupils back onto the bus; when the missing count reaches zero, the bus can leave.
+
+### SPSC and MPMC queue (single-producer single-consumer queue, multi-producer multi-consumer queue)
+**Meaning:** Names that say how many threads may push to and pop from a concurrent queue at once. SPSC queues can be simple, very fast ring buffers; MPMC queues allow any thread, but need costlier synchronization.
+**Usage:** "Audio gets commands from one thread only, so an SPSC queue is enough."
+**Related:** lock-free queue, ring buffer, work-stealing deque, memory ordering
+**Plain:** These names tell how many senders and receivers may use a waiting line at the same time. The fewer there are, the simpler and faster it can be.
+**Simple:** One cashier and one customer need no rules; ten of each need a proper queue.
+
+### performance and efficiency cores (P-cores and E-cores, hybrid CPU, big.LITTLE)
+**Meaning:** A processor design that mixes fast cores with slower, power-saving ones. Job systems that split work evenly can end up waiting for the slow cores, so critical threads need high priority and work should be stealable.
+**Usage:** "The hitch only appears on hybrid CPUs, the render thread landed on an E-core."
+**Related:** CPU affinity, thread priority, work stealing, load balancing
+**Plain:** Some processors have strong cores and economical ones. If important work lands on an economical core, everything else may have to wait.
+**Simple:** A relay team of sprinters and joggers: hand the last leg to a jogger and the race drags.
+
+### ISPC (Intel Implicit SPMD Program Compiler)
+**Meaning:** An open-source compiler for a C-like language that turns code written for one element into code that processes many elements at once with the CPU's vector instructions. Engines use it for animation, physics and culling.
+**Usage:** "The skinning loop went to ISPC and got four times faster without hand-written intrinsics."
+**Related:** data parallelism, struct of arrays, engine math library, parallel-for
+**Plain:** A tool that lets programmers write instructions for one item and have the processor apply them to several items at once.
+**Simple:** You write one cookie recipe, and the baker cuts eight cookies with each press.
+
+### thread pool starvation (worker starvation)
+**Meaning:** A state where all workers in a pool are blocked, often waiting for jobs that can't start because no worker is free. Blocking file or lock calls inside jobs are typical causes.
+**Usage:** "Synchronous file reads in jobs led to thread pool starvation, so nothing decompressed."
+**Related:** thread pool, worker thread, async IO, deadlock
+**Plain:** All helpers are busy waiting, so nobody is left to do the work they are waiting for.
+**Simple:** Every waiter stands at the kitchen door for food, while the cook waits for a waiter to bring orders.
+
+### job batch size (inner loop batch count, minimum batch size)
+**Meaning:** How many items of a parallel loop one job takes at a time. Too small and scheduling overhead dominates; too large and some workers sit idle at the end.
+**Usage:** "Raise the batch size to 64, each item only takes 50 nanoseconds."
+**Related:** parallel-for, job granularity, load balancing, work stealing
+**Plain:** How many small tasks a worker picks up in one go. Too few means constant walking back, too many means uneven work.
+**Simple:** Carrying dishes to the kitchen: one plate per trip is silly, thirty at once is a disaster.
+
+### pipelined rendering (frame pipelining, one frame behind rendering)
+**Meaning:** Letting the render thread draw the previous frame while the game thread already simulates the next one. It uses more cores and raises frame rate, but adds up to about a frame of input latency.
+**Usage:** "Pipelined rendering gives us 20 percent more frames, but the shooter team wants it off."
+**Related:** render thread, render extraction, frame queue depth, frame barrier
+**Plain:** One worker prepares the next picture while another still draws the current one. More pictures get done, but each appears slightly later.
+**Simple:** The cook starts on the next order while the previous plate is still being garnished.
+
+### C# Job System safety system (job safety checks)
+**Meaning:** Unity's checks that track which native containers each job reads and writes and raise an error when two jobs could conflict or a dependency is missing. They run in the editor and are left out of release builds, because they cost time.
+**Usage:** "The safety system complains because both jobs write to the same position array."
+**Related:** read-write sets, data-driven dependencies, deterministic parallelism, C# Job System
+**Plain:** A built-in inspector that warns when two tasks could change the same data at the same time.
+**Simple:** A site manager who won't sign off if the painter and the plasterer are booked for the same wall.
+
+### long-running job (long-running task, background job)
+**Meaning:** Work that spans many frames, such as pathfinding, procedural generation or compression. Put into the normal frame queue it blocks workers that frame-critical jobs need, so engines use separate threads or low-priority lanes.
+**Usage:** "Move navmesh baking to a low-priority background job, it's stalling animation."
+**Related:** task priorities, job granularity, async loading thread, job cancellation
+**Plain:** A task that takes much longer than a single picture. It should run separately so that it doesn't hold up the urgent work.
+**Simple:** A full trolley doesn't belong in the express checkout.

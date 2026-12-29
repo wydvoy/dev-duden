@@ -337,3 +337,87 @@ Terms for meshes, topology, UVs, baking and texturing in game art.
 **Related:** surface normal (vertex normal, face normal), weighted normals (face-weighted normals), hair cards
 **Plain:** Borrowing the light-facing directions from a simple shape like a ball and giving them to a messy model, so it lights smoothly.
 **Simple:** Like a scruffy bush trimmed into a ball: light now falls on it as one round shape.
+
+### vertex splitting (split vertices, vertex count vs GPU vertices)
+**Meaning:** The duplication of a vertex wherever its normal, UV or material differs between neighbouring faces, since the GPU stores one set of values per vertex. Hard edges and UV seams therefore raise the real vertex count above what the modelling tool shows.
+**Usage:** "Blender says 4,000 vertices, the engine says 9,000: that's vertex splitting from all the hard edges."
+**Related:** vertex and index buffers, UV seams and UV islands, smoothing groups, triangle budget / vertex cost
+**Plain:** One corner of a 3D shape is stored several times when the surfaces meeting there look different.
+**Simple:** Like a house on the border of three towns that has to be listed in all three phone books.
+
+### base mesh (body base, starting mesh)
+**Meaning:** A clean, simple model with sensible proportions and topology that serves as the starting point for new characters or props. Reusing one saves time and lets different characters share UVs, rigs and clothes.
+**Usage:** "Start all villagers from the same base mesh so they can share the rig and the jackets."
+**Related:** digital sculpting, model topology, retargeting, modular character
+**Plain:** A plain starting model that artists reshape into many different characters.
+**Simple:** Like a plain bread dough that can become rolls, pizza or pretzels.
+
+### primary, secondary and tertiary forms (big, medium, small shapes)
+**Meaning:** A way of building a sculpt from large masses, through mid-sized shapes such as muscles and folds, to fine detail such as pores and scratches. Adding tertiary detail over weak primary forms is a classic beginner mistake.
+**Usage:** "The pores are lovely, but the primary forms are off; the skull is too narrow."
+**Related:** digital sculpting, silhouette readability, shape language, blockout
+**Plain:** Working from the big shapes to the middle ones and only then to the tiny details.
+**Simple:** Like building a snowman: first the three balls, then the arms, and the button eyes last.
+
+### greeble (nurnies, surface detailing)
+**Meaning:** Small mechanical-looking detail, such as pipes, panels and vents, added to a surface to suggest scale and complexity. Without calm areas in between it turns into noise.
+**Usage:** "Keep the greebles near the engines and leave the hull plates empty so the eye can rest."
+**Related:** hard-surface modeling, kitbashing, floaters, visual noise
+**Plain:** Little pipes, boxes and panels stuck on a model to make it look large and complicated.
+**Simple:** Like gluing random parts from a broken radio onto a shoebox to make a spaceship.
+
+### sculpting alpha (alpha brush, detail stamp)
+**Meaning:** A greyscale image used as a brush shape to stamp details such as pores, scales, stitches or cracks into a sculpt. It is fast, but obvious repetition gives it away unless size and rotation vary.
+**Usage:** "Use the lizard alpha for the neck, but sculpt around the eyes by hand."
+**Related:** digital sculpting, height map, ZBrush, decals
+**Plain:** A stamp that presses a pattern, such as skin or stitching, into a digital sculpture.
+**Simple:** Like pressing a leaf into wet clay to get all its veins at once.
+
+### DynaMesh and ZRemesher (ZBrush remeshing)
+**Meaning:** Two ZBrush tools for rebuilding a mesh: DynaMesh spreads polygons evenly so that shapes can be stretched and merged freely, while ZRemesher creates a lower, cleaner quad layout. Neither guarantees topology ready for animation.
+**Usage:** "DynaMesh until the forms are right, then ZRemesher, then fix the loops around the mouth by hand."
+**Related:** ZBrush, voxel remesh, quad remesher, retopology
+**Plain:** Two tools that rebuild the net of a digital sculpture, one for free shaping and one for tidying up.
+**Simple:** One is kneading the clay smooth again; the other is drawing a neat grid on the finished pot.
+
+### modular character (character part system)
+**Meaning:** A character split into exchangeable parts such as head, torso, hands and boots that share one skeleton. Parts must meet at fixed seams, and hidden body areas are removed or masked so that skin does not poke through clothes.
+**Usage:** "Mask the torso under the armour, or the skin clips through on every breath."
+**Related:** base mesh, segmented character, character creator, skin weights
+**Plain:** A character made of swappable pieces, so that one body can wear many outfits.
+**Simple:** Like paper dolls with tabs: any hat fits, because every hat uses the same tabs.
+
+### deformation topology (joint loops, bend topology)
+**Meaning:** An arrangement of edge loops that lets a mesh bend cleanly at places such as elbows, knees, shoulders and mouth. Usually this means a few extra loops on the outer side and fewer on the side that folds.
+**Usage:** "The elbow collapses because it has a single loop; it needs three to bend."
+**Related:** model topology, skin weights, corrective blendshapes, candy-wrapper effect
+**Plain:** Placing the lines of a 3D model so that arms and faces bend without ugly creases.
+**Simple:** Like the ribbed part of a bendy straw: the folds are put exactly where it has to turn.
+
+### sliver triangles (long thin triangles)
+**Meaning:** Very narrow triangles, often left by booleans or automatic triangulation. They waste GPU work because pixels are shaded in small blocks, and can cause shading errors and poor collision or simulation results.
+**Usage:** "The boolean left a fan of sliver triangles on the cap; re-cut it into even pieces."
+**Related:** quad overdraw, boolean modeling, polygon face types, mesh cleanup
+**Plain:** Needle-thin triangles in a 3D model that are awkward to draw and light properly.
+**Simple:** Like cutting a cake into splinters: the same amount of cake, but a mess to serve.
+
+### crease weight (edge crease)
+**Meaning:** A value on an edge that keeps it sharp when a subdivision surface smooths the mesh, without adding support loops. Not every export format or engine carries creases over, so the smoothed result may need to be applied first.
+**Usage:** "Crease the blade edge to 1 instead of adding six loops."
+**Related:** subdivision surface modeling, support loops, bevel, hard-surface modeling
+**Plain:** A setting that tells the smoothing tool to leave a certain edge sharp.
+**Simple:** Like ironing a shirt but telling the iron to keep the fold in the sleeve.
+
+### material slot (submesh, material section)
+**Meaning:** A numbered place on a mesh that takes one material, with each slot covering part of the faces. Every extra slot usually means another draw call per object, so props are merged down to one or two.
+**Usage:** "The lamp has seven material slots for seven screws; bake it down to one."
+**Related:** draw call, texture atlas, trim sheet, UV mapping
+**Plain:** A labelled part of a 3D object that can be given its own surface look.
+**Simple:** Like paint-by-numbers areas: more numbers mean more brushes to wash.
+
+### clay render (grey material render)
+**Meaning:** An image of a model with one plain neutral material and simple lighting, showing form without textures or colour. Reviewers use it, often with a wireframe view, to judge shape and proportion honestly.
+**Usage:** "Send a clay render before you texture; the red paint is hiding the weak shapes."
+**Related:** asset turntable, silhouette readability, digital sculpting, blockout
+**Plain:** A picture of a 3D model in plain grey, so only its shape can be judged.
+**Simple:** Like looking at a house before it's painted: every crooked wall shows.

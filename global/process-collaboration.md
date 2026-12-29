@@ -435,3 +435,108 @@ Terms for how engineers plan, review and work together across teams.
 **Related:** rabbit hole, scope creep, dependency hell, toolchain
 **Plain:** When doing one small job first requires another job, which requires another, until you're far from what you meant to do.
 **Simple:** To hang a picture you need a nail, so you go to the shop, but the car needs fuel, and so on.
+
+### README (project readme)
+**Meaning:** The file, usually README.md, that introduces a project: what it does, how to install and run it, and where to find more. It is the first thing people and coding agents read, so wrong setup steps cost a lot.
+**Usage:** "I followed the README on a clean machine and step two fails."
+**Related:** contributor guide, docs as code, Markdown, onboarding
+**Plain:** The page that explains what a software project is and how to start using it.
+**Simple:** The sheet on top in a flat-pack box, before you touch any screws.
+
+### Markdown (.md)
+**Meaning:** A lightweight text format in which simple marks such as # for headings and * for lists become formatted output. It is used for READMEs, docs, chats and AI instructions, with small differences between dialects.
+**Usage:** "Write it in Markdown, it's readable raw and the site renders it."
+**Related:** README, docs as code, YAML, static site generation
+**Plain:** A way to format text with a few simple signs instead of menus.
+**Simple:** Underlining a word on paper so the printer knows it should be bold.
+
+### docs as code
+**Meaning:** Treating documentation like source code: plain text in the repository, changed through pull requests, checked and published by the pipeline. Docs can then change together with the feature.
+**Usage:** "With docs as code, the reviewer can ask for the docs change in the same pull request."
+**Related:** README, Markdown, diagrams as code, CI
+**Plain:** Keeping manuals next to the program and updating them the same way.
+**Simple:** Correcting the recipe card in the same minute you change the recipe.
+
+### Diátaxis (tutorials, how-to guides, reference, explanation)
+**Meaning:** A framework that sorts documentation into four kinds by the reader's need: learning, doing a task, looking up facts and understanding. Mixing them on one page is why many docs satisfy nobody.
+**Usage:** "By Diátaxis this is a how-to, so move the history lesson to an explanation page."
+**Related:** docs as code, API documentation, README, onboarding
+**Plain:** Sorting instructions by what the reader needs at that moment.
+**Simple:** A cooking class, a recipe, a conversion table and a book on why bread rises.
+
+### LGTM and nit (review shorthand)
+**Meaning:** Common abbreviations in code review: LGTM means "looks good to me", an approval, and nit marks a minor remark that need not block the merge. An LGTM seconds after a large change is a warning sign.
+**Usage:** "LGTM, one nit: the constant could have a clearer name."
+**Related:** code review, approval, pull request, bikeshedding
+**Plain:** Short signals reviewers use for "fine by me" and "tiny detail".
+**Simple:** A thumbs up, plus "your collar is crooked".
+
+### draft pull request (WIP PR)
+**Meaning:** A pull request marked as not ready to merge, opened early to run checks, show direction or ask for feedback. Say which feedback you want, or people review unfinished details.
+**Usage:** "Open a draft pull request today, I only want eyes on the table design."
+**Related:** pull request, CI check, code review, preview deployment
+**Plain:** Showing unfinished work early to get advice.
+**Simple:** Inviting a friend to taste the sauce while it's still cooking.
+
+### stacked pull requests (stacked diffs)
+**Meaning:** A series of small pull requests, each building on the previous one, so a large change can be reviewed in steps while work continues. Changes at the bottom mean rebasing everything above, which tools can automate.
+**Usage:** "Split it into stacked pull requests: schema first, then API, then UI."
+**Related:** pull request, rebase, feature branch, merge queue
+**Plain:** Splitting a big change into small ones that rest on each other.
+**Simple:** Pancakes: easy to eat one by one, but pull out the lowest and all of them move.
+
+### good first issue
+**Meaning:** A label for tasks in a project that newcomers can solve without deep knowledge. A good one names the files, the expected result and someone to ask.
+**Usage:** "Label the typo in the error message as a good first issue."
+**Related:** contributor guide, maintainer, issue tracker, open source software
+**Plain:** A small, well-explained task meant for someone new.
+**Simple:** The easy jigsaw corner you leave for the guest who just sat down.
+
+### CLA (contributor license agreement, DCO)
+**Meaning:** An agreement in which contributors grant a project the rights it needs to use their code. The lighter Developer Certificate of Origin only has them confirm with a sign-off that they may submit it.
+**Usage:** "The bot blocks the merge until you've signed the CLA."
+**Related:** dual licensing, open source software, software license, contributor guide
+**Plain:** A form in which helpers allow a project to use what they contribute.
+**Simple:** Signing a release before your photo appears in the community calendar.
+
+### timeboxing (timebox)
+**Meaning:** Giving an activity a fixed maximum time and then stopping to decide, whatever the state. It suits research and debugging, where work could go on without end.
+**Usage:** "Timebox it to two hours, then we choose the fallback."
+**Related:** technical spike, Parkinson's law, sprint, sunk cost fallacy
+**Plain:** Setting a time limit before you start and sticking to it.
+**Simple:** An egg timer on a board game move.
+
+### hackathon
+**Meaning:** An event in which people build prototypes in a short time, often a day or a weekend, alone or in teams. The results are good for ideas and contacts, rarely for production.
+**Usage:** "The hackathon demo has no login and no tests, don't promise it to the customer."
+**Related:** proof of concept, MVP, vibe coding, timeboxing
+**Plain:** An event where people build something new in a very short time.
+**Simple:** A 24-hour bake-off: tasty results, terrible kitchen.
+
+### coding interview (technical interview)
+**Meaning:** A job interview in which candidates solve programming tasks, talk through a design or extend existing code. Puzzle questions of the LeetCode kind are easy to compare but measure preparation more than daily work.
+**Usage:** "For the coding interview we use a small pull request to review, not a puzzle."
+**Related:** system design, Big O notation, code review, code kata
+**Plain:** A job interview in which you have to show how you program.
+**Simple:** Asking a cook to make an omelette instead of only talking about food.
+
+### code kata (programming exercise)
+**Meaning:** A small programming exercise repeated deliberately to practice technique, such as test-driven development or a new language. The path matters more than the finished code.
+**Usage:** "Do the bowling code kata again, this time without touching the mouse."
+**Related:** test-driven development, pair programming, coding interview, refactoring
+**Plain:** A short exercise programmers repeat to get better.
+**Simple:** A pianist playing scales.
+
+### tech lead (technical lead)
+**Meaning:** The person who guides a team's technical direction, reviews key decisions and keeps the work coherent while usually still writing code. People management normally sits with an engineering manager, though small teams merge the two.
+**Usage:** "Ask the tech lead whether a second queue fits the direction."
+**Related:** staff engineer, design review, ADR, code owners
+**Plain:** The person who guides a team's technical choices.
+**Simple:** The first violinist: plays along and sets the bowing for everyone.
+
+### staff engineer (individual contributor track, IC)
+**Meaning:** A senior engineering role above senior engineer that leads through technical influence across teams instead of managing people. Titles and expectations differ widely between companies.
+**Usage:** "The staff engineer owns the migration plan across four teams, not the tickets."
+**Related:** tech lead, ADR, design review, mentorship
+**Plain:** A very experienced engineer who shapes work across several teams without being a boss.
+**Simple:** The master craftsman whom every workshop asks before cutting the expensive wood.

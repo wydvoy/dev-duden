@@ -449,3 +449,52 @@ Terms for the binary-interface and operating-system differences a port must brid
 **Related:** Windows on ARM x64 emulation, ABI (application binary interface), AArch64 (ARM64), calling convention
 **Plain:** A way for Windows programs on ARM-based PCs to mix new native ARM code with older Intel-style code in the same running app. Developers can convert parts of an app one at a time.
 **Simple:** Like renovating a house room by room while people keep living in it; the old rooms and new rooms still connect through the same doors.
+
+### LP64 and LLP64 (64-bit data models)
+**Meaning:** The two common sets of type sizes on 64-bit systems. In LP64, used by Linux and macOS, long and pointers have 64 bits; in LLP64, used by Windows, long stays at 32 bits. Code that stores pointers in long breaks when moving to Windows.
+**Usage:** "It works on Linux because of LP64; on Windows the cast to long drops half of the pointer."
+**Related:** long type size, pointer truncation, fixed-width integer types, 32-to-64-bit porting
+**Plain:** Two different agreements about how much space certain numbers take up in 64-bit programs.
+**Simple:** Two countries both sell "large" cups, but in one of them the large cup holds only half as much.
+
+### char signedness (signed versus unsigned char)
+**Meaning:** Whether plain char in C can be negative is decided by the platform: usually yes on x86, usually no on ARM Linux. Comparisons with -1 or uses as an array index then change behaviour in a port, and compiler flags or explicit types fix it.
+**Usage:** "The loop never ends on ARM because of char signedness; use int for the return value."
+**Related:** sign extension, fixed-width integer types, ABI differences, undefined behavior
+**Plain:** The same small number type may contain negative values on one processor but not on another.
+**Simple:** A thermometer that shows minus five on one model and 251 on another.
+
+### wchar_t size difference (16-bit versus 32-bit wide characters)
+**Meaning:** The C type for wide characters has 16 bits on Windows and usually 32 bits on Linux and macOS. File formats, network data and structures that contain it are therefore not portable; UTF-8 or explicit char16_t types avoid the problem.
+**Usage:** "The Linux tool wrote the header with wchar_t, so the Windows build sees a zero after every letter."
+**Related:** text encoding conversion, structure layout, fixed-width integer types
+**Plain:** A letter in memory takes up twice as much space on some systems as on others.
+**Simple:** Two typewriters with different spacing: a form printed for one doesn't fit the other.
+
+### sse2neon (SSE to NEON header)
+**Meaning:** A C/C++ header that implements Intel SSE intrinsics with ARM NEON, so existing x86 vector code compiles for ARM64. It gives a fast first port, but intrinsics without a direct match are slower and hot loops deserve native NEON.
+**Usage:** "Include sse2neon to get the ARM build running, then profile the skinning loop."
+**Related:** SIMDe, vector instruction translation, Apple Silicon transition, NEON
+**Plain:** A file that lets fast calculation code written for Intel processors also work on ARM chips.
+**Simple:** A converted recipe with grams for cups: you can cook at once and refine it later.
+
+### SIMDe (SIMD Everywhere)
+**Meaning:** A header library that provides vector intrinsics of one processor family on others, for example AVX2 or NEON, through native instructions or portable fallbacks. It covers more instruction sets than sse2neon but still needs profiling on the target.
+**Usage:** "With SIMDe we can test the NEON code path on an x86 machine."
+**Related:** sse2neon, vector instruction translation, cross-compilation
+**Plain:** A library that makes special fast instructions of one processor available on many others.
+**Simple:** A universal remote control: it works with almost every television, but not always every button.
+
+### feature test macro (_GNU_SOURCE, _POSIX_C_SOURCE)
+**Meaning:** A macro defined before the first include that tells the C library which standards or extensions its headers should expose. If it is missing or defined too late, functions appear undeclared on some systems although they exist.
+**Usage:** "Move the feature test macro above the includes, then the musl build finds the function."
+**Related:** POSIX, conditional compilation, headers
+**Plain:** A line at the start of a program that states which extra system functions it wants to use.
+**Simple:** Telling the waiter first that you want the full menu, before the lunch card arrives.
+
+### floating-point contraction (FMA contraction, -ffp-contract)
+**Meaning:** The compiler's freedom to merge a multiplication and an addition into one fused operation with a single rounding. The result is often more accurate but not identical, so ARM64 and x86 builds of the same code can drift apart.
+**Usage:** "Disable floating-point contraction for the simulation, or replays desync between the Mac and the PC."
+**Related:** floating-point determinism, precision matching, rounding mode mapping, fused multiply-add
+**Plain:** The computer does two calculation steps in one and therefore rounds only once, giving a slightly different result.
+**Simple:** Rounding the bill once at the end instead of after every item: the totals differ by a cent.

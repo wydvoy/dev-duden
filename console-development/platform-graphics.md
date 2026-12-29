@@ -552,3 +552,52 @@
 **Related:** compute unit and wavefront (console GPU execution terms), compute shader, SIMD (single instruction, multiple data), occupancy
 **Plain:** Special graphics chip instructions that let a group of tasks running side by side quickly share results with each other.
 **Simple:** Like rowers in one boat shouting their counts across, instead of each writing a note and posting it.
+
+### low framerate compensation (LFC)
+**Meaning:** A technique for variable refresh rate displays that shows each frame two or more times when the game drops below the display's minimum refresh rate. It needs a display whose maximum refresh is well above its minimum, or judder returns at low frame rates.
+**Usage:** "At 40 fps on this panel we're under the VRR floor, so low framerate compensation has to step in."
+**Related:** variable refresh rate, frame pacing, 40 fps mode, stutter
+**Plain:** When a game gets too slow for the screen, each picture is shown twice so that motion stays even.
+**Simple:** A drummer too slow for the band plays every beat twice to stay in time.
+
+### auto low latency mode (ALLM)
+**Meaning:** An HDMI feature with which a console tells the television to switch to its low-latency game mode automatically. It removes the need for a manual setting, but does nothing about latency inside the game itself.
+**Usage:** "Check whether auto low latency mode is active before you blame the engine for the lag."
+**Related:** input latency, variable refresh rate, display mode, frame pacing
+**Plain:** The console tells the television to switch to its fastest picture setting for games by itself.
+**Simple:** A car that switches the lights on by itself when it enters a tunnel.
+
+### 40 fps mode (120 Hz balanced mode)
+**Meaning:** A graphics mode that renders 40 frames per second on a 120 Hz display, holding each frame for exactly three refreshes. A frame then takes 25 ms, halfway between 33.3 ms at 30 fps and 16.7 ms at 60 fps, so it feels clearly smoother while leaving budget for quality.
+**Usage:** "The 40 fps mode keeps ray tracing on and still cuts more than 8 ms from the quality mode."
+**Related:** 120 Hz mode, performance mode vs quality mode, frame budget, variable refresh rate
+**Plain:** A middle setting between beautiful but slow and fast but plainer, for modern televisions.
+**Simple:** Medium spicy: noticeably livelier than mild without burning like hot.
+
+### HGiG (HDR Gaming Interest Group)
+**Meaning:** An industry group and its guidelines under which the game tone-maps to the display's reported or calibrated limits and the television adds no tone mapping of its own. TVs often offer it as an HDR setting.
+**Usage:** "Set the TV to HGiG before comparing, otherwise we're judging two tone mappers at once."
+**Related:** HDR calibration screen, HDR metadata, tone mapping, HDR
+**Plain:** An agreement that the game adapts very bright pictures to the screen, and the television leaves them alone.
+**Simple:** Only one person salts the soup, so it is not salted twice.
+
+### PSSR (PlayStation Spectral Super Resolution)
+**Meaning:** Sony's machine-learning upscaler for the PS5 Pro, which reconstructs a higher-resolution image from a lower one using previous frames and motion data. An upgraded version was released for games in 2026.
+**Usage:** "PSSR shimmers on the foliage, so check the motion vectors for the wind animation."
+**Related:** checkerboard rendering, FSR, DLSS, mid-generation refresh
+**Plain:** A feature of the PS5 Pro that makes a smaller picture look sharp and large with trained software.
+**Simple:** A restorer who has seen thousands of paintings fills in the missing brush strokes of a small sketch.
+
+### eDRAM and ESRAM (embedded graphics memory)
+**Meaning:** A small, very fast memory on or near the GPU, such as the 10 MB of eDRAM in the Xbox 360 or 32 MB of ESRAM in the Xbox One. Render targets had to be sized, split or swapped to fit, which still complicates ports and emulation.
+**Usage:** "The original tiles the frame to fit into eDRAM; on PC we can drop that split."
+**Related:** render target memory, unified memory architecture, bandwidth budget, tiler
+**Plain:** A tiny but very fast memory beside the graphics chip for the things it uses most.
+**Simple:** A small worktop next to the stove: quick to reach, but the whole meal won't fit on it.
+
+### GCN and RDNA (AMD GPU architectures)
+**Meaning:** The AMD graphics architectures behind recent consoles: GCN in PlayStation 4 and Xbox One, RDNA 2 generation designs in PS5 and Xbox Series X and S. GCN runs shaders in groups of 64 threads, while RDNA also supports 32, so shader tuning differs between generations.
+**Usage:** "That wave-size assumption is from GCN; test the shader again in 32-wide mode on RDNA."
+**Related:** compute unit and wavefront, wave intrinsics, GPU architecture, async compute
+**Plain:** The families of graphics chips inside most modern PlayStation and Xbox consoles.
+**Simple:** Two generations of buses: the older always waits for 64 passengers, the newer can leave with 32.

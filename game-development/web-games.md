@@ -344,3 +344,87 @@ Terms from building 2D and 3D games that run in the browser, from three.js to we
 **Related:** game pause, requestAnimationFrame, delta time clamp, WebGL context loss
 **Plain:** Stopping the game when the player switches to another browser tab, and picking up smoothly when they return.
 **Simple:** Pressing pause on a film when the phone rings.
+
+### bind group (WebGPU resource binding)
+**Meaning:** A set of buffers, textures and samplers that a WebGPU shader receives together, matching a declared layout. Grouping resources by how often they change, such as per frame, per material and per object, reduces switching.
+**Usage:** "Camera data goes in group 0, so we set it once per frame and never again."
+**Related:** WGSL, descriptor heap / descriptor table, uniform buffer, WebGPU
+**Plain:** A bundle of data and pictures handed to the graphics chip in one go.
+**Simple:** Like a tray with everything for one table, instead of walking back for each fork.
+
+### vertex and index buffers (indexed geometry)
+**Meaning:** The two arrays behind most meshes: the vertex buffer holds positions, normals and UVs, and the index buffer lists which vertices form each triangle. Indexing lets triangles share vertices, saving memory and shader work.
+**Usage:** "The export has no index buffer, so every shared corner is stored six times."
+**Related:** BufferGeometry, vertex splitting, primitive topology, buffer object
+**Plain:** One list holds the corner points of a 3D shape, and another says which corners make each triangle.
+**Simple:** Like a dot-to-dot picture: the dots are one list, the order for joining them is another.
+
+### vertex attribute (interleaved attributes)
+**Meaning:** A value stored for each vertex, such as position, normal, UV, colour or bone weights, and read by the vertex shader. Attributes can lie in separate buffers or be interleaved in one, which is often friendlier to the cache.
+**Usage:** "Pass the wind strength as a vertex attribute instead of another texture lookup."
+**Related:** vertex and index buffers, vertex shader, BufferGeometry, vertex colors
+**Plain:** A piece of information attached to each corner of a 3D shape, such as its colour.
+**Simple:** Like name tags at a party that also list each guest's table and drink.
+
+### varying (interpolated shader value)
+**Meaning:** A value written by the vertex shader and smoothly blended across the triangle before the fragment shader reads it. Heavy calculations can move to the vertices this way, but directions such as normals must be normalised again afterwards.
+**Usage:** "Renormalise the normal in the fragment shader; the varying gets shorter in the middle."
+**Related:** vertex shader, fragment shader, perspective-correct interpolation, barycentric coordinates
+**Plain:** A value set at the corners of a triangle and blended across its surface.
+**Simple:** Like a tablecloth dyed red at one corner and blue at another, with purple in between.
+
+### raycaster picking (three.js Raycaster, mouse picking)
+**Meaning:** Finding the 3D object under the pointer by shooting a ray from the camera through the pointer position. Pointer coordinates must be converted relative to the canvas, or clicks land beside the target when the canvas does not fill the page.
+**Usage:** "Picking is off because we divide by the window width, not the canvas width."
+**Related:** raycasting, world-to-screen projection, three-mesh-bvh, pointer events
+**Plain:** Working out which 3D thing you clicked by drawing an invisible line from your eye through the mouse.
+**Simple:** Like pointing a laser through a window and seeing which toy the red dot lands on.
+
+### letterboxing in games (pillarboxing, fixed aspect scaling)
+**Meaning:** Keeping a fixed aspect ratio by filling the unused screen area with bars, above and below or at the sides. It keeps layout and fairness intact on odd screens, but pointer input must subtract the bars' offset.
+**Usage:** "Clicks are shifted on tablets because the code ignores the letterboxing offset."
+**Related:** ultrawide support, integer scaling, FOV scaling, device pixel ratio cap
+**Plain:** Adding empty bars around a game picture so that it is never stretched.
+**Simple:** Like putting a square photo in a rectangular frame with a plain border on two sides.
+
+### texture bleeding (atlas bleeding, mip bleeding)
+**Meaning:** Neighbouring images in an atlas showing up at the edges of a sprite or tile, because filtering and smaller mip levels average pixels across the border. Padding, extruded edges, texture arrays or limited mips prevent it.
+**Usage:** "There's a green line on the crate at a distance; that's texture bleeding from the grass in the atlas."
+**Related:** tile bleeding, edge padding, texture atlas, mip maps
+**Plain:** Colours from one picture leaking into the one beside it because they share a sheet.
+**Simple:** Like wet watercolours painted side by side: leave a gap, or the blue runs into the yellow.
+
+### delta time clamp (dt cap)
+**Meaning:** Limiting the elapsed time passed to a frame update, for example to a tenth of a second. After a hitch or a hidden browser tab, an uncapped value would move objects so far in one step that they pass through walls.
+**Usage:** "Clamp delta time to 100 milliseconds, or the player falls through the floor after switching tabs."
+**Related:** delta time, page visibility pause, tunneling, spiral of death
+**Plain:** A limit that stops the game from making one giant leap after a pause.
+**Simple:** Like a teacher who, after your week of illness, gives you one day's homework at a time, not all seven.
+
+### on-demand rendering (render on demand, frameloop demand)
+**Meaning:** Drawing a new frame only when something has changed instead of continuously. It saves battery and heat in product viewers, editors and slow board games, but every change must request a frame or the image stays stale.
+**Usage:** "The configurator drains phones; switch it to on-demand rendering and redraw on drag."
+**Related:** requestAnimationFrame, power budget, React Three Fiber, dirty flag
+**Plain:** The picture is redrawn only when something moves, instead of many times each second.
+**Simple:** Like repainting a shop sign only when the prices change, not every minute.
+
+### transparent object sorting (back-to-front sorting)
+**Meaning:** Drawing see-through objects from far to near so that they blend correctly, after all opaque ones. Engines sort whole objects by their centre, so large or intersecting transparent meshes can still flicker or hide each other.
+**Usage:** "The leaves pop when you orbit; use alpha test so they stop depending on transparent sorting."
+**Related:** order-independent transparency, alpha testing, material blend mode, depth testing
+**Plain:** Drawing glass-like things from back to front so they look right on top of each other.
+**Simple:** Like stacking coloured cellophane: put the sheets down in the wrong order and the picture looks wrong.
+
+### GSAP (GreenSock Animation Platform)
+**Meaning:** A JavaScript animation library with timelines, easing and scroll-linked triggers that can animate any numeric property, including three.js objects. Web games use it for menus, camera moves and scripted sequences.
+**Usage:** "Drive the intro camera with a GSAP timeline, and pause it when the player presses a key."
+**Related:** tweening, easing functions, three.js, cinematic sequencer
+**Plain:** Ready-made code for moving and fading things smoothly on a web page.
+**Simple:** Like a stage director with a stopwatch, telling each actor when to move and how gently to stop.
+
+### js13k (js13kGames)
+**Meaning:** A yearly online game jam in which the entire web game must fit into a 13 kilobyte zip file. Entrants rely on procedural art, generated sound and heavy code minification.
+**Usage:** "For js13k there's no room for images, so the whole tileset is drawn in code."
+**Related:** game jam, LittleJS, sfxr-style sound generator, initial download size
+**Plain:** A yearly contest to make a browser game that is smaller than a tiny photo.
+**Simple:** Like packing for a month's trip into a lunchbox: everything has to do two jobs.

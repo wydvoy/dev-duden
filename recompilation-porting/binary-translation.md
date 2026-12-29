@@ -673,3 +673,136 @@ Terms for converting guest machine code into host-executable code, whether offli
 **Related:** static recompilation (recomp), N64Recomp, big-endian to little-endian port, endianness (byte order)
 **Plain:** A free tool that turns the instructions of Xbox 360 games into regular source code, so those games can be rebuilt to run directly on PCs.
 **Simple:** Like transcribing an old cassette recording into sheet music so a modern band can perform it live.
+
+### dual mapping (RW and RX aliases)
+**Meaning:** Mapping the same physical memory at two virtual addresses, one writable and one executable. A JIT can then emit code through one view and run it through the other without permission switches, at the price of careful address handling and cache maintenance.
+**Usage:** "Use dual mapping so that patching a branch doesn't cost two mprotect calls."
+**Related:** W^X, code cache, cache invalidation, virtual memory
+**Plain:** The same memory gets two addresses: one for writing, one for running.
+**Simple:** A glass display case with the shop assistant's door at the back and a window for customers in front.
+
+### idle loop detection (idle skipping)
+**Meaning:** Recognising guest code that only waits for an interrupt or a changed value, then advancing emulated time to the next event instead of running the loop. It saves host CPU time, but a false match can break timing.
+**Usage:** "Idle loop detection matched a loop with a side effect, and now the music starts late."
+**Related:** cycle-accurate emulation, timing model mapping, dynarec
+**Plain:** The emulator notices when the old console is only waiting and skips that waiting time.
+**Simple:** Fast-forwarding a security video through the hours when nobody walks past.
+
+### function lookup table (guest address to host function map)
+**Meaning:** A table in a statically recompiled program that maps original function addresses to generated host functions, used for calls through pointers. A missing entry means the analysis never found that function and usually ends in a crash.
+**Usage:** "The crash is an address missing in the function lookup table, so add that function to the config."
+**Related:** indirect branch resolution, dispatcher, static binary translation, function boundary recovery
+**Plain:** A directory that translates old code addresses into the matching new functions.
+**Simple:** A forwarding list at the post office after a whole street has moved.
+
+### recompilation runtime (recomp runtime, host runtime)
+**Meaning:** The library linked with statically recompiled code that replaces the original console: memory, threads, system functions, graphics, audio and input. The translator handles the instructions, but the runtime is usually where most of the porting work lies.
+**Usage:** "The code compiles; what's missing is file I/O in the recompilation runtime."
+**Related:** static binary translation, HLE, kernel reimplementation, N64Recomp
+**Plain:** The program part that plays the role of the old console for the translated game.
+**Simple:** A translated play still needs a stage, lights and a crew before anyone can see it.
+
+### kernel reimplementation (kernel HLE)
+**Meaning:** Rewriting a console's operating system functions natively instead of running the original kernel. Imports in the guest program are bound to these replacements, which must copy undocumented return values and timing that games rely on.
+**Usage:** "The kernel reimplementation returns success too early, so the loader thread never waits."
+**Related:** HLE, recompilation runtime, syscall translation, OS API shim
+**Plain:** Rebuilding the services of the old console's system so that the game doesn't notice the difference.
+**Simple:** Understudies who must know not only the lines but also every pause of the original actors.
+
+### AltiVec and VMX128 (PowerPC vector instructions)
+**Meaning:** The 128-bit vector instruction set of PowerPC, with VMX128 as the Xbox 360's variant with 128 registers. Ports map it to SSE or NEON and must reproduce its big-endian element order and rounding behaviour.
+**Usage:** "The skinning is mirrored because the AltiVec permute mask was not adjusted for byte order."
+**Related:** vector instruction translation, big-endian, XenonRecomp, Cell SPU
+**Plain:** Commands of older console processors that calculate four numbers at once.
+**Simple:** A stamp that prints four fields at once, but in the opposite order to your forms.
+
+### branch-likely instruction (MIPS branch likely, nullified delay slot)
+**Meaning:** A MIPS branch variant whose delay slot instruction runs only if the branch is taken. Translators that treat it like a normal branch run an instruction too many, which causes subtle, rare errors.
+**Usage:** "The off-by-one comes from a branch-likely whose delay slot always executes in our output."
+**Related:** delay slot filling, branch translation, instruction lifting
+**Plain:** A special jump command of older processors: the next step counts only if the jump really happens.
+**Simple:** Putting your coat on only if the taxi actually comes.
+
+### paired singles (Gekko SIMD, PS instructions)
+**Meaning:** GameCube and Wii processor instructions that work on two 32-bit floats in one register, with fast loading of quantised integers. Decompilers struggle with them because the original source used intrinsics or assembly.
+**Usage:** "That matrix function is hand-written paired singles, so leave it as assembly for now."
+**Related:** vector instruction translation, floating-point determinism, small data area, decomp-toolkit
+**Plain:** A feature of the GameCube processor that calculates two decimal numbers in one step.
+**Simple:** Carrying two shopping bags at once, one in each hand, instead of walking twice.
+
+### QEMU TCG (Tiny Code Generator)
+**Meaning:** QEMU's built-in dynamic binary translator, used when hardware virtualisation is unavailable or the guest has a different architecture. It translates guest blocks into an intermediate form and then into host code, which is much slower than virtualisation.
+**Usage:** "The ARM image is slow on the x86 runner because it runs through TCG, not KVM."
+**Related:** translation block, dynamic binary translation, user-mode emulation, intermediate representation
+**Plain:** The part of the QEMU emulator that rewrites programs for another processor while they run.
+**Simple:** A live interpreter at a lecture: everyone understands, but it takes longer than speaking the same language.
+
+### FPGA emulation (hardware emulation, MiSTer)
+**Meaning:** Recreating a console's chips as logic in a programmable chip instead of simulating them in software. All parts run in parallel, which gives very low latency, but accuracy still depends on how well the original was understood and described.
+**Usage:** "The FPGA core shows the same glitch, so it was in the original hardware."
+**Related:** cycle-accurate emulation, hardware accelerator, test ROM, input latency
+**Plain:** A configurable chip is wired to behave like the old console's chips.
+**Simple:** Rebuilding an old clockwork from the same gears instead of filming its hands.
+
+### BIOS image (firmware dump, system ROM)
+**Meaning:** A copy of a console's built-in system software, which some emulators need to start games or to match original behaviour. It is copyrighted, so projects ask users for their own dump or provide a free replacement.
+**Usage:** "The bug report is useless without the BIOS image version, because the memory card screen differs."
+**Related:** HLE, LLE, ROM image, bring your own assets
+**Plain:** A copy of the start program from inside a real console.
+**Simple:** A borrowed car runs only with its original ignition key, and you must own that key yourself.
+
+### run-ahead (emulator latency reduction)
+**Meaning:** An emulator technique that saves the state, computes one or more frames ahead with the current input, shows that later frame and then rolls back. It hides the game's internal input delay but multiplies the CPU load and needs reliable savestates.
+**Usage:** "Set run-ahead to one frame; with two, this game skips the first animation step."
+**Related:** savestate, input latency, libretro core, rollback netcode
+**Plain:** The emulator secretly calculates a little into the future so that key presses appear on screen sooner.
+**Simple:** A waiter who starts your usual coffee when you walk in, before you sit down.
+
+### PS2Recomp
+**Meaning:** An experimental open-source static recompiler that turns PlayStation 2 executables into C++ and links them with a runtime for memory, system calls and hardware stubs. Vector units and graphics remain the hard part, so it is a base for porting work, not a finished player.
+**Usage:** "PS2Recomp gets us to the first loading screen; the graphics path is still stubbed."
+**Related:** Emotion Engine, static binary translation, N64Recomp, recompilation runtime
+**Plain:** A tool still in development that translates PlayStation 2 games into code for modern computers.
+**Simple:** A rough translation of a novel: the plot is there, but the poems still need work.
+
+### ReXGlue (Xbox 360 recompilation toolkit)
+**Meaning:** An open-source toolkit in early development for building native ports of Xbox 360 games from recompiled code. It draws on XenonRecomp for translating PowerPC code to C++ and on the Xenia emulator for system and graphics functions.
+**Usage:** "With ReXGlue we get the kernel functions from Xenia and spend our time on the renderer."
+**Related:** XenonRecomp, Xenia, recompilation runtime, static binary translation
+**Plain:** A kit that combines existing building blocks to turn Xbox 360 games into PC programs.
+**Simple:** A flat-pack kitchen with cupboards from one maker and appliances from another, plus instructions to join them.
+
+### Dolphin (GameCube and Wii emulator)
+**Meaning:** A mature open-source emulator for GameCube and Wii, known for its dynarecs, ubershaders and strong debugger. Decompilation projects use it to run, trace and compare builds.
+**Usage:** "Set the breakpoint in Dolphin and compare the registers with our recompiled function."
+**Related:** dynarec, ubershader fallback, fastmem, decomp-toolkit
+**Plain:** A free program that runs GameCube and Wii games on a computer.
+**Simple:** A glass-bodied copy of an engine: it drives, and you can watch every piston.
+
+### RPCS3 (PlayStation 3 emulator)
+**Meaning:** An open-source PlayStation 3 emulator that recompiles PowerPC and SPU code with LLVM and other JIT compilers. Its speed depends heavily on translating the Cell's SPU workloads efficiently.
+**Usage:** "The first launch in RPCS3 takes minutes because it compiles the modules ahead of time."
+**Related:** Cell SPU, dynarec, HLE, AltiVec and VMX128
+**Plain:** A free program that runs PlayStation 3 games on a computer.
+**Simple:** One very good juggler doing an act that was written for eight performers.
+
+### PCSX2 (PlayStation 2 emulator)
+**Meaning:** A long-running open-source PlayStation 2 emulator with recompilers for the main processor and vector units. Per-game settings for rounding and clamping exist because PS2 floating-point maths differs from standard hardware.
+**Usage:** "PCSX2 has a clamping fix for this title, which explains the exploding geometry in our port."
+**Related:** Emotion Engine, dynarec, floating-point determinism, PS2Recomp
+**Plain:** A free program that runs PlayStation 2 games on a computer.
+**Simple:** A pianist who keeps a note for each song saying which keys to play slightly differently.
+
+### Xenia (Xbox 360 emulator)
+**Meaning:** An open-source research emulator for the Xbox 360 that translates PowerPC code at runtime and reimplements the console's kernel and GPU behaviour. Several recompilation projects reuse its findings and code.
+**Usage:** "Check how Xenia handles this kernel export before you guess the structure."
+**Related:** XenonRecomp, ReXGlue, HLE, eDRAM and ESRAM
+**Plain:** A free program for running Xbox 360 games on a computer, also used as a reference by other projects.
+**Simple:** The first explorer's map, which every later expedition copies and corrects.
+
+### MAME (Multiple Arcade Machine Emulator)
+**Meaning:** An open-source project that documents and emulates arcade machines, computers and consoles at component level. Its device code is a valued reference, because preserving how the hardware works comes before speed or convenience.
+**Usage:** "Look at MAME's sound chip source; the envelope behaviour is commented there."
+**Related:** cycle-accurate emulation, LLE, ROM set verification, full-system emulation
+**Plain:** A project that imitates thousands of old arcade machines so that they are not forgotten.
+**Simple:** A museum workshop that rebuilds old machines down to every screw, because the exact inner workings matter most.

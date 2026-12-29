@@ -657,3 +657,31 @@
 **Related:** Numba / Cython, Fortran, NumPy (ndarray), FFI (foreign function interface)
 **Plain:** Tools that let Python programs call fast code written in C++ or Fortran as if it were ordinary Python.
 **Simple:** Like an adapter plug that lets a foreign appliance work in your wall socket.
+
+### fast math (-ffast-math)
+**Meaning:** Compiler options that allow floating-point transformations not strictly correct under IEEE 754, such as reordering sums and assuming no NaN or infinity. They enable vectorized reductions, but can change results and remove NaN checks.
+**Usage:** "Our isnan check vanished in release because someone turned on fast math."
+**Related:** floating-point non-associativity, NaN / Inf propagation, vectorisation, compensated summation
+**Plain:** A setting that lets the computer take shortcuts with decimal numbers. It gets faster, but results can differ slightly or go wrong in special cases.
+**Simple:** Rounding prices in your head at the shop: quicker, but don't do the accounts that way.
+
+### log-sum-exp trick (LogSumExp)
+**Meaning:** Computing the logarithm of a sum of exponentials by first subtracting the largest exponent. It prevents overflow and underflow when working with very small probabilities or large scores.
+**Usage:** "The likelihood underflows to zero, stay in log space and use the log-sum-exp trick."
+**Related:** catastrophic cancellation, floating-point number, denormal / subnormal numbers, Markov chain Monte Carlo
+**Plain:** A calculation is rearranged so that no number in between becomes too large or too small for the computer.
+**Simple:** Comparing mountain heights from base camp instead of from sea level keeps the numbers small.
+
+### posit (posit number format, unum)
+**Meaning:** An alternative to IEEE floating point that uses a variable-length field for the scale of a number, giving more precision near one and less at extremes. It is studied for low-precision work, but mainstream processors have no hardware support for it.
+**Usage:** "16-bit posits looked good in simulation, but we'd need custom hardware."
+**Related:** IEEE 754, half precision, FP8 / low-precision formats, precision vs accuracy
+**Plain:** A different way to store decimal numbers in a computer, which is most exact for everyday-sized numbers.
+**Simple:** A ruler with finer marks in the middle, where you measure most often.
+
+### HPC profilers (VTune, Nsight Systems, Score-P)
+**Meaning:** Tools that show where parallel programs spend their time: VTune for CPU hot spots and memory, Nsight Systems for CPU and GPU timelines, Score-P for recording MPI and OpenMP traces viewed in other tools.
+**Usage:** "Take an Nsight timeline before optimizing the kernel, the GPU may just be waiting for data."
+**Related:** profiling, hardware performance counters, roofline model, load imbalance
+**Plain:** Programs that measure which part of a calculation takes how long. They show where speeding things up is worthwhile.
+**Simple:** A stopwatch on every station of an assembly line, showing where the parts pile up.

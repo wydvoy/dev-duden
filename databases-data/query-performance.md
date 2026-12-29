@@ -507,3 +507,80 @@ How storage layout, indexes, plans, statistics and connection behaviour decide h
 **Related:** Columnar storage, SIMD (single instruction multiple data), OLAP vs OLTP
 **Plain:** The database handles values in large groups at once instead of one record at a time, which makes big calculations much faster.
 **Simple:** Like a cashier scanning a whole tray of identical cans at once instead of beeping each one.
+
+### skip scan (index skip scan)
+**Meaning:** An index access method that uses a composite index even though the query does not filter on its first column, by jumping through that column's distinct values. Efficient only when there are few of them. PostgreSQL supports it for B-trees since version 18.
+**Usage:** "Status has only four values, so a skip scan still uses the index on status and date."
+**Related:** composite index, index scan, index cardinality, query planner
+**Plain:** The database uses a sorted list even though you left out the first sorting criterion.
+**Simple:** To find all the Annas in a phone book for four villages, check under A in each.
+
+### key lookup (bookmark lookup, heap fetch)
+**Meaning:** The extra step from an index entry to the actual row to read columns that the index does not contain. For a few rows it is cheap; for many, the random accesses can cost more than reading the whole table.
+**Usage:** "The key lookup runs 80,000 times, include the total column in the index."
+**Related:** covering index, index-only scan, secondary index, sequential scan
+**Plain:** After finding the entry in the index, the database still has to fetch the actual data.
+**Simple:** The index at the back of the book gives page 212, but you still have to turn to it.
+
+### row estimate error (misestimate)
+**Meaning:** A large gap between the number of rows the planner expected and the number it actually got. It leads to bad choices, such as a nested loop over a million rows. Usual causes are stale statistics or correlated columns.
+**Usage:** "Estimated 1 row, actual 400,000: that misestimate explains the nested loop."
+**Related:** cardinality estimation, statistics, EXPLAIN ANALYZE, extended statistics
+**Plain:** The database guessed wrongly how much data it would find and chose a slow way.
+**Simple:** Taking the bicycle because you expected one shopping bag, then standing there with twelve.
+
+### extended statistics (multi-column statistics)
+**Meaning:** Additional planner statistics about how columns relate, such as city and postcode. Without them the planner treats conditions as independent and badly underestimates how many rows match. In PostgreSQL they are created with CREATE STATISTICS.
+**Usage:** "Create extended statistics on make and model, the planner thinks they're independent."
+**Related:** cardinality estimation, row estimate error, ANALYZE, histogram
+**Plain:** Telling the database that two details belong together so it guesses better.
+**Simple:** Knowing someone lives in Paris makes France no surprise at all.
+
+### plan regression (plan flip)
+**Meaning:** A query that suddenly gets slow because the optimizer picks a different plan, for example after new statistics, data growth or an upgrade, although nobody changed the query. Plan history or fixed plans help to find and stop it.
+**Usage:** "Nothing was deployed, it's a plan regression after last night's ANALYZE."
+**Related:** query plan, statistics, parameter sniffing, query hint
+**Plain:** A query becomes slow overnight because the database chose another way of running it.
+**Simple:** The satnav suddenly takes you through the village, though you typed the same address.
+
+### work_mem and shared_buffers (PostgreSQL memory settings)
+**Meaning:** Two central PostgreSQL settings. shared_buffers is the shared page cache; work_mem is the limit for each sort or hash step, so one query can use it several times. Set too high with many connections, it can exhaust memory.
+**Usage:** "Raise work_mem only for the report session, not globally."
+**Related:** buffer pool, spill to disk, memory grant, max_connections
+**Plain:** How much memory the database gets for its cache and for each sorting job.
+**Simple:** The kitchen's shared fridge and the size of each cook's worktop.
+
+### wait event
+**Meaning:** What a database session is currently waiting for, such as a lock, disk read or client. Sampling wait events shows whether slowness comes from CPU, storage, locking or the application, instead of guessing.
+**Usage:** "Most sessions show a lock wait event, so more CPU won't help."
+**Related:** lock wait, slow query log, pg_stat_statements
+**Plain:** A note that shows what the database is waiting for right now.
+**Simple:** Asking everyone in the queue what is holding them up, before opening another counter.
+
+### unindexed foreign key
+**Meaning:** A foreign key column without its own index. Many databases, including PostgreSQL, do not create one automatically, so joins and deletes in the parent table scan the whole child table and may hold locks for long.
+**Usage:** "Deleting one customer takes 40 seconds because orders.customer_id is an unindexed foreign key."
+**Related:** foreign key, cascading delete, sequential scan, index
+**Plain:** A link between tables that is slow to follow because no index was made for it.
+**Simple:** Before a teacher leaves, someone has to go through every pupil's file to see who was theirs.
+
+### invisible index vs hypothetical index
+**Meaning:** An invisible index is kept up to date but ignored by the planner, which helps to test whether it can be dropped safely. A hypothetical index is the opposite: it does not exist, but the planner pretends it does to show whether it would help.
+**Usage:** "Make it invisible for a week before we drop it for good."
+**Related:** unused index, query planner, index, EXPLAIN
+**Plain:** Hiding an index to see whether anybody misses it.
+**Simple:** Putting the gadget in the cellar for a month before giving it away.
+
+### transaction pooling vs session pooling
+**Meaning:** Two modes of a connection pooler. Session pooling keeps a server connection until the client leaves; transaction pooling lends it out per transaction, so far more clients fit, but session state such as SET values or advisory locks no longer works reliably.
+**Usage:** "The advisory lock disappears because we're on transaction pooling."
+**Related:** PgBouncer, connection pool, prepared statement, advisory lock
+**Plain:** Either you keep a database connection all day, or only for each single task.
+**Simple:** A desk of your own, or a shared desk that is cleared after every task.
+
+### connection leak
+**Meaning:** Application code that takes a connection from the pool and does not return it, often on an error path. The pool slowly empties until all requests hang. Always releasing in a finally block or scoped construct prevents it.
+**Usage:** "It hangs after two hours, that smells like a connection leak in the export job."
+**Related:** connection pool exhaustion, resource leak, idle in transaction, timeout
+**Plain:** The program borrows database connections and forgets to give them back.
+**Simple:** Library books that never come back until the shelf is empty.

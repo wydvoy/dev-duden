@@ -1084,3 +1084,164 @@
 **Related:** ARC (Automatic Reference Counting), use-after-free, Memory Graph / Leaks, Instruments
 **Plain:** A debugging setting for Apple apps that leaves a marker where deleted data used to be, so the app reports anyone still trying to use it.
 **Simple:** Leaving a "moved out" sign on an old flat door, so anyone still knocking is noticed and redirected.
+
+### Liquid Glass
+**Meaning:** Apple's design language introduced with iOS 26 and its sister systems, in which bars and controls use a translucent material that bends light and adapts to the content beneath. Standard controls adopt it when rebuilt with the new SDK.
+**Usage:** "Our custom tab bar clashes with Liquid Glass, so go back to the system one."
+**Related:** Human Interface Guidelines, Material 3 Expressive, vibrancy, SwiftUI
+**Plain:** Apple's see-through, glass-like look for buttons and bars across its devices.
+**Simple:** A magnifying glass on a newspaper: you see the tool and the text shifting beneath it.
+
+### Foundation Models framework (Apple on-device LLM API)
+**Meaning:** A Swift framework introduced with iOS 26 that gives apps access to the on-device language model behind Apple Intelligence, with structured output and tool calling. The on-device model works offline on supported devices; since iOS 27 the same API can also use other models, including server ones.
+**Usage:** "Use the Foundation Models framework for tagging notes, with a plain keyword fallback on older phones."
+**Related:** Core ML, Gemini Nano, Swift Macros, App Intents
+**Plain:** Lets apps use the AI model built into newer Apple devices, which works even without internet.
+**Simple:** A clerk in your own office who drafts letters without posting them to an agency.
+
+### Swift Testing (@Test, #expect)
+**Meaning:** Apple's newer testing framework for Swift, built on macros, with parameterised tests and parallel runs by default. It coexists with XCTest, which is still used for performance tests and many existing suites; UI tests can use Swift Testing since Xcode 27.3.
+**Usage:** "Write new unit tests in Swift Testing and leave the existing UI tests on XCTest for now."
+**Related:** Test, Swift Macros, XCUITest, parameterized test
+**Plain:** A modern way to write automatic checks for apps built in Swift.
+**Simple:** A new checklist form with clear tick boxes, used alongside the old logbook.
+
+### SwiftUI environment (@Environment, EnvironmentValues)
+**Meaning:** A set of values, such as colour scheme, locale or custom dependencies, passed implicitly down the SwiftUI view tree. A child reads one with @Environment, and any ancestor can override it.
+**Usage:** "Read the colour scheme from the SwiftUI environment instead of passing it to each view."
+**Related:** property wrapper, CompositionLocal, InheritedWidget, view modifier
+**Plain:** Shared settings that every part of a screen can read without being handed them directly.
+**Simple:** Background music in a shop: every aisle hears it without anyone carrying a speaker around.
+
+### GeometryReader
+**Meaning:** A SwiftUI container that gives its content the size and position offered by the parent. It takes all available space, so careless use breaks layouts, and newer modifiers cover many of its uses.
+**Usage:** "The card stretched because GeometryReader grabbed the full height."
+**Related:** SwiftUI, view modifier, SwiftUI preferences, Auto Layout
+**Plain:** A way for part of a screen to find out how much space it has, so it can size itself.
+**Simple:** Measuring the alcove before you order the shelf.
+
+### SwiftUI preferences (PreferenceKey)
+**Meaning:** A mechanism for passing values up the SwiftUI view tree from children to ancestors, the reverse of the environment. It is often used to report a child's size or a title.
+**Usage:** "Report the header height through a preference key so the parent can offset the list."
+**Related:** SwiftUI environment, GeometryReader, view modifier
+**Plain:** Lets a small part of the screen report information back to the part that contains it.
+**Simple:** Team members write their shirt sizes on a sheet, and the organiser reads the combined list.
+
+### opaque return type (some View)
+**Meaning:** A Swift return type written with some that hides the concrete type while the compiler still knows it. It lets SwiftUI bodies return deeply nested view types without spelling them out.
+**Usage:** "Both branches must return the same type here, because the function has an opaque return type."
+**Related:** existential type, Protocol, SwiftUI, type parameter
+**Plain:** A promise that a function always returns one particular kind of thing, without naming it to the caller.
+**Simple:** A mystery flavour ice cream: the maker knows the exact recipe, and you only know it is ice cream.
+
+### default actor isolation (MainActor by default)
+**Meaning:** A Swift 6.2 compiler setting that chooses the isolation of code with no annotation, either nonisolated or the main actor. With MainActor as the default, app code meets fewer data race errors, but background work must opt out explicitly.
+**Usage:** "With default actor isolation set to MainActor, mark the image decoder @concurrent."
+**Related:** MainActor, actor isolation, Sendable, Swift Concurrency
+**Plain:** A setting that can keep app code in one safe lane by default, so it only runs in parallel where the developer says so.
+**Simple:** A swimming class stays in the shallow lane unless the coach sends someone to the deep end.
+
+### nonisolated
+**Meaning:** A Swift keyword marking a function or property as not belonging to its type's actor, so it can be called without waiting for that actor. It cannot directly touch the actor's protected state.
+**Usage:** "Mark the ID property nonisolated so we can read it without an await."
+**Related:** actor isolation, MainActor, Sendable, default actor isolation
+**Plain:** Marks a part of the code that anyone may use straight away, because it touches nothing that needs guarding.
+**Simple:** The opening hours on a bank's door can be read without queuing for a clerk.
+
+### Swift Charts
+**Meaning:** Apple's framework for building charts such as lines, bars and points in SwiftUI with a declarative syntax. It provides axes, scales and basic accessibility support automatically.
+**Usage:** "Replace the third-party graph with Swift Charts and get VoiceOver support along the way."
+**Related:** SwiftUI, view modifier, Accessibility, HealthKit
+**Plain:** A ready-made way to draw graphs in Apple apps.
+**Simple:** You give the numbers to a sign maker who already knows how to draw the axes.
+
+### TipKit
+**Meaning:** An Apple framework for showing short in-app tips that point out features, with rules on when and how often each appears. It remembers dismissed tips so users are not nagged.
+**Usage:** "Use TipKit to mention the long-press menu after the third visit."
+**Related:** SwiftUI, tooltip, permission priming, onboarding
+**Plain:** A tool for showing small hints in an app at the right moment, and not repeating them endlessly.
+**Simple:** A museum guide who mentions the hidden staircase once, when you are standing near it.
+
+### Vision framework (Apple Vision)
+**Meaning:** An Apple framework for analysing images on the device, including text recognition, barcodes, faces, body poses and object tracking. It can also run custom Core ML models on images.
+**Usage:** "Run the receipt through the Vision framework and parse the recognised lines."
+**Related:** Core ML, ML Kit, AVFoundation, VisionKit
+**Plain:** Lets Apple apps recognise text, faces and objects in pictures without sending them away.
+**Simple:** A sorter who reads each envelope's address without opening the letter.
+
+### WatchConnectivity (WCSession)
+**Meaning:** The framework an iPhone app and its Apple Watch app use to exchange messages, files and state. Instant messages need the counterpart to be reachable, while background transfers arrive when the system allows.
+**Usage:** "Send the workout settings through WatchConnectivity as application context, not as a live message."
+**Related:** Apple platform OSes, HealthKit, Background Modes, Wear OS
+**Plain:** The link that lets an iPhone app and its watch version share information.
+**Simple:** Two colleagues who talk when both are at their desks and leave notes when one is out.
+
+### CarPlay
+**Meaning:** Apple's system for showing selected iPhone apps on a car's display. Third-party apps need an entitlement for their category and mostly use fixed templates designed to limit driver distraction.
+**Usage:** "Apply for the CarPlay entitlement early, because we can't test in a car without it."
+**Related:** Android Auto and Android TV, Scene, Entitlements, Human Interface Guidelines
+**Plain:** Shows suitable iPhone apps on a car's screen in a simplified form that is safer while driving.
+**Simple:** A drive-through menu: fewer choices and bigger letters than the one inside.
+
+### CallKit (PushKit, VoIP push)
+**Meaning:** CallKit shows a calling app's calls in the system phone interface, and PushKit delivers the VoIP pushes that wake it. The app must normally report a call for each such push or the system terminates it; since iOS 26.4, push metadata says whether a report is required.
+**Usage:** "The app is being killed because we get the VoIP push but don't report the call to CallKit."
+**Related:** Push Notification, Silent Push, Background Modes, VoIP
+**Plain:** Makes calls from internet calling apps ring and look like normal phone calls.
+**Simple:** An outside caller put through the office switchboard, so your desk phone rings as usual.
+
+### Core Bluetooth
+**Meaning:** Apple's framework for finding, connecting to and exchanging data with Bluetooth Low Energy devices. An app usually acts as the central that reads characteristics offered by a peripheral.
+**Usage:** "Core Bluetooth finds the sensor, but we never subscribe to its characteristic."
+**Related:** Bluetooth Low Energy, Background Modes, Usage Description, NFC
+**Plain:** The tool Apple apps use to talk to nearby wireless gadgets such as heart rate straps.
+**Simple:** A listener tunes in to a small radio station and picks which programmes to follow.
+
+### SFSafariViewController
+**Meaning:** A system view controller that shows a web page inside an app with Safari's interface and protections. The app cannot see what the user does there, unlike in a WKWebView it controls.
+**Usage:** "Open the help article in SFSafariViewController rather than building our own browser."
+**Related:** WKWebView, Custom Tabs, ASWebAuthenticationSession, UIViewController
+**Plain:** Shows a web page inside an iPhone app using Safari, while keeping what you do there private from the app.
+**Simple:** A shop lends you a private phone booth instead of listening in at the counter.
+
+### ASWebAuthenticationSession
+**Meaning:** An Apple API for running a web-based login, such as OAuth, in a secure browser sheet and returning the result to the app through a callback. It can share existing browser sessions or run a private one.
+**Usage:** "Use ASWebAuthenticationSession for single sign-on so the app never touches the password."
+**Related:** OAuth, SFSafariViewController, Custom Tabs, Custom URL Scheme
+**Plain:** A safe window for signing in to an app through a website, which then sends you back to the app.
+**Simple:** You collect a stamped visitor pass at reception and return to the meeting room with it.
+
+### background URLSession (background transfer)
+**Meaning:** A URLSession configuration that hands uploads and downloads to a system process, so they continue while the app is suspended. The system relaunches the app to report completion, except after the user force quits it.
+**Usage:** "Large video uploads belong in a background URLSession, or they die when the user switches apps."
+**Related:** URLSession, Background Modes, BGTaskScheduler, resumable download
+**Plain:** Lets an iPhone finish a large upload or download even after you leave the app.
+**Simple:** You drop a parcel at the depot and go home, and the courier finishes the trip.
+
+### Core Data migration (lightweight migration)
+**Meaning:** Updating a stored Core Data database to a new model version. Lightweight migration is inferred automatically for simple changes such as added attributes, while bigger changes need a mapping or staged steps.
+**Usage:** "Renaming that attribute needs a renaming identifier, or lightweight migration will drop the data."
+**Related:** Core Data, SwiftData, Room migration, schema version
+**Plain:** Changing how an app organises its saved data during an update, without losing what is already there.
+**Simple:** Relabelling a filing cabinet and moving the folders so everything can still be found.
+
+### jetsam (out-of-memory termination, OOM kill)
+**Meaning:** The iOS mechanism that kills processes when memory runs low or an app exceeds its limit. It leaves a jetsam event report rather than a normal crash log, so users just see the app vanish.
+**Usage:** "There's no crash log because it was jetsam: we decoded forty full-size photos at once."
+**Related:** Low Memory Killer, Memory Footprint, iOS crash log, MetricKit
+**Plain:** The iPhone closes an app that uses too much memory, often without an ordinary crash report.
+**Simple:** A bouncer removes the guest taking up too many chairs when the club is full.
+
+### Tuist (XcodeGen)
+**Meaning:** Tools that generate Xcode projects from a readable manifest instead of keeping the project file by hand. This avoids merge conflicts in project files; Tuist also adds caching and other tools for large codebases.
+**Usage:** "We moved to Tuist after the third project file merge conflict in a week."
+**Related:** Xcode Project, Swift Package Manager, Monorepo, build settings and build phases
+**Plain:** Tools that build the project setup file for iPhone apps automatically from a short description.
+**Simple:** Printing a fresh seating plan from the guest list instead of three people editing one chart.
+
+### SwiftLint
+**Meaning:** A community tool that checks Swift code against style and convention rules, with autocorrection for some of them. It usually runs as a build step or in CI.
+**Usage:** "SwiftLint fails the build on force unwraps, so handle the optional properly."
+**Related:** Swift, force unwrap, detekt, lint
+**Plain:** An automatic checker that keeps Swift code tidy and consistent.
+**Simple:** A spellchecker for a team that agreed on one house style.

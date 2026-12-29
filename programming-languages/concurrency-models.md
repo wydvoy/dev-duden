@@ -200,3 +200,17 @@
 **Related:** transaction, optimistic concurrency control, shared-memory concurrency, deadlock
 **Plain:** A way for simultaneous tasks to change shared data in all-or-nothing batches, automatically redoing a batch if another task got in the way.
 **Simple:** Editing a shared document draft: if someone saved first, your edit is rejected and you redo it on the new version.
+
+### function coloring (colored functions)
+**Meaning:** The split that async/await creates between synchronous and asynchronous functions: an async function can only be awaited from another async one, so the async marker spreads up the call chain. Go's goroutines and Java's virtual threads avoid it by letting ordinary blocking code yield.
+**Usage:** "Making this one lookup async turned forty callers async too, which is function coloring at its worst."
+**Related:** async/await, green thread, virtual threads, coroutine
+**Plain:** In some languages, waiting code and normal code are separate kinds. Turning one piece into waiting code forces everything that uses it to change too.
+**Simple:** One red sock in the white wash: soon everything it touches is pink.
+
+### event loop starvation (blocking the event loop)
+**Meaning:** A failure in single-threaded async runtimes in which long synchronous work keeps the event loop from running other callbacks, timers and I/O. One slow function then delays every connection; the fix is to split the work or move it to a worker thread.
+**Usage:** "Parsing that 80 MB file is blocking the event loop, so health checks time out while it runs."
+**Related:** Event loop, async/await, thread pool, asyncio
+**Plain:** One slow task holds up everything else because there is only one worker handling all of them.
+**Simple:** A single cashier chatting with one customer while the whole queue waits.

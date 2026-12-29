@@ -309,3 +309,31 @@ Terms for Git and everyday version control workflows.
 **Related:** shallow clone (git clone --depth), monorepo, working tree, partial clone
 **Plain:** Getting only the folders you need from a huge shared code project, instead of every file in it.
 **Simple:** Borrowing just the two chapters you need from a giant encyclopedia set instead of carrying home all thirty volumes.
+
+### Git tag (annotated tag, release tag)
+**Meaning:** A named pointer to one specific commit that, unlike a branch, is not meant to move. Annotated tags store author, date and message and are typically used for releases; tags must be pushed explicitly.
+**Usage:** "Push the Git tag v2.3.0 and the release pipeline starts."
+**Related:** Git commit, release, semantic versioning, branch
+**Plain:** A permanent label on one exact version of a project.
+**Simple:** A sticky flag on the page of a diary where something important happened.
+
+### Git remote (origin, upstream)
+**Meaning:** A named reference to another copy of the repository, usually on a server. By convention, origin is the one you cloned from, and upstream the original project of a fork.
+**Usage:** "Add the main project as a second Git remote called upstream."
+**Related:** git clone, repository fork, git fetch, push
+**Plain:** A saved address of another copy of your project.
+**Simple:** A contact in your phone: you tap "Mum" instead of dialling the number.
+
+### git fetch
+**Meaning:** Downloading new commits and branches from a remote without changing your own branches or files. Pull does the same and then integrates the result, so fetching first lets you look before merging.
+**Usage:** "Run git fetch and compare with origin/main before you rebase."
+**Related:** pull, Git remote, upstream branch, merge
+**Plain:** Getting the latest changes to look at, without applying them yet.
+**Simple:** Collecting the post from the box without opening it.
+
+### git log (commit history)
+**Meaning:** The command that lists commits with author, date and message, with options to filter by file, author, text or range. It is the quickest way to find out when and why something changed.
+**Usage:** "Use git log on that file, the timeout was raised last March for a reason."
+**Related:** blame, commit message, commit hash, bisection
+**Plain:** A list of everything that was changed in a project, by whom and when.
+**Simple:** A ship's logbook.

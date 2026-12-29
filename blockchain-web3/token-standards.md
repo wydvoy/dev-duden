@@ -466,3 +466,59 @@
 **Related:** ERC-20 (Fungible Token), fee-on-transfer token (tax token), liquid staking, Wrapped Token (Token Representation)
 **Plain:** A digital token where the amount in your wallet goes up or down by itself, without you sending or receiving anything.
 **Simple:** Like a savings jar that refills itself with interest overnight, so yesterday's count no longer matches today's.
+
+### WETH (Wrapped Ether)
+**Meaning:** An ERC-20 token redeemable one-to-one for ETH through a simple deposit and withdraw contract. It exists because ETH itself does not follow ERC-20, so protocols use WETH to treat it like every other token.
+**Usage:** "Wrap the ETH to WETH first, the pool only accepts ERC-20 tokens."
+**Related:** wrapped token, ERC-20, native coin
+**Plain:** Ether in a standard token form so that more apps can use it. You can always change it back.
+**Simple:** Swapping cash for casino chips because the tables take only chips.
+
+### ERC-165 (interface detection, supportsInterface)
+**Meaning:** A standard function that lets a contract declare which interfaces it implements. Marketplaces and wallets call it to distinguish, for example, ERC-721 from ERC-1155 contracts, but the answer is only a claim.
+**Usage:** "The marketplace doesn't recognise the collection because supportsInterface lacks the ERC-721 ID."
+**Related:** ERC-721, ERC-1155, function selector
+**Plain:** A standard question for contracts: "Do you support this feature?" The contract answers yes or no.
+**Simple:** Asking at a hotel desk whether they have a pool before you unpack your swimsuit.
+
+### ERC-6909 (minimal multi-token)
+**Meaning:** A leaner multi-token interface than ERC-1155 that manages many token IDs in one contract without mandatory callbacks or batch functions. It saves gas and adds allowances per token ID; Uniswap v4 uses it for internal claims.
+**Usage:** "Use ERC-6909 for the internal balances, we don't need ERC-1155 callbacks."
+**Related:** ERC-1155, Uniswap v4 hooks, allowance
+**Plain:** A simpler and cheaper way for one contract to manage many kinds of tokens.
+**Simple:** One wallet with labelled pockets instead of a separate purse for every currency.
+
+### ERC-8004 (trustless agents)
+**Meaning:** A draft Ethereum standard that defines registries for the identity, reputation and validation of autonomous software agents. It helps agents discover and assess each other across organisations, but registration alone does not prove that an agent is trustworthy.
+**Usage:** "Register the agent through ERC-8004 so other services can find its endpoints and feedback."
+**Related:** x402, ERC-721, AI agent, attestation
+**Plain:** A proposed public directory for software agents, with IDs, reviews and checks of their work.
+**Simple:** A trade register with customer reviews: being listed does not make the plumber good.
+
+### Governor contract (OpenZeppelin Governor, on-chain voting)
+**Meaning:** A contract that runs on-chain governance: it accepts proposals, counts votes from token voting power, checks quorum and executes approved calls, often through a timelock. Badly chosen thresholds can block decisions or make takeover cheap.
+**Usage:** "Set the Governor voting delay to two days so holders can delegate before the snapshot."
+**Related:** governance proposal, timelock, DAO, voting power
+**Plain:** A program that collects votes on a proposal and carries it out if enough people agree.
+**Simple:** A ballot box that counts itself and then flips the switch the voters chose.
+
+### vesting cliff
+**Meaning:** The initial part of a vesting schedule during which nothing is released; at its end, a first portion unlocks at once and the rest usually follows gradually. Large cliffs ending together can create selling pressure.
+**Usage:** "Team tokens have a one-year vesting cliff, then unlock monthly over three years."
+**Related:** vesting, tokenomics, circulating supply
+**Plain:** You must wait a set time before receiving anything. After that, the first part arrives in one go.
+**Simple:** A new fruit tree gives nothing for a year, then a first basket and regular harvests.
+
+### FDV (fully diluted valuation)
+**Meaning:** A token's price multiplied by its total or maximum supply instead of the circulating supply. A large gap between FDV and market capitalisation shows that many tokens are still to be released.
+**Usage:** "Market cap looks small, but the FDV is ten times higher because most tokens are locked."
+**Related:** circulating supply, supply cap, vesting cliff, tokenomics
+**Plain:** The value of all tokens if every one already existed on the market. It can be far higher than today's market value.
+**Simple:** Pricing a whole cake by the one slice on display while nine more wait in the kitchen.
+
+### wash trading
+**Meaning:** Trading an asset with oneself or with colluding accounts to fake volume, demand or price history. On-chain metrics and reward programmes based on volume are easy targets, so analysts filter linked wallets.
+**Usage:** "Exclude wash trading before you rank collections by volume."
+**Related:** blockchain analytics, address clustering, NFT marketplace, Sybil attack
+**Plain:** Someone buys from themselves again and again so that an item looks popular.
+**Simple:** A busker's friends walking past in circles, dropping the same coin into the hat.

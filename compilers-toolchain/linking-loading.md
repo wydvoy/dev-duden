@@ -599,3 +599,38 @@
 **Related:** linker, link-time optimization (LTO), incremental build, build time
 **Plain:** Newer versions of the tool that joins compiled pieces into a finished program, built to do the joining much faster.
 **Simple:** Like swapping one person stapling a big report page by page for a team that staples sections at the same time.
+
+### glibc (GNU C Library)
+**Meaning:** The C standard library of most Linux distributions, providing system call wrappers, memory allocation, threads and the dynamic linker. A program built against a newer version may fail on an older system with "GLIBC_2.x not found"; the usual fix is to build on the oldest system you support.
+**Usage:** "Build in the older container, otherwise customers on that distro get a glibc version error."
+**Related:** dynamic linker, symbol versioning, musl / uClibc, C++ standard library implementation
+**Plain:** The basic toolbox nearly every Linux program relies on. A program made for a newer one may not start with an older one.
+**Simple:** A key cut for this year's lock that won't turn in last year's door.
+
+### internal and external linkage (static, anonymous namespace)
+**Meaning:** Whether a C or C++ name can be used from other source files: external linkage makes it visible to the linker, internal linkage keeps it private to one translation unit. Use static or an unnamed namespace for file-local helpers to avoid clashes and allow better optimization.
+**Usage:** "Give the helper internal linkage, because another file defines a function with the same name."
+**Related:** translation unit, one definition rule, symbol visibility, linker
+**Plain:** Whether a name in one file can be used by other files or stays private.
+**Simple:** Nicknames used only within the family versus the name in the phone book.
+
+### extern "C" (C linkage)
+**Meaning:** A C++ declaration that gives a function C linkage, so its name is not mangled and other languages can find it. Such functions cannot be overloaded, and exceptions should not escape through them into C callers.
+**Usage:** "Give the exported functions C linkage, or the plugin loader won't find them by name."
+**Related:** name mangling, FFI, ABI, calling convention
+**Plain:** A mark that gives a function a plain name, so programs in other languages can call it.
+**Simple:** Using your plain name on an international badge instead of a nickname with symbols.
+
+### identical code folding (ICF, COMDAT folding)
+**Meaning:** A linker optimization that keeps only one copy of functions with identical machine code, which is common with templates and generics. It shrinks binaries, but aggressive modes give different functions the same address, which breaks address comparisons and confuses stack traces.
+**Usage:** "The trace shows the wrong function name because identical code folding merged the two."
+**Related:** linker, template instantiation, size optimization, section group
+**Plain:** When two pieces of a program are exactly the same, only one is kept.
+**Simple:** Two identical phone books on one shelf: keep one and point both labels at it.
+
+### objcopy
+**Meaning:** A binutils tool that copies an object file while changing its format or contents, such as extracting a raw binary for firmware, adding or removing sections, or splitting off debug information. LLVM provides llvm-objcopy.
+**Usage:** "Use objcopy to turn the ELF file into a flat binary before flashing it."
+**Related:** objdump, ELF, symbol stripping, split debug info
+**Plain:** A tool that converts finished program files into another form or removes parts of them.
+**Simple:** Repacking a gift: same present, different box, and the receipt taken out.

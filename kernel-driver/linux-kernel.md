@@ -886,3 +886,220 @@
 **Related:** Init Function, LKM (Loadable Kernel Module), probe and remove callbacks
 **Plain:** Linux starts its built-in parts in a set order of stages at boot, so basic services exist before the parts that depend on them.
 **Simple:** Building a house: foundation, then walls, then roof, then furniture.
+
+### sched_ext (extensible scheduler class, scx)
+**Meaning:** A Linux scheduler class, added in 6.12, whose behaviour is defined by BPF programs loaded at run time. It lets people try scheduling policies for games or servers without rebuilding the kernel. If the program fails or stalls, tasks return to the default scheduler.
+**Usage:** "Let's try a latency-focused sched_ext scheduler on the test servers before we touch the kernel config."
+**Related:** eBPF, CFS and EEVDF, kfunc, BPF verifier
+**Plain:** You can swap the rules by which Linux shares processor time while the system runs. If the new rules fail, the old ones return.
+**Simple:** A substitute coach may run the training, but if things go wrong the head coach takes over at once.
+
+### libbpf (BPF skeleton)
+**Meaning:** The main C library for loading eBPF programs, creating maps and attaching to hooks. It applies CO-RE relocations so one binary runs on different kernels, and its generated skeleton header gives typed access to programs and maps.
+**Usage:** "Port the tool from BCC to libbpf so we don't have to ship a compiler to every server."
+**Related:** BTF / CO-RE, BPF maps, eBPF
+**Plain:** The standard building block for loading small monitoring or network programs into the Linux kernel.
+**Simple:** A travel adapter that makes the same plug fit the sockets of many countries.
+
+### kfunc (BPF kernel function)
+**Meaning:** A kernel function that is explicitly made callable from eBPF programs. Unlike classic BPF helpers, kfuncs are not a stable interface and may change or vanish between kernel versions.
+**Usage:** "That kfunc exists only from the newer kernel on, so the program needs a fallback."
+**Related:** eBPF, BPF verifier, no stable kernel ABI, sched_ext
+**Plain:** A function inside the kernel that small add-on programs are allowed to call, with no promise that it stays the same.
+**Simple:** Using a neighbour's garden tap: it's allowed, but it may be moved without notice.
+
+### AF_XDP (XDP socket, XSK)
+**Meaning:** A Linux socket type that passes raw packets from an XDP program straight to a user-space application through shared memory rings. It reaches high packet rates without replacing the kernel driver, unlike DPDK.
+**Usage:** "We moved the capture path to AF_XDP and kept the normal driver for everything else."
+**Related:** XDP, DPDK, Ring Buffer, NAPI
+**Plain:** A fast lane that hands network packets directly to a program, skipping most of the usual processing.
+**Simple:** A priority hatch at the post office where your parcels skip the sorting hall.
+
+### folio (struct folio)
+**Meaning:** The Linux kernel type for a group of one or more contiguous pages handled as one unit, always referring to the first page. It is replacing struct page in memory management and file systems, and allows larger units in the page cache.
+**Usage:** "This out-of-tree file system won't build, the callback now takes a folio instead of a page."
+**Related:** Page cache, buddy allocator, Transparent huge pages, no stable kernel ABI
+**Plain:** Linux now manages memory in bundles of pages instead of only single ones.
+**Simple:** Handling a stapled booklet as one item instead of counting loose sheets.
+
+### RCU stall
+**Meaning:** A kernel warning that a CPU or task has kept an RCU grace period from finishing for too long, by default 21 seconds in mainline. Typical causes are endless loops with interrupts or preemption off, starved threads or an overloaded virtual machine host.
+**Usage:** "The log shows an RCU stall on CPU 3, so look at its backtrace for the loop that never yields."
+**Related:** RCU, Soft Lockup, hung task, NMI
+**Plain:** The system warns that one processor core has held up a clean-up job for far too long.
+**Simple:** A cleaner who cannot close the pool because one swimmer never gets out.
+
+### hung task (khungtaskd)
+**Meaning:** A Linux task that stays in uninterruptible sleep longer than a limit, 120 seconds by default. The kernel then logs its stack trace. The usual cause is storage or a network file system that no longer answers, or a deadlock on a lock.
+**Usage:** "The hung task report shows ten processes waiting on the same NFS mount."
+**Related:** uninterruptible sleep, Soft Lockup, RCU stall, Deadlock
+**Plain:** Linux reports that a program has been waiting for something for over two minutes and cannot even be stopped.
+**Simple:** A customer on hold so long that the phone company itself sends a notice.
+
+### magic SysRq key (SysRq trigger)
+**Meaning:** A Linux key combination, also available through /proc/sysrq-trigger, that sends commands straight to the kernel: dump tasks, sync disks, remount read-only or reboot. It often works when nothing else responds, and can be restricted for security.
+**Usage:** "The box is frozen, but SysRq-W still printed the blocked tasks on the serial console."
+**Related:** Kernel Panic, kdump, hung task, serial console
+**Plain:** A special key command that reaches the core of Linux even when everything else is frozen.
+**Simple:** The hidden reset pin on a router that works when the menus no longer do.
+
+### KUnit (kernel unit testing framework)
+**Meaning:** The unit testing framework built into the Linux kernel. Tests are kernel code that can run in seconds under User Mode Linux or in QEMU, without real hardware.
+**Usage:** "Add a KUnit test for the descriptor parser so we don't need the board to check it."
+**Related:** unit test, QEMU, syzkaller
+**Plain:** A tool for testing small parts of the Linux kernel on their own, quickly and without special hardware.
+**Simple:** Testing a light bulb in a socket on the bench before fitting it in the ceiling.
+
+### Coccinelle (spatch, semantic patch)
+**Meaning:** A tool that finds and rewrites C code by its structure, described in a semantic patch. Kernel developers use it to change an API across thousands of files and to find known bug patterns.
+**Usage:** "Write a semantic patch for the rename, nobody is going to edit 400 drivers by hand."
+**Related:** checkpatch.pl, refactoring
+**Plain:** A search and replace tool that understands code, so it can change the same pattern in many files correctly.
+**Simple:** Telling an assistant to swap every salad side for soup, however the dish is worded on the menu.
+
+### KFENCE (Kernel Electric Fence)
+**Meaning:** A sampling memory error detector for the Linux kernel. It places a few allocations next to guard pages and reports out-of-bounds, use-after-free and invalid free errors. Its cost is low enough for production, but it catches only what it happens to sample.
+**Usage:** "KFENCE caught the use-after-free on one of 5,000 machines, now reproduce it with KASAN."
+**Related:** KASAN, Slab Allocator, guard page
+**Plain:** A light memory check that watches only a few random spots, so it can stay on in real systems.
+**Simple:** Random ticket checks on a train: cheap, and over many trips they find someone.
+
+### syzbot
+**Meaning:** The automated service that fuzzes Linux and other kernels with syzkaller, mails crash reports to the developers and tracks fixes. It often includes a small reproducer and can test a proposed patch on request.
+**Usage:** "Reply to the syzbot mail with the patch and let it test the reproducer."
+**Related:** syzkaller, KASAN, LKML, Fixes tag
+**Plain:** A robot that constantly attacks test kernels, reports every crash it finds and checks whether a fix works.
+**Simple:** A tireless toy tester who shakes every toy until it breaks and sends the maker a note.
+
+### LTS kernel (longterm kernel, stable kernel)
+**Meaning:** A Linux release that maintainers keep supplying with backported fixes for years, while ordinary stable releases end soon after the next version. Usually one release per year is chosen. Products and distributions build on them to avoid constant upgrades.
+**Usage:** "Base the board support on the LTS kernel, or we'll be out of security fixes in three months."
+**Related:** mainline kernel, Fixes tag, GKI, merge window
+**Plain:** A Linux version that gets repairs for years instead of only a few months.
+**Simple:** A car model whose maker promises spare parts for years, unlike the limited edition.
+
+### merge window (kernel release cycle, -rc)
+**Meaning:** The two weeks after a Linux release in which new features are merged. After that come weekly release candidates, usually up to rc7 or rc8, with fixes only. A feature that misses it waits for the next cycle of about nine to ten weeks.
+**Usage:** "The driver isn't in the maintainer's tree yet, so it won't make this merge window."
+**Related:** linux-next, mainline kernel, LTS kernel, feature freeze
+**Plain:** A short period in which new features may be added to Linux. Afterwards only repairs are allowed.
+**Simple:** Luggage check-in: open for a while, and whoever is late takes the next flight.
+
+### linux-next
+**Meaning:** An integration tree that merges the pending work of all Linux subsystem maintainers for the next release. It reveals conflicts and build failures before the merge window opens, and is not meant for normal use.
+**Usage:** "Your patch breaks the build in linux-next because another tree changed that function."
+**Related:** merge window, mainline kernel, continuous integration
+**Plain:** A trial version of the next Linux where everyone's changes are combined early to find clashes.
+**Simple:** A dress rehearsal where all the groups share the stage for the first time.
+
+### LKML (Linux Kernel Mailing List, lore, b4)
+**Meaning:** The main mailing list of Linux development. Patches are sent, reviewed and discussed as plain text mail there and on subsystem lists. The archive lore.kernel.org keeps everything, and the tool b4 fetches and prepares patch series.
+**Usage:** "Pull the series from lore with b4 and add your Tested-by."
+**Related:** Signed-off-by, checkpatch.pl, merge window
+**Plain:** Linux changes are discussed by email on public lists that anyone can read.
+**Simple:** A town meeting held by letter, with every letter pinned to a public board.
+
+### Signed-off-by (Developer Certificate of Origin, DCO)
+**Meaning:** A line at the end of a commit message by which the author, and everyone who passes the patch on, certifies the right to submit it under the project's licence. The Linux kernel requires it, and git commit -s adds it.
+**Usage:** "The patch was bounced because the Signed-off-by line is missing."
+**Related:** LKML, MODULE_LICENSE, Fixes tag, commit message
+**Plain:** A line that says: I am allowed to contribute this code.
+**Simple:** Signing the back of a cheque before you hand it on.
+
+### Fixes tag (Fixes: line, Cc stable)
+**Meaning:** A commit message line in the Linux kernel that names the commit which introduced the bug being fixed. Tools and maintainers use it to decide which stable kernels need the fix, often together with a Cc to the stable list.
+**Usage:** "Add a Fixes tag so the backport goes to every kernel that has the bug."
+**Related:** LTS kernel, git bisect, Signed-off-by, syzbot
+**Plain:** A note in a repair that names the exact change that caused the fault.
+**Simple:** A product recall notice that lists the batch where the fault began.
+
+### GKI (Generic Kernel Image, Android Common Kernel)
+**Meaning:** Google's single Android kernel binary per version, with chip and device code moved into separate vendor modules. The modules rely on a kernel module interface that is kept stable within that branch, so the kernel can be updated separately.
+**Usage:** "You can't patch the core kernel on a GKI device, so put the change into a vendor module."
+**Related:** LKM, EXPORT_SYMBOL / EXPORT_SYMBOL_GPL, LTS kernel, no stable kernel ABI
+**Plain:** Android phones share one common system core, and each maker adds its own parts as separate pieces.
+**Simple:** One standard engine for many cars, with each brand bolting on its own parts.
+
+### dma-buf (DMA buffer sharing, dma-fence)
+**Meaning:** The Linux framework for sharing one memory buffer between drivers and processes through a file descriptor, for example from camera to GPU to display without copying. Its companion dma-fence signals when a device has finished with the buffer.
+**Usage:** "Export the camera frame as a dma-buf and import it in the GPU driver, then we save two copies."
+**Related:** DRM/KMS, V4L2, GEM and TTM, Scatter-Gather List
+**Plain:** Several devices use the same piece of memory instead of each making its own copy.
+**Simple:** Passing one photo around the table instead of printing a copy for each guest.
+
+### GEM and TTM (Graphics Execution Manager, DRM memory management)
+**Meaning:** The two memory managers in the Linux graphics subsystem. GEM offers a simple interface for buffer objects and handles, and TTM moves buffers between video and system memory, which cards with their own memory need. Many drivers use both.
+**Usage:** "The integrated GPU driver only needs GEM helpers, but the discrete one uses TTM for VRAM eviction."
+**Related:** DRM/KMS, dma-buf, DMA Buffer
+**Plain:** The parts of Linux that hand out and move memory for graphics cards.
+**Simple:** A stage crew that decides which props wait backstage and which go back to storage.
+
+### ioremap (__iomem, readl, writel)
+**Meaning:** The Linux function that maps a device's physical register range into kernel address space. The returned __iomem pointer must be accessed with helpers such as readl and writel, not dereferenced directly, so that access size and ordering are right.
+**Usage:** "Use devm_ioremap_resource and readl, a plain pointer read may be reordered or split."
+**Related:** MMIO, BAR, posted write flush, devm_* managed resources
+**Plain:** It makes a device's control registers reachable as memory addresses, to be used only with special read and write functions.
+**Simple:** A bank counter with a hatch: you may pass things through, but not reach over it.
+
+### MODULE_DEVICE_TABLE (modalias, module autoloading)
+**Meaning:** A Linux macro that exports a driver's list of supported device IDs into the module file. When a device appears, udev uses its modalias string to load the matching module. If the macro is missing, the driver works only after loading it by hand.
+**Usage:** "The module never autoloads because somebody forgot the MODULE_DEVICE_TABLE line."
+**Related:** udev, insmod / modprobe / rmmod / lsmod, PCI vendor ID and device ID, compatible string
+**Plain:** A driver carries a list of the devices it supports, so Linux can load it automatically when one is plugged in.
+**Simple:** A plumber's advert listing which boilers they repair, so the right one gets called.
+
+### compatible string (of_match_table)
+**Meaning:** A text property in a device tree node, such as vendor,chip, that names the hardware. A Linux driver lists the strings it supports in its of_match_table, and probe is called only on a match. Listing a more general string second allows a fallback.
+**Usage:** "Probe never runs because the compatible string in the device tree has a typo."
+**Related:** device tree, probe and remove callbacks, platform device / platform driver, MODULE_DEVICE_TABLE
+**Plain:** A name in the hardware description that lets Linux pick the right driver for a chip.
+**Simple:** The model number on a printer that tells you which cartridge to buy.
+
+### device tree overlay (DTBO)
+**Meaning:** A small compiled device tree fragment that adds or changes nodes in a base device tree, applied by the bootloader or, on some systems, at run time. Boards use overlays to describe add-on modules without a separate full tree for each combination.
+**Usage:** "Load the overlay for the display board instead of editing the main device tree."
+**Related:** device tree, compatible string, U-Boot, pinctrl
+**Plain:** An add-on sheet that changes the description of a board's hardware when an extra module is attached.
+**Simple:** A sticker on a restaurant menu that adds today's special without reprinting it.
+
+### deferred probe (-EPROBE_DEFER)
+**Meaning:** A Linux mechanism for drivers that depend on something not ready yet, such as a clock or regulator. Probe returns -EPROBE_DEFER and the kernel tries again after other drivers have loaded. If the dependency never appears, the device stays unbound.
+**Usage:** "The panel is stuck in deferred probe because its regulator driver isn't built."
+**Related:** probe and remove callbacks, common clock framework / regulator framework, initcall levels
+**Plain:** A driver says it cannot start yet, and Linux asks it again later once more parts are ready.
+**Simple:** A cook who cannot start the sauce until the shopping arrives and is asked again later.
+
+### static key (jump label, static branch)
+**Meaning:** A Linux technique for rarely changed switches in very hot code. The condition is compiled as a no-op or jump and patched in the running kernel when the switch flips, so a disabled feature costs almost nothing.
+**Usage:** "Hide the debug check behind a static key, it sits in the packet fast path."
+**Related:** tracepoint, NOP, self-modifying code, READ_ONCE / WRITE_ONCE
+**Plain:** A switch built into the code itself, so checking it takes practically no time.
+**Simple:** Moving a railway switch once instead of asking every train where it wants to go.
+
+### cpufreq governor (schedutil, performance, powersave)
+**Meaning:** The Linux policy that chooses a CPU's clock speed, such as schedutil, which follows scheduler load, or performance, which favours high speed. The choice affects latency and benchmark results, and some drivers let the hardware decide within limits.
+**Usage:** "Set the governor to performance before you benchmark, otherwise the numbers jump around."
+**Related:** CPU P-states / C-states, CFS and EEVDF, runtime power management
+**Plain:** The rule by which Linux decides how fast the processor should run at the moment.
+**Simple:** A driver's style: always full throttle, or only as fast as traffic requires.
+
+### pstore (ramoops, persistent store)
+**Meaning:** A Linux mechanism that saves the last kernel messages or an oops where they survive a reboot, such as reserved RAM with ramoops or firmware storage. After restarting, they appear as files under /sys/fs/pstore. It helps on devices without a serial console.
+**Usage:** "No UART on the production unit, so enable ramoops and read pstore after the reboot."
+**Related:** Oops, kdump, Kernel Panic
+**Plain:** Linux keeps its last messages in a safe spot, so you can read them after a crash and restart.
+**Simple:** A diver's slate: the last notes are still there after coming up.
+
+### decode_stacktrace.sh (oops decoding, faddr2line)
+**Meaning:** A script in the Linux source tree that turns the function and offset entries of an oops into source files and line numbers. It needs the vmlinux with debug information from exactly the same build.
+**Usage:** "Run the log through decode_stacktrace.sh with our vmlinux, then we'll see the exact line."
+**Related:** Oops, addr2line, kallsyms, vmlinux / bzImage
+**Plain:** A script that turns a crash report full of addresses into file names and line numbers.
+**Simple:** Turning map coordinates into a street address.
+
+### USB gadget (configfs gadget, UDC)
+**Meaning:** The Linux subsystem that makes a board act as a USB device, such as a network adapter, serial port, disk or keyboard. Functions are combined through configfs, and a USB device controller (UDC) driver handles the hardware.
+**Usage:** "Set up a gadget with serial and network, then one cable to the laptop is enough."
+**Related:** USB CDC, USB endpoint, HID report descriptor, USB device/host/OTG
+**Plain:** Linux makes a small computer look like a USB stick, keyboard or network card to another computer.
+**Simple:** An actor who plays the waiter at one table and the guest at another.

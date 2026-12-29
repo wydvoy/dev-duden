@@ -427,3 +427,24 @@
 **Related:** Wireshark, BPF (Berkeley Packet Filter), packet capture, tcpdump
 **Plain:** Search rules in the Wireshark network analyser that hide everything except the recorded traffic you care about.
 **Simple:** Filtering your email to show only messages from your boss with attachments.
+
+### ping (ICMP echo request)
+**Meaning:** A command that sends ICMP echo requests to a host and reports round-trip time and loss. No reply does not prove that a host is down, because many firewalls drop ICMP while the service itself works.
+**Usage:** "Ping fails but the port is open, they simply block ICMP."
+**Related:** ICMP Echo, traceroute, Latency, Packet Loss
+**Plain:** A quick test that asks another computer "are you there?" and measures how long the answer takes.
+**Simple:** Shouting into a cave and timing the echo.
+
+### tc netem (network emulation)
+**Meaning:** A queueing discipline of the Linux tc command that adds artificial delay, jitter, loss, duplication or reordering to an interface. It lets you test how software behaves on poor connections. Without a filter it affects all outgoing traffic, including your SSH session.
+**Usage:** "Add 200 milliseconds and two percent loss with netem before you call the sync protocol robust."
+**Related:** Jitter, Packet Loss, chaos engineering, traffic shaping vs policing
+**Plain:** It makes a good network behave badly on purpose, so you can see whether your program copes.
+**Simple:** A driving school's skid pad, where the road is slippery by design.
+
+### network lab (GNS3, EVE-NG, Containerlab)
+**Meaning:** A virtual test network built from emulated or containerised routers and switches on one machine. It is used to learn and to try configuration changes before production, though it does not reproduce hardware limits or real throughput.
+**Usage:** "Rebuild the topology in Containerlab and break BGP there first."
+**Related:** network automation, router, BGP, virtual switch
+**Plain:** A practice network that exists only as software, where mistakes hurt nobody.
+**Simple:** A model railway of the real line, where you test a new timetable without stranding passengers.

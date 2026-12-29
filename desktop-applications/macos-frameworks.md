@@ -475,3 +475,101 @@
 **Related:** Mica (Acrylic, Windows materials), dark mode integration, AppKit, blur
 **Plain:** The frosted-glass look on Mac sidebars and menus, where whatever is behind shows through softly blurred.
 **Simple:** Like looking through a frosted bathroom window: you see colours and shapes but not details.
+
+### WindowGroup (SwiftUI Window scene)
+**Meaning:** The SwiftUI scene that defines an app's main window type and lets macOS open several copies of it. The separate Window scene is for a single, unique window.
+**Usage:** "Use a Window scene for the activity monitor, since WindowGroup lets users open duplicates."
+**Related:** SwiftUI, NSWindow, Settings scene, Scene
+**Plain:** A description of an app window that the Mac can open as many times as the user wants.
+**Simple:** A cookie cutter makes as many identical cookies as you ask for.
+
+### MenuBarExtra (SwiftUI menu bar item)
+**Meaning:** A SwiftUI scene that adds an item to the macOS menu bar, shown as a menu or a small window. It covers many uses that previously needed NSStatusItem code.
+**Usage:** "The timer is just a MenuBarExtra in window style, with no Dock icon."
+**Related:** menu bar extra, LSUIElement, SwiftUI, WindowGroup
+**Plain:** A simple way to give a Mac app a small icon at the top of the screen.
+**Simple:** A light switch by the door, so you need not walk to the fuse box.
+
+### Settings scene (SwiftUI Settings window)
+**Meaning:** A SwiftUI scene that supplies the standard macOS settings window, with its menu item and Command-comma shortcut added automatically.
+**Usage:** "Move preferences into a Settings scene and we get Command-comma for free."
+**Related:** WindowGroup, preferences storage, SwiftUI, defaults
+**Plain:** A ready-made settings window for Mac apps that opens the way users expect.
+**Simple:** A hotel room where the light switch is by the bed, exactly where you reach.
+
+### NSViewRepresentable and NSHostingView (SwiftUI and AppKit bridging)
+**Meaning:** The two bridges between UI frameworks on macOS: NSViewRepresentable wraps an AppKit view for SwiftUI, while NSHostingView puts SwiftUI content inside AppKit.
+**Usage:** "Wrap the text view in NSViewRepresentable, because SwiftUI's editor lacks line numbers."
+**Related:** UIViewRepresentable, AppKit, SwiftUI, NSView
+**Plain:** Adapters that let old and new kinds of Mac interface parts work in the same window.
+**Simple:** A plug adapter with versions for both directions of travel.
+
+### NSTextView (TextKit)
+**Meaning:** AppKit's rich text editing view, built on the TextKit layout system. Touching older layout manager APIs switches a TextKit 2 view back to TextKit 1 compatibility mode.
+**Usage:** "Something accesses layoutManager, so the NSTextView silently fell back to TextKit 1."
+**Related:** NSView, font fallback integration, IME, spelling / grammar integration
+**Plain:** The Mac's built-in text editing area, with fonts, spelling and undo included.
+**Simple:** A ready-made writing desk that already has pens, paper and an eraser.
+
+### NSTableView (NSOutlineView)
+**Meaning:** AppKit's table control with reusable row views, sorting, selection and column resizing. NSOutlineView extends it for expandable trees such as sidebars.
+**Usage:** "Use an NSTableView here, because ten thousand rows are sluggish in the SwiftUI list."
+**Related:** data grid, tree view, UITableView, diffable data source
+**Plain:** The Mac's standard way to show rows and columns, including lists that fold open.
+**Simple:** A filing cabinet whose drawers you can sort by date or by name.
+
+### ScreenCaptureKit
+**Meaning:** Apple's framework for capturing screens, windows or apps with system audio, with filters for what to include. It replaced older CGWindow capture functions and needs the Screen Recording permission.
+**Usage:** "Capture just the one window with ScreenCaptureKit and leave our own controls out."
+**Related:** Screen Recording permission, screen capture exclusion, PipeWire, AVFoundation
+**Plain:** The Mac's built-in way for apps to record or share the screen, or just one window.
+**Simple:** A camera operator told to film only the violinist, not the whole orchestra.
+
+### event tap (CGEventTap)
+**Meaning:** A Core Graphics facility for observing or changing keyboard and mouse events across macOS. It needs user permission, and the system disables a tap that responds too slowly.
+**Usage:** "The shortcut stops working after a while because macOS disabled our event tap for timing out."
+**Related:** Accessibility permission, Windows hook, globalShortcut, NSEvent
+**Plain:** Lets a Mac app see or change key presses and clicks everywhere, if the user allows it.
+**Simple:** A toll booth on a road: if it works too slowly, the authorities shut it and wave traffic through.
+
+### app translocation (Gatekeeper path randomization)
+**Meaning:** A macOS protection that runs a freshly downloaded, quarantined app from a random read-only location until the user moves it, typically to Applications. Self-updating then fails.
+**Usage:** "Updates fail from the Downloads folder because of app translocation, so offer to move the app."
+**Related:** Gatekeeper, quarantine attribute, Sparkle, DMG
+**Plain:** The Mac runs newly downloaded apps from a temporary protected place until you move them yourself.
+**Simple:** A parcel is opened in the mail room first and only then brought to your desk.
+
+### notarytool
+**Meaning:** Apple's command-line tool for submitting Mac software to the notary service and reading the result. It replaced altool for notarization and is followed by stapling the ticket to the app or disk image.
+**Usage:** "Run notarytool with the wait flag in CI, then staple the ticket."
+**Related:** notarization, stapled ticket, hardened runtime, Developer ID
+**Plain:** The command developers use to send a Mac app to Apple for an automatic malware check.
+**Simple:** Handing your car keys to the inspection station and waiting for the sticker.
+
+### lipo
+**Meaning:** A macOS command-line tool that creates, inspects and splits universal binaries containing code for several architectures.
+**Usage:** "Check with lipo whether that dylib really contains an arm64 slice."
+**Related:** Universal Binary, Mach-O, Apple Silicon, XCFramework
+**Plain:** A tool that joins or separates versions of a Mac program made for different chips.
+**Simple:** Binding the English and French editions into one book, or splitting them again.
+
+### Finder Sync extension (FinderSync)
+**Meaning:** A macOS app extension that adds badges, context menu items and toolbar buttons to chosen folders in Finder. It suits status display, while cloud files on demand belong in a File Provider extension.
+**Usage:** "The green ticks come from our Finder Sync extension, which the user has to enable."
+**Related:** icon overlay handler, Finder / Explorer integration, File Provider extension, App Extension
+**Plain:** Lets an app add small status icons and menu entries to folders on a Mac.
+**Simple:** Coloured stickers on office folders that show which are finished.
+
+### File Provider extension (macOS and iOS)
+**Meaning:** An Apple extension type that shows remote storage as ordinary files, downloading content only when it is opened. Cloud drive apps on the Mac use it instead of kernel extensions.
+**Usage:** "Port the drive client to a File Provider extension so files download on first open."
+**Related:** placeholder file, Cloud Files API, Finder Sync extension, kernel extension
+**Plain:** Shows files stored online as if they were on your device and fetches each one when you open it.
+**Simple:** A library catalogue where every book is listed but fetched from storage only on request.
+
+### launchctl
+**Meaning:** The macOS command for loading, starting, stopping and inspecting launchd jobs. Current usage names a domain, as in bootstrap and bootout, while load and unload are legacy.
+**Usage:** "Use launchctl print to see why the helper keeps exiting."
+**Related:** launchd, launch agent, launch daemon, systemd
+**Plain:** The command for controlling background programs on a Mac.
+**Simple:** A stage manager's headset for telling crew when to start, stop or report.

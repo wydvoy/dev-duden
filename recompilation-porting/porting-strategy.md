@@ -603,3 +603,66 @@ Terms for choosing and executing a port: wrapper, source port or rewrite, and th
 **Related:** emulator (embedded sense, e.g. QEMU), SDL (Simple DirectMedia Layer), plugin architecture, emulation
 **Plain:** A game or emulator packaged as a plug-in for a shared front-end app that handles the screen, sound and controllers for everything plugged into it.
 **Simple:** Like cartridges for one console: each brings its own game, while the console provides the screen and controllers.
+
+### clean-room reverse engineering (two-team method)
+**Meaning:** A process in which one group studies the original and writes a specification, and a separate group implements it without having seen the original code. It provides evidence that code was not copied, but it is a legal safeguard and not a guarantee.
+**Usage:** "Anyone who has read the leaked source can't join the clean-room implementation team."
+**Related:** behavioral specification, emulator reimplementation, decompilation, source port
+**Plain:** One team describes what a program does, and another rebuilds it from that description alone.
+**Simple:** One person tastes a soup and describes it; another, who never saw the recipe, cooks it.
+
+### engine reimplementation (open-source engine recreation)
+**Meaning:** A newly written engine that loads the original data files of a game, such as OpenMW for Morrowind or OpenRA for early Command & Conquer titles. Players need the original assets unless they are free, and quirks of the old engine must be rediscovered.
+**Usage:** "An engine reimplementation gives us modern platforms, but the scripts rely on old engine bugs."
+**Related:** bring your own assets, source port, legacy bug preservation, ScummVM
+**Plain:** A new program that plays an old game using the old game's files.
+**Simple:** Building a new record player for an old record collection.
+
+### ScummVM
+**Meaning:** An open-source collection of reimplemented engines for classic adventure and role-playing games, which run on many platforms from the original data files. It replaces the game's executable instead of emulating the old computer.
+**Usage:** "Don't wrap the DOS version; the engine is already supported by ScummVM."
+**Related:** engine reimplementation, DOSBox, bring your own assets, libretro core
+**Plain:** A free program that lets you play old point-and-click adventures on modern devices.
+**Simple:** A new actor who knows all the old scripts, instead of a restored old theatre.
+
+### wasm2c (WebAssembly to C)
+**Meaning:** A tool from the WebAssembly Binary Toolkit that converts a WebAssembly module into C source. It allows ahead-of-time native builds without a Wasm runtime and is also used to sandbox C libraries by compiling them to Wasm and back.
+**Usage:** "Run the codec through wasm2c so a memory bug stays inside its sandbox."
+**Related:** WebAssembly, Emscripten, static binary translation, WASI
+**Plain:** A tool that turns a compiled web program module into C code that an ordinary compiler can build.
+**Simple:** Translating a letter into a strict official language and back again, so that nothing forbidden slips through.
+
+### Asyncify (Emscripten Asyncify)
+**Meaning:** An Emscripten and Binaryen transformation that lets synchronous C or C++ code pause and resume, so that a blocking call can wait for an asynchronous browser API. It increases code size and slows affected functions, so limit it to those that need it.
+**Usage:** "The port still has a blocking main loop, so use Asyncify until we have split it up."
+**Related:** Emscripten, main-thread bottleneck, WebAssembly, blocking call
+**Plain:** A method that lets an older program wait inside a browser without freezing the page.
+**Simple:** Putting a bookmark in a book when the doorbell rings and later continuing at exactly that line.
+
+### Cosmopolitan Libc (Actually Portable Executable, APE)
+**Meaning:** A C library and build approach that produces one executable file able to run natively on several operating systems, including Linux, macOS, Windows and BSD. It suits command-line tools and servers more than graphical applications.
+**Usage:** "With Cosmopolitan Libc we ship one file for the tool instead of six downloads."
+**Related:** fat binary, POSIX, cross-compilation
+**Plain:** A technique for building one program file that runs on several operating systems.
+**Simple:** One travel plug with foldable pins that fits the sockets of five countries.
+
+### HIPIFY (CUDA to HIP porting)
+**Meaning:** AMD's tools that translate CUDA source code into HIP, which can run on AMD GPUs. The API calls convert largely automatically, while inline assembly, assumptions about warp size and vendor libraries need manual work.
+**Usage:** "HIPIFY converted the kernels, but the reduction still assumes 32 lanes."
+**Related:** codemod, language migration, GPU architecture, compute shader
+**Plain:** A tool that rewrites programs for NVIDIA graphics cards so that they can run on AMD cards.
+**Simple:** Rewriting a left-hand-drive manual for right-hand drive: mostly swapping words, but the pedals need thought.
+
+### .NET modernization (.NET Framework to modern .NET)
+**Meaning:** Moving an application from the Windows-only .NET Framework to the current cross-platform .NET. Libraries and simple services usually move easily, while Web Forms, server-side WCF and remoting need replacements, so projects are often converted in stages.
+**Usage:** "The class libraries are done; .NET modernization now hangs on the Web Forms pages."
+**Related:** language migration, strangler fig pattern, codemod, compatibility matrix
+**Plain:** Moving a program from Microsoft's old programming platform to the current one.
+**Simple:** Moving to a new flat: the boxes go quickly, but the built-in wardrobe has to be rebuilt.
+
+### weak memory ordering bug (x86-to-ARM race)
+**Meaning:** A concurrency error that stays hidden on x86, with its strong ordering, and appears after a port to ARM, where the processor may reorder more reads and writes. The fix is proper atomics with acquire and release semantics, not random delays.
+**Usage:** "The queue corrupts only on ARM, which smells like a weak memory ordering bug."
+**Related:** memory model mapping, x86 TSO emulation, barrier translation, Apple Silicon transition
+**Plain:** A hidden error that appears only on processors that are freer in the order of their work steps.
+**Simple:** Your flatmate always buys milk before ticking it off the list. A new flatmate ticks first, and you find an empty fridge.

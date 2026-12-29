@@ -476,3 +476,52 @@
 **Related:** Bluetooth / BLE, IPv6 (Internet Protocol version 6), mesh Wi-Fi (Wi-Fi mesh system)
 **Plain:** Common languages that smart-home gadgets like lights, plugs and sensors use to talk to each other using little power, so devices from different brands work together.
 **Simple:** A shared language at an international party so guests from different countries can chat.
+
+### Wi-Fi 8 (802.11bn, Ultra High Reliability)
+**Meaning:** The Wi-Fi generation after Wi-Fi 7, aimed at reliability instead of higher peak speed: fewer losses while roaming, lower worst-case latency and coordination between access points. The IEEE standard is still in draft, with approval targeted for 2028.
+**Usage:** "Don't wait for Wi-Fi 8 with the office refresh, the standard isn't even final."
+**Related:** 802.11be, Roaming, access point, Latency
+**Plain:** The next version of Wi-Fi. It is meant to make connections steadier, not mainly faster.
+**Simple:** A new train that runs no faster but finally arrives on time.
+
+### MLO (Multi-Link Operation)
+**Meaning:** A Wi-Fi 7 feature that lets one connection use several bands, for example 5 and 6 GHz, together or by switching rapidly. It lowers latency and avoids interference, although many client devices support only the simpler modes.
+**Usage:** "With MLO the headset jumps to 6 GHz when the 5 GHz channel gets busy, without reconnecting."
+**Related:** 802.11be, 2.4 GHz / 5 GHz / 6 GHz Wi-Fi bands, band steering, Latency
+**Plain:** A device stays connected over several radio bands at once instead of choosing one.
+**Simple:** Having the train and the bus ticket, and boarding whichever comes first.
+
+### OWE (Opportunistic Wireless Encryption, Enhanced Open)
+**Meaning:** A method that encrypts traffic on open Wi-Fi networks without a password, by performing a key exchange when a device joins. It stops passive eavesdropping but does not prove that the access point is genuine.
+**Usage:** "Turn on OWE for the guest network, visitors still need no password but the air is encrypted."
+**Related:** WPA3, evil twin, SAE, access point
+**Plain:** Public Wi-Fi without a password can still be scrambled for each guest. It does not tell you who runs it.
+**Simple:** A private whisper with a stranger: nobody overhears, but you still do not know who it is.
+
+### client isolation (AP isolation)
+**Meaning:** An access point setting that prevents wireless clients from talking directly to one another. It is sensible for guest networks, but it is also why casting, printing or local multiplayer fails between devices on the same Wi-Fi.
+**Usage:** "The phone can't find the dev server because the guest Wi-Fi has client isolation on."
+**Related:** access point, Private VLAN, mDNS, SSID
+**Plain:** Devices on the same Wi-Fi cannot see each other and only reach the internet.
+**Simple:** A hotel corridor where every guest can reach the lobby but not knock on other doors.
+
+### airtime fairness
+**Meaning:** An access point feature that shares transmission time instead of packet count between clients, so one slow or distant device cannot drag everyone down. Very old devices may then become unusably slow.
+**Usage:** "One old scanner on the far shelf halved everyone's speed until we enabled airtime fairness."
+**Related:** access point, CSMA/CA, RSSI, Channel Width
+**Plain:** Each device gets the same amount of speaking time, so a slow one does not hold up the rest.
+**Simple:** A debate with a two-minute limit per speaker, however slowly someone talks.
+
+### Wi-Fi HaLow (802.11ah)
+**Meaning:** A Wi-Fi variant using frequencies below 1 GHz to reach up to about a kilometre with low power and modest speed. It targets sensors and cameras and needs its own radio hardware, so ordinary phones and laptops cannot join.
+**Usage:** "The barn cameras are out of range for normal Wi-Fi, but HaLow covers the whole farm."
+**Related:** ISM Band, LoRa / LoRaWAN, Target Wake Time, Path Loss
+**Plain:** A slow Wi-Fi for simple devices that reaches much further and saves battery.
+**Simple:** A foghorn instead of a conversation: little detail, but audible across the whole bay.
+
+### network slicing (5G slice)
+**Meaning:** A 5G capability that divides one physical mobile network into several logical ones with their own guarantees for speed, latency or reliability. It requires a 5G standalone core and is sold mainly to businesses, broadcasters and emergency services.
+**Usage:** "The stadium cameras get their own network slice so forty thousand phones can't choke the feed."
+**Related:** 5G Core Concepts, VLAN, SDN, private 5G
+**Plain:** One mobile network is split into several virtual ones, each with its own guaranteed quality.
+**Simple:** A road with a reserved lane for ambulances, whatever the traffic next to it does.

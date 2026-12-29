@@ -1188,3 +1188,73 @@
 **Related:** intermediate representation (IR), SSA (static single assignment), A-normal form (ANF), basic block
 **Plain:** A simple way for a compiler to write a program as tiny steps, each doing one operation on at most two values and storing the result.
 **Simple:** Writing 'total = price x 2 + tax' as two lines: 'step1 = price x 2', then 'total = step1 + tax'.
+
+### undef and poison (LLVM poison value)
+**Meaning:** Special LLVM values that stand for the results of questionable operations. Poison, for example from a signed overflow marked nsw, may flow through calculations and becomes undefined behavior only when it matters, such as in a branch; the freeze instruction stops it. This lets the optimizer move code safely.
+**Usage:** "The pass speculated the add, so we need a freeze, or poison reaches the branch."
+**Related:** undefined behavior, LLVM IR, speculative optimization, miscompile
+**Plain:** A marker inside the compiler that says: this result can't be trusted, so don't base a decision on it.
+**Simple:** A suspicious egg set aside: fine while it sits there, trouble once it goes into the cake.
+
+### getelementptr (GEP)
+**Meaning:** The LLVM IR instruction that calculates the address of a struct field or array element from a base pointer, types and indices. It never reads memory; a separate load does that. With inbounds, leaving the object's bounds yields poison.
+**Usage:** "The GEP is fine, it's the load after it that crashes."
+**Related:** LLVM IR, addressing mode, pointer arithmetic, undef and poison
+**Plain:** A step that works out where something is stored without looking at it.
+**Simple:** Working out that seat 14C is in row 14, third from the left, without walking there.
+
+### mem2reg (SSA promotion)
+**Meaning:** An LLVM pass that turns stack variables into SSA values by placing phi functions. Front ends can therefore emit simple loads and stores for every local variable and leave SSA construction to the compiler; most other optimizations depend on it.
+**Usage:** "Just emit allocas for the locals, and mem2reg will clean them up."
+**Related:** SSA, phi function, scalar replacement of aggregates, LLVM IR
+**Plain:** A cleanup step that stops a program from writing values to memory when it could keep them at hand.
+**Simple:** Keeping the screwdriver in your hand instead of returning it to the box after every screw.
+
+### type-based alias analysis (TBAA)
+**Meaning:** Alias analysis that assumes pointers to incompatible types do not refer to the same memory, as the strict aliasing rule of C and C++ allows. It enables reordering and vectorizing, but breaks code that reinterprets memory through casts; -fno-strict-aliasing turns it off.
+**Usage:** "It works at -O0 and fails at -O2, so I suspect the pointer cast violates type-based alias analysis."
+**Related:** alias analysis, strict aliasing rule, type punning, TypeSanitizer
+**Plain:** The compiler assumes that differently labelled things are never the same thing, which lets it work faster.
+**Simple:** Assuming the "shoes" box never contains hats, so you don't check it when a hat is missing.
+
+### opt and llc (LLVM command-line tools)
+**Meaning:** LLVM's developer tools: opt runs chosen optimization passes on LLVM IR, and llc turns IR into assembly or object code for a target. They are used to debug or test single compiler stages without a full front end.
+**Usage:** "Dump the IR from clang and run opt with only that pass to see what it changes."
+**Related:** LLVM IR, pass manager, instruction selection, Compiler Explorer
+**Plain:** Two tools that let compiler developers try individual steps of the process separately.
+**Simple:** Testing one station of an assembly line with the rest switched off.
+
+### machine outliner (function outlining)
+**Meaning:** A size optimization that moves repeated instruction sequences into a shared function and replaces each copy with a call, the opposite of inlining. It saves noticeable space in mobile apps and firmware, at the cost of extra calls.
+**Usage:** "The machine outliner got us under the flash limit, but keep it off for the interrupt path."
+**Related:** function inlining, size optimization, identical code folding, tail call
+**Plain:** Steps that appear many times in a program are written once and referred to.
+**Simple:** A songbook that prints the chorus once and then just says "repeat chorus".
+
+### abstract interpretation
+**Meaning:** A theory of static analysis that runs a program on simplified values, such as signs or ranges, instead of real ones, to find properties that hold for every execution. It is sound but approximate, so it may raise false alarms while never missing a covered error.
+**Usage:** "The analyzer uses abstract interpretation with intervals, so it proves the index stays below 64."
+**Related:** dataflow analysis, lattice, fixed-point iteration, clang static analyzer
+**Plain:** A way to learn something certain about a program without running it, by using rough values.
+**Simple:** Knowing a sum of two even numbers is even, without adding them up.
+
+### partial evaluation (Futamura projections)
+**Meaning:** Specializing a program for inputs that are already known, leaving a faster residual program for the rest. The first Futamura projection applies this to an interpreter and a fixed source program, and the result is effectively a compiled version of that program.
+**Usage:** "Truffle uses partial evaluation to turn our AST interpreter into machine code."
+**Related:** meta-compilation JIT, constant folding, function cloning, interpreter
+**Plain:** Doing the parts of a job that are already decided in advance, so less is left for later.
+**Simple:** Prefilling a form with everything that never changes, so only the date is missing.
+
+### Halide
+**Meaning:** A domain-specific language embedded in C++ for image and array processing that separates the algorithm from its schedule, meaning the tiling, vectorization and parallelism. You can tune performance without touching the algorithm.
+**Usage:** "Only change the Halide schedule for the phone build; the blur algorithm stays the same."
+**Related:** DSL, loop tiling, vectorizer, MLIR
+**Plain:** A language for picture processing where what to compute and how to do it fast are written separately.
+**Simple:** A play script and a stage plan: you can rearrange the stage without rewriting a line.
+
+### XLA (Accelerated Linear Algebra)
+**Meaning:** A compiler for machine learning computations, used by JAX and available for other frameworks, that takes a whole graph of tensor operations, fuses them and generates code for CPUs, GPUs and TPUs. It specializes on tensor shapes, so changing shapes can trigger recompilation.
+**Usage:** "Pad the batches to fixed sizes, because XLA recompiles for every new shape."
+**Related:** MLIR, loop fusion, just-in-time compiler, Triton
+**Plain:** A tool that looks at a whole calculation for artificial intelligence and makes it run faster on special chips.
+**Simple:** Planning all errands as one round trip instead of driving home after each stop.

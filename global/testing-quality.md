@@ -442,3 +442,38 @@ Terms for test design, verification strategy and measuring how much a suite is w
 **Related:** system test (black-box test), code coverage, unit test, branch coverage
 **Plain:** Testing software by looking at how it is built inside and making sure each internal path gets tried.
 **Simple:** A mechanic testing each engine part with the hood open, instead of just driving the car around the block.
+
+### deterministic simulation testing (DST)
+**Meaning:** Running a whole distributed system in one simulated environment with controlled time, network, disk and randomness. A single seed reproduces every failure exactly, which makes rare timing bugs debuggable.
+**Usage:** "The seed from the nightly deterministic simulation testing run replays the lost write every time."
+**Related:** fault injection, property-based testing, heisenbug, pseudo-random number generator
+**Plain:** Testing a complex system inside a make-believe world that can be replayed exactly.
+**Simple:** A flight simulator that can repeat the same storm, second by second.
+
+### metamorphic testing
+**Meaning:** Testing by checking how outputs should relate when the input changes, used when the correct output is unknown. For example, adding a filter must never return more search results.
+**Usage:** "We can't know the right ranking, but metamorphic testing says word case must not change it."
+**Related:** oracle, property-based testing, fuzzing, differential testing
+**Plain:** Checking that related questions get answers that fit together.
+**Simple:** You don't know the cake's weight, but half the cake must weigh less.
+
+### pairwise testing (all-pairs testing)
+**Meaning:** Choosing test cases so that every pair of parameter values occurs together at least once. It cuts huge combinations to a small set, based on the experience that many bugs need only one or two factors.
+**Usage:** "Four browsers, five locales, three plans: pairwise testing needs about 20 runs instead of 60."
+**Related:** test case design, build matrix, cross-browser testing, parameterized test
+**Plain:** Testing every combination of two settings instead of every combination of all.
+**Simple:** A dance class where everyone partners with everyone once, not every possible group.
+
+### test impact analysis (TIA)
+**Meaning:** Running only the tests that a change can affect, based on coverage data or the dependency graph. It speeds up feedback; a full run at intervals catches what the selection misses.
+**Usage:** "Test impact analysis picked 40 of 9,000 tests, the full suite still runs at night."
+**Related:** CI cache, test suite health, coverage, build matrix
+**Plain:** Running only the checks that matter for what was changed.
+**Simple:** After changing a light bulb you test that lamp, not every socket in the house.
+
+### Testcontainers
+**Meaning:** A set of libraries that start real services such as databases or message brokers in throwaway containers for tests. Tests run against the true software instead of a stand-in, but need a container runtime and take longer to start.
+**Usage:** "Use Testcontainers with real PostgreSQL, the in-memory database accepts SQL that production rejects."
+**Related:** integration test, test double, test isolation, container image
+**Plain:** A tool that starts a real, temporary database or service just for a test.
+**Simple:** Rehearsing with a rented piano instead of a drawing of one.

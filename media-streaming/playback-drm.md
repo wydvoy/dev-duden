@@ -482,3 +482,38 @@
 **Related:** video player (media player, player SDK), time stretching, audio/video sync
 **Plain:** How fast a video or recording plays compared to normal. Speeding up or slowing down usually keeps voices sounding natural instead of high or deep.
 **Simple:** Listening to a podcast at 1.5x speed: you finish sooner, but the host doesn't sound like a cartoon chipmunk.
+
+### hls.js
+**Meaning:** An open-source JavaScript library that plays HLS in browsers by fetching segments and feeding them to Media Source Extensions. It is needed where the video element cannot play HLS itself.
+**Usage:** "Use native HLS where it's reliable and fall back to hls.js everywhere else."
+**Related:** HLS, MSE, Shaka Player, SourceBuffer
+**Plain:** A helper that lets a web page play a common type of streamed video when the browser cannot do it alone.
+**Simple:** An interpreter who whispers the film's dialogue to a viewer who does not know the language.
+
+### Shaka Player
+**Meaning:** An open-source JavaScript player library for adaptive streaming that supports DASH and HLS, DRM through EME and offline storage. It is often chosen when a web app needs protected content.
+**Usage:** "Configure the Widevine license URL in Shaka Player and log its error codes."
+**Related:** hls.js, DASH, EME, Widevine
+**Plain:** Ready-made code for playing streamed videos on a website, including protected films.
+**Simple:** Buying a complete engine for your car instead of casting the pistons yourself.
+
+### VLC (libVLC)
+**Meaning:** A free, open-source media player from VideoLAN with built-in support for a wide range of formats and network streams. Its engine, libVLC, can be embedded in applications.
+**Usage:** "If VLC plays the stream but our app doesn't, the problem is in our player, not the encoder."
+**Related:** FFmpeg, video player, RTSP
+**Plain:** A free player that opens almost any video or sound file.
+**Simple:** A master key ring that fits nearly every door in the building.
+
+### yt-dlp (youtube-dl fork)
+**Meaning:** An open-source command-line tool, forked from youtube-dl, that extracts and downloads media from many websites and can merge separate streams with FFmpeg. It breaks when sites change, and terms of service and copyright still apply.
+**Usage:** "Pin and regularly update yt-dlp, extractors break whenever a site changes."
+**Related:** FFmpeg, muxing, HLS
+**Plain:** A tool that saves videos from websites to your computer. You still need the right to do so.
+**Simple:** A video recorder for the web that needs a new manual whenever a channel changes its signal.
+
+### self-hosted media server (Plex, Jellyfin, Emby)
+**Meaning:** Software that organises a personal library of films, shows and music and streams it to apps on other devices. When a device cannot play a file directly, the server transcodes it live, which demands far more processing power.
+**Usage:** "Jellyfin is transcoding because the TV can't decode that subtitle format, so convert the subtitles."
+**Related:** transcoding, transmuxing, hardware encoding
+**Plain:** Your own small streaming service at home, using films and music you already have.
+**Simple:** A private cinema in the cellar that sends each film to whichever room asks for it.

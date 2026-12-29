@@ -601,3 +601,45 @@
 **Related:** AI handicaps (reaction delay, aim error), fog of war, perception, rubber-banding
 **Plain:** When a computer opponent secretly knows or gets things a human player couldn't, like seeing through walls, to make it harder to beat.
 **Simple:** Like a card player who sneaks a peek at your hand.
+
+### patrol route (waypoint path)
+**Meaning:** A sequence of points that an AI character walks along, with pauses, glances and small activities. Predictable routes let stealth players plan, while slight variations stop guards from looking like clockwork.
+**Usage:** "Give the patrol a three second stop at the window, so there's a safe moment to cross."
+**Related:** NPC schedules, stealth game, path following, investigation behavior
+**Plain:** The path a guard walks again and again in a game.
+**Simple:** Like a night watchman's round: door, stairs, window, coffee, door again.
+
+### wander, seek, flee and pursue (basic steering behaviors)
+**Meaning:** The simple building blocks of steering: move toward a point, away from it, toward where a target will be, or aimlessly with small changes of direction. Added together with weights they already produce lifelike movement.
+**Usage:** "Use pursue instead of seek for the wolf, so it cuts the corner instead of trailing behind."
+**Related:** steering, flocking / boids, target leading, context steering
+**Plain:** Simple movement rules such as go there, run away, chase or stroll around.
+**Simple:** Like children playing tag: one chases, one runs away and one just wanders off to look at a beetle.
+
+### Dijkstra map (distance field pathfinding, scent map)
+**Meaning:** A grid in which each cell stores its distance to the nearest goal, so that any number of characters can simply step to a lower neighbour. Combined or inverted maps give fleeing, exploring and keeping distance.
+**Usage:** "One Dijkstra map from the player and all eighty zombies know the way."
+**Related:** flow field pathfinding, influence map, grid and hex movement, flood fill
+**Plain:** A map with a number on each square that says how far it is to the target, so everyone just walks downhill.
+**Simple:** Like water on a hilly field: no drop knows the route, each simply runs to the lower spot.
+
+### fuzzy logic (game AI)
+**Meaning:** Decision rules with degrees instead of yes or no, for example fairly close and slightly injured, which are combined into a smooth result. It avoids abrupt switches at thresholds, though utility scoring has largely taken over its role.
+**Usage:** "With fuzzy logic he hesitates at half health instead of flipping from brave to coward."
+**Related:** utility AI, inertia bonus and hysteresis in AI choice, flee / rout threshold, finite state machine
+**Plain:** A way for a computer to reason with words such as fairly, almost or very instead of only yes or no.
+**Simple:** Like judging bathwater: not hot or cold, but a bit too warm, so a little more cold.
+
+### genetic algorithm (evolutionary algorithm in games)
+**Meaning:** An optimisation method that tests many candidate solutions, keeps the best, mixes and mutates them and repeats. In games it tunes AI parameters or evolves creatures, usually offline, because each generation needs many trials.
+**Usage:** "Let a genetic algorithm tune the bot's weights overnight against the old version."
+**Related:** reinforcement learning agents in games, Monte Carlo tree search, tuning knobs, automated gameplay testing
+**Plain:** A method that improves solutions step by step, as breeding does: keep the best, mix them, try again.
+**Simple:** Like improving a chilli recipe by cooking ten versions and combining the two best every week.
+
+### boss AI (phase script, attack pattern selection)
+**Meaning:** The logic that picks a boss's attacks, usually from weighted patterns by distance, phase and recent use, rather than smart reasoning. Fairness comes from readable cues, gaps and a ban on impossible combinations.
+**Usage:** "Never let the boss AI pick the floor wave right after the jump; there's no way to dodge both."
+**Related:** boss fight, telegraphing, weighted random selection, enrage timer
+**Plain:** The rules that decide which attack a boss uses next.
+**Simple:** Like a drummer with five known beats: you learn each one, but not which comes next.

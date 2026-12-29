@@ -158,3 +158,52 @@
 **Related:** procedural dungeon generation, noise, procedural content generation (PCG)
 **Plain:** Making natural-looking caves by starting with random speckles and then repeatedly tidying each spot based on its neighbours.
 **Simple:** Sprinkle salt randomly, then keep sweeping lone grains into nearby piles until blobs form.
+
+### greedy meshing (voxel face merging)
+**Meaning:** Combining neighbouring identical voxel faces into larger rectangles before building the mesh, after hidden faces have been removed. It cuts the number of triangles sharply on flat areas, but different textures or lighting per block limit the merging.
+**Usage:** "The flat desert drops from two thousand faces to a dozen with greedy meshing."
+**Related:** voxel terrain, triangle budget / vertex cost, MagicaVoxel, mesh combining
+**Plain:** Joining many small squares of a block world into a few big ones, so there is less to draw.
+**Simple:** Like covering a floor with one big rug instead of two hundred matching carpet tiles.
+
+### random walk level generation (drunkard's walk)
+**Meaning:** Carving a cave or map by letting a digger wander in random steps until enough floor is open. Everything is connected automatically, but the shape is hard to control without limits or several diggers.
+**Usage:** "Use a random walk for the caves; every tile is reachable by construction."
+**Related:** cellular automata cave generation, procedural dungeon generation, world seed, random walk
+**Plain:** Making a cave by letting an invisible digger stumble around at random.
+**Simple:** Like a mole with no plan: the tunnels are odd, but they all belong together.
+
+### BSP dungeon (space partitioning generation)
+**Meaning:** A dungeon method that keeps splitting a rectangle into smaller ones, places a room in each final part and links neighbours with corridors. Rooms never overlap, but the result can look too tidy.
+**Usage:** "The BSP dungeon looks like an office building, so knock out a few walls afterwards."
+**Related:** procedural dungeon generation, binary space partitioning, random walk level generation, wave function collapse
+**Plain:** Making a dungeon by cutting a big area into smaller and smaller pieces and putting a room in each.
+**Simple:** Like cutting a tray of brownies and pressing one raisin into every piece.
+
+### maze generation (recursive backtracker)
+**Meaning:** Algorithms that create mazes by carving passages between grid cells until all are connected. The recursive backtracker gives long winding corridors, and removing some dead ends afterwards makes the maze more fun to play in.
+**Usage:** "Remove a third of the dead ends, or the maze is just walking back."
+**Related:** random walk level generation, depth-first search, procedural dungeon generation, backtracking
+**Plain:** Methods by which a computer draws a maze in which every spot can be reached.
+**Simple:** Like tunnelling through snow: dig until you are stuck, go back a bit and dig another way.
+
+### diamond-square (midpoint displacement)
+**Meaning:** A classic algorithm for fractal terrain that repeatedly sets the middle points of a grid to the average of their neighbours plus a shrinking random amount. It is simple and fast but can leave visible creases, which is why noise functions are more common now.
+**Usage:** "Those straight ridges are typical diamond-square artefacts; switch to layered noise."
+**Related:** heightmap terrain, fractal brownian motion, hydraulic erosion, world seed
+**Plain:** A simple recipe for making bumpy landscapes by adjusting the points in the middle again and again.
+**Simple:** Like crumpling paper: first big folds, then smaller creases between them, then tiny wrinkles.
+
+### grid shadowcasting (roguelike field of view, recursive shadowcasting)
+**Meaning:** An algorithm that finds which grid cells are visible from a point by sweeping outward and tracking the shadows cast by walls. It visits few cells more than once, unlike casting a line to every cell.
+**Usage:** "Swap the ray-per-tile check for shadowcasting; it's faster and the pillars look right."
+**Related:** fog of war, line of sight, grid and hex movement, vision cone
+**Plain:** A way of finding which squares on a map you can see and which lie hidden behind walls.
+**Simple:** Like switching on a lamp in a room full of pillars and marking the floor that stays dark.
+
+### lock-and-key generation (mission graph, gating graph)
+**Meaning:** Procedural generation that first builds a graph of goals, locks and keys and then creates rooms to fit it. It guarantees that every key can be reached before its lock and gives random levels real structure.
+**Usage:** "Generate the lock-and-key graph first; the rooms are just decoration on top of it."
+**Related:** gating, procedural dungeon generation, metroidvania, softlock and hardlock
+**Plain:** Planning which key opens which door first and only then building the random level around it.
+**Simple:** Like organising a treasure hunt: write the chain of clues first, then hide the envelopes.

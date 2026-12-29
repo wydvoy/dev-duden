@@ -613,3 +613,108 @@
 **Related:** JIT compiler, guard (deoptimization), hot loop, meta-compilation JIT (meta-tracing, partial evaluation; RPython, Truffle/Graal)
 **Plain:** A speed-up trick where the program watches the path it runs most often and turns exactly that path into fast machine code, with checks for when things change.
 **Simple:** Recording your usual commute and making it a fast lane; if a road is closed, you drop back to normal driving.
+
+### tree-walking interpreter (AST interpreter)
+**Meaning:** An interpreter that runs a program by visiting the nodes of its syntax tree directly, without producing bytecode. It is the easiest kind to write, but following pointers for every operation makes it slow.
+**Usage:** "Start with a tree-walking interpreter and add bytecode once the language settles."
+**Related:** AST, bytecode VM, interpreter, visitor pattern
+**Plain:** The simplest way to run a program: read its structure piece by piece and do what each piece says.
+**Simple:** Cooking while reading the recipe line by line, turning back a page every time it says "see above".
+
+### Cranelift
+**Meaning:** A code generator written in Rust that favours fast compilation over peak code quality. Wasmtime uses it to compile WebAssembly, and it is available as an alternative Rust backend for quicker debug builds.
+**Usage:** "Use the Cranelift backend for local debug builds and keep LLVM for releases."
+**Related:** LLVM, Wasmtime, just-in-time compiler, compile-time optimization tradeoffs
+**Plain:** A component that turns code into machine instructions very quickly, with slightly less polish.
+**Simple:** A line cook who plates fast rather than a chef who decorates every dish.
+
+### copy-and-patch compilation
+**Meaning:** A JIT technique that prepares machine code snippets for each operation at build time, then copies them together at runtime and fills in addresses and constants. It compiles extremely fast with decent code quality; CPython's experimental JIT uses it.
+**Usage:** "Copy-and-patch gives us a baseline JIT without shipping LLVM to users."
+**Related:** baseline JIT, relocation, bytecode, CPython
+**Plain:** A quick way to build fast code while a program runs, by gluing together ready-made pieces and filling gaps.
+**Simple:** Assembling a letter from prepared paragraphs and just writing in the names.
+
+### V8 compilation tiers (Ignition, Sparkplug, Maglev, TurboFan)
+**Meaning:** The stages of the JavaScript engine in Chrome and Node.js: the Ignition interpreter runs bytecode, Sparkplug produces quick unoptimized code, Maglev lightly optimized code and TurboFan heavily optimized code. Hot functions move up, and wrong type assumptions send them back down.
+**Usage:** "The function keeps bouncing between V8's tiers, because it's called with both numbers and strings."
+**Related:** tiered compilation, deoptimization, inline cache, JavaScript
+**Plain:** The browser first runs code simply, then spends more effort on the parts used most.
+**Simple:** Walk a path once, then lay gravel, and pave it only when everyone uses it.
+
+### HotSpot (C1 and C2 compilers)
+**Meaning:** The standard Java virtual machine in OpenJDK, named after finding and compiling frequently run methods. It interprets first, then compiles with the fast C1 and the heavily optimizing C2, and provides garbage collectors such as G1 and ZGC.
+**Usage:** "HotSpot hasn't compiled that method yet, so the first thousand requests are slow."
+**Related:** JVM, tiered compilation, GraalVM Native Image, JIT warmup
+**Plain:** The usual engine that runs Java programs and speeds up the parts used most often.
+**Simple:** A gym trainer who watches which exercises you do most and perfects exactly those.
+
+### GraalVM Native Image
+**Meaning:** A tool that compiles a Java application ahead of time into a standalone executable that starts in milliseconds and uses less memory. It assumes a closed world, so reflection and dynamic class loading need configuration, and builds are slow.
+**Usage:** "The Native Image binary fails at runtime because that class is only reached by reflection."
+**Related:** ahead-of-time compiler, JVM, startup latency, reflection
+**Plain:** A way to turn a Java program into one ready-to-run file that starts almost at once.
+**Simple:** A packed suitcase by the door: quick to leave, but you can't grab what you forgot.
+
+### LuaJIT
+**Meaning:** A very fast tracing JIT compiler and runtime for Lua, largely compatible with Lua 5.1, with an FFI for calling C directly. It is widely embedded in games and in the OpenResty web platform; newer Lua features are mostly missing.
+**Usage:** "The mods run on LuaJIT, so integer division from Lua 5.3 won't parse."
+**Related:** tracing JIT, Lua, FFI, just-in-time compiler
+**Plain:** A very fast program for running code in the small language Lua, often built into games.
+**Simple:** A tuned vintage car: older model, yet it overtakes most new ones.
+
+### WASI (WebAssembly System Interface)
+**Meaning:** A set of standard interfaces that give WebAssembly modules controlled access to files, clocks, networking and more outside the browser. Access is granted explicitly by the host. WASI 0.3, ratified in June 2026, added native async on top of the component model.
+**Usage:** "The module can't open that file because the host never granted the directory through WASI."
+**Related:** WebAssembly, WebAssembly Component Model, Wasmtime, capability-based security
+**Plain:** Agreed rules for how sandboxed programs may ask the computer for things such as files.
+**Simple:** A hotel key card that opens only the doors the front desk enabled.
+
+### WebAssembly Component Model (WIT)
+**Meaning:** A standard for packaging WebAssembly modules with typed interfaces, described in the WIT language, so components from different languages can be combined. Strings, records and results are translated between them, with no shared memory.
+**Usage:** "Define the plugin API in WIT, then authors can write components in Rust, Go or JavaScript."
+**Related:** WebAssembly, WASI, FFI, language binding
+**Plain:** A way to join program parts written in different languages without them needing to know each other.
+**Simple:** Building bricks from different makers that all share the same studs.
+
+### Wasmtime
+**Meaning:** A standalone WebAssembly runtime from the Bytecode Alliance, used on the command line or embedded in other programs. It compiles modules with Cranelift, supports WASI and components, and can limit memory and execution time.
+**Usage:** "Embed Wasmtime to run customer scripts and set a fuel limit, so a loop can't hang us."
+**Related:** WASI, Cranelift, WebAssembly, sandbox
+**Plain:** A program that safely runs WebAssembly code outside a web browser.
+**Simple:** A bouncy castle: visitors can go wild inside, but the walls keep everything else safe.
+
+### WasmGC (WebAssembly garbage collection)
+**Meaning:** A WebAssembly extension with structs and arrays managed by the host's garbage collector. Languages such as Kotlin, Dart and Java can then compile to small modules without shipping their own collector.
+**Usage:** "The Kotlin build shrank a lot once we could target WasmGC instead of bundling a collector."
+**Related:** WebAssembly, garbage collection, Kotlin, linear memory
+**Plain:** An addition that lets web programs use the browser's own memory cleanup instead of bringing one along.
+**Simple:** Using the city's bin collection instead of buying your own garbage truck.
+
+### linear memory (WebAssembly memory)
+**Meaning:** The contiguous, growable byte array that a WebAssembly module uses as its memory. Every access is bounds-checked against it, so a bug can corrupt the module's own data but cannot reach the host's; JavaScript sees it as an ArrayBuffer, which is detached when the memory grows.
+**Usage:** "The typed array broke because linear memory grew; create the view again after each call."
+**Related:** WebAssembly, bounds check, sandbox, allocator
+**Plain:** The one block of memory a WebAssembly program may use. It can't reach anything outside.
+**Simple:** A single notepad: scribble wherever you like on it, but the desk stays clean.
+
+### wasm-bindgen
+**Meaning:** A Rust tool and library that generates the JavaScript glue for calling between WebAssembly and JavaScript, including strings, closures and browser APIs. Each crossing may copy data, so many tiny calls can be slower than one large one.
+**Usage:** "Batch the points into one array, because each wasm-bindgen call copies its arguments."
+**Related:** WebAssembly, language binding, crate, Emscripten
+**Plain:** A tool that writes the translator code between Rust and JavaScript.
+**Simple:** An interpreter at a meeting: better one full sentence at a time than word by word.
+
+### Binaryen (wasm-opt)
+**Meaning:** A compiler toolchain library for WebAssembly, best known for wasm-opt, which optimizes finished modules for size or speed. Emscripten and several other language toolchains run it as a last step.
+**Usage:** "Run wasm-opt with -Oz on the module before publishing, it saved us another 15 percent."
+**Related:** WebAssembly, size optimization, Emscripten, post-link optimization
+**Plain:** A tool that makes finished WebAssembly programs smaller and faster.
+**Simple:** Vacuum-packing clothes after the suitcase has been packed.
+
+### WAT (WebAssembly text format)
+**Meaning:** The human-readable form of WebAssembly, written as nested s-expressions and convertible to and from the binary .wasm format. It is used for reading, debugging and small hand-written tests.
+**Usage:** "Convert the module to WAT and check whether the import really has that name."
+**Related:** WebAssembly, assembly, macro s-expression, disassembly
+**Plain:** A readable way to write down WebAssembly programs, which normally are just numbers.
+**Simple:** Sheet music for a tune that otherwise exists only on a recording.

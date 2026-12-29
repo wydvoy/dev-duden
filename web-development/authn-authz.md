@@ -679,3 +679,45 @@ Identity, sessions, OAuth 2.0, OpenID Connect, tokens, MFA, passkeys, and access
 **Related:** audit log (audit trail), least privilege, RBAC (Role-Based Access Control)
 **Plain:** A tool that lets a support person see and use an app as if they were a particular customer, to find a problem, with everything they do recorded.
 **Simple:** Like a mechanic driving your car around the block to hear the strange noise, with a dashcam running.
+
+### OAuth 2.1
+**Meaning:** A consolidation of OAuth 2.0 and its later security advice into one specification: PKCE is required for the code flow, redirect URIs must match exactly (local ports excepted), and the implicit and password grants are gone. It is still an IETF draft, though widely followed.
+**Usage:** "Build the client to OAuth 2.1, so code flow with PKCE and nothing else."
+**Related:** OAuth 2.0, PKCE, implicit flow, refresh token
+**Plain:** A tidied-up version of the rules for letting one app act for you in another.
+**Simple:** A cookbook's new edition with the recipes that made people ill taken out.
+
+### DPoP (Demonstrating Proof of Possession)
+**Meaning:** An OAuth extension, RFC 9449, that binds tokens to a key pair held by the client. Each request carries a signed proof, so a stolen token alone is useless to someone without the private key.
+**Usage:** "Bind the refresh tokens with DPoP, the browser client can't keep a secret."
+**Related:** Bearer token, access token, public client, token theft / impersonation
+**Plain:** A method that makes a digital pass work only for the device it was issued to.
+**Simple:** A ticket that is only valid together with your signature at the gate.
+
+### FedCM (Federated Credential Management)
+**Meaning:** A browser API in which the browser itself shows the sign-in choice for identity providers such as social logins. It lets federated login work without third-party cookies or tracking redirects. Chromium-based browsers support it, Firefox and Safari do not.
+**Usage:** "Our one-tap login broke with cookies blocked, move it to FedCM."
+**Related:** social login, identity provider, third-party cookie, OpenID Connect
+**Plain:** A way for the browser to handle "sign in with..." buttons itself and more privately.
+**Simple:** A host who introduces two guests only after you nod, so nobody has to follow you around to learn who you are.
+
+### DBSC (Device Bound Session Credentials)
+**Meaning:** A protocol that ties a login session to a private key kept on the device, ideally in hardware, and renews short-lived cookies only after proof of that key. Stolen cookies soon stop working; Chrome offers it on Windows and is adding macOS, while other browsers may ignore it.
+**Usage:** "Add DBSC to the admin area, infostealers grab cookies faster than we can revoke them."
+**Related:** session cookie, DPoP, token rotation, TPM
+**Plain:** A method that makes a stolen login useless on any other computer.
+**Simple:** A coat check stub that must be re-stamped every few minutes with a ring only you wear.
+
+### Digital Credentials API (wallet credentials)
+**Meaning:** A browser API with which a site can request verified data, such as an age proof or driving license, from the user's digital wallet, usually on their phone. Selective disclosure lets it ask for a single fact instead of the whole document.
+**Usage:** "Request only over 18 through the Digital Credentials API, we don't want birth dates in our logs."
+**Related:** FedCM, passkey, KYC, claims
+**Plain:** A way for websites to ask your phone's digital wallet for an official proof.
+**Simple:** Showing the bouncer a card that says "over 18" and nothing else.
+
+### token exchange (RFC 8693)
+**Meaning:** An OAuth grant that trades one token for another with a different audience, scope or subject. Services use it to call the next service on a user's behalf without forwarding the original, more powerful token.
+**Usage:** "Don't pass the user's token downstream, do a token exchange for the billing API."
+**Related:** audience, scope, access token, least privilege
+**Plain:** Swapping one digital pass for another that fits just the next door.
+**Simple:** Trading your main ticket at a desk for a wristband valid in one room.

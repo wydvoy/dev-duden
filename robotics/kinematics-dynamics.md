@@ -663,3 +663,45 @@
 **Related:** ultrasonic sensor, INS (Inertial Navigation System), Dead Reckoning, Teleoperation
 **Plain:** A robot that works underwater, either driving itself or steered by a person through a cable from a ship.
 **Simple:** Like a robotic submarine inspecting a ship's hull or a pipeline on the seabed.
+
+### delta robot
+**Meaning:** A parallel robot with a fixed overhead base and three light arms joined to one small platform. The motors stay on the base, so it is extremely fast for picking light items, but its workspace and payload are small.
+**Usage:** "For 120 picks a minute of chocolates, take a delta robot."
+**Related:** Parallel Manipulator, SCARA, Pick-and-Place, conveyor tracking
+**Plain:** A spider-like robot hanging from above that picks up light things very quickly.
+**Simple:** A hovering bird pecking grains off a moving belt.
+
+### gantry robot (gantry system)
+**Meaning:** A Cartesian robot whose axes run on an overhead frame, spanning a large work area. It carries heavy loads and is simple to compute, but takes up a lot of space; many 3D printers and CNC routers use the same layout.
+**Usage:** "The parts are three meters long, so a gantry fits better than an arm."
+**Related:** Cartesian Robot, Linear Actuator, Workspace, ball screw
+**Plain:** A robot that moves along rails on a frame above the work area.
+**Simple:** A claw machine at the fair, only much bigger and far more reliable.
+
+### spherical wrist
+**Meaning:** Three wrist joints whose axes meet in one point. This separates positioning from orienting the tool and gives a closed-form inverse kinematics solution; it also creates the well-known wrist singularity when two axes line up.
+**Usage:** "With a spherical wrist we can solve the IK analytically and skip the numerical solver."
+**Related:** Inverse Kinematics, Singularity, Euler Angles, robot arm
+**Plain:** A robot wrist whose three turning axes cross at one point, which makes the math much easier.
+**Simple:** Your own wrist: you can turn a key without moving your elbow away.
+
+### swerve drive (steerable wheel modules)
+**Meaning:** A drive base whose wheels are each driven and steered separately, so it can move in any direction while rotating. It grips better than mecanum wheels but needs more motors and careful coordination of the wheel angles.
+**Usage:** "With swerve drive the robot strafes to the shelf without turning first."
+**Related:** mecanum wheel, Holonomic Drive, Differential Drive Kinematics, Wheel Odometry
+**Plain:** Each wheel can turn and drive by itself, so the robot can go in any direction.
+**Simple:** An office chair with motors that slides sideways while spinning.
+
+### linear inverted pendulum model (LIPM, capture point)
+**Meaning:** A simplified walking model that treats a robot as a point mass at constant height on a massless leg. It makes balance planning fast, and yields the capture point: the spot where the robot must step to come to a stop.
+**Usage:** "After the shove, step to the capture point or it falls."
+**Related:** inverted pendulum, zero moment point, center of mass, footstep planning
+**Plain:** A simple model of walking that shows where a robot must step to avoid falling over.
+**Simple:** Being pushed on a bus and knowing at once where to put your foot.
+
+### motor mixing (control allocation)
+**Meaning:** Converting the wanted thrust and turning moments of a drone into a command for each motor according to the frame layout. When a motor saturates, the mixer must decide what to give up, usually yaw first.
+**Usage:** "It flips on takeoff because motor mixing still assumes the X layout."
+**Related:** drone, flight controller, attitude control, Actuator Saturation
+**Plain:** Working out how fast each propeller must spin so the drone tilts, turns or climbs as wanted.
+**Simple:** Rowers told individually how hard to pull so the boat turns.

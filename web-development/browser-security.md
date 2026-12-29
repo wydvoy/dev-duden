@@ -414,3 +414,31 @@ Same-origin policy, XSS, CSRF, CORS, CSP, clickjacking, cookies and embedding at
 **Related:** cookie (HTTP cookie), third-party cookie, SameSite=None
 **Plain:** A kind of browser cookie that an embedded service can use on one website, but which is kept separate on every other website, so it cannot follow you around.
 **Simple:** Like a café loyalty card that only works at one branch, so no branch knows where else you go.
+
+### HTML Sanitizer API (setHTML)
+**Meaning:** A browser API for inserting untrusted HTML with elements and attributes that could run scripts removed. Element.setHTML() is meant as a safer replacement for innerHTML; support still differs between browsers, so check it or keep a library fallback.
+**Usage:** "Use setHTML for the comment preview and fall back to the sanitizer library."
+**Related:** InnerHTML, HTML sanitisation, XSS, Trusted Types
+**Plain:** A built-in browser tool that cleans foreign page content before showing it.
+**Simple:** A sieve that lets the soup through but keeps back the bones.
+
+### browser fingerprinting (device fingerprinting)
+**Meaning:** Recognizing a browser by combining traits such as fonts, screen size, graphics output and settings, without storing anything on the device. It serves tracking as well as fraud detection, and privacy rules can still require consent.
+**Usage:** "Clearing cookies doesn't help, the fraud vendor uses browser fingerprinting."
+**Related:** third-party cookie, user-agent sniffing, bot detection, cookie consent
+**Plain:** Recognising your device from its many small settings instead of a stored file.
+**Simple:** Knowing a neighbour by their walk, coat and dog without asking their name.
+
+### Reporting API (Reporting-Endpoints)
+**Meaning:** A browser mechanism that sends reports about CSP violations, deprecated features, crashes and similar problems to an endpoint the site names in a header. It shows what breaks for real visitors.
+**Usage:** "Point the Reporting API at our collector before we enforce the new CSP."
+**Related:** CSP, report-only mode, RUM, HTTP header
+**Plain:** A way for browsers to tell a site's owner about problems visitors run into.
+**Simple:** Guests' complaint cards that land on the manager's desk by themselves.
+
+### __Host- prefix (cookie prefixes)
+**Meaning:** A name prefix that makes the browser accept a cookie only if it is Secure, has Path=/ and sets no Domain attribute. It stops subdomains from planting or overwriting that cookie; __Secure- is the weaker variant.
+**Usage:** "Rename the session cookie to __Host-session so a subdomain can't overwrite it."
+**Related:** Secure cookie, cookie scope, session fixation, SameSite cookie
+**Plain:** A special beginning of a cookie's name that makes the browser apply strict rules to it.
+**Simple:** A registered letter: the post office refuses it unless every rule is met.

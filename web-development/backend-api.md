@@ -582,3 +582,45 @@ REST, GraphQL, RPC, webhooks, pagination, rate limiting, idempotency and version
 **Related:** RPC (Remote Procedure Call), TypeScript (TS), GraphQL
 **Plain:** A tool for TypeScript apps that lets the website call server functions directly, with the code editor catching mismatches before anything runs.
 **Simple:** Like a phone that won't even dial if you ask for an extension that doesn't exist.
+
+### QUERY method (HTTP QUERY)
+**Meaning:** An HTTP method, defined in RFC 10008, for sending a query in the request body while remaining safe and idempotent. It fills the gap between GET, which has URL length and logging issues, and POST, which caches and proxies cannot treat as a read.
+**Usage:** "The search filter no longer fits in a URL, offer QUERY and keep POST for older clients."
+**Related:** HTTP method, safe method, idempotent method, HTTP cache
+**Plain:** A web request for looking things up that can carry a long, detailed question.
+**Simple:** Handing the librarian a full page of search wishes instead of shouting a title.
+
+### AsyncAPI
+**Meaning:** A specification for describing event-driven and message-based APIs, including channels, messages and protocols such as Kafka, MQTT or WebSocket. It does for events what OpenAPI does for request and response APIs.
+**Usage:** "Document the order events in AsyncAPI so consumers can generate their types."
+**Related:** OpenAPI, event, message broker, contract testing
+**Plain:** A standard way to describe the messages that programs send each other.
+**Simple:** A printed radio schedule: which channel, when, and what kind of programme.
+
+### GraphQL federation (supergraph)
+**Meaning:** Composing several independently owned GraphQL services into one schema behind a router, which plans and splits each query. Teams work separately, at the price of a composition step and harder debugging.
+**Usage:** "With GraphQL federation, the reviews team adds its field to Product without touching our service."
+**Related:** GraphQL, schema, API gateway, microservices
+**Plain:** Joining the data services of several teams so they look like a single one.
+**Simple:** One hotel reception that quietly asks housekeeping, kitchen and spa for you.
+
+### persisted queries (trusted documents)
+**Meaning:** GraphQL queries registered on the server ahead of time, so clients send only an identifier. Requests get smaller and cacheable, and a server that accepts only registered queries blocks arbitrary expensive ones.
+**Usage:** "Switch production to persisted queries and reject everything else."
+**Related:** GraphQL query, query complexity, allowlist, HTTP cache
+**Plain:** Agreeing on the questions beforehand so that only a short number is sent.
+**Simple:** Ordering number 23 at a takeaway that cooks nothing off the menu.
+
+### over-fetching and under-fetching
+**Meaning:** Two API design problems: responses carrying more data than the client needs, or too little, which forces extra requests. GraphQL, sparse fieldsets and a BFF are common answers.
+**Usage:** "The list view downloads full order histories, that's plain over-fetching."
+**Related:** GraphQL, BFF, N+1 query, DTO
+**Plain:** Getting far more information than needed, or so little that you must ask again.
+**Simple:** Buying the whole menu for one coffee, or going back to the counter for each spoon.
+
+### RSS feed (Atom feed, web feed)
+**Meaning:** An XML file listing a site's latest entries so that readers and other programs can follow it without an account. Podcasts are still distributed this way.
+**Usage:** "Generate an RSS feed for the changelog, people asked for it again."
+**Related:** XML, polling, sitemap
+**Plain:** A file that lets programs tell you when a website has something new.
+**Simple:** A magazine subscription where you keep the list of titles, not the publisher.

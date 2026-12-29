@@ -1385,3 +1385,87 @@
 **Related:** Logits, Embedding (vector), Softmax
 **Plain:** The last step of a text model that turns its internal numbers into a score for every possible next word.
 **Simple:** After thinking, the model gives each word in the dictionary a score for how well it fits next.
+
+### small language model (SLM)
+**Meaning:** A language model with comparatively few parameters, often up to a few billion, that runs on a phone, laptop or single GPU. It is cheap and fast and can match larger models on narrow tasks after fine-tuning, but knows less and reasons less reliably.
+**Usage:** "Routing tickets doesn't need a frontier model, a fine-tuned small language model does it for a fraction of the cost."
+**Related:** large language model, on-device inference, distillation, model routing
+**Plain:** A smaller AI model that is cheaper and can run on your own device.
+**Simple:** A pocket knife: not a full workshop, but always with you and enough for most jobs.
+
+### diffusion language model (dLLM, text diffusion)
+**Meaning:** A language model that starts from masked or noisy text and refines many positions in parallel over several steps, instead of writing one token after another. It can be very fast, but is less established than autoregressive models.
+**Usage:** "The diffusion language model fills in the whole function at once instead of token by token."
+**Related:** diffusion model, autoregressive model, masked language modeling, latency
+**Plain:** An AI that drafts the whole text at once and then sharpens it, not writing word by word.
+**Simple:** A sketch that gets clearer everywhere at once, compared with a typewriter going line by line.
+
+### Mamba (state space language model, SSM)
+**Meaning:** A type of sequence model that carries a fixed-size state from token to token, so compute grows linearly with length instead of quadratically as in full attention. Often combined with attention layers in hybrid models, because pure versions recall exact details less well.
+**Usage:** "The hybrid uses Mamba blocks for most layers and attention in every eighth one."
+**Related:** transformer, recurrent neural network, sliding window attention, hidden state
+**Plain:** A type of AI that keeps a short running summary as it reads, which makes long texts cheaper.
+**Simple:** Following a series by remembering the plot so far, not rewatching every episode.
+
+### multi-head latent attention (MLA)
+**Meaning:** An attention variant that stores keys and values in a compressed latent form, which shrinks the KV cache substantially. It became known through the DeepSeek models as an alternative to grouped-query attention.
+**Usage:** "MLA keeps the KV cache small enough to serve long contexts on the same GPUs."
+**Related:** KV cache, grouped-query attention, multi-head attention, VRAM
+**Plain:** The AI stores its notes about the text in a compressed form to save memory.
+**Simple:** Shorthand notes take a quarter of the page and still say the same.
+
+### graph neural network (GNN)
+**Meaning:** A neural network for data made of nodes and connections. Each node repeatedly combines information from its neighbours. Used for molecules, fraud rings, recommendations and road networks; too many layers make all nodes look alike.
+**Usage:** "The fraud model is a GNN because the links between accounts matter more than any single account."
+**Related:** neural network, vertex, embedding, message passing
+**Plain:** An AI that learns from how things are connected to each other.
+**Simple:** You can guess a lot about someone from the friends they spend time with.
+
+### ablation study (ablation)
+**Meaning:** An experiment that removes or changes one part of a system at a time and measures how the result changes, to show which parts actually matter.
+**Usage:** "Run an ablation, I suspect the reranker does all the work and the query rewriting does nothing."
+**Related:** baseline model, evaluation, feature importance, experiment tracking
+**Plain:** Taking out one part at a time to see which ones really help.
+**Simple:** Leaving one spice out of the soup each day to find out which one matters.
+
+### baseline model (naive baseline)
+**Meaning:** A simple reference solution, such as always predicting the most common class or a linear model, that a more complex model has to beat. Without it, a good-looking score says little.
+**Usage:** "95 percent sounds nice, but the baseline that always says no gets 94."
+**Related:** accuracy, class imbalance, ablation study, logistic regression
+**Plain:** A simple first solution that shows whether the fancy one is really better.
+**Simple:** Before praising the new shortcut, time the normal route.
+
+### correlation vs causation (confounding)
+**Meaning:** Two quantities can move together without one causing the other, for example because a third factor, a confounder, drives both. Predictive models only need correlation; deciding on an intervention needs evidence of cause, ideally from an experiment.
+**Usage:** "Users with the app installed churn less, but that's correlation, not causation, so test it."
+**Related:** causal inference, A/B test, spurious correlation, selection bias
+**Plain:** Two things happening together does not mean one causes the other.
+**Simple:** Ice cream sales and sunburn rise together, but the cause of both is the sun.
+
+### causal inference
+**Meaning:** Methods for estimating what effect an action has, as opposed to what merely goes along with it. Randomised experiments are the cleanest way; with observational data, techniques such as matching or difference-in-differences rely on assumptions that must be argued.
+**Usage:** "We can't randomise prices, so use causal inference on the regional rollout."
+**Related:** correlation vs causation, A/B test, regression
+**Plain:** Working out whether something really caused a change.
+**Simple:** Did the medicine help, or would the cold have gone away anyway?
+
+### isolation forest
+**Meaning:** An unsupervised anomaly detection method that splits data at random with many trees. Unusual points are separated after few splits, so a short average path marks an outlier. The expected share of anomalies must be set or a threshold chosen.
+**Usage:** "Start with an isolation forest on the payment features before building anything supervised."
+**Related:** anomaly detection, random forest, unsupervised learning, outlier
+**Plain:** It finds odd data points because they are easy to separate from the rest.
+**Simple:** In twenty questions, the person in a diving suit is guessed almost immediately.
+
+### DBSCAN (density-based clustering)
+**Meaning:** A clustering algorithm that groups points in dense regions and marks isolated ones as noise. It finds irregular shapes and needs no number of clusters, but its distance setting is hard to choose when densities differ.
+**Usage:** "K-means keeps cutting the river-shaped cluster in half, try DBSCAN."
+**Related:** clustering, hierarchical clustering, k-nearest neighbors, unsupervised learning
+**Plain:** A way of finding groups by looking for places where many points sit close together.
+**Simple:** From a plane at night, towns are where the lights crowd together, and lone farms belong to none.
+
+### RMSNorm and SwiGLU (common LLM layer choices)
+**Meaning:** Two components found in many current language models. RMSNorm is a layer normalization without mean subtraction, which makes it cheaper; SwiGLU is a gated activation for the feedforward layers that tends to improve quality.
+**Usage:** "It's a standard decoder: RMSNorm before each block, SwiGLU in the feedforward part, RoPE for positions."
+**Related:** layer normalization, activation function, transformer, RoPE
+**Plain:** Two standard building blocks inside many modern language AIs.
+**Simple:** Many car makers buy the same proven gearbox, and few drivers ever hear its name.

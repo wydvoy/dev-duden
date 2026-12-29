@@ -279,3 +279,45 @@
 **Related:** incident, uptime, SLA, incident communication
 **Plain:** A web page where a company shows whether its services are working and posts updates when something goes wrong.
 **Simple:** Like the departures board at a train station that shows which trains are running and which are delayed.
+
+### metastable failure
+**Meaning:** An outage that sustains itself after its trigger is gone, typically because retries or cold caches keep the system overloaded. Waiting does not help, and load must be cut sharply before the system can recover.
+**Usage:** "The bad deploy is rolled back but we're still down. It's a metastable failure, shed traffic."
+**Related:** retry storm, cascading failure, load shedding, thundering herd
+**Plain:** The original cause is fixed, yet the system stays stuck because the overload feeds itself.
+**Simple:** A traffic jam that lasts an hour after the broken-down car has been towed.
+
+### gray failure (grey failure)
+**Meaning:** A fault in which a component is degraded but still passes its health checks, such as a slow disk or a link that drops one packet in a hundred. Because monitoring and users see different things, failover does not start.
+**Usage:** "Every health check is green, but one node answers ten times slower. It's a gray failure."
+**Related:** Health Check, percentile, blackbox exporter, Failover
+**Plain:** Something is half broken, but the usual checks still report that all is well.
+**Simple:** A colleague with a fever who answers "present" at roll call but gets nothing done.
+
+### nines of availability (three nines, five nines)
+**Meaning:** Shorthand for an uptime percentage. Three nines, 99.9 percent, allow about 8.8 hours of downtime a year, four nines about 53 minutes and five nines about 5 minutes. Every extra nine costs far more than the last, and a chain of dependencies is less available than its weakest link.
+**Usage:** "You can't promise four nines on top of a provider that only promises three."
+**Related:** SLO, SLA, Error Budget, high availability
+**Plain:** The number of nines in the percentage says how rarely a service may be down.
+**Simple:** A bus that misses one trip in a thousand versus one in a hundred thousand.
+
+### active-passive topology
+**Meaning:** A setup where one node or site serves traffic and another waits to take over. It avoids write conflicts and is simpler than active-active, but the standby costs money while idle, and an untested failover tends to fail when needed.
+**Usage:** "We run active-passive, and we swap roles every quarter so we know the standby works."
+**Related:** Active-Active Topology, Failover, failback, split-brain
+**Plain:** One system works while a second waits, ready to step in.
+**Simple:** An understudy who knows every line but sits in the dressing room.
+
+### failback
+**Meaning:** Returning operation from the standby to the original site after a failover. It is often riskier than the failover, because data written in the meantime must first be synchronised back and the pressure to act is gone.
+**Usage:** "Do the failback on Tuesday morning after replication has caught up, not tonight."
+**Related:** Failover, Replication, active-passive topology, Disaster Recovery Drill
+**Plain:** Moving back to the main system once it has been repaired.
+**Simple:** Moving home after the flood repairs, with everything you bought in the meantime.
+
+### follow-the-sun support
+**Meaning:** An on-call model in which teams in different time zones cover their own daytime and pass open incidents on. Nobody is paged at night, but it needs enough staff in each region and disciplined handovers.
+**Usage:** "With people in Lisbon, Denver and Sydney we can go follow-the-sun and end night pages."
+**Related:** PagerDuty / On-Call Rotation, handoff, Alert Fatigue, escalation Policy
+**Plain:** Teams around the world take turns, so someone is always working during their normal day.
+**Simple:** A relay race around the globe where the baton is always carried in daylight.

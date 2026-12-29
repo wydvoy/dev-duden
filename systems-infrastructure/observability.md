@@ -314,3 +314,73 @@
 **Related:** histogram, distributed tracing, OpenMetrics, span
 **Plain:** A link stored with a chart's data point to one real example request, so you can open that request to see what happened.
 **Simple:** Like a sales chart where clicking a peak shows one actual receipt from that busy hour.
+
+### OTLP (OpenTelemetry Protocol)
+**Meaning:** The standard wire protocol of OpenTelemetry for sending traces, metrics and logs over gRPC or HTTP, by default on ports 4317 and 4318. Most monitoring products accept it, so switching vendor means changing an endpoint, not the instrumentation.
+**Usage:** "Nothing arrives because the app sends OTLP over gRPC to the HTTP port."
+**Related:** OpenTelemetry, OpenTelemetry Collector, gRPC, trace context propagation
+**Plain:** A common format in which programs deliver their measurements and logs to any monitoring system.
+**Simple:** One standard plug that fits the sockets of every electricity supplier.
+
+### semantic conventions (OpenTelemetry attribute names)
+**Meaning:** Agreed names and meanings for telemetry attributes, such as http.request.method or service.name. They make dashboards and queries work across languages and teams, but a renamed convention can break existing queries after a library upgrade.
+**Usage:** "The dashboard went blank after the update, the semantic conventions renamed the status code attribute."
+**Related:** OpenTelemetry, Structured Log, OTLP, Cardinality
+**Plain:** Everyone uses the same labels for the same measurements, so they can be compared.
+**Simple:** A hospital agreeing that every form says "blood pressure" and not three different abbreviations.
+
+### auto-instrumentation (zero-code instrumentation)
+**Meaning:** Collecting traces and metrics without changing the application, through language agents, patched libraries or eBPF. It covers HTTP, database and framework calls quickly but knows nothing about business steps, which still need manual spans.
+**Usage:** "Start with auto-instrumentation, then add your own spans around the pricing logic."
+**Related:** OpenTelemetry, APM, eBPF Observability, Traces
+**Plain:** The program is measured from outside without the developers having to add anything.
+**Simple:** A fitness watch: it counts steps by itself, but cannot know you ran for the bus.
+
+### Prometheus remote write
+**Meaning:** The protocol by which Prometheus or an agent streams samples to a central long-term store. If the receiver is slow or offline for too long, the sending queue falls behind and data can be lost.
+**Usage:** "Keep two days locally and send everything to the central store with remote write."
+**Related:** Prometheus, Thanos and Mimir, push vs pull metrics, Cardinality
+**Plain:** Measurements are continuously passed on from many small collectors to one large archive.
+**Simple:** Village weather stations phoning their readings through to the national office.
+
+### Thanos, Mimir and VictoriaMetrics (long-term metrics storage)
+**Meaning:** Systems that give Prometheus long retention, high availability and one query view across many instances. Thanos and Mimir keep data in object storage, whereas VictoriaMetrics uses its own compact database on local or block storage.
+**Usage:** "One Prometheus per cluster and Thanos on top, so the dashboards can query all of them."
+**Related:** Prometheus, Prometheus remote write, Object storage, PromQL
+**Plain:** Extensions that keep measurements for years and combine those from many places.
+**Simple:** A central archive that binds the diaries of all branches into one searchable volume.
+
+### node exporter and blackbox exporter
+**Meaning:** Two standard Prometheus exporters. The node exporter reports a Linux machine's CPU, memory, disk and network from inside. The blackbox exporter probes endpoints over HTTP, TCP, DNS or ICMP from outside and also reports certificate expiry.
+**Usage:** "The node exporter says the host is fine, but the blackbox exporter shows the login page is down."
+**Related:** Exporter, Prometheus, synthetic monitoring, white-box monitoring
+**Plain:** One helper reports how the machine feels inside, the other checks from outside whether the service answers.
+**Simple:** A car's dashboard versus a friend watching from the pavement whether the brake lights work.
+
+### dead man's switch (heartbeat monitoring, watchdog alert)
+**Meaning:** An alert that fires when an expected signal stops arriving. It catches failures that cannot report themselves, such as a backup job that never started or a monitoring system that died. The receiver must run outside the system being watched.
+**Usage:** "The backup hadn't run for a month and nobody knew, so give it a dead man's switch."
+**Related:** Alertmanager, CronJob, Alert, synthetic monitoring
+**Plain:** An alarm that sounds when the regular sign of life is missing.
+**Simple:** A climber who texts every evening: no text by nine, and the rescuers set off.
+
+### relabeling (relabel_configs, metric_relabel_configs)
+**Meaning:** Prometheus rules that rewrite, keep or drop targets and labels, before scraping or before samples are stored. It is the usual lever for discarding expensive metrics. Removing the label that tells series apart causes duplicates.
+**Usage:** "Drop the per-request label with metric relabeling before it blows up the storage."
+**Related:** Prometheus, Cardinality, scrape, labels and selectors
+**Plain:** Rules that sort, rename or throw away measurements before they are stored.
+**Simple:** Going through the post at the bin: junk goes straight in, the rest is put in folders.
+
+### native histogram (Prometheus sparse histogram)
+**Meaning:** A Prometheus histogram type with automatically chosen exponential buckets stored in a single series. It gives accurate percentiles without choosing bucket limits beforehand and needs far fewer series than the classic type.
+**Usage:** "The p99 is stuck at exactly 10 seconds, the last bucket. A native histogram would fix that."
+**Related:** metric types, percentile, Cardinality, Prometheus
+**Plain:** A way to record how values are spread that sets its own fine divisions.
+**Simple:** A measuring tape that adds finer marks wherever most of the measurements fall.
+
+### wide event (canonical log line)
+**Meaning:** One structured record per request and service, holding dozens or hundreds of fields such as user, version, region and timings. Questions nobody planned for can be answered later by grouping on any field, which needs storage that copes with high cardinality.
+**Usage:** "Emit one wide event per request instead of twelve log lines that nobody can join."
+**Related:** Structured Log, Cardinality, Traces, correlation ID
+**Plain:** Instead of many small notes there is one complete record of each process.
+**Simple:** One full patient file per visit instead of loose slips from every room.

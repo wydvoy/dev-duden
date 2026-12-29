@@ -384,3 +384,10 @@
 **Related:** Threat hunting, Pyramid of Pain, Hypothesis-driven hunting, MITRE ATT&CK framework
 **Plain:** Looking for the typical ways attackers behave, rather than specific known clues, so new attacks using old tricks are still caught.
 **Simple:** Catching a pickpocket by watching for the bump-and-grab move, not by checking faces against photos.
+
+### PEAK framework (Prepare, Execute, Act with Knowledge)
+**Meaning:** A threat hunting process published by Splunk researchers in 2023. It describes three hunt types, hypothesis-driven, baseline and model-assisted, and stresses turning results into detections and documentation.
+**Usage:** "Run this as a baseline hunt in PEAK terms, we have no hypothesis yet, just a new log source."
+**Related:** Hypothesis-driven hunting, Baselining, Threat hunting, Hunt-to-detection handoff
+**Plain:** A step-by-step guide for searching a network for hidden attackers: prepare, search, then use what you learned.
+**Simple:** A treasure hunt with a plan, a dig and a logbook, instead of random holes.

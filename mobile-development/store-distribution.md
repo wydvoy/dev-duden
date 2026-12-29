@@ -790,3 +790,66 @@
 **Related:** App Tracking Transparency (ATT), IDFA (Identifier for Advertisers), SDK Inventory / SDK Declaration, Free App / Freemium
 **Plain:** A piece of ready-made code app makers add to show adverts inside their app and earn money when people see or tap them.
 **Simple:** Renting the side of your house to a billboard company: they bring the posters, you get paid.
+
+### Android developer verification
+**Meaning:** Google's programme requiring developers to verify their identity and register their package names, including for apps distributed outside Play. Enforcement began on 30 September 2026 for participating app stores in Brazil, Indonesia, Singapore and Thailand; Google plans to extend it to certified devices worldwide in 2027.
+**Usage:** "Finish Android developer verification for the sideloaded build too, not just the Play one."
+**Related:** Side-loading, Google Play Protect, Developer Account Standing, Alternative Marketplace
+**Plain:** Google wants to know who is behind each Android app, even those that do not come from its own store.
+**Simple:** Market traders must show ID for a stall licence, even on the street outside the market hall.
+
+### Digital Asset Links (assetlinks.json)
+**Meaning:** A JSON file hosted on a website that declares which Android apps, identified by package name and signing certificate, belong to it. App Links and Trusted Web Activities depend on it, and a wrong fingerprint quietly breaks them.
+**Usage:** "App Links fail in production because assetlinks.json only lists the upload key fingerprint."
+**Related:** App Link, Trusted Web Activity, App Signing by Google Play, apple-app-site-association file
+**Plain:** A file on a website that confirms which Android app officially belongs to it.
+**Simple:** A shop's website lists its official delivery partner, so you know whom to open the door to.
+
+### apple-app-site-association file (AASA)
+**Meaning:** A JSON file served from a domain's well-known path that lists which Apple apps may handle its links, passkeys or App Clips. Apple devices usually fetch it through Apple's CDN, so changes can take time to appear.
+**Usage:** "Universal links broke because the AASA file is served behind a redirect."
+**Related:** Associated Domains, Deep Link / Universal Link, Digital Asset Links, App Clips
+**Plain:** A file on a website that tells Apple devices which app is allowed to open its links.
+**Simple:** A door list at reception naming who may collect post for the company.
+
+### AdAttributionKit
+**Meaning:** Apple's privacy-preserving framework for measuring which ad led to an install or re-engagement, building on SKAdNetwork and also covering alternative marketplaces. Reports arrive delayed and without user identifiers.
+**Usage:** "Register the new campaigns with AdAttributionKit so we can measure re-engagement as well."
+**Related:** SKAdNetwork, App Tracking Transparency, attribution, Alternative Marketplace
+**Plain:** Apple's way of telling advertisers that an ad worked without revealing who saw it.
+**Simple:** A turnstile counts how many people came through each gate but not their names.
+
+### RevenueCat
+**Meaning:** A hosted service and SDK that wraps App Store, Google Play and web billing behind one API for subscriptions, entitlements and paywalls. It saves building receipt validation yourself but adds a dependency and a fee at scale.
+**Usage:** "RevenueCat tells us whether the user has the pro entitlement, whichever store they paid in."
+**Related:** StoreKit, Google Play Billing Library, Receipt Validation, Paywall
+**Plain:** A service that handles app subscriptions across the different stores in one place.
+**Simple:** One accountant who deals with every bank, so you read a single statement.
+
+### billing grace period (subscription grace period)
+**Meaning:** The time after a failed subscription renewal in which the user keeps access while the store retries payment. If it still fails, access stops during billing retry or account hold until the payment is fixed.
+**Usage:** "Turn on the billing grace period so an expired card doesn't lock out paying users."
+**Related:** Subscriptions, Real-Time Developer Notifications, App Store Server Notifications, customer churn
+**Plain:** Extra days during which a subscription keeps working after a payment fails, so the card can be fixed.
+**Simple:** A library lets you keep borrowing for a week while you renew your expired card.
+
+### trader status (EU DSA trader declaration)
+**Meaning:** A declaration, driven by the EU Digital Services Act, of whether a developer distributes apps as a trader. Traders' contact details are shown publicly. Apple removes apps without a status from its EU stores, and Google Play requires existing accounts to declare by February 2027.
+**Usage:** "Set the trader status before release, or the app won't be available in the EU App Store."
+**Related:** App Store Connect, Google Play Console, Developer Account Standing, Alternative Marketplace
+**Plain:** App makers must say whether they act as a business. If they do, their contact details are shown to the public.
+**Simple:** A market stall must display the owner's name if it sells for a living.
+
+### age signals (Declared Age Range API, Play Age Signals API)
+**Meaning:** APIs from Apple and Google that give an app a user's age range, not the birth date, to support age assurance laws. Which users and regions are covered changes with the law, so apps must handle missing answers.
+**Usage:** "Check the age signals before enabling chat, and fall back to the restricted mode."
+**Related:** Kids Category / Designed for Families, Age Rating, Data Safety, parental consent
+**Plain:** A way for an app to learn a user's rough age group from the phone's system or store without learning their birthday.
+**Simple:** A festival wristband shows you are over 18 without showing your passport.
+
+### Firebase App Distribution
+**Meaning:** A Firebase service for sending pre-release Android and iOS builds to testers by email or link, without store review. iOS builds still need the testers' devices covered by the provisioning profile.
+**Usage:** "Push the nightly build to QA with Firebase App Distribution."
+**Related:** TestFlight, Internal Testing, Ad Hoc distribution, Firebase
+**Plain:** A service for sending unfinished versions of an app to a chosen group of testers.
+**Simple:** Handing sample dishes to friends before they go on the restaurant menu.

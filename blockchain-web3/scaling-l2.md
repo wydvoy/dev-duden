@@ -389,3 +389,31 @@
 **Related:** State Channel, Bitcoin (BTC), SegWit (Segregated Witness), Layer 1 (L1, base layer)
 **Plain:** The Lightning Network sits on top of Bitcoin so people can send small payments instantly and cheaply, only recording the final totals on the main blockchain.
 **Simple:** Like running a bar tab all night and settling the bill once at the end, rather than paying per drink.
+
+### rollup stages (Stage 0, Stage 1, Stage 2)
+**Meaning:** A maturity scale, introduced by L2BEAT, for how far a rollup still depends on trusted operators. Stage 0 is largely operator-controlled, Stage 1 has working proofs with a limited security council, and Stage 2 is governed mainly by code.
+**Usage:** "It's a Stage 0 rollup, so tell users that a small group can still upgrade the bridge."
+**Related:** rollup, fraud proof, validity proof, Centralization Risk
+**Plain:** A scale showing how much you must trust the people running a faster chain. A higher stage needs less trust.
+**Simple:** Learning to cycle: held by a parent, then a hand hovering nearby, then riding alone.
+
+### CCTP (Cross-Chain Transfer Protocol)
+**Meaning:** Circle's protocol for moving USDC between chains by burning it on the source chain and minting it on the destination after Circle attests to the burn. It avoids wrapped USDC, but relies on Circle's attestation service. Since 2026 it also supports other tokens, such as EURC, some of which are locked instead of burned.
+**Usage:** "Use CCTP so users receive native USDC and not a bridged copy."
+**Related:** USDC and USDT, Burn-and-Release, bridging, canonical token
+**Plain:** A way to move digital dollars between blockchains. They are destroyed on one chain and created again on the other, so no stand-in copies are needed.
+**Simple:** Handing in a cheque at one branch, where it is shredded, and getting cash at another.
+
+### cross-chain messaging protocols (LayerZero, CCIP, Wormhole, Hyperlane)
+**Meaning:** Networks that deliver messages and token transfers between contracts on different chains. They differ in who verifies a message, such as oracle networks, guardian sets or configurable verifiers, so the application's security depends on that choice.
+**Usage:** "Before picking a cross-chain messaging protocol, write down who could forge a message."
+**Related:** Cross-Chain Messaging, trusted bridge, bridge exploit, IBC
+**Plain:** Services that carry messages between separate blockchains. The key question is who confirms that a message is genuine.
+**Simple:** Rival courier firms between two islands, each with a different way of checking the sender's seal.
+
+### ERC-7683 (cross-chain intents standard)
+**Meaning:** A draft standard for expressing cross-chain orders so that different solver networks can fill them through common order structures and settlement interfaces. Users state the desired result, and a filler advances the funds and is repaid later.
+**Usage:** "Emit ERC-7683 orders so any compatible filler can compete for them."
+**Related:** intent, solver, chain abstraction, liquidity fragmentation
+**Plain:** A common order form for moving or swapping assets between chains. Different companies can compete to fulfil it.
+**Simple:** One standard job slip on a noticeboard that any handyman in town can read and accept.

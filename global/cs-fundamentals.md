@@ -267,3 +267,24 @@ Basic computer science and computing terms used across every field.
 **Related:** YAML (YAML Ain't Markup Language), config file (configuration file), JSON (JavaScript Object Notation)
 **Plain:** A simple, readable text format for settings, with headings in square brackets and lines like "name = value".
 **Simple:** Like a well-labelled form with sections and boxes, where each box holds one clear answer.
+
+### cloud computing (the cloud)
+**Meaning:** Renting computing power, storage and services from a provider over the internet and paying for use instead of owning the machines. The provider runs the hardware, while configuration, access and costs remain your responsibility.
+**Usage:** "Moving to the cloud won't make it cheaper if the servers idle all night."
+**Related:** SaaS, elasticity, region, multi-cloud and hybrid cloud
+**Plain:** Using computers that belong to someone else over the internet.
+**Simple:** Taking a taxi instead of buying a car: no garage, but every ride costs.
+
+### TUI (text-based user interface)
+**Meaning:** An interactive interface drawn with characters inside a terminal, with menus, panels and keyboard control. It works over SSH and starts fast, sitting between plain commands and a graphical app.
+**Usage:** "The deploy tool has a TUI, so you can pick the server with the arrow keys."
+**Related:** command-line interface, GUI, shell, SSH
+**Plain:** A program with menus and boxes made of text, used in a command window.
+**Simple:** An old departure board: only letters, yet you can read everything at a glance.
+
+### source code
+**Meaning:** The human-readable text of a program, written in a programming language, from which the runnable form is compiled or interpreted. It is what gets versioned, reviewed and licensed.
+**Usage:** "The vendor ships only the binary, we have no source code to fix it."
+**Related:** compiler, binary file vs text file, version control, software license
+**Plain:** The text programmers write that tells a computer what to do.
+**Simple:** The sheet music, not the sound of the orchestra.

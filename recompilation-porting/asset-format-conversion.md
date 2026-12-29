@@ -316,3 +316,52 @@ Terms for moving game data (textures, models, audio, archives) between original 
 **Related:** ROM hacking, splat (binary splitter), checksum, emulation
 **Plain:** A single file holding an exact copy of everything stored on an old game cartridge or disc. Emulators can play it, and tools can pull the game's code and pictures out of it.
 **Simple:** Like photocopying every page of a book exactly, so you can read it, study it, or reprint it without the original.
+
+### LZSS compression (Lempel-Ziv-Storer-Szymanski)
+**Meaning:** A simple dictionary compression that mixes literal bytes with back-references, using flag bits to tell them apart. Console games use many variants with different offset and length encodings, so an extractor must match the game's exact format.
+**Usage:** "It's LZSS with a 12-bit offset, so the standard tool only needs a different header."
+**Related:** decompressor implementation, Yaz0, compression translation, asset extraction
+**Plain:** A way to make data smaller by pointing to earlier repetitions instead of storing them again.
+**Simple:** Writing "as in verse one" in a songbook instead of printing the chorus again.
+
+### Yaz0 (Nintendo LZ compression, SZS)
+**Meaning:** A compression format used in many Nintendo games, recognisable by the four bytes "Yaz0" at the start followed by the unpacked size. To rebuild an identical ROM, the project's compressor must make the same choices as the original one.
+**Usage:** "The unpacked file matches, but our Yaz0 encoder picks a different back-reference."
+**Related:** LZSS compression, byte matching, asset repacking
+**Plain:** A packing method for data in many Nintendo games, marked by a short label at the start.
+**Simple:** Folding a map along exactly the same creases as before, not just making it small.
+
+### IPS and BPS patches (ROM patch formats)
+**Meaning:** File formats that contain only the differences between an original ROM and a changed version. IPS is simple but has no checksums and is limited to about 16 MB; BPS verifies source and result, so a wrong base file is detected.
+**Usage:** "Publish it as a BPS patch so that people with the wrong revision get an error, not a crash."
+**Related:** ROM hacking, ROM image, xdelta
+**Plain:** Small files containing only the changes to a game, not the game itself.
+**Simple:** A sheet of corrections for a book: useful only if you own the right edition.
+
+### xdelta (VCDIFF binary diff tool)
+**Meaning:** A tool that computes compact binary differences between large files, using the VCDIFF format. The ROM hacking scene uses it for disc-based games, and it suits any distribution of changes where the receiver already has the original.
+**Usage:** "The disc image is too big for IPS, so ship an xdelta patch with the source hash."
+**Related:** IPS and BPS patches, delta patch, binary diffing, ROM hacking
+**Plain:** A program that saves only the differences between two large files.
+**Simple:** Sending a friend only the pages you rewrote, since they already have the manuscript.
+
+### bring your own assets (user-supplied ROM, asset-free distribution)
+**Meaning:** A distribution model for ports in which the project ships only its own code and tools, and extracts graphics, sound and levels from a copy the user provides. It avoids distributing copyrighted assets, though it does not settle every legal question.
+**Usage:** "The port is bring your own assets: it checks the ROM hash and extracts everything on first launch."
+**Related:** asset extraction, ROM image, hash verification, source port
+**Plain:** The new program is free, but you must supply the original game yourself.
+**Simple:** A frame shop that sells the frame: you bring the picture.
+
+### ROM set verification (No-Intro, Redump, known good dump)
+**Meaning:** Comparing a dump's hashes with community databases of confirmed copies, such as No-Intro for cartridges and Redump for discs. It distinguishes good dumps from damaged, modified or differently headered files before work starts.
+**Usage:** "The hash isn't in No-Intro, so check for a copier header or a bad dump first."
+**Related:** hash verification, ROM image, asset integrity check, ROM byte order
+**Plain:** Checking whether a game copy is identical to copies confirmed by many other people.
+**Simple:** Comparing a banknote with the official specimen before accepting it.
+
+### ROM byte order (z64, n64 and v64 formats)
+**Meaning:** The arrangement of bytes in a Nintendo 64 dump: z64 is big-endian like the cartridge, v64 has swapped byte pairs and n64 is little-endian. The first bytes reveal the format, and tools should convert before hashing or splitting.
+**Usage:** "The hash differs only because of the ROM byte order; convert the file to z64 first."
+**Related:** endianness, byte swapping, ROM image, ROM set verification
+**Plain:** The same game copy can be stored with its bytes in a different order, depending on the device that read it.
+**Simple:** The same book bound from the front, or with every two pages swapped.

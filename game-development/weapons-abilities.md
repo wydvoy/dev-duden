@@ -155,3 +155,59 @@ Terms for how weapons, attacks and special abilities work and are tuned.
 **Related:** animation cancelling, responsiveness, weight, frame data
 **Plain:** Whether you can change your mind after starting a move.
 **Simple:** Jumping off a diving board, compared with walking down the stairs.
+
+### weapon attachments (gunsmith, mods)
+**Meaning:** Parts such as scopes, barrels and grips that change a weapon's stats, look or behaviour. Good attachments trade one strength for another; purely positive ones become mandatory.
+**Usage:** "The long barrel needs a downside, or it isn't a choice but a tax."
+**Related:** loadout, meaningful choice, recoil and spread, socket
+**Plain:** Add-ons for a game weapon, such as a better scope, that change how it handles.
+**Simple:** Like bicycle accessories: a basket carries more, but you won't win the race with it.
+
+### pellet spread (shotgun pattern)
+**Meaning:** The way a shotgun's shot is split into several pellets with their own directions and damage. A fixed pattern gives predictable results, while a random one can make identical shots deal very different damage.
+**Usage:** "Use a fixed pellet spread; random shotguns feel unfair at mid range."
+**Related:** recoil and spread, hitscan, damage falloff, input randomness vs output randomness
+**Plain:** How the many small shots from one shotgun blast spread out.
+**Simple:** Like throwing a handful of gravel: up close it all hits, from far away only a few stones do.
+
+### sniper glint (scope glint)
+**Meaning:** A bright flash shown to others when a player aims a powerful scope at them, warning of danger from long range. It gives targets a fair chance to react and discourages endless waiting.
+**Usage:** "Without a glint nobody knows what killed them; turn it on above four times zoom."
+**Related:** telegraphing, counterplay, aim down sights, camping
+**Plain:** A flash of light that gives away someone aiming at you from far off.
+**Simple:** Like sunlight blinking off binoculars on a hill: suddenly you know you're being watched.
+
+### grenade cooking (fuse timing)
+**Meaning:** Holding a live grenade before throwing so that it explodes sooner after landing and the target cannot run away. The longer the hold, the bigger the risk to the thrower.
+**Usage:** "Show a ticking ring while cooking, so players know how close they are to losing a hand."
+**Related:** charged attack, risk versus reward, splash damage, trajectory preview
+**Plain:** Waiting a moment before throwing a grenade so that the enemy has no time to flee.
+**Simple:** Like holding a water balloon with a leak: wait long enough, but not until it bursts on you.
+
+### trajectory preview (throw arc, aim arc)
+**Meaning:** A drawn curve that shows where a thrown object or jump will land, calculated by stepping the same physics forward in time. If the preview uses different drag or gravity from the real throw, players miss and blame the game.
+**Usage:** "The trajectory preview ignores drag, so every throw lands short of the marker."
+**Related:** projectile physics, jump arc from height and time, physics prediction, target leading
+**Plain:** A dotted line that shows where your throw will land before you let go.
+**Simple:** Like the chalk line a mini golf course would draw if it felt sorry for you.
+
+### bow draw (draw weight, charge release)
+**Meaning:** A ranged weapon pattern in which holding the button pulls the string and longer draws give more speed and damage. It demands a decision between a quick weak shot and a slow strong one, often limited by stamina.
+**Usage:** "Full bow draw should take just under a second, with a small click when it's ready."
+**Related:** charged attack, projectile physics, stamina system, feedback layering
+**Plain:** Holding the button to pull a bow back further, which makes the arrow fly harder.
+**Simple:** Like a rubber band on your finger: the further you pull, the more it stings on the other end.
+
+### melee lunge (attack magnetism, soft lock)
+**Meaning:** Automatically moving or turning an attacker a short distance toward the target so that a melee swing connects. It hides small aiming errors and animation gaps, but too much makes characters slide unnaturally.
+**Usage:** "Cap the melee lunge at two metres; right now people fly across the street with a knife."
+**Related:** motion warping, lock-on targeting, aim assist, melee hit detection
+**Plain:** The game nudges you toward an enemy when you strike, so the hit lands.
+**Simple:** Like magnets in toy trains: get close enough and the last bit happens by itself.
+
+### weapon swap and holster (weapon switching)
+**Meaning:** Changing the active weapon, including the lowering and raising animations and the time in which nothing can be fired. Swap speed is a balance value, and cancelling a slow recovery with a swap is a classic exploit.
+**Usage:** "Swapping to the pistol must stay faster than reloading, or the sidearm has no job."
+**Related:** reload and reload cancelling, loadout, animation cancelling, hotbar
+**Plain:** Putting one weapon away and taking out another, which takes a short moment.
+**Simple:** Like a cook putting down the pan and picking up the knife: quick, but not both at once.

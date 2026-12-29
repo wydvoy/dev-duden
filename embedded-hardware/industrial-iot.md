@@ -405,3 +405,31 @@
 **Related:** staged rollout, rollback, heartbeat
 **Plain:** Clear, evidence-based checks that decide whether devices are working well after an action like an update. They look at how devices actually behave afterward, not only whether a download finished.
 **Simple:** After a phone update, you check that calls and apps still work, not just that the download bar reached the end.
+
+### 4-20 mA current loop (current loop signal)
+**Meaning:** An analog industrial standard that sends a sensor value as a current between 4 and 20 mA. Current is unaffected by cable resistance over long distances, and a reading near 0 mA reveals a broken wire.
+**Usage:** "It reads 0 mA, not 4, so the cable is broken and the tank isn't empty."
+**Related:** PLC, Scaling / engineering units, current sensing, Remote I/O
+**Plain:** Factory sensors send their value as a small current. If nothing at all arrives, the cable is broken.
+**Simple:** A night watchman who radios "all quiet" every hour, so silence itself is an alarm.
+
+### PROFINET / EtherNet/IP
+**Meaning:** Two widespread industrial Ethernet protocols that connect PLCs with drives, robots and remote I/O. PROFINET is closely tied to the Siemens world and EtherNet/IP to Rockwell; the IP in the latter stands for Industrial Protocol.
+**Usage:** "The robot has an EtherNet/IP option, but our PLC wants PROFINET, so we need a gateway."
+**Related:** Fieldbus, PLC, EtherCAT, Gateway / protocol translator
+**Plain:** Two rival ways for factory machines to talk over network cables. Devices need the same one, or a translator.
+**Simple:** Two countries with the same roads but different traffic rules.
+
+### IO-Link
+**Meaning:** A standardized point-to-point link between a sensor or actuator and an IO-Link master, over ordinary unshielded cable. Besides the measured value it carries settings and diagnostics, so a replaced sensor can be configured automatically.
+**Usage:** "With IO-Link the new sensor gets its settings from the master, just swap it."
+**Related:** Remote I/O, Fieldbus, PLC, Device health / health gate
+**Plain:** A smart connection for factory sensors. It also carries settings and health information, not only the reading.
+**Simple:** A new phone that restores all your settings from the backup by itself.
+
+### IP rating (ingress protection code)
+**Meaning:** A two-digit code from IEC 60529 for how well an enclosure keeps out solids and water: IP67 means dust-tight and safe for temporary immersion. The digits are tests, not a ranking, so IP67 does not automatically cover water jets.
+**Usage:** "It gets hosed down daily, so ask for IP69, not just IP67."
+**Related:** conformal coating, Accelerated life test, Edge device / edge gateway
+**Plain:** A code that tells you how well a device is protected against dust and water.
+**Simple:** A watch label telling you whether it survives rain or a swim.

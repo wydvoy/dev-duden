@@ -277,3 +277,17 @@
 **Related:** Minifilter Driver, file object, reference counting, filter communication port (FltSendMessage)
 **Plain:** Private notes a file-watching driver attaches to a file, either one note shared by everyone using it or one per person who opened it.
 **Simple:** A sticky note on a library book versus a note on each borrower's checkout slip.
+
+### oplock (opportunistic lock, lease)
+**Meaning:** A mechanism in Windows file systems and SMB that lets a client cache a file locally and be notified before someone else opens it in a conflicting way. Filter drivers must handle oplock breaks correctly to avoid deadlocks.
+**Usage:** "The scanner opens the file and breaks the oplock, which slows down every network client."
+**Related:** Minifilter Driver, Cache Manager, fanotify
+**Plain:** A program may keep a private copy of a file until someone else needs it, and is told in time to hand it back.
+**Simple:** Keeping a library book at home until the library calls to say someone else wants it.
+
+### WinFsp and Dokan (user-mode file systems on Windows)
+**Meaning:** Two open source projects that let a normal Windows program provide a file system, with a kernel driver forwarding file requests to it. They fill the role of FUSE on Linux and are used by tools that mount cloud or remote storage as a drive.
+**Usage:** "We mount the archive as a drive letter through WinFsp, no kernel code of our own needed."
+**Related:** FUSE, Minifilter Driver
+**Plain:** Tools that let an ordinary program appear in Windows as a drive with files.
+**Simple:** A shop window with a clerk behind it who fetches each item only when you point at it.

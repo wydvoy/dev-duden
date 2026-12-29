@@ -221,3 +221,24 @@
 **Related:** VBS (virtualization-based security), HVCI (hypervisor-protected code integrity), hypervisor
 **Plain:** A tiny protected core of Windows that runs walled off from the regular core. It checks and guards important things even if the regular core is hacked.
 **Simple:** Like a vault inside a bank, with its own guards who don't take orders from the main lobby staff.
+
+### WHCP (Windows Hardware Compatibility Program)
+**Meaning:** Microsoft's current certification program for Windows devices and drivers, the successor of what people still call WHQL. Drivers pass the Hardware Lab Kit tests, are submitted to the partner portal and come back signed by Microsoft. From the second half of 2027 new retail drivers must take this route instead of attestation signing.
+**Usage:** "Move the release to WHCP now, attestation signing won't be accepted for new retail drivers from late 2027."
+**Related:** WHQL, HLK, Attestation Signing, driver submission
+**Plain:** Microsoft's official test programme for devices and drivers. Those that pass get Microsoft's signature.
+**Simple:** The roadworthiness test a car needs before it gets its sticker.
+
+### cross-signed driver (Windows Driver Policy)
+**Meaning:** A kernel driver signed with the vendor's own certificate under Microsoft's retired cross-signing program. Since the April 2026 update, Windows 11 24H2 and later and Server 2025 no longer trust these by default. After an evaluation phase on each device they are blocked, unless they are on Microsoft's allow list.
+**Usage:** "The old dongle driver is only cross-signed, so it will be blocked once the policy leaves evaluation mode."
+**Related:** WHCP, Microsoft Signing Chain, Code Integrity, Driver Signature Policy
+**Plain:** An older driver that its maker signed without Microsoft's own check. Current Windows versions block most of them after a trial period.
+**Simple:** An old paper driving licence that the police stop accepting after a grace period.
+
+### Secure Boot certificate expiry (2011 to 2023 CA rollover)
+**Meaning:** The replacement of Microsoft's 2011 Secure Boot certificates, which expired between June and October 2026, with 2023 versions in the firmware. Devices that miss it still start, but no longer receive updates for the boot manager and revocation lists.
+**Usage:** "Check that the 2023 certificates are in DB and KEK before you roll out the new boot manager."
+**Related:** Secure Boot, shim and MOK, option ROM, Certificate Revocation
+**Plain:** The keys computers use to check their startup software reached their end date and are replaced by new ones.
+**Simple:** Changing the locks on a building and making sure everyone gets the new key.

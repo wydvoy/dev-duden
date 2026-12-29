@@ -193,3 +193,66 @@
 **Related:** particle system (emitter), particle lifetime and over-lifetime curves, GPU particles, impact effects
 **Plain:** Releasing a whole batch of sparks or bits in one go, like a pop, instead of a steady stream.
 **Simple:** Confetti cannon versus a snow machine: one sudden pop, not a steady fall.
+
+### hit spark (impact flash)
+**Meaning:** A very short, bright effect at the contact point of an attack that confirms the hit and shows its direction and strength. Different sparks for hit, block and critical hit let players read a fight without looking at numbers.
+**Usage:** "Blocked hits need a different spark, blue and flat, so I can tell them from real ones."
+**Related:** impact effects, hitstop, hit flash, VFX anatomy
+**Plain:** A little burst of light where a blow lands, so you see that it connected.
+**Simple:** Like the star shape drawn in a comic when somebody bumps their head.
+
+### afterimage (speed trail, ghost trail)
+**Meaning:** Fading copies of a character's earlier poses left behind during a dash or teleport to show speed and path. They are made by capturing the pose as a mesh or sprite at intervals and dissolving it.
+**Usage:** "Spawn an afterimage every 40 milliseconds during the dash and tint it blue."
+**Related:** trail renderer, double jump and dash, dissolve shader, smear frames
+**Plain:** See-through copies of a character that trail behind when moving very fast.
+**Simple:** Like waving a sparkler at night and still seeing the line it drew.
+
+### bullet tracer (tracer round)
+**Meaning:** A visible streak that shows a shot's path, often drawn only for some bullets and purely cosmetic for instant-hit weapons. It should start at the gun's muzzle even though the actual hit ray starts at the camera.
+**Usage:** "The tracer comes out of his forehead; start it at the muzzle and bend it to the hit point."
+**Related:** hitscan, muzzle flash, beam and ribbon emitters, damage direction indicator
+**Plain:** A bright line that shows where a shot flew.
+**Simple:** Like the vapour trail that tells you which way a plane went.
+
+### telegraph decal (ground indicator, AoE marker)
+**Meaning:** A shape projected onto the ground that shows where and when an attack will land, usually by filling up. It must stay visible on every floor and match the real damage area exactly.
+**Usage:** "The circle shows five metres but the damage hits at six; fix the telegraph decal."
+**Related:** telegraphing, area of effect, decals, readability
+**Plain:** A mark on the floor that warns you to step away before something hits.
+**Simple:** Like the shadow of a falling piano growing on the pavement: enough time to jump aside.
+
+### loot beam (drop beacon, rarity glow)
+**Meaning:** A column of light or a glow above dropped items, coloured by rarity and often paired with a sound. It makes valuable drops noticeable in the chaos and gives a small moment of anticipation.
+**Usage:** "Legendary drops need a taller loot beam; people are walking right past them."
+**Related:** item rarity tiers, loot table, feedback layering, UI sounds
+**Plain:** A ray of light above dropped treasure that shows where it is and how good it is.
+**Simple:** Like the flag on a golf hole: you can spot it from far across the grass.
+
+### ambient particles (dust motes, embers)
+**Meaning:** Sparse floating particles such as dust, pollen, embers or snow that give a scene depth and life. They should be subtle and stay near the camera, since filling a whole level would waste performance.
+**Usage:** "Add a few dust motes in the light shafts; the library feels like a photo at the moment."
+**Related:** light shaft, ambient life, particle system, atmospheric haze
+**Plain:** Tiny floating specks that make the air in a game feel real.
+**Simple:** Like the dust you only notice when the sun comes through the attic window.
+
+### particle culling bounds (fixed bounds)
+**Meaning:** The box an engine uses to decide whether a particle effect is on screen. If it is too small, the effect vanishes while still partly visible; if it is too large, hidden effects keep costing time.
+**Usage:** "The waterfall disappears when you look down; its bounds stop at the top edge."
+**Related:** culling, GPU particles, particle LOD, AABB
+**Plain:** An invisible box around an effect that tells the game whether it needs to be drawn.
+**Simple:** Like a motion-sensor lamp aimed too low: it switches off while you're still standing there.
+
+### shell casing ejection (brass)
+**Meaning:** Spawning small physics objects or mesh particles that fly from a weapon with each shot, with a delayed sound when they land. It adds weight to firing but is cosmetic, so casings are pooled and quickly removed.
+**Usage:** "Pool forty casings and recycle the oldest; the minigun is allocating hundreds."
+**Related:** object pooling, muzzle flash, mesh particles and particle collision, feedback layering
+**Plain:** The little metal tubes that fly out of a game weapon when it fires.
+**Simple:** Like popcorn kernels jumping out of the pan: not the point, but proof that something is happening.
+
+### screen wipe and fade (iris wipe, fade to black)
+**Meaning:** A full-screen effect such as a fade, wipe or shrinking circle that covers a scene change. It hides loading and moves of the camera and gives the player a moment to reorient.
+**Usage:** "Hold the black for two more frames after the load, or you see the player snap into place."
+**Related:** room-based camera, loading screen optimization, mask texture, UI animation
+**Plain:** A short effect such as fading to black while the game switches from one place to another.
+**Simple:** Like a theatre curtain: nobody should see the furniture being moved.

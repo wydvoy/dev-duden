@@ -148,3 +148,157 @@ Terms for the major blockchains, networks and the ecosystems built around them.
 **Related:** Solana (SOL), Solana program (on-chain program), PDA (Program Derived Address), smart contract
 **Plain:** On the Solana blockchain, storing data costs a refundable deposit based on how much space it takes. Deleting the data returns the deposit.
 **Simple:** Like a locker deposit at the swimming pool: bigger lockers need a bigger deposit, and you get it back when you empty it.
+
+### SPL token (Solana Program Library token)
+**Meaning:** A fungible or non-fungible token managed by Solana's shared token program instead of its own deployed contract. A mint account defines the token, and separate token accounts hold each owner's balance.
+**Usage:** "Creating an SPL token means creating a mint account, there's no contract to deploy."
+**Related:** associated token account, Token-2022, ERC-20, Solana
+**Plain:** A token on Solana. All such tokens use one shared program instead of each bringing its own.
+**Simple:** Many shops issuing gift cards through one card company instead of each building its own card system.
+
+### Token-2022 (Token Extensions Program)
+**Meaning:** A newer Solana token program that adds optional built-in features, such as transfer fees, transfer hooks, metadata and confidential transfers. Its program ID differs from the original token program, so integrations must support both.
+**Usage:** "The deposit failed because our code assumes the old token program and this mint uses Token-2022."
+**Related:** SPL token, fee-on-transfer token, associated token account
+**Plain:** A newer version of Solana's token system with extra features. Apps must be adapted to handle it.
+**Simple:** A new series of banknotes with extra security strips: older vending machines need an update to accept them.
+
+### associated token account (ATA)
+**Meaning:** The standard Solana account that holds one wallet's balance of one token, at an address derived from the wallet, the mint and the token program. Because it needs rent, someone must fund its creation before the first transfer.
+**Usage:** "Create the recipient's associated token account in the same transaction if it doesn't exist."
+**Related:** SPL token, PDA, rent
+**Plain:** A wallet's own compartment for one kind of token on Solana. It has to be opened before the token can arrive.
+**Simple:** A coat rack with one hook per coat: a new coat needs its hook screwed in first.
+
+### cross-program invocation (CPI)
+**Meaning:** A call from one Solana program to another within the same transaction. Signer and writable permissions pass along to the called program, so its identity must be checked before trusting it.
+**Usage:** "Validate the token program's address before the CPI, or an attacker can pass in a fake one."
+**Related:** PDA, Anchor framework, SPL token, unchecked external call
+**Plain:** One program on Solana asks another to do a job as part of the same operation.
+**Simple:** A travel agent booking your hotel with your passport in hand, so it had better be the real hotel.
+
+### compute units (CU, compute budget)
+**Meaning:** Solana's measure of the processing a transaction uses, capped by a limit the transaction can request. In legacy and version 0 transactions the priority fee is a price multiplied by the requested units, so asking for far more than needed wastes money; version 1 states the priority fee as a total.
+**Usage:** "Simulate first and set the compute unit limit slightly above what the transaction actually used."
+**Related:** gas limit, priority fee, transaction simulation
+**Plain:** A count of how much computing work a Solana transaction may do.
+**Simple:** Reserving a restaurant table for twelve when four are coming, and paying by the chair.
+
+### lamport
+**Meaning:** The smallest unit of SOL, equal to one billionth of a SOL. Programs and RPC responses use integer lamports, and displaying them without conversion makes balances wrong by a factor of a billion.
+**Usage:** "The API returns lamports, divide by 10^9 before showing the balance."
+**Related:** Solana, wei and gwei, satoshi
+**Plain:** The tiniest piece of Solana's coin. One billion of them make one SOL.
+**Simple:** Like counting a bank balance in crumbs of a cent, so no fractions are ever needed.
+
+### recent blockhash and durable nonce
+**Meaning:** Solana transactions include a recent blockhash that prevents replay and makes them expire after a short window. A durable nonce, stored in a special account, replaces it when signing may take longer, for example in an offline multisig.
+**Usage:** "The hardware wallet approvals take an hour, so use a durable nonce instead of a recent blockhash."
+**Related:** account nonce, air-gapped signing, stuck transaction
+**Plain:** Solana transactions go stale quickly. A special stored value lets one stay valid until it is used.
+**Simple:** A day ticket expires at midnight, while a voucher stays good until you hand it over.
+
+### versioned transaction and address lookup table (ALT)
+**Meaning:** Solana's numbered transaction formats. Version 0 can refer to accounts by short indexes into on-chain address lookup tables, while version 1, live since 2026, allows larger transactions but lists all accounts inline and does not support the tables.
+**Usage:** "The swap touches 40 accounts, so build a version 0 transaction with a lookup table."
+**Related:** recent blockhash and durable nonce, compute units, calldata
+**Plain:** Numbered layouts for Solana transactions. The newer ones make room for more accounts or more data in one operation.
+**Simple:** Writing speed-dial numbers on a small card because the full phone numbers would not fit.
+
+### compressed NFT (cNFT, state compression)
+**Meaning:** An NFT on Solana whose data is stored as a leaf of a Merkle tree, with only the tree's root kept in account state. Minting becomes very cheap, but reading and transferring depend on indexers that supply the full data and proofs.
+**Usage:** "Mint the million loyalty badges as compressed NFTs, normal accounts would cost a fortune in rent."
+**Related:** Merkle proof, NFT, blockchain indexer
+**Plain:** A cheaper kind of digital collectible. The chain stores a small fingerprint rather than every item in full.
+**Simple:** Keeping one sealed stamp for a whole warehouse instead of a guarded safe for each box.
+
+### Alpenglow (Votor)
+**Meaning:** A redesign of Solana's consensus, activated on mainnet in October 2026. Its voting component, Votor, replaces TowerBFT and on-chain vote transactions with directly exchanged, aggregated votes, aiming for finality in well under a second.
+**Usage:** "After Alpenglow, shorten the finality timeout in the checkout, it was tuned for the old 13-second wait."
+**Related:** Solana, finality, BLS signature aggregation, commitment levels
+**Plain:** A major change to how Solana's computers agree, so that payments become final much faster.
+**Simple:** A committee that switches from posting letters to raising hands in the same room.
+
+### commitment levels (processed, confirmed, finalized)
+**Meaning:** Solana RPC settings that state how settled the returned data must be. Processed means only that the node executed the transaction, so it can still be dropped. Since the Alpenglow upgrade in October 2026, confirmed and finalized describe the same final state, and confirmed is due to be removed.
+**Usage:** "Show the pending payment at processed, but release the goods only at finalized."
+**Related:** Alpenglow, finality, RPC node provider, confirmation
+**Plain:** A setting that says how certain you want to be before trusting an answer from Solana: seen for now, or settled for good.
+**Simple:** A waiter noting your order can still change it; once the kitchen has served the plate, it is settled.
+
+### Firedancer (Frankendancer)
+**Meaning:** An independent Solana validator client written in C by Jump Crypto, intended to improve performance and client diversity. Frankendancer was the earlier hybrid that combined its networking parts with the Agave client; its support ended when Alpenglow activated in October 2026.
+**Usage:** "Move some validators to Firedancer so one client bug can't take all of them down."
+**Related:** client diversity, validator, Solana
+**Plain:** A second, separately written program for running the Solana network. If one program has a bug, the other may keep going.
+**Simple:** A hospital with two generators from different makers, so one design flaw cannot cause a blackout.
+
+### OP_RETURN (Bitcoin data output)
+**Meaning:** A Bitcoin Script opcode that makes an output provably unspendable, used to attach small pieces of data to a transaction. Nodes need not keep such outputs in the UTXO set, unlike data hidden in fake addresses.
+**Usage:** "Timestamp the document by putting its hash in an OP_RETURN output."
+**Related:** Bitcoin Script, UTXO, Ordinals
+**Plain:** A way to write a short note into a Bitcoin transaction. No coins can be spent from that note.
+**Simple:** Writing a memo in the reference field of a bank transfer that everybody can read.
+
+### Runes and BRC-20 (Bitcoin fungible tokens)
+**Meaning:** Two conventions for issuing fungible tokens on Bitcoin. BRC-20 stores JSON instructions in inscriptions, while Runes uses OP_RETURN data tied to UTXOs. Balances are interpreted by indexers, not enforced by Bitcoin's consensus.
+**Usage:** "Don't spend that UTXO as a fee, it carries Runes and the wallet doesn't recognise them."
+**Related:** Ordinals, OP_RETURN, UTXO, blockchain indexer
+**Plain:** Ways to create other tokens on top of Bitcoin. Bitcoin itself does not know about them, so special software keeps count.
+**Simple:** Players agreeing that marked coins are worth ten points, while the bank sees ordinary coins.
+
+### HTLC (hash time-locked contract)
+**Meaning:** A conditional payment that the recipient can claim by revealing a secret before a deadline, after which the sender can take a refund. It links payments across Lightning channels and enables atomic swaps between chains.
+**Usage:** "Leave enough blocks between the two HTLC deadlines, or the middle node can lose money."
+**Related:** Lightning Network, Bitcoin timelocks, token swap
+**Plain:** A payment locked with both a secret and a timer. The right secret unlocks it, otherwise the money goes back.
+**Simple:** A parcel locker: enter the code by Friday, or the parcel returns to the sender.
+
+### Bitcoin timelocks (CLTV, CSV)
+**Meaning:** Script and transaction rules that prevent coins from being spent before a time or block height. CheckLockTimeVerify uses an absolute point, while CheckSequenceVerify counts from when the coins were confirmed.
+**Usage:** "Add a CSV path so the backup key works only after the coins have sat for a year."
+**Related:** HTLC, Bitcoin Script, Miniscript, timelock
+**Plain:** Rules that stop coins from being spent until a certain date or until enough time has passed.
+**Simple:** A safe that opens on a fixed date, or one that opens 30 days after you shut it.
+
+### Miniscript
+**Meaning:** A structured language for writing Bitcoin spending conditions that can be analysed and compiled to Bitcoin Script. Wallets can determine which keys and timelocks satisfy a policy, which makes complex custody setups safer to support.
+**Usage:** "Express the inheritance policy in Miniscript so any compatible wallet can sign for it."
+**Related:** Bitcoin Script, output descriptor, Bitcoin timelocks
+**Plain:** A clearer way to write the rules for spending bitcoins, so that software can check and understand them.
+**Simple:** Building with standard bricks that click together instead of carving each piece from stone.
+
+### Stratum (mining pool protocol, Stratum V2)
+**Meaning:** The protocol miners use to receive work from a mining pool and submit results. Stratum V2 adds encryption and efficiency, and can let miners choose the transactions in their block instead of leaving that to the pool.
+**Usage:** "Move the farm to Stratum V2 so nobody on the path can hijack the hash rate."
+**Related:** Mining Pool, hash rate, nonce (PoW nonce)
+**Plain:** The language that mining machines and their pool use to hand out work and report results.
+**Simple:** A foreman handing out search areas by radio and workers calling in whatever they find.
+
+### OP Stack (Optimism rollup framework)
+**Meaning:** The open-source software from the Optimism ecosystem for building optimistic rollups, with modular execution, sequencing and settlement components. Many layer 2 chains use it or began from it, so they share addresses, tooling and quirks.
+**Usage:** "It's an OP Stack chain, so the standard bridge contracts work the same way."
+**Related:** Optimistic Rollup, layer 2, appchain
+**Plain:** A ready-made kit for launching a faster chain on top of Ethereum.
+**Simple:** Franchise kitchens built from the same plan: different signs, same ovens in the same places.
+
+### Arbitrum (Nitro, Stylus)
+**Meaning:** An optimistic rollup ecosystem on Ethereum with interactive fraud proofs. Its Nitro software runs EVM contracts, and Stylus additionally lets developers write contracts in languages that compile to WebAssembly, such as Rust.
+**Usage:** "Move the hashing-heavy contract to Rust with Stylus on Arbitrum and compare the gas."
+**Related:** Optimistic Rollup, fraud proof, OP Stack, express lane
+**Plain:** A popular faster network built on top of Ethereum. It also supports programs written in Rust.
+**Simple:** A side road beside a busy motorway that still reports to the same traffic court.
+
+### Starknet and Cairo
+**Meaning:** Starknet is a zero-knowledge rollup on Ethereum that uses STARK proofs, and Cairo is the language for its contracts and provable programs. It is not EVM-compatible by default, so Solidity contracts need rewriting and every account is a smart contract.
+**Usage:** "We can't just redeploy, the contract has to be rewritten in Cairo for Starknet."
+**Related:** ZK-Rollup, zk-STARK, account abstraction, EVM-compatible chain
+**Plain:** A faster network that proves its work to Ethereum with mathematics. It uses its own programming language.
+**Simple:** Moving to a country with better trains but a different language on every form.
+
+### Hyperledger Fabric (permissioned blockchain)
+**Meaning:** An open-source framework for private ledgers run by known organisations. Members are identified by certificates, contracts are called chaincode, and channels restrict data to selected parties; there is no built-in coin or public mining.
+**Usage:** "All five suppliers are known companies, so Hyperledger Fabric fits better than a public chain."
+**Related:** Proof of Authority, blockchain, smart contract
+**Plain:** A shared record book for a closed group of companies. Only approved members can take part.
+**Simple:** A members-only club ledger, rather than a guest book on the street.

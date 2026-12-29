@@ -434,3 +434,108 @@
 **Related:** DNSSEC, certificate pinning, TLS, SPF / DKIM / DMARC (email authentication)
 **Plain:** A way for a domain to publish, in its signed address records, exactly which security certificate its server will show, so impostors with other certificates are rejected.
 **Simple:** A company's verified directory listing shows a photo of its real courier, so you refuse anyone else at the door.
+
+### NXDOMAIN (non-existent domain)
+**Meaning:** The DNS response code saying that the queried name does not exist at all. Resolvers cache the answer, so a name looked up before its record was created can keep failing for a while afterwards.
+**Usage:** "The new subdomain returns NXDOMAIN because the resolver cached the miss before we added the record."
+**Related:** Negative Caching, SERVFAIL, SOA record, DNS propagation
+**Plain:** The address book of the internet answers that this name is not listed anywhere. The answer is remembered for a short time.
+**Simple:** Directory enquiries tells you nobody by that name lives in the city.
+
+### SERVFAIL (server failure)
+**Meaning:** The DNS response code saying that a resolver could not complete the lookup. Typical causes are broken DNSSEC signatures and authoritative servers that do not answer. It says nothing about whether the name exists.
+**Usage:** "It resolves with validation disabled but gives SERVFAIL otherwise, so the DNSSEC chain is broken."
+**Related:** NXDOMAIN, DNSSEC, DS record, lame delegation
+**Plain:** The lookup itself went wrong, so nobody knows yet whether the name exists.
+**Simple:** The clerk cannot say whether your file exists because the archive door is jammed.
+
+### DS record and DNSKEY (delegation signer, KSK, ZSK)
+**Meaning:** The records that link DNSSEC zones into a chain of trust. DNSKEY publishes a zone's public signing keys, and the DS record in the parent zone holds a hash of the child's key. A stale DS record after a provider change makes the domain fail for validating resolvers.
+**Usage:** "Remove the DS record at the registrar before you switch DNS providers, or validating resolvers will reject us."
+**Related:** DNSSEC, SERVFAIL, DNS delegation, domain registrar
+**Plain:** The parent keeps a fingerprint of the child's key so others can check that answers are genuine. If the fingerprint is out of date, the domain stops working for many people.
+**Simple:** The bank keeps a sample of your signature. Change your signature without telling them and your cheques bounce.
+
+### NSEC and NSEC3 (authenticated denial of existence)
+**Meaning:** DNSSEC records that prove a name or record type does not exist. NSEC names the next existing entry, which lets anyone list the whole zone by walking it. NSEC3 uses hashed names to make that harder, though not impossible.
+**Usage:** "Our zone uses plain NSEC, so anyone can enumerate every internal-looking hostname in it."
+**Related:** DNSSEC, NXDOMAIN, DNS Zone, Zone Transfer
+**Plain:** They provide proof that an address really does not exist, instead of just claiming it. The simple version also reveals which addresses do exist.
+**Simple:** Proving house 5 is missing by showing that house 3 stands right next to house 7.
+
+### zone file (DNS master file)
+**Meaning:** A plain text file listing the DNS records of a zone in a standard format, including the SOA record, name servers and TTLs. Most providers can import and export it, which makes it the usual way to move or back up a domain's records.
+**Usage:** "Export the zone file from the old provider first, then diff it against the new one before changing name servers."
+**Related:** DNS Zone, SOA record, DNS resource record, BIND
+**Plain:** A text list with all the address entries of one domain. You can copy it to move the domain to another provider.
+**Simple:** Like the exported contacts file you carry from your old phone to the new one.
+
+### BIND, Unbound and Knot (DNS server software)
+**Meaning:** Widely used open-source DNS servers. BIND can act as authoritative server and resolver, Unbound is a validating caching resolver, and the Knot project ships a separate authoritative server and a separate resolver.
+**Usage:** "We run Unbound on the office gateway for caching and leave the public zones to the provider."
+**Related:** DNS Resolver, Authoritative Server, zone file, Pi-hole and AdGuard Home
+**Plain:** Programs that answer the question which address belongs to a name. Some hold the official answers, others look them up for you.
+**Simple:** The software behind the information desk: one clerk keeps the official register, another phones around for you.
+
+### Pi-hole and AdGuard Home (network-wide ad blockers)
+**Meaning:** Self-hosted DNS servers that refuse to resolve domains on blocklists, so ads and trackers are blocked for every device on the network. They cannot block content served from the same domain as the page, and devices using their own encrypted DNS bypass them.
+**Usage:** "The checkout widget fails only at home because my Pi-hole blocks its analytics domain."
+**Related:** DNS sinkhole, DNS Resolver, DoH, hosts file
+**Plain:** A small home server that pretends advertising addresses do not exist. All devices in the house benefit without installing anything.
+**Simple:** A receptionist who tells every known telemarketer that nobody by that name lives here.
+
+### EDNS Client Subnet (ECS)
+**Meaning:** A DNS extension in which a resolver passes part of the client's IP address to the authoritative server, so that a CDN can answer with a nearby location. It costs some privacy and splits the cache, and some public resolvers do not send it.
+**Usage:** "Users on that public resolver land in the wrong region because it doesn't send EDNS Client Subnet."
+**Related:** EDNS0, GeoDNS, CDN, public DNS resolver
+**Plain:** The lookup service mentions roughly where you are, so you can be sent to a server close by. That reveals a little about you.
+**Simple:** Telling the hotline your postcode, not your street, so it can name the closest branch.
+
+### public DNS resolver (1.1.1.1, 8.8.8.8, 9.9.9.9)
+**Meaning:** A recursive DNS service open to everyone, such as those run by Cloudflare, Google and Quad9. People use one in place of their provider's resolver for speed, encryption or filtering, but the operator can see the queries.
+**Usage:** "Check it against a public DNS resolver to see whether only our internal one has the stale record."
+**Related:** DNS Resolver, DoH, recursive vs iterative DNS resolution, EDNS Client Subnet
+**Plain:** A free lookup service that anyone can use instead of the one from their internet provider.
+**Simple:** Asking a well-known city guide for directions instead of the doorman of your own building.
+
+### secondary DNS (secondary name server, hidden primary)
+**Meaning:** An additional authoritative server that copies a zone from the primary by zone transfer, often run by a second provider so the domain survives an outage of the first. In a hidden primary setup the source server is not listed publicly.
+**Usage:** "After the provider outage we added secondary DNS at another company so one failure can't take the domain down."
+**Related:** Authoritative Server, AXFR, NS Record, Single Point of Failure
+**Plain:** A second set of servers keeps a copy of the domain's address list. If the first set fails, the second still answers.
+**Simple:** A spare key left with a neighbour in another street, not under your own doormat.
+
+### lame delegation (broken delegation)
+**Meaning:** A DNS fault where a parent zone points to a name server that does not answer authoritatively for the zone. Lookups become slow or fail intermittently, and an abandoned name server name may be taken over by someone else.
+**Usage:** "Two of the four NS records are a lame delegation left over from the old host, which explains the random timeouts."
+**Related:** DNS delegation, NS Record, SERVFAIL, glue record
+**Plain:** The signpost points to a server that knows nothing about the domain. Some lookups therefore get stuck.
+**Simple:** The switchboard keeps transferring you to an employee who left the company two years ago.
+
+### ndots (resolver search option)
+**Meaning:** A resolver option that sets how many dots a name needs before it is tried as written instead of with the search domains appended first. Kubernetes pods use 5 by default, so one lookup of an external name can cause several failed queries.
+**Usage:** "Add a trailing dot to the API hostname, because ndots 5 turns every call into a handful of NXDOMAIN lookups."
+**Related:** resolv.conf, CoreDNS, NXDOMAIN, domain name
+**Plain:** A setting that decides whether a short name is first tried with local endings attached. With the wrong value, many pointless lookups happen.
+**Simple:** Calling for Alex in every room of your own house before trying the address on the letter.
+
+### Punycode (IDN, internationalized domain name)
+**Meaning:** An encoding that represents Unicode domain names in the ASCII characters DNS accepts, visible as labels starting with xn--. Lookalike letters from other scripts make spoofed names possible, so browsers sometimes show the encoded form.
+**Usage:** "Store the Punycode form in the database and show the Unicode form only in the interface."
+**Related:** domain name, Unicode, phishing, TLD
+**Plain:** Domains with umlauts or other scripts are translated behind the scenes into plain letters. Tricksters can abuse letters that look alike.
+**Simple:** A name in another alphabet spelled out in plain letters so every airline system can print the ticket.
+
+### MTA-STS (SMTP MTA Strict Transport Security)
+**Meaning:** A standard that lets a mail domain declare that sending servers must use TLS with a valid certificate. It combines a DNS record with a policy file served over HTTPS and prevents an attacker from silently downgrading delivery to plaintext.
+**Usage:** "Publish MTA-STS in testing mode first and read the TLS reports before enforcing it."
+**Related:** SMTP, SPF / DKIM / DMARC, STARTTLS, DANE
+**Plain:** A domain announces that mail to it may only be delivered over a protected connection.
+**Simple:** A sign on the depot: we accept deliveries only from locked vans, turn everyone else away.
+
+### BIMI (Brand Indicators for Message Identification)
+**Meaning:** A DNS-based standard that lets supporting mail clients show a sender's logo next to authenticated messages. The domain needs an enforced DMARC policy first, and some mailbox providers also ask for a certificate for the logo.
+**Usage:** "Marketing wants BIMI, but we have to move DMARC from none to quarantine before any logo shows up."
+**Related:** SPF / DKIM / DMARC, TXT Record, MTA-STS
+**Plain:** It shows a company's logo beside its emails, provided the emails are proven to be genuine.
+**Simple:** The official crest on an envelope, allowed only once the post office has checked the sender.
