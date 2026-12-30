@@ -6,10 +6,10 @@
 **Simple:** A medicine bottle has an unbroken factory seal; if the seal is broken or fake, you don't trust what's inside.
 
 ### WHQL Signature
-**Meaning:** A driver signature obtained through the Windows Hardware Quality Labs certification program.
-**Usage:** WHQL-signed drivers are verified by Windows during installation.
-**Related:** Driver Signing, Certification, HLK
-**Plain:** A WHQL signature is a driver signature earned by passing Microsoft's Windows Hardware Quality Labs certification program.
+**Meaning:** The Microsoft signature a driver receives after passing certification. The program is now called the Windows Hardware Compatibility Program, but the signature is still commonly called WHQL.
+**Usage:** "Windows Update only offers the driver once it carries the WHQL signature."
+**Related:** WHCP, HLK, Driver Signing, Attestation Signing
+**Plain:** The signature Microsoft adds to a driver that has passed its official tests. The program has a new name today, but people keep using the old one.
 **Simple:** A toy gets an official safety-tested sticker only after passing a lab's checks, and shops check that sticker.
 
 ### HLK (Hardware Lab Kit)
@@ -48,9 +48,9 @@
 **Simple:** A toy store keeps a recall list. When a recalled toy is scanned at checkout, the register refuses to sell it.
 
 ### BYOVD (Bring Your Own Vulnerable Driver)
-**Meaning:** An attack technique where an adversary loads a vulnerable, signed driver to execute code in kernel mode.
-**Usage:** BYOVD leverages drivers with known vulnerabilities that are signed by trusted certificate authorities.
-**Related:** Vulnerable Driver, Kernel Execution, Attack Technique
+**Meaning:** An attack in which someone with administrator rights installs a legitimate, signed driver with a known flaw and exploits it to run code in the kernel, often to shut down security software. Microsoft's vulnerable driver blocklist and memory integrity reduce the risk.
+**Usage:** "They used BYOVD with an old hardware monitoring driver to kill the EDR before encrypting."
+**Related:** Vulnerable Driver, vulnerable driver blocklist, HVCI, EDR evasion
 **Plain:** An attacker brings along a real, properly signed driver (a program that controls hardware) that has a known flaw. Windows loads it because it is signed, and the attacker uses the flaw to gain deep control.
 **Simple:** A thief uses a genuine but faulty staff badge. The door accepts it because it's real, and the fault lets the thief reach every room.
 

@@ -202,16 +202,16 @@
 **Simple:** At a farmers' market, every stall gives its price list to the front desk, which hands out a combined list to everyone.
 
 ### BGP Default Free Zone
-**Meaning:** Conceptual area of the internet where BGP routing is fully consistent and no default-free routing exists.
-**Usage:** "The DFZ is the backbone of the internet: every prefix has a known route."
-**Related:** Internet, routing, consistency, global table
+**Meaning:** The part of the internet made up of networks whose routers hold the full global routing table and need no default route. The size of that table is a common measure of the internet's growth.
+**Usage:** "Our edge routers sit in the default free zone, so they need memory for the full table."
+**Related:** BGP, full table, IP transit, default route
 **Plain:** The set of internet backbone routers that hold a full list of routes to every address and never rely on a catch-all default route.
 **Simple:** A taxi driver who knows every street in the city by heart, never saying "I'll just head downtown and ask."
 
 ### IRDP (Internet Router Discovery Protocol)
-**Meaning:** ICMP-based protocol allowing routers to discover each other on a local network, obsolete replaced by ND in IPv6.
-**Usage:** "IRDP was used for router discovery: superseded by NDP in IPv6."
-**Related:** ICMP, router, discovery, obsolete
+**Meaning:** An old ICMP extension with which hosts find a router on their local network by listening to its advertisements or asking for them. DHCP made it largely obsolete in IPv4, and in IPv6 router advertisements do this job.
+**Usage:** "Turn IRDP off on that interface, all our hosts get their gateway from DHCP."
+**Related:** ICMP, default gateway, DHCP, ICMPv6 Router Advertisement
 **Plain:** An old method where routers announce themselves on a local network so devices can find a router to send traffic through. In IPv6, a newer method replaced it.
 **Simple:** In a new building, the elevator rings a bell on each floor, so people learn where it is without asking.
 

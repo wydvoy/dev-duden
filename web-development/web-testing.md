@@ -40,14 +40,14 @@ Terms for testing web apps, from unit tests to browser automation.
 ### Mock Service Worker (MSW)
 **Meaning:** A JavaScript library that intercepts network requests and returns mocked responses, using a service worker in the browser and request interception in Node.js. The same handlers serve tests, local development and Storybook without changing application code.
 **Usage:** "Add an MSW handler for the 500 case so the error banner test doesn't hit the real API."
-**Related:** test double (mock, stub, fake, spy), Service worker, integration test (e2e test)
+**Related:** test double (mock, stub, fake, spy), Service worker, integration test
 **Plain:** A tool that pretends to be the server during testing or development. The app sends its normal requests, and the tool answers with prepared fake replies.
 **Simple:** Like a stand-in receptionist who answers every call with scripted replies while the real office is closed.
 
 ### Puppeteer (headless Chrome automation)
 **Meaning:** A Node.js library that controls Chrome or Firefox through the DevTools Protocol or WebDriver BiDi, usually headless. It is used for end-to-end tests, screenshots, PDF generation and scraping.
 **Usage:** "We render the invoices to PDF with Puppeteer in a worker container."
-**Related:** headless browser, Playwright, integration test (e2e test), web scraping (crawling)
+**Related:** headless browser, Playwright, integration test, web scraping (crawling)
 **Plain:** A programming tool that drives a web browser automatically, without a person clicking. It can open pages, fill forms, take screenshots or save pages as PDF files.
 **Simple:** Like a robot sitting at a computer, clicking and typing in the browser exactly as told, very fast.
 

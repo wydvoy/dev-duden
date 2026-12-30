@@ -528,7 +528,7 @@ WCAG, ARIA, assistive technology, keyboard and focus patterns, and localisation 
 **Simple:** A chart with only red and green lines can look like two identical brown lines to a colorblind reader.
 
 ### European Accessibility Act (EAA)
-**Meaning:** An EU directive, enforced from June 2025, requiring many products and services, including e-commerce, banking, e-books and transport ticketing, to be accessible. Digital services are assessed against EN 301 549, which maps to WCAG 2.1 AA.
+**Meaning:** An EU directive, applied since June 2025, requiring many products and services, including e-commerce, banking, e-books and transport ticketing, to be accessible. Digital services are usually assessed against the standard EN 301 549, which builds on WCAG.
 **Usage:** "The EAA covers our checkout since we sell to EU consumers, so the audit is not optional anymore."
 **Related:** EN 301 549, WCAG (Web Content Accessibility Guidelines), ADA compliance (web accessibility law)
 **Plain:** A European Union law that requires many online shops, banking apps and similar services to be usable by people with disabilities, since mid-2025.
@@ -605,8 +605,8 @@ WCAG, ARIA, assistive technology, keyboard and focus patterns, and localisation 
 **Simple:** Ten euros is written 10,00 € in Germany but €10.00 in Ireland, though it is the same amount.
 
 ### EN 301 549
-**Meaning:** The European standard specifying accessibility requirements for information and communication technology, including websites, apps, documents and hardware. Its web chapter incorporates WCAG 2.1 AA and it is the reference for EU public sector rules and the European Accessibility Act.
-**Usage:** "Our conformance report is mapped to EN 301 549 for the EU tender."
+**Meaning:** The European standard for accessible information and communication technology, including websites, apps, documents and hardware. Version 4.1.1 from September 2026 moves to WCAG 2.2, but version 3.2.1 with WCAG 2.1 AA stays the legal reference until the EU cites the new one in its Official Journal.
+**Usage:** "Map the report to EN 301 549 version 3.2.1, and note what the WCAG 2.2 criteria in version 4 would add."
 **Related:** European Accessibility Act (EAA), WCAG (Web Content Accessibility Guidelines), Section 508
 **Plain:** The European rulebook for making websites, apps and devices usable by people with disabilities. Most of its web rules come from the main international guidelines.
 **Simple:** Like the official European spec for wheelchair-friendly doors, applied to websites, apps and ticket machines.

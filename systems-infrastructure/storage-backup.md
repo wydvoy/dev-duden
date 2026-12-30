@@ -112,20 +112,6 @@
 **Plain:** A rule for keeping data safe: have three copies, on two different kinds of storage, with one copy kept somewhere else entirely.
 **Simple:** Your wedding photos live on your laptop, on a USB stick, and in an online account far from your house.
 
-### RPO (Recovery Point Objective)
-**Meaning:** The maximum acceptable amount of data loss, measured in time. An RPO of 1 hour means we can lose at most 1 hour of data.
-**Usage:** "The RPO is 15 minutes, so we replicate the database every quarter hour."
-**Related:** RTO, data loss, backup frequency, tolerance
-**Plain:** A goal that sets how much recent work you can afford to lose after a failure, counted in time. A one-hour goal means losing at most the last hour.
-**Simple:** A game autosaves every ten minutes. If it crashes, you lose at most ten minutes of progress.
-
-### RTO (Recovery Time Objective)
-**Meaning:** The maximum acceptable time to restore services after a failure. An RTO of 2 hours means the system must be back online within 120 minutes.
-**Usage:** "The RTO is 1 hour, so the DR runbook must restore from backup in under 60 minutes."
-**Related:** RPO, downtime, service level, disaster recovery
-**Plain:** A goal that sets how long a service may stay down after a failure before it must be working again.
-**Simple:** A café promises that if the espresso machine breaks, a spare will be brewing coffee within one hour.
-
 ### Immutability (WORM, legal hold)
 **Meaning:** Data that cannot be modified or deleted for a fixed or indefinite period, protecting against ransomware and tampering.
 **Usage:** "The compliance bucket has object lock enabled so no one can delete the logs."

@@ -308,13 +308,6 @@
 **Plain:** On machines with several processor chips, each chip has its own nearby memory. Reading memory attached to another chip is slower and competes with that chip's own traffic.
 **Simple:** Your own fridge is in your kitchen, but the drinks are in the neighbour's fridge. Each trip next door takes longer.
 
-### false sharing / cache-line ping-pong
-**Meaning:** Cache lines bouncing between cores as threads modify adjacent data.
-**Usage:** "Padding the counters ended the ping-pong and recovered 40%."
-**Related:** cache hierarchy, false sharing, OpenMP, cache line
-**Plain:** Two processor cores change different values that happen to sit in the same small memory chunk. The chunk keeps bouncing between them, slowing both down even though they never share data.
-**Simple:** Two kids write in separate corners of one notebook, so they keep grabbing it back and forth instead of both writing.
-
 ### cache-line size (64-byte line, sector)
 **Meaning:** Granularity of cache/memory transfers, dictating padding and layout choices.
 **Usage:** "Align arrays to cache-line boundaries to avoid split transactions."

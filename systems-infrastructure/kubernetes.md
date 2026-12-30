@@ -113,10 +113,10 @@
 **Simple:** A mall directory says "shoes, floor 2", but you still need the escalator to actually get there.
 
 ### Ingress controller
-**Meaning:** The proxy component watching Ingress objects and configuring its data plane accordingly, such as nginx, Traefik or a cloud ALB controller.
+**Meaning:** The proxy that watches Ingress objects and configures itself to route the traffic, such as Traefik, HAProxy or a cloud load balancer controller. The widely used community ingress-nginx controller was retired in March 2026, and new setups often choose the Gateway API.
 **Usage:** "The annotation only worked after we realised it was the other ingress class controller."
-**Related:** Ingress, ingress class, load balancer, TLS passthrough
-**Plain:** The traffic-forwarding program that watches Ingress rules and sets itself up to follow them. Examples include nginx, Traefik or a cloud provider's load balancer controller.
+**Related:** Ingress, Gateway API, Ingress NGINX retirement, HAProxy
+**Plain:** The traffic-forwarding program that watches Ingress rules and sets itself up to follow them. The most common one is no longer maintained, so many teams are switching.
 **Simple:** A mall guide reads the posted directory and walks each shopper to the right store.
 
 ### Gateway API
@@ -183,9 +183,9 @@
 **Simple:** You ask for a front door to your shop, and a go-between phones the building company to actually install it.
 
 ### kube-proxy
-**Meaning:** The per-node component programming iptables or IPVS rules to forward Service virtual IPs to endpoints. Replacing it with an eBPF data path is common at scale.
+**Meaning:** The component on each node that forwards traffic for Service addresses to the right pods by programming iptables or nftables rules. The IPVS mode is deprecated, and some network plugins replace kube-proxy with eBPF.
 **Usage:** "Service traffic was dropped because kube-proxy hadn't programmed the new endpoints."
-**Related:** ClusterIP, IPVS, iptables, conntrack
+**Related:** ClusterIP, nftables, iptables, netfilter / conntrack
 **Plain:** A helper on each machine that writes forwarding rules so traffic sent to a service's single shared address reaches one of the app copies behind it. Large clusters often swap it for a faster method.
 **Simple:** A receptionist answers one main phone number and passes each call to whichever team member is currently at a desk.
 
@@ -344,11 +344,11 @@
 **Simple:** A café opens more checkout lanes when lines get long, whether or not there are cashiers free to staff them.
 
 ### VPA (Vertical Pod Autoscaler)
-**Meaning:** Recommends or applies resource requests per container, often restarting pods to resize them. Complements HPA but reacts slowly to spikes.
+**Meaning:** Recommends or applies CPU and memory requests per container based on real usage. Depending on the mode, it resizes pods in place where the cluster supports it, or restarts them. It reacts too slowly for sudden spikes.
 **Usage:** "VPA recommendations showed our memory requests were three times real usage."
 **Related:** resource requests, in-place pod resize, OOMKilled, rightsizing
-**Plain:** Suggests or sets how much processor and memory each container should reserve, often restarting app copies to resize them. It works alongside adding copies but reacts slowly to sudden spikes.
-**Simple:** A tailor notices your jacket is too big and refits it, but only after you take it off.
+**Plain:** Suggests or sets how much processor and memory each container should reserve. It can often do so while the app runs, but sometimes has to restart it, and it is slow to react to sudden spikes.
+**Simple:** A tailor adjusts your jacket to fit, often while you wear it, but sometimes you have to take it off.
 
 ### Cluster Autoscaler
 **Meaning:** Adds or removes nodes based on unschedulable pods and node utilisation, scaling the capacity the HPA depends on.

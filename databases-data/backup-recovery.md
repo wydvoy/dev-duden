@@ -214,11 +214,11 @@ Keeping a database restorable: backup shapes, log shipping, point-in-time recove
 **Plain:** A guideline: keep three copies of data, on two different kinds of storage, with one copy in another location. Then no single failure destroys every copy.
 **Simple:** Your photos live on your phone, a laptop, and a drive at your parents' house.
 
-### warm standby / dial tone recovery sketch omitted in practice
-**Meaning:** A recovery posture between cold (rebuild from backups) and hot (continuously replicated): a prepared standby upgraded on demand.
+### warm standby (standby database)
+**Meaning:** A second database server that is kept up to date from the primary, but has to be promoted before it takes over. It sits between a cold standby, which is rebuilt from backups, and a hot standby, which already answers read queries.
 **Usage:** "A warm standby cuts the restore to minutes without paying for a full replica pair."
-**Related:** disaster recovery, failover, RTO
-**Plain:** A spare database is kept ready but not fully live, between rebuilding from backups and constantly mirroring the main one. When needed, it is brought up to take over.
+**Related:** disaster recovery, failover, RTO, hot standby
+**Plain:** A spare database that is kept up to date and only needs to be switched on as the main one. That is faster than rebuilding from a backup.
 **Simple:** A spare car sits in the garage with a full tank, ready to drive once you put the key in.
 
 ### backup window

@@ -318,8 +318,8 @@ Core Web Vitals, the critical rendering path, loading strategies, and budgets.
 **Simple:** A takeaway receipt lists time spent finding ingredients and time spent cooking, so you can see the cooking was the slow part.
 
 ### Early hints (103 Early Hints)
-**Meaning:** The interim `103` response letting servers send preload hints before the final response exists, overlapping server work with asset downloads. It shaves TTFB off the critical path.
-**Usage:** "Early hints started the font download while SSR still rendered."
+**Meaning:** An interim `103` response that lets a server send preload and preconnect hints before the final response is ready. The browser can fetch assets while the server is still working. It helps most when the server needs time to build the page.
+**Usage:** "Early hints started the font download while the server was still rendering."
 **Related:** preload, TTFB, critical rendering path
 **Plain:** A quick early reply the server sends while still preparing the real page, telling the browser which files to start fetching. Downloads overlap with the server's work.
 **Simple:** A waiter brings bread and drinks while your meal is still cooking, so you aren't just sitting and waiting.

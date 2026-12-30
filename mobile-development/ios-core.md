@@ -99,8 +99,8 @@
 **Simple:** In a mail app, the inbox screen has one manager that loads emails when it appears and stops when you leave.
 
 ### App Lifecycle (UIApplicationDelegate / SceneDelegate)
-**Meaning:** The sequence of states (not running, inactive, active, background, suspended) the system drives. SceneDelegate manages per-window scene lifecycles since iOS 13.
-**Usage:** "Save state in scenePhase background; the delegate callback is legacy now."
+**Meaning:** The states an iOS app moves through: not running, inactive, active, background and suspended. The app delegate handles the process, while scene delegates or SwiftUI's scenePhase handle each window. Apps built with the iOS 27 SDK must adopt the scene life cycle or they won't launch.
+**Usage:** "It crashes at launch since we moved to the new SDK, because we never adopted the scene life cycle."
 **Related:** Scene, Foreground, Background Execution, State Restoration
 **Plain:** The series of states an iPhone app moves through, such as not running, active, in the background, or paused. The system moves the app between them and tells its code at each step.
 **Simple:** You switch from a game to a text message. The game gets told "you're in the background" and saves your progress.
@@ -652,11 +652,11 @@
 **Simple:** A developer pastes a library's web address into Xcode, and it downloads and adds that library to the app.
 
 ### CocoaPods
-**Meaning:** The Ruby-based third-party dependency manager generating workspaces and Podfiles. CocoaPods predates SPM and still hosts many legacy libraries.
-**Usage:** "Run pod install after editing the Podfile to update the workspace."
+**Meaning:** A Ruby-based dependency manager for Apple platforms that reads a Podfile and generates a workspace. Its central package repository became read-only in December 2026: existing versions still install, but new ones no longer appear, so projects are moving to Swift Package Manager.
+**Usage:** "The SDK's new version isn't on CocoaPods any more, switch that dependency to Swift Package Manager."
 **Related:** Podfile, Workspace, SPM, Dependency Management
-**Plain:** An older tool, written in Ruby, that downloads outside libraries for Apple apps listed in a file called a Podfile and builds a workspace around them.
-**Simple:** A developer adds a chart library's name to a shopping list file, runs one command, and the library appears in the project.
+**Plain:** An older tool that downloads outside libraries for Apple apps. Its library catalog no longer accepts new versions, so projects are switching to Apple's own tool.
+**Simple:** A shop that still sells what is on the shelves, but gets no new deliveries.
 
 ### Carthage
 **Meaning:** A decentralized dependency framework building binary frameworks from GitHub repos. Carthage predates SPM and is now rarely chosen for new projects.

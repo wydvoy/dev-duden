@@ -604,8 +604,8 @@
 
 ### MMLU / SWE-bench (common LLM benchmarks)
 **Meaning:** Widely cited LLM benchmarks: MMLU is multiple-choice questions across 57 academic and professional subjects, testing broad knowledge; SWE-bench asks models to resolve real GitHub issues in Python repositories, verified by the projects' tests.
-**Usage:** "MMLU is basically saturated now; the coding comparison everyone quotes is SWE-bench Verified."
-**Related:** Benchmark, Leaderboard, Contamination (benchmark contamination)
+**Usage:** "MMLU is saturated, and SWE-bench Verified has contamination problems, so look at several benchmarks."
+**Related:** Benchmark, SWE-bench Verified and SWE-bench Pro, Leaderboard, Contamination
 **Plain:** Well-known standard tests for AI language models: one checks general knowledge across many school subjects, the other checks fixing real software bugs.
 **Simple:** Like a general quiz exam and a practical repair exam, both used to compare which student is stronger.
 

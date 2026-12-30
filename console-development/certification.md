@@ -491,7 +491,7 @@
 **Simple:** A studio updates its game but sends a Spanish pack built for the older version. The install check finds the mismatch and the pack fails.
 
 ### Steam Deck Verified (Deck compatibility rating)
-**Meaning:** Valve's compatibility program that reviews Steam games on Steam Deck and labels them Verified, Playable, Unsupported or Unknown, based on controller support, default resolution, legible text and whether launchers or anti-cheat work.
+**Meaning:** Valve's rating of how well a Steam game works on Steam Deck: Verified, Playable, Unsupported or Unknown. It checks controller support, readable text, performance and whether launchers and anti-cheat work. Similar ratings now exist for Steam Machine and Steam Frame, plus a simpler SteamOS compatibility label.
 **Usage:** "We're one step from Deck Verified; the launcher still needs a mouse to click Play."
 **Related:** Proton (Steam Play), Steam Input, certification (platform certification, compliance testing), docked vs handheld mode (hybrid console modes)
 **Plain:** A rating Valve gives games on its Steam Deck handheld, showing how well each game works there, from fully checked to not supported.
@@ -519,7 +519,7 @@
 **Simple:** Someone leaves a shared table mid-game; you stop writing scores in their name and ask who's playing now.
 
 ### platform concept approval (pitch approval)
-**Meaning:** A review step some platform holders require before or during development, where a game's concept, content and release plan is submitted for approval, separate from the technical certification of the final build.
+**Meaning:** A review some platform holders ask for before or during development, in which a game's concept and release plan are submitted for approval. It is separate from the technical certification of the final build. Xbox dropped the step for ID@Xbox developers in December 2026.
 **Usage:** "Concept approval came back, so we can request dev kits and a product ID."
 **Related:** certification, platform holder, age rating, SKU (stock keeping unit, platform build variant)
 **Plain:** Getting a console maker to say yes to a game idea and its plans before or while it is made, separate from the final quality check.

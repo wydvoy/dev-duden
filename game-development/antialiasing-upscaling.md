@@ -34,11 +34,11 @@
 **Simple:** A game draws a small picture, and an AI program fills in the details so it looks sharp on a big screen.
 
 ### FSR (FidelityFX Super Resolution)
-**Meaning:** AMD's open-source upscaling technology that renders at lower resolution and uses a spatial upscaler to reconstruct detail; no AI required.
-**Usage:** "FSR 2. quality mode is our default upscaling; it works on AMD and NVIDIA alike."
-**Related:** spatial upscaling, sharpening, open-source, cross-vendor
-**Plain:** AMD's open upscaling: the game draws frames at a lower resolution, and a filter rebuilds detail to fill the screen, without needing an AI model.
-**Simple:** A game draws a smaller picture, then stretches it to full screen while carefully sharpening edges so it still looks crisp.
+**Meaning:** AMD's family of upscaling methods that render at a lower resolution and rebuild the full image. FSR 1 is a purely spatial filter, FSR 2 and 3 reuse data from earlier frames, and FSR 4 uses a machine learning model and needs a supported Radeon GPU. AMD now markets them together simply as FSR.
+**Usage:** "Ship FSR 3 as the fallback for every GPU, and let the driver switch to FSR 4 where the card supports it."
+**Related:** TAA, FSR frame generation, DLSS, post-process sharpening
+**Plain:** AMD's technology that draws a game at a lower resolution and rebuilds a sharper, larger picture. Older versions run on almost any graphics card, the newest one uses AI and needs a recent AMD card.
+**Simple:** Sketching a small picture quickly, then having a skilled artist redraw it at poster size.
 
 ### XeSS (Intel Xe Super Sampling)
 **Meaning:** Intel's open-source upscaling technology compatible with Xe graphics and competing vendors; renders at lower resolution and reconstructs using spatial algorithms.
@@ -154,10 +154,10 @@
 **Simple:** Reflections in a puddle start speckled like static; an AI program turns them into a clean, clear reflection.
 
 ### FSR frame generation
-**Meaning:** Optical-flow-based synthetic frame insertion in AMD's FidelityFX Super Resolution, generating frames between simulated ones.
-**Usage:** "FSR frame generation is smoother on this thin geometry than the competing solution."
+**Meaning:** AMD's technique for inserting synthetic frames between rendered ones. The FSR 3 version uses optical flow and motion vectors and runs on many GPUs; the newer version uses a machine learning model on supported Radeon cards. It raises the displayed frame rate, not the responsiveness.
+**Usage:** "FSR frame generation looks smooth at 60 base fps, but at 30 the input lag gives it away."
 **Related:** DLSS Frame Generation, optical flow, motion vectors, latency
-**Plain:** A feature of AMD's FSR that estimates how pixels moved between two drawn frames and creates new frames in between, making motion look smoother.
+**Plain:** A feature of AMD's FSR that creates extra frames between the ones the game really drew. Motion looks smoother, but the controls do not react faster.
 **Simple:** Between two video frames of a flying ball, a middle frame is invented showing the ball halfway.
 
 ### XeSS frame generation

@@ -296,10 +296,10 @@ REST, GraphQL, RPC, webhooks, pagination, rate limiting, idempotency and version
 **Plain:** A standard written description of a web service's addresses, actions, data shapes and login rules. Tools turn it into documentation and ready-made code.
 **Simple:** A detailed instruction booklet for a vending machine lists every button and what it returns, so anyone can build a matching remote.
 
-### Hydra / HAL / problem details (RFC 9457)
-**Meaning:** A standard JSON shape for HTTP errors: `type`, `title`, `status`, `detail`, `instance`, plus extensions. It replaces ad-hoc `{"error": "..."}` payloads.
+### problem details (RFC 9457)
+**Meaning:** A standard JSON format for HTTP API errors with the fields `type`, `title`, `status`, `detail` and `instance`, plus your own extensions. It is sent as `application/problem+json` and replaces home-made error formats. RFC 9457 superseded RFC 7807.
 **Usage:** "Return problem details so every client parses errors the same way."
-**Related:** error response, status code, RFC 9457
+**Related:** error response, status code, REST, OpenAPI
 **Plain:** A standard way to describe web errors as structured data, with fields like type, title, status and detail. It replaces each service inventing its own error format.
 **Simple:** Every car's dashboard uses the same warning lights, so any driver knows what a red battery icon means.
 

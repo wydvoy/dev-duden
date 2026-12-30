@@ -302,10 +302,10 @@
 **Simple:** Any charger with a USB-C plug fits any phone with a USB-C port, whoever made either one.
 
 ### MCP server
-**Meaning:** A process that exposes tools, resources or prompts over MCP to a client agent. Its capabilities are discovered at connect time.
+**Meaning:** A program that offers tools, resources or prompts to AI applications over the Model Context Protocol, either as a local process or over HTTP. Since the July 2026 version the protocol is stateless: clients can ask for the capabilities at any time and no session is kept.
 **Usage:** "Start the filesystem MCP server and the agent gains read access to the repo."
 **Related:** MCP, Tool registry, Transport
-**Plain:** A program that offers tools, data or prompts to a connecting program using MCP (a standard tool-connection protocol). The connecting program learns what it offers when they first connect.
+**Plain:** A program that offers tools, data or prompts to AI applications through a shared standard. An application can ask at any time what it offers.
 **Simple:** A board game shop's front desk hands you a list of games you can borrow the moment you walk in.
 
 ### MCP client

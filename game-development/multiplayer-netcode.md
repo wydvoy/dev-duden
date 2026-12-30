@@ -12,13 +12,6 @@
 **Plain:** A networking method where your game guesses what the other player did and keeps going. When their real moves arrive, it rewinds to a known good moment and replays with the correct moves.
 **Simple:** In a fighting game, your screen guesses your friend stood still. Their punch arrives late, so the game quietly rewinds a moment and replays it.
 
-### lag compensation
-**Meaning:** A server-side technique that re-simulates player actions at the time they were fired, using the client's state at that moment; reduces hit registration complaints.
-**Usage:** "Lag compensation rewinds the game state; the shot registers if it would have hit at the original time."
-**Related:** time rewinding, hit registration, client snapshot, server authority
-**Plain:** A server method that checks a player's action using what that player saw when they acted, rather than where things are now, so delayed connections cause fewer unfair misses.
-**Simple:** You shoot an enemy right on your screen, but your connection is slow. The server looks back at that moment and counts the hit.
-
 ### prediction / reconciliation
 **Meaning:** Client-side prediction of own actions (movement, shooting) to maintain responsiveness; reconciliation corrects the simulation when server state differs.
 **Usage:** "Player movement is predicted locally; when the server corrects, the position snaps back smoothly."
@@ -32,13 +25,6 @@
 **Related:** tick rate, snapshot, lerp, frame smoothing
 **Plain:** Filling in smooth movement between the separate updates that arrive from the server, so other players don't jump from spot to spot.
 **Simple:** An enemy's position arrives only now and then, but your screen glides them smoothly between those points instead of jumping.
-
-### tick rate
-**Meaning:** The frequency (Hz) at which the server processes game logic and updates state; higher tick = more responsive but more CPU.
-**Usage:** "We increased the server tick rate to 64Hz; player movement feels more responsive."
-**Related:** update loop, server load, frame pacing, simulation rate
-**Plain:** How many times per second the server runs the game's rules and updates everything. More often feels more responsive but takes more computer work.
-**Simple:** A board game referee checks every move once a second versus several times a second. More checks feel snappier but tire the referee.
 
 ### replication
 **Meaning:** The automated synchronization of selected variables (health, position, ammo) from server to connected clients.
@@ -98,7 +84,7 @@
 **Simple:** A fighting game can rewind a few moments. A friend's slightly late punch gets fixed in; one that arrives much later is too old.
 
 ### lag compensation (rewind hit detection)
-**Meaning:** Rewinding other players to the shooter's perceived time position when validating hits, compensating for their latency.
+**Meaning:** A server technique that rewinds other players to where the shooter saw them, based on the shooter's latency and interpolation delay, and checks the hit against those past positions. A cap on the rewind limits how unfair it feels to the player who is hit.
 **Usage:** "Lag compensation rewinds the target 120 ms; without it shots miss visibly moving players."
 **Related:** server rewind, hit validation, latency, favor-the-shooter
 **Plain:** When checking a shot, the server moves other players back to where the shooter saw them at that moment, making up for the shooter's connection delay.
@@ -140,10 +126,10 @@
 **Simple:** Instead of re-sending a whole class list, the teacher only says, Tom moved seats and Ana joined today.
 
 ### tick rate (simulation rate vs send rate)
-**Meaning:** How often the server simulates (tick) versus how often it sends updates (send rate); they need not match.
-**Usage:** "Tick rate is 60 but send rate 20; higher ticks cost CPU without improving remote smoothness."
+**Meaning:** How many times per second the server runs the game simulation, given in hertz. It is separate from the send rate, which is how often updates go out to players. A higher tick rate feels more responsive but costs more CPU time.
+**Usage:** "The tick rate is 60 but the send rate is 20, so extra ticks won't make other players look smoother."
 **Related:** interpolation, server frame time, simulation step, fixed timestep
-**Plain:** How often the server runs the game rules is separate from how often it sends updates to players; the two numbers can differ.
+**Plain:** How many times per second the server runs the game's rules. How often it sends updates to players is a separate number.
 **Simple:** A chef tastes the soup every minute but only reports to the waiter every few minutes. Both happen at different paces.
 
 ### fixed timestep simulation (deterministic step)

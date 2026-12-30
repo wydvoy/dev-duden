@@ -106,10 +106,10 @@
 **Simple:** After the instruction sheet, the boxes of actual furniture parts arrive one by one.
 
 ### RTMP (real-time messaging protocol)
-**Meaning:** Adobe's original live ingest and streaming protocol over TCP ports 1935, still common for pushing feeds to encoders.
-**Usage:** "RTMP ingest is simple, but it adds latency and has no standard encryption."
-**Related:** RTMPS, ingest, SRT
-**Plain:** An older live streaming method from Adobe that runs over a reliable internet connection type (TCP). It is still common for pushing live feeds to the servers that prepare video.
+**Meaning:** A live streaming protocol originally from Macromedia and Adobe that runs over TCP, usually on port 1935. Flash playback is gone, but RTMP is still the most common way to send a live feed from an encoder to a platform.
+**Usage:** "RTMP ingest is simple, but plain RTMP isn't encrypted, so use RTMPS."
+**Related:** RTMPS, ingest, SRT, OBS Studio
+**Plain:** An older way to send live video over the internet. Viewers no longer watch with it, but streamers still use it to send their feed to platforms.
 **Simple:** A gamer's streaming app pushes live gameplay to the streaming site's server so it can be prepared for viewers.
 
 ### RTMPS
@@ -602,9 +602,9 @@
 **Plain:** A counter in an HLS playlist that goes up each time the stream has a break, such as a switch in format or source, so players know to reset rather than glitch.
 **Simple:** A TV show cuts to an ad from another company; a number ticks up so your player knows the picture is about to change.
 
-### targeted duration (#EXT-X-TARGETDURATION)
-**Meaning:** The HLS declaration of the maximum segment duration players must buffer around.
-**Usage:** "Lying about target duration breaks player buffer maths."
+### target duration (#EXT-X-TARGETDURATION)
+**Meaning:** The HLS playlist tag that gives an upper limit for the length of the media segments, in whole seconds. Players use it to decide how often to reload a live playlist and how far from the live edge to start.
+**Usage:** "One segment is longer than the target duration, so strict players reject the playlist."
 **Related:** media playlist, segment duration
 **Plain:** A line in an HLS playlist stating the longest any video piece will run. Players use it to plan how much to buffer and how often to check for updates.
 **Simple:** A playlist promises no clip runs longer than a set limit, so your phone plans how much to save up around that limit.

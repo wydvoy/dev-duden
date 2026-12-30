@@ -463,7 +463,7 @@
 ### EIP-5792 (wallet_sendCalls, atomic batching)
 **Meaning:** A wallet interface that lets an app submit several calls together, ask which capabilities the wallet supports and track the batch's status. Approve and swap can become one confirmation, but apps need a fallback for wallets without it.
 **Usage:** "Check wallet_getCapabilities, then send approve and deposit in one wallet_sendCalls batch."
-**Related:** EIP-1193 provider, account abstraction, ERC-7702, paymaster
+**Related:** EIP-1193 provider, account abstraction, EIP-7702, paymaster
 **Plain:** An app can hand your wallet several steps at once, so you confirm just one time.
 **Simple:** Signing one delivery note for five parcels instead of one note for each.
 

@@ -253,11 +253,11 @@
 **Simple:** Your app saves a note, and it's automatically scrambled before landing in storage, readable only with a key the phone keeps locked away.
 
 ### Jetpack Security
-**Meaning:** AndroidX library providing EncryptedFile, EncryptedSharedPreferences, and master-key management. It wraps Keystore encryption in safer defaults.
+**Meaning:** An AndroidX library with EncryptedFile, EncryptedSharedPreferences and master key handling on top of the Android Keystore. Google has deprecated it, so new apps use the Keystore directly or a library such as Tink, often together with DataStore.
 **Usage:** "Jetpack Security is deprecated, so roll encryption on the Keystore directly."
 **Related:** EncryptedFile, Keystore, Master Key, Deprecated API
-**Plain:** An Android library offering encrypted files, encrypted saved settings and master-key handling. It wraps the Keystore's encryption with safer default choices.
-**Simple:** Instead of building your own lockbox, you grab a ready-made one with a good lock already fitted.
+**Plain:** An Android library that offered encrypted files and settings with safe defaults. It is no longer developed, so new apps need another way.
+**Simple:** A ready-made lockbox whose maker stopped producing it: yours still locks, but buy another brand next time.
 
 ### BiometricPrompt
 **Meaning:** The system biometric authentication dialog for fingerprint or face unlock. Apps bind key use to successful biometric authentication.

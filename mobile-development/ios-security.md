@@ -392,10 +392,10 @@
 **Plain:** Breaking out of an app's walled-off space by misusing a more privileged background service or an overly broad permission. Such breakouts usually take advantage of permissions that grant too much.
 **Simple:** A kid stuck in their room asks the house helper, who holds every key, to fetch something from the locked study.
 
-### Privacy Sandbox / Tracking Protection
-**Meaning:** iOS restrictions limiting cross-app tracking: ATT prompts, IDFA zeroing, and Private Relay. These protections shape ad measurement.
+### tracking protection (iOS tracking limits)
+**Meaning:** iOS measures that limit tracking across apps and websites: the App Tracking Transparency prompt, an advertising ID of zeros without consent, and hidden IP addresses in Safari and Private Relay. They shape how ads are measured.
 **Usage:** "Privacy limits are why attribution moved to SKAdNetwork aggregates."
-**Related:** ATT, IDFA, Private Relay, SKAdNetwork
+**Related:** App Tracking Transparency, IDFA, Private Relay, SKAdNetwork
 **Plain:** iOS limits on following people across different apps: a pop-up asking permission to track, a blank advertising ID if refused, and hidden internet addresses. These change how ads are measured.
 **Simple:** You tap "Ask App Not to Track," and a game can no longer tell advertisers you also use a certain shopping app.
 

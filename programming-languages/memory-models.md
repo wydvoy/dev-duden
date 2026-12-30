@@ -173,27 +173,6 @@
 **Plain:** Sequentially consistent is the strongest ordering for shared values: every task sees all those operations in the same single order, which makes behavior easiest to reason about.
 **Simple:** Everyone in a group chat sees all messages in exactly the same order, with no one seeing a reply before the question.
 
-### memory order relaxed (relaxed)
-**Meaning:** Weakest atomic ordering; guarantees atomicity but provides no synchronization or ordering constraints between threads.
-**Usage:** "Atomic flag with relaxed ordering is suitable for stats counters, not control flow."
-**Related:** memory ordering, acquire, release, happens-before
-**Plain:** Relaxed memory order is the weakest choice: each update to a shared value happens as one whole step, but there is no promise about ordering between tasks.
-**Simple:** Fans tap a like button. The total stays correct, but nobody knows whose tap landed first.
-
-### memory order acquire (acquire)
-**Meaning:** An atomic load or fence that prevents subsequent memory operations from being reordered before it; establishes happens-before from a release store.
-**Usage:** "After an acquire load, the thread sees all writes that happened before the matching release store."
-**Related:** memory ordering, release, happens-before, fence
-**Plain:** An acquire read stops later memory steps from being moved before it. When it sees a value from a matching release write, everything written before that write is visible.
-**Simple:** You see the mailbox flag is up, open it, and every letter placed inside before the flag went up is there.
-
-### memory order release (release)
-**Meaning:** An atomic store or fence that prevents prior memory operations from being reordered after it; establishes happens-before for an acquire load.
-**Usage:** "A release store makes all prior writes visible to any thread that does an acquire load."
-**Related:** memory ordering, acquire, happens-before, fence
-**Plain:** A release write stops earlier memory steps from moving after it. A task that later reads the value with an acquire sees all the writes made before it.
-**Simple:** You put every letter in the mailbox first, then raise the flag, never the other way round.
-
 ### hazard pointer (hazard pointer)
 **Meaning:** A lock-free memory reclamation technique where threads declare which nodes they are accessing; retired nodes are reclaimed only when no hazard pointers reference them.
 **Usage:** "The lock-free stack uses hazard pointers to safely retire popped nodes."
@@ -286,9 +265,9 @@
 **Simple:** Every person in a ticket line gets served within a fixed number of moves, even if someone ahead freezes.
 
 ### Michael-Scott queue (MS-queue)
-**Meaning:** A non-blocking, lock-free circular queue; one of the most cited lock-free FIFO queue implementations.
+**Meaning:** A lock-free first-in, first-out queue published by Maged Michael and Michael Scott in 1996. It is a linked list whose head and tail pointers are changed with compare-and-swap, and it is the basis of many concurrent queues, such as Java's ConcurrentLinkedQueue.
 **Usage:** "The Michael-Scott queue provides O(1) enqueue and dequeue without locks."
-**Related:** lock-free, queue, FIFO, non-blocking
+**Related:** lock-free, compare-and-swap, FIFO, ABA problem
 **Plain:** The Michael-Scott queue is a well-known first-in, first-out queue that many tasks can use at once without locks.
 **Simple:** Customers join the back of a line and are served from the front, while helpers add and remove people without stopping the line.
 
@@ -368,13 +347,6 @@
 **Related:** lock-free, queue, enqueue, dequeue
 **Plain:** A lock-free queue lets tasks add items at the back and remove them at the front using single uninterruptible steps, without taking turns through a lock.
 **Simple:** Several cooks put orders on a rail while several waiters take them off, and nobody waits for a key.
-
-### Michael-Scott queue (MS queue)
-**Meaning:** A non-blocking FIFO queue based on the Michael-Scott algorithm; uses CAS on head/tail pointers.
-**Usage:** "The MS queue is a widely-used lock-free FIFO queue for producer-consumer patterns."
-**Related:** lock-free, queue, FIFO, non-blocking
-**Plain:** The MS queue is a first-in, first-out queue built on the Michael-Scott method. It uses check-and-swap steps on its front and back positions instead of locks.
-**Simple:** Bakers add loaves at one end of a conveyor and packers take them from the other, without stopping the belt.
 
 ### lock-free stack push (lock-free push)
 **Meaning:** The operation of adding an element to the top of a lock-free stack using CAS.
@@ -459,13 +431,6 @@
 **Related:** lock-free, wait-free, progress, thread
 **Plain:** A way of sharing data where a thread is guaranteed to finish its work if it gets to run alone for a while. If others keep interrupting, it may have to retry.
 **Simple:** You can finish a puzzle whenever nobody else touches the table. If people keep bumping it, you start that piece again.
-
-### wait-free strict (wait-free)
-**Meaning:** Every thread completes its operation in a finite number of its own steps, regardless of other threads' speed.
-**Usage:** "Wait-free pop guarantees the caller always returns in bounded steps, even under contention."
-**Related:** lock-free, wait-free, finite steps, bounded
-**Plain:** A guarantee that every thread finishes its operation within a limited number of its own steps, no matter how fast or slow the other threads are.
-**Simple:** Each shopper has their own checkout lane, so everyone finishes in their own steps, however slowly the other shoppers move.
 
 ### atomic CAS (atomic compare-and-swap)
 **Meaning:** The hardware instruction that atomically compares memory to an expected value and writes a new value if they match.

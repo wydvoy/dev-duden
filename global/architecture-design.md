@@ -481,7 +481,7 @@ Terms for fundamental system design patterns, constraints and trade-offs.
 ### architecture fitness function (architecture test)
 **Meaning:** An automated check that a system still has a wanted architectural property, such as no forbidden dependencies or a maximum response time. It runs in the pipeline, so the design does not erode unnoticed.
 **Usage:** "Add a fitness function that fails the build when the domain imports the web layer."
-**Related:** CI check, layered architecture, tech debt, ADR
+**Related:** PR check, layered architecture, tech debt, ADR
 **Plain:** An automatic test that the software still follows its planned structure.
 **Simple:** A spirit level fixed to the wall that beeps when it starts to lean.
 

@@ -138,13 +138,6 @@
 **Plain:** Extra game content released after the game first comes out, often sold separately as expansions, story packs or new maps.
 **Simple:** Months after buying an adventure game, you pay a bit more and three new islands with fresh quests appear in your game.
 
-### season pass / battle pass (revisited)
-**Meaning:** A season pass unlocks all DLC or content for an act immediately; a battle pass rewards playtime with tiered unlocks.
-**Usage:** "The season pass gives instant access to the act's missions; the battle pass rewards cosmetics as you play."
-**Related:** immediate unlock, playtime rewards, content gate, value comparison
-**Plain:** A season pass unlocks all the extra content for a season right away. A battle pass instead unlocks rewards in steps as you keep playing.
-**Simple:** Ana pays once and every new mission opens immediately. Ben earns a new hat each time he fills a progress bar by playing.
-
 ### retention loop
 **Meaning:** A curated sequence of daily/weekly tasks, rewards, and progression that encourages players to return repeatedly.
 **Usage:** "The retention loop starts with a daily login streak, adds a weekend event, and ends with a milestone reward."

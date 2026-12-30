@@ -320,13 +320,6 @@
 **Plain:** A special part of modern graphics chips that quickly works out where a light ray hits boxes and triangles in a 3D scene, which makes realistic reflections and shadows faster.
 **Simple:** A friend with a laser pointer instantly tells you which toy on a crowded shelf the beam lands on, instead of you checking every toy.
 
-### variable rate shading (revisited)
-**Meaning:** Shading at non-uniform rates across the frame; common patterns include per-triangle, per-pixel, and per-sample rate control.
-**Usage:** "Variable rate shading at rate 4 for UI overlays; text remains crisp while the game world is cheaper to shade."
-**Related:** rate control, API support, quality vs. performance, NVIDIA VRS
-**Plain:** The game colors different parts of a frame with different amounts of detail. The rate can be chosen per shape, per screen spot, or per tiny sample.
-**Simple:** In a coloring book, you carefully shade the hero's face but scribble quickly over the sky, sometimes switching speed within one page.
-
 ### sample counting / adaptive sample count
 **Meaning:** A temporal accumulator that increases sample count when motion is detected and decreases when static; reduces noise vs. cost.
 **Usage:** "Adaptive sample count starts at 4 per pixel; if motion vectors change, we ramp up to 16 for convergence."
@@ -418,10 +411,10 @@
 **Plain:** Reflections made only from what is already visible on screen. They are fast, but anything off screen or hidden cannot appear in the reflection.
 **Simple:** A puddle reflects the building in view, but where the reflection should show something behind the camera, there is just a dark gap.
 
-### post-process SSAO / HBAO / HOOI
-**Meaning:** Screen-space or horizon-based approximations of ambient occlusion; simulates light blocked by surrounding geometry.
-**Usage:** "HBAO+ samples the depth buffer; the result adds contact hardening and indirect lighting cues."
-**Related:** depth buffer, radius, screen-space, horizon-based
+### post-process SSAO / HBAO / GTAO
+**Meaning:** Screen-space approximations of ambient occlusion that read the depth buffer and darken creases and contact areas. SSAO samples nearby points, while HBAO and GTAO search for the horizon around each pixel and look more accurate.
+**Usage:** "Switch from SSAO to GTAO at half resolution, it costs about the same and loses the dirty halos."
+**Related:** ambient occlusion, depth buffer, screen-space ambient occlusion, ground-truth ambient occlusion
 **Plain:** Quick screen-based ways to darken creases and corners where nearby surfaces block light, imitating soft shadows in tight spots.
 **Simple:** The corner where a couch meets the wall looks a bit darker, just like in a real room where less light reaches.
 
@@ -467,13 +460,6 @@
 **Plain:** A filter that boosts the difference along edges so detail looks crisper, often applied after brightness adjustment and glow effects.
 **Simple:** A slightly soft photo of a cat gets its whiskers and fur edges looking sharper after tapping Enhance.
 
-### post-process contrast adaptation
-**Meaning:** A automatic exposure system that adjusts the scene's brightness based on the average luminance; simulates the human eye's iris.
-**Usage:** "Luminance adaptation brightens the dark areas; the histogram bucket ensures consistent brightness."
-**Related:** auto-exposure, histogram, key value, display Nits
-**Plain:** An automatic brightness control that looks at how bright the scene is on average and adjusts it, like your eye's pupil adapting to light.
-**Simple:** Walking out of a dark cave in a game, the screen starts blinding white, then gradually settles to normal daylight.
-
 ### post-process uprezzing / upscaling
 **Meaning:** A super-resolution technique that renders at lower resolution and reconstructs higher detail; includes TAAU, FSR, DLSS, XeSS.
 **Usage:** "Upscaling from 1440p to 4K via FSR 2.0; the image quality is nearly native resolution."
@@ -495,18 +481,18 @@
 **Plain:** A technique that reduces faint trailing copies left by effects that blend past frames, by trusting old frames less when things move fast.
 **Simple:** A ball flies across the screen and leaves no blurry ghost trail behind, because older images of it fade out quickly.
 
-### post-process color jitter
-**Meaning:** A deliberate random shift in color channels used for dithering; reduces banding in gradients and skies.
-**Usage:** "Color jitter adds randomness to the sky gradient; the steps break up and look like noise."
-**Related:** dithering, noise, gradient, quantization
-**Plain:** Adding a tiny, deliberate random wobble to colors so smooth gradients, like skies, don't show visible stripes or steps.
+### post-process dithering
+**Meaning:** Adding a tiny noise pattern to the image before it is reduced to the display's bit depth, which hides visible steps in gradients such as skies and fog. Blue noise is less noticeable than plain random noise.
+**Usage:** "The night sky shows bands, so add dithering after tone mapping before we write to 8 bit."
+**Related:** banding, dithering, ordered dithering, tone mapping
+**Plain:** Adding a tiny, deliberate speckle to the colors so that smooth areas, like skies, don't show visible stripes.
 **Simple:** A sunset sky shows ugly color stripes; sprinkling tiny random speckles blends them into one smooth fade.
 
-### post-process depth of view / focus line
-**Meaning:** A gradient line that indicates the focal plane; helps artists visualize which areas are in focus and which are blurred.
-**Usage:** "The focus line visualizer draws a plane; areas in front/behind are blurred based on distance."
-**Related:** focal distance, circle of confusion, artist preview, debug shader
-**Plain:** A visual guide line showing where the camera's focus sits, so artists can see which areas will be sharp and which will be blurred.
+### depth of field focus plane (focus debug view)
+**Meaning:** The distance at which a depth of field effect is perfectly sharp. Many engines can draw it as a colored plane or layer in the view, so artists see which areas will be in focus and which will blur.
+**Usage:** "Turn on the focus plane, I think we're focusing on the wall and not on her eyes."
+**Related:** depth of field, circle of confusion, focal length, aperture
+**Plain:** The exact distance where the game's camera is sharp. A colored guide can show it, so artists see what will be clear and what will be blurred.
 **Simple:** A colored line drawn across a garden scene marks the flower bed in focus; everything farther away will look soft.
 
 ### post-process material overlay
@@ -515,20 +501,6 @@
 **Related:** world position, tri-planar mapping, decal projection, surface detail
 **Plain:** A full-screen step that adds surface effects such as wear, dirt or stuck-on marks on top of the already drawn scene.
 **Simple:** A clean new street gets painted over with mud splashes and scuffs, making it look lived-in.
-
-### post-process vignette (revisited)
-**Meaning:** A radial fade-out that mimics camera lens falloff; adjustable center, radius, and intensity for creative look.
-**Usage:** "Vignette intensity 0.5; the edges darken gently while the center remains bright."
-**Related:** radial falloff, artistic look, camera simulation, post-process stack
-**Plain:** An effect that fades the image toward the edges in a circle, with adjustable center, size and strength to create a chosen look.
-**Simple:** The game screen's corners gently darken in a soft ring, while you can slide the bright circle to stay around the hero.
-
-### post-process chromatic aberration (revisited)
-**Meaning:** An offset that shifts the RGB channels independently; configurable per-axis and magnitude for subtle distortion.
-**Usage:** "Chromatic aberration 0.002; the color shift is only visible on high-contrast edges."
-**Related:** color shift, lateral displacement, console CV, VR disabled
-**Plain:** An effect that shifts the red, green and blue color layers separately, with adjustable direction and amount, for a subtle distortion.
-**Simple:** Bright white text in a game gets a faint red edge on one side and a blue edge on the other.
 
 ### post-process film grain
 **Meaning:** A randomized noise pattern that simulates photographic film; adds organic texture to digital renders.
@@ -645,7 +617,7 @@
 ### near and far clip planes (near plane, far plane)
 **Meaning:** The two distances that bound a camera's view frustum; geometry closer than the near plane or beyond the far plane is not drawn. Their ratio controls depth precision, so a tiny near value causes z-fighting.
 **Usage:** "Set the near plane to 0.1, not 0.001; the distant mountains are z-fighting."
-**Related:** frustum (view frustum), z-fighting (texture acne), depth buffer (depth-stencil buffer), reverse-Z (reversed depth buffer)
+**Related:** frustum (view frustum), z-fighting, depth buffer (depth-stencil buffer), reverse-Z (reversed depth buffer)
 **Plain:** The closest and farthest distances a game camera can see. Anything nearer or further than these limits is simply not drawn.
 **Simple:** A torch that only lights objects between one step and one hundred steps away.
 
@@ -659,7 +631,7 @@
 ### reverse-Z (reversed depth buffer)
 **Meaning:** A depth mapping that stores the near plane as 1 and the far plane as 0 in a floating-point depth buffer. It balances float precision against perspective distribution, nearly eliminating z-fighting at long distances.
 **Usage:** "With reverse-Z and a float depth buffer we can push the far plane out to 50 km."
-**Related:** depth buffer (depth-stencil buffer), near and far clip planes (near plane, far plane), z-fighting (texture acne), logarithmic depth buffer
+**Related:** depth buffer (depth-stencil buffer), near and far clip planes (near plane, far plane), z-fighting, logarithmic depth buffer
 **Plain:** A trick that flips how the graphics card records distance, so faraway objects get much more accurate depth and stop flickering through each other.
 **Simple:** Moving a ruler's finest markings to the far end, where measuring was blurriest, instead of where it was already sharp.
 
@@ -715,7 +687,7 @@
 ### logarithmic depth buffer (log depth)
 **Meaning:** A technique that writes a logarithmically distributed depth value from the shader instead of standard perspective depth, spreading precision across huge view ranges such as planets plus cockpits. Writing depth per pixel disables early depth testing, so reverse-Z is often preferred.
 **Usage:** "For the space scenes we use a logarithmic depth buffer; planets and cockpit both need precision."
-**Related:** reverse-Z (reversed depth buffer), z-fighting (texture acne), near and far clip planes (near plane, far plane), depth buffer (depth-stencil buffer)
+**Related:** reverse-Z (reversed depth buffer), z-fighting, near and far clip planes (near plane, far plane), depth buffer (depth-stencil buffer)
 **Plain:** Ways to keep the graphics card's distance measurements accurate when a scene contains both very close and very distant objects.
 **Simple:** A ruler with millimetre marks up close and kilometre marks far away, so both stay readable.
 

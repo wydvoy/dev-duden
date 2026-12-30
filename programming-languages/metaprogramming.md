@@ -47,7 +47,7 @@
 **Plain:** Producing source code or finished program files automatically with another program, rather than writing them by hand. Compilers and build tools often do this.
 **Simple:** You fill in a short form about your pet, and a website builder writes the whole web page for you.
 
-### templates (template / specialiation)
+### templates (template / specialization)
 **Meaning:** C++ compile-time generics that generate concrete function or class instances for each instantiated type; supports partial and full specialization.
 **Usage:** "A template function `max<T>` generates `max<int>` and `max<double>` separately at compile time."
 **Related:** generic, specialization, compile-time, overload

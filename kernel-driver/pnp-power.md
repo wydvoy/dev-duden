@@ -41,17 +41,17 @@
 **Simple:** A busy office is open for work, even while the unused printer in the corner sits in sleep mode.
 
 ### Power State S1
-**Meaning:** A low-power sleep state; processor and cache are powered down, but memory is refreshed.
+**Meaning:** The lightest ACPI sleep state: the processor stops executing instructions, but the CPU and memory keep power, so its context is preserved and waking is fast. It saves little and is rare today.
 **Usage:** System S1 is rarely used; most systems use S3 or S4.
 **Related:** S0, Sleep State, Power Down
-**Plain:** S1 is a light sleep for the whole computer: the processor and its quick-access memory shut down, but main memory stays powered so its contents survive.
-**Simple:** You nap at your desk; your thinking stops, but the notes spread out in front of you stay exactly where they are.
+**Plain:** S1 is the lightest sleep of a computer: the processor pauses, but it and the memory stay powered, so everything continues at once after waking.
+**Simple:** You nap at your desk with everything still laid out, and carry on in the middle of the sentence.
 
 ### Power State S2
-**Meaning:** A low-power sleep state; similar to S1 but with deeper power savings.
+**Meaning:** An ACPI sleep state deeper than S1: the processor loses power, so its registers and cache contents are lost, while memory stays refreshed. Hardware hardly ever implements it.
 **Usage:** S2 is rarely implemented in modern systems.
 **Related:** S1, Sleep State, Power Down
-**Plain:** S2 is a sleep state like S1 but saving a bit more power.
+**Plain:** S2 is a sleep state in which the processor is switched off, unlike in S1, while the memory keeps its contents. Almost no computer uses it.
 **Simple:** A slightly deeper nap than resting at your desk, but your notes still stay laid out where you left them.
 
 ### Power State S3

@@ -227,9 +227,9 @@ Injection, SSRF, XXE, upload and path handling, deserialisation, and security he
 **Simple:** A website's reply tells the browser: never show me inside another site, and always use the locked connection.
 
 ### HSTS (HTTP Strict Transport Security)
-**Meaning:** A header telling browsers to use HTTPS for this host for `max-age` seconds, defeating downgrade and cookie interception on first visits. `includeSubDomains` widens it.
-**Usage:** "HSTS preload stops the SSL-strip on the first visit entirely."
-**Related:** HTTPS, security headers, transport security
+**Meaning:** A response header telling browsers to use only HTTPS for a host for `max-age` seconds, which stops downgrade attacks after the first visit. The very first visit is only protected if the domain is on the browsers' preload list. `includeSubDomains` extends it to subdomains.
+**Usage:** "HSTS alone doesn't cover the first visit, so submit the domain to the preload list."
+**Related:** HTTPS, HSTS preload, security headers, SSL stripping
 **Plain:** A reply setting that tells a browser to use only secure HTTPS connections for this site for a set time. Someone on the network then cannot quietly switch the connection to an unprotected one.
 **Simple:** After visiting your bank once, your browser always uses the padlocked connection, even when you type the plain address.
 

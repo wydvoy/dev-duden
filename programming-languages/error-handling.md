@@ -426,9 +426,9 @@
 **Simple:** A message gets passed up a chain of managers; each adds a note: 'cable cut', then 'no internet', then 'store offline'.
 
 ### error wrap (error wrap)
-**Meaning:** To add context to an existing error when re-throwing or propagating it; common in Go with `fmt.Errorf("%w: %v", wrap, err)`.
-**Usage:** "The error wraps the original database error with a custom message: 'user lookup failed'."
-**Related:** error, wrap, context, re-throw
+**Meaning:** To add context to an error while passing it on, keeping the original inside. In Go this is done with `fmt.Errorf("load user: %w", err)`, after which `errors.Is` and `errors.As` can still find the original.
+**Usage:** "Wrap the database error with 'user lookup failed', so the log shows where it happened."
+**Related:** error unwrap, error, context, re-throw
 **Plain:** Adding extra explanation to an existing error before passing it on, while keeping the original error inside it.
 **Simple:** You forward a friend's 'card declined' text with your own note on top: 'Couldn't buy tickets because of this.'
 

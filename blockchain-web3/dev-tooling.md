@@ -61,7 +61,7 @@ Terms for the languages, frameworks and tools used to build and test smart contr
 ### mainnet fork (fork testing)
 **Meaning:** Running a local node that lazily copies live chain state from a given block via RPC, so tests can interact with real deployed contracts and balances without spending real funds; changes stay local.
 **Usage:** "Run the liquidation test on a mainnet fork at yesterday's block so prices match the incident."
-**Related:** local devnet (Anvil, Hardhat Network), Foundry (forge, cast, anvil), RPC node provider (node-as-a-service), integration test (e2e test)
+**Related:** local devnet (Anvil, Hardhat Network), Foundry (forge, cast, anvil), RPC node provider (node-as-a-service), integration test
 **Plain:** A mainnet fork is a private copy of the real blockchain on your computer. You can test against real data and contracts without touching real money.
 **Simple:** Like photocopying the real company accounts to rehearse a tricky change; mistakes only mess up the copy.
 

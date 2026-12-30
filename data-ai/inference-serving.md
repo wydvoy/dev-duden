@@ -225,11 +225,11 @@
 **Simple:** A chatbot answers questions quickly. It groups many requests together, like a busy restaurant serving many tables at once.
 
 ### TGI (Text Generation Inference)
-**Meaning:** Hugging Face's production LLM serving toolkit with continuous batching, streaming and quantization support. It is a common alternative to vLLM.
-**Usage:** "The TGI server is already handling the chat traffic behind the gateway."
-**Related:** vLLM, Serving, Streaming
-**Plain:** A toolkit from Hugging Face for running language models in real products. It handles many requests together, sends answers word by word, and can shrink models to save memory; vLLM is a common alternative.
-**Simple:** A ready-made restaurant kitchen you rent: ovens, order screen and delivery window are already set up, so you just bring recipes.
+**Meaning:** Hugging Face's serving toolkit for language models, with continuous batching, streaming and quantization. It has been in maintenance mode since late 2025, and Hugging Face recommends engines such as vLLM or SGLang instead.
+**Usage:** "Don't build anything new on TGI, move this endpoint to vLLM."
+**Related:** vLLM, SGLang, Serving, Streaming
+**Plain:** An older Hugging Face toolkit for running language models in real products. It only gets small fixes now, and its makers recommend other tools.
+**Simple:** A ready-made kitchen that still works, but whose maker now sends new customers to another brand.
 
 ### Inference engine (serving framework)
 **Meaning:** The software that loads weights, schedules requests and executes kernels: vLLM, TGI, TensorRT-LLM, llama.cpp. The choice materially changes latency and cost.

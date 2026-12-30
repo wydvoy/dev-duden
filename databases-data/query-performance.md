@@ -259,7 +259,7 @@ How storage layout, indexes, plans, statistics and connection behaviour decide h
 ### prepared statement
 **Meaning:** A query parsed and planned once on the server and executed many times with different parameters.
 **Usage:** "We use a prepared statement per batch instead of rebuilding the SQL string."
-**Related:** bind parameter, plan cache, query timeout
+**Related:** bind parameter, plan cache, statement timeout
 **Plain:** A query the database reads and plans once, then runs many times with different values filled in, skipping the preparation work on each later run.
 **Simple:** A coffee shop keeps a printed order form; each customer just fills in size and flavor instead of writing a new note.
 
@@ -273,14 +273,14 @@ How storage layout, indexes, plans, statistics and connection behaviour decide h
 ### connection pool
 **Meaning:** A managed set of reusable open connections shared by the application, bounded to protect the database.
 **Usage:** "Each worker keeps a pool of ten connections."
-**Related:** connection pool exhaustion, prepared statement, query timeout
+**Related:** connection pool exhaustion, prepared statement, statement timeout
 **Plain:** A shared set of open connections to the database that the app reuses instead of opening new ones each time. Its size is capped so the database is not overwhelmed.
 **Simple:** A bike-share station holds ten bikes; riders take one, return it, and the next rider reuses it.
 
 ### connection pool exhaustion
 **Meaning:** A condition where every pooled connection is busy and new requests wait or fail, usually from leaks or long transactions.
 **Usage:** "The slow report caused connection pool exhaustion across the API."
-**Related:** connection pool, long-running transaction, query timeout
+**Related:** connection pool, long-running transaction, statement timeout
 **Plain:** Every connection in the app's shared set is in use, so new requests must wait or fail. It usually comes from connections never handed back or tasks holding them too long.
 **Simple:** All ten station bikes are out, one rider never returns theirs, and the next people in line wait or walk away.
 
@@ -294,7 +294,7 @@ How storage layout, indexes, plans, statistics and connection behaviour decide h
 ### lock wait
 **Meaning:** The time a statement spends blocked waiting for a lock it needs before it can proceed.
 **Usage:** "Lock waits spiked when the migration held an exclusive lock on the table."
-**Related:** lock contention, deadlock, query timeout
+**Related:** lock contention, deadlock, statement timeout
 **Plain:** The time a database command spends stuck, waiting for a lock that another task holds, before it can continue.
 **Simple:** You stand outside the locked fitting room, holding your clothes, until the person inside comes out.
 
@@ -339,13 +339,6 @@ How storage layout, indexes, plans, statistics and connection behaviour decide h
 **Related:** prepared statement, bind parameter, query planner
 **Plain:** A store of query plans the database already worked out, matched by query text, and reused on later runs until something makes them out of date.
 **Simple:** A delivery driver keeps yesterday's route for the same addresses and reuses it until a road closes.
-
-### query timeout
-**Meaning:** A limit that cancels a statement after a set duration, freeing the connection but leaving the cause unexamined.
-**Usage:** "The dashboard query hit its query timeout at thirty seconds."
-**Related:** connection pool, lock wait, query plan
-**Plain:** A time limit that cancels a database command if it runs too long. The connection is freed, but the reason for the slowness is not fixed.
-**Simple:** An oven timer shuts the oven off after an hour, even though the cake still is not baked through.
 
 ### memory grant (work memory)
 **Meaning:** The per-operation memory the planner allocates for sorts, hashes and bitmaps before it must spill.

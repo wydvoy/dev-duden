@@ -322,10 +322,10 @@
 **Plain:** When unlocking protected video fails, the different failures are turned into a standard set of codes. The player maps each to a clear message for the viewer and records it for developers.
 **Simple:** Instead of showing 'Error 0x8004', a movie app says 'This device can't play this title' and quietly notes the problem for its makers.
 
-### freewheel / clear-key
-**Meaning:** ClearKey is a simple open DRM-labelling scheme using raw keys, for tests and demos only.
+### ClearKey (org.w3.clearkey)
+**Meaning:** A simple key system that browsers supporting encrypted media have to include. The decryption key is handed to the player in the open, so it is useful for testing the encryption pipeline but does not protect content.
 **Usage:** "ClearKey is perfect for CI tests and useless for protecting content."
-**Related:** DRM, test streams
+**Related:** DRM, EME, Widevine, CENC
 **Plain:** ClearKey is a simple open copy-protection method where the raw unlocking key is handed straight to the player. Since it hides nothing, it is meant only for tests and demos.
 **Simple:** A practice safe has its combination taped on the front. Great for learning how safes open, useless for guarding valuables.
 

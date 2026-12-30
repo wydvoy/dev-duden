@@ -710,7 +710,7 @@ Rendering strategies, hydration, bundlers, module systems, and package managemen
 **Simple:** Like a courier service that handles the envelopes and tracking, so you just say what to send.
 
 ### Deno / Bun (JavaScript runtimes)
-**Meaning:** Alternative server-side JavaScript and TypeScript runtimes to Node.js. Deno, built on V8 and Rust, emphasizes secure permissions and web-standard APIs; Bun, built on JavaScriptCore and Zig, emphasizes speed and bundles a package manager, bundler and test runner. Both support most npm packages.
+**Meaning:** Alternative JavaScript and TypeScript runtimes to Node.js. Deno, built on V8 and Rust, emphasizes permissions and web-standard APIs. Bun, built on JavaScriptCore and rewritten from Zig to Rust in version 1.4, emphasizes speed and bundles a package manager, bundler and test runner. Both run most npm packages.
 **Usage:** "The scripts run under Bun now; installs went from forty seconds to four."
 **Related:** Node.js, npm (npm CLI, Node package manager), TypeScript (TS)
 **Plain:** Newer programs for running JavaScript outside the browser, alternatives to the long-standard one called Node.js, aiming to be safer or faster.

@@ -512,7 +512,7 @@
 ### typed transaction (EIP-2718 transaction envelope)
 **Meaning:** A transaction format that begins with a type number telling clients how to read the rest. It lets Ethereum add kinds such as dynamic-fee, blob and delegation transactions without breaking older ones.
 **Usage:** "The library rejects it because it doesn't know typed transaction type 4."
-**Related:** Base Fee (EIP-1559), blob transaction, access list, ERC-7702
+**Related:** Base Fee (EIP-1559), blob transaction, access list, EIP-7702
 **Plain:** Each transaction starts with a number that says which kind it is, so new kinds can be added safely.
 **Simple:** The form number in the corner of official paperwork that tells the clerk which rules apply.
 

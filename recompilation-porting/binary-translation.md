@@ -528,10 +528,10 @@ Terms for converting guest machine code into host-executable code, whether offli
 **Simple:** Acting out a play from its script, rather than copying every actor's exact movement.
 
 ### Rosetta 2
-**Meaning:** Apple's translation layer for running x86-64 macOS apps on Apple Silicon (ARM64) Macs. It translates most code ahead of time at install or first launch and uses just-in-time translation for code generated at runtime.
-**Usage:** "The plugin is still Intel-only, so the host app runs under Rosetta 2 until they ship a native build."
+**Meaning:** Apple's translation layer for running Intel macOS apps on Apple silicon Macs. It translates most code ahead of time and generated code at runtime. Apple is phasing it out: macOS 27 is the last version with general support, after that only certain older games keep working.
+**Usage:** "The plugin is still Intel-only, so it needs a native build before Rosetta 2 goes away."
 **Related:** binary translation, ARM / AArch64, x86 / x86-64, ahead-of-time compiler (AOT)
-**Plain:** Built-in software on newer Macs that converts apps made for older Intel-chip Macs so they run on Apple's own chips.
+**Plain:** Software on newer Macs that converts apps made for older Intel Macs so they still run. Apple is ending it, so apps need a version for the new chips.
 **Simple:** Like a translator who translates a whole book before you start, and only handles new notes as they come in.
 
 ### cycle-accurate emulation (cycle-exact emulation)

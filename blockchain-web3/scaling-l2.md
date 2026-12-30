@@ -55,10 +55,10 @@
 **Simple:** You lock coins in a vault on one blockchain. The other blockchain then issues matching tokens you can spend there.
 
 ### Withdrawal Delay
-**Meaning:** The time required for assets to move from a rollup back to the main chain, often involving a challenge period (optimistic) or immediate exit (ZK) due to security guarantees.
+**Meaning:** The time it takes to move assets from a rollup back to the main chain. Optimistic rollups wait for a challenge period, typically about seven days; ZK rollups only need the validity proof to be published and checked, which usually takes minutes to hours.
 **Usage:** "Optimistic rollups typically enforce a 7-day withdrawal delay for security."
 **Related:** Exit, challenge period, bond, bridge
-**Plain:** Optimistic rollups make withdrawals to the main chain wait through a challenge period. During that wait, anyone can dispute an invalid result, which helps catch fraud before funds are released.
+**Plain:** The waiting time when you move funds from a faster side network back to the main chain. Some networks wait about a week so errors can be disputed, others only until a mathematical proof is checked.
 **Simple:** You ask to take coins back out. They're held for a set waiting period, so anyone who spots a bad result can object first.
 
 ### Rollup
