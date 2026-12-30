@@ -197,8 +197,8 @@
 **Simple:** A website is boxed inside a phone app, and add-on pieces let it use the camera. Newer boxes have mostly replaced this one.
 
 ### Xamarin / .NET MAUI
-**Meaning:** Microsoft's cross-platform stack (.NET MAUI) building native UIs from C# and XAML. MAUI compiles to platform binaries with native controls.
-**Usage:** "MAUI handlers map the button to a native control per platform."
+**Meaning:** Microsoft's tools for building mobile and desktop apps in C# and XAML. Xamarin lost support in May 2024; its successor .NET MAUI uses one project for Android, iOS, macOS and Windows and maps controls to native ones.
+**Usage:** "The Xamarin app can't be updated for new store requirements any more, so budget the move to MAUI."
 **Related:** .NET, Blazor Hybrid, Native Controls, XAML
 **Plain:** Microsoft's cross-platform toolkit (.NET MAUI, which replaced Xamarin) for building apps in C# and XAML (a screen layout language). Each platform shows its own real native controls.
 **Simple:** One set of furniture plans gets built from local wood in each country, so every piece matches its surroundings.
@@ -701,18 +701,18 @@
 **Simple:** Books stand in one line on a shelf; add one more and the gaps between them shrink so everything still fits.
 
 ### OTA Updates (EAS Update / CodePush)
-**Meaning:** Delivering JS/bundle updates over the air without store review, within policy limits (no native code changes). OTA is the fastest hotfix lane for RN/Flutter asset code.
+**Meaning:** Delivering new JavaScript and assets to installed apps without a store review, within store policy and without changes to native code. EAS Update is the common service for React Native, while Microsoft's hosted CodePush was shut down in 2025.
 **Usage:** "Push the JS fix via OTA while the native hotfix waits in review."
-**Related:** Expo, EAS, CodePush, Dynamic Loading
+**Related:** Expo, EAS, CodePush, staged rollout
 **Plain:** Sending updated JavaScript or app files straight to installed apps without app store review. Changes to native code still need a store release, and store policies limit what can change.
 **Simple:** A game fixes a typo in its menus overnight; you didn't download anything from the store, yet the text is corrected.
 
 ### CodePush (Microsoft / App Center)
-**Meaning:** The pioneering OTA update service for React Native and Cordova bundles, now succeeded by EAS Update and similar. CodePush channels manage staged rollouts.
-**Usage:** "CodePush staged the bundle fix to 10% before full promotion."
+**Meaning:** Microsoft's early over-the-air update service for React Native and Cordova apps. It was shut down together with App Center in March 2025; the server can still be self-hosted, and many teams moved to EAS Update or similar services.
+**Usage:** "Updates stopped arriving because the app still points to CodePush, which has been switched off."
 **Related:** OTA Updates, Staged Rollout, Channels, Rollback
-**Plain:** An early Microsoft service for sending React Native and Cordova updates directly to installed apps, since succeeded by EAS Update and similar services. Its channels let teams release updates gradually.
-**Simple:** A fix first reaches a few players' phones, and once nothing breaks, everyone else gets it too.
+**Plain:** An early Microsoft service for sending app updates directly to phones. It closed in 2025, and other services have taken its place.
+**Simple:** The courier company has closed: your parcels wait until you choose another one.
 
 ### Runtime Permissions (Cross-Platform)
 **Meaning:** Platform permission prompts surfaced through plugins (permission_handler, expo-permissions). Cross-platform permission APIs normalize statuses per platform.
@@ -1471,11 +1471,11 @@
 **Simple:** Writing a letter in English that a translator turns into each country's own language, so locals read it natively.
 
 ### Realm (mobile object database)
-**Meaning:** An embedded object database for mobile apps where data is stored as live objects that update automatically when changed, with lazy loading, transactions and change notifications, available for Swift, Kotlin, React Native and Flutter.
-**Usage:** "The list observes a Realm query, so it updates itself when sync writes new rows."
+**Meaning:** An embedded object database for mobile apps in which stored data appears as live objects that update automatically. MongoDB ended Atlas Device Sync and its support for the Realm SDKs in September 2025, so the local database lives on only as open source.
+**Usage:** "Realm still works offline, but sync is gone, so choose another database for the rewrite."
 **Related:** Core Data, SQLite, Room, Offline-First (Mobile Architecture)
-**Plain:** A database that lives inside a phone app and stores information as ready-to-use objects, updating the screen automatically when data changes.
-**Simple:** A notebook that automatically rewrites every page mentioning your address when you update it in one place.
+**Plain:** A database inside a phone app that keeps information as live objects. The company behind it has stopped supporting it, so new apps usually choose another one.
+**Simple:** A clever notebook that updates itself, but the factory no longer makes refills.
 
 ### device sensors (SensorManager, Core Motion)
 **Meaning:** Hardware such as the accelerometer, gyroscope, magnetometer, barometer and step counter, read through platform APIs like Android's SensorManager and Apple's Core Motion, often fused into orientation or activity data.

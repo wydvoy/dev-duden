@@ -22,8 +22,8 @@
 **Simple:** You finally press Pay on the checkout screen, and the order really ships to your house.
 
 ### Terraform Refresh
-**Meaning:** Reconciles the state file with the actual resources, updating any drift that occurred outside Terraform.
-**Usage:** "We ran refresh after the cloud operator manually changed a security group to keep state in sync."
+**Meaning:** Updating Terraform's state file to match the real resources, including changes made outside Terraform. Plan and apply do this automatically. The separate refresh command is deprecated in favor of -refresh-only, which shows the changes before saving them.
+**Usage:** "Someone edited the security group by hand, run a refresh-only plan to see the drift."
 **Related:** drift, state, reconcile, manual change
 **Plain:** Updates Terraform's record of resources to match what really exists, picking up any changes someone made by hand outside Terraform.
 **Simple:** You recount the snacks in the pantry and fix the shopping list, because someone ate chips without writing it down.
@@ -57,10 +57,10 @@
 **Simple:** You keep your phone on last year's update until you've checked your favorite apps still work on the new one.
 
 ### Terraform Cloud
-**Meaning:** A hosted service by HashiCorp that provides remote runs, state storage, run triggers and Sentinel policy as a service.
+**Meaning:** The former name of HashiCorp's hosted Terraform service, called HCP Terraform since 2024. It provides remote runs, state storage, run triggers and policy checks.
 **Usage:** "Our CI pipeline starts a remote run in HCP Terraform."
-**Related:** remote backend, Sentinel, private registry, VCS
-**Plain:** A hosted service from HashiCorp that runs Terraform for you. It stores the record of resources, starts runs automatically and checks rules before changes are made.
+**Related:** HCP Terraform run trigger, remote backend, Sentinel, private registry
+**Plain:** The old name of a hosted service that runs Terraform for you, now called HCP Terraform. It stores the record of resources, starts runs automatically and checks rules before changes are made.
 **Simple:** Instead of baking at home, you send recipes to a shared kitchen that bakes, keeps the order log and checks food rules.
 
 ### HCP Terraform run trigger
@@ -155,8 +155,8 @@
 **Simple:** A button in a writing app that tidies every paragraph to the same font and indentation at once.
 
 ### Terraform taint
-**Meaning:** Marking a specific resource as tainted so the next apply destroys and recreates it. Used for forced recreation.
-**Usage:** "We tainted the launch template so the next apply replaces the EC2 instance with the new image."
+**Meaning:** Marking a resource so the next apply destroys and recreates it. The terraform taint command is deprecated; the recommended way is the -replace option of plan and apply, which shows the replacement in the plan first.
+**Usage:** "Don't taint it, run apply with -replace so we can review the plan."
 **Related:** resource replacement, resource lifecycle, terraform apply
 **Plain:** Marking one resource so the next apply deletes and rebuilds it from scratch, even if nothing in its configuration changed.
 **Simple:** You put a sticky note on a wobbly chair saying "replace", so next shopping trip it gets swapped for a new one.

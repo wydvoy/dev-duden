@@ -213,10 +213,10 @@ Named rendering features and pipelines in Unreal, Unity and other engines.
 **Simple:** A photo developing in a tray: a faint image appears first and gets sharper the longer you wait.
 
 ### Enlighten (precomputed realtime GI)
-**Meaning:** Lighting middleware that precomputes how static surfaces see each other, so bounced light can be recalculated quickly at runtime when lights move or change. Geometry must stay static; it has been integrated into several engines including Unity.
-**Usage:** "Enlighten lets the sun move during day-night cycles, but the precompute breaks if we move walls."
+**Meaning:** Lighting middleware that precomputes how static surfaces see each other, so bounced light can be recalculated quickly at runtime when lights change. Geometry must stay static. Unity still includes it but marks it as deprecated, and dynamic global illumination has replaced it in many newer projects.
+**Usage:** "Our old project uses Enlighten for the day and night cycle, for the new one choose a method that isn't deprecated."
 **Related:** global illumination (GI), baked lighting / lightmaps, radiosity, Progressive Lightmapper
-**Plain:** A lighting tool that works out ahead of time how surfaces face each other, so bounced light can update live when lights change.
+**Plain:** An older lighting tool that works out ahead of time how surfaces face each other, so bounced light can update live when lights change. Newer methods have mostly taken over.
 **Simple:** Knowing in advance which mirrors face which windows, so you can quickly tell how the room brightens when any curtain opens.
 
 ### Substrate (Unreal layered material framework)

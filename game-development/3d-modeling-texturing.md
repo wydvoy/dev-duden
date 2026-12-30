@@ -229,7 +229,7 @@ Terms for meshes, topology, UVs, baking and texturing in game art.
 ### collision mesh (simple collision, UCX)
 **Meaning:** A simplified, usually convex, shape set authored or generated for an asset's physics and queries instead of its visual mesh. In the FBX-to-Unreal workflow, meshes prefixed UCX_ are imported as convex collision.
 **Usage:** "The rock has no collision mesh, so it's using per-poly and tanking the physics."
-**Related:** collider (collision shape), convex hull, concav collision mesh, FBX (Filmbox format)
+**Related:** collider (collision shape), convex hull, concave collision mesh, FBX (Filmbox format)
 **Plain:** A simple invisible shape around an object that the game uses to work out bumps and hits, instead of the detailed visible model.
 **Simple:** Like a cardboard box around a fancy vase that tells movers how much space it takes.
 

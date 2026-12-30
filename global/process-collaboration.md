@@ -121,11 +121,11 @@ Terms for how engineers plan, review and work together across teams.
 **Plain:** A voluntary group of people from different teams who meet regularly around one topic to share what they've learned and agree on common practices.
 **Simple:** Gardeners from different streets meet monthly to swap tips about tomatoes and agree on the best compost.
 
-### retro (post-mortem, post-incident review)
-**Meaning:** A structured reflection after a sprint or incident, focusing on what went well, what didn't and action items for improvement. Retros are a core agile practice.
+### retro (retrospective, sprint retrospective)
+**Meaning:** A regular meeting, usually at the end of a sprint, where the team looks at how it worked, what went well and what to change, and agrees on a few action items. The review of a single incident is a postmortem.
 **Usage:** "The sprint retro produced three action items: improve the test setup, fix the flaky integration and update the docs."
-**Related:** incident, action item, agile, improvement
-**Plain:** A structured look back after a work period or a problem: what went well, what didn't and what to change next time.
+**Related:** sprint, postmortem, action item, agile
+**Plain:** A regular look back at how the team worked: what went well, what didn't and what to change next time.
 **Simple:** After a messy camping trip, the family lists what worked, what failed, and decides to pack the tent first next time.
 
 ### sprint (iteration, timebox)
@@ -211,13 +211,6 @@ Terms for how engineers plan, review and work together across teams.
 **Related:** version, semver, release, communication
 **Plain:** A team chooses how to number its releases, for example by importance of change or by date. The numbers tell users when an update might break things they rely on.
 **Simple:** A board game's box says Edition 2 instead of 1.1, warning players the rules changed a lot since the last version.
-
-### CI check (pipeline check, status check)
-**Meaning:** An automated check reported on a pull request, typically from the CI pipeline. Failing checks block merge until resolved.
-**Usage:** "The CI check failed on the lint step; fix the style violation and re-run."
-**Related:** pipeline, CI, merge, block
-**Plain:** An automatic test result shows up on a proposed code change, usually from the build-and-test pipeline. If a check fails, the change can't be merged until it's fixed.
-**Simple:** A spell-checker puts a red mark on your essay, and the teacher's submit button stays grey until you fix the misspelled word.
 
 ### status check (branch protection, merge gate)
 **Meaning:** A required condition, often a CI check or code review approval, that must pass before a branch merge is allowed. Status checks are a key part of branch protection rules.
@@ -474,7 +467,7 @@ Terms for how engineers plan, review and work together across teams.
 ### draft pull request (WIP PR)
 **Meaning:** A pull request marked as not ready to merge, opened early to run checks, show direction or ask for feedback. Say which feedback you want, or people review unfinished details.
 **Usage:** "Open a draft pull request today, I only want eyes on the table design."
-**Related:** pull request, CI check, code review, preview deployment
+**Related:** pull request, PR check, code review, preview deployment
 **Plain:** Showing unfinished work early to get advice.
 **Simple:** Inviting a friend to taste the sauce while it's still cooking.
 

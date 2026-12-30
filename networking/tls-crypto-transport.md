@@ -83,11 +83,11 @@
 **Simple:** A doorman jots down each guest's knock pattern as a short code, then notices when an unwanted guest's code shows up again.
 
 ### JA4
-**Meaning:** Server-side and client-side TLS improvement over JA3, incorporating key exchange and fragmentation patterns.
-**Usage:** "JA4 sees differ on the server: the client uses a custom TLS library."
-**Related:** JA3, key share, version, fragmentation
-**Plain:** JA4 is a newer fingerprinting method that improves on JA3. It describes both clients and servers from how they start secure connections, including how they agree on keys and split up messages.
-**Simple:** A better doorman notes not just the knock but the footsteps and the coat, so he can recognize both guests and hosts more reliably.
+**Meaning:** A TLS client fingerprint from FoxIO that succeeds JA3. It sorts ciphers and extensions before hashing, so browsers that shuffle their extensions keep the same fingerprint, and it stays partly readable. The wider JA4+ family covers servers, HTTP, SSH and more.
+**Usage:** "Chrome's JA3 changes on every connection, so match on JA4 instead."
+**Related:** JA3, TLS fingerprinting, ClientHello, bot detection
+**Plain:** JA4 is a newer method that recognizes a program by the way it starts a secure connection. It still works when the program shuffles the order of its options.
+**Simple:** A doorman who recognizes you by the items in your bag, no matter in which order you unpack them.
 
 ### TLS 1.2
 **Meaning:** Widely deployed version of the TLS protocol, supporting AES-GCM, CBC mode, and SHA-256/384 signatures.
@@ -118,10 +118,10 @@
 **Simple:** Every key a locksmith cuts is listed on a public noticeboard, so you'd notice if someone got a copy of your house key.
 
 ### OCSP (Online Certificate Status Protocol)
-**Meaning:** Protocol for checking the revocation status of an X.509 certificate in real time.
-**Usage:** "The client sends an OCSP request: the responder returns the certificate status."
-**Related:** Revocation, responder, request, status
-**Plain:** A client asks a server run by the certificate issuer whether a certificate has been cancelled, and gets back an answer such as good or revoked at that moment.
+**Meaning:** A protocol for asking a certificate authority whether a certificate has been revoked. It slows connections and tells the authority which sites are visited, so major browsers and Let's Encrypt have moved to published revocation lists and short-lived certificates.
+**Usage:** "Let's Encrypt shut down its OCSP servers, so remove the stapling settings from nginx."
+**Related:** OCSP Stapling, CRL, Revocation, short-lived certificate
+**Plain:** A way to ask a certificate's issuer whether it has been cancelled. It is being replaced by lists that browsers download in advance and by certificates that expire quickly.
 **Simple:** Before accepting a credit card, the shop phones the bank to ask whether the card was reported stolen.
 
 ### OCSP Stapling
@@ -265,9 +265,9 @@
 **Simple:** A shop may sell sturdy safes at home, but needs a permit before shipping its strongest model to another country.
 
 ### Quantum-Resistant Cryptography
-**Meaning:** Post-quantum algorithms (e.g., Kyber, Dilithium) designed to resist attacks from quantum computers.
-**Usage:** "The TLS working group is evaluating Kyber key exchange for post-quantum security."
-**Related:** PQC, post-quantum, Kyber, Dilithium
+**Meaning:** Cryptographic algorithms designed to withstand attacks by quantum computers. NIST standardized ML-KEM, formerly Kyber, for key exchange and ML-DSA, formerly Dilithium, for signatures in 2024, and browsers already combine ML-KEM with X25519 in TLS.
+**Usage:** "Turn on the X25519MLKEM768 key exchange, so traffic recorded today can't be decrypted later."
+**Related:** ML-KEM, ML-DSA, post-quantum, key exchange
 **Plain:** Post-quantum cryptography uses newer math designed to stay secure even against future quantum computers, which could break many of today's encryption methods.
 **Simple:** Building a new kind of lock now, because a future master key is coming that could open today's locks.
 

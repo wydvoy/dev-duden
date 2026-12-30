@@ -89,11 +89,11 @@
 **Plain:** ERC-6551 gives each NFT its own smart contract wallet. The wallet can hold tokens and other NFTs, and the NFT's current owner controls what the wallet does.
 **Simple:** A game character NFT carries a backpack holding a sword NFT. Whoever owns the character controls the backpack, and it goes with the character if sold.
 
-### ERC-7702 (EOA Delegation)
-**Meaning:** A recent standard (Prague) allowing EOAs to delegate code execution to smart contracts temporarily, enabling batching and sponsorship for existing accounts.
-**Usage:** "ERC-7702 lets an EOA temporarily act as a smart wallet for batched transactions."
+### EIP-7702 (EOA delegation)
+**Meaning:** An Ethereum change from the Pectra upgrade of May 2025 that lets an ordinary account point to contract code and act like a smart wallet, for example to batch actions or have fees sponsored. The delegation stays until it is changed or cleared, so signing a malicious one can empty the account.
+**Usage:** "With EIP-7702 the user approves and swaps in one transaction, without moving to a new wallet."
 **Related:** Account abstraction, delegation, EOA upgrade
-**Plain:** ERC-7702 lets a regular wallet account adopt the code of a smart contract. This lets the account do things like batching several actions into one transaction or having someone else sponsor fees.
+**Plain:** EIP-7702 lets a regular wallet use the abilities of a smart contract, such as doing several things in one step. The setting stays active until it is changed, so it must only be given to trusted code.
 **Simple:** A plain wallet normally sends one action per transaction. By borrowing a helper contract's code, it can pay two bills in one transaction.
 
 ### Supply (Token Supply)
@@ -216,9 +216,9 @@
 **Simple:** A company borrows money from investors in two groups with different terms. The token tracks each person's amount per group and links the contract papers.
 
 ### ERC-3643 (T-REX Token)
-**Meaning:** A permissioned token standard (formerly ERC-1400 based) integrating identity verification and compliance checks on every transfer.
+**Meaning:** A standard for permissioned tokens, such as tokenized securities, first known as T-REX. It is compatible with ERC-20, but every transfer checks the holder's verified on-chain identity and the compliance rules.
 **Usage:** "ERC-3643 tokens verify holder identity before any transfer executes."
-**Related:** Permissioned, KYC, compliance
+**Related:** security token, KYC, ERC-20, compliance
 **Plain:** ERC-3643 tokens check if the person sending or receiving has proper identity and permissions before allowing a transfer.
 **Simple:** Sending a T-REX token checks your ID first, like a bank verifying your name before letting you move money.
 

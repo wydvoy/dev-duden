@@ -125,9 +125,9 @@
 **Simple:** A student joins the choir, so they change classrooms and carry their books along to sit with the other singers.
 
 ### archetype hopping
-**Meaning:** The cost of following cross-archetype links during a query when matching entities are spread over several archetypes.
+**Meaning:** The extra cost when a query has to move between many archetypes because the matching entities are spread over them. Each jump leaves one tightly packed block of data and starts another, which weakens cache use.
 **Usage:** "Merge the two similar archetypes to reduce archetype hopping in the render query."
-**Related:** archetype, systems scheduling, cache locality
+**Related:** archetype, archetype fragmentation, archetype switching, cache locality
 **Plain:** When a game looks for all objects with certain parts, those objects may be stored in several separate groups. Jumping from one group to the next during that search costs extra time.
 **Simple:** You need every red sock, but they sit in five different drawers. Opening each drawer slows you down.
 

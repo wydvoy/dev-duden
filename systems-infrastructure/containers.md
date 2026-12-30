@@ -470,7 +470,7 @@
 **Simple:** A members' card you show at a private warehouse before they hand you the goods.
 
 ### daemonless image build (Kaniko, Buildah)
-**Meaning:** Building OCI container images without a privileged Docker daemon, by executing Dockerfile steps in user space inside a normal container; common in Kubernetes-based CI where mounting the Docker socket is unsafe.
+**Meaning:** Building container images without a privileged Docker daemon, by running the Dockerfile steps in user space inside a normal container. It is common in Kubernetes-based CI. Google archived the original Kaniko project in 2025, so Buildah and rootless BuildKit are the usual choices.
 **Usage:** "Our CI runs on Kubernetes, so we build images with a daemonless builder instead of Docker-in-Docker."
 **Related:** Docker socket (docker.sock), Rootless container, Dockerfile
 **Plain:** Making container packages without needing the powerful background Docker service, so builds can run safely inside ordinary, locked-down containers.

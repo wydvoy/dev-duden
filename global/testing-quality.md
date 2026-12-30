@@ -9,12 +9,12 @@ Terms for test design, verification strategy and measuring how much a suite is w
 **Plain:** A unit test checks one small piece of code on its own, with the parts it talks to swapped for simple stand-ins. Such tests are fast, give the same result every time and can run constantly.
 **Simple:** Before building the bike, you test just the bell by itself: ring it, and check it dings.
 
-### integration test (e2e test)
-**Meaning:** A test that exercises several real components together, at minimum from a public interface through real persistence. End-to-end tests add the network, a browser or the deployed binary.
+### integration test
+**Meaning:** A test that exercises several real components together, such as a service and its database, to check that they fit. It is broader than a unit test but, unlike an end-to-end test, does not run the whole system the way a user would.
 **Usage:** "The integration test starts the database in a container and hits the real endpoint."
 **Related:** end-to-end test, test fixture, test pyramid, smoke test
-**Plain:** An integration test checks several real parts working together, such as a public entry point all the way through to real saved data. End-to-end tests go further, including the network or a browser.
-**Simple:** You test the whole coffee machine: pour water, add beans, press start, and check a hot cup comes out.
+**Plain:** A test that checks whether several real parts work together, such as a program and its database. It covers more than a test of one part, but less than a test of the whole product.
+**Simple:** You check that the coffee machine's pump and heater work together, before trying the whole machine.
 
 ### system test (black-box test)
 **Meaning:** A test of a complete deployed artifact against its specification, with no access to internals. It validates the product, not the code structure.

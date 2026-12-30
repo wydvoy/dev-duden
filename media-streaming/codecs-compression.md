@@ -71,10 +71,10 @@
 **Simple:** An old browser game still plays its video in an older format, while new apps have moved on to newer ones.
 
 ### VVC (Versatile Video Coding, H.266)
-**Meaning:** The newest mainstream codec generation, targeting roughly half the bitrate of HEVC at the cost of far higher complexity.
-**Usage:** "VVC is promising for broadcast, but decoder support is still thin."
-**Related:** HEVC, AV1, future codec
-**Plain:** The newest mainstream video format generation. It aims for about half the data HEVC needs at the same quality, but encoding and playing it take far more computing work.
+**Meaning:** The successor to HEVC, finished in 2020, aiming for about half the bitrate at the same quality at the cost of much more computing. It is used in some broadcasting, but patent licensing and limited device support slow it down, and AV1 and AV2 compete with it.
+**Usage:** "VVC saves bandwidth on paper, but too few of our viewers' devices can decode it."
+**Related:** HEVC, AV1, AV2, hardware decoder
+**Plain:** A video format that needs about half the data of HEVC at the same quality. It takes far more computing work, and many devices can't play it.
 **Simple:** A new packing method fits a suitcase's clothes into half the space, but folding everything takes much longer.
 
 ### profile

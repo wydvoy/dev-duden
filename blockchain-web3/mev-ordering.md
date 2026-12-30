@@ -180,10 +180,10 @@
 **Plain:** Censorship is when builders or proposers deliberately leave certain transactions or addresses out of blocks, often to follow legal rules or to gain a competitive edge.
 **Simple:** A mail clerk refuses to load one sender's letters on the truck because of a rule, so those letters wait for another truck.
 
-### Inclusion List (EIP-7805-ish / Inclusion Lists)
-**Meaning:** A protocol mechanism requiring proposers/builders to include transactions from an inclusion list in blocks, limiting censorship and MEV discretion.
-**Usage:** "Inclusion lists force builders to include user transactions even when unprofitable for MEV."
-**Related:** Censorship resistance, proposer, builder constraints
+### inclusion list (FOCIL, EIP-7805)
+**Meaning:** A list of transactions that a block must contain, so that builders can't censor them. Ethereum's design FOCIL, EIP-7805, lets a committee of validators publish such lists for every slot, and it is planned for the Hegota upgrade.
+**Usage:** "With inclusion lists a builder can't silently leave out a valid transaction."
+**Related:** Censorship, proposer, block builder, Proposer-Builder Separation
 **Plain:** An inclusion list names transactions that a block's creators must include. This limits their ability to ignore or delay those transactions, even when leaving them out would be more profitable.
 **Simple:** A baker must bake an order from a waiting list, even though another order would pay more. So no customer is ignored.
 

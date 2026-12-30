@@ -610,10 +610,10 @@
 **Simple:** A team removes a newspaper's articles from its AI model's study pile because the newspaper said no to such use.
 
 ### AI Act / model regulation (EU AI Act risk tiers)
-**Meaning:** The EU's risk-based AI regulation classifying systems from unacceptable (banned) to minimal, with heavy duties for high-risk uses. Providers must document, log and oversee accordingly.
-**Usage:** "The AI Act risk tier decides how much documentation the copilot needs."
+**Meaning:** The EU's risk-based AI law, with banned uses, heavy duties for high-risk systems and transparency rules for others. Bans have applied since February 2025, rules for general-purpose models since August 2025 and most transparency duties since August 2026. High-risk duties were postponed to December 2027 and, for AI in regulated products, August 2028.
+**Usage:** "Our hiring tool is high-risk under the AI Act, so the documentation must be ready by December 2027."
 **Related:** Model governance, Compliance, System card
-**Plain:** The European Union's law sorting AI uses by risk, from banned to minimal. Higher-risk uses bring heavy duties to document, keep records and keep humans watching.
+**Plain:** The European Union's law that sorts AI uses by risk, from banned to barely regulated. It takes effect in steps, and the strictest duties start in late 2027.
 **Simple:** A chat helper for recipes gets light rules, while an AI model that ranks job applicants needs heavy paperwork and human checks.
 
 ### High-risk AI system (regulated use case)

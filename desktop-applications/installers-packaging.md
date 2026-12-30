@@ -274,17 +274,17 @@
 **Simple:** A notary stamps the date on your contract, so it stays valid even after the notary's license later expires.
 
 ### EV certificate (Extended Validation)
-**Meaning:** A rigorously verified code-signing certificate historically granting immediate SmartScreen reputation.
-**Usage:** "The EV certificate buys instant reputation on day one."
+**Meaning:** A code-signing certificate issued after a stricter identity check, with the key kept on secure hardware. It once gave immediate SmartScreen trust, but no longer does. It is still required in some cases, such as registering for driver signing.
+**Usage:** "Don't pay extra for an EV certificate just to avoid the SmartScreen warning, that stopped working."
 **Related:** code signing, SmartScreen, OV certificate
-**Plain:** A code-signing certificate issued only after a thorough identity check. Programs signed with it used to be trusted right away by Windows' download warning filter.
-**Simple:** A brand-new bakery with an official inspection badge gets customers' trust on opening day instead of waiting for reviews.
+**Plain:** A code-signing certificate issued only after a thorough identity check. It used to avoid Windows' download warning at once, but that advantage is gone.
+**Simple:** A gold membership that used to let you skip the queue. The card is still gold, but now you wait like everyone else.
 
 ### OV certificate (Organization Validation)
-**Meaning:** A standard organization-verified code-signing certificate that builds reputation over time.
-**Usage:** "OV-signed downloads grow SmartScreen reputation with install counts."
+**Meaning:** A code-signing certificate that confirms the organization behind a program. For SmartScreen it now counts the same as the more expensive EV type: both start without reputation and earn it through downloads.
+**Usage:** "An OV certificate is enough for our installer, the warning fades as downloads add up."
 **Related:** EV certificate, SmartScreen, reputation
-**Plain:** A standard code-signing certificate confirming the organization exists. Programs signed with it earn trust gradually over time instead of right away.
+**Plain:** A standard code-signing certificate confirming that the organization exists. Programs signed with it earn Windows' trust gradually.
 **Simple:** A new shop with a registered business license still has to earn good reviews before people line up.
 
 ### notarized installer

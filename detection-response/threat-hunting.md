@@ -141,10 +141,10 @@
 **Simple:** Before baking, you check the cupboard for flour and eggs. No eggs means you pick a different recipe instead of starting.
 
 ### Hunting maturity model
-**Meaning:** A staged model (for example HM-0 ad hoc to HM-3 fully integrated) describing how institutionalised hunting is.
-**Usage:** "We sit at HM-2: repeatable hunts, but hypotheses still come from incidents."
+**Meaning:** A five-level scale from HMM0 to HMM4 describing how capable an organization is at threat hunting. At HMM0 it relies on automated alerts, at HMM2 it follows hunting procedures made by others, at HMM3 it creates its own, and at HMM4 it automates the successful ones.
+**Usage:** "We sit at HMM2: we follow published hunts, but don't write our own yet."
 **Related:** maturity, automation, programme metrics
-**Plain:** A ladder of stages describing how established a team's hunting for hidden attackers is, from occasional and improvised up to fully built into daily work.
+**Plain:** A ladder with five steps that shows how good a team is at searching for hidden attackers, from only waiting for alarms to inventing and automating its own searches.
 **Simple:** Like belt colors in karate: a white belt tries moves at random, a black belt follows practiced routines every single day.
 
 ### HM-1 / ad hoc hunting (level 1)

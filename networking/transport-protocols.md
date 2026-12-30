@@ -125,9 +125,9 @@
 **Simple:** A mail clerk waits to fill a bag before sending, so your single postcard sits a bit longer before leaving.
 
 ### Silly Window Syndrome
-**Meaning:** Performance pitfall where TCP sends tiny segments because the receiver's advertised window grows slowly.
+**Meaning:** A TCP problem in which data moves in tiny segments, either because the receiving application reads slowly and frees little buffer space at a time or because the sender writes very small pieces. Receivers avoid it by not advertising tiny windows, senders with Nagle's algorithm.
 **Usage:** "The TCP stack avoids silly window syndrome with a minimum segment threshold."
-**Related:** Window, MSS, throughput, receiver behavior
+**Related:** TCP window, MSS, Nagle's Algorithm, throughput
 **Plain:** Silly window syndrome happens when the receiver keeps announcing tiny bits of free space, so the sender keeps sending tiny packets. Most of each packet becomes overhead and performance drops.
 **Simple:** A delivery truck drives across town carrying one envelope at a time because the warehouse only ever frees one shelf slot.
 
@@ -137,13 +137,6 @@
 **Related:** MTU, DF bit, fragmentation, blackhole
 **Plain:** Path MTU discovery finds the largest packet size that can travel the whole route without being split, so the sender can size its packets to fit every link.
 **Simple:** Before moving furniture, you measure every doorway on the way and pick a sofa that fits through the narrowest one.
-
-### Silly Window
-**Meaning:** Receiver-side condition where the application reads small amounts of data, causing the TCP window to shrink rapidly.
-**Usage:** "Make sure the application reads data in larger chunks: avoid silly window."
-**Related:** Window, throughput, application buffering, Nagle
-**Plain:** When the receiving app reads only small bits of data at a time, the space it reports as free stays tiny, so the sender is told to send only small amounts.
-**Simple:** You eat popcorn one kernel at a time, so a friend refilling your bowl can only ever add one kernel.
 
 ### TCP Fast Open
 **Meaning:** Extension that allows data in SYN, reducing the round-trips needed for the initial data transfer.
@@ -222,12 +215,12 @@
 **Plain:** Enhanced transmission selection splits a link's capacity between kinds of traffic, giving each kind a guaranteed minimum share. Unused share can be borrowed by the others.
 **Simple:** A road with a reserved bus lane: buses always get through, but cars may use it when no bus is coming.
 
-### Packet Grooming
-**Meaning:** Selectively removing unnecessary packets from a stream to reduce overhead, often used in wireless backhaul optimization.
-**Usage:** "Packet grooming removes retransmissions before forwarding over the satellite link."
-**Related:** Wireless, backhaul, optimization, retransmission
-**Plain:** Packet grooming removes packets that aren't needed from a stream before sending it on, cutting waste. It is often used on costly wireless or satellite links.
-**Simple:** Before posting a stack of letters, you pull out the duplicates so you pay for fewer stamps.
+### Traffic Grooming
+**Meaning:** Combining many small traffic flows into fewer, larger units so that links and equipment, especially in optical networks, are used efficiently. The goal is to need fewer wavelengths and ports for the same traffic.
+**Usage:** "Traffic grooming packs these ten 10G services into one 100G wavelength."
+**Related:** optical network, multiplexing, wavelength, capacity planning
+**Plain:** Bundling many small streams of data into a few big ones, so expensive network lines are filled well.
+**Simple:** Ten half-empty vans are reloaded into one full truck before the long trip.
 
 ### Selective Retransmission
 **Meaning:** TCP mechanism that retransmits only missing segments rather than the entire window, improving efficiency.

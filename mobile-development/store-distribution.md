@@ -441,12 +441,12 @@
 **Plain:** Under a European Union law, iPhone apps there can be offered through app stores other than Apple's. Using them changes the fees, the review process and Apple's basic safety check.
 **Simple:** In Europe, you download a game from a different store app on your iPhone, not the usual App Store.
 
-### Core Technology Commission (Apple CTF)
-**Meaning:** Apple's per-install fee for alternative-distribution apps exceeding one million installs. The CTF reshapes alternative-store economics.
-**Usage:** "Model the CTF into the EU pricing before choosing marketplaces."
-**Related:** Alternative Marketplace, DMA, Fees, Install Threshold
-**Plain:** A fee Apple charges for each install of an app distributed outside its App Store, once the app passes one million installs. It changes how much those other stores cost developers.
-**Simple:** A popular game sold through a different store pays Apple a small amount for each new install after its first million.
+### Core Technology Commission (CTC, Apple EU fee)
+**Meaning:** Apple's 5 percent commission in the EU on sales of digital goods, also for apps sold outside the App Store. It replaced the Core Technology Fee, a charge per install above one million a year, at the start of 2026.
+**Usage:** "Drop the per-install fee from the model, in the EU we now pay the Core Technology Commission on sales."
+**Related:** Alternative Marketplace, DMA, Revenue Share, App Store commission
+**Plain:** A share of digital sales that Apple takes in the European Union, even when an app is sold elsewhere. It replaced an older fee per download.
+**Simple:** The mall no longer charges per visitor, but takes a small cut of what you sell, even at your stall outside.
 
 ### Regional Pricing (Price Matrix)
 **Meaning:** Store-managed conversion of base prices into local currencies with taxes. Regional matrices include affordability adjustments per market.
@@ -561,11 +561,11 @@
 **Simple:** An accountant compares the store's monthly statement with the bank account and checks that the payout amounts match.
 
 ### Revenue Share (Store Cut)
-**Meaning:** The percentage split between store and developer: typically 70/30, dropping to 85/15 for small businesses/subscriptions year two. Programs vary by enrollment.
-**Usage:** "The small-business program cuts our store fee to 15%."
+**Meaning:** The part of an app's sales a store keeps. The classic rate is 30 percent, or 15 percent for small developers and longer subscriptions. Since 2025 and 2026 the rates differ by region, for example lower fees with separate billing charges on Google Play in the US and Europe, so check the current terms.
+**Usage:** "Don't calculate with a flat 30 percent, the store fee now depends on the region and the payment method."
 **Related:** Small Business Program, Commission, Subscription Renewal Rate, Fees
-**Plain:** How sales money is split between the store and the developer. Typically the store keeps 30%, but it drops to 15% for small businesses and for subscriptions after the first year.
-**Simple:** You sell a game for ten dollars; the store keeps three, and seven reach you.
+**Plain:** The share of sales the app store keeps. It used to be 30 percent almost everywhere, or 15 for small developers, but now depends on the store and region.
+**Simple:** You sell a game for ten dollars, and the store keeps one to three of them, depending on where the buyer lives.
 
 ### Small Business Program (Apple)
 **Meaning:** Apple's reduced 15% commission for developers earning under $1M annually. Enrollment and continued eligibility are monitored yearly.

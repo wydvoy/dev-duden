@@ -309,11 +309,11 @@
 **Simple:** A video call freezes into smears. Your app quietly asks the other side for one complete fresh picture, and the image clears up.
 
 ### FIR (full intra request)
-**Meaning:** Explicit RTCP request for an intra-coded (key) frame, successor to PLI.
-**Usage:** "FIR is the polite way to say send me a fresh keyframe."
-**Related:** PLI, keyframe
-**Plain:** A direct feedback message telling the sender to produce a full, standalone picture (a keyframe). It is a more explicit form of the picture-loss request.
-**Simple:** Your screen shows a broken picture, so your app tells the sender, 'Draw a complete new picture now,' instead of just small changes.
+**Meaning:** An RTCP message asking the sender for a new keyframe that does not depend on earlier frames. It is meant for cases such as a new participant joining; for repairing lost pictures the lighter PLI message is preferred.
+**Usage:** "Send a FIR when someone joins, and PLI when the picture breaks."
+**Related:** PLI, keyframe, RTCP, SFU
+**Plain:** A message that asks a video sender for a complete new picture, for example when someone joins a call late.
+**Simple:** You walk into a film halfway through and ask for a full recap, not just the next scene.
 
 ### keyframe request (loss recovery)
 **Meaning:** Signalling the sender to emit an intra frame so decoding can fully resync.

@@ -328,10 +328,10 @@
 **Simple:** During rehearsal, the theater accepts crew practice passes at the door. People with no pass at all still can't get in.
 
 ### WHQL (Windows Hardware Quality Labs)
-**Meaning:** Microsoft's certification program that tests and signs hardware drivers for compatibility.
-**Usage:** WHQL-signed drivers are trusted to load without test signing enabled.
-**Related:** Driver Signature, Certification, HLK
-**Plain:** Microsoft's program that tests drivers for compatibility and then signs the ones that pass.
+**Meaning:** The former name of Microsoft's test and certification program for drivers and devices. It is now the Windows Hardware Compatibility Program, but the name lives on in phrases such as "WHQL driver".
+**Usage:** "Get the WHQL driver from the vendor, the other one is a beta."
+**Related:** WHCP, HLK, WHQL Signature, Driver Signature
+**Plain:** The old name of Microsoft's program that tests drivers and signs the ones that pass. Many people still say it.
 **Simple:** A toy is lab-tested for safety, and only after passing does it get the official safety sticker on its box.
 
 ### HVCI (Hypervisor-Protected Code Integrity)
@@ -636,10 +636,10 @@
 **Simple:** Like a phone switchboard list: extension 42 always rings the payroll office.
 
 ### Static Driver Verifier (SDV) and CodeQL for drivers
-**Meaning:** Static analysis tools for Windows drivers: SDV checks driver code against rules about correct use of kernel interfaces, and CodeQL runs Microsoft's driver query suites, which are required for WHCP certification.
-**Usage:** "CodeQL flagged a missing ProbeForRead, so the submission would have been rejected anyway."
+**Meaning:** Static analysis for Windows drivers. SDV checked driver code against rules for kernel interfaces, but Microsoft has retired it and left it out of the driver kit since Windows 11 24H2. CodeQL with Microsoft's driver queries has taken its place and supplies the results needed for certification.
+**Usage:** "SDV isn't in the new driver kit any more, so run the CodeQL suite before you submit."
 **Related:** SAL annotations (source-code annotation language), Driver Verifier, static analysis
-**Plain:** Tools that read a driver's code without running it and point out rule breaks and likely bugs, required before Microsoft certifies it.
+**Plain:** Tools that read a driver's code without running it and point out likely bugs. Microsoft dropped the older one and now relies on the newer one.
 **Simple:** Like a building inspector checking blueprints for safety issues before construction starts.
 
 ### upper and lower filter drivers (filter position)

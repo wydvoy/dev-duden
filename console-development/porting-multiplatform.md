@@ -17,7 +17,7 @@ Terms for shipping one game across several consoles and PC.
 **Simple:** Like adapting a stage play to a smaller theatre: same story, but sets and lighting must change.
 
 ### Proton (Steam Play)
-**Meaning:** Valve's compatibility layer, built on Wine plus DirectX-to-Vulkan translation such as DXVK and VKD3D-Proton, that runs Windows games on Linux and powers Steam Deck without a native port.
+**Meaning:** Valve's compatibility layer that runs Windows games on Linux, built on Wine and translation from DirectX to Vulkan with DXVK and VKD3D-Proton. It powers SteamOS devices such as Steam Deck, and together with the FEX emulator it runs x86 games on Arm hardware such as Steam Frame.
 **Usage:** "It runs fine under Proton; the only crash was the anti-cheat until we enabled its Proton support."
 **Related:** Wine (Wine Is Not an Emulator), compatibility layer, Vulkan, Steam Deck Verified (Deck compatibility rating)
 **Plain:** Software from Valve that lets games made for Windows run on Linux computers, including the Steam Deck, without being rewritten.

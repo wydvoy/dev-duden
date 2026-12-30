@@ -147,13 +147,6 @@
 **Plain:** Deliberately causing small, controlled failures in a system to prove it can cope and to find hidden weak spots before a real failure does.
 **Simple:** A fire chief sets off the alarm on purpose during a normal day to see whether everyone actually gets out safely.
 
-### Disaster Recovery Drills
-**Meaning:** Planned exercises that test the organization's ability to recover services after a catastrophic event (region outage, data center loss).
-**Usage:** "The quarterly DR drill forced a regional failover and verified the RPO RTO targets."
-**Related:** disaster recovery, RTO, RPO, failover
-**Plain:** Planned practice runs that check whether an organization can bring its services back after a major disaster, such as losing a whole data center or region.
-**Simple:** A family pretends the house lost power and water, then checks they can find the flashlights, the stored water and the spare key.
-
 ### Alert
 **Meaning:** A notification generated when a metric or condition crosses a threshold, often routed through Alertmanager to on-call engineers.
 **Usage:** "The alert fired when node CPU exceeded 80 percent for five minutes straight."

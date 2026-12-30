@@ -127,10 +127,10 @@
 **Simple:** A log entry shows the kitchen timer, of all things, phoned an overseas number at 3 a.m.
 
 ### Sysmon Event ID 7 (ImageLoad)
-**Meaning:** Sysmon's module-load event recording DLLs and drivers loaded by a process, including paths and signatures.
+**Meaning:** Sysmon's record of a module, usually a DLL, being loaded into a process, with its path, hashes and signature. It is off by default because of its volume and needs careful filters; driver loads are Event ID 6.
 **Usage:** "Sysmon Event ID 7 is how we proved DLL sideloading into the legitimate binary."
 **Related:** image-load event, DLL sideloading, Sysmon
-**Plain:** Sysmon's record of a program loading an add-on code file or driver, including the file's location and whether it is digitally signed by its maker.
+**Plain:** Sysmon's record of a program loading an extra code file, including where the file is and whether its maker signed it. It creates so many entries that it must be switched on with care.
 **Simple:** A label on every ingredient added to the soup, showing which shelf it came from and whether it has a factory seal.
 
 ### Sysmon Event ID 10 (ProcessAccess)
@@ -302,9 +302,9 @@
 **Simple:** Right before a recipe is cooked, the chef reads it aloud to an inspector, even if it arrived written in secret code.
 
 ### PowerShell script-block events
-**Meaning:** Detailed logs of code blocks executed by PowerShell, emitted before obfuscation is unwound, crucial for detection.
+**Meaning:** Windows events, mainly Event ID 4104, that record the code PowerShell is about to run. They are written after each layer of decoding, so scripts hidden with encoding or string tricks usually appear in readable form.
 **Usage:** "Script-block events gave us the readable payload the command line hid."
-**Related:** AMSI, command-line telemetry, Sysmon
+**Related:** PowerShell logging, AMSI, command-line telemetry, Sysmon
 **Plain:** Detailed logs of each block of code PowerShell (a Windows scripting tool) actually runs, recorded readably even when the original script was scrambled, so hidden attacks become visible.
 **Simple:** A translator writes down what each scrambled note really says, right before anyone acts on it.
 

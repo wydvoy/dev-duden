@@ -341,13 +341,6 @@
 **Plain:** A method's signature is its name and the types of its parameters. It helps the program find and connect the right method to use.
 **Simple:** You ask for 'add' with two whole numbers. The program matches the name and number types to pick the right 'add'.
 
-### tractable interpreter (partial evaluation)
-**Meaning:** A technique that partially evaluates a program at compile time to specialize an interpreter.
-**Usage:** "the interpreter was specialized by partial evaluation."
-**Related:** specialization, interpreter, optimization
-**Plain:** Parts of a program whose inputs are already known are worked out before it runs. Applied to an interpreter with a fixed program, this produces a specialized, faster version.
-**Simple:** A pizza shop always gets the same order from one customer, so it prepares that pizza's toppings tray ahead of time.
-
 ### bytecode rewriting
 **Meaning:** Transforming bytecode before execution to faster specialized instructions or simpler forms.
 **Usage:** "bytecode rewriting replaced the generic compare with its fast variant."

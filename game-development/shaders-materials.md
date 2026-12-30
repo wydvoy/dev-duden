@@ -13,9 +13,9 @@
 **Simple:** A recipe written in a common style that kitchens in many different countries can all follow.
 
 ### Slang
-**Meaning:** A modern, cross-platform shading language that outputs multiple formats (HLSL, GLSL, SPIR-V) from a single source.
-**Usage:** "Slang lets us maintain one shader source tree that compiles to HLSL for DX12 and GLSL for Vulkan."
-**Related:** cross-compilation, HLSL/GLSL output, source management
+**Meaning:** An open-source shading language, compatible with most HLSL code and hosted by Khronos, with modules, generics and automatic differentiation. One source compiles to several targets, including SPIR-V, HLSL, GLSL, Metal, WGSL and CUDA.
+**Usage:** "Slang lets us keep one shader source and build SPIR-V for Vulkan and Metal for the Mac version."
+**Related:** HLSL, shader compilation, shader cross-compilation, WGSL
 **Plain:** A newer language for writing shaders (small programs that decide how things look). You write the code once and it can be converted into several other shader languages.
 **Simple:** You write a story once, and a translator turns it into English, Spanish and French editions automatically.
 

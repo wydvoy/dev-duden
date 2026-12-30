@@ -209,7 +209,7 @@
 **Simple:** In a packed stadium, hundreds of phones share the Wi-Fi, and each gets its turn without everyone shouting at once.
 
 ### 802.11be (Wi-Fi 7)
-**Meaning:** Upcoming wireless standard operating in 2.4, 5, and 6 GHz bands, delivering extreme throughput with Preamble Puncturing.
+**Meaning:** The Wi-Fi generation marketed as Wi-Fi 7, with devices certified since 2024 and the standard published in 2025. It uses the 2.4, 5 and 6 GHz bands, channels up to 320 MHz and multi-link operation, which uses several bands at once.
 **Usage:** "802.11be delivers multi-link operation: the device can transmit on multiple bands simultaneously."
 **Related:** Preamble Puncturing, multi-link, Wi-Fi 7, throughput
 **Plain:** A Wi-Fi standard, also called Wi-Fi 7, using the 2.4, 5 and 6 GHz bands for very high speeds. It can still send data on a channel even when part of that channel is busy.
@@ -271,12 +271,12 @@
 **Plain:** The total strength of a radio signal in its strongest direction, combining the transmitter's power with how much the antenna focuses it. Rules often set a maximum.
 **Simple:** A flashlight with a focusing reflector looks much brighter straight ahead than its bulb alone, and the rules limit that brightness.
 
-### DART (Duty Cycle Mask)
-**Meaning:** Regulatory constraint on the average transmit power over time, ensuring compliance with exposure limits.
-**Usage:** "The DART ensures the average power: stays within the permitted mask."
-**Related:** Regulatory, average power, mask, compliance
-**Plain:** A rule limiting a radio's average transmit power over time, so devices stay within allowed exposure limits even if they send short strong bursts.
-**Simple:** A kid may shout now and then, but over the whole afternoon the noise must stay below the house limit.
+### duty cycle limit (airtime limit)
+**Meaning:** A regulatory rule on how much of the time a radio may transmit in a band. In parts of the European 868 MHz band the limit is 1 percent, or 36 seconds per hour, which shapes how often LoRa devices may send.
+**Usage:** "At this data rate each message takes two seconds, so the 1 percent duty cycle limit allows 18 an hour."
+**Related:** LoRa / LoRaWAN, ISM band, airtime fairness, regulatory domain
+**Plain:** A rule that says a radio may only send for a small share of the time, so that many devices can share the same frequencies.
+**Simple:** In a crowded meeting everyone may speak for only half a minute per hour.
 
 ### Spectral Mask
 **Meaning:** Regulatory limit on out-of-band emissions, ensuring the signal does not spill into adjacent channels.

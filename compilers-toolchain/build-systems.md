@@ -958,11 +958,11 @@
 **Simple:** The BUILD file is like a recipe list. It says which ingredients (files) are needed for each dish (program part) in the kitchen (project folder).
 
 ### WORKSPACE (bazel workspace)
-**Meaning:** The root definition of a Bazel workspace declaring external repositories and toolchains.
-**Usage:** "declare the external repository in the WORKSPACE file."
-**Related:** Bazel, toolchain, external dependency
-**Plain:** The WORKSPACE file marks the root of a Bazel project. It declares the outside code repositories and toolchains, meaning compiler sets, that the project uses.
-**Simple:** You open the project's top folder and add an outside library to the WORKSPACE file. Bazel then knows to fetch it for the build.
+**Meaning:** The file that used to mark the root of a Bazel project and declare its external dependencies. Bzlmod with a MODULE.bazel file replaced it; Bazel 8 switched WORKSPACE off by default and Bazel 9 removed it.
+**Usage:** "Bazel 9 ignores the WORKSPACE file, so move the dependency to MODULE.bazel."
+**Related:** Bzlmod, Bazel, external repository, toolchain
+**Plain:** An older file that listed the outside code a Bazel project needs. Newer versions of Bazel use a different file instead.
+**Simple:** The old address book is no longer read, so every contact has to be copied into the new one.
 
 ### external repository (declared dependency)
 **Meaning:** Third-party code fetched or referenced from outside the workspace with a pinned version.

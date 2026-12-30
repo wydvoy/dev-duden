@@ -68,12 +68,12 @@
 **Plain:** IKEv2 is the second version of the protocol for agreeing on IPsec keys and settings. It is more secure, handles home routers that share one address, and improves key exchange.
 **Simple:** A newer lock model is harder to break and still works when many houses share one front door.
 
-### NAT-D (NAT Discovery)
-**Meaning:** IKE mechanism detecting and traversing NAT devices, using keepalive messages to maintain the tunnel.
-**Usage:** "NAT-D keeps the tunnel alive: the keepalive packets traverse the NAT."
-**Related:** IKE, NAT, keepalive, traversal
-**Plain:** NAT discovery lets IKE notice when a router that rewrites addresses sits between the two devices. It adapts the tunnel to pass through and sends small keep-alive messages to keep it open.
-**Simple:** A visitor notices the building has a front desk redirecting calls, so they phone regularly to keep the line from being cut.
+### NAT-D (NAT detection payload)
+**Meaning:** The IKE payload used to find out whether a NAT device sits between two VPN peers. Each side sends hashes of the addresses and ports it sees; if they don't match on the other end, the peers switch to NAT traversal and wrap ESP in UDP port 4500.
+**Usage:** "The NAT-D hashes don't match, so there is a NAT in between and the tunnel moves to port 4500."
+**Related:** IKE, NAT traversal, ESP, IKE Keepalive
+**Plain:** A check at the start of a VPN connection that shows whether a router on the way rewrites addresses. If so, both sides switch to a method that passes through it.
+**Simple:** Both people write down the return address they expect. If the envelope shows another one, someone relabeled it on the way.
 
 ### Quick Mode
 **Meaning:** IKE Phase 2 exchange negotiating IPsec SAs, following Main Mode or Aggressive Mode Phase 1.

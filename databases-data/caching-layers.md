@@ -193,8 +193,8 @@ In-memory caches between clients and the database: patterns for loading, invalid
 **Plain:** Items are spread across several cache machines by working out a number from each item's name (a hash). The load, including busy items, is shared, and losing one machine affects only its share.
 **Simple:** A school sorts lockers by surname into five hallways. If one hallway closes, only students with those surnames are moved.
 
-### cache node failure / cache eviction storm omitted in practice
-**Meaning:** A sudden loss or flush of a cache node whose keys all miss at once in front of the database.
+### cache node failure
+**Meaning:** The sudden loss of a cache server, so that every key it held misses at once and the load falls on the database. Consistent hashing, replicas and request limits keep the damage small.
 **Usage:** "A cache node failure became a database incident within seconds."
 **Related:** cache stampede, cold cache, connection pool
 **Plain:** A cache machine suddenly fails or is wiped. Every item it held misses at once, so all those requests pour onto the database together.

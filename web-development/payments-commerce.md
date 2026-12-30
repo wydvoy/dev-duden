@@ -3,10 +3,10 @@
 Card compliance, tokenisation, strong customer authentication, payment lifecycles, and fraud vocabulary.
 
 ### PCI DSS (Payment Card Industry Data Security Standard)
-**Meaning:** The card-brand security standard governing anyone storing, processing, or transmitting card data, with four compliance levels by transaction volume. Scope reduction via a compliant processor is the usual strategy.
+**Meaning:** The security standard for anyone who stores, processes or transmits card data, currently version 4.0.1. The card brands sort merchants into levels by yearly transactions, which decides how compliance is proven. Hosted payment fields keep most card data away from your systems and cut the effort.
 **Usage:** "PCI DSS scope is the whole game: hosted fields keep us SAQ-A."
 **Related:** SAQ, cardholder data, tokenisation
-**Plain:** A security standard set by the card companies for anyone who stores, handles or sends card data. Businesses fall into four levels by transaction count, and most shrink their duties by using an approved payment processor.
+**Plain:** A security standard for everyone who stores, handles or sends card data. How strictly you must prove it depends on how many payments you take, and most shops reduce the work by using a payment provider.
 **Simple:** A café lets a certified payment company handle every card swipe, so the café itself has far fewer security rules to follow.
 
 ### SAQ (Self-Assessment Questionnaire)
@@ -507,10 +507,10 @@ Card compliance, tokenisation, strong customer authentication, payment lifecycle
 **Simple:** Before a bakery can take online orders, the payment company looks up its official registration and confirms who owns it.
 
 ### PSD2 (Payment Services Directive 2)
-**Meaning:** The EU directive mandating SCA, open-banking access, and licensing for payment services. It is the law behind European 3DS challenges.
-**Usage:** "PSD2 SCA exemptions decide how many challenges we send."
-**Related:** SCA, 3DS, open banking
-**Plain:** A European Union law that requires stronger identity checks for payments, lets licensed apps access bank accounts with permission, and requires payment services to be licensed. It is why European card payments often show extra bank checks.
+**Meaning:** The EU directive behind strong customer authentication, open banking access and the licensing of payment services. Its successors, PSD3 and the directly applicable Payment Services Regulation, were adopted in December 2026 and are expected to apply from about late 2028.
+**Usage:** "PSD2 still applies today, but plan the payee name check for the new regulation."
+**Related:** SCA, 3DS, open banking, PSD3 and PSR
+**Plain:** A European Union law that requires stronger identity checks for payments and lets licensed apps access bank accounts with permission. New rules that will replace it have been adopted, but don't apply yet.
 **Simple:** Because of a European law, your bank asks you to confirm in its app before an online shop can take your money.
 
 ### Open banking (payment initiation)

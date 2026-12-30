@@ -236,11 +236,11 @@
 **Plain:** The simplest bulge-free shape that wraps around a set of points. It is used as a simpler collision shape for detailed objects.
 **Simple:** Stretch a rubber band around a handful of pins and it snaps into the tightest outline with no dents.
 
-### concav collision mesh
-**Meaning:** A concave collider constructed from multiple convex shapes (e.g., hierarchy of boxes or spheres).
-**Usage:** "The concav collision mesh uses a hierarchy of 15 convex hulls; it closely follows the visual geometry without being too expensive."
-**Related:** convex hull, convex decomposition, visual mesh, collision performance
-**Plain:** A collision shape with dents or hollows, built by combining several simple bulge-free shapes, such as boxes or spheres.
+### concave collision mesh
+**Meaning:** A collision shape with dents or hollows. Physics engines usually allow a true concave triangle mesh only for static objects, so moving objects get an approximation made of several convex shapes.
+**Usage:** "The bowl needs a concave collision mesh, so split it into 15 convex hulls or the marble will sit on an invisible lid."
+**Related:** convex hull, convex decomposition, compound collider, mesh collider
+**Plain:** A collision shape with dents or hollows. For moving objects it is usually built from several simple shapes without dents.
 **Simple:** A bowl's shape is built from several small blocks stuck together, so a marble can roll around inside it.
 
 ### collision pair
@@ -498,7 +498,7 @@
 ### mesh collider (triangle mesh collider)
 **Meaning:** A collider built directly from an arbitrary triangle mesh, giving exact collision against complex geometry. Concave mesh colliders are usually limited to static or kinematic bodies and cost more than primitive shapes.
 **Usage:** "Use a mesh collider for the cave walls, but never on the moving rocks."
-**Related:** collider (collision shape), convex hull, concav collision mesh, primitive colliders (box, sphere, capsule collider)
+**Related:** collider (collision shape), convex hull, concave collision mesh, primitive colliders (box, sphere, capsule collider)
 **Plain:** An invisible collision shape that exactly follows the surface of a detailed 3D model. It is precise but slow, so it is used mainly on things that don't move.
 **Simple:** Like a mould pressed exactly around a statue, compared with just putting the statue in a box.
 

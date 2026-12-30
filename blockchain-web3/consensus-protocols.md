@@ -13,8 +13,8 @@
 **Simple:** Players bet chips to take turns building levels. The more chips you have, the more likely you get to build, but it's still random.
 
 ### Finality
-**Meaning:** The point after which a block or transaction cannot be reversed or modified, even by a majority of the network, providing certainty for applications.
-**Usage:** "Finality ensures that once a payment is confirmed, it cannot be double-spent."
+**Meaning:** The point after which a block or transaction can be treated as irreversible. Depending on the chain, it is guaranteed by the protocol as long as enough validators are honest, or it only becomes more certain with every new block.
+**Usage:** "Wait for finality before you release the goods, one confirmation can still be reversed."
 **Related:** Probabilistic finality, deterministic finality, reorg
 **Plain:** Finality is the point after which a block is treated as permanent. Reversing it is either ruled out by the protocol or would cost an attacker enormous sums.
 **Simple:** A shop marks your payment "final" once the network locks it in. After that, you can't take the payment back and keep the goods.
@@ -117,13 +117,6 @@
 **Plain:** Safety in blockchain means that all honest participants agree on the final state, preventing conflicting versions of history from being confirmed at the same time.
 **Simple:** Two clerks try to record different final totals. The rules accept only one, so every honest clerk ends up with the same ledger.
 
-### Samurai (Sync Committee)
-**Meaning:** A committee of validators selected pseudo-randomly in each period to serve as light-client signers, updating header information for clients without running full nodes.
-**Usage:** "The sync committee of 512 validators signs block headers every period for light client updates."
-**Related:** Validator, period, light client, header
-**Plain:** A small group of validators (computers that check new blocks) is picked at random for each period. They sign summaries of recent blocks so lightweight apps can follow the chain without storing all of it.
-**Simple:** A rotating panel of referees signs each day's scoreboard, so fans at home trust the score without watching every game.
-
 ### Casper FFG (Friendly Finality Gadget)
 **Meaning:** Ethereum's finality gadget that overlays PoS checkpoints on the block chain, allowing validators to vote on epoch-boundary blocks for economic finality via supermajority.
 **Usage:** "Casper FFG finalizes epochs when two-thirds of validators check-in with Casper votes."
@@ -180,12 +173,12 @@
 **Plain:** A hard fork is a rule change that older software cannot follow. If some nodes upgrade and others do not, the network splits into two chains with different rules.
 **Simple:** A club adopts new rules that clash with the old rulebook. Members who switch and those who keep the old book play separate games.
 
-### Baton Change (Chain Reorganization Depth)
-**Meaning:** The depth (number of blocks) of a reorganization, indicating how many blocks were orphaned when the network switched to a competing fork.
-**Usage:** "The reorg depth reached 12 blocks before the honest chain took over again."
+### reorg depth (chain reorganization depth)
+**Meaning:** The number of blocks dropped from the end of a chain when the network switches to a competing branch. Applications choose their number of confirmations so that a reorg of the usual depth can't undo a payment.
+**Usage:** "The deepest reorg this year had a depth of two, so twelve confirmations are more than enough."
 **Related:** Reorg, fork, finality, depth
 **Plain:** When a network drops its current chain for a competing one, this number counts how many recent blocks were thrown away in the switch.
-**Simple:** You stacked five cards, then the dealer says another stack wins. You remove your top three cards, so the depth is three.
+**Simple:** You stacked five cards, then another stack wins. You remove your top three cards, so the depth is three.
 
 ### Block Propagation
 **Meaning:** The process by which a newly produced block spreads across the network via gossip protocols, with speed affecting orphan rates and consensus efficiency.
@@ -251,8 +244,8 @@
 **Simple:** A class bookmarks the first page of each chapter. Students vote on the bookmarks, so everyone agrees which version of the book to follow.
 
 ### Sync Committee
-**Meaning:** A rotating committee of 512 validators per period (256 epochs) that sign block headers for light clients, enabling lightweight chain verification.
-**Usage:** "Light clients verify headers signed by the current sync committee members."
+**Meaning:** A group of 512 Ethereum validators, chosen at random for a period of 256 epochs, or about 27 hours, that signs the block header in every slot. Light clients follow the chain by checking these signatures.
+**Usage:** "The light client only checks the headers signed by the current sync committee."
 **Related:** Light client, validator, header, period
 **Plain:** A sync committee is a group of 512 validators, replaced every 256 epochs, that signs block headers. Light clients rely on these signatures to check the chain without downloading every block.
 **Simple:** A phone can't read a whole ledger. It checks the signatures of 512 chosen signers on each page's summary, and trusts pages they signed.
@@ -356,10 +349,10 @@
 **Simple:** Several banks share one record book, and only they may add records. A bank that cheats would be exposed by name and lose its reputation.
 
 ### Proof of History (PoH)
-**Meaning:** A verifiable delay function (VDF) used by Solana to timestamp events, providing a shared clock for ordering without relying solely on network message propagation time.
-**Usage:** "PoH creates a cryptographic clock that timestamps each transaction as it enters the validator."
-**Related:** Solana, VDF, timestamps, ordering
-**Plain:** Proof of History, used by Solana, is a chain of calculations that must run one step after another. Where an event appears in that chain proves its order, without waiting for network messages.
+**Meaning:** A chain of SHA-256 hashes computed one after another that Solana used as a shared clock to order transactions before consensus. It was never a consensus method by itself, and the Alpenglow upgrade of October 2026 removed it from consensus and replaced it with local timers.
+**Usage:** "That guide still explains Solana with Proof of History, but since Alpenglow the validators vote without it."
+**Related:** Solana, Alpenglow, SHA-256, verifiable delay function
+**Plain:** A chain of calculations that must run one after another, which Solana used to prove the order of events. A 2026 upgrade replaced it with a simpler method.
 **Simple:** Each step in a long chain of calculations needs the previous result. An entry stamped at step 500 must come after one at step 200.
 
 ### Proof of Elapsed Time (PoET)
@@ -508,13 +501,6 @@
 **Related:** Epoch, activation queue, exit queue
 **Plain:** A blockchain network limits how many validators can join or leave in each period. This prevents sudden changes that might disrupt the network's stability.
 **Simple:** A club door lets only a few people in or out each round, so the membership never changes too suddenly.
-
-### Inactivity Leak (continued)
-**Meaning:** A mechanism that drains stake from offline validators when the chain cannot finalize, restoring finality by reducing the weight of absent validators.
-**Usage:** "The extended inactivity leak eventually drained enough offline stake to resume finalization."
-**Related:** Liveness, finality, validator balance
-**Plain:** When a blockchain cannot finalize blocks because too many validators are offline, the network gradually drains the offline validators' stake. Their weight shrinks until the remaining validators can finalize again.
-**Simple:** A club can't approve anything because too many members stopped showing up. Over time, absent members' voting shares shrink until those present can approve again.
 
 ### Slash
 **Meaning:** To penalize a validator's stake for provable misbehavior (double-signing, surround voting) by burning tokens, deterring attacks.

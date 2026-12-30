@@ -57,9 +57,9 @@
 **Simple:** A post office stamps the date on your letter, so later everyone knows you signed it while your ID card was still valid.
 
 ### SmartScreen
-**Meaning:** Windows' reputation-based warning for downloads and installers from unrecognized publishers.
-**Usage:** "SmartScreen warned until downloads crossed the internal threshold."
-**Related:** reputation, EV certificate, MOTW
+**Meaning:** Windows' reputation check that warns about downloads and installers it does not know. Reputation builds up per file and per signing certificate through clean downloads, and an EV certificate no longer gives a head start.
+**Usage:** "Sign every build with the same certificate, so SmartScreen reputation carries over to the next release."
+**Related:** reputation, code signing, EV certificate, Mark of the Web
 **Plain:** A Windows feature that shows a warning before running downloads or installers from publishers it doesn't recognize yet, based on how trusted they are.
 **Simple:** You download a brand-new game from a tiny studio, and Windows pops up "Are you sure?" before letting it run.
 

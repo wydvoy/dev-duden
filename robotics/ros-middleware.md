@@ -54,10 +54,10 @@
 ## Middleware and Transport
 
 ### DDS
-**Meaning:** Data Distribution Service, the underlying middleware protocol that ROS 2 uses for inter-process communication.
-**Usage:** "The QoS reliability policy is set to Reliable for the /tf topic."
+**Meaning:** Data Distribution Service, an open publish and subscribe standard for real-time systems. ROS 2 uses it by default to deliver messages between nodes, with settings for reliability and automatic discovery.
+**Usage:** "The nodes don't see each other because DDS discovery uses multicast and the Wi-Fi blocks it."
 **Related:** QoS, Domain, RTPS, Discovery
-**Plain:** The underlying communication standard that ROS 2 (a robot software toolkit) uses to pass messages between its programs.
+**Plain:** An open standard for passing messages between programs. ROS 2 (a robot software toolkit) uses it by default.
 **Simple:** Behind the scenes, a postal service moves all the letters between houses so neighbors just drop them in a box.
 
 ### QoS
@@ -200,10 +200,10 @@
 **Simple:** You open rviz to watch a robot move around a room, seeing its path and sensors on the screen.
 
 ### Gazebo
-**Meaning:** A physics-based robotics simulator that publishes ROS topics from simulated sensors and actors.
-**Usage:** "The Gazebo world publishes model states so the controller can read simulated joint values."
-**Related:** Simulation, Physics, Plugin, Model
-**Plain:** A physics-based robot simulator whose pretend sensors and objects send out data on ROS channels, just like real ones would.
+**Meaning:** A physics-based robot simulator with simulated sensors that exchanges data with ROS through a bridge. The original version, Gazebo Classic, reached end of life in January 2025; the current Gazebo was called Ignition for a time.
+**Usage:** "This package targets Gazebo Classic, so port the plugins to the new Gazebo first."
+**Related:** Simulation, Physics, Plugin, ROS 2
+**Plain:** A robot simulator with realistic physics and pretend sensors that work with ROS. An older and a newer version share the name.
 **Simple:** A driving video game where the virtual car's speedometer feeds a real dashboard app.
 
 ### Simulation
@@ -325,10 +325,10 @@
 ## ROS 2 Specific
 
 ### ROS 2
-**Meaning:** The second generation of the Robot Operating System, built on DDS with real-time and security features.
+**Meaning:** The second generation of the Robot Operating System, with no central master, configurable delivery quality, security features and support for real-time work. It communicates over DDS by default and can use other middleware such as Zenoh.
 **Usage:** "We migrated the fleet from ROS 1 Noetic to ROS 2 Humble."
 **Related:** ROS 1, DDS, Node, QoS
-**Plain:** The second version of the Robot Operating System, a robot software toolkit built on the DDS messaging standard with real-time and security features.
+**Plain:** The second version of the Robot Operating System, a toolkit for robot software. Its programs find each other without a central server and can use different messaging systems.
 **Simple:** A robot company upgrades all its robots' shared software to a newer version that talks more reliably and safely.
 
 ### Component
@@ -427,10 +427,10 @@
 **Simple:** An older office where every phone call goes through one switchboard operator first.
 
 ### Noetic
-**Meaning:** The last ROS 1 distribution, released in 2020.
-**Usage:** "The warehouse fleet still runs on Noetic for hardware compatibility."
-**Related:** ROS 1, Distribution, LTS
-**Plain:** The final version of ROS 1, released in 2020.
+**Meaning:** The last ROS 1 distribution, released in 2020. Its support ended in May 2025, so ROS 1 no longer gets official updates.
+**Usage:** "The warehouse fleet still runs Noetic, so plan the move to ROS 2 before the next audit."
+**Related:** ROS 1, Distribution, ROS 2, end of life
+**Plain:** The final version of ROS 1, released in 2020. It has not received updates since May 2025.
 **Simple:** The last model of a phone line before the company switched to an all-new design.
 
 ### Humble
@@ -441,11 +441,11 @@
 **Simple:** A phone model the maker promises to keep updating for years, so businesses keep buying it.
 
 ### Iron
-**Meaning:** A ROS 2 long-term support distribution released in 2023.
-**Usage:** "We deploy Iron for new customers needing longer support."
+**Meaning:** The ROS 2 distribution released in May 2023, a regular release with short support that ended in late 2024. The neighboring long-term releases are Humble and Jazzy.
+**Usage:** "The robot still runs Iron, which no longer gets fixes, so move it to Jazzy."
 **Related:** ROS 2, Distribution, Humble, Jazzy
-**Plain:** A ROS 2 version released in 2023.
-**Simple:** A newer phone model that came out the year after the previous one.
+**Plain:** A ROS 2 version from 2023 that was only supported for about a year and a half.
+**Simple:** A phone model that got updates for a short time, while the ones before and after it are supported for years.
 
 ### Jazzy
 **Meaning:** A ROS 2 long-term support distribution released in 2024.
@@ -608,10 +608,10 @@
 **Simple:** A note says "the cup is one step ahead" and is labeled "from the camera's view," so everyone knows which way ahead is.
 
 ### Sequence Number
-**Meaning:** A monotonically increasing integer in the message header for ordering and loss detection.
-**Usage:** "The sequence number jumps from 1024 to 1027, indicating dropped frames."
+**Meaning:** A counter that rises with every message, used to detect lost or reordered ones. ROS 1 had it as the seq field of the standard header; ROS 2 removed that field, so messages that need a counter must define their own.
+**Usage:** "Add our own sequence number to the message, the ROS 2 header doesn't have one."
 **Related:** Header, Message, Ordering, Loss
-**Plain:** A counter in each message's header that only goes up. Receivers use it to put messages in order and to notice when some went missing.
+**Plain:** A counter that goes up with every message, so the receiver notices missing or swapped ones. ROS 2 no longer adds it automatically.
 **Simple:** Pages arrive numbered 4, 5, 8. You instantly know pages 6 and 7 got lost.
 
 ### Robot Operating System (ROS)

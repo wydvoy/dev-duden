@@ -420,8 +420,8 @@
 **Plain:** An app icon made of a front layer and a back layer, which the home screen cuts into its own shape, so icons look consistent across phone brands.
 **Simple:** On one phone every icon is a circle, on another every icon is a rounded square, all from the same two layers.
 
-### Gradient / Build Variants (Product Flavors)
-**Meaning:** Build variants combining build type and product flavor dimensions, such as debug/free and release/paid. Variants swap source sets, manifests, and Gradle config.
+### Build Variants (Gradle build types, product flavors)
+**Meaning:** The versions of an Android app that Gradle builds by combining a build type, such as debug or release, with product flavors, such as free or paid. Each variant can have its own code, resources, manifest entries and settings.
 **Usage:** "The dev flavor points at staging; the release flavor needs the real keys."
 **Related:** Gradle, Build Type, Source Set, Manifest Merger
 **Plain:** Different versions of an app built from one project by combining a build type, like debug or release, with a flavor, like free or paid. Each can swap code, settings and manifest.

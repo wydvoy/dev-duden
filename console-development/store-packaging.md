@@ -196,17 +196,10 @@
 **Plain:** The console maker checks a game's store page, details and files for correct logos, age ratings and rule-following. This is separate from the technical testing of the game.
 **Simple:** The store rejects a game's page because its title uses another company's brand name without permission.
 
-### branding rules (trademark and logo rules)
-**Meaning:** Platform constraints on logos, trademarks, splash screens and cross-promotion in packages and store metadata. Unapproved branding fails legal or store review.
-**Usage:** "The branding rules removed the rival store badge from the pause menu."
-**Related:** store review, legal review, splash screen, certification
-**Plain:** Console rules about logos, brand names, opening screens and advertising other products, both in the game and on its store page. Using brands without approval fails review.
-**Simple:** A game's pause menu shows a rival store's logo, so the team has to remove it before release.
-
 ### splash screen (title screen, launch logo)
 **Meaning:** Mandatory or permitted logo screens shown at launch, subject to duration and skippability rules. Splash screens are platform-controlled, not free branding space.
 **Usage:** "Splash screen requirements cap the logo sequence and forbid blocking input."
-**Related:** branding rules, boot time, first-frame failure, certification
+**Related:** advertising and branding rules, boot time, first-frame failure, certification
 **Plain:** The logo screens shown when a game starts, with rules on how long they last and whether players can skip them. The console controls these; they aren't free advertising space.
 **Simple:** You start a game, see two quick company logos, press a button, and jump to the menu.
 
@@ -360,23 +353,16 @@
 ### store policies (platform store rules)
 **Meaning:** Platform rules governing store listings, content, pricing, updates and user communication. Policies are enforced at review and can require changes.
 **Usage:** "Store policies rejected the listing for an unapproved cross-promotion banner."
-**Related:** store review, branding rules, store listing, certification
+**Related:** store review, advertising and branding rules, store listing, certification
 **Plain:** The console maker's rules for store pages, content, prices, updates and how games talk to players. They are checked during review and can force changes.
 **Simple:** The store refuses a game's page until the team removes a banner advertising another product.
 
 ### cross-promotion (cross-platform promotion)
 **Meaning:** Platform restrictions on promoting other stores, platforms or payment options in a title. Cross-promotion rules differ sharply between PC and consoles.
 **Usage:** "Cross-promotion rules forbid the PC store link inside the console pause menu."
-**Related:** branding rules, store policies, store listing, certification
+**Related:** advertising and branding rules, store policies, store listing, certification
 **Plain:** Console rules limiting how much a game can advertise other stores, systems or payment options. These rules are much stricter on consoles than on computers.
 **Simple:** A console game's menu can't show a link saying 'Buy cheaper on our website'.
-
-### age gate (age verification)
-**Meaning:** Platform or regional mechanisms verifying a user's age before granting access to mature content. Age gates affect store listings and sometimes in-title flows.
-**Usage:** "The age gate blocked the mature content until the user confirmed age."
-**Related:** age rating, region codes, platform services, parental controls
-**Plain:** A check that a player is old enough before showing grown-up content, set by the console or local laws. It affects store pages and sometimes screens inside the game.
-**Simple:** Before showing a scary game's trailer, the store asks for your birth date.
 
 ### parental controls (family controls)
 **Meaning:** Platform features allowing guardians to restrict play time, content ratings and purchases for child accounts. Games must respect parental-control signals.
@@ -402,7 +388,7 @@
 ### marketing assets (store imagery)
 **Meaning:** Platform-required screenshots, trailers, logos and artwork for store listings, subject to resolution and branding rules. Marketing assets are reviewed separately from the package.
 **Usage:** "The marketing assets failed store review because the screenshot had debug UI."
-**Related:** store listing, branding rules, store review, certification
+**Related:** store listing, advertising and branding rules, store review, certification
 **Plain:** The screenshots, trailers, logos and artwork a console store requires for a game's page, with rules on size and branding. They are reviewed separately from the game.
 **Simple:** The store rejects a screenshot because a testing menu is visible in the corner, so the team takes a new one.
 

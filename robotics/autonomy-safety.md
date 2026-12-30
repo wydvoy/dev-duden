@@ -507,17 +507,17 @@
 ## Standards and Compliance
 
 ### ISO 10218
-**Meaning:** The international safety standard for industrial robots and robot cells.
-**Usage:** "ISO 10218-2 governs robot cell integration and safeguarding."
+**Meaning:** The international safety standard for industrial robots, with part 1 for the robot and part 2 for applications and cells. The 2025 edition added more explicit safety functions and took in the rules for collaborative use from ISO/TS 15066.
+**Usage:** "Check the cell against ISO 10218-2 from 2025, the old edition said less about collaborative use."
 **Related:** Industrial Robot Safety, ANSI/RIA
 **Plain:** The international safety standard for industrial robots and the work areas built around them.
 **Simple:** Before a factory switches on a new robot arm, inspectors check its fences and stop buttons against one official robot safety rulebook.
 
 ### ISO/TS 15066
-**Meaning:** Technical specification detailing collaborative operation requirements and biomechanical limits.
+**Meaning:** A 2016 technical specification for collaborative robots, best known for its force and pressure limits per body region. Its content has been taken into the 2025 edition of ISO 10218.
 **Usage:** "ISO/TS 15066 table sets quasi-static contact force limits per body region."
 **Related:** Cobot, PFL, Biomechanical Limits
-**Plain:** A technical rulebook describing how robots and people can safely work together, including limits on how hard a robot may press on different body parts.
+**Plain:** A technical rulebook on how robots and people can safely work together, including how hard a robot may press on different body parts. Its rules are now part of the main robot safety standard.
 **Simple:** A rulebook says a helper robot may push gently on a hand but much more softly on a face, so it is set accordingly.
 
 ### ISO 12100
@@ -556,10 +556,10 @@
 **Simple:** A robot-car company writes, 'Our car stops for walkers,' then attaches test results proving it, as the rulebook requires.
 
 ### Machinery Directive
-**Meaning:** EU legislation (2006/42/EC, new regulation 2023/1230) governing machinery safety and CE marking.
-**Usage:** "Machinery Directive essential requirements drive the technical file."
+**Meaning:** The EU directive 2006/42/EC on the safety of machinery and its CE marking. Regulation (EU) 2023/1230 replaces it from 20 January 2027 and adds rules on software, cybersecurity and self-changing behavior.
+**Usage:** "Machines we place on the market after 20 January 2027 fall under the new regulation, not the Machinery Directive."
 **Related:** CE Marking, EU Regulation, Compliance
-**Plain:** European Union law that sets the safety requirements machines must meet. It has been updated by a newer regulation and ties into the CE mark.
+**Plain:** The European Union law on machine safety and the CE mark. A new regulation replaces it in January 2027.
 **Simple:** Before selling a packing robot in Europe, a company must show it meets the region's machine safety rules.
 
 ### CE Marking

@@ -291,13 +291,6 @@ The non-relational families (document, key-value, wide-column and graph) and the
 **Plain:** A way to process records in MongoDB, a document database, by passing them through a chain of steps like filter, group and reshape.
 **Simple:** An assembly line where items are filtered, sorted into bins and then counted at the end.
 
-### BASE (basically available, soft state, eventually consistent)
-**Meaning:** A consistency model, contrasted with ACID, in which a distributed store favors availability, lets state be temporarily inconsistent across replicas and guarantees replicas converge eventually.
-**Usage:** "The store is BASE, so a read right after a write can return the old value."
-**Related:** ACID, eventual consistency, CAP theorem (consistency, availability, partition tolerance)
-**Plain:** A design approach where a database stays available and fast, accepting that copies may briefly disagree before catching up.
-**Simple:** Shared notes sync later: you may briefly see an old version, but all devices match in the end.
-
 ### BSON (Binary JSON)
 **Meaning:** A binary encoding of JSON-like documents used by MongoDB for storage and wire transfer. It adds types JSON lacks, such as dates, binary data, 64-bit integers, decimals and ObjectId.
 **Usage:** "The ID is a BSON ObjectId, so convert it before comparing it to the string from the URL."

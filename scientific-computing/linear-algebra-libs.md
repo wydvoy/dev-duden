@@ -595,13 +595,6 @@
 **Plain:** When work consists of thousands of tiny calculations, the cost of starting each one can exceed the work itself. The fix is grouping or merging them into fewer, larger jobs.
 **Simple:** Driving to the store separately for each grocery item takes forever; one trip with the full list is far faster.
 
-### MAGMA / hybrid dense solver concepts
-**Meaning:** Splitting dense factorisations between CPU panels and GPU bulk updates.
-**Usage:** "Hybrid dense solvers hide the latency-bound panel on the CPU."
-**Related:** look-ahead, panel factorisation, GPU offloading, blocked algorithm
-**Plain:** Splitting a big equation-solving job so the main processor handles the small step-by-step parts while the graphics chip does the large bulk updates, so neither sits idle waiting.
-**Simple:** One person measures and marks each board while a crew with power saws cuts stacks of already marked boards.
-
 ### low-rank approximation (rank-k approximation)
 **Meaning:** Approximating a matrix by its top-k singular components, minimising Frobenius/spectral error.
 **Usage:** "A rank-50 low-rank approximation stored the covariance in megabytes."

@@ -103,9 +103,9 @@
 **Plain:** Shiny highlights on a surface break into jagged or flickering spots because the shine is checked at too few points to capture its tiny, sharp shape.
 **Simple:** A polished sword turns in your hand, and its bright gleam sparkles and jitters in little dots instead of gliding smoothly.
 
-### z-fighting (texture acne)
-**Meaning:** Visible pixel-level fighting between two geometry layers occupying the same depth range, typically from insufficient precision.
-**Usage:** "Z-fighting between the baseboard and the floor tile; we offset the Z slightly or increase depth precision."
+### z-fighting (depth fighting)
+**Meaning:** Flickering where two surfaces lie at almost the same depth, so limited depth precision makes different pixels pick a different winner each frame. Fixes are separating the surfaces, a depth bias, moving the near plane out or using reversed Z.
+**Usage:** "The baseboard is z-fighting with the wall, so move it out a few millimetres or push the near plane further away."
 **Related:** depth buffer precision, near/far planes, floating-point depth, offset
 **Plain:** Two surfaces sit at almost exactly the same depth, so the renderer can't tell which is in front. Pixels flip between them and the surfaces flicker.
 **Simple:** A poster is glued flat to a wall. As you walk past, patches of wall and poster flicker through each other.

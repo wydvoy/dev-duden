@@ -31,7 +31,7 @@ Terms for SLO/SLI management, incident response and reliability engineering.
 **Simple:** Your phone battery drops from full to half in an hour instead of a day. At that pace it'll die by lunch.
 
 ### SLA (service level agreement)
-**Meaning:** A formal commitment to customers that defines penalties or remedies if service levels are not met. SLOs drive SLA targets; SLIs measure them.
+**Meaning:** A formal commitment to customers about a service level, with remedies such as service credits if it is missed. The internal target, the SLO, is usually set stricter, and SLIs are the measurements behind both.
 **Usage:** "The SLA guarantees 99.5 percent monthly uptime; the SLO is stricter at 99.9 percent."
 **Related:** SLO, SLI, penalty, remediation
 **Plain:** A formal promise to customers states what level of service they'll get and what they receive, like refunds or credits, if it's not met. Internal targets and measurements back up this promise.
@@ -239,13 +239,6 @@ Terms for SLO/SLI management, incident response and reliability engineering.
 **Related:** load shedding, backpressure, degraded mode, circuit breaker
 **Plain:** When overloaded, a service deliberately turns away a small share of requests, usually right at the entrance, so it stays healthy for everyone else. It's one way of shedding extra load.
 **Simple:** A packed club lets most people in but turns a few away at the door, so the dance floor doesn't get crushed.
-
-### service level agreement
-**Meaning:** A formal contract between a service provider and customer that defines expected service levels and remedies. SLOs are the internal target; SLIs are the measurement.
-**Usage:** "The SLA promises 99.5 percent monthly uptime with service credits for missed targets."
-**Related:** SLO, SLI, penalty, remediation
-**Plain:** A formal contract between a provider and a customer sets out the expected level of service and what the customer gets if it isn't met. Internal targets and measurements support it.
-**Simple:** Your gym contract promises the pool is open daily; when it's closed for a week, you get a month free.
 
 ### five whys (5 whys)
 **Meaning:** A root cause technique that asks "why" repeatedly until the answer is something the team can fix. It is quick, but follows a single chain, while incidents usually have several contributing causes.

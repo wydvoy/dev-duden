@@ -76,10 +76,10 @@
 **Simple:** A museum lets visitors attach approved sensors to exhibits. The sensors report what happens, but a guard checks each one first so nothing gets damaged.
 
 ### bpf_trace_printk
-**Meaning:** An eBPF helper that prints to the kernel log; used for debugging eBPF programs.
-**Usage:** bpf_trace_printk writes to /sys/kernel/debug/tracing/trace_pipe, not to dmesg.
-**Related:** eBPF, dmesg, Debug Output
-**Plain:** bpf_trace_printk is a helper that lets an eBPF program (a small program running inside the operating system's core) write text messages to a kernel log, so developers can follow what it is doing while fixing bugs.
+**Meaning:** An eBPF helper that writes a formatted debug message to the kernel's trace buffer. It is slow and shared by all programs, so it is meant for debugging only; the bpf_printk macro is the usual way to call it.
+**Usage:** "The output of bpf_trace_printk isn't in dmesg, read trace_pipe instead."
+**Related:** eBPF, trace_pipe, ftrace, ring buffer
+**Plain:** A helper that lets an eBPF program (a small program running inside the operating system's core) write short messages to a shared trace log while developers look for bugs.
 **Simple:** A robot inside a sealed factory can't talk to you, so it scribbles notes on a whiteboard you can read through the window.
 
 ### Oops
@@ -237,10 +237,10 @@
 **Simple:** You set a kitchen timer for later. When it rings, you take the cake out, while doing other things meanwhile.
 
 ### Tasklet
-**Meaning:** A deferred function that runs at softirq level; similar to DPCs in Windows.
-**Usage:** Tasklets are scheduled with tasklet_schedule and run in interrupt context.
-**Related:** Softirq, Interrupt Context, Scheduled
-**Plain:** A tasklet is a function the kernel puts off running until shortly after an interrupt (an urgent hardware signal) is handled. It runs in a quick, deferred stage similar to Windows DPCs.
+**Meaning:** A small deferred function that runs in softirq context soon after an interrupt, never on two CPUs at once. It resembles a Windows DPC. Tasklets are considered deprecated, and new code should use threaded interrupts or workqueues.
+**Usage:** "Don't add another tasklet, move that work into a threaded IRQ handler."
+**Related:** Softirq, workqueue, request_irq / threaded IRQ, process context vs interrupt context
+**Plain:** A small job the kernel puts off until shortly after an urgent hardware signal is handled. New code should use newer methods instead.
 **Simple:** A receptionist quickly jots a caller's message, then files and sends it out a few minutes later when free.
 
 ### Softirq
