@@ -721,3 +721,234 @@ Identity, sessions, OAuth 2.0, OpenID Connect, tokens, MFA, passkeys, and access
 **Related:** audience, scope, access token, least privilege
 **Plain:** Swapping one digital pass for another that fits just the next door.
 **Simple:** Trading your main ticket at a desk for a wristband valid in one room.
+
+### account (user account)
+**Meaning:** The record a web app keeps for one person: a unique ID, sign-in methods such as email and password or a social login, profile data and permissions. Apps also have to support changing, disabling and deleting it.
+**Usage:** "Deleting an account should also end its sessions and revoke its API keys."
+**Related:** authentication, sign-up flow, session, account recovery
+**Plain:** An account is how a website remembers who you are between visits, with your login details and your saved things.
+**Simple:** A gym membership: your card identifies you, and your file says what you've booked and what you're allowed to use.
+
+### password policy (password requirements)
+**Meaning:** The rules a site applies when users set a password. Current guidance favors a reasonable minimum length, a generous maximum, any characters allowed and blocking known breached passwords, over forced symbols and regular expiry.
+**Usage:** "Drop the must-have-a-symbol rule, raise the minimum length and check against breach lists."
+**Related:** password strength meter, leaked password check, NIST guidelines, password hashing
+**Plain:** These are the rules for choosing a password on a website. Longer and unusual beats short with a few odd symbols.
+**Simple:** A long silly sentence you can remember is harder to guess than a short word with a 1 and an exclamation mark stuck on.
+
+### password manager (password autofill)
+**Meaning:** A browser feature or app that generates, stores and fills passwords. Sites support it with real form elements, autocomplete values such as current-password and new-password, and by not blocking pasting.
+**Usage:** "Autofill puts the email into the search box, set the autocomplete attributes on the login form."
+**Related:** autocomplete attribute, passkey, password policy, credential stuffing
+**Plain:** It's a program that remembers all your passwords and types them in for you. A good website lets it do its job.
+**Simple:** A locked key cabinet that hands you the right key at each door, so every door can have a different one.
+
+### leaked password check (Have I Been Pwned)
+**Meaning:** Rejecting passwords that already appear in known data breaches when users sign up or change them. The Have I Been Pwned password API allows this by sending only the first part of the password's hash, so the password itself never leaves your server.
+**Usage:** "Add the breach check at sign-up, half these accounts use passwords that leaked years ago."
+**Related:** credential stuffing, password policy, k-anonymity, data breach
+**Plain:** The website checks whether your chosen password is on a list of stolen ones, and asks for another if it is.
+**Simple:** Refusing to install a lock whose key is already known to have been copied and passed around among burglars.
+
+### bcrypt and Argon2 (password hash functions)
+**Meaning:** Deliberately slow, salted hash functions for storing passwords. The server saves only the result and checks a login by hashing again. Argon2id also costs a lot of memory and is a common recommendation for new systems; bcrypt only reads the first 72 bytes.
+**Usage:** "Replace that SHA-256 with Argon2id and rehash each user at their next login."
+**Related:** salt, password hashing, pepper, work factor
+**Plain:** Websites shouldn't keep your actual password. They keep a scrambled version that can't be turned back and takes real effort to guess.
+**Simple:** Mixing paint from a secret recipe takes effort. The same recipe gives the same color again, but nobody can unmix the color to read the recipe.
+
+### pepper (password pepper)
+**Meaning:** A secret value added to password hashing that is the same for many users and kept outside the database, for example in a secrets manager or hardware module. An attacker who steals only the database then can't test guesses against the hashes.
+**Usage:** "Keep the pepper in the secrets manager, not in the same table as the hashes."
+**Related:** salt, password hashing, secrets manager, HMAC
+**Plain:** An extra secret mixed into stored passwords and kept somewhere else. Someone who steals the password list alone can't work with it.
+**Simple:** A recipe copy is stolen, but one secret ingredient was never written in the book, so the dish can't be reproduced.
+
+### re-authentication (sudo mode)
+**Meaning:** Asking an already signed-in user to prove their identity again before a sensitive action, such as changing the email, deleting the account or creating an API token. The confirmation usually stays valid for a short window.
+**Usage:** "Put sudo mode in front of the billing page, a stolen session shouldn't be enough."
+**Related:** session, step-up authentication, multi-factor authentication, session hijacking
+**Plain:** Even though you're logged in, the site asks for your password or fingerprint again before doing something risky.
+**Simple:** You're already inside the bank, but moving your savings still means showing your ID at the counter.
+
+### session management (active devices list)
+**Meaning:** How a web app creates, stores, renews and ends logins. It includes secure cookies, expiry times, a new session ID at sign-in, logout that works on the server and often a page listing active devices that users can sign out.
+**Usage:** "Password reset has to kill every other session, right now old laptops stay logged in."
+**Related:** session cookie, session ID, token revocation, session fixation
+**Plain:** The website keeps track of where you're logged in, for how long, and lets you log those places out.
+**Simple:** A list of everyone holding a spare key to your apartment, with the option to take any key back.
+
+### invalid credentials message
+**Meaning:** The single, vague error shown when a login fails, whether the email is unknown or the password is wrong. It stops attackers from finding out which addresses have accounts. Sign-up and password reset should avoid revealing this too.
+**Usage:** "Don't say no user with that email, just say the email or password is incorrect."
+**Related:** account enumeration, rate limiting, password reset, login form
+**Plain:** When a login fails, the site doesn't say which part was wrong, so strangers can't find out who has an account there.
+**Simple:** A doorman who only says "you're not getting in" and never reveals whether your friend is on the guest list.
+
+### redirect URI (callback URL)
+**Meaning:** The address in your app where an external login provider sends the user back with the authorization code. It must be registered with the provider and should match exactly, so codes can't be delivered to someone else's site.
+**Usage:** "Add the preview deployment's callback URL in the Google console or login fails there."
+**Related:** OAuth, authorization code flow, redirect_uri_mismatch, open redirect
+**Plain:** After you log in through another company, this is the page it sends you back to. Only addresses registered beforehand are accepted.
+**Simple:** A courier who only delivers to the addresses on file, even if someone calls and gives a new one.
+
+### redirect_uri_mismatch
+**Meaning:** The OAuth error a login provider returns when the callback address in the request isn't one registered for the app. Typical causes are http versus https, a trailing slash, a different port or a new preview domain.
+**Usage:** "redirect_uri_mismatch on staging, the registered URL has a trailing slash and ours doesn't."
+**Related:** redirect URI, OAuth client ID, authorization code flow, environment variables
+**Plain:** The login company refuses to send you back because the website's return address doesn't exactly match the one it has on record.
+**Simple:** A parcel is refused because the ID says "12 Oak Street" and the label says "12a Oak Street".
+
+### state parameter (OAuth state)
+**Meaning:** A random value the app sends when starting an OAuth login and checks when the user returns. A missing or different value means the response doesn't belong to a login this browser started, which protects against cross-site request forgery.
+**Usage:** "Invalid state usually means the cookie holding it didn't survive the redirect."
+**Related:** OAuth, CSRF, PKCE, nonce
+**Plain:** The website hands out a random ticket number before sending you to log in elsewhere and checks it when you come back.
+**Simple:** A coat check: you only get a coat back if your ticket matches the one you were given when handing it over.
+
+### nonce (OpenID Connect nonce)
+**Meaning:** A random one-time value the app puts into an OpenID Connect login request. The provider copies it into the ID token, and the app checks that it matches, so a captured token can't be replayed in another login.
+**Usage:** "Store the nonce with the session and reject the ID token if it differs."
+**Related:** OpenID Connect, ID token, state parameter, replay attack
+**Plain:** A random number used once for one login. It shows that the proof of identity was made for this attempt and isn't an old one being reused.
+**Simple:** On a video call you ask someone to hold up a random word you just picked. An old recording couldn't show it.
+
+### token expired error (jwt expired)
+**Meaning:** The rejection you get when a token's expiry time, the exp claim, has passed. The client should get a new access token with its refresh token, or send the user to log in again, instead of retrying with the old one.
+**Usage:** "Catch the jwt expired error, refresh once and replay the request."
+**Related:** access token, refresh token, clock skew, JWT
+**Plain:** Your digital entry pass has run out. The app needs a fresh one, often without you noticing, or asks you to log in again.
+**Simple:** A day ticket at a museum: it was real yesterday, but today the gate turns it away.
+
+### signing key rotation (kid)
+**Meaning:** Regularly replacing the key that signs tokens without logging everyone out. Each token header carries a kid (key ID), and verifiers keep both old and new public keys, often fetched from a JWKS endpoint, until old tokens have expired.
+**Usage:** "Publish the new key in the JWKS first, then start signing with it."
+**Related:** JWKS, JWT, public key, token verification
+**Plain:** The secret used to stamp login passes gets swapped from time to time. For a while both the old and new stamps are accepted.
+**Simple:** A shop introduces a new voucher stamp but honors vouchers with the old stamp until they expire.
+
+### JWT secret (HS256 and RS256)
+**Meaning:** The key material behind a token's signature. With HS256 one shared secret both signs and verifies, so every verifier could also forge tokens. With RS256 a private key signs and a public key verifies. Verifiers must fix the accepted algorithm.
+**Usage:** "Use RS256 here, the other services only need to verify, they shouldn't hold the signing secret."
+**Related:** JWT, HMAC, public key cryptography, signing key rotation
+**Plain:** A website signs its login passes with a secret so nobody can fake them. Either one secret does both jobs, or one key signs and another only checks.
+**Simple:** A wax seal: with one shared stamp every checker could seal letters too, while a sample impression only lets them compare.
+
+### clock skew (leeway)
+**Meaning:** Small differences between the clocks of the server that issues a token and the one that checks it, which can make a fresh token look not yet valid or already expired. Libraries offer a leeway setting, and servers should sync time with NTP.
+**Usage:** "Token used before issued? Allow a bit of leeway and check NTP on that box."
+**Related:** NTP, JWT, token expired error, nbf claim
+**Plain:** Two computers disagree slightly about the time, so one rejects a login pass the other just created. A small tolerance fixes it.
+**Simple:** Your watch is two minutes fast, so you think the shop is closed while its clock says there's still time.
+
+### custom claim
+**Meaning:** An extra field an application adds to a token, such as a role or tenant ID, beyond the standard ones like sub and exp. The server can read it without a database lookup, but it stays unchanged until the token is renewed and is readable by whoever holds it.
+**Usage:** "Put the tenant ID in a custom claim, but don't stuff the whole permission list in there."
+**Related:** JWT, access token, role-based access control, ID token
+**Plain:** Extra information written into your login pass, such as which company you belong to, so the website doesn't have to look it up each time.
+**Simple:** A conference badge that also says "speaker": staff see it at once, but changing it means printing a new badge.
+
+### push approval (MFA push fatigue)
+**Meaning:** A second login factor where an app on your phone asks you to approve the sign-in. In push fatigue attacks, someone with a stolen password floods the user with prompts until one is accepted. Number matching, prompt limits and passkeys counter this.
+**Usage:** "Turn on number matching, people were tapping approve just to make the popups stop."
+**Related:** multi-factor authentication, number matching, passkey, TOTP
+**Plain:** Your phone asks "is this you?" when someone logs in. Never tap yes for a login you didn't start, however often it asks.
+**Simple:** A stranger rings your doorbell twenty times at night, hoping you'll buzz them in just to get some sleep.
+
+### security key (YubiKey, FIDO2)
+**Meaning:** A small hardware device that signs a login challenge with a private key that never leaves it. Websites use it through WebAuthn as a second factor or passwordless login. The signature is tied to the site's domain, which defeats fake login pages.
+**Usage:** "Admins need a security key, and register a spare in case one gets lost."
+**Related:** WebAuthn, FIDO2, passkey, multi-factor authentication
+**Plain:** A little gadget you plug in or tap to prove it's you. It only answers the real website, so copycat pages get nothing useful.
+**Simple:** A physical key that refuses to fit a fake lock, even one that looks exactly like yours.
+
+### biometric login (Touch ID, Windows Hello)
+**Meaning:** Signing in to a website by unlocking a passkey on your device with a fingerprint, face or device PIN. The browser uses WebAuthn, and the site receives only a signature made with the stored key, never the biometric data.
+**Usage:** "Our login button triggers Touch ID through WebAuthn, we never see the fingerprint."
+**Related:** passkey, WebAuthn, platform authenticator, multi-factor authentication
+**Plain:** You log in with your finger or face. Your device checks that itself and only tells the website that the check worked.
+**Simple:** A safe at home opens with your thumb and hands out a signed note. The bank sees the note, never your thumb.
+
+### SIM swapping
+**Meaning:** A fraud where someone persuades or bribes a mobile carrier to move your phone number to their SIM, so SMS login codes and reset links reach them. For web apps this means SMS is a weak factor; authenticator apps or passkeys are safer.
+**Usage:** "Don't let SMS alone reset the password, one SIM swap and the account is gone."
+**Related:** SMS one-time password, account recovery, account takeover, passkey
+**Plain:** A criminal gets your phone number moved to their phone and then receives the codes meant for you. A sudden loss of signal can be a warning.
+**Simple:** Someone convinces the post office to forward your mail to their house, including the letters with your bank codes.
+
+### phishing (fake login page)
+**Meaning:** Luring users to a page that imitates a site's sign-in form to collect passwords and codes. Web teams counter it with passkeys, which only work on the real domain, clear sender authentication for email and prompt takedown of look-alike domains.
+**Usage:** "Someone registered our name with an extra letter and copied the login page, report it now."
+**Related:** passkey, typosquatting, SPF, multi-factor authentication
+**Plain:** A fake copy of a website that tricks you into typing your password. Check the web address before you sign in.
+**Simple:** A fake ATM front stuck over the real one: it looks normal and quietly keeps your card details.
+
+### account recovery
+**Meaning:** The paths that let users regain access after losing a password, phone or passkey, such as email reset links, backup codes or a support process. It must be as well protected as login, because attackers target the weakest way in.
+**Usage:** "We added 2FA but support still resets it after one email, that's the hole."
+**Related:** password reset, backup codes, magic link, account takeover
+**Plain:** The ways to get back into your account when you're locked out. They need to be safe, or someone else could use them to get in.
+**Simple:** A spare key left with a neighbor helps when you're locked out, but only if the neighbor checks it's really you.
+
+### account linking
+**Meaning:** Connecting several sign-in methods, such as Google, GitHub and a password, to one user record. Linking automatically by email address is risky unless the provider verified the email, because someone could claim another person's account.
+**Usage:** "They signed up with a password and later used Google, now they have two accounts."
+**Related:** social login, OAuth, email verification, account takeover
+**Plain:** Making sure that logging in with different buttons still opens the same account, after checking it's really the same person.
+**Simple:** One library card and one phone app, both tied to your name, show the same borrowed books.
+
+### guest account (anonymous user)
+**Meaning:** A temporary identity that lets visitors use a site, fill a cart or try a feature before signing up. The data is tied to a cookie or anonymous session and has to be moved over when they register.
+**Usage:** "Merge the guest cart into the account on sign-up, otherwise the items vanish."
+**Related:** anonymous session, sign-up flow, account linking, guest checkout
+**Plain:** You can try a website without registering. If you sign up later, what you already did should come with you.
+**Simple:** A shopping basket you carry before you have a loyalty card. At the counter, everything in it still counts.
+
+### Auth.js and Better Auth (login libraries)
+**Meaning:** Open-source libraries that add sign-in to JavaScript and TypeScript apps. They handle OAuth providers, sessions and database adapters inside your own codebase, so user data stays with you, unlike a hosted login service.
+**Usage:** "We used Better Auth with the Postgres adapter, social login took an afternoon."
+**Related:** OAuth, session management, NextAuth.js, auth providers
+**Plain:** Ready-made building blocks for adding login to a website, so developers don't have to write the risky parts themselves.
+**Simple:** Buying a tested lock and fitting it in your own door, instead of forging one yourself or hiring a guard company.
+
+### Auth0, Clerk and Keycloak (auth providers)
+**Meaning:** Identity products that run login for your application. Auth0 and Clerk are hosted services, while Keycloak is open-source software you host yourself. They cover sign-up, social login, multi-factor authentication and issue tokens your app verifies.
+**Usage:** "We moved login to Keycloak so all three apps share one user base."
+**Related:** OpenID Connect, single sign-on, identity provider, JWT
+**Plain:** Instead of building login yourself, you let a specialized service or server handle it. Your app just trusts its answer.
+**Simple:** An office building hires one reception desk to check IDs for every company inside.
+
+### Passport.js
+**Meaning:** Authentication middleware for Node.js, often used with Express. Each login method, such as a local password or an OAuth provider, is a separate strategy plugged into the same request flow.
+**Usage:** "Add the GitHub strategy to Passport and wire up the two routes."
+**Related:** Express, middleware, OAuth, session
+**Plain:** A code package for Node.js servers that checks who is logging in, with add-ons for each way of signing in.
+**Simple:** A universal travel plug: one socket on your side, a different adapter for each country's outlet.
+
+### LDAP and Active Directory login
+**Meaning:** Letting employees sign in to a web app with their company account. The server checks credentials against a directory over LDAP and can read group memberships for roles. Many companies now expose the same accounts through SAML or OpenID Connect instead.
+**Usage:** "The intranet binds to Active Directory over LDAPS and maps AD groups to app roles."
+**Related:** single sign-on, SAML, OpenID Connect, directory service
+**Plain:** Staff use their normal work username and password on an internal website, which asks the company's central list of users if they're right.
+**Simple:** One staff badge opens the cafeteria, printer and parking garage, because all of them check the same personnel list.
+
+### B2B organizations (team accounts, invitations)
+**Meaning:** An account model for business software where users belong to organizations or teams. Members join by invitation, hold a role per organization and may belong to several, and billing and data are owned by the organization.
+**Usage:** "Invites expire after a week, and the last owner can't leave the organization."
+**Related:** multi-tenant web app, role-based access control, single sign-on, tenant isolation check
+**Plain:** A company signs up as a group, invites its people and decides what each may do. The work belongs to the company, not one person.
+**Simple:** A shared clubhouse: members get invited, the treasurer has extra keys, and the equipment stays when someone leaves.
+
+### tenant isolation check
+**Meaning:** Verification that every query and action is limited to the current customer's data, for example by always filtering on the tenant ID taken from the session, never from user input. Teams test it by logging in as one customer and requesting another's records.
+**Usage:** "This report query has no tenant filter, it returns every customer's invoices."
+**Related:** multi-tenancy, IDOR, row-level security, access control
+**Plain:** One software service serves many companies, and it must make sure each only ever sees its own information.
+**Simple:** Lockers in a shared gym: your key opens yours only, even if you know the neighbor's locker number.
+
+### default admin password
+**Meaning:** A preset login shipped with a CMS, database panel or template, such as admin with a well-known password. Automated scans try these constantly, so it must be changed or disabled before launch, ideally forced at first sign-in.
+**Usage:** "The staging CMS is public and still has the default admin password, change it today."
+**Related:** credential stuffing, hardening, admin panel, secrets management
+**Plain:** Some software arrives with a standard password that everyone can look up. Change it before anyone else can reach it.
+**Simple:** A new suitcase lock set to 000. Leave it that way and it hardly locks anything.

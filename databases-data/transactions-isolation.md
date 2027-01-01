@@ -430,3 +430,290 @@ How work is grouped, made atomic, isolated from concurrent work, and coordinated
 **Related:** vacuum, index bloat, fragmentation, table lock
 **Plain:** Repacking a table tightly to free disk space, with or without closing it meanwhile.
 **Simple:** Emptying and refilling the whole wardrobe, instead of only taking out old clothes.
+
+### lock
+**Meaning:** A claim a transaction holds on a row, table or other resource so conflicting work must wait. Shared locks allow other shared holders, exclusive locks don't, and most are kept until commit or rollback.
+**Usage:** "The migration is waiting for a lock that an idle transaction still holds."
+**Related:** deadlock, isolation level, lock queue, MVCC
+**Plain:** A temporary "I'm using this" claim on data, so two changes don't collide.
+**Simple:** Once you've put a fitting room curtain across, others wait until you come out.
+
+### latch
+**Meaning:** A very short-lived lock that protects a database's in-memory structures, such as a page in the buffer cache, while a thread reads or changes it. Unlike row locks, it isn't held to the end of the transaction.
+**Usage:** "The waits are on page latches, not row locks, so look for a hot page."
+**Related:** lock, mutex, buffer pool, latch contention
+**Plain:** A split-second guard inside the database that stops two workers scrambling the same piece of memory.
+**Simple:** Holding a door for the moment someone passes through, unlike renting the room for the afternoon.
+
+### mutex
+**Meaning:** A low-level primitive inside a database engine that lets only one thread at a time touch a particular internal structure. Heavy contention shows up in wait statistics and points to a hotspot in the server.
+**Usage:** "Performance schema shows most time waiting on one InnoDB mutex."
+**Related:** latch, wait event, spinlock, contention
+**Plain:** A one-at-a-time guard the database uses on its own inner workings. Long queues there slow everything.
+**Simple:** One stapler for the whole office: everyone's work is quick until they all need it at once.
+
+### multithreading
+**Meaning:** Running many threads inside the database server to handle connections, parallel query parts and background tasks at once. Shared memory must be protected by latches. Some databases, such as PostgreSQL, mainly use separate processes instead.
+**Usage:** "MySQL gives each connection a thread, so thousands of idle clients still cost memory."
+**Related:** latch, thread pool, parallel query, connection pooling
+**Plain:** The database has many workers serving requests at the same time, and they must not trip over shared things.
+**Simple:** Several bank tellers serve customers at once, but only one at a time may open the shared vault.
+
+### concurrency control
+**Meaning:** The methods a database uses so that simultaneous transactions don't corrupt data or see invalid states, mainly locking, multiversioning and optimistic checks at commit.
+**Usage:** "Its concurrency control is optimistic, so be ready to retry on conflict."
+**Related:** MVCC, two-phase locking, optimistic locking, isolation level
+**Plain:** The rules that keep things correct when many people change data at the same time.
+**Simple:** Traffic lights let many cars use one crossing without running into each other.
+
+### double booking problem
+**Meaning:** Two concurrent requests both find a seat, room or slot free and both reserve it. A unique or exclusion constraint, a row lock or serializable isolation prevents it, while checking first in application code does not.
+**Usage:** "We had a double booking because both requests passed the availability check before either inserted."
+**Related:** race condition, unique constraint, SELECT FOR UPDATE, serializable isolation
+**Plain:** Two people end up with the same reservation because both saw it as free at the same moment.
+**Simple:** Two clerks both see seat 12A empty and each sell it before the other writes it down.
+
+### atomic increment (counter update)
+**Meaning:** Changing a counter in one statement, such as SET views = views + 1, so the database applies concurrent updates one after another. Reading the value into the application and writing it back can lose updates.
+**Usage:** "Make it an atomic increment in SQL, we're losing likes under load."
+**Related:** lost update, race condition, row lock, transaction
+**Plain:** Telling the database "add one" instead of reading a number and writing back a new one, so no additions vanish.
+**Simple:** Everyone drops one bead into a jar rather than each writing down a new total they worked out.
+
+### compare-and-swap (CAS update)
+**Meaning:** An update that succeeds only if the row still holds the value or version you read, written as a condition in the WHERE clause. Zero affected rows tells you someone else changed it first.
+**Usage:** "Update where version equals 7, and if no row changes, reload and try again."
+**Related:** optimistic locking, version column, lost update, conditional write
+**Plain:** Save the change only if nobody else has changed the entry since you looked.
+**Simple:** You'll take the last cake slice only if it's still on the plate when you reach for it.
+
+### FOR SHARE (shared row lock)
+**Meaning:** A clause on SELECT that locks the returned rows in shared mode until the transaction ends. Others can read and share-lock them but cannot update or delete them.
+**Usage:** "Lock the parent row FOR SHARE so nobody deletes it while we insert the child."
+**Related:** SELECT FOR UPDATE, shared lock, foreign key, row lock
+**Plain:** "I'm relying on these entries, so don't change them until I'm done. Reading is fine."
+**Simple:** Several people study a museum exhibit together, and nobody may rearrange it while they look.
+
+### FOR NO KEY UPDATE
+**Meaning:** A PostgreSQL row lock that blocks other updates, deletes and FOR SHARE locks but still allows FOR KEY SHARE locks, which foreign key checks take. Ordinary updates that don't touch key columns use this strength.
+**Usage:** "Use FOR NO KEY UPDATE so inserts of child rows aren't blocked."
+**Related:** SELECT FOR UPDATE, FOR SHARE, foreign key, row lock
+**Plain:** Locks a record for editing while promising its ID stays, so other records can still point to it.
+**Simple:** While you repaint a house, others can still send letters to its address.
+
+### lock queue (lock pileup)
+**Meaning:** Sessions waiting in line for a lock. A waiting exclusive request, such as an ALTER TABLE, can make later compatible requests queue behind it, so one long query stalls a whole table.
+**Usage:** "The ALTER is stuck behind a report, and now every SELECT is queued behind the ALTER."
+**Related:** lock timeout, blocking session, ALTER TABLE, connection pool exhaustion
+**Plain:** Requests stack up behind one that is stuck waiting, even ones that could otherwise go ahead.
+**Simple:** A truck waiting to turn blocks the lane, and cars that only want to go straight are stuck behind it.
+
+### lock timeout retry (retry loop)
+**Meaning:** Giving up on a lock after a time limit and running the whole transaction again, with a pause that grows and a maximum number of attempts. Anything done outside the database must be safe to repeat.
+**Usage:** "Set a short lock_timeout on the migration and retry with backoff."
+**Related:** lock timeout, exponential backoff, idempotency, deadlock
+**Plain:** If the data is busy for too long, stop, wait a moment and try the whole job again.
+**Simple:** The line is busy, so you hang up and call again a little later, not forever.
+
+### NOWAIT
+**Meaning:** An option on locking statements, such as SELECT ... FOR UPDATE NOWAIT, that returns an error at once if a needed lock is held by someone else, instead of waiting.
+**Usage:** "Use NOWAIT and tell the user the record is being edited."
+**Related:** SKIP LOCKED, SELECT FOR UPDATE, lock timeout, row lock
+**Plain:** "If someone else is using it, tell me right away rather than making me wait."
+**Simple:** You try a door handle, find it locked and walk on instead of standing there.
+
+### blocking session (blocker)
+**Meaning:** A database session holding a lock that other sessions are waiting for. It may be running a long statement or sitting idle in an open transaction, and system views show who blocks whom.
+**Usage:** "Find the head blocker first, the other fifty sessions are just waiting on it."
+**Related:** lock, idle in transaction, kill query, wait event
+**Plain:** The one connection that is holding things up for everyone else.
+**Simple:** One shopper searching for coins while the whole checkout line waits.
+
+### kill query (pg_cancel_backend, KILL)
+**Meaning:** Stopping a running statement or a whole connection by its ID. PostgreSQL offers pg_cancel_backend and pg_terminate_backend, and MySQL has KILL QUERY and KILL. Rolling back a large change can still take a long time.
+**Usage:** "Cancel the query first, and only terminate the backend if that does nothing."
+**Related:** blocking session, rollback, statement timeout, process list
+**Plain:** A command that forces a runaway or stuck task in the database to stop.
+**Simple:** Pressing cancel on a printer job that is spewing pages, though clearing the jam may take a while.
+
+### nested transaction
+**Meaning:** A transaction started inside another. Most relational databases don't offer truly independent inner transactions; libraries simulate them with savepoints, and an inner "commit" becomes permanent only when the outer one commits.
+**Usage:** "The ORM's nested transaction is just a savepoint, the outer rollback still undoes it."
+**Related:** savepoint, transaction, rollback, unit of work
+**Plain:** A smaller group of changes inside a bigger one. It only truly counts if the bigger one succeeds.
+**Simple:** You tick off a packed suitcase, but if the whole trip is canceled you unpack it anyway.
+
+### transaction scope (unit of work boundary)
+**Meaning:** The choice of which operations begin and commit together. It should cover everything that must succeed or fail as one, while staying short to limit locks and conflicts.
+**Usage:** "Widen the transaction scope so the order and the stock change commit together."
+**Related:** transaction, unit of work, consistency boundary, autocommit
+**Plain:** Deciding which steps belong together so that either all happen or none do.
+**Simple:** Buying a car means handing over money and keys in one deal, not on separate days.
+
+### implicit transaction
+**Meaning:** A transaction the database or driver starts without an explicit BEGIN. With autocommit, each statement is its own transaction; in other modes, such as SQL Server's implicit transactions, it stays open until you commit.
+**Usage:** "The driver had autocommit off, so that SELECT opened an implicit transaction and left it hanging."
+**Related:** autocommit, BEGIN, commit, idle in transaction
+**Plain:** The database starts a "work in progress" on its own, which may need you to confirm it.
+**Simple:** A bar opens a tab the moment you order, and it stays open until someone settles it.
+
+### external call inside a transaction
+**Meaning:** Calling a web service or other slow system while a database transaction is open. Locks and the connection stay held during the wait, and a rollback can't undo what the other system already did.
+**Usage:** "We call the payment API inside the transaction, so a slow provider exhausts our pool."
+**Related:** transactional outbox, connection pool, idempotency, long-running transaction
+**Plain:** Waiting on an outside service while still holding onto data, which keeps others waiting too.
+**Simple:** Making a long phone call while standing in the only doorway.
+
+### current transaction is aborted
+**Meaning:** The PostgreSQL error "current transaction is aborted, commands ignored until end of transaction block". An earlier statement failed, so you must roll back, or return to a savepoint, before running anything else.
+**Usage:** "That message is a follow-up, scroll up to find the first error."
+**Related:** rollback, savepoint, transaction, error handling
+**Plain:** Something earlier went wrong, and the database refuses further steps until you cancel and start over.
+**Simple:** A vending machine that jammed takes no more coins until you press the return button.
+
+### deadlock found when trying to get lock
+**Meaning:** MySQL InnoDB's error when transactions wait on each other's locks in a circle. The database rolls back one of them as the victim, and the application should run that transaction again.
+**Usage:** "We get deadlock found a few times an hour, add a retry and update rows in a fixed order."
+**Related:** deadlock, InnoDB, retry loop, lock ordering
+**Plain:** Two tasks each waited for the other, so the database stopped one. Running it again usually works.
+**Simple:** Two people in a narrow hallway wait for each other, until one is sent back to start over.
+
+### lock wait timeout exceeded
+**Meaning:** MySQL InnoDB's error after waiting longer than innodb_lock_wait_timeout for a row lock. By default only that statement is rolled back, so the application should roll back the transaction and retry it.
+**Usage:** "Lock wait timeout exceeded again, something is holding that row way too long."
+**Related:** innodb_lock_wait_timeout, blocking session, row lock, long-running transaction
+**Plain:** The database gave up because another task held the data for too long.
+**Simple:** You wait at a locked meeting room, and after your time limit you give up and leave.
+
+### could not serialize access
+**Meaning:** A PostgreSQL error at repeatable read or serializable isolation when concurrent transactions conflict so the result could be inconsistent. It has SQLSTATE 40001, and the whole transaction should be retried.
+**Usage:** "Catch 40001 and rerun the transaction, could not serialize access is expected at that level."
+**Related:** serializable isolation, repeatable read, write skew, retry loop
+**Plain:** The database refused your changes because someone else's clashed with them. Try again.
+**Simple:** Your edit is rejected because the page changed while you were typing, so you redo it on the new version.
+
+### consistent snapshot
+**Meaning:** A view of the data as it was at one moment, containing only committed changes. Long reads and backups use it so related tables match even while writes continue.
+**Usage:** "Dump with a consistent snapshot or the orders and order lines won't add up."
+**Related:** MVCC, snapshot isolation, logical backup, read view
+**Plain:** A frozen picture of the data, so everything you read belongs to the same moment.
+**Simple:** A photo of a busy square shows everyone where they were at that instant, even though they moved on.
+
+### read view (InnoDB read view)
+**Meaning:** InnoDB's record of which transactions were still active when a consistent read began. It determines which row versions are visible, rebuilding older ones from the undo log. Its lifetime depends on the isolation level.
+**Usage:** "A read view held open for hours keeps undo from being purged."
+**Related:** MVCC, undo log, consistent snapshot, history list length
+**Plain:** A note of what was already saved when you started looking, so later changes stay hidden from you.
+**Simple:** You only count the entries written above a line you drew when you started reading.
+
+### RCSI (read committed snapshot)
+**Meaning:** A SQL Server database option where read committed queries read row versions as of the start of each statement instead of taking shared locks. Readers and writers stop blocking each other, at the cost of version storage.
+**Usage:** "Turn on RCSI and the reports stop blocking checkout."
+**Related:** row versioning, isolation level, tempdb, snapshot isolation
+**Plain:** Readers see the last saved version instead of waiting for someone who is still editing.
+**Simple:** You read yesterday's posted menu while the chef is still writing the new one.
+
+### NOLOCK (dirty read hint)
+**Meaning:** A SQL Server table hint equal to read uncommitted. Queries avoid shared row locks but may return uncommitted data, miss rows or read some twice, so it isn't a safe speed fix.
+**Usage:** "Stop sprinkling NOLOCK everywhere, that's how the report counted an order twice."
+**Related:** dirty read, read uncommitted, RCSI, locking hint
+**Plain:** A shortcut that reads data without waiting, including changes that may be undone, so results can be wrong.
+**Simple:** Copying a friend's draft while they're still crossing things out.
+
+### predicate lock
+**Meaning:** A lock on a search condition, such as all bookings for a room on a date, so that rows which would match can't slip in. PostgreSQL uses predicate locks at serializable level to detect conflicts without blocking.
+**Usage:** "Serializable takes predicate locks, so a sequential scan can cause more conflicts than an index scan."
+**Related:** phantom read, serializable isolation, gap lock, range lock
+**Plain:** Watches a whole kind of entry, including ones not yet created, not just the entries that exist.
+**Simple:** Reserving "any window table tonight" covers tables nobody has set up yet.
+
+### prepare phase (prepared transaction)
+**Meaning:** The first step of two-phase commit, where each participant saves its changes durably and promises it can commit. A prepared transaction keeps its locks until the coordinator sends commit or rollback.
+**Usage:** "One shard failed the prepare phase, so the coordinator aborted on all of them."
+**Related:** two-phase commit, coordinator, in-doubt transaction, distributed transaction
+**Plain:** Everyone involved first confirms they are ready, before anyone makes the change final.
+**Simple:** A wedding officiant waits for both "I do" answers before declaring the couple married.
+
+### in-doubt transaction
+**Meaning:** A prepared distributed transaction whose participant hasn't learned whether to commit or roll back, often because the coordinator or network failed. It keeps holding locks until resolved automatically or by an administrator.
+**Usage:** "An orphaned prepared transaction is still in doubt and blocking vacuum."
+**Related:** two-phase commit, prepare phase, coordinator, XA transaction
+**Plain:** A change stuck halfway because the final "yes" or "no" never arrived.
+**Simple:** You've agreed to buy and are waiting for the call, so you can't spend the money on anything else.
+
+### three-phase commit (3PC)
+**Meaning:** A distributed commit protocol that adds a pre-commit step to two-phase commit to reduce blocking when the coordinator fails. It relies on timing assumptions that network partitions can break, so it is rarely used.
+**Usage:** "Nobody runs 3PC here, we use two-phase commit with a replicated coordinator."
+**Related:** two-phase commit, coordinator, network partition, consensus
+**Plain:** A version of "check everyone is ready, then commit" with one extra confirmation round.
+**Simple:** Before a group trip you ask who can go, then announce it's on, and only then buy the tickets.
+
+### exactly-once effect
+**Meaning:** The result where a message delivered more than once changes the database only once, achieved by recording processed message IDs in the same transaction or by making the operation idempotent.
+**Usage:** "The queue redelivers, so store the event ID with a unique constraint for an exactly-once effect."
+**Related:** idempotency, transactional outbox, unique constraint, at-least-once delivery
+**Plain:** Even if the same request arrives twice, its change happens just once.
+**Simple:** Pressing the elevator button five times still calls only one elevator.
+
+### transactional DDL
+**Meaning:** The ability to run schema changes inside a transaction and roll them back together, as PostgreSQL does for most DDL. Other systems, such as MySQL, commit implicitly around many schema statements.
+**Usage:** "Postgres has transactional DDL, so a failed migration leaves nothing half done."
+**Related:** DDL, schema migration, rollback, implicit commit
+**Plain:** Changes to the table layout can be canceled as a whole if something goes wrong, in databases that support it.
+**Simple:** Trying a new furniture layout with the promise that everything goes back if one piece doesn't fit.
+
+### SET TRANSACTION ISOLATION LEVEL
+**Meaning:** The SQL command that chooses how much a transaction is shielded from concurrent ones, such as READ COMMITTED or SERIALIZABLE. Where and when it may be issued differs between databases.
+**Usage:** "Set the isolation level to serializable for the transfer, and handle retries."
+**Related:** isolation level, serializable isolation, read committed, transaction
+**Plain:** A command that sets how strictly your work is kept apart from what others are doing at the same time.
+**Simple:** Choosing whether to work in an open office or a closed room, where more privacy means others may wait.
+
+### transaction log reuse blocked (log full)
+**Meaning:** The log keeps growing or fills because its space can't be reused, for example due to a long open transaction, missing log backups or a lagging replica. SQL Server reports the reason in log_reuse_wait_desc.
+**Usage:** "The log is full because nobody set up log backups in full recovery model."
+**Related:** log truncation, log backup, recovery model, long-running transaction
+**Plain:** The database's change record has no room left because something still needs the old entries.
+**Simple:** A notebook you may not tear pages from until they've been photocopied soon runs out of blank ones.
+
+### tuple freezing (freeze)
+**Meaning:** PostgreSQL marking old row versions as visible to all future transactions. This lets the limited transaction ID numbers be reused safely and is done by vacuum, including forced runs to prevent wraparound.
+**Usage:** "Autovacuum is doing an aggressive freeze on the big table, let it finish."
+**Related:** transaction ID wraparound, vacuum, autovacuum, MVCC
+**Plain:** Old entries get a permanent "everyone can see this" stamp, so the database's counter can safely start over.
+**Simple:** Marking old files "permanent" so their date numbers can be handed out again without confusion.
+
+### dead tuple
+**Meaning:** A row version that no current or future transaction can see, left behind by an update or delete in PostgreSQL. It takes up space until pruning or vacuum makes the room reusable.
+**Usage:** "That table has more dead tuples than live ones, autovacuum isn't keeping up."
+**Related:** vacuum, MVCC, table bloat, autovacuum
+**Plain:** An outdated copy of a record that is still lying around until it's cleared away.
+**Simple:** Crossed-out lines in a notebook still fill the page until you're allowed to reuse the space.
+
+### long transaction blocks vacuum (xmin horizon)
+**Meaning:** In PostgreSQL, vacuum can't remove row versions that an old snapshot might still need. A long or forgotten transaction holds back that cutoff, the xmin horizon, and bloat grows across the database.
+**Usage:** "An idle transaction from yesterday is holding the xmin horizon, kill it."
+**Related:** vacuum, dead tuple, table bloat, idle in transaction
+**Plain:** One very old open task stops the database from throwing away outdated data.
+**Simple:** The cleaners can't clear the meeting room because someone who left hours ago never said they were finished.
+
+### session variable (SET LOCAL)
+**Meaning:** A setting or value that applies to one database connection, changed with SET, or only to the current transaction with SET LOCAL in PostgreSQL. With connection pooling, session settings can leak to the next user.
+**Usage:** "Use SET LOCAL for the tenant ID so it doesn't stick to the pooled connection."
+**Related:** connection pooling, row-level security, statement_timeout, transaction
+**Plain:** A preference that lasts only for your own connection or your current task.
+**Simple:** Adjusting the seat in a shared car for your drive, and it should go back before the next driver.
+
+### event
+**Meaning:** In database work, a record of something that happened, often written to an outbox table in the same transaction as the data change so it can be published afterward without being lost.
+**Usage:** "Insert the OrderPlaced event in the same transaction as the order."
+**Related:** transactional outbox, change data capture, event table, message queue
+**Plain:** A saved note saying "this just happened", which other systems can pick up.
+**Simple:** When you sell an item you also drop a slip in the tray for the shipping team, as part of the same sale.
+
+### queue table (job queue in the database)
+**Meaning:** A table holding pending background jobs that workers claim and mark as done, often with FOR UPDATE SKIP LOCKED so they don't take the same one. Frequent updates and deletes need vacuuming and good indexes.
+**Usage:** "A queue table is enough for our email jobs, no need for another service."
+**Related:** SKIP LOCKED, message queue, transactional outbox, dead tuple
+**Plain:** A to-do list kept in the database from which helper programs take one task at a time.
+**Simple:** Task cards pinned on a board: each person takes one down so nobody else does the same job.

@@ -921,3 +921,395 @@
 **Related:** System V AMD64 ABI, calling convention, MSVC (Microsoft Visual C++), stack alignment
 **Plain:** The rules 64-bit Windows programs follow for how functions pass information to each other.
 **Simple:** Like a building's rule that the first four deliveries go to named lockers, and the rest wait at the desk.
+
+### code generation (codegen)
+**Meaning:** The back part of a compiler that turns the optimized intermediate representation into target assembly or machine code. It selects instructions, assigns registers, orders instructions and follows the platform's calling convention.
+**Usage:** "The IR looks fine, so the slowdown must come from codegen."
+**Related:** compiler backend, instruction selection, register allocation, instruction scheduling
+**Plain:** This is the last stage of translating a program, where it becomes the basic commands one type of processor understands.
+**Simple:** A finished dance idea is turned into exact steps for the particular dancer who will perform it.
+
+### compiler backend
+**Meaning:** The part of a compiler that knows a specific processor family. It takes the intermediate representation, applies target-dependent optimizations and emits code, so adding support for a new chip mainly means writing a new backend.
+**Usage:** "Our chip isn't supported yet, someone has to write a compiler backend for it."
+**Related:** compiler front end, intermediate representation (IR), code generation (codegen), target triple
+**Plain:** The backend is the half of a compiler that adapts your program to a particular kind of processor.
+**Simple:** One film script, with separate dubbing studios for each language. A new language needs a new studio, not a new film.
+
+### register (CPU register)
+**Meaning:** One of a small set of very fast storage places inside the processor where instructions read and write values. Compilers try to keep busy variables in registers, because loading from memory is much slower.
+**Usage:** "The loop spills to the stack because there aren't enough free registers."
+**Related:** register allocation, spilling, cache locality, calling convention
+**Plain:** Registers are the few tiny slots where a processor holds the numbers it is working on right now.
+**Simple:** A cook's two hands hold what is being used this second. Everything else waits on the counter or in the fridge.
+
+### instruction (machine instruction)
+**Meaning:** A single operation the processor can execute, such as adding two registers, loading from memory or jumping. Its encoding and meaning are defined by the instruction set architecture, and compilers translate each source line into zero or more of them.
+**Usage:** "That whole expression compiles down to a single instruction."
+**Related:** opcode (operation code), operand, mnemonic (assembly mnemonic), instruction set architecture
+**Plain:** An instruction is one very small command to the processor, like add these two numbers.
+**Simple:** A line in a knitting pattern says 'knit one'. A whole sweater is thousands of such tiny steps.
+
+### opcode (operation code)
+**Meaning:** The part of an encoded instruction that says which operation to perform, as opposed to the operands it works on. Assemblers translate mnemonics into opcodes, and disassemblers reverse the mapping.
+**Usage:** "The disassembler shows raw bytes there, it doesn't recognize that opcode."
+**Related:** operand, mnemonic (assembly mnemonic), assembler, disassembler
+**Plain:** An opcode is the number that tells the processor which action to carry out, such as add or jump.
+**Simple:** On a vending machine, the code you press picks the action. Here the code picks add, copy or jump.
+
+### operand
+**Meaning:** A value an instruction works on or writes to: a register, a memory address or a constant. Each instruction set limits which kinds are allowed where, which shapes the code the compiler emits.
+**Usage:** "That instruction can't take two memory operands, so the compiler loads one into a register first."
+**Related:** opcode (operation code), immediate (immediate operand), register (CPU register), addressing mode
+**Plain:** An operand is the thing a command acts on, like the two numbers in an addition.
+**Simple:** In 'pour the milk into the bowl', pouring is the action and the milk and bowl are the operands.
+
+### immediate (immediate operand)
+**Meaning:** A constant encoded inside the instruction itself, so no separate load is needed. The field has limited width, so large constants may take several instructions or a load from memory, depending on the processor.
+**Usage:** "The mask doesn't fit in an immediate, so you get two extra instructions."
+**Related:** operand, literal pool, instruction (machine instruction), constant folding
+**Plain:** It is a fixed number written directly into a processor command instead of being fetched from somewhere else.
+**Simple:** A recipe that says 'add 2 eggs' gives the number right there. It doesn't send you to another page to find it.
+
+### mnemonic (assembly mnemonic)
+**Meaning:** The short readable name for a machine instruction in assembly language, such as mov, add or ret. The assembler combines it with the operands to choose the actual encoding, and one mnemonic may cover several opcodes.
+**Usage:** "Search the manual for the mnemonic, it lists every form of the instruction."
+**Related:** assembly language, opcode (operation code), assembler, operand
+**Plain:** A mnemonic is a short word that stands for a processor command, so people don't have to remember numbers.
+**Simple:** Airport codes let you read FRA or JFK instead of map coordinates.
+
+### program counter (instruction pointer)
+**Meaning:** The register that holds the address of the instruction being fetched next. It advances automatically and is changed by jumps, calls and returns. Debuggers and crash reports use it to show where execution was.
+**Usage:** "The program counter is in unmapped memory, so something jumped through a bad function pointer."
+**Related:** register (CPU register), stack pointer (SP), link register (LR), branch instruction
+**Plain:** It is the processor's bookmark that marks which command comes next.
+**Simple:** A finger moving down a checklist. A jump means putting the finger on a different line.
+
+### stack pointer (SP)
+**Meaning:** The register that marks the current top of the call stack. Compiled functions move it to make room for locals and saved registers and restore it before returning, usually keeping it aligned as the ABI requires.
+**Usage:** "The prologue subtracts from the stack pointer to reserve space for the locals."
+**Related:** call stack (stack frames view), stack frame, program counter (instruction pointer), calling convention
+**Plain:** It remembers where the program's scratch pile currently ends, so new notes can be added and removed in order.
+**Simple:** A bookmark in a stack of trays shows where the top one is, so you know where the next tray goes.
+
+### link register (LR)
+**Meaning:** A register where a call instruction stores the return address on architectures such as ARM and RISC-V. A leaf function can return straight from it, while a function that makes further calls must save it, usually on the stack.
+**Usage:** "The handler crashed on return because the link register was never saved."
+**Related:** stack pointer (SP), calling convention, program counter (instruction pointer), leaf function
+**Plain:** It is the processor's note of where to go back to after finishing a side task.
+**Simple:** You jot the page number on your hand before looking something up in the appendix. A second lookup means writing the first number elsewhere.
+
+### flags register (condition codes)
+**Meaning:** A set of status bits, such as zero, carry, sign and overflow, that arithmetic and compare instructions set and conditional branches read. x86 and ARM have one, while RISC-V compares registers directly in its branches.
+**Usage:** "The compare sets the flags and the next instruction branches on them."
+**Related:** conditional move (cmov, branchless code), branch prediction, instruction (machine instruction), register (CPU register)
+**Plain:** These are small yes or no markers recording how the last calculation turned out, which the program uses to decide what to do next.
+**Simple:** Indicator lights on a scale show 'too light' or 'too heavy', and your next move depends on which is lit.
+
+### conditional move (cmov, branchless code)
+**Meaning:** An instruction that copies a value only if a condition holds, letting the compiler pick between two results without a jump. It avoids misprediction costs for unpredictable choices but makes the result depend on both inputs, so it is not always faster.
+**Usage:** "The compiler turned that max into a cmov, so there's no branch to mispredict."
+**Related:** branch prediction, flags register (condition codes), compiler optimization (code optimization), pipeline (CPU pipeline, pipeline stall)
+**Plain:** The processor picks one of two values without jumping to a different part of the program, which can save time.
+**Simple:** Instead of walking down one of two corridors to fetch an item, both are brought to you and you simply take one.
+
+### RISC vs CISC
+**Meaning:** Two styles of instruction set design. RISC uses simpler, regular instructions and accesses memory through loads and stores, CISC offers richer, variable instructions that can work on memory directly. Modern x86 processors split complex instructions into simpler internal operations.
+**Usage:** "On a RISC target you'll see a load, an add and a store where x86 uses one instruction."
+**Related:** instruction set architecture, RISC-V, x86 (IA-32), micro-operation
+**Plain:** These are two ways of designing a processor's set of commands: many simple steps, or fewer but more elaborate ones.
+**Simple:** A basic toolbox with simple tools you combine, versus a multi-tool with many special attachments.
+
+### RISC-V
+**Meaning:** An open, royalty-free instruction set with a small base and optional extensions, for example for multiplication, atomics, floating point and vectors. Compilers must be told which extensions a chip has through options such as -march.
+**Usage:** "It dies with an illegal instruction because you built with -march including vectors."
+**Related:** instruction set architecture, RISC vs CISC, -mtune and -mcpu, illegal instruction (SIGILL)
+**Plain:** RISC-V is a freely usable design for processor commands. Chip makers choose which optional parts to include.
+**Simple:** A car sold as a basic model with optional extras. Directions that assume a roof rack fail on a car without one.
+
+### AArch32 and Thumb
+**Meaning:** AArch32 is ARM's 32-bit execution state. It includes the A32 instruction set with 4-byte instructions and T32, called Thumb, which mixes 2-byte and 4-byte instructions for denser code. Cortex-M microcontroller cores run only Thumb.
+**Usage:** "Compile with -mthumb, the microcontroller can't execute ARM mode."
+**Related:** instruction set architecture, RISC vs CISC, cross compiler, link register (LR)
+**Plain:** These are the older 32-bit command sets of ARM processors. Thumb writes many commands in a shorter form to save space.
+**Simple:** Using common abbreviations in a note fits more onto one sheet while saying the same things.
+
+### x86 (IA-32)
+**Meaning:** The 32-bit Intel instruction set, with variable-length instructions and only eight general-purpose registers. Compilers for it spill more to the stack and typically pass many arguments in memory, unlike its 64-bit successor x86-64.
+**Usage:** "The legacy plugin is x86 only, so we still need a 32-bit build."
+**Related:** x86-64, RISC vs CISC, calling convention, spilling
+**Plain:** This is the older 32-bit command language of many PC processors. It has very few quick storage slots.
+**Simple:** Cooking on a tiny counter with room for only a few bowls, so you keep putting things back in the cupboard.
+
+### SIMD (single instruction, multiple data)
+**Meaning:** Processor instructions that apply the same operation to several values packed in one wide register. Compilers use them through auto-vectorization when loops are regular and memory accesses allow it, or programmers request them with intrinsics.
+**Usage:** "The loop didn't use SIMD because the compiler couldn't rule out overlapping arrays."
+**Related:** auto-vectorization, SIMD intrinsics, SSE, AVX and AVX-512, restrict keyword
+**Plain:** The processor does the same calculation on several numbers at once instead of one by one.
+**Simple:** A stamp that prints four labels in one press instead of stamping each label separately.
+
+### SSE, AVX and AVX-512
+**Meaning:** Generations of x86 vector extensions with increasingly wide registers, from 128 bits in SSE to 256 in AVX and 512 in AVX-512. A compiler only emits the newer ones when allowed, and such code fails on processors without them.
+**Usage:** "We build for the SSE baseline and pick the AVX version at runtime if the CPU has it."
+**Related:** SIMD (single instruction, multiple data), -mtune and -mcpu, illegal instruction (SIGILL), function multiversioning
+**Plain:** These are successive additions to PC processors that calculate on more numbers at once. Older processors lack the newer ones.
+**Simple:** Buses with more and more seats carry more people per trip, but the biggest one only exists in newer depots.
+
+### NEON and SVE
+**Meaning:** ARM's vector extensions. NEON works on fixed 64-bit or 128-bit registers, while the Scalable Vector Extension leaves the width to the hardware, so the same binary can use wider vectors on chips that have them.
+**Usage:** "The NEON path is hand-tuned, but the SVE build needs no rewrite for wider hardware."
+**Related:** SIMD (single instruction, multiple data), SIMD intrinsics, auto-vectorization, AArch32 and Thumb
+**Plain:** These let ARM processors, common in phones, work on several numbers at once. The newer one adapts to how many the chip can handle.
+**Simple:** NEON is a muffin tray with a set number of cups. SVE is a recipe that fills whatever size tray you own.
+
+### SIMD intrinsics
+**Meaning:** Functions built into the compiler that correspond closely to particular vector instructions. They give control over vectorization without writing assembly, while the compiler still handles register allocation, at the price of code tied to one instruction set.
+**Usage:** "The auto-vectorizer gave up, so I wrote that kernel with intrinsics."
+**Related:** SIMD (single instruction, multiple data), intrinsic function, inline assembly, auto-vectorization
+**Plain:** They are special commands in code that ask the processor directly to work on several numbers at once.
+**Simple:** Instead of telling a driver just the destination, you call out which lane to use, while they still do the steering.
+
+### gather and scatter
+**Meaning:** Vector operations that load or store each element at its own address, usually given by a vector of indices. They allow vectorizing indirect accesses such as a[idx[i]], but are often much slower than contiguous loads.
+**Usage:** "The loop vectorized with gathers, so don't expect a big speedup."
+**Related:** SIMD (single instruction, multiple data), auto-vectorization, cache locality, shuffle (vector permute)
+**Plain:** The processor collects several values from different places in memory in one go, or spreads them back out.
+**Simple:** One shopping trip for four items on four different shelves. It is one list, but you still walk to every shelf.
+
+### horizontal operation (horizontal add)
+**Meaning:** A vector operation that combines elements within the same register, such as summing all lanes, instead of matching lanes of two registers. It is usually costlier, so vectorized reductions do it once after the loop.
+**Usage:** "Keep the partial sums in a vector and do one horizontal add at the end."
+**Related:** SIMD (single instruction, multiple data), reduction, shuffle (vector permute), SIMD intrinsics
+**Plain:** It means adding up or comparing the numbers sitting next to each other inside one group.
+**Simple:** Four cashiers each count their own drawer all day, and only at closing time are the four totals added together.
+
+### shuffle (vector permute)
+**Meaning:** An instruction that rearranges, duplicates or blends the elements of one or two vector registers according to a pattern. Compilers insert shuffles to bring data into the right lanes, and too many can cancel the gain of vectorizing.
+**Usage:** "Half the loop body is shuffles, restructure the data as separate arrays."
+**Related:** SIMD (single instruction, multiple data), horizontal operation (horizontal add), structure of arrays, gather and scatter
+**Plain:** A shuffle changes the order of the numbers inside a group so they line up for the next calculation.
+**Simple:** Rearranging cards in your hand so that each one sits opposite the card it will be played with.
+
+### fused multiply-add (FMA)
+**Meaning:** A single instruction that computes a times b plus c with one rounding step. It is usually faster and more precise than two instructions, but results can differ slightly, so compiler floating-point settings decide whether it may be formed.
+**Usage:** "The results differ in the last digit because one build contracts to FMA."
+**Related:** floating-point, -ffast-math, SIMD (single instruction, multiple data), instruction latency and throughput
+**Plain:** The processor multiplies and adds in one step, rounding only once at the end.
+**Simple:** Rounding a shopping bill once at the checkout can give a slightly different total than rounding partway through.
+
+### branch prediction
+**Meaning:** The processor's guess about which way a conditional jump will go, so it can keep fetching instructions before the condition is known. Wrong guesses cost cycles, which is why compilers arrange likely paths to fall through and use profile data.
+**Usage:** "Sorting the input made the loop much faster, the branch became predictable."
+**Related:** pipeline (CPU pipeline, pipeline stall), conditional move (cmov, branchless code), profile-guided optimization, retpoline (Spectre mitigation)
+**Plain:** The processor guesses which path a program will take so it doesn't have to wait. A wrong guess means backing up.
+**Simple:** A barista starts your usual coffee as you walk in. If you order tea today, that coffee is wasted.
+
+### pipeline (CPU pipeline, pipeline stall)
+**Meaning:** The processor's division of instruction execution into stages that work on several instructions at once. A stall happens when a stage must wait, for example for a result or a memory load, and compilers reorder instructions to reduce such waits.
+**Usage:** "The scheduler moved the load earlier to avoid a pipeline stall."
+**Related:** instruction scheduling, data hazard (read-after-write dependency), branch prediction, instruction latency and throughput
+**Plain:** A processor works like an assembly line with several commands in progress. A stall is when the line has to pause.
+**Simple:** At a car wash one car is rinsed while the next is soaped. If one station waits for something, cars line up behind it.
+
+### data hazard (read-after-write dependency)
+**Meaning:** A conflict where an instruction needs a result that an earlier, still running instruction has not yet produced. The hardware forwards results or stalls, and the compiler's scheduler tries to place independent work in between.
+**Usage:** "Each addition depends on the previous one, that hazard chain limits the loop."
+**Related:** pipeline (CPU pipeline, pipeline stall), instruction scheduling, register renaming, loop unrolling
+**Plain:** One step needs the answer of the step before, and that answer is not ready yet.
+**Simple:** You cannot frost a cake that is still in the oven, so you wash bowls in the meantime.
+
+### register renaming
+**Meaning:** A hardware technique that maps the program's register names onto a larger set of physical registers. It removes false dependencies caused by reusing a name, so more instructions can run out of order, but real data dependencies remain.
+**Usage:** "Reusing that register isn't a problem, renaming breaks the false dependency."
+**Related:** register (CPU register), data hazard (read-after-write dependency), out-of-order execution, register allocation
+**Plain:** The processor secretly uses extra storage slots so unrelated tasks don't have to wait just because they use the same label.
+**Simple:** Two guests both ask for 'table one', so the host quietly sets up a second table and both eat at once.
+
+### cache locality
+**Meaning:** How well a program keeps the data and code it uses close together in memory and in time, so the processor's caches can serve them. Data layout, loop order and code placement by compiler or linker all affect it.
+**Usage:** "Swapping the two loops fixed cache locality and the function got several times faster."
+**Related:** instruction cache (I-cache), loop interchange, structure of arrays, profile-guided optimization
+**Plain:** A program runs faster when the things it needs next are stored near the things it just used.
+**Simple:** Keeping salt, pepper and oil next to the stove saves walking to the cellar for each one.
+
+### instruction cache (I-cache)
+**Meaning:** A small, fast memory next to the processor core holding recently used instructions. Code that grows through heavy inlining or unrolling may no longer fit, causing misses that cancel the expected gain.
+**Usage:** "Aggressive unrolling made it slower, the hot loop no longer fits in the I-cache."
+**Related:** cache locality, function inlining, loop unrolling, code size
+**Plain:** The processor keeps a small stash of the commands it used recently. A bigger program can overflow it and slow down.
+**Simple:** A music stand holds only a few pages. A piece that spills over means constant page turning.
+
+### instruction latency and throughput
+**Meaning:** Latency is how many cycles pass until an instruction's result is available. Throughput describes how many such instructions can be started per cycle. Chains of dependent operations are limited by latency, independent ones by throughput.
+**Usage:** "Division has terrible latency, so the compiler replaces it with a multiply when it can."
+**Related:** pipeline (CPU pipeline, pipeline stall), llvm-mca, data hazard (read-after-write dependency), strength reduction
+**Plain:** One number says how long you wait for a single answer, the other how many tasks can be started in a given time.
+**Simple:** A pizza takes ten minutes to bake, but the oven can take a new one every minute. Both facts matter.
+
+### llvm-mca
+**Meaning:** The LLVM Machine Code Analyzer, a tool that takes assembly and estimates how it would run on a chosen processor, using LLVM's scheduling models. It reports throughput and resource pressure but does not model caches or most memory effects.
+**Usage:** "llvm-mca says the loop is bound by the divider, not by the loads."
+**Related:** instruction latency and throughput, instruction scheduling, pipeline (CPU pipeline, pipeline stall), microbenchmark
+**Plain:** It is a tool that predicts how fast a short piece of processor code will run, without actually running it.
+**Simple:** A route planner estimates your travel time from the map, but knows nothing about the traffic jam ahead.
+
+### -mtune and -mcpu
+**Meaning:** Compiler flags that name a processor to optimize for. -mtune adjusts code for a chip without using instructions others lack. The meaning of -mcpu depends on the target: on ARM it also enables that chip's features, while GCC for x86 treats it as a deprecated form of -mtune.
+**Usage:** "Use -mtune for speed on our servers, -march would break the older ones."
+**Related:** target triple, SSE, AVX and AVX-512, illegal instruction (SIGILL), compiler optimization (code optimization)
+**Plain:** These options tell the compiler which processor you care about, so it can shape the program for it.
+**Simple:** Tailoring a jacket to sit best on one person while others can still wear it, versus cutting it so only they can.
+
+### soft float vs hard float
+**Meaning:** Two ways to handle floating-point math. Soft float calls library routines that use integer instructions, for chips without a floating-point unit. Hard float uses that unit. Passing floats in integer or FPU registers is part of the ABI and must match.
+**Usage:** "The link fails because one library is soft float and the rest is hard float."
+**Related:** application binary interface (ABI), target triple, calling convention, runtime library
+**Plain:** Decimal numbers can be calculated by special hardware or, more slowly, by ordinary program steps.
+**Simple:** Dividing on a calculator versus working it out by long division on paper. Same answer, very different effort.
+
+### literal pool
+**Meaning:** A block of constants that the compiler or assembler places within or near the code, loaded with an address relative to the program counter. It is used when a value or address is too large to encode as an immediate, notably on ARM.
+**Usage:** "The disassembly after the function isn't code, it's the literal pool."
+**Related:** immediate (immediate operand), program counter (instruction pointer), disassembler, relocation
+**Plain:** Big fixed numbers that don't fit inside a command are stored together nearby, and the command fetches them from there.
+**Simple:** A recipe too short on space for a long conversion table puts it in a box at the bottom of the page.
+
+### NOP (no operation, NOP padding)
+**Meaning:** An instruction that does nothing except take up space and move on. Compilers and assemblers insert NOPs to align loops and functions, and tools reserve them as patch space for tracing or live updates.
+**Usage:** "Those NOPs just align the loop to a 16 byte boundary."
+**Related:** alignment, instruction (machine instruction), pipeline (CPU pipeline, pipeline stall), hot patching
+**Plain:** It is an empty command used as a spacer so that other commands start in a convenient spot.
+**Simple:** A blank page added so the next chapter of a book starts on the right-hand side.
+
+### parameter passing (argument registers)
+**Meaning:** The rules for how a call hands values to the function: the first arguments usually go in designated registers and the rest on the stack. The platform's calling convention defines which registers, and how large or unusual types are split.
+**Usage:** "The seventh argument ends up on the stack because the argument registers are used up."
+**Related:** calling convention, application binary interface (ABI), struct return (sret, hidden pointer), stack frame
+**Plain:** There are agreed spots where one part of a program puts values so another part can pick them up.
+**Simple:** A relay team agrees which hand passes the baton. Without the agreement it gets dropped.
+
+### struct return (sret, hidden pointer)
+**Meaning:** The way many ABIs return large structures: the caller reserves space and passes its address as a hidden argument, and the function writes the result there. LLVM marks such a parameter with sret.
+**Usage:** "In the assembly every argument is shifted by one because of the hidden sret pointer."
+**Related:** calling convention, parameter passing (argument registers), return value optimization, application binary interface (ABI)
+**Plain:** When a result is too big to hand back directly, the asker provides an empty space and the function fills it.
+**Simple:** You can't pass a wardrobe through a window, so you give the movers your address and they deliver it there.
+
+### variadic function (varargs)
+**Meaning:** A function that accepts a varying number of arguments, such as printf. The compiler cannot check extra arguments from the signature alone, applies default promotions, and some ABIs pass them differently from fixed parameters.
+**Usage:** "Calling that variadic function through a non-variadic prototype breaks on this architecture."
+**Related:** calling convention, parameter passing (argument registers), format string warning (-Wformat), default argument promotions
+**Plain:** It is a function that can be given any number of values each time it is used.
+**Simple:** A coat check that takes however many items you hand over, as long as there is a way to tell how many there are.
+
+### dynamic stack allocation (alloca, VLA)
+**Meaning:** Reserving stack space whose size is only known while running, with alloca or a C variable-length array. It is fast and freed automatically, but a large size can overflow the stack without a clean error.
+**Usage:** "Don't size that VLA from user input, allocate it on the heap."
+**Related:** stack pointer (SP), stack overflow, stack probing (__chkstk, stack clash protection), heap allocation
+**Plain:** The program grabs a temporary working space whose size it decides on the spot. Asking for too much can crash it.
+**Simple:** Pulling out a table leaf for however many guests arrive works well until the table no longer fits the room.
+
+### stack probing (__chkstk, stack clash protection)
+**Meaning:** Extra code for functions with large stack frames that touches the new space one page at a time. This grows the stack properly and makes an overrun hit the guard page instead of jumping past it. MSVC calls __chkstk, GCC and Clang offer -fstack-clash-protection.
+**Usage:** "The kernel build complains about __chkstk because someone put a huge array on the stack."
+**Related:** stack overflow, dynamic stack allocation (alloca, VLA), guard page, stack canary
+**Plain:** Before using a large chunk of scratch space, the program steps through it bit by bit, so it notices if it runs past the end.
+**Simple:** Walking down dark stairs one step at a time, you feel the barrier. Leaping several steps, you might clear it.
+
+### parallel copy (parallel move resolution)
+**Meaning:** A set of register moves that must behave as if all happened at once, arising for example when leaving SSA form or setting up call arguments. The compiler orders them so no source is overwritten early, using a temporary or swap to break cycles.
+**Usage:** "The bug was in parallel move resolution, two arguments were swapped and one got lost."
+**Related:** register allocation, static single assignment (SSA), phi function, parameter passing (argument registers)
+**Plain:** Several values need to change places at the same time, and doing it one by one must not erase any of them.
+**Simple:** To swap the drinks in two glasses, you need a third empty glass for a moment.
+
+### two-address instruction
+**Meaning:** An instruction whose destination is also one of its sources, as in many x86 operations where add a, b overwrites a. The register allocator must copy the old value first if it is still needed.
+**Usage:** "That extra mov is there because add is a two-address instruction."
+**Related:** register allocation, operand, three-address code, x86 (IA-32)
+**Plain:** The command puts its answer on top of one of the numbers it started with.
+**Simple:** Adding sugar to your cup of tea: afterwards you have sweet tea, and the plain tea is gone.
+
+### instruction pattern tiling (maximal munch)
+**Meaning:** An instruction selection method that treats the program as a tree and covers it with patterns, each matching a machine instruction. Maximal munch greedily takes the largest pattern at each node, while dynamic programming can find a cheaper covering.
+**Usage:** "The selector tiles that load, shift and add into one addressing mode."
+**Related:** instruction selection, expression tree, code generation (codegen), dynamic programming
+**Plain:** The compiler matches pieces of a calculation to processor commands, preferring commands that handle a bigger piece at once.
+**Simple:** Covering a floor with tiles by always laying the biggest tile that fits the next spot.
+
+### Sethi-Ullman numbering
+**Meaning:** An algorithm that labels each node of an expression tree with the number of registers needed to evaluate it, then evaluates the more demanding subtree first. For simple trees without shared subexpressions this minimizes registers and spills.
+**Usage:** "Sethi-Ullman numbering is enough for a toy compiler's expression code."
+**Related:** register allocation, expression tree, spilling, code generation (codegen)
+**Plain:** It is a method for choosing which part of a calculation to do first so that as few values as possible must be held at once.
+**Simple:** When carrying shopping upstairs, fetch the bulky item first while your hands are still empty.
+
+### GlobalISel and FastISel
+**Meaning:** Instruction selectors in LLVM besides the traditional SelectionDAG. FastISel translates simple code quickly, mainly for unoptimized builds, and falls back when it cannot. GlobalISel is a newer framework that works on whole functions using Machine IR.
+**Usage:** "This target uses GlobalISel at -O0, so the bug isn't in SelectionDAG."
+**Related:** instruction selection, Machine IR (MIR), SelectionDAG, compiler backend
+**Plain:** These are alternative parts of the LLVM compiler that choose which processor commands to use.
+**Simple:** One translator works quickly phrase by phrase for drafts, another plans across the whole chapter.
+
+### Machine IR (MIR)
+**Meaning:** LLVM's representation of code as target instructions in basic blocks, first with virtual registers and later with physical ones. Backend passes such as register allocation and scheduling work on it, and it can be saved as text for testing.
+**Usage:** "Dump the MIR before register allocation and see where that copy comes from."
+**Related:** intermediate representation (IR), compiler backend, register allocation, GlobalISel and FastISel
+**Plain:** It is the compiler's in-between draft that already looks almost like processor commands but is not final.
+**Simple:** A seating plan with names penciled in, where exact chair numbers still get assigned.
+
+### QBE
+**Meaning:** A small open source compiler backend with its own simple intermediate language. It aims to deliver a useful share of the performance of large backends in a fraction of the code, which suits hobby and research compilers.
+**Usage:** "For our little language we emit QBE instead of pulling in LLVM."
+**Related:** compiler backend, intermediate representation (IR), toy compiler (learning compiler), static single assignment (SSA)
+**Plain:** QBE is a compact tool that handles the last part of building a compiler, turning a simple form of code into processor commands.
+**Simple:** A small food processor that does the main jobs well enough, without filling half the kitchen like an industrial machine.
+
+### CET and BTI (control-flow protection)
+**Meaning:** Hardware features that limit where control can go: Intel's Control-flow Enforcement Technology and Arm's Branch Target Identification. Compilers mark valid indirect jump targets, and CET also keeps a protected shadow stack of return addresses. Violations raise a fault.
+**Usage:** "Every object file needs the BTI marking or the protection is not enabled for the binary."
+**Related:** control-flow integrity (CFI), pointer authentication (PAC, arm64e), shadow stack, compiler backend
+**Plain:** The processor checks that a program only jumps to places marked as allowed, which makes attacks that hijack it harder.
+**Simple:** A delivery driver may only stop at marked loading bays. Stopping anywhere else sets off an alarm.
+
+### pointer authentication (PAC, arm64e)
+**Meaning:** An Arm feature that puts a cryptographic signature into unused bits of a pointer and verifies it before use. Compilers sign return addresses and, on Apple's arm64e, other pointers too, so a tampered pointer causes a fault.
+**Usage:** "The crash is a failed pointer authentication, something overwrote that return address."
+**Related:** control-flow integrity (CFI), CET and BTI (control-flow protection), link register (LR), stack canary
+**Plain:** The processor puts a hidden seal on important addresses and refuses to use one whose seal is broken.
+**Simple:** A tamper-evident sticker on a package: if it has been changed, you don't accept the delivery.
+
+### control-flow integrity (CFI)
+**Meaning:** Protection that checks at runtime that indirect calls and jumps reach only targets the program could legitimately use. Compilers add the checks, for example with Clang's -fsanitize=cfi, and a failed check stops the program.
+**Usage:** "CFI aborted the call because the function pointer had the wrong type."
+**Related:** CET and BTI (control-flow protection), pointer authentication (PAC, arm64e), link-time optimization, virtual method table
+**Plain:** The program double-checks that each jump goes somewhere it is supposed to go, and stops if not.
+**Simple:** A visitor's badge opens only the doors for their meeting. Trying another door gets them stopped.
+
+### retpoline (Spectre mitigation)
+**Meaning:** A code sequence that replaces an indirect jump or call with a construction using a return, so the processor's branch target predictor cannot be steered to speculate into attacker-chosen code. It costs speed and is enabled by compiler flags.
+**Usage:** "Indirect calls got slower after we built the kernel with retpolines."
+**Related:** branch prediction, speculative execution, Spectre, control-flow integrity (CFI)
+**Plain:** It is a special way of writing certain jumps so a processor's guessing cannot be misused to leak secrets.
+**Simple:** Instead of letting an eager assistant guess which door you want, you have them wait in a harmless spot until you point.
+
+### compare-and-swap (CAS loop, LL/SC)
+**Meaning:** An atomic instruction that writes a new value only if memory still holds the expected one. Some architectures instead provide load-linked and store-conditional pairs. Compilers use either to implement atomic operations, retrying in a loop on failure.
+**Usage:** "That atomic max has no single instruction, so it compiles to a CAS loop."
+**Related:** atomic operation, lock-free programming, memory ordering, ABA problem
+**Plain:** It changes a value only if nobody else changed it since you looked. Otherwise you look again and retry.
+**Simple:** You book the last seat only if it still shows as free when you click. If not, you pick again.
+
+### GPU code generation (NVPTX, AMDGPU, SPIR-V)
+**Meaning:** Compiler backends that produce code for graphics processors. In LLVM, NVPTX emits PTX for NVIDIA, AMDGPU emits code for AMD chips, and SPIR-V is a portable intermediate format that drivers translate further.
+**Usage:** "The kernel lowers fine for NVPTX but the SPIR-V path rejects that type."
+**Related:** compiler backend, nvcc and CUDA compilation, intermediate representation (IR), compute shader
+**Plain:** This is how a program gets translated for the graphics chip, which works differently from the main processor. GPU means graphics processing unit.
+**Simple:** The same instructions are rewritten for a large team that does everything in unison, not for one quick worker.
+
+### Rosetta 2 (binary translation)
+**Meaning:** Apple's translator that lets x86-64 Mac programs run on Apple silicon by converting their machine code to ARM instructions, ahead of time where possible and on the fly for code generated at runtime. It is a transition aid that Apple is phasing out, not a replacement for a native build.
+**Usage:** "That binary only has an x86 slice, so it's running under Rosetta."
+**Related:** universal binary, just-in-time compilation, x86-64, target triple
+**Plain:** It lets programs made for older Intel Macs run on newer Macs by translating their commands to the new processor's language.
+**Simple:** An interpreter stands beside a foreign speaker so you can talk now, though speaking the language directly would be quicker.

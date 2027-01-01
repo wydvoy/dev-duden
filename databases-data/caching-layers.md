@@ -318,3 +318,262 @@ In-memory caches between clients and the database: patterns for loading, invalid
 **Related:** N+1 query problem, memoization, first-level cache, eager loading
 **Plain:** The program remembers answers only while handling one request and asks for several at once.
 **Simple:** A waiter collects the whole table's order in one trip, then tears off the note.
+
+### cache size (cache capacity)
+**Meaning:** The memory or entry limit of a cache, which decides how much data stays ready to serve. Too small and useful entries are pushed out constantly, too large and it wastes memory or crowds out other processes.
+**Usage:** "The hit rate jumped once we doubled the cache size."
+**Related:** eviction policy, hit ratio, working set, cache churn (thrashing)
+**Plain:** How much room the fast temporary storage has. A cache keeps copies close by to avoid slow lookups.
+**Simple:** A small desk holds only a few files, so you keep walking to the cabinet. A bigger desk saves trips.
+
+### stale data (staleness)
+**Meaning:** Data in a cache, replica or copy that no longer matches the source because the source changed afterwards. Applications decide how much staleness is acceptable and limit it with expiry times, invalidation or reading from the primary.
+**Usage:** "A few seconds of stale data is fine on the product list, not on the account balance."
+**Related:** cache invalidation, TTL, replication lag, eventual consistency
+**Plain:** An out-of-date copy: the original has changed, but you are still being shown the old version.
+**Simple:** A printed bus timetable at the stop after the times have changed.
+
+### cache busting (versioned key)
+**Meaning:** Changing a cache key, for example by adding a version number, so the application stops reading old entries and builds new ones. The old entries aren't deleted directly and leave through expiry or eviction.
+**Usage:** "Bump the key version to v3 instead of trying to delete millions of entries."
+**Related:** cache invalidation, namespacing (key prefix), cache schema change (incompatible cached object), TTL
+**Plain:** Giving stored copies a new name, so outdated ones are simply never asked for again.
+**Simple:** A restaurant prints "Menu 2" and hands out only that one. The old menus can be recycled whenever.
+
+### namespacing (key prefix)
+**Meaning:** Starting cache keys with a structured prefix, such as application, tenant, type and version. It avoids collisions between services sharing one store and makes it clear who owns which entries.
+**Usage:** "Prefix the keys with the tenant ID, or two customers could read each other's settings."
+**Related:** cache busting (versioned key), multitenancy, hash slot (CROSSSLOT error, hash tag), key-value store
+**Plain:** Labeling stored items by who they belong to, so different programs or customers don't mix up their entries.
+**Simple:** Name stickers on lunch boxes in a shared fridge, so nobody grabs someone else's soup.
+
+### tag-based invalidation (cache tags)
+**Meaning:** Attaching labels to cache entries so that all entries sharing a label can be cleared together, for example everything built from one product. It needs support from the cache library or extra bookkeeping of which keys carry each tag.
+**Usage:** "Tag every page fragment with the product ID and purge the tag when the price changes."
+**Related:** cache invalidation, event-based invalidation, namespacing (key prefix), fragment caching
+**Plain:** Stored copies get labels, so you can throw out all copies about one thing in one step.
+**Simple:** Put a red dot on every flyer mentioning the old price, then collect all red-dotted flyers at once.
+
+### event-based invalidation
+**Meaning:** Removing or refreshing cache entries when a change event arrives, such as a message from the application or a change data capture stream. It reacts faster than waiting for expiry, but events can be delayed or lost, so a TTL usually remains as a backstop.
+**Usage:** "The user service publishes a profile updated event and we drop the key when we receive it."
+**Related:** cache invalidation, change data capture (CDC), TTL, message queue
+**Plain:** The cache is told when something changes, and throws away its old copy right then.
+**Simple:** The office texts you that the meeting room changed, so you cross out your old note immediately.
+
+### delete vs update on write
+**Meaning:** The choice after changing data between removing the cached entry and writing the new value into it. Deleting is simpler and lets the next read rebuild it, while updating avoids a miss but concurrent writers can leave an older value behind.
+**Usage:** "Just delete the key after the commit, updating it from two workers can go out of order."
+**Related:** cache invalidation, write-through, race condition, delayed double delete
+**Plain:** When the real data changes, you can either throw the old copy away or try to correct it. Throwing it away is usually safer.
+**Simple:** Rather than correcting a sticky note by hand, bin it and write a fresh one the next time someone asks.
+
+### delayed double delete
+**Meaning:** Deleting a cache entry when data is written and again a short while later, to remove a stale value that a concurrent read may have put back in between. It narrows the race window without guaranteeing consistency.
+**Usage:** "We delete the key, commit, then delete it again after a second in case a slow reader refilled it."
+**Related:** cache invalidation, race condition, delete vs update on write, replication lag
+**Plain:** Throwing away an old copy twice, the second time a moment later, in case someone brought the old version back.
+**Simple:** You wipe the whiteboard, then check again shortly after in case a latecomer wrote yesterday's number back.
+
+### refresh-ahead (background refresh)
+**Meaning:** Reloading popular cache entries in the background shortly before they expire, so readers keep getting a hit and don't wait for the source. It wastes work if entries are refreshed that nobody reads again.
+**Usage:** "Refresh-ahead keeps the homepage data warm, users never pay for the rebuild."
+**Related:** TTL, cache stampede, cache warming, stale-while-revalidate
+**Plain:** Fetching a new copy of much-used data before the old one runs out, so nobody has to wait.
+**Simple:** Brewing a new pot of coffee while there is still a cup left in the old one.
+
+### cache avalanche
+**Meaning:** A sudden flood of requests to the database because many cache entries expire at the same moment or the cache itself fails. Adding random variation to expiry times, keeping the cache redundant and limiting load on the source reduce the risk.
+**Usage:** "Everything was loaded at midnight with the same TTL, and an hour later we got a cache avalanche."
+**Related:** cache stampede, TTL, jitter, circuit breaker
+**Plain:** Lots of stored copies disappear at once, and the slower database is suddenly hit by everyone together.
+**Simple:** If every shop in town closes its doors together, all shoppers crowd into the one that's still open.
+
+### cache pollution
+**Meaning:** Filling a cache with entries that are rarely read again, which pushes out useful ones and lowers the hit ratio. A one-off scan over a large table or caching every search variation are typical causes.
+**Usage:** "The nightly export walks every record and pollutes the cache, let it bypass caching."
+**Related:** eviction policy, cache bypass (force refresh), ARC and W-TinyLFU (admission policy), hit ratio
+**Plain:** Precious fast storage gets clogged with things nobody will ask for again.
+**Simple:** Filling your small bookshelf with leaflets you'll never reread, so your favorite books end up in the basement.
+
+### cache churn (thrashing)
+**Meaning:** Entries being evicted and reloaded so quickly that they are seldom reused. It happens when the actively used data is much larger than the cache, and the system spends effort on filling it with little benefit.
+**Usage:** "Evictions per second are as high as writes, the cache is just churning."
+**Related:** cache size (cache capacity), working set, eviction policy, hit ratio
+**Plain:** The temporary storage is so small that things get thrown out before they can be used a second time.
+**Simple:** Juggling work for five projects on a desk with room for one, you spend the day swapping papers.
+
+### local cache vs shared cache (near cache)
+**Meaning:** A local cache lives in one application process and is very fast, but every instance has its own, possibly different copy. A shared cache is a network service all instances see. A near cache is a local layer in front of a shared one.
+**Usage:** "Each pod has its own local cache, so users see different values depending on which one answers."
+**Related:** second-level cache, stale data (staleness), Caffeine and Ehcache, cache invalidation
+**Plain:** Each program copy can keep its own notes, or all can use one common notice board. Own notes are quicker but may disagree.
+**Simple:** A shopping list in your own pocket is handy, but the one on the family fridge is what everyone sees.
+
+### memoization
+**Meaning:** Storing the result of a function for given inputs and returning it on the next identical call. In data access it avoids repeating the same lookup within a request, but it is only safe while the underlying data is allowed to stay unchanged.
+**Usage:** "Memoize the permission lookup for the request, we query it twelve times per page."
+**Related:** request-scoped cache, cache invalidation, identity map (persistence context), function
+**Plain:** Remembering an answer you already worked out, so the same question isn't computed or looked up again.
+**Simple:** You ask for the Wi-Fi password once and keep it in mind instead of asking before every message.
+
+### ARC and W-TinyLFU (admission policy)
+**Meaning:** Two cache algorithms that balance recently and frequently used items. ARC adapts the share given to each as the workload changes. W-TinyLFU uses compact frequency estimates to decide whether a newcomer deserves to replace an existing entry.
+**Usage:** "Caffeine uses W-TinyLFU, so a one-time scan doesn't flush our hot keys."
+**Related:** eviction policy, LRU, LFU, cache pollution
+**Plain:** Smart rules for deciding what is worth keeping in limited fast storage, looking at both how recently and how often it was used.
+**Simple:** A club with limited seats lets a newcomer take a place only if they seem likely to visit more than the member leaving.
+
+### OOM command not allowed
+**Meaning:** The Redis error returned for commands that would use more memory once the maxmemory limit is reached and nothing can be evicted, typically under the noeviction policy. Fixes include freeing data, setting expiry times, changing the policy or adding memory.
+**Usage:** "All writes return OOM command not allowed, the queue stopped draining and Redis is full."
+**Related:** maxmemory policy, eviction policy, cache size (cache capacity), Redis expiry (EXPIRE, SETEX)
+**Plain:** Redis has no room left and refuses to store more. OOM means out of memory.
+**Simple:** A full parking garage with a closed barrier: cars can leave, but no new ones get in.
+
+### Redis expiry (EXPIRE, SETEX)
+**Meaning:** Giving a Redis key a lifetime after which it no longer exists, with EXPIRE on an existing key or SET with EX, and the older SETEX, when writing. Overwriting a key with a plain SET removes its expiry.
+**Usage:** "Someone rewrote the key with a plain SET, so now it never expires."
+**Related:** TTL, lazy expiration (active expiration), eviction policy, session store
+**Plain:** You tell the store to forget an item automatically after a set time.
+**Simple:** A parking ticket valid for two hours. After that it counts for nothing, without anyone tearing it up.
+
+### lazy expiration (active expiration)
+**Meaning:** The two ways a store such as Redis removes expired keys. Lazy expiration deletes a key when someone tries to access it, and active expiration periodically samples keys with a lifetime and removes expired ones, so memory isn't freed exactly on time.
+**Usage:** "Memory stays high because many dead keys haven't been sampled or touched yet."
+**Related:** TTL, Redis expiry (EXPIRE, SETEX), eviction policy, memory usage
+**Plain:** Old entries are cleared either when someone asks for them or by occasional spot checks, not the very second they run out.
+**Simple:** You notice expired yogurt when you reach for it, or during a quick random look through the fridge.
+
+### SETNX (set if not exists)
+**Meaning:** A Redis operation that writes a key only if it doesn't exist yet, atomically, so only the first caller succeeds. It is used for simple locks, today usually as SET with the NX and expiry options so a crashed holder can't keep the lock forever.
+**Usage:** "Use SET NX with a timeout, plain SETNX leaves a stuck lock if the worker dies."
+**Related:** distributed lock, fencing token, Redis expiry (EXPIRE, SETEX), atomicity
+**Plain:** "Write this only if nobody has written it yet." The first program to do so wins.
+**Simple:** The first person to write their name on the empty sign-up slot gets it. Everyone else sees it's taken.
+
+### fencing token
+**Meaning:** A number that increases each time a lock is granted and is sent with every write. The storage system rejects writes carrying an older number, so a paused client whose lock expired can't overwrite the newer holder's work.
+**Usage:** "A lock with a TTL isn't enough here, we need a fencing token checked on write."
+**Related:** distributed lock, SETNX (set if not exists), race condition, optimistic locking
+**Plain:** Each new lock holder gets a higher ticket number, and anyone showing an old number is turned away.
+**Simple:** A hotel recodes the door for each new guest, so yesterday's key card no longer opens the room.
+
+### Redis transactions (MULTI, EXEC, WATCH)
+**Meaning:** MULTI queues commands and EXEC runs them together without other clients in between. There is no rollback if one command fails while running. WATCH cancels the EXEC if a watched key changed, giving optimistic locking.
+**Usage:** "WATCH the counter, and if EXEC returns nil, read again and retry."
+**Related:** atomicity, optimistic locking, Lua scripting, Redis single-threaded model
+**Plain:** Several commands are lined up and run in one go, but a mistake in one doesn't undo the others.
+**Simple:** You hand over a stack of letters to be mailed together. If one has a bad address, the others still go.
+
+### Redis single-threaded model
+**Meaning:** Redis executes commands one at a time on a main thread, even though newer versions can use extra threads for network and background work. Each command is therefore atomic, and one slow command such as KEYS on a large dataset delays everyone.
+**Usage:** "Never run KEYS in production, Redis is single-threaded and everything waits."
+**Related:** Redis slow log, atomicity, SCAN, latency
+**Plain:** Redis handles one request after another. A long request makes all the others queue behind it.
+**Simple:** One cashier serves a single line very fast, until someone arrives with three full carts.
+
+### Redis slow log
+**Meaning:** An in-memory list of commands whose execution time exceeded a configured threshold, read with SLOWLOG GET. It measures only execution on the server, not network time or waiting in the queue.
+**Usage:** "The slow log shows a huge HGETALL running every minute."
+**Related:** Redis single-threaded model, latency, slow query log, monitoring
+**Plain:** A list where Redis notes which requests took too long to carry out.
+**Simple:** A referee writing down only the laps that took longer than the limit, not the walk to the starting line.
+
+### hash slot (CROSSSLOT error, hash tag)
+**Meaning:** Redis Cluster maps each key to one of 16384 hash slots spread across nodes. Multi-key commands fail with a CROSSSLOT error when keys fall into different slots, and a hash tag in braces makes related keys hash to the same one.
+**Usage:** "Put the user ID in braces so both keys land in the same slot."
+**Related:** Redis Cluster, sharding, hash function, Redis transactions (MULTI, EXEC, WATCH)
+**Plain:** Data is divided into numbered compartments on different servers. Items used together must be in the same compartment.
+**Simple:** Mail sorted by postcode into different vans. One courier can combine two parcels only if both are in the same van.
+
+### append-only file rewrite (AOF rewrite)
+**Meaning:** Redis's compaction of its append-only file, which logs write commands for persistence. It writes a new, shorter file that reproduces the current data, running in the background either on request with BGREWRITEAOF or automatically as the file grows.
+**Usage:** "Latency spikes line up with the AOF rewrite, check disk I/O and memory."
+**Related:** persistence, snapshot, fork, write-ahead log (WAL)
+**Plain:** Redis keeps a diary of every change. Now and then it rewrites the diary to just what is needed for the current state.
+**Simple:** Replacing a page of "add milk, remove milk, add bread" with a clean shopping list that only says bread.
+
+### session store
+**Meaning:** A shared place, often Redis or a database table, that keeps the state of logged-in users under a session ID so any application server can handle their requests. Entries expire after inactivity, and losing the store usually logs people out.
+**Usage:** "Move sessions out of server memory into the session store so we can add a second instance."
+**Related:** TTL, key-value store, sticky session, Redis expiry (EXPIRE, SETEX)
+**Plain:** The place where a website remembers who is logged in, shared by all its servers.
+**Simple:** A wristband at a festival points to your entry record, which every gate can check.
+
+### rate limiting
+**Meaning:** Counting requests per user or key in a fast shared store and rejecting or delaying those over a limit. Atomic increments with expiry, or a small script, keep the count correct across many application servers, which protects the database behind.
+**Usage:** "Keep the rate limit counters in Redis so all instances share one count."
+**Related:** Redis expiry (EXPIRE, SETEX), token bucket, atomicity, throttling
+**Plain:** Limiting how often someone may ask for something in a given time, with all servers sharing the tally.
+**Simple:** A single doorkeeper's clicker counts entries from every door and stops at one hundred per hour.
+
+### serialization cost (cached object format)
+**Meaning:** The processor time and space spent converting objects into bytes for a cache and back. The chosen format, such as JSON or a binary one, also affects whether other languages and newer code versions can read the entries.
+**Usage:** "We cache the whole object graph and spend more time deserializing than we'd spend querying."
+**Related:** serialization, cache schema change (incompatible cached object), compression, JSON
+**Plain:** Data must be packed before it is stored in the cache and unpacked afterwards, and that takes work.
+**Simple:** Flat-packing a table to store it and reassembling it each time you want to eat can outweigh the saved space.
+
+### cache schema change (incompatible cached object)
+**Meaning:** A deployment changes the shape of cached objects, so new code reads entries written by old code and fails or misinterprets them. Versioned keys, tolerant formats or treating decode errors as misses prevent this, including while old and new versions run together.
+**Usage:** "Errors started right after the deploy because old cached users don't have the new field."
+**Related:** cache busting (versioned key), serialization cost (cached object format), backward compatibility, rolling deployment
+**Plain:** An update changes how data is laid out, but older copies in temporary storage still have the old layout.
+**Simple:** The office switches to a new form, yet old filled-in forms still sit in the tray and lack a box.
+
+### write coalescing
+**Meaning:** Collecting several updates to the same item for a short time and saving only the combined result once. It reduces write load for things like view counters, at the risk of losing buffered changes if the process crashes.
+**Usage:** "Coalesce the view counts and flush them every few seconds instead of updating the row on each hit."
+**Related:** write-behind, batch insert, hot row, durability
+**Plain:** Instead of saving every tiny change right away, the program gathers them and saves the total once.
+**Simple:** A bartender notes each drink on a pad and enters the evening's total into the till once.
+
+### cache bypass (force refresh)
+**Meaning:** Deliberately skipping the cache and reading from the source, often also storing the fresh value afterwards. It is used after a user's own changes, for debugging or for operations that must not act on old data.
+**Usage:** "Add a force refresh flag so support can see what's really in the database."
+**Related:** stale data (staleness), cache invalidation, cache-aside, read-your-writes consistency
+**Plain:** Asking for the original on purpose instead of the saved copy, to be sure it is current.
+**Simple:** Phoning the shop to ask if it's open rather than trusting the hours you wrote down last year.
+
+### cache-control header (HTTP caching)
+**Meaning:** An HTTP response header telling browsers and intermediate caches whether and how long they may store a response, with directives such as max-age, private and no-store. It controls copies of query results once they have left your servers.
+**Usage:** "The account endpoint needs private, no-store, otherwise a proxy might keep someone's data."
+**Related:** HTTP caching, TTL, Varnish and nginx caching (reverse proxy cache), ETag
+**Plain:** A note a website attaches to its answers saying how long they may be kept and reused. HTTP is the web's request protocol.
+**Simple:** A label on food: "keep for one day", "only for the person who ordered it" or "do not store".
+
+### Varnish and nginx caching (reverse proxy cache)
+**Meaning:** Servers placed in front of an application that store whole HTTP responses and serve repeats without calling the application or database. Varnish is a dedicated HTTP cache, and nginx has caching as one of its proxy features.
+**Usage:** "The product pages come from Varnish now, database load dropped to almost nothing."
+**Related:** reverse proxy, cache-control header (HTTP caching), cache invalidation, content delivery network (CDN)
+**Plain:** A helper server at the front keeps finished web pages and hands them out again without asking the main program.
+**Simple:** A stack of printed handouts at the door, so the speaker doesn't repeat the agenda to every arrival.
+
+### ElastiCache and MemoryDB (managed Redis)
+**Meaning:** AWS managed in-memory services that are compatible with Redis OSS and Valkey. ElastiCache is mainly used as a cache, also offers Memcached and has optional durability for newer Valkey clusters. MemoryDB always keeps writes in a durable log across zones, so it can serve as a primary database.
+**Usage:** "ElastiCache is fine for the cache layer, but turn on durability or use MemoryDB where losing writes isn't acceptable."
+**Related:** managed database (DBaaS), Redis, Memcached, durability
+**Plain:** Rented fast data stores in Amazon's cloud, which Amazon runs for you. AWS means Amazon Web Services.
+**Simple:** One is a whiteboard for quick notes, the other a whiteboard that also photographs every change so nothing gets lost.
+
+### Dragonfly and KeyDB
+**Meaning:** In-memory data stores that work with Redis clients and use multiple threads to get more throughput from one machine. KeyDB is a fork of Redis, while Dragonfly was written from scratch, and command support and behavior can differ from Redis.
+**Usage:** "Test our Lua scripts on Dragonfly before assuming it's a drop-in swap."
+**Related:** Redis, Redis single-threaded model, throughput, key-value store
+**Plain:** Alternatives to Redis that use several processor cores at once and speak the same language to programs.
+**Simple:** The same shop counter and the same way of ordering, but with several cashiers working behind it.
+
+### Hazelcast and Ignite (in-memory data grid)
+**Meaning:** Platforms that spread data across the memory of a cluster of machines and can run computation next to it. Apache Ignite and Hazelcast offer distributed maps, caching and queries, and can be embedded in Java applications or run as separate servers.
+**Usage:** "The pricing engine runs its calculations on the Hazelcast nodes where the data lives."
+**Related:** distributed cache, sharding, data locality, replication
+**Plain:** Many computers pool their memory into one large fast store and can work on the data where it sits.
+**Simple:** Each colleague keeps some of the files at their own desk and processes them there instead of passing them around.
+
+### Caffeine and Ehcache
+**Meaning:** Popular Java libraries for caching inside the application process. Caffeine is a fast in-memory cache with size, time and refresh policies. Ehcache can also keep entries off the Java heap or on disk and is often used as a Hibernate cache.
+**Usage:** "A small Caffeine cache in front of the config lookup is enough, no need for Redis."
+**Related:** local cache vs shared cache (near cache), eviction policy, ARC and W-TinyLFU (admission policy), Spring Data JPA
+**Plain:** Ready-made building blocks that let a Java program keep often used data in its own memory.
+**Simple:** Keeping the salt next to the stove instead of fetching it from the cellar every time.

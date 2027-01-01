@@ -893,3 +893,297 @@
 **Related:** Nav2, Differential Drive Kinematics, Gazebo, SLAM
 **Plain:** A small wheeled robot that many people use to learn robot programming.
 **Simple:** The recorder in music class: simple, affordable, and every lesson book is written for it.
+
+### custom message (custom interface)
+**Meaning:** A message, service or action definition you write for your own project when no standard type fits, kept in .msg, .srv or .action files. The package must generate code from it before nodes can use it.
+**Usage:** "Put the custom messages in their own interfaces package so every node can depend on it."
+**Related:** message, colcon, package, ros2 interface show
+**Plain:** Designing your own form for robot messages when none of the ready-made ones holds what you need.
+**Simple:** The standard order slip has no box for allergies, so the café prints its own version.
+
+### publish rate (topic frequency)
+**Meaning:** How often messages are sent on a topic, in hertz. It should suit the consumer: too slow and control acts on old data, too fast and processor and network are wasted.
+**Usage:** "The camera publish rate dropped by half once we recorded to disk."
+**Related:** ros2 topic hz, sampling frequency (sensor rate), timer, history depth (queue depth)
+**Plain:** How many times per second a piece of information is sent around inside the robot.
+**Simple:** A friend who texts their location every minute versus once an hour: one is far easier to meet.
+
+### topic vs service vs action
+**Meaning:** The three ways ROS nodes communicate. A topic is a continuous stream to any number of subscribers, a service is a short request with one reply, and an action is a long task with progress updates and cancellation.
+**Usage:** "Driving to the dock takes a while, so make it an action, not a service."
+**Related:** topic, service, action, service client
+**Plain:** Three styles of messaging: a constant broadcast, a quick question with an answer, and a long job that reports progress.
+**Simple:** A radio station, a question at an information desk, and ordering furniture with delivery updates you can still cancel.
+
+### service client
+**Meaning:** The part of a ROS node that calls a service offered by another node. It should wait until the service is available and call asynchronously, because blocking inside a callback can deadlock the node.
+**Usage:** "Make the service client wait for the server before the first call."
+**Related:** service, callback, deadlock (robot deadlock), ros2 service call
+**Plain:** The part of a program that asks another part to do something and expects an answer.
+**Simple:** A customer ringing a help line: first check someone picks up, then ask the question.
+
+### stale data (old message)
+**Meaning:** Sensor readings, transforms or commands that are too old to describe the present, caused by delays, dropped links, long queues or a stopped node. Robot code checks timestamps and rejects data beyond an age limit.
+**Usage:** "Check the stamp, that obstacle is from stale data two seconds old."
+**Related:** timestamp, timeout (command timeout), latency budget, queue (message queue)
+**Plain:** Old information that no longer matches what is happening, which can make a robot act wrongly.
+**Simple:** Crossing a road based on what you saw a while ago is risky; cars have moved since.
+
+### TF extrapolation error (extrapolation into the future)
+**Meaning:** A failure of a ROS transform lookup when the requested time lies outside the stored history, often slightly newer than the latest transform. Typical causes are unsynchronized clocks, delayed publishers or mixing simulated and real time.
+**Usage:** "We get extrapolation into the future because the robot and laptop clocks differ."
+**Related:** transform tree, timestamp, use_sim_time, clock synchronization
+**Plain:** The program asks where something was at a moment it has no record of yet, so it gives up. TF is short for transform.
+**Simple:** Asking for tomorrow's newspaper: it doesn't exist yet, even if tomorrow is very close.
+
+### static transform (static_transform_publisher)
+**Meaning:** A fixed relationship between two coordinate frames, such as where a lidar is bolted relative to the robot base. ROS publishes it once on a static topic, for example with the static_transform_publisher tool from tf2_ros.
+**Usage:** "Add a static transform from base_link to the laser frame, or the scan has nowhere to go."
+**Related:** transform tree, URDF, base_link, sensor mount (sensor placement)
+**Plain:** A note telling the robot exactly where a part sits on its body, which never changes.
+**Simple:** Your nose is always the same distance below your eyes, so you only need to say it once.
+
+### tf2_echo and view_frames
+**Meaning:** Two ROS 2 debugging tools. tf2_echo prints the transform between two named frames as it updates, and view_frames listens for a short while and saves a diagram of the whole frame tree.
+**Usage:** "Run view_frames, I bet the camera frame isn't connected to the tree."
+**Related:** transform tree, static transform (static_transform_publisher), RViz
+**Plain:** One tool shows where one part of the robot is compared to another, the other draws a family tree of all the parts' positions.
+**Simple:** One is asking how far the kitchen is from the front door, the other is drawing the floor plan.
+
+### ros2 topic echo
+**Meaning:** A ROS 2 command that subscribes to a topic and prints each message in the terminal, used to check whether data arrives and whether the values make sense.
+**Usage:** "Do a ros2 topic echo on the scan and see if the ranges are all infinity."
+**Related:** ros2 topic hz, topic, ros2 interface show, RViz
+**Plain:** A command that lets you listen in on the messages flowing through the robot and read them on screen.
+**Simple:** Like tuning a radio to one channel to hear exactly what is being said.
+
+### ros2 topic hz
+**Meaning:** A ROS 2 command that measures how often messages arrive on a topic and reports the average rate and timing spread. The result reflects what this listener receives, which network or load can lower.
+**Usage:** "ros2 topic hz says the camera delivers only half the rate we configured."
+**Related:** publish rate (topic frequency), ros2 topic echo, jitter, Quality of Service (QoS)
+**Plain:** A command that counts how many messages per second show up. Hz, or hertz, means times per second.
+**Simple:** Like standing at a bus stop with a watch to see how often the bus really comes.
+
+### ros2 param
+**Meaning:** The ROS 2 command group for a running node's settings: list them, read one with get, change one with set, or dump them to a file. A change takes effect only if the node handles it.
+**Usage:** "Use ros2 param set to raise the max speed while we test, then save it to the YAML."
+**Related:** parameter file (params.yaml), dynamic parameters (parameter callback), node
+**Plain:** A command for looking at and changing the knobs of a running robot program.
+**Simple:** Like opening a settings menu while the game is still running.
+
+### ros2 pkg create
+**Meaning:** A ROS 2 command that generates the skeleton of a new package with its manifest and build files, for either a CMake or a Python build type, optionally with dependencies and a sample node.
+**Usage:** "Start with ros2 pkg create so the package.xml and setup files are already in place."
+**Related:** package, colcon, workspace, package.xml
+**Plain:** A command that sets up the empty folders and files for a new piece of robot software.
+**Simple:** Like getting a new binder with the dividers and table of contents already inside.
+
+### ros2 service call
+**Meaning:** A ROS 2 command that sends a request to a service by hand, given the service name, type and values in YAML form, and prints the response. It is useful for testing a server without writing a client.
+**Usage:** "Reset the odometry with a ros2 service call before the next run."
+**Related:** service, service client, ros2 interface show
+**Plain:** A command that lets you ask a robot program to do something yourself, and see its answer.
+**Simple:** Like pressing the test button on a smoke alarm to see that it responds.
+
+### ros2 interface show
+**Meaning:** A ROS 2 command that prints the fields of a message, service or action definition, so you know what to fill in or read. Separator lines divide the request, response, goal, result and feedback parts.
+**Usage:** "Check ros2 interface show for that type before you guess the field names."
+**Related:** message, custom message (custom interface), ros2 topic echo
+**Plain:** A command that shows the blank form behind a robot message: which boxes it has and what goes in each.
+**Simple:** Reading the empty order form before filling it out.
+
+### package not found (ros2 package not found)
+**Meaning:** A common ROS 2 error meaning the current shell cannot locate the package. Typical causes are a workspace that was not built or not sourced, a failed build or a misspelled name.
+**Usage:** "Package not found? Source install/setup.bash in that new terminal."
+**Related:** colcon, workspace, ros2 pkg create, environment variables
+**Plain:** The system says it can't find your piece of software, often because this window hasn't been told where to look.
+**Simple:** The courier has the parcel's name but not the new address list, so to them the house doesn't exist.
+
+### parameter file (params.yaml)
+**Meaning:** A YAML file that holds node settings such as frame names, limits and rates, loaded at launch. In ROS 2 it is organized by node name, each with a ros__parameters key, so a wrong name means values are ignored.
+**Usage:** "Put the speed limits in params.yaml instead of hard-coding them."
+**Related:** ros2 param, launch file, YAML, dynamic parameters (parameter callback)
+**Plain:** A text file with the robot's settings, so you can change behavior without rewriting the program.
+**Simple:** A coffee machine's saved profile: strength and cup size written down once and loaded every morning.
+
+### dynamic parameters (parameter callback)
+**Meaning:** Settings a ROS node can accept while running. A registered callback checks each requested change, can reject invalid values and applies the new one, which allows tuning gains or limits without restarting.
+**Usage:** "Add a parameter callback so we can tune the gain live."
+**Related:** ros2 param, parameter file (params.yaml), callback, PID tuning
+**Plain:** Settings you can change while the robot program keeps running, and the program notices right away.
+**Simple:** Turning the shower tap while the water runs, instead of shutting off the house to change the temperature.
+
+### launch arguments
+**Meaning:** Named values passed to a ROS launch file, such as use_sim_time or a map path, that change which nodes start or how they are configured. Each is declared with an optional default and given as name:=value.
+**Usage:** "Pass use_sim_time:=true as a launch argument when you run it against Gazebo."
+**Related:** launch file, parameter file (params.yaml), use_sim_time, namespace
+**Plain:** Choices you give when starting the robot software, like which map to use.
+**Simple:** Telling the taxi driver the destination as you get in: same car, different trip.
+
+### intra-process communication (zero-copy messages)
+**Meaning:** Passing ROS messages between nodes in the same process through shared memory pointers instead of serializing and sending them. When enabled and ownership is handed over, large images or point clouds need not be copied.
+**Usage:** "Enable intra-process comms and publish a unique_ptr, otherwise it still copies the image."
+**Related:** component, serialization (CDR), point cloud, process (robot process)
+**Plain:** Parts of the program in the same space hand over the data itself rather than making and sending a copy.
+**Simple:** Handing someone the photo album across the table instead of photocopying every page for them.
+
+### serialization (CDR)
+**Meaning:** Turning a ROS message into a sequence of bytes for sending or recording, and back again. ROS 2 middleware typically uses CDR (Common Data Representation); for large sensor data this costs processor time.
+**Usage:** "Half the CPU goes into serialization of point clouds nobody subscribes to remotely."
+**Related:** DDS, intra-process communication (zero-copy messages), rosbag, message
+**Plain:** Packing information into a flat row of numbers so it can travel, then unpacking it at the other end.
+**Simple:** Taking a bookshelf apart into a flat box for shipping, with a set order so it can be rebuilt.
+
+### single-threaded vs multi-threaded executor
+**Meaning:** The executor decides how a ROS 2 node's callbacks run. A single-threaded one runs them one at a time, which is simple. A multi-threaded one can run them in parallel, if their callback groups allow it.
+**Usage:** "Switching to a multi-threaded executor did nothing, both callbacks are still in the default group."
+**Related:** reentrant callback group, callback, event loop (spin), race condition
+**Plain:** One worker handles incoming tasks in turn, or several share them. Several are faster but must not trip over each other.
+**Simple:** A shop with one till serves a single line. Opening more tills helps only if customers may use them.
+
+### reentrant callback group
+**Meaning:** A ROS 2 callback group whose callbacks may run at the same time, including several runs of the same one, given a multi-threaded executor. The default mutually exclusive group runs only one at a time.
+**Usage:** "Put the service client in a reentrant group so the response can be handled while we wait."
+**Related:** single-threaded vs multi-threaded executor, callback, mutex, deadlock (robot deadlock)
+**Plain:** A setting that lets the program's reactions overlap instead of waiting for each other. Shared data then needs protection.
+**Simple:** A self-service counter where many people serve themselves at once, even the same dish.
+
+### node name collision
+**Meaning:** Two running ROS nodes with the same name in the same namespace. ROS 2 allows both to start, but parameters, logs and introspection become ambiguous, so one may seem to ignore your settings.
+**Usage:** "You launched the driver twice, that node name collision explains the weird parameters."
+**Related:** node, namespace, launch file, ros2 param
+**Plain:** Two programs answer to the same name, so you can't be sure which one you are talking to.
+**Simple:** Two classmates called Sam: the teacher says Sam, and either one might answer.
+
+### transient local (durability QoS)
+**Meaning:** A ROS 2 durability setting where the publisher keeps its latest messages and delivers them to subscribers that join later. Both publisher and subscriber must be set to it for that to work. It suits rarely sent data such as maps. QoS means Quality of Service.
+**Usage:** "RViz shows no map until you set the subscription to transient local."
+**Related:** Quality of Service (QoS), history depth (queue depth), map server, static transform (static_transform_publisher)
+**Plain:** The sender keeps the last message, so anyone who shows up late still gets it.
+**Simple:** A notice pinned to the board: people arriving after it was announced can still read it.
+
+### history depth (queue depth)
+**Meaning:** The Quality of Service setting for how many recent messages ROS 2 keeps when using keep-last history. If the reader falls behind, the oldest are discarded. Small depths favor fresh data, larger ones absorb bursts.
+**Usage:** "A depth of one for the camera, but keep more for commands we must not lose."
+**Related:** Quality of Service (QoS), queue (message queue), stale data (old message), transient local (durability QoS)
+**Plain:** How many unread messages are held before the oldest get thrown away.
+**Simple:** A tray that holds five letters: when a sixth arrives, the oldest one is binned.
+
+### multicast discovery problem
+**Meaning:** ROS 2 nodes on different machines failing to find each other because the network, often Wi-Fi or a VPN, drops or limits the multicast traffic that DDS uses for discovery by default.
+**Usage:** "Ping works but no topics show up, smells like a multicast discovery problem."
+**Related:** DDS, discovery server (Fast DDS discovery server), ROS_DOMAIN_ID, firewall
+**Plain:** The robot and the laptop are on the same network but never hear each other's hello.
+**Simple:** Someone shouts names in a hall with thick curtains. People can still phone each other, but nobody hears the shout.
+
+### discovery server (Fast DDS discovery server)
+**Meaning:** A Fast DDS option where nodes register with a known server to learn about each other, instead of announcing themselves by multicast. It helps on networks that block multicast and cuts discovery traffic.
+**Usage:** "Point both machines at the discovery server and the topics appear."
+**Related:** multicast discovery problem, DDS, environment variables, node
+**Plain:** A meeting point where robot programs sign in to find one another.
+**Simple:** Instead of calling out across a crowd, everyone checks the guest list at the front desk.
+
+### cmd_vel
+**Meaning:** The conventional ROS topic name for velocity commands to a mobile base, carrying linear and angular speed as a Twist or TwistStamped message. Teleoperation and navigation publish to it, and the base controller listens.
+**Usage:** "Echo cmd_vel to see whether navigation is even asking the robot to move."
+**Related:** message, diff_drive_controller, velocity smoother, teleoperation
+**Plain:** The channel where the robot is told how fast to drive and turn. The name is short for command velocity.
+**Simple:** Like the gas pedal and steering wheel combined into one stream of instructions.
+
+### NavSatFix
+**Meaning:** The standard ROS message, sensor_msgs/msg/NavSatFix, for a satellite position: latitude, longitude, altitude, fix status and covariance describing how uncertain the position is.
+**Usage:** "Check the NavSatFix status and covariance before feeding it into the filter."
+**Related:** GNSS, message, covariance matrix, RTK fix vs float
+**Plain:** A standard message saying where on Earth the robot is according to satellites, and how sure it is.
+**Simple:** Like a friend texting their map pin together with how wide the blue circle around it is.
+
+### DiagnosticArray (diagnostic_updater)
+**Meaning:** The standard ROS message holding a list of device status entries, each with a level, name, message and key-value details. The diagnostic_updater library helps nodes publish it regularly on the diagnostics topic.
+**Usage:** "Use diagnostic_updater so the motor driver reports temperature in a DiagnosticArray."
+**Related:** diagnostics, message, fault handling, telemetry
+**Plain:** A common report format where each part of the robot says whether it is fine, worried or broken.
+**Simple:** A school report card with one line per subject, each with a grade and a remark.
+
+### controller manager (controller_manager)
+**Meaning:** The ros2_control component that loads, configures, activates and switches controllers and connects them to hardware interfaces in one update loop. It prevents two controllers from claiming the same command interface.
+**Usage:** "The controller manager won't activate it because another controller already owns those joints."
+**Related:** ros2_control, hardware interface, diff_drive_controller, joint trajectory controller
+**Plain:** The part that decides which control program is currently in charge of the robot's motors.
+**Simple:** Like a driving instructor who makes sure only one person holds the wheel at a time.
+
+### diff_drive_controller
+**Meaning:** A ros2_control controller for differential-drive robots that turns velocity commands into left and right wheel speeds and computes odometry from wheel feedback. It needs correct wheel radius and separation.
+**Usage:** "The robot overshoots turns, check wheel_separation in the diff_drive_controller config."
+**Related:** differential drive (two-wheel drive), cmd_vel, wheel odometry, controller manager (controller_manager)
+**Plain:** A ready-made program that turns drive and turn orders into speeds for two wheels and tracks how far the robot has gone.
+**Simple:** You say go left gently, and it works out that the right wheel should spin a bit faster.
+
+### visual and collision mesh (URDF meshes)
+**Meaning:** A URDF link can carry two shapes: a detailed visual mesh for display and a simpler collision geometry for planning and physics. Simple shapes make collision checks faster and simulation more stable.
+**Usage:** "Don't reuse the CAD export as collision mesh, the planner crawls."
+**Related:** URDF, collision checking, Gazebo, link
+**Plain:** The robot model has a pretty outfit for looking at and a rough outline for working out bumps.
+**Simple:** A statue is packed in a plain box: the box is what matters for whether it fits through the door.
+
+### Gazebo plugin (simulated sensor plugin)
+**Meaning:** A software module loaded into the Gazebo simulator to add behavior, such as producing camera or lidar data or driving wheels. A bridge or ROS-aware plugin then makes the data available to ROS nodes.
+**Usage:** "The model spawns but publishes no scan, the sensor plugin isn't loaded."
+**Related:** Gazebo, world file, physics engine, sim-to-real gap
+**Plain:** An add-on that gives the virtual robot working senses or motors inside the simulator.
+**Simple:** Like snapping a battery pack and a lamp onto a toy model so it actually does something.
+
+### world file
+**Meaning:** A file that describes a simulation scene in Gazebo: ground, walls, objects, lights and physics settings, usually in SDF format. Robots can be included in it or spawned into the running world.
+**Usage:** "Add the shelves to the world file so the lidar has something to see."
+**Related:** SDF, Gazebo plugin (simulated sensor plugin), physics engine, simulation
+**Plain:** The description of the pretend room or landscape in which the virtual robot moves.
+**Simple:** Like the stage set for a play: floor, furniture and lighting are placed before the actor walks on.
+
+### ROS in Docker
+**Meaning:** Running ROS inside containers so every machine uses the same distribution and dependencies. Device access, graphical tools and network settings for discovery need explicit configuration, and real-time behavior still depends on the host.
+**Usage:** "With ROS in Docker, use host networking or the nodes won't see the robot."
+**Related:** Docker image, ROS distribution, multicast discovery problem, deployment (robot deployment)
+**Plain:** Packing the robot software with everything it needs into a sealed box that runs the same on any computer.
+**Simple:** A lunchbox with food and cutlery inside: wherever you open it, you have what you need.
+
+### nav2_bringup
+**Meaning:** The Nav2 package with launch files, example parameters and configurations that start the whole navigation stack, including map handling, localization, planner, controller and behavior tree. Teams usually copy and adapt its parameter file.
+**Usage:** "Start from nav2_bringup and change the footprint and frame names for our robot."
+**Related:** Nav2, launch file, parameter file (params.yaml), bt_navigator
+**Plain:** A starter bundle that switches on all the pieces a robot needs to find its way.
+**Simple:** One master switch that turns on the lights, heating and music in the right order.
+
+### controller server (Nav2 controller)
+**Meaning:** The Nav2 server that follows a given path by repeatedly computing velocity commands from the robot's pose and the local costmap, using a plugin algorithm such as DWB or MPPI.
+**Usage:** "The global path is fine, but the controller server oscillates in the doorway."
+**Related:** planner server (Nav2 planner), local costmap, cmd_vel, bt_navigator
+**Plain:** The part that actually steers the robot along its route and swerves around things nearby.
+**Simple:** The driver, who follows the route on the map but turns the wheel to avoid a parked bike.
+
+### planner server (Nav2 planner)
+**Meaning:** The Nav2 server that computes a path from the robot to the goal over the global costmap, using a plugin such as NavFn or Smac. It outputs a route, not motor commands.
+**Usage:** "The planner server finds no path because inflation closes off the aisle."
+**Related:** controller server (Nav2 controller), global costmap, A* search, bt_navigator
+**Plain:** The part that works out which way to go across the whole map before the robot sets off.
+**Simple:** Like drawing the route on a city map before you get on your bike.
+
+### bt_navigator
+**Meaning:** The Nav2 node that receives navigation goals and runs a behavior tree coordinating path planning, path following and recovery actions such as clearing costmaps or backing up.
+**Usage:** "Edit the bt_navigator tree so it waits before it tries spinning."
+**Related:** behavior tree, planner server (Nav2 planner), controller server (Nav2 controller), recovery behavior
+**Plain:** The coordinator that decides the next step on a trip, including what to try when the robot gets stuck.
+**Simple:** A tour guide who sends someone to find the way, leads the group and has a plan if a street is closed.
+
+### velocity smoother
+**Meaning:** A node, such as the one in Nav2, that takes velocity commands and limits how quickly speed and turning rate may change before they reach the base, reducing jolts, wheel slip and tipping.
+**Usage:** "Add the velocity smoother, the robot lurches every time the controller changes its mind."
+**Related:** acceleration, cmd_vel, jerk, controller server (Nav2 controller)
+**Plain:** A filter that turns sudden speed orders into gentle ones before the motors get them.
+**Simple:** Like a dimmer that raises the light gradually instead of snapping it on.
+
+### PlotJuggler
+**Meaning:** A desktop tool for plotting time series from recorded logs and live robot data, including ROS topics. Engineers drag signals onto plots to compare commands with feedback and spot delays, noise or oscillation.
+**Usage:** "Overlay target and measured speed in PlotJuggler and you'll see the lag."
+**Related:** rosbag, PID tuning, telemetry, RViz
+**Plain:** A program that draws graphs of the robot's numbers over time so you can see what went wrong.
+**Simple:** Like a heart monitor trace: problems that are hidden in a list of numbers jump out as a shape.

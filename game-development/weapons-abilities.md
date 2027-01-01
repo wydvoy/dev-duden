@@ -211,3 +211,185 @@ Terms for how weapons, attacks and special abilities work and are tuned.
 **Related:** reload and reload cancelling, loadout, animation cancelling, hotbar
 **Plain:** Putting one weapon away and taking out another, which takes a short moment.
 **Simple:** Like a cook putting down the pan and picking up the knife: quick, but not both at once.
+
+### weapon (weapon design)
+**Meaning:** In game design, a tool defined by values such as damage, range, fire rate, accuracy and ammo, plus how it sounds, animates and feels. Its job is to offer a distinct choice with strengths and a clear weakness.
+**Usage:** "This weapon does everything the other two do, so give it a real drawback."
+**Related:** damage per second, weapon class, game balance, recoil
+**Plain:** Something a character fights with, designed so each one plays differently.
+**Simple:** Kitchen knives: a bread knife and a paring knife both cut, but you pick one for the job.
+
+### weapon class (weapon archetypes)
+**Meaning:** A family of weapons sharing a role and handling, such as rifles, shotguns, sniper rifles or melee weapons. Classes set player expectations about range and pace, and individual weapons vary within them.
+**Usage:** "Shotguns shouldn't compete with rifles at mid range, that breaks the class."
+**Related:** weapon, loadout, damage falloff, weapon balance
+**Plain:** Groups of similar weapons, where each group is good at a different kind of fight.
+**Simple:** Vehicle types: a van, a sports car and a tractor each suit different trips.
+
+### magazine and reserve ammo
+**Meaning:** Two ammo counts: the magazine holds rounds ready to fire, and the reserve holds what the player carries to refill it. Reloading moves rounds from reserve to magazine, which creates timing decisions and scarcity.
+**Usage:** "Subtract only the missing rounds from the reserve on reload, not a full magazine."
+**Related:** reload, ammo pickup, HUD, resource management
+**Plain:** The bullets in the gun now, and the spare ones you carry to refill it.
+**Simple:** Pens: one in your hand and a box in your bag for when it runs dry.
+
+### infinite ammo and overheating (weapon heat)
+**Meaning:** A design where a weapon never runs out but builds heat with each shot and locks or weakens when full, then cools. It limits sustained fire without ammo pickups and rewards firing in controlled bursts.
+**Usage:** "Let heat drain faster when the player releases the trigger early."
+**Related:** cooldown, magazine and reserve ammo, fire rate, resource meter
+**Plain:** You never need more bullets, but shooting too long makes the weapon too hot to use for a moment.
+**Simple:** A hair dryer that shuts off if run too long and works again once cool.
+
+### projectile
+**Meaning:** In games, an object such as an arrow, rocket or fireball that travels over time after being fired and checks for hits along its path. Players can see it and dodge it, unlike an instant hitscan shot.
+**Usage:** "Sweep the projectile between frames or fast arrows will tunnel through thin walls."
+**Related:** hitscan, travel time, tunneling, bullet drop
+**Plain:** Anything shot or thrown that takes time to fly to its target.
+**Simple:** A thrown snowball you can step out of the way of, unlike a flashlight beam that arrives at once.
+
+### beam weapon (continuous laser)
+**Meaning:** A weapon that fires a constant ray while the button is held, dealing damage in regular ticks to whatever it touches. It rewards keeping aim on target and is often limited by energy, heat or damage ramp-up.
+**Usage:** "Apply beam damage per tick, not per frame, or high frame rates melt the boss."
+**Related:** laser beam effect, hitscan, damage over time, infinite ammo and overheating
+**Plain:** A weapon that sends out a steady line, hurting the target as long as you keep it pointed there.
+**Simple:** A garden hose: the longer you keep it on the same spot, the wetter it gets.
+
+### explosive barrel
+**Meaning:** A level object that explodes when damaged, hurting and pushing everything nearby, including other barrels. It gives players a clever option and is usually colored distinctly so its danger and use are recognized at a glance.
+**Usage:** "Put a barrel near the sniper nest, players love that shortcut."
+**Related:** area of effect, chain reaction, environmental hazard, knockback
+**Plain:** A container in the game world that blows up when shot, which can take out enemies standing near it.
+**Simple:** A big red balloon full of paint: one pin and everyone around it gets splashed.
+
+### grenade types (smoke, flash, frag)
+**Meaning:** Thrown utility with different jobs: frag grenades deal blast damage, smoke blocks sight and flash grenades briefly blind. Having several types turns a throw into a tactical choice about damaging, hiding or opening a fight.
+**Usage:** "Limit the loadout to one of each grenade type so players have to plan."
+**Related:** flashbang, smoke screen, fuse timer, loadout
+**Plain:** Different throwable items: one hurts, one creates a cloud to hide in, one dazzles.
+**Simple:** Three tools in a bag, each solving a different problem: force, cover or distraction.
+
+### flashbang (blind effect)
+**Meaning:** A thrown item that whites out the screen and muffles sound for players who were looking at or near the burst, fading over a few seconds. How strong it is depends on distance, view angle and whether walls block it. Accessibility options can soften the flash.
+**Usage:** "Check line of sight, people are getting flashed through walls."
+**Related:** grenade types, line of sight, crowd control, photosensitivity
+**Plain:** A burst that leaves you unable to see or hear well for a moment.
+**Simple:** A camera flash right in your eyes, followed by spots that slowly clear.
+
+### smoke screen
+**Meaning:** A temporary cloud that blocks sight for players and, if designed to, for AI. The visuals and the gameplay blocking volume must match, or some players can see through while others can't.
+**Usage:** "Low graphics settings thin out the smoke, which is an unfair advantage."
+**Related:** grenade types, line of sight, AI perception, competitive integrity
+**Plain:** A cloud used to hide movement, so others can't see what is behind it.
+**Simple:** Drawing a curtain across a room for a few seconds while you slip past.
+
+### land mine (proximity mine)
+**Meaning:** A placed trap that detonates when an enemy touches it or comes within range, often after a short arming delay. Fair designs give a visible or audible tell, limit how many can be active and let them be destroyed.
+**Usage:** "Add a beep and a red light so the mine isn't just a random death."
+**Related:** trigger volume, area of effect, arming delay, area denial
+**Plain:** A hidden explosive that goes off when someone walks too close.
+**Simple:** A mousetrap left by the door: it waits until something comes near enough.
+
+### sticky bomb (remote detonation)
+**Meaning:** An explosive that attaches to a surface, object or character and is set off later by the player or a timer. It rewards planning and ambushes, and needs rules for how many can be placed and what happens when the owner dies.
+**Usage:** "Attach the bomb to the hit bone so it moves with the enemy instead of floating."
+**Related:** land mine, area of effect, attachment, fuse timer
+**Plain:** An explosive you stick on something and set off when you choose.
+**Simple:** A sticky note with an alarm: put it where you want and trigger it when the moment is right.
+
+### boomerang weapon (returning projectile)
+**Meaning:** A thrown weapon that flies out and comes back to the user, often able to hit enemies in both directions. While it is away the player may be unable to attack with it, which is the built-in cost.
+**Usage:** "Clear the hit list when it turns around so the same enemy can be hit on the way back."
+**Related:** projectile, spline path, hit detection, cooldown
+**Plain:** A weapon you throw that returns to your hand.
+**Simple:** A yo-yo: it goes out, does its thing and comes home before you can use it again.
+
+### dual wielding
+**Meaning:** Carrying and using a weapon in each hand at once, such as two pistols or two swords. Games usually balance the added damage with costs like lower accuracy, slower reloads or losing a shield.
+**Usage:** "Dual pistols out-damage the rifle, widen their spread."
+**Related:** weapon, loadout, off-hand, weapon balance
+**Plain:** Fighting with one weapon in each hand.
+**Simple:** Painting with a brush in both hands: more paint on the wall, less careful strokes.
+
+### passive ability
+**Meaning:** A power that works by itself without a button press, such as slow health regeneration or bonus damage from behind. It shapes how a character is played and should be communicated through icons or effects so players know it exists.
+**Usage:** "Nobody notices the passive, add a glow when it triggers."
+**Related:** active ability, perk, buff, proc
+**Plain:** A built-in talent that is always working without you doing anything.
+**Simple:** A thermos keeps drinks warm all day without being switched on.
+
+### active ability (activated skill)
+**Meaning:** A power the player deliberately triggers, such as a dash, shield or fireball, usually limited by a cooldown, resource cost or charges. Deciding when to use it is the core of its gameplay value.
+**Usage:** "Queue the input so the ability fires right after the attack animation ends."
+**Related:** passive ability, cooldown, mana, input buffering
+**Plain:** A special move you use by pressing a button, and then often have to wait before using again.
+**Simple:** A fire extinguisher on the wall: powerful when you grab it at the right moment, and it needs refilling after.
+
+### toggle ability (switchable ability)
+**Meaning:** A power switched on by one press and off by another, staying active in between. It usually drains a resource or trades one stat for another, so leaving it on is a decision.
+**Usage:** "Auto-disable the toggle when mana hits zero and play a sound."
+**Related:** active ability, mana, stance, upkeep cost
+**Plain:** A special mode you turn on and off like a switch, often at some ongoing price.
+**Simple:** Car headlights left on: useful while driving, but they drain the battery if forgotten.
+
+### ability targeting (self, unit, ground target)
+**Meaning:** The rule for how an ability picks where it acts: on the caster, on a chosen character, at a point on the ground or in a direction. It determines the needed input, range indicator and whether it can miss or be dodged.
+**Usage:** "Make the heal unit-targeted and the meteor ground-targeted with a circle preview."
+**Related:** area of effect, targeting reticle, quick cast, skillshot
+**Plain:** How you tell the game where your power should go: yourself, someone else or a spot on the floor.
+**Simple:** Putting on sunscreen, handing someone a drink or watering one patch of the garden.
+
+### quick cast (smart cast)
+**Meaning:** A control option where pressing an ability key casts it immediately at the cursor or current aim, skipping the targeting preview and confirm click. It is faster but gives less chance to check range before committing.
+**Usage:** "Offer quick cast per ability, some people want the preview on the ultimate."
+**Related:** ability targeting, input latency, targeting reticle, key binding
+**Plain:** One press and the power goes straight to where your mouse points.
+**Simple:** Taking a snapshot at once instead of first framing it on screen and then pressing.
+
+### invisibility (cloak)
+**Meaning:** A state that hides a character from enemy view, usually ending on attack, damage or a timer and countered by detection abilities. In multiplayer the server should withhold hidden positions where possible, so cheats can't reveal them.
+**Usage:** "Keep a faint shimmer on moving cloaked players so there's counterplay."
+**Related:** stealth, detection, counterplay, fog of war
+**Plain:** A power that makes a character hard or impossible to see until they act or are found.
+**Simple:** Playing hide and seek under a sheet that gives you away once you start moving around noisily.
+
+### healing ability
+**Meaning:** A skill that restores health to the caster or allies, instantly, over time or in an area. Its cost, cooldown and reduction effects strongly affect how long fights last and how much a team needs a support role.
+**Usage:** "Healing outpaces damage in duels, add a longer cooldown."
+**Related:** health regeneration, support role, healing reduction, time to kill
+**Plain:** A power that gives back lost health to you or your teammates.
+**Simple:** A first aid kit that a teammate can use on someone mid-game to keep them going.
+
+### damage buff window (burst window)
+**Meaning:** A short period when damage is raised, by a buff or an enemy weakness, that players try to fill with their strongest attacks. It creates rhythm in combat: build up, burst, recover.
+**Usage:** "The boss stagger gives a burst window, save your ultimate for it."
+**Related:** buff, cooldown alignment, vulnerability phase, damage per second
+**Plain:** A brief moment when your hits count for more, so you use your best moves then.
+**Simple:** A flash sale: for a short time everything you do is worth more, so you act quickly.
+
+### ability upgrade path (ability augments)
+**Meaning:** Choices that improve or change an ability over a run or a career, such as splitting a projectile or trading range for power. Good paths change how it is used, not only its numbers.
+**Usage:** "Make the second augment a real fork, not ten more percent damage."
+**Related:** skill tree, build variety, perk, progression system
+**Plain:** Ways to grow a special power, often by picking one of several options that change what it does.
+**Simple:** Choosing whether your bicycle gets a basket or racing tires: each changes how you use it.
+
+### signature weapon (iconic weapon)
+**Meaning:** A weapon strongly identified with a particular character or game through its look, sound and unique behavior. It carries identity and marketing value, so designers give it a special role that ordinary weapons don't fill.
+**Usage:** "The hero's hammer needs its own sound set, it's the signature weapon."
+**Related:** character identity, silhouette, audio design, weapon feel
+**Plain:** The one weapon you instantly connect with a certain hero or game.
+**Simple:** A detective's hat and magnifying glass: you know who it is from the object alone.
+
+### weapon mastery (weapon progression)
+**Meaning:** A progression system where using a weapon earns experience that unlocks attachments, perks, cosmetics or titles for it. It rewards commitment and encourages variety, but locking important stats behind it can disadvantage new players.
+**Usage:** "Mastery should unlock sidegrades and skins, not straight power."
+**Related:** experience points, unlock, progression system, weapon skin
+**Plain:** The more you use a weapon, the more options and rewards you get for it.
+**Simple:** A loyalty card for one café: keep going back and you earn extras there.
+
+### weapon skin (weapon camo)
+**Meaning:** A cosmetic change to a weapon's appearance, such as a texture, pattern or model variant, that leaves its stats alone. Skins are rewards or store items, and designers keep them from hiding what the weapon is.
+**Usage:** "This skin makes the shotgun look like a rifle, that confuses opponents."
+**Related:** cosmetic item, monetization, battle pass, texture swap
+**Plain:** A new paint job for a weapon that changes how it looks, not how it performs.
+**Simple:** A phone case: different style, same phone.

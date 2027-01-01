@@ -727,3 +727,472 @@
 **Related:** Zeek (formerly Bro), Suricata, full packet capture (FPC), NDR (network detection and response)
 **Plain:** A free package of network monitoring tools that work together after one installation.
 **Simple:** A starter aquarium set with tank, pump and lamp in one box.
+
+### log (security log)
+**Meaning:** A timestamped record of activity from a system, app or device, such as a logon, a process start or a blocked connection. Detection, investigation and evidence all depend on the right logs being collected, kept and protected from tampering.
+**Usage:** "If that server wasn't sending logs, we can't say what happened on it."
+**Related:** event, log retention, SIEM, audit log (audit trail)
+**Plain:** A computer's diary: notes of what happened and when, which investigators read afterwards.
+**Simple:** A visitor book at a front desk. It can tell you who came at 10 p.m., but only if someone was writing in it.
+
+### audit log (audit trail)
+**Meaning:** A record of who did what, to which object, when and from where, especially for changes to accounts, permissions and settings. Investigators rely on it as evidence, so attackers may try to disable or clear it, which is itself an alert.
+**Usage:** "The audit log shows the forwarding rule was added from an address in another country."
+**Related:** log (security log), chain of custody, log retention, non-repudiation
+**Plain:** A history of actions and changes, showing who made each one.
+**Simple:** The edit history of a shared document: you can see who deleted the paragraph, and an erased history would raise eyebrows.
+
+### authentication logs (login logs)
+**Meaning:** Records of sign-in attempts with account, source, time, method and result. Patterns in them reveal password spraying, brute force, impossible travel and stolen accounts, especially a success that follows many failures.
+**Usage:** "Filter the login logs for one source failing against many accounts, that's spraying."
+**Related:** password spraying, brute force, impossible travel, identity provider (IdP, Okta)
+**Plain:** A list of every attempt to log in, whether it worked and where it came from.
+**Simple:** If someone tries one key on every door in the hallway, the door records show the pattern, even if most stayed shut.
+
+### application logs (web server access logs)
+**Meaning:** Records written by applications, including web server access logs with source, requested path, status code and user agent. Defenders use them to spot scanning, injection attempts, web shells and account abuse that network tools can't see.
+**Usage:** "There are POSTs to a strange file in the uploads folder in the access log, looks like a web shell."
+**Related:** log (security log), WAF (web application firewall), hunting for web shells, user agent
+**Plain:** Notes an app or website keeps about the requests it receives and the errors it runs into.
+**Simple:** A waiter's order pad: if one table keeps asking for things that aren't on the menu, you can see it there.
+
+### Entra ID audit log
+**Meaning:** The record of directory changes in Microsoft Entra ID: users, groups, role assignments, app registrations, consent and authentication methods. It is where responders look for persistence an attacker added to the tenant. Sign-ins are logged separately.
+**Usage:** "Check the Entra audit log for new app secrets, they might keep access even after the password reset."
+**Related:** Microsoft Entra ID (Azure AD), authentication logs (login logs), OAuth consent, persistence
+**Plain:** A history of changes to a company's Microsoft cloud accounts, such as new users or extra powers.
+**Simple:** The record at a locksmith's of every new key cut and who ordered it, separate from the list of who used the door.
+
+### Azure Activity Log (Google Cloud audit logs)
+**Meaning:** Provider records of who created, changed or deleted cloud resources: the Activity Log covers control operations in an Azure subscription, and Cloud Audit Logs do this in Google Cloud. Access to data often needs extra logging turned on.
+**Usage:** "Someone opened that port to the world, the activity log will show which identity did it."
+**Related:** control plane, cloud incident response (AWS account compromise), audit log (audit trail), Entra ID audit log
+**Plain:** The cloud provider's record of changes to your rented servers and storage, and who made them.
+**Simple:** A building manager's book of every wall moved and lock changed. Reading the files inside a room may need its own book.
+
+### Kubernetes audit log
+**Meaning:** A record of requests to the Kubernetes API server: who asked, which verb on which resource, and the outcome. It reveals secret reads, exec sessions into pods and new role bindings. What gets recorded depends on the audit policy.
+**Usage:** "The audit log shows a service account running exec in the payment pod, that's not normal."
+**Related:** API server, RBAC, audit log (audit trail), service account
+**Plain:** Kubernetes runs many containers, which are packaged programs. This log records every instruction given to it and by whom.
+**Simple:** A recording of everything said to the dispatcher of a taxi fleet, so you can tell who sent which car where.
+
+### NetFlow (IPFIX, flow records)
+**Meaning:** Summaries of network conversations with addresses, ports, protocol, times and byte counts, but no content. They are cheap to keep for long periods and useful for finding beaconing, large outbound transfers and lateral movement. IPFIX is the standard form.
+**Usage:** "We have no packet capture from then, but flow records show 4 GB leaving that server."
+**Related:** packet, beaconing, data exfiltration, network sensor
+**Plain:** A record of which computers talked to each other, when and how much, without what they said.
+**Simple:** An itemized phone bill: numbers, times and call length, but not a word of the conversation.
+
+### packet
+**Meaning:** One unit of data sent over a network, made of headers and payload. Analysts inspect captured packets for evidence such as the exact request sent, a downloaded file or protocol abuse, as far as encryption allows.
+**Usage:** "Open the capture and follow that stream, the packets will show what got posted."
+**Related:** packet capture, NetFlow (IPFIX, flow records), Wireshark, TCP stream
+**Plain:** A small chunk of data traveling over a network, with a label saying where it comes from and where it goes.
+**Simple:** One postcard out of a long story sent in pieces: the address is on it, and unless it's in code, so is part of the message.
+
+### SPAN port (mirror port, network TAP)
+**Meaning:** Ways to give a monitoring sensor a copy of traffic. A SPAN or mirror port is a switch setting that duplicates traffic and may drop packets under load. A TAP is a hardware device inserted into the link.
+**Usage:** "The mirror port is oversubscribed, that's why the sensor keeps missing packets."
+**Related:** network sensor, packet, IDS vs IPS (intrusion detection, intrusion prevention)
+**Plain:** A way of copying network traffic to a watching device without getting in the way of the original. SPAN means switched port analyzer.
+**Simple:** A splitter on a TV cable: the same signal reaches a second screen where someone is watching for trouble.
+
+### network sensor
+**Meaning:** A device or software that analyzes copied network traffic, matching signatures, extracting protocol details and logging connections, using tools such as Suricata or Zeek. It can see devices that cannot run an endpoint agent.
+**Usage:** "The printers can't run EDR, so the sensor is our only view of them."
+**Related:** SPAN port (mirror port, network TAP), Suricata, Zeek, east-west traffic (north-south traffic)
+**Plain:** A watcher on the network that looks at traffic going by and reports anything that looks like an attack.
+**Simple:** A traffic camera at a junction: it notes every vehicle, including ones you could never put a tracker on.
+
+### east-west traffic (north-south traffic)
+**Meaning:** East-west traffic moves between systems inside the network, north-south crosses the boundary to the internet. Perimeter tools mainly see north-south, so lateral movement needs internal sensors, endpoint telemetry or segmentation logs.
+**Usage:** "We watch the edge well but have almost no visibility on east-west traffic."
+**Related:** lateral movement, network sensor, network segmentation
+**Plain:** East-west is traffic between your own computers. North-south is traffic going out to or coming in from the internet.
+**Simple:** A guard at the front gate sees who enters and leaves, but not who walks from office to office inside.
+
+### Kibana
+**Meaning:** The web interface of the Elastic Stack, used to search log events, build dashboards and visualizations and, with Elastic Security, manage alerts and cases. Analysts filter by time and field here when investigating.
+**Usage:** "Set the Kibana time picker to last night and filter on that host name."
+**Related:** Elasticsearch (OpenSearch), Elastic Security, Lucene query syntax, dashboard
+**Plain:** A website-style screen for searching through huge piles of records and drawing charts from them.
+**Simple:** The search page and graphs on top of a giant filing cabinet: you ask, and it shows matches and trends.
+
+### Elasticsearch (OpenSearch)
+**Meaning:** A distributed search and analytics engine often used to store and query security events. It indexes fields so searches across large log volumes return quickly. OpenSearch is an open-source fork with its own dashboards and security features.
+**Usage:** "The cluster is red and no new events are indexing, detections are blind until it's back."
+**Related:** Kibana, index, Logstash (Beats, Elastic Agent), SIEM
+**Plain:** A database built for searching enormous amounts of text fast, used here to hold security records.
+**Simple:** The index at the back of a book, but for billions of log lines: look up a word and jump to every place it appears.
+
+### Elastic Security
+**Meaning:** Elastic's security product on top of Elasticsearch and Kibana, combining SIEM features such as detection rules, alerts, timelines and cases with endpoint protection through the Elastic Agent.
+**Usage:** "Drag those events into a timeline in Elastic Security so we can see the order."
+**Related:** SIEM, Kibana, Elasticsearch (OpenSearch), detection rule
+**Plain:** A toolkit that collects security records, raises alarms and helps investigate them, built on the Elastic search engine.
+**Simple:** A detective's desk with the archive, the alarm bell and the pinboard for the timeline all in one place.
+
+### Logstash (Beats, Elastic Agent)
+**Meaning:** Elastic's tools for getting data in. Beats are lightweight shippers for particular data types, Elastic Agent is a single managed collector, and Logstash is a processing pipeline that parses, enriches and routes events.
+**Usage:** "The field is wrong because Logstash parses it as a string, fix the filter."
+**Related:** Elasticsearch (OpenSearch), log parsing, grok pattern (log parsing pattern), ingest pipeline
+**Plain:** Programs that pick up records from many computers, tidy them and deliver them to the search database.
+**Simple:** Mail collectors and a sorting room: letters are picked up everywhere, labeled properly and dropped in the right bin.
+
+### Graylog
+**Meaning:** A log management platform that collects messages from many sources, parses them, routes them into streams and lets teams search, build dashboards and send alerts. Smaller teams use it for central logging and security monitoring.
+**Usage:** "Create a Graylog stream for firewall messages and alert on repeated denies."
+**Related:** SIEM, syslog, rsyslog (syslog-ng), dashboard
+**Plain:** Software that gathers records from many machines into one searchable place and warns about things you define.
+**Simple:** One noticeboard where all the building's reports get pinned, sorted by topic, with a bell for the urgent ones.
+
+### IBM QRadar
+**Meaning:** A long-established SIEM from IBM that collects events and network flows, correlates them with rules and groups related activity into offenses for analysts to work. IBM sold the cloud (SaaS) version to Palo Alto Networks, while the self-hosted product stayed with IBM.
+**Usage:** "QRadar opened one offense with forty events in it, start with the source address."
+**Related:** SIEM, correlation rule, Splunk Enterprise Security (Splunk ES), CEF and LEEF (log formats)
+**Plain:** A commercial system that gathers security records and bundles related warnings into one case to investigate.
+**Simple:** Instead of forty separate neighbor complaints about one noisy house, you get one folder with all forty inside.
+
+### Splunk Enterprise Security (Splunk ES)
+**Meaning:** Splunk's SIEM application on top of the Splunk platform. It adds correlation searches, risk-based alerting, asset and identity context, threat intelligence matching and a review queue where analysts triage findings.
+**Usage:** "Take the oldest item in incident review in ES and set yourself as owner."
+**Related:** SIEM, correlation search, data model acceleration (tstats), risk-based alerting
+**Plain:** An add-on that turns a general log search tool into a security monitoring center with alerts and a work queue.
+**Simple:** A library catalog tells you where things are. This adds a librarian who flags odd borrowing and keeps a to-do tray.
+
+### Splunk Universal Forwarder
+**Meaning:** A small agent installed on a host that monitors files, Windows event logs and other inputs and sends them to Splunk. It does little processing itself, and a forwarder that stops reporting leaves a blind spot.
+**Usage:** "That server's forwarder hasn't checked in since Monday, restart it and alert on silence."
+**Related:** sourcetype (log type label), indexer, Windows Event Collector (WEC), log source health
+**Plain:** A small helper on each computer that sends its records to the central Splunk system.
+**Simple:** A courier stationed in every branch office, taking the day's notes to headquarters. If one stops coming, headquarters should notice.
+
+### Splunk search commands (stats, eval, where)
+**Meaning:** Building blocks of Splunk's Search Processing Language (SPL), chained with pipes. stats counts and groups results, eval calculates new fields and where filters rows using expressions. Together they turn raw events into a detection or a report.
+**Usage:** "Use stats to count failures by source, then where to keep anything over twenty."
+**Related:** SPL, data model acceleration (tstats), correlation search, KQL operators (where, summarize, join)
+**Plain:** Short commands strung together to sift and count security records in Splunk.
+**Simple:** Sorting receipts: tally them per shop, work out the totals in euros, then keep only the shops where you spent a lot.
+
+### KQL operators (where, summarize, join)
+**Meaning:** Core operators of the Kusto Query Language used in Microsoft Sentinel and Defender, chained with pipes. where filters rows, summarize groups and aggregates them, and join combines tables, such as sign-ins with process events.
+**Usage:** "Filter with where first, then join, or the query will crawl."
+**Related:** KQL, Advanced hunting (Microsoft Defender hunting tables), Splunk search commands (stats, eval, where)
+**Plain:** The basic words of a search language for sifting security records: keep these, count those, match two lists.
+**Simple:** With two guest lists, you cross out the irrelevant names, count visits per person and match both lists by name.
+
+### Advanced hunting (Microsoft Defender hunting tables)
+**Meaning:** The query feature in Microsoft Defender XDR that lets analysts search recent raw events with KQL, in tables such as DeviceProcessEvents and EmailEvents. Saved queries can become custom detection rules.
+**Usage:** "Run it in advanced hunting across DeviceNetworkEvents and see who else reached that address."
+**Related:** KQL operators (where, summarize, join), hunt query, custom detection rule, EDR
+**Plain:** A place in Microsoft's security product where you can ask your own questions of the detailed activity records.
+**Simple:** Instead of waiting for the alarm, you rewind the camera footage and search for whatever you're curious about.
+
+### Lucene query syntax
+**Meaning:** A search syntax from the Apache Lucene library, with field:value terms, AND, OR, NOT, wildcards and ranges. Kibana and Elasticsearch accept it, and special characters such as slashes often need escaping.
+**Usage:** "Switch the search bar to Lucene, I need a regex on that command line field."
+**Related:** Kibana, Elasticsearch (OpenSearch), KQL, ES|QL (Elasticsearch Query Language)
+**Plain:** A way of typing precise searches, such as which field must contain which word.
+**Simple:** Telling a shop search "color is red and size is large, but not wool", instead of just typing "shirt".
+
+### ES|QL (Elasticsearch Query Language)
+**Meaning:** Elastic's piped query language, where a search starts from an index and passes results through steps that filter, calculate and aggregate. Analysts use it for hunting and it can drive detection rules.
+**Usage:** "In ES|QL, count the logons per host and sort descending, the odd one will float up."
+**Related:** Elasticsearch (OpenSearch), Kibana, Lucene query syntax, Elastic Security
+**Plain:** A search language where you write one step after another to narrow and count records.
+**Simple:** An assembly line for data: take the pile, throw out what you don't need, count what's left, line it up by size.
+
+### data model acceleration (tstats)
+**Meaning:** In Splunk, prebuilt summaries of data mapped to a common data model, which the tstats command can search far faster than raw events. Many correlation searches depend on them, and gaps or lag in the summaries can hide activity.
+**Usage:** "The rule uses tstats, so check the acceleration is up to date before trusting the empty result."
+**Related:** Common Information Model, Splunk search commands (stats, eval, where), Splunk Enterprise Security (Splunk ES), normalization
+**Plain:** Splunk prepares compact summaries in advance so that searching huge amounts of data is quick.
+**Simple:** Keeping a running tally sheet by the door is faster than recounting every ticket stub, as long as the sheet is current.
+
+### sourcetype (log type label)
+**Meaning:** A Splunk field that names the format of incoming data and decides how it is split into events, timestamped and parsed. A wrong sourcetype leaves fields empty, and detections that depend on them silently fail.
+**Usage:** "The firewall data came in with the wrong sourcetype, no wonder the rule never fired."
+**Related:** Splunk Universal Forwarder, field extraction, log parsing, search time vs index time
+**Plain:** A tag saying what kind of record this is, so the system knows how to read it.
+**Simple:** Label a French letter as English and the automatic reader makes nonsense of it.
+
+### Windows Event Collector (WEC)
+**Meaning:** A Windows server role that receives events from other Windows machines through Windows Event Forwarding, chosen by subscriptions. It gathers logs without a third-party agent on each host, and a SIEM then reads them from the collector.
+**Usage:** "Add the Sysmon channel to the WEC subscription so those events reach the SIEM."
+**Related:** Windows Event Forwarding, event ID, Sysmon, SIEM
+**Plain:** A central Windows computer that gathers the records of many others in one place.
+**Simple:** A class monitor collecting everyone's attendance slips and handing one stack to the office.
+
+### CEF and LEEF (log formats)
+**Meaning:** Text formats that many security products use to send events to a SIEM, with a fixed header followed by key=value pairs. CEF, Common Event Format, comes from ArcSight, and LEEF, Log Event Extended Format, from IBM QRadar.
+**Usage:** "Set the appliance to send CEF over syslog, our parser handles that out of the box."
+**Related:** syslog, IBM QRadar, log parsing, JSON (log format)
+**Plain:** Agreed ways of writing security records so that the receiving system can pick out each detail.
+**Simple:** A standard shipping label: sender, type and contents always in expected places, whichever company filled it in.
+
+### rsyslog (syslog-ng)
+**Meaning:** Two widely used syslog daemons on Linux and Unix that receive local and network messages, filter them and forward them to files or central servers. Both can use TCP with TLS and buffer when the destination is down.
+**Usage:** "Configure rsyslog to forward auth messages over TLS with a disk queue."
+**Related:** syslog, log forwarding, Graylog, TLS
+**Plain:** Background programs that take a computer's messages and send them where they should be stored.
+**Simple:** A post clerk who sorts outgoing notes and, if headquarters is closed, holds them until it opens again.
+
+### timestamp normalization (UTC)
+**Meaning:** Converting event times from different sources, time zones and formats into one standard, normally UTC, with synchronized clocks. Without it, timelines put effects before causes and correlation rules miss matches.
+**Usage:** "That server logs in local time without an offset, fix it or our timeline is an hour off."
+**Related:** NTP, timeline analysis, log parsing, correlation rule
+**Plain:** Putting all recorded times on the same clock, usually UTC, the world's reference time, so events line up in the right order.
+**Simple:** Friends in three countries compare stories. Until everyone converts to one time zone, the replies seem to arrive before the questions.
+
+### grok pattern (log parsing pattern)
+**Meaning:** A named, reusable regular expression, used in Logstash and similar tools, that matches a piece of a log line and stores it in a field. Patterns combine to turn free text into structured events, and unmatched lines should be tracked.
+**Usage:** "The app changed its log line, so the grok pattern fails and the user field is empty."
+**Related:** regex (regular expression), Logstash (Beats, Elastic Agent), field extraction, normalization
+**Plain:** A ready-made rule for picking pieces such as a name or an address out of a line of text.
+**Simple:** A stencil laid over each line: the date shows through one window, the name through another.
+
+### data source (ATT&CK data source)
+**Meaning:** A kind of telemetry needed to observe a behavior, such as process creation or network traffic. MITRE ATT&CK used data sources to link techniques to what you must collect. It has since deprecated them and now describes detection through detection strategies, analytics and data components.
+**Usage:** "We can't detect that technique, we don't collect the data source it needs."
+**Related:** MITRE ATT&CK, detection coverage, telemetry, visibility (security visibility)
+**Plain:** The type of record you need to have in order to notice a particular attacker move.
+**Simple:** To know who raids the fridge you need a camera in the kitchen. One at the front door can't tell you.
+
+### visibility (security visibility)
+**Meaning:** How much of the environment's activity defenders can actually observe, across endpoints, network, identity and cloud. Gaps such as hosts without agents or logs not collected mean attacks there go unnoticed, however good the rules are.
+**Usage:** "Before writing more rules, fix visibility, a third of the Linux servers send nothing."
+**Related:** telemetry, data source (ATT&CK data source), asset inventory, detection coverage
+**Plain:** How much of what's going on the security team can really see.
+**Simple:** Cameras cover the front and the lobby but not the back stairs, so anything on the stairs simply never happened for the guard.
+
+### single pane of glass
+**Meaning:** The goal of seeing and working all security data and alerts in one console. In practice it is rarely complete, and analysts still open specialist tools for depth, so the phrase is often used skeptically.
+**Usage:** "Every vendor promises a single pane of glass, and then we have six of them."
+**Related:** SIEM, XDR, dashboard, case management
+**Plain:** One screen that is supposed to show everything about security at once.
+**Simple:** A car dashboard shows the main gauges in one place, but the mechanic still opens the hood.
+
+### SIEM vs XDR
+**Meaning:** A SIEM collects logs from almost any source for search, custom detection and retention. XDR, extended detection and response, correlates endpoint, identity, mail and similar data, often from one vendor, with built-in detections and response actions. Many teams run both.
+**Usage:** "XDR catches the endpoint chain for us, but the SIEM keeps the firewall and app logs."
+**Related:** SIEM, EDR, SOAR, log retention
+**Plain:** A SIEM, security information and event management, is a broad record collector. XDR is a tighter package that detects and reacts using its connected tools.
+**Simple:** A town archive that accepts any document versus a home alarm kit whose sensors and siren come as a matched set.
+
+### SIEM vs SOAR
+**Meaning:** A SIEM collects and correlates data to find problems and raise alerts. SOAR, security orchestration, automation and response, takes those alerts and runs the follow-up steps across other tools. Many platforms now include both.
+**Usage:** "The SIEM raises it, the SOAR enriches it and asks us before it blocks."
+**Related:** SIEM, SOAR, playbook, security automation
+**Plain:** One system spots the problem, the other carries out the routine reaction.
+**Simple:** The smoke detector notices the fire. The sprinkler and the call to the fire station are the reaction.
+
+### EDR vs antivirus
+**Meaning:** Antivirus mainly blocks files and activity it recognizes as malicious. EDR, endpoint detection and response, records process, file and network behavior, detects suspicious chains and lets analysts investigate and contain the host. Products often combine both.
+**Usage:** "Antivirus saw nothing bad in the file, EDR showed what it did next."
+**Related:** EDR, antivirus, response action (EDR response action), behavior-based detection
+**Plain:** Antivirus tries to stop known bad files. EDR also keeps a record of what programs do and helps respond.
+**Simple:** A bouncer with photos of troublemakers versus a bouncer who also watches the room and can walk someone out.
+
+### SIEM migration
+**Meaning:** Moving to a different SIEM, including log sources, parsers, detection rules, dashboards, playbooks and retained data. Query languages and field names differ, so rules must be rewritten and tested, often with both systems running in parallel for a while.
+**Usage:** "Don't port all 600 rules in the migration, drop the ones that never produced anything useful."
+**Related:** SIEM, detection as code, Sigma, log source
+**Plain:** Switching the central security monitoring system to another product without losing coverage on the way.
+**Simple:** Moving house: pack what you use, throw out junk and keep a key to the old place until everything works in the new one.
+
+### ingestion cost (license volume)
+**Meaning:** What a logging platform charges for incoming data, often per gigabyte or by compute. It pushes teams to choose which sources to collect, filter noisy events and send rarely searched data to cheaper storage, without cutting needed evidence.
+**Usage:** "Debug logs doubled our ingestion cost, drop them at the pipeline."
+**Related:** log filtering, log retention, warm storage (data tiers), Cribl (log routing tool)
+**Plain:** The price of sending records into the system, which often grows with the amount.
+**Simple:** Paying for a moving van by the kilo: you think twice about bringing the box of old newspapers.
+
+### warm storage (data tiers)
+**Meaning:** A middle class of log storage that stays searchable, more slowly and cheaply than the hot tier and faster than archive. Teams age data through tiers, keeping enough within quick reach for typical investigations.
+**Usage:** "Anything older than two weeks moves to warm, so give that search a few extra minutes."
+**Related:** hot storage, cold storage, log retention, ingestion cost (license volume)
+**Plain:** A place for older records that are still fairly easy to search but cost less to keep.
+**Simple:** Today's papers are on your desk, last month's in a drawer nearby, and last year's in the basement.
+
+### search time vs index time
+**Meaning:** Whether fields are extracted when data is stored or only when someone searches. Index-time parsing speeds up queries but is fixed for data already stored, while search-time extraction is flexible and can be corrected later at the cost of speed.
+**Usage:** "Keep that extraction at search time, so we can fix it without reindexing anything."
+**Related:** field extraction, sourcetype (log type label), schema on read, query performance (slow search)
+**Plain:** Either sort records as they arrive, or sort them only when you go looking.
+**Simple:** File every receipt by shop when you get it, or throw them all in a box and sort when tax season comes.
+
+### query performance (slow search)
+**Meaning:** How quickly log searches and scheduled rules finish. Analysts improve it by narrowing the time range and data source, filtering early and avoiding leading wildcards. Rules that run too long can be skipped or delayed, which hides activity.
+**Usage:** "Your search covers ninety days of everything, pick an index and a time window first."
+**Related:** KQL operators (where, summarize, join), data model acceleration (tstats), search time vs index time, scheduled search
+**Plain:** How fast the system answers a search. Asking more precisely gets answers sooner.
+**Simple:** Looking for your keys in "the kitchen, since breakfast" is quicker than "anywhere, ever".
+
+### SOC tier model
+**Meaning:** A way of organizing a security operations center by experience and escalation: tier 1 triages alerts, tier 2 investigates and contains, tier 3 handles hard cases, hunting and engineering. Some teams drop strict tiers so analysts own cases end to end.
+**Usage:** "If it's not clear after fifteen minutes, escalate to tier 2 with your notes."
+**Related:** escalation, alert triage, threat hunting, SOC maturity (SOC-CMM)
+**Plain:** SOC means security operations center, the monitoring team. Tiers are levels, with harder cases passed up to more experienced people.
+**Simple:** At a clinic a nurse checks you first, a doctor takes harder cases and a specialist gets the rare ones.
+
+### 24/7 monitoring
+**Meaning:** Having someone able to see and act on alerts at all hours, through shifts, on-call rotation or an external provider. Attackers often act at night and on weekends, so an alert that waits until Monday may be too late.
+**Usage:** "We don't have the people for 24/7 monitoring, so nights go to a managed provider."
+**Related:** on-call, in-house vs outsourced SOC (hybrid SOC), MDR, service level agreement (SLA with SOC customer)
+**Plain:** Watching for security problems around the clock, every day of the week.
+**Simple:** A night shift at a fire station: fires don't wait for office hours, so someone is always there to answer.
+
+### in-house vs outsourced SOC (hybrid SOC)
+**Meaning:** A choice between running your own security operations team, paying a provider to monitor and respond, or splitting the work, for example outsourced nights and first triage with internal ownership of response and business context.
+**Usage:** "In our hybrid setup the provider triages at night and we make the containment calls."
+**Related:** MDR, MSSP, 24/7 monitoring, escalation
+**Plain:** Either your own staff watch for attacks, a hired company does it, or both share the job.
+**Simple:** Cook at home, order in, or do both: you keep the family favorites and let others handle the late nights.
+
+### analyst burnout
+**Meaning:** Exhaustion and cynicism among security analysts from night shifts, endless repetitive alerts and constant pressure. It raises mistakes and turnover, and teams counter it with alert tuning, automation, rotation into project work and realistic staffing.
+**Usage:** "Half the queue is the same false positive, fix that before we get analyst burnout."
+**Related:** alert fatigue, false positive, security automation, SOC KPI (security operations metrics)
+**Plain:** When people who watch for attacks become worn out, and start to miss things or quit.
+**Simple:** A car alarm goes off all night, every night. Eventually you're exhausted and stop getting up to look.
+
+### SOC maturity (SOC-CMM)
+**Meaning:** An assessment of how developed a security operations center is across business, people, process, technology and services. SOC-CMM is a model and self-assessment tool for this, used to find weak areas and plan improvements.
+**Usage:** "The SOC-CMM assessment showed our tooling is fine, but processes live in people's heads."
+**Related:** SOC KPI (security operations metrics), playbook, SOC tier model, continuous improvement
+**Plain:** A structured way of scoring how well a security monitoring team is set up, to see what to improve next.
+**Simple:** Like a school report card with several subjects, so you know which one needs the extra practice.
+
+### SOC KPI (security operations metrics)
+**Meaning:** Numbers that track a SOC's speed, quality and load, such as time to detect, time to respond, false positive rate and alerts per analyst. Used carelessly, targets like closure speed encourage closing alerts without looking.
+**Usage:** "Close time dropped, but reopen rate went up, that KPI is fooling us."
+**Related:** MTTD, MTTR, false positive, analyst burnout
+**Plain:** KPI means key performance indicator: a number showing how well the team is doing.
+**Simple:** A pizza place timing deliveries learns something, until drivers start marking orders delivered before they arrive.
+
+### security console (admin console)
+**Meaning:** The web interface where a security product is configured and operated, from viewing alerts to isolating hosts and editing exclusions. Control of it means control of the defenses, so it needs strong MFA, limited roles and audited changes.
+**Usage:** "Someone added a broad exclusion in the EDR console overnight, check who logged in."
+**Related:** audit log (audit trail), MFA (multi-factor authentication), privileged account (admin account), response action (EDR response action)
+**Plain:** The control screen of a security tool. Whoever gets into it can switch protections off.
+**Simple:** The alarm system's control panel: guard it well, because a burglar who reaches it can simply disarm everything.
+
+### investigation (security investigation)
+**Meaning:** Gathering and testing evidence to decide what an alert or report means: what happened, when, to which systems and accounts, and whether it is still going on. Findings and reasoning are written into the case.
+**Usage:** "Note what you ruled out in the investigation too, the next shift will need it."
+**Related:** alert triage, timeline analysis, scoping, verdict
+**Plain:** Collecting facts to work out whether something bad happened and how big it is.
+**Simple:** A detective doesn't stop at "a window is broken". They ask when, who was around and what's missing.
+
+### alert assignment (ticket owner)
+**Meaning:** Giving each alert or case one named person who is responsible for moving it forward. It prevents two analysts doing the same work or everyone assuming someone else has it, and ownership is handed over explicitly at shift change.
+**Usage:** "Put your name on it before you start, otherwise two of us will isolate the same box."
+**Related:** case management, shift handover, escalation, SOC tier model
+**Plain:** Deciding who is in charge of each warning, so nothing is forgotten or done twice.
+**Simple:** "Someone should feed the cat" leaves it hungry. "Today you feed the cat" gets it fed.
+
+### service level agreement (SLA with SOC customer)
+**Meaning:** The agreed targets between a SOC and the people it serves, such as how quickly alerts of each severity are acknowledged, investigated and escalated. It usually distinguishes response time from resolution and says what each side must provide.
+**Usage:** "The SLA says critical alerts get a call within 15 minutes, so don't just email."
+**Related:** severity level, escalation, SOC KPI (security operations metrics), MSSP
+**Plain:** A promise about how fast the security team will react.
+**Simple:** A locksmith who guarantees to arrive within an hour for lockouts, but within a week for fitting a new handle.
+
+### JA4+ (network fingerprints)
+**Meaning:** A family of fingerprinting methods that summarize how clients, servers and sessions behave, including JA4 for TLS clients. Defenders use them to spot tools and malware by their connection traits even when traffic is encrypted and addresses change.
+**Usage:** "Pivot on that JA4 fingerprint and see which other hosts make the same kind of handshake."
+**Related:** TLS, encryption (TLS visibility), network sensor, Pyramid of Pain
+**Plain:** A short code describing the way a program sets up its network connection, which helps recognize it again.
+**Simple:** You can't hear what's said behind a door, but you might recognize who's knocking by the rhythm.
+
+### Arkime
+**Meaning:** An open-source system for capturing, indexing and searching full network packets at scale, with a web interface to browse sessions and export PCAP files. Formerly called Moloch. Storage size limits how far back it can go.
+**Usage:** "Arkime still has that session, export the PCAP and we'll see what was downloaded."
+**Related:** packet, Wireshark, tcpdump, Zeek
+**Plain:** A tool that records network traffic and lets you search it later, like a replay function.
+**Simple:** A recorder on a phone line with a searchable index, so you can find last Tuesday's call and listen again.
+
+### Cribl (log routing tool)
+**Meaning:** A company whose pipeline product sits between log sources and destinations. It filters, reshapes, enriches and routes events, for example sending full copies to cheap storage and a trimmed stream to the SIEM.
+**Usage:** "Drop the empty fields in Cribl, but keep a raw copy in object storage for forensics."
+**Related:** ingestion cost (license volume), SIEM, Logstash (Beats, Elastic Agent), log filtering
+**Plain:** A traffic director for records: it trims them and decides where each one should go.
+**Simple:** A mail sorter who removes the advertising inserts and sends originals to the archive and summaries to your desk.
+
+### TheHive (Cortex)
+**Meaning:** A security incident case management platform where analysts track cases, tasks and observables together. Its companion engine Cortex runs analyzers against observables, such as reputation lookups, and responders that take actions. Older versions were open source, while newer ones need a license. This Cortex is unrelated to Cortex XSOAR.
+**Usage:** "Open a case in TheHive, add the hashes as observables and run the Cortex analyzers."
+**Related:** case management, observable, enrichment, Shuffle (n8n)
+**Plain:** A shared case folder for security investigations, with helpers that check the collected clues automatically.
+**Simple:** A detective's case file that can send each fingerprint to the lab with one click.
+
+### ServiceNow SecOps
+**Meaning:** ServiceNow's security operations products, which manage security incidents and vulnerability remediation as workflows tied to the company's asset data and IT tickets. This helps hand fixes to the teams that own each system.
+**Usage:** "Raise it as a security incident in ServiceNow so the server team gets a task with a deadline."
+**Related:** case management, CMDB, vulnerability management, alert assignment (ticket owner)
+**Plain:** A ticket system for security problems, connected to the company's list of equipment and who looks after it.
+**Simple:** A repair request that already knows which machine it's about and lands with the right technician.
+
+### Amazon Security Lake
+**Meaning:** An AWS service that collects security data from AWS and other sources into a data lake in your account, converted to the Open Cybersecurity Schema Framework (OCSF) and stored as Parquet, for analysis tools and SIEMs to query.
+**Usage:** "Send CloudTrail and VPC flow logs to Security Lake and let the SIEM subscribe to it."
+**Related:** OCSF, data lake, CloudTrail, normalization
+**Plain:** An Amazon cloud service that gathers security records into one big store and writes them all in the same style.
+**Simple:** Receipts from many shops, each copied onto the same kind of form and filed in one cabinet.
+
+### AWS Security Hub (Amazon Detective)
+**Meaning:** AWS services for working with security findings. Security Hub gathers, correlates and prioritizes findings, while configuration checks come from its companion Security Hub CSPM. Detective links log data into graphs to help investigate a finding's scope.
+**Usage:** "The finding showed up in Security Hub, open it in Detective to see what else that role touched."
+**Related:** Amazon GuardDuty, CloudTrail, cloud incident response (AWS account compromise), Amazon Security Lake
+**Plain:** One Amazon tool collects security warnings about your cloud account, and another helps trace the story behind them.
+**Simple:** A noticeboard with all the complaints, and a map with strings showing how the people in them are connected.
+
+### Google Security Command Center
+**Meaning:** Google Cloud's security service for finding misconfigurations, vulnerabilities and threats across projects, shown as findings with severity. Features depend on the service tier, and findings can be exported to a SIEM.
+**Usage:** "Security Command Center flagged a public bucket in the test project, assign it to the owner."
+**Related:** Azure Activity Log (Google Cloud audit logs), cloud security posture management, AWS Security Hub (Amazon Detective), Microsoft Defender for Cloud
+**Plain:** Google's dashboard for warnings about risky settings and suspicious activity in its cloud.
+**Simple:** A building inspector and a night watchman in one report: "this door is unlocked" and "someone is in the basement".
+
+### Microsoft Defender for Cloud
+**Meaning:** Microsoft's service for assessing cloud security posture and protecting workloads in Azure and connected environments. It gives recommendations and, with its paid protection plans, raises threat alerts for servers, storage, containers, databases and more.
+**Usage:** "Defender for Cloud alerted on a crypto miner on that VM, isolate it."
+**Related:** cloud security posture management, Sentinel automation (Logic Apps playbook), Google Security Command Center, workload protection
+**Plain:** A Microsoft service that points out weak settings in your cloud and warns when something there looks attacked.
+**Simple:** A caretaker who tells you which windows are left open and rings you when one gets climbed through.
+
+### tcpdump
+**Meaning:** A command-line packet capture tool. Responders use it on Linux servers and sensors to record traffic to a PCAP file, with capture filters such as host and port to keep it small, for later analysis.
+**Usage:** "Run tcpdump on that box with a filter on the suspicious host and write it to a file."
+**Related:** packet, Wireshark, Arkime, capture filter
+**Plain:** A small text-based program that records the network traffic passing through a computer.
+**Simple:** Pressing record on the line while something odd is happening, so you can listen carefully afterwards.
+
+### Wireshark
+**Meaning:** A graphical analyzer for network captures that decodes hundreds of protocols. Analysts open PCAP files to follow streams, extract transferred files and check what a host really sent, using display filters. Captures can hold sensitive data.
+**Usage:** "Follow the TCP stream in Wireshark and export the object it downloaded."
+**Related:** tshark (command-line Wireshark), tcpdump, packet, display filter
+**Plain:** A program that shows recorded network traffic piece by piece, translated so a person can read it.
+**Simple:** A magnifying glass for network traffic: each tiny message gets laid out with sender, receiver and contents.
+
+### tshark (command-line Wireshark)
+**Meaning:** The terminal version of Wireshark. It reads or captures packets, applies the same display filters and prints chosen fields, which makes it handy for scripts and for very large captures processed on a server.
+**Usage:** "Use tshark to dump every DNS query name from the capture and count them."
+**Related:** Wireshark, tcpdump, display filter, packet
+**Plain:** Wireshark without the window: you type what you want and it prints the matching details.
+**Simple:** Instead of paging through a phone book by hand, you ask for all the surnames and get a list.
+
+### CyberChef
+**Meaning:** A browser-based tool from GCHQ, the UK intelligence agency, for decoding and transforming data by stacking operations, such as Base64 decoding, decompression and XOR. Analysts use it to peel apart suspicious strings without writing code.
+**Usage:** "Drop the blob into CyberChef: from Base64, then gunzip, and there's the script."
+**Related:** Base64 (encoded data), deobfuscation, XOR, obfuscation (obfuscated script)
+**Plain:** A web tool that turns scrambled-looking data back into readable form, one step at a time.
+**Simple:** A kitchen counter of gadgets in a row: put the ingredient in one end, choose the steps, see what comes out.
+
+### ASN (autonomous system number)
+**Meaning:** The number identifying a network that routes its own IP ranges on the internet, such as a provider or large company. Analysts use it to judge an address, for instance whether a login came from a home internet provider or a hosting service.
+**Usage:** "The sign-in is from a hosting ASN, not the user's usual mobile carrier."
+**Related:** IP address (source and destination IP), BGP, geolocation, enrichment
+**Plain:** A number saying which big network an internet address belongs to.
+**Simple:** A phone call's area code hints where it's from. A call "from home" that comes from a distant warehouse is worth a second look.

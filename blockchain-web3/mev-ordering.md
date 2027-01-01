@@ -256,3 +256,59 @@
 **Related:** RPC, latency, mempool, visibility
 **Plain:** Whoever controls an RPC endpoint, the gateway users send transactions through, can see pending transactions before others do. That early view lets them act first and profit from transaction order.
 **Simple:** A mailroom clerk sees customers' orders before anyone else. Knowing them early, the clerk can act first and profit.
+
+### transaction index (position in block)
+**Meaning:** The place of a transaction within its block, starting at zero. It determines execution order, so it matters for trading outcomes and for sorting events from the same block.
+**Usage:** "Order the events by block number, then transaction index, then log index."
+**Related:** MEV, event log, block height, sandwich attack
+**Plain:** The spot a transaction has in line inside its batch.
+**Simple:** Your place number in a queue decides whether you get the last ticket.
+
+### private RPC (MEV-protected RPC)
+**Meaning:** An RPC endpoint that sends your transaction directly to block builders or a protected relay instead of the public mempool, so others can't easily sandwich or front-run it. You trust the operator, and inclusion may be slower.
+**Usage:** "Send the big swap through the private RPC so bots can't see it coming."
+**Related:** mempool, sandwich attack, backrun rebate (MEV rebate), block builder
+**Plain:** A private route for your transaction, so others can't spot it and jump ahead.
+**Simple:** Handing your bid in a sealed envelope instead of announcing it in the room.
+
+### backrun rebate (MEV rebate)
+**Meaning:** A share of the profit a searcher makes by trading right after your transaction, paid back to you or your wallet. It is offered through private order flow services that auction the right to backrun.
+**Usage:** "With the protected endpoint the user gets part of the backrun value back."
+**Related:** MEV, private RPC (MEV-protected RPC), searcher, arbitrage
+**Plain:** If your trade creates a profit chance for a bot, you get some of that profit back.
+**Simple:** Someone earns by tidying up after your big purchase and hands you a slice of the fee.
+
+### batch auction (CoW Protocol)
+**Meaning:** Collecting orders over a short window and settling them together at uniform prices, matching opposite trades directly where possible. Solvers compete to find the best result, which makes sandwiching much harder. CoW Protocol uses this.
+**Usage:** "Sign the order as an intent and let the solvers settle it in the next batch."
+**Related:** solver, MEV, sandwich attack, intent
+**Plain:** Many trade requests are gathered and completed together at a fair shared price.
+**Simple:** Instead of serving shoppers one by one, a market matches all buyers and sellers of apples at one price.
+
+### toxic order flow
+**Meaning:** Trades from parties with better or faster information, such as arbitrageurs acting on price moves elsewhere. Liquidity providers tend to lose on them, unlike on ordinary trades that just earn fees.
+**Usage:** "Most of the volume in this pool is toxic, so fees don't cover what LPs lose."
+**Related:** loss versus rebalancing (LVR), arbitrage, liquidity provider, swap fee (pool fee tier)
+**Plain:** Trades made by people who know something you don't, so you usually lose on them.
+**Simple:** A shop that sells at yesterday's price to customers who already know the price has risen.
+
+### loss versus rebalancing (LVR)
+**Meaning:** A measure of what liquidity providers lose because arbitrageurs trade against stale pool prices, compared with a portfolio that rebalances at current market prices. It grows with volatility.
+**Usage:** "Fees need to exceed LVR, otherwise providing liquidity loses against just rebalancing."
+**Related:** impermanent loss, toxic order flow, arbitrage, automated market maker (AMM)
+**Plain:** The money lost when a pool's price lags behind the real market and quick traders exploit the gap. LVR is short for loss versus rebalancing.
+**Simple:** A money changer with a slow price board: quick customers trade before it updates.
+
+### spam transactions (failed arbitrage spam)
+**Meaning:** Large numbers of speculative transactions, mostly from bots, that try to capture opportunities and often fail or do nothing. Cheap fees make this attractive and they take up block space.
+**Usage:** "Most of that block is failed arbitrage spam, which is why our fees jumped."
+**Related:** MEV, network congestion, failed transaction (reverted transaction), priority fee
+**Plain:** Bots send piles of attempts hoping a few succeed, clogging the network.
+**Simple:** Many people dialing a radio contest at once, clogging the lines though only one wins.
+
+### first come, first served ordering (FCFS)
+**Meaning:** A sequencing rule that orders transactions by arrival time rather than by fee. It discourages fee bidding but rewards low network delay, so competitors invest in speed and may send duplicates.
+**Usage:** "The sequencer is FCFS, so our bot's location matters more than its tip."
+**Related:** sequencer, priority fee, latency (transaction latency), MEV
+**Plain:** Whoever arrives first gets processed first, so speed matters more than money.
+**Simple:** A queue at a bakery: the early arrival gets the fresh bread, however much others would pay.

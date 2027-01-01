@@ -797,3 +797,444 @@
 **Related:** SSH, systemd, shell, daemon
 **Plain:** Text sessions keep running on the remote computer even if your connection breaks.
 **Simple:** A slow cooker that keeps simmering after you leave the house, so you can come back and check on it any time.
+
+### Linux kernel
+**Meaning:** The core of the operating system that schedules processes, manages memory, drives hardware and enforces permissions. On servers its version and configuration decide which features, such as cgroups or eBPF programs, are available to you.
+**Usage:** "That feature needs a newer Linux kernel than the nodes are running."
+**Related:** kernel space and user space, system call (syscall), kernel module, LTS kernel (long-term support kernel)
+**Plain:** The central program of the system that controls the hardware and shares it among all other programs. Containers on a machine all share it.
+**Simple:** A building's caretaker who controls power, water and keys, so tenants never touch the fuse box themselves.
+
+### kernel space and user space
+**Meaning:** The two privilege levels of a running system. The kernel runs in protected memory with full hardware access, and ordinary programs run in user space, where they must ask the kernel through system calls. A crash there usually affects only that process.
+**Usage:** "The agent runs in user space, so if it crashes the node stays up."
+**Related:** system call (syscall), Linux kernel, context switch, kernel module
+**Plain:** A restricted area where the system core works, and an open area where everyday programs run and must ask for help.
+**Simple:** In a bank, customers stay in front of the counter and staff handle the vault for them.
+
+### process
+**Meaning:** A running program as the kernel manages it, with a process ID, its own address space, open files, an owning user and a state. Admins watch, limit, signal and restart processes, and containers are processes with extra isolation.
+**Usage:** "The web server process is gone, check why it exited."
+**Related:** thread (Linux thread, LWP), parent and child process (PPID), ps, signal (SIGTERM, SIGHUP, SIGINT)
+**Plain:** A program that is currently running, with its own share of memory and an ID number.
+**Simple:** A recipe is the program. Each time someone actually cooks it, with their own pots, that is a process.
+
+### thread (Linux thread, LWP)
+**Meaning:** A path of execution inside a process that shares its memory and open files. Linux schedules each thread separately and gives it its own thread ID, which is why tools such as top -H can show threads individually. LWP means lightweight process.
+**Usage:** "One thread is pinned at full CPU, find its ID with top -H."
+**Related:** process, multithreading (server threads, thread pool), context switch, CPU pinning
+**Plain:** One line of work inside a running program. Several can run at once and use the same data.
+**Simple:** Several cooks in one kitchen sharing the same fridge, each following their own steps.
+
+### multithreading (server threads, thread pool)
+**Meaning:** A service running many threads so it can handle several requests at once across CPU cores. Servers usually keep a fixed pool of worker threads; too few leave requests queuing, too many waste memory and cause heavy context switching.
+**Usage:** "All worker threads in the pool are blocked on the database, so new requests just queue up."
+**Related:** thread (Linux thread, LWP), context switch, run queue (CPU saturation), connection pool
+**Plain:** A server handles many visitors at once by having several workers inside one program. A thread pool is a fixed team of such workers.
+**Simple:** A bank with several open counters and one queue. If every teller is stuck on a long call, the line grows.
+
+### context switch
+**Meaning:** The kernel saving one task's CPU state and loading another's. Voluntary switches happen when a task waits, involuntary ones when it is preempted. Very high rates, often from too many busy threads or tight CPU limits, waste time and hurt caches.
+**Usage:** "vmstat shows a huge number of context switches since we raised the thread count."
+**Related:** run queue (CPU saturation), thread (Linux thread, LWP), vmstat, CPU pinning
+**Plain:** The processor putting one job aside and picking up another. Doing it constantly costs time that could go into real work.
+**Simple:** Answering chats while writing a report: each switch means finding your place again.
+
+### system call (syscall)
+**Meaning:** The way a program asks the kernel to do something it can't do itself, such as opening files, creating processes or using the network. Admins trace them to debug failures and filter them with seccomp to restrict services and containers.
+**Usage:** "The container dies because seccomp blocks that system call."
+**Related:** strace, kernel space and user space, seccomp, Linux kernel
+**Plain:** A formal request from a program to the operating system's core, for example to read a file.
+**Simple:** Filling out a request slip at an archive: you don't walk into the stacks, staff fetch the item.
+
+### signal (SIGTERM, SIGHUP, SIGINT)
+**Meaning:** A small asynchronous notification sent to a process. SIGTERM asks it to shut down cleanly, SIGINT is what Ctrl+C sends, and SIGHUP originally meant a lost terminal but many daemons use it to reload configuration.
+**Usage:** "Handle SIGTERM and finish open requests, or every deploy drops connections."
+**Related:** kill -9 (forced kill), graceful shutdown, kill command (pkill, killall), exit status ($?)
+**Plain:** A short message the system delivers to a running program, such as "please stop" or "reread your settings".
+**Simple:** A bell in a shop: one ring means closing time, another means check the new price list.
+
+### kill -9 (forced kill)
+**Meaning:** Sending SIGKILL, which the kernel carries out without letting the process react, so no cleanup, flushing or shutdown code runs. Use it as a last resort. A process stuck in uninterruptible sleep won't die until its wait ends.
+**Usage:** "Try a normal kill first, kill -9 can leave a stale lock file behind."
+**Related:** signal (SIGTERM, SIGHUP, SIGINT), kill command (pkill, killall), graceful shutdown, zombie process
+**Plain:** Ending a program instantly, with no chance to save or tidy up.
+**Simple:** Pulling the power plug instead of pressing the off button.
+
+### SIGSEGV (segmentation fault)
+**Meaning:** The signal the kernel sends when a process accesses memory it isn't allowed to, which by default ends it and may write a core dump. On servers it usually points to a bug in native code, a bad library mix or faulty hardware.
+**Usage:** "The worker dies with SIGSEGV after the upgrade, probably an incompatible extension."
+**Related:** core dump (coredumpctl), virtual memory, exit status ($?), shared library (.so, ldd)
+**Plain:** The system stops a program because it tried to touch memory that isn't its own. The result is a sudden crash.
+**Simple:** Someone opens a door marked for another tenant, and security removes them from the building at once.
+
+### core dump (coredumpctl)
+**Meaning:** A file with a crashed process's memory and registers, used to debug it afterwards. Size limits and the kernel's core pattern decide where it goes; on systemd systems coredumpctl lists and opens them. Dumps can contain secrets.
+**Usage:** "Grab the core with coredumpctl and open it in gdb to get the backtrace."
+**Related:** SIGSEGV (segmentation fault), gdb, debug symbols, ulimit
+**Plain:** A snapshot of everything a program had in memory when it crashed, so someone can investigate.
+**Simple:** A photo of the accident scene, taken before anything is moved.
+
+### exit status ($?)
+**Meaning:** The number from 0 to 255 a process returns when it ends: 0 means success, anything else failure. The shell keeps the last one in $?, and values above 128 there usually mean death by a signal, such as 137 for SIGKILL.
+**Usage:** "The exit status is 137, something killed it, probably for memory."
+**Related:** set -euo pipefail, signal (SIGTERM, SIGHUP, SIGINT), OOM killer, Bash script (shell script)
+**Plain:** A number a program leaves behind to say whether it worked. Zero means all went well.
+**Simple:** A thumbs up is one gesture, but a failed job comes with a code number saying what kind of trouble.
+
+### parent and child process (PPID)
+**Meaning:** Every process is started by another, whose ID it records as its PPID. Children inherit environment and open files, and a parent should collect a finished child's status. Orphans are adopted by PID 1 or a designated subreaper.
+**Usage:** "Check the PPID to see which script keeps spawning those processes."
+**Related:** process, fork, zombie process, ps
+**Plain:** Programs start other programs, forming a family tree. PPID is the ID number of the parent.
+**Simple:** A manager who hands out tasks and should sign them off when done. If the manager leaves, someone else takes over.
+
+### session and controlling terminal (TTY, PTY)
+**Meaning:** Linux groups processes into process groups and sessions, and a session may have a controlling terminal that delivers Ctrl+C and hangup signals. A TTY is a terminal device, and a PTY is the software pair used by SSH and terminal windows.
+**Usage:** "It dies when you disconnect because it's still attached to the session's terminal."
+**Related:** job control (&, nohup, disown), signal (SIGTERM, SIGHUP, SIGINT), tmux, daemon
+**Plain:** Programs you start are tied to the window you started them from. Closing it can stop them.
+**Simple:** Toy boats tied to one pier: when the pier is removed, they all get the tug.
+
+### virtual memory
+**Meaning:** Each process sees its own address space, which the kernel maps page by page onto RAM, files or swap. Memory is assigned when first touched, so a service's virtual size can be far larger than what it really uses.
+**Usage:** "Don't panic about the virtual size, look at RSS."
+**Related:** memory leak (growing RSS), page cache, swap, mmap (memory-mapped file)
+**Plain:** Every program gets its own private map of memory, and the system fills in real memory only where needed.
+**Simple:** A hotel that accepts many bookings and assigns an actual room only when the guest arrives.
+
+### shared memory (/dev/shm)
+**Meaning:** Memory mapped into several processes so they exchange data without copying. /dev/shm is a RAM-backed filesystem used for it, and containers often get a small one, which makes some databases and browsers fail until it is enlarged.
+**Usage:** "The container crashes because /dev/shm is tiny, increase its size."
+**Related:** tmpfs, mmap (memory-mapped file), Unix domain socket, semaphore
+**Plain:** A patch of memory that several programs can all read and write, which is very fast.
+**Simple:** A whiteboard between two desks: both see it instantly, but they must agree who writes when.
+
+### memory leak (growing RSS)
+**Meaning:** A process that keeps allocating memory it never releases, seen as resident set size (RSS) climbing without leveling off until the OOM killer or a limit stops it. Caches can look similar but eventually plateau. Restarts only buy time.
+**Usage:** "RSS climbs all day and drops only on restart, we've got a memory leak."
+**Related:** OOM killer, virtual memory, profiling, memory limit
+**Plain:** A program slowly hoards memory and never gives it back, until the system has to shut it down.
+**Simple:** A desk where papers pile up because nothing is ever thrown away, until there's no room to work.
+
+### memory fragmentation
+**Meaning:** Free memory split into small scattered pieces. In the kernel this can make large contiguous allocations fail or force compaction; inside long-running services, allocator fragmentation keeps RSS high although much of it is unused.
+**Usage:** "The heap is mostly empty but RSS stays high, that's fragmentation in the allocator."
+**Related:** huge pages, memory compaction, jemalloc, memory leak (growing RSS)
+**Plain:** There is enough free memory in total, but it is scattered in small gaps that can't hold something large.
+**Simple:** A parking lot with ten free half-spaces has room on paper, but a bus still can't park.
+
+### free memory vs available memory
+**Meaning:** In free and /proc/meminfo, free is memory used for nothing at all, while available estimates what programs could get without swapping, including reclaimable cache. Linux uses spare RAM for caching, so low free memory is normal.
+**Usage:** "Free is nearly zero but available is fine, the rest is page cache."
+**Related:** page cache, swap, kswapd, OOM killer
+**Plain:** "Free" memory is completely unused. "Available" also counts memory the system is borrowing and can hand back at once.
+**Simple:** Your kitchen table is covered with magazines. It isn't empty, but you can clear it in seconds for dinner.
+
+### kswapd
+**Meaning:** A kernel thread that reclaims memory in the background when free pages fall below a watermark, dropping cache and swapping out pages. Constant high CPU use by it signals sustained memory pressure.
+**Usage:** "kswapd is busy all the time, the node is simply short on RAM."
+**Related:** free memory vs available memory, thrashing (swap storm), page cache, swap
+**Plain:** A built-in cleaner that frees up memory before it runs out. If it never rests, there isn't enough memory.
+**Simple:** A busser clearing tables before guests arrive. If they're running nonstop, the place is too small.
+
+### thrashing (swap storm)
+**Meaning:** A state where active memory doesn't fit in RAM, so the system keeps evicting pages it needs again right away. Disk I/O soars, load rises and useful work nearly stops. Reduce memory use or add RAM.
+**Usage:** "The box isn't frozen, it's thrashing, check the swap-in and swap-out rates."
+**Related:** swap, OOM killer, kswapd, load average
+**Plain:** The computer is so short of memory that it spends its time shuffling data to disk and back instead of working.
+**Simple:** Cooking on a tiny counter: you keep putting ingredients away and fetching them again, and dinner never gets made.
+
+### dirty page
+**Meaning:** A page in the page cache that has been changed but not yet written to its file on disk. The kernel writes it back later, so a power loss can lose it, and large amounts of dirty data can cause write stalls.
+**Usage:** "Latency spikes every time the kernel flushes a big pile of dirty pages."
+**Related:** page cache, fsync, writeback, buffered and direct I/O (O_DIRECT)
+**Plain:** Changed data that is still only in memory and hasn't been saved to the disk yet.
+**Simple:** Edits penciled on your desk copy that haven't been entered into the official file.
+
+### fsync
+**Meaning:** A system call that forces a file's buffered data and metadata to stable storage and returns when the device reports it done. It is needed for durability, is often slow, and a new file may also require syncing its directory.
+**Usage:** "Write latency is all fsync, that network disk is slow at flushing."
+**Related:** dirty page, page cache, write-ahead log, durability
+**Plain:** An order to save something to disk now and to confirm it, so a crash can't lose it.
+**Simple:** Not just putting the letter in your out tray but taking it to the post office and getting a receipt.
+
+### buffered and direct I/O (O_DIRECT)
+**Meaning:** Buffered I/O goes through the kernel's page cache, which gives read-ahead and delayed writes. Opening with O_DIRECT bypasses the cache with aligned buffers, which databases use to manage caching themselves. It does not by itself guarantee durability.
+**Usage:** "Benchmark with direct I/O, or you're just measuring the page cache."
+**Related:** page cache, fsync, fio, dirty page
+**Plain:** Reading and writing either through the system's temporary memory store, or straight to the disk.
+**Simple:** Keeping groceries in the kitchen for quick reuse, versus fetching from the warehouse yourself every time.
+
+### mmap (memory-mapped file)
+**Meaning:** A system call that maps a file or anonymous memory into a process's address space. Pages of a file are loaded when first touched and cached by the kernel, so large files can be read without copying, but page faults can add surprising latency.
+**Usage:** "The search engine mmaps its index files, so leave RAM free for the page cache."
+**Related:** page cache, virtual memory, page fault, shared memory (/dev/shm)
+**Plain:** Treating a file as if it were already in memory, while the system quietly loads only the parts you touch.
+**Simple:** An atlas open on the table: you turn only to the pages you need instead of copying the whole book.
+
+### inode
+**Meaning:** The filesystem record holding a file's metadata, such as owner, mode, size, timestamps and data block locations, but not its name. Directory entries map names to inodes, and a filesystem can run out of inodes with space left.
+**Usage:** "The disk has free space but no inodes, millions of tiny session files."
+**Related:** df and du, hard link, dentry cache, No space left on device (ENOSPC, disk full)
+**Plain:** The system's index card for a file: everything about it except its name.
+**Simple:** A library catalog card tells where a book is and who may borrow it. Several labels can point to the same card.
+
+### dentry cache
+**Meaning:** The kernel's in-memory cache of directory entries, linking path names to inodes, including names that don't exist. It makes repeated path lookups fast, counts as reclaimable slab memory and can grow large on servers touching millions of files.
+**Usage:** "The memory isn't leaking, it's mostly dentry cache from scanning all those files."
+**Related:** inode, VFS (virtual file system layer), slab allocator, page cache
+**Plain:** The system remembers where it recently found files, so it doesn't have to search folder by folder again.
+**Simple:** After finding the stapler once, you remember which drawer it's in.
+
+### VFS (virtual file system layer)
+**Meaning:** The kernel layer that gives programs one set of file operations and passes them to the actual filesystem, such as ext4, XFS, NFS or procfs. That is why the same tools work on local disks, network shares and virtual files.
+**Usage:** "Thanks to the VFS, your script doesn't care whether that path is NFS or local."
+**Related:** system call (syscall), inode, dentry cache, mount point
+**Plain:** A common translator between programs and the many different ways of storing files.
+**Simple:** A universal remote: the same buttons work for devices from different makers.
+
+### procfs and sysfs (/proc, /sys)
+**Meaning:** Virtual filesystems generated by the kernel. /proc shows processes and system information and, under /proc/sys, tunable settings; /sys exposes devices, drivers and cgroups. Reading is how many monitoring tools get data, and writing changes live behavior.
+**Usage:** "Read /proc/meminfo directly, that's where the tool gets its numbers."
+**Related:** sysctl, cgroups, VFS (virtual file system layer), device file (/dev)
+**Plain:** Folders that aren't stored on any disk: they are live windows into what the system core is doing.
+**Simple:** A car dashboard made of files: some gauges you only read, some knobs you can turn.
+
+### device file (/dev)
+**Meaning:** A special file under /dev that stands for a device, such as a disk, terminal or random source. Opening and reading it talks to a driver, and major and minor numbers identify which one. udev creates most of them.
+**Usage:** "Double-check the device file, writing to the wrong one wipes the disk."
+**Related:** udev, lsblk and blkid, loop device (losetup), procfs and sysfs (/proc, /sys)
+**Plain:** Hardware shows up as if it were a file, so programs can use it with ordinary file operations.
+**Simple:** A labeled hatch in the wall: put something in or take it out, and a machine behind it does the work.
+
+### loop device (losetup)
+**Meaning:** A virtual block device backed by a file, so a disk image can be partitioned, formatted or mounted like a real disk. losetup manages them, and mount often sets one up automatically. Snap packages use them too.
+**Usage:** "Attach the image with losetup and mount it to check what's inside."
+**Related:** device file (/dev), mount point, disk image, Snap and Flatpak
+**Plain:** A way to make the computer treat an ordinary file as if it were a whole disk.
+**Simple:** A suitcase you open and use as a small chest of drawers.
+
+### Unix domain socket
+**Meaning:** A socket for communication between processes on the same machine, usually addressed by a file path instead of an IP and port. It skips the network stack, and file permissions control who may connect.
+**Usage:** "Connect to the database over the Unix domain socket, it doesn't need to listen on TCP."
+**Related:** socket, pipe and FIFO, ss and netstat, Permission denied
+**Plain:** A private channel between programs on one computer, found through a special file.
+**Simple:** An intercom inside one building: no outside phone line needed, and only those with access can use it.
+
+### pipe and FIFO
+**Meaning:** Kernel buffers that carry a one-way byte stream between processes. An unnamed pipe connects related processes, and a FIFO, or named pipe, has a file path so unrelated ones can use it. A full buffer makes the writer wait.
+**Usage:** "The script hangs because nothing is reading from the FIFO."
+**Related:** pipe operator (command pipeline), Unix domain socket, mkfifo, SIGPIPE
+**Plain:** A one-way tube that moves data from one running program into another.
+**Simple:** A kitchen hatch with a narrow shelf: the cook must wait if nobody takes the plates away.
+
+### symbolic link (symlink, soft link)
+**Meaning:** A small special file that holds the path of another file or directory, which most operations follow. It can cross filesystems but dangles if the target moves. Deployments often switch a "current" link to a new release directory.
+**Usage:** "Point the current symlink at the new release, and point it back if anything breaks."
+**Related:** hard link, inode, update-alternatives, atomic deployment
+**Plain:** A shortcut that points to another file or folder. If that one moves away, the shortcut leads nowhere.
+**Simple:** A sign reading "reception this way": handy until reception moves and nobody updates the sign.
+
+### deleted but open file
+**Meaning:** A removed file whose data stays on disk because a process still holds it open. df keeps counting the space while du can't see it. lsof +L1 finds it, and restarting or signaling the process frees it.
+**Usage:** "You deleted the huge log, but the service still has it open, so no space came back."
+**Related:** lsof, df and du, log rotation, inode
+**Plain:** A file can be deleted yet still take up room, because a program is still using it.
+**Simple:** You strike a book from the catalog while someone is still reading it. The shelf space isn't free until they return it.
+
+### Too many open files (EMFILE)
+**Meaning:** The error when a process reaches its limit of open file descriptors, which includes sockets. Check the limit in /proc for that process, look for leaks, and raise it in the shell's ulimit or the unit's LimitNOFILE.
+**Usage:** "The proxy logs Too many open files under load, raise LimitNOFILE in the unit."
+**Related:** file descriptor, ulimit, lsof, systemd unit
+**Plain:** A program is allowed only so many files and network connections at once, and it has used them all up.
+**Simple:** A waiter can carry only so many order slips. With hands full, no new table can be served.
+
+### file locking (flock, lock file)
+**Meaning:** Preventing two processes from doing the same work or editing the same data at once. flock takes a kernel lock that is released when the process ends, while a bare lock file can be left behind after a crash.
+**Usage:** "Wrap the cron job in flock so a slow run doesn't overlap the next one."
+**Related:** cron job, race condition, mutex, concurrencyPolicy
+**Plain:** A way for a program to put up an "occupied" sign, so another copy doesn't start on the same task.
+**Simple:** The latch on a fitting room releases when you leave. A handwritten "busy" note may stay after you've gone.
+
+### entropy (/dev/urandom)
+**Meaning:** Unpredictability the kernel gathers from hardware events and random sources to seed its random generator, read through getrandom or /dev/urandom. On fresh virtual machines, getrandom could stall at early boot until enough was collected; newer kernels and virtio-rng largely avoid that.
+**Usage:** "Read from /dev/urandom for the token, that's the right source on a server."
+**Related:** random number generator, getrandom, virtio-rng, SSH key pair (ssh-keygen, authorized_keys)
+**Plain:** Genuine unpredictability the computer collects so that secret keys can't be guessed.
+**Simple:** Shuffling a deck well before dealing. A brand-new, unshuffled deck is easy to predict.
+
+### interrupt (IRQ, softirq)
+**Meaning:** A signal from hardware that makes a CPU stop and handle an event, such as a network packet. Linux does the urgent part at once and defers the rest to softirqs. Heavy traffic can keep one core busy with them.
+**Usage:** "One core sits at full softirq time, spread the network card's IRQs across cores."
+**Related:** user, system and idle CPU time, irqbalance, CPU pinning, receive side scaling
+**Plain:** Hardware tapping the processor on the shoulder to say something needs attention now.
+**Simple:** A doorbell while you're cooking: you take the parcel right away and unpack it later.
+
+### run queue (CPU saturation)
+**Meaning:** The set of tasks on each CPU that are ready to run but waiting their turn. Persistently more runnable tasks than cores means saturation, which shows as latency even before usage graphs look alarming.
+**Usage:** "vmstat's r column is far above the core count, the CPUs are saturated."
+**Related:** load average, context switch, CPU throttling, vmstat
+**Plain:** The line of jobs waiting for a free processor core. A long line means everything gets slower.
+**Simple:** Shoppers ready to pay with every checkout busy: the length of the line shows the shortage.
+
+### CPU governor (frequency scaling)
+**Meaning:** The kernel policy that chooses processor clock speeds, such as performance, which favors high speed, or schedutil, which follows the load. What powersave does depends on the CPU driver. The choice can affect latency and benchmarks.
+**Usage:** "Set the governor to performance before benchmarking, or the numbers jump around."
+**Related:** benchmarking, latency, turbo boost, cpupower
+**Plain:** A setting that decides whether the processor favors speed or saving electricity.
+**Simple:** A car's eco and sport modes: same engine, different eagerness.
+
+### real-time scheduling (SCHED_FIFO, chrt)
+**Meaning:** Scheduling policies such as SCHED_FIFO and SCHED_RR whose tasks run ahead of all normal ones, set with chrt. They reduce latency for time-critical work, but a runaway task can starve the system, and they don't make Linux hard real-time by themselves.
+**Usage:** "Give the audio relay SCHED_FIFO with chrt, but watch that it can't spin forever."
+**Related:** PREEMPT_RT, latency, nice value, CPU pinning
+**Plain:** A special priority that lets certain programs jump ahead of everything else.
+**Simple:** An ambulance gets through traffic first. If it circled the block forever, nobody else would move.
+
+### user, system and idle CPU time
+**Meaning:** The breakdown of processor time shown by top and similar tools: user for program code, system for kernel work, idle for nothing to do, plus iowait for waiting on I/O and steal for time taken by the hypervisor.
+**Usage:** "Mostly system time here, something is hammering the kernel with calls."
+**Related:** iowait, CPU steal time, load average, top
+**Plain:** A report of how the processor spent its time: on programs, on the system's own chores, or doing nothing.
+**Simple:** A shift log split into serving customers, restocking and standing around.
+
+### kernel panic
+**Meaning:** The kernel's response to an error it can't safely recover from, such as a fatal memory fault or no usable root filesystem at boot. It stops the machine, or reboots if configured, and the message appears on the console.
+**Usage:** "The node rebooted from a kernel panic, grab the serial console output."
+**Related:** kdump, kernel oops and soft lockup, serial console, dmesg
+**Plain:** The core of the system hits a problem so serious that the whole computer stops or restarts.
+**Simple:** A factory's main safety system trips and halts every line rather than risk more damage.
+
+### kernel oops and soft lockup
+**Meaning:** An oops is a logged kernel error after which the system may keep running, possibly in a bad state. A soft lockup warning means a CPU stayed in kernel code too long without letting other tasks run.
+**Usage:** "dmesg is full of soft lockup messages, that hypervisor is badly overloaded."
+**Related:** kernel panic, dmesg, kernel taint, node problem detector
+**Plain:** Warnings that the system core made a mistake or got stuck, without necessarily stopping the computer.
+**Simple:** An engine warning light: you can still drive, but you shouldn't ignore it.
+
+### hung task (blocked for more than 120 seconds)
+**Meaning:** A kernel warning that a task has been in uninterruptible sleep longer than the configured timeout, usually 120 seconds. It typically points to stuck storage, such as a failing disk or unreachable network share.
+**Usage:** "Blocked for more than 120 seconds on every writer, the storage backend has stalled."
+**Related:** load average, dmesg, NFS, kill -9 (forced kill)
+**Plain:** The system reports that a program has been stuck waiting, usually for a disk, for far too long.
+**Simple:** A customer still standing at the counter because the storeroom never answers.
+
+### kdump
+**Meaning:** A mechanism that, on a kernel panic, boots a small second kernel from reserved memory to save the crashed kernel's memory to disk or over the network. The crash utility analyzes the resulting dump.
+**Usage:** "Enable kdump on those hosts, otherwise the next panic leaves us nothing to analyze."
+**Related:** kernel panic, core dump (coredumpctl), crash utility, kexec
+**Plain:** An emergency recorder that saves what the system core had in memory at the moment it failed.
+**Simple:** A backup camera with its own battery that films the room after the main power fails.
+
+### kernel taint
+**Meaning:** Flags the kernel sets when something happened that affects supportability, such as loading a proprietary, out-of-tree or unsigned module, or hitting an earlier oops or warning. The value is in /proc/sys/kernel/tainted and appears in crash reports.
+**Usage:** "The kernel is tainted by a proprietary module, the maintainers may ask us to reproduce without it."
+**Related:** kernel module, kernel oops and soft lockup, dmesg, DKMS
+**Plain:** A mark saying the system core has been modified or has had an error, which matters when asking for help.
+**Simple:** A broken seal on a device tells the repair shop that someone has been inside.
+
+### LTS kernel (long-term support kernel)
+**Meaning:** An upstream kernel release series that keeps receiving bug and security fixes for years. Server distributions build on such lines or maintain their own, often backporting features, so the version number alone doesn't show what is fixed.
+**Usage:** "Stay on the distribution's LTS kernel unless you need a newer driver."
+**Related:** Linux kernel, backport, LTS release (long-term support distribution), reboot required
+**Plain:** A version of the system core that gets fixes for a long time, so servers can stay on it safely.
+**Simple:** A phone model that keeps getting repairs and safety fixes for years after newer ones appear.
+
+### glibc and musl
+**Meaning:** Two implementations of the C standard library that most Linux programs rely on. glibc is used by most distributions, musl is smaller and used by Alpine. Binaries built for one generally don't run on the other without extra work.
+**Usage:** "That prebuilt wheel is for glibc, on musl it compiles from source."
+**Related:** Alpine Linux, shared library (.so, ldd), static linking, GLIBC_2.xx not found
+**Plain:** The basic toolbox of functions that programs borrow from the system. There are two common, slightly different toolboxes.
+**Simple:** Two socket sets, metric and imperial: a job designed around one doesn't fit the other.
+
+### shared library (.so, ldd)
+**Meaning:** Compiled code in .so files that the dynamic loader maps into programs at start, so many programs share one copy. ldd lists what a binary needs, though it shouldn't be run on untrusted files.
+**Usage:** "ldd shows one library as not found, install the package that provides it."
+**Related:** dynamic linker, ldconfig, glibc and musl, LD_LIBRARY_PATH
+**Plain:** A bundle of ready-made functions that several programs use together. If it's missing, they won't start.
+**Simple:** A shared toolbox in the hallway: no toolbox, no repairs for anyone who counts on it.
+
+### GLIBC_2.xx not found
+**Meaning:** A loader error saying a binary needs symbol versions from a newer glibc than the system has, typically because it was built on a newer distribution. Build on the oldest target system, use a matching base image or link statically.
+**Usage:** "GLIBC version not found, the build runner is newer than the production server."
+**Related:** glibc and musl, shared library (.so, ldd), base image, static linking
+**Plain:** The program was built on a newer system than the one trying to run it.
+**Simple:** A recipe written for an oven with a setting yours doesn't have.
+
+### POSIX
+**Meaning:** A family of standards describing a common interface for Unix-like systems, including system functions, the shell language and basic utilities. Scripts limited to POSIX features run on more systems than ones using Bash or GNU extensions.
+**Usage:** "Keep the entrypoint POSIX, the image has no Bash."
+**Related:** shell (Bash, Zsh), Bash script (shell script), BusyBox, system call (syscall)
+**Plain:** A shared rulebook so that programs and commands behave much the same on Unix-like systems.
+**Simple:** Standard road signs: a driver from elsewhere can still understand them.
+
+### systemd-resolved and systemd-networkd
+**Meaning:** Two optional systemd services. systemd-resolved handles name lookups with caching and per-interface DNS servers, queried with resolvectl. systemd-networkd configures interfaces from .network files and suits servers.
+**Usage:** "Check resolvectl status, systemd-resolved is using the wrong DNS server on that interface."
+**Related:** /etc/resolv.conf, ip command (ifconfig), systemd, NetworkManager
+**Plain:** Two built-in helpers: one looks up addresses behind names, the other sets up the network connections.
+**Simple:** One colleague answers "what's their number?", the other installs and configures the phones.
+
+### systemd unit dependencies (Wants, Requires, After)
+**Meaning:** Unit settings that declare relationships. Wants and Requires pull in another unit, softly or strictly, while After and Before only set the order. You often need both, and starting after a service doesn't mean it is ready for requests.
+**Usage:** "You have Requires but no After, so both start at the same time."
+**Related:** systemd unit, systemd target, systemd Restart= policy, readiness
+**Plain:** Rules saying which services need each other and which must start first. These are two separate questions.
+**Simple:** "Invite the drummer too" and "the drummer sets up first" are different instructions.
+
+### systemd Restart= policy
+**Meaning:** A service unit setting that says when systemd restarts the process, for example on-failure or always, with RestartSec as the pause in between. A manual systemctl stop doesn't trigger a restart.
+**Usage:** "Set Restart=on-failure with a few seconds of RestartSec."
+**Related:** systemd unit, start-limit-hit (Start request repeated too quickly), restartPolicy, watchdog
+**Plain:** The rule for whether the system starts a service again after it crashes.
+**Simple:** A stage manager told to send the performer back out after a stumble, but not after the show is called off.
+
+### start-limit-hit (Start request repeated too quickly)
+**Meaning:** systemd stops starting a unit that was started too often within a set interval and marks it failed. Fix the underlying crash, then run systemctl reset-failed and start it again.
+**Usage:** "It says start request repeated too quickly, read the journal for the first crash."
+**Related:** systemd Restart= policy, journalctl, systemd unit, CrashLoopBackOff
+**Plain:** The system gave up on a service that kept failing right after every start.
+**Simple:** A fuse that blows again and again: at some point you stop resetting it and look for the fault.
+
+### systemd-analyze
+**Meaning:** A tool for inspecting systemd itself: time shows boot duration, blame lists slow units, critical-chain shows what the boot waited for, and verify checks unit files. It also checks calendar expressions.
+**Usage:** "Run systemd-analyze critical-chain, something delays the boot by a minute."
+**Related:** systemd unit dependencies (Wants, Requires, After), journalctl, systemd timer, boot process
+**Plain:** A diagnostic tool showing what made the computer start slowly and whether service files are written correctly.
+**Simple:** A race timer with split times, showing which leg of the morning routine took longest.
+
+### systemd-tmpfiles
+**Meaning:** A systemd component that creates, sets permissions on and cleans up files and directories according to rules in tmpfiles.d, at boot and on a timer. It is used for runtime folders and age-based cleanup.
+**Usage:** "Add a tmpfiles.d rule so the socket directory exists after every boot."
+**Related:** /tmp directory, systemd timer, Unix domain socket, tmpfs
+**Plain:** A built-in housekeeper that sets up temporary folders and throws out old temporary files by written rules.
+**Simple:** A cleaner with a note: "set out fresh bins each morning, remove anything older than a week".
+
+### user service (systemctl --user, lingering)
+**Meaning:** A service managed by a per-user systemd instance and defined in the user's config directory, so no root is needed. It normally stops when the user's last session ends, unless lingering is enabled with loginctl enable-linger.
+**Usage:** "The user service dies on logout, enable lingering for that account."
+**Related:** systemd unit, systemctl, system user (service account), journalctl
+**Plain:** A background program that belongs to one person's account, and can be allowed to keep running after they log out.
+**Simple:** Your own alarm clock rather than the building's: you set it, and you decide whether it runs while you're away.
+
+### runlevel
+**Meaning:** A numbered operating mode from SysVinit, such as single-user, multi-user or graphical. systemd replaced runlevels with targets such as multi-user.target and graphical.target and keeps some compatibility names.
+**Usage:** "Old docs say runlevel 3, on systemd that's the multi-user target."
+**Related:** systemd target, OpenRC and SysVinit (other init systems), rescue mode (single-user mode), boot process
+**Plain:** An older way of saying which mode a computer starts in, for example with or without a graphical screen.
+**Simple:** The numbered settings on an old washing machine that newer ones replaced with named programs.
+
+### OpenRC and SysVinit (other init systems)
+**Meaning:** Alternatives to systemd as init system. SysVinit runs shell scripts by runlevel, and OpenRC adds dependency handling to script-based services; Alpine Linux and Gentoo use it. Commands and logging differ from systemd.
+**Usage:** "No systemctl on that box, it's OpenRC, use rc-service."
+**Related:** systemd, runlevel, Alpine Linux, PID 1
+**Plain:** Other programs that can start a computer's services, simpler or older than the most common one today.
+**Simple:** Different kinds of ignition: the car still starts, but you don't turn the same thing.
+
+### ftrace and kprobes
+**Meaning:** Kernel tracing facilities. ftrace records function calls and events through tracefs, and kprobes attach probes at almost any kernel instruction. perf and eBPF tools build on them to follow what the kernel does on a live system.
+**Usage:** "Put a kprobe on that function and see who calls it."
+**Related:** eBPF, perf (Linux perf), tracepoint, strace
+**Plain:** Tools that let you watch what is happening inside the system core while it runs.
+**Simple:** Temporary sensors clipped onto pipes inside a working building, to see when water flows where.

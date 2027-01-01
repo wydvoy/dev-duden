@@ -580,3 +580,458 @@
 **Related:** RTOS (real-time operating system), stack overflow (embedded sense), Stack watermark (high-water mark)
 **Plain:** The fixed amount of scratch memory each task on a small device gets. Too little crashes it; too much wastes memory.
 **Simple:** Like giving each cook a fixed-size workbench: too small and things fall off, too big and the kitchen fills up.
+
+### FreeRTOS
+**Meaning:** A small open-source real-time operating system kernel, very widely used on microcontrollers. It provides tasks with priorities, queues, semaphores, mutexes and software timers, and ships inside several vendor SDKs, including Espressif's ESP-IDF.
+**Usage:** "Give the display its own FreeRTOS task, so a slow refresh doesn't delay the sensor reads."
+**Related:** task priority, Zephyr RTOS, context switch, xTaskCreate (xTaskCreatePinnedToCore)
+**Plain:** A tiny operating system for small chips that lets one program handle several jobs in an organized way. RTOS means real-time operating system.
+**Simple:** A stage manager for one actor playing several roles, deciding which role is on stage at each moment.
+
+### Zephyr RTOS
+**Meaning:** An open-source real-time operating system hosted by the Linux Foundation, with built-in drivers, networking and Bluetooth stacks. Hardware is described with devicetree and features are selected with Kconfig, so one application can be built for many boards.
+**Usage:** "Moving to the new board in Zephyr was mostly a devicetree overlay, the application code didn't change."
+**Related:** west (Zephyr meta-tool), Kconfig (menuconfig), device tree, FreeRTOS
+**Plain:** A free operating system for small devices that comes with many ready parts, such as support for radios and sensors.
+**Simple:** A furnished apartment instead of an empty one: wiring, kitchen and furniture are there, you bring your own things.
+
+### west (Zephyr meta-tool)
+**Meaning:** Zephyr's command-line tool. It fetches and updates the multiple repositories listed in a manifest file and wraps common steps such as building, flashing and debugging.
+**Usage:** "Run west update after pulling, the manifest moved to a new version of the HAL."
+**Related:** Zephyr RTOS, CMake, bootloader mode (download mode)
+**Plain:** The one command Zephyr developers use to download the code, turn it into a program and load it onto the board.
+**Simple:** A moving company that collects boxes from several addresses, assembles the furniture and carries it into the flat.
+
+### Kconfig (menuconfig)
+**Meaning:** The configuration system, borrowed from the Linux kernel and used by Zephyr and ESP-IDF, that decides which features and settings are compiled into firmware. Menuconfig is its interactive menu, and options can depend on or enable one another.
+**Usage:** "Bluetooth is still enabled in menuconfig, that's why the image is so big."
+**Related:** Zephyr RTOS, firmware size (flash usage report), release build vs debug build (firmware)
+**Plain:** A menu of switches that decides which features get built into the device's software. Unused ones are left out to save space.
+**Simple:** Ordering a car with an options list: skip the sunroof and it is never installed, so it adds no weight.
+
+### board support package (BSP)
+**Meaning:** The code and configuration that adapt an operating system or SDK to one specific board, such as startup and clock setup, pin assignments, drivers and memory layout. With it, application code can stay mostly the same across hardware revisions.
+**Usage:** "The new revision moved the LED to another pin, so only the BSP needs a change."
+**Related:** vendor HAL (hardware abstraction layer, LL drivers), device tree, linker script
+**Plain:** The part of the software that knows the wiring of one particular circuit board, so the rest doesn't have to.
+**Simple:** A travel plug adapter: the charger stays the same, and one small piece fits it to the local socket.
+
+### multitasking (multithreading on an MCU)
+**Meaning:** Running several tasks, each with its own stack, on a microcontroller. On a single core only one runs at any instant, and an RTOS scheduler switches between them quickly by priority, so slow jobs such as networking don't hold up time-critical ones.
+**Usage:** "Put the Wi-Fi upload in a low-priority task, then the button still responds while it's sending."
+**Related:** context switch, task priority, FreeRTOS, concurrency (tasks and interrupts)
+**Plain:** One small processor handles several jobs by switching between them so fast that they seem to happen at once. An MCU is a microcontroller, a tiny computer on one chip.
+**Simple:** A lone parent stirs the soup, answers the door and goes back to stirring: one pair of hands, several jobs in progress.
+
+### concurrency (tasks and interrupts)
+**Meaning:** The situation where tasks and interrupt handlers can preempt each other at almost any instruction and share data. Firmware protects that data with critical sections, queues or atomic operations, because volatile alone does not make updates safe.
+**Usage:** "The ISR updates the counter while the task reads it, so wrap the read in a critical section."
+**Related:** multitasking (multithreading on an MCU), race condition, spinlock (dual-core critical section), volatile
+**Plain:** Several pieces of the program can cut into each other at any moment, so shared information must be handled with care.
+**Simple:** You are halfway through copying a phone number when someone rewrites it on the board, and you end up with a mix of both.
+
+### context switch
+**Meaning:** The step where the RTOS saves the running task's processor registers on its stack and restores another task's, so that one continues exactly where it stopped. It costs a small amount of time and needs stack space in every task.
+**Usage:** "Waking a task for every single byte means thousands of context switches a second, buffer them instead."
+**Related:** task state (running, ready, blocked, suspended), task handle (TCB, task control block), multitasking (multithreading on an MCU)
+**Plain:** The moment the chip puts one job aside, remembering exactly where it was, and picks up another.
+**Simple:** Putting a bookmark in one book before opening another, so you can later continue at the very same line.
+
+### blocking call (blocking vs non-blocking)
+**Meaning:** A function that does not return until its work or wait is finished. In a superloop it stalls everything else, while under an RTOS it can suspend just that task. A non-blocking version returns immediately and reports completion later.
+**Usage:** "That delay(1000) is blocking, which is why button presses get lost."
+**Related:** yield (taskYIELD), event-driven firmware, timeout (peripheral timeout), vTaskDelay (vTaskDelayUntil)
+**Plain:** An instruction that makes the program stand and wait until something is done. A non-blocking one lets it do other things meanwhile.
+**Simple:** Standing at the microwave until it beeps is blocking. Setting the timer and folding laundry until the beep is non-blocking.
+
+### yield (taskYIELD)
+**Meaning:** A task voluntarily giving up the processor so the scheduler can run another ready task, in FreeRTOS with taskYIELD. It only helps tasks of equal or higher priority, so lower-priority work still needs the caller to block or delay.
+**Usage:** "taskYIELD won't help the idle task here, use vTaskDelay instead."
+**Related:** context switch, task priority, task starvation, coroutines and protothreads
+**Plain:** A job saying "someone else can go now" instead of keeping the processor until it is forced to stop.
+**Simple:** Letting the person with one item go ahead at the checkout, then continuing with your own shopping right after.
+
+### task priority
+**Meaning:** A number assigned to each RTOS task that the scheduler uses to choose which ready task runs. In FreeRTOS a higher number means higher priority, and a ready high-priority task preempts lower ones when preemption is enabled.
+**Usage:** "Give the motor control a higher priority than logging."
+**Related:** task starvation, priority inversion, deadline (missed deadline)
+**Plain:** A rank that tells the chip which job is most urgent when several are waiting.
+**Simple:** In an emergency room the person who can't breathe is treated before the sprained ankle, even if the ankle arrived first.
+
+### task state (running, ready, blocked, suspended)
+**Meaning:** What an RTOS task is currently doing. Running means it has the processor, ready means it waits for its turn, blocked means it waits for time or an event, and suspended means it is set aside until explicitly resumed.
+**Usage:** "The task shows as blocked forever, nothing ever puts data into that queue."
+**Related:** context switch, task priority, blocking call (blocking vs non-blocking)
+**Plain:** A label for where each job stands: working now, waiting in line, waiting for something to happen or put on hold.
+**Simple:** At a hairdresser: one client in the chair, some waiting their turn, one waiting for dye to set and one who left until called back.
+
+### task starvation
+**Meaning:** A situation where a task never or rarely gets processor time because higher-priority tasks are almost always ready. It is usually fixed by making the greedy tasks block or delay, or by revisiting priorities.
+**Usage:** "The logger is starved because the sensor task polls in a loop without ever sleeping."
+**Related:** task priority, yield (taskYIELD), watchdog timer
+**Plain:** One job waits forever because more important jobs never leave the processor free.
+**Simple:** On a busy road with no traffic light, a car on the side street can wait indefinitely for a gap.
+
+### task handle (TCB, task control block)
+**Meaning:** The RTOS keeps a task control block, or TCB, for each task with its stack pointer, priority and state. A task handle is the reference to that record, used to notify, suspend, inspect or delete the task.
+**Usage:** "Save the handle when you create the task, the ISR needs it to send the notification."
+**Related:** xTaskCreate (xTaskCreatePinnedToCore), context switch, task state (running, ready, blocked, suspended)
+**Plain:** The operating system keeps a card of notes on every job. The handle is the ticket that lets your code point to one particular card.
+**Simple:** A coat check: the cloakroom holds your coat and its details, and your numbered token is how you refer to it.
+
+### vTaskDelay (vTaskDelayUntil)
+**Meaning:** FreeRTOS calls that block the current task for a number of ticks, leaving the processor to others. vTaskDelay counts from the moment of the call, while vTaskDelayUntil counts from the previous wake time and so keeps a fixed period without drifting.
+**Usage:** "Use vTaskDelayUntil for the 10 ms loop, with vTaskDelay the period grows by however long the work takes."
+**Related:** FreeRTOS, period jitter (task timing variation), blocking call (blocking vs non-blocking)
+**Plain:** A way to tell one job to sleep for a while. One version sleeps for a length of time, the other until the next scheduled moment.
+**Simple:** "Nap ten minutes from now" versus "wake up on every full hour": only the second stays on schedule however long chores take.
+
+### xTaskCreate (xTaskCreatePinnedToCore)
+**Meaning:** The FreeRTOS function that creates a task from a function, name, stack size, parameter and priority. On multicore ESP32 chips, ESP-IDF adds xTaskCreatePinnedToCore to bind the task to one core.
+**Usage:** "Check the return value of xTaskCreate, it fails quietly when there isn't enough heap for the stack."
+**Related:** task handle (TCB, task control block), task priority, dual-core microcontroller (ESP32 cores), stack overflow
+**Plain:** The command that starts a new job in the small operating system, with its own name, importance and working memory.
+**Simple:** Hiring a helper: you give them a task, a desk of a certain size and a rank, and optionally a fixed office.
+
+### mailbox (single-item queue)
+**Meaning:** A queue that holds just one item, used to pass the latest value between tasks. The writer overwrites the old value and readers can peek at it without removing it, which suits data where only the newest reading matters.
+**Usage:** "Put the temperature in a mailbox with xQueueOverwrite, the display only cares about the current value."
+**Related:** producer-consumer pattern, FreeRTOS, double buffering (ping-pong buffer)
+**Plain:** A single slot where one job leaves the newest value and others look it up whenever they need it.
+**Simple:** A whiteboard showing today's temperature: a new number replaces the old one, and anyone can read it without wiping it.
+
+### producer-consumer pattern
+**Meaning:** A design where one task or interrupt delivers data and another processes it, connected by a queue or ring buffer. It decouples fast arrival from slower processing, and the firmware must decide what happens when the buffer is full.
+**Usage:** "The ADC interrupt only pushes samples, and the processing task consumes them at its own pace."
+**Related:** ring buffer, mailbox (single-item queue), event-driven firmware
+**Plain:** One part collects information and another works through it, with a waiting line between them.
+**Simple:** Someone washes plates and stacks them while another dries. The stack lets each work at their own speed until it gets too high.
+
+### deadline (missed deadline)
+**Meaning:** The latest moment by which a task must deliver its result to be useful. Missing it counts as a failure in hard real-time work, such as firing an airbag, and as reduced quality in soft real-time work, such as refreshing a display.
+**Usage:** "The control loop missed its deadline whenever the flash write kicked in."
+**Related:** determinism (predictable timing), period jitter (task timing variation), task priority
+**Plain:** The latest time something must be done. A correct answer that comes too late can be as bad as a wrong one.
+**Simple:** Catching a train: arriving one minute after it leaves is no better than not coming at all.
+
+### determinism (predictable timing)
+**Meaning:** The property that firmware takes a known, bounded time to react and do its work every time. Caches, interrupts, dynamic memory and shared buses make timing vary, so time-critical designs limit or account for them.
+**Usage:** "We keep the motor ISR in RAM so its timing stays deterministic during flash writes."
+**Related:** deadline (missed deadline), period jitter (task timing variation), real-time Linux (PREEMPT_RT)
+**Plain:** You can rely on how long the device takes to respond. It is not necessarily fast, but never surprisingly slow.
+**Simple:** A metronome is not in a hurry, but every tick arrives exactly when you expect it.
+
+### period jitter (task timing variation)
+**Meaning:** Small differences between when a periodic task or interrupt should start and when it actually does, caused by other interrupts, critical sections or tick resolution. It distorts sampling and control, so timing-critical signals are driven by hardware timers.
+**Usage:** "The sample period jitters by half a millisecond, trigger the ADC from a timer instead."
+**Related:** determinism (predictable timing), vTaskDelay (vTaskDelayUntil), hardware timer
+**Plain:** Something meant to happen at even intervals comes a little early or late each time.
+**Simple:** A bus due every ten minutes that shows up after nine, then eleven, then ten: right on average, never quite exact.
+
+### spinlock (dual-core critical section)
+**Meaning:** A lock on which a core waits by looping until it is free, used for very short critical sections shared between cores. In ESP-IDF, taskENTER_CRITICAL takes a spinlock and disables interrupts on the calling core, because disabling interrupts alone does not stop the other core.
+**Usage:** "Keep the spinlock section to a few lines, the other core burns cycles while it waits."
+**Related:** dual-core microcontroller (ESP32 cores), concurrency (tasks and interrupts), mutex
+**Plain:** A lock where the second processor keeps checking again and again until it may enter, so it must only be held for an instant.
+**Simple:** Rattling the handle of an occupied changing booth until it opens: fine for a few seconds, wasteful for ten minutes.
+
+### dual-core microcontroller (ESP32 cores)
+**Meaning:** A microcontroller with two processor cores that can run code truly at the same time. On dual-core ESP32 chips the radio stacks typically run on one core and application tasks often on the other, though both share memory and need proper locking.
+**Usage:** "Pin the audio task to core 1 so Wi-Fi activity on core 0 doesn't cause dropouts."
+**Related:** xTaskCreate (xTaskCreatePinnedToCore), spinlock (dual-core critical section), heterogeneous multicore (Cortex-A plus Cortex-M)
+**Plain:** A small chip with two processors inside, so it can really do two things at once, such as handling the radio and running your program.
+**Simple:** Two clerks sharing one filing cabinet: twice the hands, but they must not grab the same folder together.
+
+### interrupt flag (pending bit)
+**Meaning:** A status bit that records that an interrupt event has happened. The handler usually has to clear it, often by writing to a specific register, or the processor enters the same handler again immediately after leaving it.
+**Usage:** "The ISR runs nonstop because nobody clears the timer's interrupt flag."
+**Related:** interrupt storm (interrupt flood), NVIC (nested vectored interrupt controller), status register
+**Plain:** A small marker the hardware raises to say "something happened". The program must lower it again after dealing with it.
+**Simple:** A doorbell lamp that stays lit until you press reset. Forget it and you keep walking to an empty doorstep.
+
+### interrupt storm (interrupt flood)
+**Meaning:** A fault where interrupts fire so often that the processor spends nearly all its time in handlers and the rest of the firmware barely runs. Typical causes are an uncleared flag, a noisy or floating input pin or a level-triggered source that stays active.
+**Usage:** "The floating input caused an interrupt storm and the watchdog kept resetting us."
+**Related:** interrupt flag (pending bit), edge-triggered vs level-triggered interrupt, task starvation
+**Plain:** The chip gets interrupted so constantly that it never gets around to its normal work.
+**Simple:** A phone that rings again the moment you hang up leaves no time to cook dinner.
+
+### edge-triggered vs level-triggered interrupt
+**Meaning:** An edge-triggered interrupt fires once when a signal changes, rising or falling. A level-triggered one stays requested as long as the signal is at the active level, so the handler must remove the cause. Edges can be missed or doubled by noise.
+**Usage:** "The sensor holds its INT line low until you read it, so configure it as level-triggered."
+**Related:** external interrupt (EXTI, attachInterrupt), interrupt flag (pending bit), debounce
+**Plain:** One kind reacts to the moment something changes. The other keeps reacting for as long as the condition lasts.
+**Simple:** A doorbell chimes once when pressed, while a car's seatbelt warning keeps beeping until you buckle up.
+
+### external interrupt (EXTI, attachInterrupt)
+**Meaning:** An interrupt triggered by a change or level on a pin, so the processor reacts to a button or sensor without polling. STM32 chips call the block EXTI, and Arduino offers it through attachInterrupt.
+**Usage:** "Use attachInterrupt on the encoder pin, polling in loop misses pulses."
+**Related:** edge-triggered vs level-triggered interrupt, GPIO, debounce, ISR
+**Plain:** A signal on one of the chip's legs makes it drop what it is doing and run a short piece of code.
+**Simple:** Instead of checking the front door every minute, you wait for the knock and then go.
+
+### NVIC (nested vectored interrupt controller)
+**Meaning:** The block in Arm Cortex-M processors that enables interrupts, ranks their priorities and jumps to the matching handler from the vector table. A more urgent interrupt can preempt a running handler, and on these chips a lower number means higher priority.
+**Usage:** "The UART priority is above the limit for FreeRTOS calls, lower its urgency in the NVIC."
+**Related:** interrupt flag (pending bit), vector table, interrupt controller (GIC, PLIC)
+**Plain:** The traffic officer inside many small chips that decides which urgent signal gets handled first.
+**Simple:** A receptionist with a ranked list: the fire alarm may cut into a sales call, but a sales call never cuts into the fire alarm.
+
+### timeout (peripheral timeout)
+**Meaning:** A limit on how long firmware waits for hardware, for example for a sensor to answer or a status flag to change. Without one, a disconnected or stuck device can freeze the program in an endless loop.
+**Usage:** "The I2C read has no timeout, so one loose wire hangs the whole board."
+**Related:** watchdog timer, blocking call (blocking vs non-blocking), retry with backoff (device reconnect), I2C
+**Plain:** The device only waits so long for a part to answer, then gives up and deals with the problem.
+**Simple:** You ring a friend's bell, wait a minute and leave a note instead of standing on the step all night.
+
+### retry with backoff (device reconnect)
+**Meaning:** Trying a failed connection again after a delay that grows with each failure, usually up to a maximum and with some randomness. It saves battery and keeps thousands of devices from hitting a server at the same instant after an outage.
+**Usage:** "Add jitter to the reconnect backoff, or every unit will hammer the broker when it comes back."
+**Related:** timeout (peripheral timeout), MQTT broker (Mosquitto), deep sleep with Wi-Fi (wake, send, sleep)
+**Plain:** If connecting fails, the device waits a bit longer each time before trying again instead of trying nonstop.
+**Simple:** When a friend doesn't answer, you call again after a minute, then ten, then an hour, not every two seconds.
+
+### event-driven firmware
+**Meaning:** A structure where the program waits, often in a low-power sleep, until an interrupt, timer or message arrives, then handles it briefly and goes back to waiting. It replaces constant polling and makes the flow of reactions explicit.
+**Usage:** "We rewrote the polling loop as event-driven and the average current dropped a lot."
+**Related:** active object (QP framework), producer-consumer pattern, deep sleep, finite state machine table (state transition table)
+**Plain:** The device does nothing until something happens, reacts to it and then rests again.
+**Simple:** A firefighter rests at the station and moves when the alarm sounds, instead of driving around looking for smoke.
+
+### active object (QP framework)
+**Meaning:** A design where each component has its own event queue and execution context, and communicates only by posting events, never by sharing data or blocking. The QP framework implements this pattern with hierarchical state machines for embedded systems.
+**Usage:** "Each active object handles one event at a time, so there's no mutex inside them."
+**Related:** event-driven firmware, finite state machine table (state transition table), producer-consumer pattern
+**Plain:** The program is split into independent workers that only talk by sending each other messages, each handling one at a time.
+**Simple:** Office staff with their own inboxes: nobody rummages through another's desk, they drop a note and carry on.
+
+### finite state machine table (state transition table)
+**Meaning:** A state machine written as data: each row names a current state, an event, the action to run and the next state. A small engine looks up the row, which makes missing cases easier to spot than in deeply nested if statements.
+**Usage:** "Add a row for a button press during charging, the table shows we never handled it."
+**Related:** event-driven firmware, active object (QP framework), function pointer (callback in firmware)
+**Plain:** A chart saying: if the device is in this mode and this happens, do that and switch to that mode.
+**Simple:** A turnstile chart: locked plus coin gives unlocked, unlocked plus push gives locked. Every case has its own line.
+
+### function pointer (callback in firmware)
+**Meaning:** A variable holding the address of a function. Firmware passes one to a driver as a callback, so the driver can call application code on events such as a finished transfer, often from interrupt context, without knowing the application.
+**Usage:** "Register a callback for DMA complete, and keep it short because it runs in the ISR."
+**Related:** weak symbol (__weak handler), ISR, vendor HAL (hardware abstraction layer, LL drivers)
+**Plain:** You hand a piece of code to another part of the program and say "run this when it happens".
+**Simple:** Leaving your phone number at the repair shop: they don't need to know you, just whom to call when it is ready.
+
+### weak symbol (__weak handler)
+**Meaning:** A default definition that the linker replaces if another non-weak function with the same name exists. Vendor libraries and startup files use weak handlers and callbacks, so you override one just by defining it.
+**Usage:** "Your handler never runs because of a typo in the name, so the weak default is still linked."
+**Related:** function pointer (callback in firmware), vector table, linker script
+**Plain:** A stand-in function that does little or nothing, which your own version with the same name automatically replaces.
+**Simple:** A "reserved" sign on a seat: it stays until the real guest arrives and takes the place.
+
+### packed struct (__attribute__((packed)))
+**Meaning:** A C struct told to have no padding between fields, so its bytes match a protocol frame or file layout. It can cause slow or faulting unaligned access on some processors, and it does not solve byte order differences.
+**Usage:** "Pack the header struct, otherwise there are two extra bytes after the type field."
+**Related:** padding (struct padding), memory alignment (unaligned access), endianness
+**Plain:** Telling the compiler to store pieces of data right next to each other with no gaps, matching an agreed layout.
+**Simple:** Filling a suitcase with no spaces between items: compact and exactly as listed, but some things are awkward to pull out.
+
+### memory alignment (unaligned access)
+**Meaning:** Processors prefer a value to sit at an address divisible by its size, such as a 4-byte word at a multiple of four. An unaligned access may be slower or raise a fault, depending on the core, the instruction and the memory region.
+**Usage:** "Casting that byte pointer to uint32_t faults on the M0, copy it with memcpy."
+**Related:** packed struct (__attribute__((packed))), padding (struct padding), HardFault
+**Plain:** Chips like data to start at tidy positions in memory. Reading from an awkward position can be slow or crash the program.
+**Simple:** A car parked across two bays: some lots merely frown, others tow it away.
+
+### padding (struct padding)
+**Meaning:** Unused bytes the compiler inserts between or after struct fields to keep each one aligned. It increases RAM use and can break layouts sent over a wire or stored in flash, and reordering fields often reduces it.
+**Usage:** "Put the uint32_t first and the struct shrinks from 12 bytes to 8."
+**Related:** memory alignment (unaligned access), packed struct (__attribute__((packed))), configuration struct (settings with version)
+**Plain:** Hidden empty space added inside a group of values so each one starts at a convenient spot.
+**Simple:** Egg cartons leave gaps so every egg sits properly, even though the box gets bigger than the eggs need.
+
+### shadow register (register cache)
+**Meaning:** A copy in RAM of a hardware register's value, kept by firmware when the register is write-only or slow to read, as on many external chips. Changes are made to the copy and then written out, and the two must stay in sync.
+**Usage:** "The LED driver is write-only, so keep a shadow register and change single bits there."
+**Related:** register, SPI, volatile, bit manipulation
+**Plain:** The software keeps its own note of how a piece of hardware is set, because asking the hardware is slow or impossible.
+**Simple:** A sticky note saying what you set the hidden heating timer to, since you can't read the dial from outside the cupboard.
+
+### buffer overflow in firmware
+**Meaning:** Writing past the end of an array, which on a microcontroller silently overwrites neighboring variables or stack data because there is often no memory protection. Symptoms can appear far from the cause, and bounds checks on all received lengths prevent it.
+**Usage:** "A long serial command overran the buffer and changed the motor setpoint next to it."
+**Related:** stack overflow, static analysis for firmware (cppcheck, PC-lint), HardFault, memory protection unit
+**Plain:** More data is written than there is room for, and the extra spills into whatever is stored next door.
+**Simple:** Writing a long name into a short box on a paper form, so the letters run over the birth date beside it.
+
+### heap fragmentation (malloc failure)
+**Meaning:** Free heap memory split into scattered small pieces after many allocations and releases of different sizes, so a larger request fails although enough bytes are free in total. Firmware avoids it with static allocation, fixed-size pools or allocating only at startup.
+**Usage:** "Free heap shows 40 KB, but the largest block is 3 KB, so that TLS buffer will never fit."
+**Related:** memory leak (slow device crash), static allocation, memory pool
+**Plain:** The device has enough free memory in total, but only in small scraps, so a big piece can't be found.
+**Simple:** A parking lot with many gaps, each too short for a bus, although together there would be plenty of room.
+
+### memory leak (slow device crash)
+**Meaning:** Memory that is allocated and never released. On a device that runs for weeks without restarting, even a few bytes per event eventually exhaust the heap and cause failures or a reset, so long-run tests track free memory.
+**Usage:** "Free heap drops by 48 bytes on every reconnect, there's our leak."
+**Related:** heap fragmentation (malloc failure), watchdog timer, logging over serial (ESP_LOG, log levels)
+**Plain:** The program keeps borrowing memory and forgets to give it back, until after days or weeks nothing is left.
+**Simple:** Taking a mug from the office cupboard for every coffee and never returning one: fine on Monday, no mugs by Friday.
+
+### double buffering (ping-pong buffer)
+**Meaning:** Using two buffers alternately: hardware such as DMA fills one while the firmware processes the other, then they swap. It allows continuous sampling or streaming, provided processing finishes before the next buffer is full.
+**Usage:** "Process the half that just finished while DMA fills the other one."
+**Related:** DMA circular mode, producer-consumer pattern, ring buffer
+**Plain:** Two containers that trade places, so new data can keep arriving while the previous batch is being worked on.
+**Simple:** Two baskets when picking apples: one is being filled while the other is carried off and emptied.
+
+### UART receive interrupt (RX buffer)
+**Meaning:** An interrupt raised when a serial byte arrives. The handler moves it into a software ring buffer before the next byte overwrites the small hardware register or FIFO, and the main code parses the buffer later.
+**Usage:** "We're dropping characters at high baud rates, move the parsing out of the RX interrupt."
+**Related:** UART, ring buffer, idle line detection, overrun error
+**Plain:** Each time a character arrives over the serial wire, the chip pauses briefly to put it safely aside for later.
+**Simple:** Someone drops letters through your door one by one, and you put each in a tray right away to read when you have time.
+
+### idle line detection
+**Meaning:** A UART feature that raises a flag or interrupt when the receive line stays quiet for about one frame after data. Combined with DMA, it marks the end of messages whose length is not known in advance.
+**Usage:** "Use the idle line interrupt with DMA, then we don't care how long each packet is."
+**Related:** UART, DMA circular mode, UART receive interrupt (RX buffer)
+**Plain:** The chip notices that the sender has stopped talking and treats the pause as the end of the message.
+**Simple:** On the phone, a short silence tells you the other person has finished their sentence and you can respond.
+
+### DMA circular mode
+**Meaning:** A DMA setting where the controller wraps to the start of the buffer after reaching the end and continues without being restarted. Half-transfer and full-transfer interrupts tell firmware which part is safe to process.
+**Usage:** "Run the ADC with circular DMA and handle the half and full callbacks."
+**Related:** DMA, double buffering (ping-pong buffer), ring buffer, idle line detection
+**Plain:** The hardware keeps filling the same storage area round and round by itself. DMA, direct memory access, moves data without the processor doing it.
+**Simple:** A sushi conveyor belt: plates keep coming around the same loop, and you must take yours before it is replaced.
+
+### bootloader mode (download mode)
+**Meaning:** A state in which the chip runs a loader that accepts new firmware over an interface such as UART or USB instead of starting the application. It is entered with boot pins, a button combination, a reset sequence or a software request.
+**Usage:** "Hold BOOT while pressing reset to get the ESP32 into download mode."
+**Related:** bootloader, option bytes (fuse bits), golden image (fallback firmware), reset circuit (reset button, EN pin)
+**Plain:** A special mode where the device stops doing its job and waits to receive new software.
+**Simple:** A shop closes its front door to customers and opens the back one for a delivery of new stock.
+
+### partition table (flash layout)
+**Meaning:** A map that divides a device's flash into areas for one or more application images, update status, settings and files. ESP32 firmware stores it in flash, and updates depend on it matching what the software expects.
+**Usage:** "The app no longer fits in its slot, we need a new partition table before the next release."
+**Related:** bootloader, non-volatile storage (NVS, Preferences), firmware size (flash usage report), over-the-air update
+**Plain:** A floor plan of the device's storage that says which area holds the program, which holds settings and so on.
+**Simple:** Dividers in a toolbox: screws, drill bits and tape each have a compartment, and the label on the lid lists them.
+
+### non-volatile storage (NVS, Preferences)
+**Meaning:** Keeping small values such as settings and counters in flash so they survive power loss. ESP-IDF's NVS library stores key-value pairs with wear leveling, and Arduino on ESP32 wraps it in the Preferences class.
+**Usage:** "Store the Wi-Fi credentials in NVS, not in a global variable."
+**Related:** flash wear, factory reset, configuration struct (settings with version), EEPROM
+**Plain:** A small memory on the device that keeps its notes even when the power is off.
+**Simple:** Your coffee machine still knows your preferred cup size after being unplugged for a week.
+
+### SPIFFS
+**Meaning:** SPI Flash File System, a small file system for serial NOR flash, long used on ESP boards to hold web pages and configuration files. It has no real directories, and LittleFS is generally preferred for new projects.
+**Usage:** "Switch from SPIFFS to LittleFS before we add more files, it copes better with power cuts."
+**Related:** LittleFS, partition table (flash layout), web server on a device
+**Plain:** An older way to save files in the memory chip of a small board.
+**Simple:** One big drawer with no folders: every paper goes in, and you find it only by its full label.
+
+### configuration struct (settings with version)
+**Meaning:** A single structure holding all saved settings, stored with a version number, length and checksum. After a firmware update, the version tells the code how to read or convert old data instead of misinterpreting it.
+**Usage:** "You added a field, so bump the settings version and write a migration."
+**Related:** checksum over settings (config CRC), non-volatile storage (NVS, Preferences), padding (struct padding)
+**Plain:** All the device's settings kept in one labeled bundle, with a number saying which layout it uses.
+**Simple:** A form with "edition 3" printed in the corner, so the clerk knows which box means what on an old copy.
+
+### firmware version (git hash in build)
+**Meaning:** An identifier built into the firmware that a device can report, often a release number plus the Git commit hash and a marker for uncommitted changes. It lets support and developers match a unit to its exact source code.
+**Usage:** "Print the version string at boot, so the next bug report tells us which build it is."
+**Related:** firmware CI (automated firmware build), command-line shell over UART (device console), release build vs debug build (firmware)
+**Plain:** A label inside the device's software that says exactly which edition it is running.
+**Simple:** The batch number on a medicine box lets the maker trace precisely what went into that pack.
+
+### firmware size (flash usage report)
+**Meaning:** How much flash and RAM a build needs, reported by the toolchain from the section sizes in the linked image. Code and constants use flash, while variables, stacks and heap use RAM, and updates may need room for a second image.
+**Usage:** "The size report jumped by 20 KB, someone pulled in printf with float support."
+**Related:** linker script, map file, partition table (flash layout), Kconfig (menuconfig)
+**Plain:** A summary after building that shows how much of the chip's limited storage and working memory the program takes.
+**Simple:** Weighing your suitcase before the airport, so you know whether it fits the limit and what to take out.
+
+### release build vs debug build (firmware)
+**Meaning:** A debug build keeps optimization low and adds assertions and verbose logs to ease stepping through code. A release build is optimized for size or speed and trimmed for shipping, and its different timing can expose hidden bugs, so it needs testing too.
+**Usage:** "It only crashes in release, probably a missing volatile that the debug build hid."
+**Related:** volatile, logging over serial (ESP_LOG, log levels), firmware size (flash usage report)
+**Plain:** One version of the software is for finding mistakes, the other is the lean one that customers get.
+**Simple:** A dress rehearsal with notes and pauses, versus the show itself. Problems can still appear when the pace changes.
+
+### logging over serial (ESP_LOG, log levels)
+**Meaning:** Printing text messages over a UART or USB serial port to show what firmware is doing. Levels such as error, warning, info and debug, as in ESP-IDF's ESP_LOG macros, let you filter the output. Printing takes time and can change timing.
+**Usage:** "Set the Wi-Fi tag to debug level and send me the serial log."
+**Related:** UART, command-line shell over UART (device console), release build vs debug build (firmware)
+**Plain:** The device writes a running diary that you can read on a computer connected by cable.
+**Simple:** A hiker who texts "passed the bridge, now at the hut", so you know where things went wrong if the messages stop.
+
+### command-line shell over UART (device console)
+**Meaning:** A small text interface in the firmware where you type commands over a serial link to read values, change settings or trigger actions on a running device. It helps bring-up and testing, and must be locked or removed in products.
+**Usage:** "Type sensor read in the console to check the value without reflashing."
+**Related:** UART, logging over serial (ESP_LOG, log levels), open UART console (exposed debug port)
+**Plain:** A way to type instructions to the device and get answers back, through a cable.
+**Simple:** Like chatting with the gadget: you ask "what's your temperature?" and it types back a number.
+
+### unit test (host-based firmware test)
+**Meaning:** A test of firmware logic, such as a parser or state machine, compiled and run on the development PC with hardware calls replaced by fakes. It is fast and easy to automate, but cannot reveal timing or electrical problems.
+**Usage:** "Test the protocol parser on the host, we don't need a board to feed it bad frames."
+**Related:** mock hardware (fake HAL), Unity test framework (Ceedling, CMock), hardware-in-the-loop (HIL)
+**Plain:** Checking small pieces of the device's program on a normal computer, without the device itself.
+**Simple:** Practicing a recipe's math, like doubling the quantities, on paper before you ever turn on the oven.
+
+### Unity test framework (Ceedling, CMock)
+**Meaning:** Unity is a small unit testing framework written in C that runs on PCs and microcontrollers. CMock generates mock functions from header files, and Ceedling ties both together with a build and test runner. It is unrelated to the Unity game engine.
+**Usage:** "Ceedling generates the I2C mocks from the header, we only write the expectations."
+**Related:** unit test (host-based firmware test), mock hardware (fake HAL), firmware CI (automated firmware build)
+**Plain:** A set of free tools for automatically checking that pieces of C code for devices behave as expected.
+**Simple:** A checklist robot: you write "2 plus 2 must give 4", and it ticks or flags every line after each change.
+
+### hardware-in-the-loop (HIL)
+**Meaning:** Testing the real device or controller while a test system simulates its sensors, loads and communication partners and checks the outputs. It allows repeatable automated tests, including fault cases that would be risky or hard to create physically.
+**Usage:** "The HIL rig fakes an overheating battery every night and checks that the charger stops."
+**Related:** unit test (host-based firmware test), firmware CI (automated firmware build), plausibility check (sensor range check)
+**Plain:** The real electronics are tested while a computer plays the part of the world around them.
+**Simple:** A pilot in a cockpit with fake windows: the controls are real, and the computer invents the storm.
+
+### mock hardware (fake HAL)
+**Meaning:** Replacement drivers that imitate peripherals, so application logic can run and be tested without the board. A fake can return chosen sensor values or simulate errors, and it is only as accurate as the behavior it was written to copy.
+**Usage:** "Let the fake HAL return an I2C timeout and see whether the app recovers."
+**Related:** unit test (host-based firmware test), vendor HAL (hardware abstraction layer, LL drivers), Unity test framework (Ceedling, CMock)
+**Plain:** Pretend parts that stand in for real hardware during testing.
+**Simple:** A training dummy in a first aid class: it isn't a person, but you can practice the emergency on it.
+
+### firmware CI (automated firmware build)
+**Meaning:** A continuous integration pipeline that builds firmware for every supported board on each change, runs host tests and static analysis and archives the binaries. A pinned toolchain version keeps results reproducible, and some teams also flash real hardware.
+**Usage:** "CI caught that the change breaks the build for the older board variant."
+**Related:** unit test (host-based firmware test), static analysis for firmware (cppcheck, PC-lint), hardware-in-the-loop (HIL), cross-compilation
+**Plain:** A server automatically builds and checks the device's software every time someone changes it. CI means continuous integration.
+**Simple:** A spot check at the end of an assembly line that looks at every single item, not just the ones someone remembers to inspect.
+
+### coroutines and protothreads
+**Meaning:** Cooperative functions that can pause at chosen points and resume later without each needing its own stack. Protothreads do this in plain C with macros, which saves RAM but means local variables do not keep their values across a pause.
+**Usage:** "On this tiny chip an RTOS won't fit, write the blink and read routines as protothreads."
+**Related:** yield (taskYIELD), multitasking (multithreading on an MCU), event-driven firmware
+**Plain:** Routines that can stop partway, let others run and later carry on, using very little memory.
+**Simple:** Several recipes cooked by one person, each paused at a marked step while something simmers.
+
+### profiling firmware (GPIO toggle timing)
+**Meaning:** Measuring how long code takes on the device. A common method is to set a spare pin high before a section and low after it, then read the pulse width and frequency on an oscilloscope or logic analyzer.
+**Usage:** "Toggle a pin around the filter and see on the scope whether it fits in the sample period."
+**Related:** DWT cycle counter, oscilloscope, logic analyzer, SEGGER SystemView (Tracealyzer)
+**Plain:** Finding out how fast parts of the program are by having the chip send a signal when each part starts and ends.
+**Simple:** A runner's helper raises a flag at the start and lowers it at the finish, and you time how long it was up.
+
+### DWT cycle counter
+**Meaning:** A counter in the Data Watchpoint and Trace unit of many Cortex-M processors that increments with every core clock cycle. Reading it before and after code gives very precise timing, though Cortex-M0 and M0+ do not have it.
+**Usage:** "Enable DWT->CYCCNT and print how many cycles the checksum takes."
+**Related:** profiling firmware (GPIO toggle timing), CPU core, SEGGER SystemView (Tracealyzer)
+**Plain:** A built-in stopwatch that counts the individual heartbeats of the processor.
+**Simple:** Counting your steps between two lampposts tells you the distance far more exactly than glancing at your watch.
+
+### SEGGER SystemView (Tracealyzer)
+**Meaning:** Two tools that record what an RTOS application does at run time and show it as a timeline: which task or interrupt ran when, for how long and what woke it. SystemView is from SEGGER and Tracealyzer is from Percepio.
+**Usage:** "The SystemView trace shows the logging task holding off the control loop for 4 ms."
+**Related:** task priority, context switch, period jitter (task timing variation), DWT cycle counter
+**Plain:** Programs that draw a picture over time of which job the chip was working on at each moment.
+**Simple:** A time sheet drawn as colored bars, showing who worked when and who kept everyone waiting.

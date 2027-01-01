@@ -291,3 +291,129 @@
 **Related:** FUSE, Minifilter Driver
 **Plain:** Tools that let an ordinary program appear in Windows as a drive with files.
 **Simple:** A shop window with a clerk behind it who fetches each item only when you point at it.
+
+### file system filter vs minifilter
+**Meaning:** Two ways to watch file operations on Windows. A legacy filter attaches its own device object and must handle every request path itself. A minifilter registers callbacks with Filter Manager, which orders filters by altitude and allows clean unloading, and is the recommended model.
+**Usage:** "Don't write a legacy filter, a minifilter gets the same events with far less code to crash."
+**Related:** Filter Manager, altitude, minifilter, fltmc
+**Plain:** An old and a new way to watch what happens to files. The new one lets Windows do most of the difficult plumbing.
+**Simple:** Building your own checkpoint across the road, versus signing up at the existing gatehouse to be told when trucks pass.
+
+### packet filter vs deep inspection
+**Meaning:** A packet filter decides from header fields such as addresses, ports and protocol. Deep inspection reads the content, often reassembling streams first. The second sees more but costs more, needs more state and cannot read encrypted payloads.
+**Usage:** "Blocking a port is plain filtering, matching a URL needs inspection at the stream layer."
+**Related:** Windows Filtering Platform, WFP sublayer, netfilter
+**Plain:** One check looks only at the envelope of network data, the other opens it and reads what is inside.
+**Simple:** A mailroom sorting by address labels, versus one that opens parcels to check the contents.
+
+### fltmc
+**Meaning:** A Windows command line tool for the Filter Manager. Run elevated, it lists loaded minifilters with their altitudes and instances, shows attached volumes, and loads or unloads filter drivers. It is a quick check for what sits in the file I/O path.
+**Usage:** "Run fltmc and see whose filters sit above ours on that volume."
+**Related:** Filter Manager, altitude, minifilter
+**Plain:** A built-in command that shows which add-ons are watching file activity and lets an administrator load or remove them.
+**Simple:** The guest list at the door showing who is standing in line to inspect every file, and in which order.
+
+### FltRegisterFilter and FltStartFiltering
+**Meaning:** The two Filter Manager calls a minifilter makes, normally in DriverEntry. FltRegisterFilter hands over the callback table and returns a filter handle, and FltStartFiltering begins delivering operations, so everything the callbacks need must be initialized between them.
+**Usage:** "Create the port and lookaside lists before FltStartFiltering, because callbacks can fire immediately."
+**Related:** minifilter, DriverEntry, FltUnregisterFilter, Filter Manager
+**Plain:** First a file-watching driver signs up with Windows, then it says it is ready to receive events.
+**Simple:** You register a shop's phone number first, and only flip the sign to open once the staff are at their desks.
+
+### FLT_PREOP_COMPLETE and related return codes
+**Meaning:** Values a minifilter's pre-operation callback returns to Filter Manager. COMPLETE ends the operation with the filter's own status, SUCCESS_NO_CALLBACK lets it continue, SUCCESS_WITH_CALLBACK also asks for a post-operation call, and PENDING holds it until the filter resumes it.
+**Usage:** "To deny the create, set the status in the IO block and return FLT_PREOP_COMPLETE."
+**Related:** pre-operation callback, post-operation callback, FltCompletePendedPreOperation
+**Plain:** The answer a file-watching driver gives for each action: stop it here, let it pass, tell me the result, or wait.
+**Simple:** A gate guard either turns a visitor away, waves them in, asks them to check out later, or says "hold on".
+
+### filter recursion (reentrant file I/O)
+**Meaning:** A filter's own file access passing through the file system again and triggering its own callbacks, which can loop until the stack overflows or deadlocks. Minifilters avoid it by using Flt I/O functions, which send requests only to filters below.
+**Usage:** "We call ZwCreateFile from the callback and recurse, switch to FltCreateFile with our instance."
+**Related:** reentrancy, altitude, stack overflow (kernel stack overflow)
+**Plain:** A file watcher opens a file, notices that opening, reacts by opening again, and so on without end.
+**Simple:** A microphone placed next to its own speaker picks up itself again and again until it howls.
+
+### file name query (FltGetFileNameInformation)
+**Meaning:** The minifilter routine that returns the name of the file an operation concerns, in normalized, opened or short form. Names can change through renames and links, the query is not safe at every moment and the result must be released.
+**Usage:** "Request the normalized name, otherwise a short 8.3 path slips past our rule."
+**Related:** minifilter, pre-operation callback, FltReleaseFileNameInformation
+**Plain:** The way a file-watching driver asks Windows what the file is called, which is less simple than it sounds.
+**Simple:** One person can be known by nickname or full name, so a guard checks the official one on the ID.
+
+### paging I/O vs cached I/O
+**Meaning:** Cached I/O is a program's read or write served through the system file cache. Paging I/O is the memory manager moving pages between that memory and disk. Filters see both, and blocking or doing new file work on paging I/O easily deadlocks.
+**Usage:** "Skip paging I/O in the write callback, or we'll scan the same data twice and risk a hang."
+**Related:** page cache, memory-mapped file, page fault, minifilter
+**Plain:** One kind of file transfer is a program asking for data, the other is the system itself shuffling memory to and from disk.
+**Simple:** Ordering from the shop counter versus the staff restocking shelves from the back. Block the restocking and everything jams.
+
+### on-access scanning
+**Meaning:** Checking a file at the moment it is opened, executed or closed after writing, typically through a minifilter that holds the operation while a user mode engine decides. Caching verdicts and excluding the scanner's own access keep it fast and free of loops.
+**Usage:** "Builds crawl because on-access scanning checks every object file, so cache the clean verdicts."
+**Related:** minifilter, filter recursion (reentrant file I/O), Antimalware Scan Interface
+**Plain:** Security software checks a file right when someone tries to use it, not only during a scheduled scan.
+**Simple:** A bag check at the entrance of each room, rather than one search of the whole building at night.
+
+### inotify
+**Meaning:** A Linux kernel interface that notifies a program when watched files or directories are created, changed or deleted. It only reports after the fact and cannot block an operation. Software that must decide before access uses fanotify or a security module.
+**Usage:** "inotify only tells us afterwards, so it can't stop the file from being opened."
+**Related:** virtual file system (VFS), fanotify, Linux Security Modules
+**Plain:** A Linux feature that lets a program get a message whenever a file or folder changes.
+**Simple:** A doorbell camera that tells you someone came in, but cannot lock the door.
+
+### NTFS and ReFS
+**Meaning:** The two main Windows file systems. NTFS is the default, with streams, reparse points, permissions and a journal. ReFS targets resilience and large volumes and lacks some NTFS features, so a filter must check what a volume supports instead of assuming.
+**Usage:** "Our minifilter assumed NTFS file IDs and broke on a ReFS volume."
+**Related:** alternate data stream, file system driver, reparse point, minifilter
+**Plain:** Two ways Windows can organize files on a disk. Software that watches files must work with both.
+**Simple:** Two filing systems in two offices: both hold folders, but not every drawer in one exists in the other.
+
+### alternate data stream
+**Meaning:** An extra named content stream attached to an NTFS file, addressed as file name, colon, stream name. Normal listings hide it. Windows uses one to mark downloaded files, and filters must inspect named streams too, since data can be hidden there.
+**Usage:** "The scanner only read the main stream and missed what was in the alternate one."
+**Related:** NTFS and ReFS, on-access scanning, Mark of the Web
+**Plain:** A hidden second compartment a file can have on Windows disks, which ordinary file lists do not show.
+**Simple:** A suitcase with a second zipped pocket: it travels along, but a quick glance only sees the main space.
+
+### file share mode (sharing violation)
+**Meaning:** The flags a Windows opener sets to say whether others may read, write or delete the file while it is open. A conflicting request fails with a sharing violation. A filter that holds files open without full sharing causes mysterious errors in applications.
+**Usage:** "The installer gets a sharing violation because our filter opens the file without share delete."
+**Related:** handle, FltCreateFile, on-access scanning
+**Plain:** When opening a file you say whether others may use it too. If rules clash, the second one is refused.
+**Simple:** Borrowing a board game and saying "others may watch but not move pieces", so a second player is turned away.
+
+### cloud files placeholder (CldFlt)
+**Meaning:** A file that appears in the file system with its name and size but whose content stays in the cloud until accessed. The Windows cloud files minifilter, cldflt.sys, fetches it on demand, so other filters that read every file can trigger unwanted downloads.
+**Usage:** "Our scanner hydrated the whole cloud folder, skip placeholders unless the user opens them."
+**Related:** reparse point, minifilter, on-access scanning
+**Plain:** A stand-in for a file stored online. It looks like it is on your computer and downloads only when you open it.
+**Simple:** A library card for a book kept in the remote store: it is fetched only when you ask to read it.
+
+### Base Filtering Engine (BFE)
+**Meaning:** The Windows service that manages the Filtering Platform: it stores filters, sublayers and providers, arbitrates between them and pushes them to the kernel. Firewalls and network security products depend on it, and their filters cannot be managed while it is stopped.
+**Usage:** "Our callout driver registered, but adding filters fails because BFE isn't running."
+**Related:** Windows Filtering Platform, WFP sublayer, callout driver
+**Plain:** The background service in Windows that keeps the rule list for which network traffic is allowed.
+**Simple:** The office that holds the rulebook for all the gate guards and hands each of them their current rules.
+
+### WFP sublayer
+**Meaning:** A named group of filters within a Windows Filtering Platform layer with its own weight. Sublayers are evaluated from higher weight to lower, and their decisions are then combined, so creating your own avoids your filters being mixed up with other products' rules.
+**Usage:** "Put our filters in our own sublayer so another firewall's permit doesn't shadow them."
+**Related:** Base Filtering Engine (BFE), Windows Filtering Platform, callout driver
+**Plain:** A folder for one product's network rules, with a priority compared to other folders.
+**Simple:** Each department has its own rule binder, and the binders are consulted in order of seniority.
+
+### packet injection in WFP (FwpsInjection)
+**Meaning:** Sending packets or stream data into the network stack from a callout driver, typically after blocking and cloning the originals to modify or delay them. The driver must check the injection state, or it will intercept its own packets again and loop.
+**Usage:** "Query the injection state first, we're reclassifying our own injected packets."
+**Related:** callout driver, net buffer list (NET_BUFFER_LIST, NBL), Windows Filtering Platform
+**Plain:** A driver takes network data aside, changes or holds it, then puts it back into the flow.
+**Simple:** A proofreader pulls a page off the conveyor, corrects it, puts it back and marks it so it isn't pulled again.
+
+### net buffer list (NET_BUFFER_LIST, NBL)
+**Meaning:** The Windows structure for passing network data through NDIS and the Filtering Platform. A list holds one or more NET_BUFFERs, each describing a packet as a chain of memory descriptors, so headers and data need not be contiguous. Ownership rules say who may touch it.
+**Usage:** "Don't assume the header is contiguous in the NBL, ask for a contiguous view first."
+**Related:** NDIS (Network Driver Interface Specification), MDL, packet injection in WFP (FwpsInjection)
+**Plain:** The wrapper Windows uses to carry network packets from one part of the system to the next.
+**Simple:** A tray of envelopes, each made of pages that may sit in different places but are listed in order.

@@ -1287,3 +1287,122 @@
 **Related:** window procedure (WndProc), message loop, window class (RegisterClassEx), Win32 API (Windows API)
 **Plain:** A Windows developer tool that shows how windows on screen are built and what signals they receive, like clicks and key presses.
 **Simple:** Like a wiretap on a switchboard that lists every call each phone line receives.
+
+### debugger
+**Meaning:** A tool that runs or attaches to a desktop program, pauses it at breakpoints and shows variables, threads and the call stack. Examples are Visual Studio's debugger, WinDbg, LLDB and GDB. Symbol files let it map machine code back to your source.
+**Usage:** "Start it under the debugger and break when the settings window throws."
+**Related:** breakpoint, debug symbols, stack trace, attach to process
+**Plain:** A tool that lets you freeze a running program and look inside to find out what's going wrong.
+**Simple:** Pausing a video and going frame by frame to see the exact moment the glass falls.
+
+### stack trace (call stack, backtrace)
+**Meaning:** The list of function calls that were in progress at a given moment, newest first. In desktop crash reports it shows where the app failed, and needs symbol files to show readable names instead of addresses.
+**Usage:** "The stack trace is all hex addresses, upload the symbols for that release."
+**Related:** debug symbols, symbolication, crash report, debugger
+**Plain:** A trail showing which steps the program was in the middle of when something went wrong.
+**Simple:** Like retracing: I was making dinner, which meant cooking sauce, which meant opening the jar that broke.
+
+### unhandled exception
+**Meaning:** An error that no code in the app catches, so the runtime or operating system ends the process. Desktop apps add a last-chance handler to log it and save what they can, not to carry on as if nothing happened.
+**Usage:** "The app just vanished, the event log shows an unhandled exception from the export thread."
+**Related:** crash report, stack trace, crash reporter
+**Plain:** A problem the program had no plan for, so it closed.
+**Simple:** A dropped plate that nobody catches hits the floor, and dinner is over.
+
+### segmentation fault (SIGSEGV)
+**Meaning:** A crash on Linux and macOS when a program accesses memory it may not, typically through a null or dangling pointer or past a buffer's end. In desktop apps it often comes from native libraries, even under managed or scripting code.
+**Usage:** "It segfaults only with that graphics driver, grab a core dump and look at the top frames."
+**Related:** null pointer dereference, core dump, SIGABRT, use-after-free
+**Plain:** The program reached into a part of memory it wasn't allowed to touch, and the system stopped it.
+**Simple:** Opening a door to a room that isn't yours sets off the alarm, and you're escorted out.
+
+### abort (SIGABRT, assertion failure)
+**Meaning:** A deliberate crash where the program or a library detects an impossible state and stops, raising SIGABRT on Unix-like systems. Failed assertions, detected heap corruption and uncaught C++ exceptions commonly end this way.
+**Usage:** "It's a SIGABRT, so something checked a condition and gave up; read the message just above it."
+**Related:** assertion, segmentation fault, stack trace
+**Plain:** The program noticed something was badly wrong and shut itself down on purpose.
+**Simple:** An elevator that detects a fault and stops itself, rather than carrying on and making it worse.
+
+### crash report (.ips file, crash log)
+**Meaning:** A file written when an app crashes, recording the exception, threads, stack traces and loaded libraries. macOS saves .ips reports viewable in Console; Windows and Linux use error reports and core dumps for the same purpose.
+**Usage:** "Ask them to send the .ips file from Console, not a screenshot of the dialog."
+**Related:** stack trace, symbolication, core dump, crash reporter
+**Plain:** A record the computer makes when an app dies, so developers can work out why.
+**Simple:** A flight recorder: after the crash, it tells you what was happening in the final moments.
+
+### Process Monitor (Procmon)
+**Meaning:** A Windows Sysinternals tool that records file, registry, process and network activity live, with results such as NAME NOT FOUND or ACCESS DENIED. Filtering by process shows what an app tried to do before it failed.
+**Usage:** "Run Procmon, filter on our exe and look for ACCESS DENIED during startup."
+**Related:** Process Explorer, Windows Registry, Sysinternals
+**Plain:** A Windows tool that notes every file and setting a program touches, so you can see where it got stuck.
+**Simple:** A diary of every drawer a program opened, including the ones that turned out to be locked.
+
+### Process Explorer
+**Meaning:** A Sysinternals tool that shows running processes as a parent and child tree, with their loaded DLLs, open handles, threads and resource use. Often used to find which process holds a file or how many helpers an app started.
+**Usage:** "Use Process Explorer's handle search to find what's still locking the DLL."
+**Related:** Process Monitor, Task Manager, handle
+**Plain:** A more detailed version of the Windows Task Manager.
+**Simple:** "This file is in use": here you can search for the file and see who is holding it.
+
+### Activity Monitor (macOS)
+**Meaning:** The macOS utility showing CPU, memory, energy, disk and network use for each process. Developers use it to spot runaway helpers or rising memory and can sample a hung process to see what it is doing.
+**Usage:** "Open Activity Monitor and take a sample while the app shows the spinning wheel."
+**Related:** Instruments, memory footprint, spinning beach ball
+**Plain:** The Mac's built-in window that shows which programs are using how much of the computer.
+**Simple:** The fan is loud, you open it and see one app using nearly all the processor.
+
+### log level (debug, info, warning, error)
+**Meaning:** A label on each log message giving its importance, and a setting for which ones are written. Desktop apps usually log less by default and let users turn on debug output to reproduce a problem.
+**Usage:** "Ask the customer to set the log level to debug, reproduce it and send the file."
+**Related:** log file, diagnostics, log rotation
+**Plain:** How chatty an app is in its diary: only serious problems, or every little step.
+**Simple:** Normally a nurse notes only important changes; when something's wrong, every reading gets written down.
+
+### OutputDebugString (DebugView)
+**Meaning:** A Windows function that sends a text message to an attached debugger. The Sysinternals viewer DebugView can also capture these messages when no debugger is attached, which helps with apps that have no console.
+**Usage:** "The service has no console, so watch its OutputDebugString lines in DebugView."
+**Related:** debugger, log file, Process Monitor
+**Plain:** A way for a Windows program to mutter notes that developers can listen in on.
+**Simple:** A walkie-talkie: the program talks, and only someone with a receiver switched on hears it.
+
+### strace (ltrace)
+**Meaning:** Linux tracing tools: strace shows the system calls a program makes with their results, and ltrace shows calls into shared libraries. Useful when a desktop app fails silently over a missing file or permission.
+**Usage:** "strace shows it looking for the config in the wrong folder and getting ENOENT."
+**Related:** system call, ldd, Process Monitor
+**Plain:** Tools that list what a program asks the system to do, so you can see which request failed.
+**Simple:** Listening to every order a customer places at a counter, and noting which came back "sold out".
+
+### works on my machine
+**Meaning:** The situation where a desktop app runs fine for the developer but fails for users, usually because their machine lacks a runtime or library, or differs in permissions, settings, language, hardware or leftover files.
+**Usage:** "Works on my machine, but I have the SDK installed; test on a clean virtual machine."
+**Related:** clean install, missing runtime, dependency, virtual machine
+**Plain:** The program works for its maker but not for you, because your computer is set up differently.
+**Simple:** A recipe that works in your kitchen fails at a friend's, who has no oven thermometer and different flour.
+
+### WPF Snoop (Live Visual Tree)
+**Meaning:** Tools for inspecting a running WPF window: the element tree, property values and where they come from, and binding problems. Snoop is an open-source utility, and Live Visual Tree is built into Visual Studio.
+**Usage:** "Open Live Visual Tree and see why that button's margin is coming from a style."
+**Related:** visual tree, XAML, binding error, DataContext
+**Plain:** Tools that let you click a part of a Windows app and see how it is built and why it looks that way.
+**Simple:** Like an X-ray of a window: every hidden box and its measurements become visible.
+
+### GTK Inspector (GammaRay for Qt)
+**Meaning:** Live inspectors for desktop interfaces. GTK Inspector is built into GTK and shows widgets, styles and properties; GammaRay, from KDAB, does similar for Qt apps, including objects and signal connections.
+**Usage:** "Open the GTK Inspector and try the CSS live before changing the file."
+**Related:** widget tree, GTK CSS, signals and slots
+**Plain:** Tools for peeking at and tweaking the parts of a running app window.
+**Simple:** Trying a new wall color with a preview that changes the room instantly, before buying paint.
+
+### attach to process
+**Meaning:** Connecting a debugger to a program that is already running instead of starting it from the debugger. Useful for hangs, services, helper processes and installers, and it may require matching or higher privileges.
+**Usage:** "The bug only shows after an hour, just attach to the process once it freezes."
+**Related:** debugger, process ID, debug symbols
+**Plain:** Plugging your inspection tool into a program that is already running.
+**Simple:** A doctor examines the patient mid-symptom instead of asking them to come back and start over.
+
+### release-only bug (heisenbug)
+**Meaning:** A fault that appears in the shipped, optimized build but vanishes in debug builds or when observed. Typical causes are timing, uninitialized memory, code removed by trimming or different file locations in the installed app.
+**Usage:** "It's a release-only bug, trimming removed a class we only load by name."
+**Related:** compiler optimization, race condition, debug symbols, trimming
+**Plain:** A bug that happens in the finished product but hides when you try to examine it.
+**Simple:** A car noise that stops the moment you drive into the repair shop.

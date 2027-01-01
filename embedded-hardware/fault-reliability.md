@@ -412,3 +412,171 @@
 **Related:** unit test, hardware-in-the-loop (HIL), printf retargeting (stdout redirection)
 **Plain:** Testing small pieces of device software on the real chip, not just on a computer, to catch problems that only show up on the hardware.
 **Simple:** Like test-driving a car on the real road, not only in the driving simulator.
+
+### self-test (power-on self-test, POST)
+**Meaning:** Checks a device runs on itself at start, such as testing memory, verifying the firmware image and confirming that sensors answer. If a check fails, the device reports the problem or stays in a safe state instead of operating with faulty hardware.
+**Usage:** "The POST reads every sensor ID once, so a broken solder joint shows up before the unit leaves the factory."
+**Related:** fault code (error blink code), checksum over settings (config CRC), watchdog timer
+**Plain:** A quick health check the device does every time it is switched on, before it starts its real job.
+**Simple:** A car lights up all its warning lamps for a moment when you turn the key, checking itself before you drive.
+
+### fault code (error blink code)
+**Meaning:** A short number or LED pattern that names a specific problem the firmware has detected. It lets users and service staff diagnose a device without a debugger, provided each code is documented and stays stable across firmware versions.
+**Usage:** "Three long and two short blinks means the temperature sensor is missing."
+**Related:** self-test (power-on self-test, POST), logging over serial (ESP_LOG, log levels), field failure (RMA, returned device)
+**Plain:** The device's way of saying what is wrong, using a number on a display or a pattern of blinking lights.
+**Simple:** A washing machine showing E18 tells the repair person to look at the drain before even opening the cover.
+
+### reliability (product reliability)
+**Meaning:** The probability that a device keeps doing its job for a given time under stated conditions. It is shaped by part selection, operating stress, temperature, mechanics, firmware behavior and manufacturing quality, and is estimated with testing and field data.
+**Usage:** "The relay is rated for the fewest cycles of anything on the board, so it sets our reliability."
+**Related:** bathtub curve, design margin (worst-case analysis), field failure (RMA, returned device)
+**Plain:** How likely it is that the device still works after months or years of normal use.
+**Simple:** Two light bulbs look the same in the shop, but one brand is usually still shining long after the other has burned out.
+
+### bathtub curve
+**Meaning:** A model of how the failure rate of a product changes over its life: high early on because of manufacturing defects, low and roughly constant during useful life, then rising as parts wear out. The shape of the plot resembles a bathtub.
+**Usage:** "Most of these returns happen in the first week, that's the left side of the bathtub curve."
+**Related:** burn-in, reliability (product reliability), field failure (RMA, returned device)
+**Plain:** A picture of when things tend to break: some right at the start, few in the middle and many again when they get old.
+**Simple:** New shoes sometimes come apart in the first week. If they survive that, they last until the soles wear through.
+
+### burn-in
+**Meaning:** Running newly built units for a while, often at raised temperature and under load, so that weak parts and bad joints fail in the factory instead of at the customer. It costs time and energy, so it is used mainly where early failures are expensive.
+**Usage:** "We burn in every power board for a day, and the bad capacitors show up before shipping."
+**Related:** bathtub curve, temperature cycling (climate chamber), production test
+**Plain:** Letting fresh devices work hard for a while before they are sold, so the faulty ones reveal themselves early.
+**Simple:** A trial shift for a new device: if it is going to break down at once, better in the workshop than at the customer's home.
+
+### field failure (RMA, returned device)
+**Meaning:** A unit that stops working properly while in use by customers, often sent back under an RMA (return merchandise authorization) number. Each return is evidence about weaknesses in design, production or firmware, especially when several share the same symptom or production batch.
+**Usage:** "We've got five RMAs from the same batch, all dead on the USB side."
+**Related:** failure analysis (root cause on returned boards), reliability (product reliability), unique device ID (chip ID)
+**Plain:** A device that breaks at the customer and comes back. The return number keeps track of which one it is and what happened to it.
+**Simple:** A pair of headphones sent back to the shop with a ticket attached, so the maker can see why the left side went silent.
+
+### failure analysis (root cause on returned boards)
+**Meaning:** The structured investigation of a failed board to find why it failed, not just which part is broken. It usually moves from non-destructive steps, such as reading logs, visual inspection and measurements, to X-ray or cutting parts open.
+**Usage:** "Don't rework the returned board yet, failure analysis needs it untouched."
+**Related:** field failure (RMA, returned device), tin whiskers, electromigration, temperature cycling (climate chamber)
+**Plain:** Detective work on a broken circuit board to find the real reason, so the same fault doesn't happen again.
+**Simple:** A blown fuse is replaced in a minute. Finding the chafed wire that keeps blowing it is the actual job.
+
+### temperature cycling (climate chamber)
+**Meaning:** A test that moves a device repeatedly between cold and hot, usually in a climate chamber. Different materials expand by different amounts, so the cycles stress solder joints, connectors and packages and reveal weaknesses that a test at one temperature would miss.
+**Usage:** "After a few hundred cycles in the chamber the big ceramic capacitor cracked."
+**Related:** burn-in, vibration and drop test, temperature grade (industrial, automotive), failure analysis (root cause on returned boards)
+**Plain:** Heating and cooling a device over and over to find parts that will come loose or crack.
+**Simple:** A jar lid loosens under hot water because metal and glass grow differently. On a circuit board, that tugging slowly tires the solder.
+
+### vibration and drop test
+**Meaning:** Mechanical tests that shake a device on a vibration table or let it fall from defined heights and angles. They expose heavy components that work loose, cracked boards, intermittent connectors and weak enclosures before customers do.
+**Usage:** "The drop test broke the battery connector off twice, so we're adding glue and a bracket."
+**Related:** temperature cycling (climate chamber), reliability (product reliability), connector
+**Plain:** Shaking and dropping the device on purpose to see whether anything breaks or comes loose.
+**Simple:** Phone makers drop phones onto hard floors in the lab, because sooner or later someone will do it on the sidewalk.
+
+### electromigration
+**Meaning:** The slow movement of metal atoms in a conductor carrying a high current density, mainly inside chips, which can eventually leave gaps or create shorts. Heat speeds it up strongly, so current limits and junction temperature matter for long life.
+**Usage:** "Driving that output past its rated current may work for months, then electromigration catches up with you."
+**Related:** design margin (worst-case analysis), reliability (product reliability), bathtub curve
+**Plain:** Inside a chip, strong current very slowly pushes the metal of the tiny wires along until a wire thins or breaks.
+**Simple:** A stream slowly carries soil from one spot of its bank to another, until after years the bank gives way.
+
+### tin whiskers
+**Meaning:** Thin, hair-like crystals that can grow spontaneously out of tin-plated surfaces and bridge neighboring contacts, causing shorts. The risk matters more with lead-free finishes and is reduced by suitable plating, coatings and spacing.
+**Usage:** "The intermittent short turned out to be a tin whisker between two connector pins."
+**Related:** failure analysis (root cause on returned boards), conformal coating, reliability (product reliability)
+**Plain:** Tiny metal hairs that can sprout from tin surfaces over time and touch something they shouldn't.
+**Simple:** Like a sprout growing from a forgotten potato, a metal hair pokes out slowly and one day reaches the contact next door.
+
+### single event upset (bit flip)
+**Meaning:** A change of a stored bit caused by a single energetic particle, such as one from cosmic radiation, without permanent damage. It matters most in space, aviation and safety systems, which use error-correcting memory, redundancy and periodic rewriting to cope.
+**Usage:** "ECC corrected a single bit flip in RAM, just log it and move on."
+**Related:** ECC memory, checksum over settings (config CRC), watchdog timer
+**Plain:** A stray particle from space or radiation can flip one tiny stored 0 into a 1. Nothing is broken, but the value is now wrong.
+**Simple:** One light switch in a huge wall of switches gets bumped. It works fine, it is just in the wrong position until someone resets it.
+
+### checksum over settings (config CRC)
+**Meaning:** A CRC (cyclic redundancy check) value stored with saved settings and recalculated when they are read. A mismatch shows the data is damaged, for example by a power cut during writing, so the firmware can fall back to a second copy or to defaults.
+**Usage:** "Check the config CRC at boot and load factory defaults if it doesn't match, never run with garbage values."
+**Related:** configuration struct (settings with version), factory reset, non-volatile storage (NVS, Preferences), CRC
+**Plain:** A small control number saved next to the settings. If it no longer fits them, the device knows they got damaged.
+**Simple:** You note that a box holds 12 glasses. If you later count 11, you know something happened and don't trust the box blindly.
+
+### factory reset
+**Meaning:** An action that returns a device to its delivered state by erasing user settings, stored credentials and paired devices, usually triggered by holding a button or sending a command. It must be hard to trigger by accident and should keep factory data such as calibration and device identity.
+**Usage:** "The factory reset wipes the Wi-Fi password but must not erase the calibration values."
+**Related:** non-volatile storage (NVS, Preferences), partition table (flash layout), Wi-Fi provisioning (captive portal setup)
+**Plain:** Putting a gadget back to how it was when new, forgetting your settings and passwords.
+**Simple:** Holding the tiny button on a router until the lights blink: your network name is gone, and the sticker password works again.
+
+### golden image (fallback firmware)
+**Meaning:** A known-good copy of the firmware kept in protected storage and started when an update fails or the current image does not boot. It only needs enough function to keep the device safe and able to receive a new update.
+**Usage:** "If the new image fails three boots in a row, the bootloader jumps back to the golden image."
+**Related:** bootloader mode (download mode), partition table (flash layout), over-the-air update, boot loop
+**Plain:** A spare, trusted copy of the device's software that takes over if a new version turns out broken.
+**Simple:** A spare key left with a neighbor: you rarely need it, but it saves you when the new lock arrangement goes wrong.
+
+### default-safe output (fail-safe pull resistor)
+**Meaning:** A circuit design that holds an output in its harmless state while the microcontroller is in reset, unprogrammed or booting, when pins are usually floating. A pull-up or pull-down resistor on the control line keeps heaters, motors or relays off until firmware takes over.
+**Usage:** "Add a pull-down on the MOSFET gate, otherwise the heater can switch on while we're flashing."
+**Related:** pull-up resistor, reset circuit (reset button, EN pin), GPIO, undervoltage lockout (UVLO)
+**Plain:** A tiny part that makes sure things stay switched off while the device's brain is not yet awake.
+**Simple:** A spring that keeps a gas tap closed unless a hand actively holds it open.
+
+### undervoltage lockout (UVLO)
+**Meaning:** A circuit function that keeps a chip or power stage switched off until the supply voltage is high enough to work correctly, and shuts it down again if the voltage drops too far. Hysteresis between the two thresholds prevents rapid on and off switching.
+**Usage:** "The regulator's UVLO trips when the motor starts, so the supply is sagging more than we thought."
+**Related:** brown-out reset, hysteresis, hold-up time (power-fail interrupt), voltage regulator
+**Plain:** A guard that keeps electronics off when there is too little voltage, because half-powered circuits can behave strangely.
+**Simple:** An elevator that refuses to move when the power is weak, instead of stopping halfway between two floors.
+
+### hold-up time (power-fail interrupt)
+**Meaning:** The short time the board keeps running on stored charge after its input power disappears. A voltage monitor can raise a power-fail interrupt at that moment, giving firmware a chance to stop heavy loads and save essential data.
+**Usage:** "We only get 20 milliseconds of hold-up, enough for one flash page but not a full sector erase."
+**Related:** capacitor, undervoltage lockout (UVLO), non-volatile storage (NVS, Preferences), checksum over settings (config CRC)
+**Plain:** The few moments a device still has after the plug is pulled, which it can use to write down what matters.
+**Simple:** The store lights go out and a small emergency lamp glows for a few seconds: just long enough to lock the cash drawer, not to count it.
+
+### fault filtering (fault debounce time)
+**Meaning:** Requiring an abnormal condition to last for a set time, or occur several times, before the firmware declares a fault. It avoids false alarms from noise and brief spikes, but the delay must stay short enough to protect the hardware.
+**Usage:** "Make the overcurrent fault wait for ten samples in a row, the motor startup spike keeps tripping it."
+**Related:** debounce, plausibility check (sensor range check), fault code (error blink code)
+**Plain:** The device waits a moment to make sure a problem is real before it raises the alarm.
+**Simple:** A smoke alarm that ignores a single puff from the toaster but sounds when the smoke stays.
+
+### plausibility check (sensor range check)
+**Meaning:** Firmware that tests whether a sensor value can be true, for example by checking its range, how fast it changes or whether it agrees with a second sensor. Implausible readings are rejected or treated as a fault instead of being used for control.
+**Usage:** "A room can't go from 21 to 150 degrees in one sample, so throw that reading away and count it."
+**Related:** fault filtering (fault debounce time), sensor drift, fault code (error blink code), ADC
+**Plain:** The device asks whether a measurement makes sense before believing it.
+**Simple:** If a bathroom scale says a grown-up weighs two kilos, you don't start a diet, you check the scale.
+
+### sensor drift
+**Meaning:** A slow change in a sensor's output although the real quantity stays the same, caused by aging, temperature, contamination or mechanical stress. It is handled with calibration, temperature compensation, reference measurements or scheduled replacement.
+**Usage:** "The gas sensor has drifted since spring, so we need to recalibrate its baseline."
+**Related:** calibration, plausibility check (sensor range check), ADC
+**Plain:** Over weeks or years a sensor's readings slowly slide away from the truth, even though nothing seems broken.
+**Simple:** A cheap clock that gains a minute each month: fine at first, clearly wrong after a year unless you set it again.
+
+### static analysis for firmware (cppcheck, PC-lint)
+**Meaning:** Tools that examine C or C++ source without running it and report likely mistakes, such as out-of-bounds access, uninitialized variables and violations of coding rules like MISRA C. It catches problems that are hard to reproduce on the device.
+**Usage:** "Run cppcheck in CI and fail the build on new warnings."
+**Related:** MISRA C, firmware CI (automated firmware build), unit test (host-based firmware test), buffer overflow in firmware
+**Plain:** A program that reads the code like a proofreader and points out likely bugs before anyone runs it.
+**Simple:** A spell checker underlines mistakes while the letter is still unsent.
+
+### code coverage on target
+**Meaning:** Measuring which lines or branches of firmware were executed while tests ran on the real chip. It needs instrumented code or hardware trace, and the extra size and run time of instrumentation can be a problem on small devices.
+**Usage:** "The instrumented build doesn't fit in flash, so we collect coverage one module at a time."
+**Related:** MC/DC coverage, hardware-in-the-loop (HIL), unit test (host-based firmware test)
+**Plain:** A report showing which parts of the device's program were actually tried during testing and which never ran.
+**Simple:** Marking every room you inspected on a floor plan, so you can see the cupboard nobody ever opened.
+
+### design margin (worst-case analysis)
+**Meaning:** The distance kept between how a part is used and its rated limits. Worst-case analysis checks that the circuit still works when component tolerances, temperature, supply voltage and aging all push in the most unfavorable direction.
+**Usage:** "A 16 V capacitor on a 12 V rail leaves too little margin, use 25 V."
+**Related:** reliability (product reliability), temperature grade (industrial, automotive), tolerance
+**Plain:** Leaving some headroom, so the device still works on a bad day with hot weather and slightly off parts.
+**Simple:** A bridge signed for ten tons is built to carry much more, because trucks and steel are never exactly as planned.

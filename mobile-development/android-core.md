@@ -1245,3 +1245,444 @@
 **Related:** visionOS, Wear OS, OpenXR, foldables and large screens
 **Plain:** A version of Android for headsets and smart glasses, which can also show ordinary Android apps.
 **Simple:** A familiar theatre company performing on a round stage instead of a flat one.
+
+### lifecycle-aware component (LifecycleOwner, LifecycleObserver)
+**Meaning:** A class that watches the lifecycle of an activity or fragment and starts or stops its own work to match. The screen is the LifecycleOwner, and the component registers a LifecycleObserver to hear about changes, so the screen doesn't have to call it by hand.
+**Usage:** "Make the location tracker lifecycle-aware, so it stops by itself when the screen goes to the background."
+**Related:** ViewModel, activity lifecycle, repeatOnLifecycle, LiveData
+**Plain:** A piece of code that notices when its screen appears or disappears. It switches itself on and off without being told each time.
+**Simple:** A porch light with a motion sensor. It turns on when someone arrives and off after they leave, and nobody touches a switch.
+
+### onSaveInstanceState
+**Meaning:** A callback Android uses to let an activity or fragment write small UI data into a Bundle before the system may destroy it. The Bundle comes back when the screen is recreated. It is meant for things like typed text or scroll position, not large data.
+**Usage:** "The form clears on rotation because we never put the draft into onSaveInstanceState."
+**Related:** Bundle, activity lifecycle, process death, SavedStateHandle
+**Plain:** A last chance for an app screen to jot down what you were doing. When the screen is rebuilt, it reads the note and puts things back.
+**Simple:** Before closing a book you slip in a bookmark. You don't copy the whole book, only note where you were.
+
+### SavedStateHandle
+**Meaning:** A key-value store handed to a ViewModel whose contents survive the system killing the app process in the background. It uses the same saved-state mechanism as activities, so it suits small values such as a search query or a selected ID.
+**Usage:** "Keep the selected order ID in SavedStateHandle so the detail screen still works after process death."
+**Related:** ViewModel, onSaveInstanceState, process death, Bundle
+**Plain:** A small memory for a screen's logic that lasts even if the phone shuts the app down to save memory. It holds only a few important facts.
+**Simple:** You note your parking spot number on your phone. Even if you forget everything over lunch, the number gets you back to the car.
+
+### Handler message and Runnable
+**Meaning:** The two kinds of work you can send to an Android thread through a Handler. A Runnable carries the code to run, while a Message carries data such as a number code that the Handler's handleMessage method interprets. Both wait in the thread's queue and run one at a time.
+**Usage:** "Just post a Runnable with a delay, and remember to remove it when the screen is destroyed."
+**Related:** Handler, Looper, MessageQueue, main thread
+**Plain:** Two ways of handing a job to a running part of an app. One hands over the instructions themselves, the other a short note that says which job to do.
+**Simple:** You can give a helper written steps to follow, or just say "number three" from a list they already know.
+
+### MessageQueue
+**Meaning:** The list of pending messages and Runnables belonging to an Android thread that has a Looper, ordered by the time each is due. The Looper takes them out one by one, so a slow item on the main thread delays input handling and drawing behind it.
+**Usage:** "The tap handler runs late because the MessageQueue is clogged with our progress updates."
+**Related:** Looper, Handler message and Runnable, main thread, jank
+**Plain:** The waiting line of jobs for one worker inside an app. Jobs are done in turn, so one slow job makes everything behind it wait.
+**Simple:** A checkout line with one cashier. A customer with a huge cart holds up everyone, including the person buying a single banana.
+
+### Java threads and ExecutorService
+**Meaning:** The Java way to run Android work off the main thread. A Thread runs one piece of code, while an ExecutorService keeps a pool of threads and accepts tasks for them. Results must be posted back to the main thread, and cancellation has to be handled by hand.
+**Usage:** "This legacy screen still uses an ExecutorService, so don't forget to shut it down."
+**Related:** thread pool, Handler message and Runnable, coroutine, runOnUiThread
+**Plain:** An older method for letting an app do slow things in the background. The programmer manages the background workers and brings results back to the screen.
+**Simple:** Hiring a few helpers and handing each a task slip. You must tell them when to go home, or they stay on.
+
+### runOnUiThread
+**Meaning:** An Activity method that runs a piece of code on the main thread, right away if already there, otherwise by posting it to the queue. It is used when background work needs to update views, which Android only allows from the main thread.
+**Usage:** "The crash is from setting the text inside the network callback, wrap it in runOnUiThread."
+**Related:** main thread, Handler message and Runnable, Dispatchers.Main, CalledFromWrongThreadException
+**Plain:** A way to say "do this part on the worker that draws the screen". Only that worker is allowed to change what you see.
+**Simple:** A backstage helper may not walk onto the stage, so they pass the prop to the actor who is already out there.
+
+### CoroutineScope
+**Meaning:** The owner of a group of coroutines, defining how long they may live and on which context they run. Canceling the scope cancels everything started in it. Android provides viewModelScope and lifecycleScope, tied to a ViewModel and a screen.
+**Usage:** "Launch it in viewModelScope, not a global scope, or the request keeps running after the user leaves."
+**Related:** structured concurrency, viewModelScope, Job and cancellation (coroutine Job), Dispatchers
+**Plain:** A container for background tasks in an app. Closing the container stops all the tasks inside it.
+**Simple:** A power strip with several devices plugged in. Flip its one switch and they all go off together.
+
+### Job and cancellation (coroutine Job)
+**Meaning:** A Job is the handle returned when a coroutine is launched, used to check, wait for or cancel it. Cancellation is cooperative: the coroutine stops at a suspension point or when it checks isActive, and canceling a parent Job also cancels its children.
+**Usage:** "Cancel the previous search Job before starting a new one, or old results can overwrite new ones."
+**Related:** CoroutineScope, structured concurrency, launch vs async (coroutine builders), CancellationException
+**Plain:** A remote control for a background task. You can ask it to stop, and a well-written task notices and stops.
+**Simple:** You call a friend who is on the way to buy pizza and say never mind. It works only if they pick up the phone.
+
+### launch vs async (coroutine builders)
+**Meaning:** Two ways to start a Kotlin coroutine. launch returns a Job and is for work with no result, such as saving a setting. async returns a Deferred whose value you get with await, which is useful for running several requests side by side.
+**Usage:** "Use async for the profile and the orders, then await both before building the screen."
+**Related:** CoroutineScope, Job and cancellation (coroutine Job), Deferred, suspend function
+**Plain:** One way starts a task and expects nothing back. The other starts a task and later collects its answer.
+**Simple:** Asking someone to water the plants versus asking them to fetch the mail. Only the second ends with them handing you something.
+
+### withContext
+**Meaning:** A suspending Kotlin function that runs a block on another context, usually a different dispatcher, then resumes the caller with the block's result. In Android apps it moves file or database work to Dispatchers.IO without callbacks.
+**Usage:** "Wrap the file read in withContext(Dispatchers.IO) so it stays off the main thread."
+**Related:** Dispatchers, suspend function, CoroutineScope, main thread
+**Plain:** It moves one step of a task to a background worker, waits for the answer and then carries on where it was.
+**Simple:** You step into the storeroom to count boxes, then come back to the counter with the number and continue serving.
+
+### structured concurrency
+**Meaning:** The Kotlin coroutine rule that every coroutine starts inside a scope and has a parent. The parent waits for its children, canceling it cancels them, and a failure travels upward. On Android this keeps requests from running on after their screen is gone.
+**Usage:** "With structured concurrency, closing the screen cancels the uploads it started without extra code."
+**Related:** CoroutineScope, Job and cancellation (coroutine Job), viewModelScope, SupervisorJob
+**Plain:** Every background task in the app has something in charge of it. When that ends, its tasks end too, so none are forgotten and left running.
+**Simple:** A school trip where every child belongs to a group leader. The bus only leaves when each leader has collected their whole group.
+
+### StateFlow vs LiveData
+**Meaning:** Two holders of a current value that the UI can observe. LiveData is an Android class that follows the screen lifecycle by itself. StateFlow is part of Kotlin coroutines, needs an initial value, works outside Android and should be collected in a lifecycle-aware way.
+**Usage:** "New ViewModels expose StateFlow, and we only keep LiveData where the XML screens already rely on it."
+**Related:** ViewModel, repeatOnLifecycle, cold flow vs hot flow, Jetpack Compose
+**Plain:** Both keep the latest value and tell the screen when it changes. One pauses for hidden screens by itself, the other needs the screen code to do that.
+**Simple:** Two kinds of scoreboard. One dims itself when the room is empty, the other keeps glowing unless someone sets it to pause.
+
+### cold flow vs hot flow
+**Meaning:** A cold Kotlin Flow runs its producer only when collected, separately for each collector. A hot flow, such as StateFlow or SharedFlow, exists and can emit with or without collectors, and collectors share it. In apps this decides whether a request or sensor reading starts twice.
+**Usage:** "That repository Flow is cold, so two screens collecting it fire two network calls."
+**Related:** StateFlow vs LiveData, SharedFlow, stateIn, repeatOnLifecycle
+**Plain:** A cold stream starts fresh for each listener. A hot stream is already running, and listeners join whatever is going on.
+**Simple:** A recorded video starts from the beginning for each viewer. A live broadcast carries on whether you tune in or not.
+
+### repeatOnLifecycle
+**Meaning:** A suspending AndroidX function that runs a block each time a screen reaches a chosen lifecycle state and cancels it when the screen drops below that state. It is the usual way to collect flows in activities and fragments only while visible.
+**Usage:** "Collect inside repeatOnLifecycle with STARTED, otherwise the screen keeps updating in the background."
+**Related:** lifecycle-aware component (LifecycleOwner, LifecycleObserver), StateFlow vs LiveData, lifecycleScope, collectAsStateWithLifecycle
+**Plain:** It lets an app listen for updates only while you can see the screen, and start listening again when you come back.
+**Simple:** You pause your headphones when someone talks to you and press play when they're done, instead of letting the show run unheard.
+
+### Channel (Kotlin Channel)
+**Meaning:** A coroutine queue where one side sends values and the other receives them, each value going to only one receiver. Android code often uses it for one-off events such as showing a message, which shouldn't replay after rotation like state would.
+**Usage:** "Send the navigation event through a Channel, so rotating the phone doesn't open the screen twice."
+**Related:** coroutine, cold flow vs hot flow, SharedFlow, ViewModel
+**Plain:** A pipe between two parts of an app. Something put in at one end is taken out once at the other.
+**Simple:** A paper ticket in a tray. Whoever picks it up takes it away, so it can't be handled a second time.
+
+### Mutex (Kotlin coroutine Mutex)
+**Meaning:** A lock for coroutines that lets one at a time enter a section. A waiting coroutine suspends and frees its thread, so the main thread isn't blocked. Apps use it for things like making sure only one coroutine refreshes an expired login token.
+**Usage:** "Guard the token refresh with a Mutex, or five failed requests will all refresh at once."
+**Related:** withContext, coroutine, race condition, token refresh
+**Plain:** A turn-taking rule for background tasks in an app. While one uses the shared thing, the others pause politely without tying up a worker.
+**Simple:** People take a number at a counter and sit down to wait, rather than standing in the doorway and blocking it.
+
+### null safety (Kotlin nullable types)
+**Meaning:** Kotlin separates types that may hold null, written with a question mark, from types that can't, and the compiler makes you handle the missing case. Android code meets this often with intent extras and views, and values from Java can still slip through unchecked.
+**Usage:** "The intent extra is a String?, so give it a fallback instead of forcing it with !!."
+**Related:** safe call operator, Elvis operator, platform type, NullPointerException
+**Plain:** The language makes the programmer say what happens when a value is empty, so the app is less likely to crash on a blank.
+**Simple:** A form that won't let you submit until every box that might be empty has an answer for that case.
+
+### data class
+**Meaning:** A Kotlin class meant to hold values, for which the compiler writes equals, hashCode, toString and copy. App code uses it for UI state and API responses, where copy makes a changed version and equality helps skip needless screen updates.
+**Usage:** "Make the UI state a data class and update it with copy instead of mutating fields."
+**Related:** StateFlow vs LiveData, sealed class and sealed interface, immutability, recomposition
+**Plain:** A short way to describe a bundle of related facts, such as a name and a price. The tools for comparing and copying come for free.
+**Simple:** A contact card. Two cards with the same details count as the same, and you can photocopy one and change just the phone number.
+
+### sealed class and sealed interface
+**Meaning:** Kotlin types whose direct subtypes are all known at compile time, so a when expression can be checked to cover every case. Apps use them for screen states such as loading, success and error.
+**Usage:** "Add an Empty case to the sealed interface and the compiler will point to every screen that ignores it."
+**Related:** data class, enum, when expression, UI state
+**Plain:** A fixed list of possible situations. The compiler warns if the code forgets to deal with one of them.
+**Simple:** A traffic light can only be red, yellow or green, and a driver needs to know what to do for each.
+
+### companion object
+**Meaning:** A single object declared inside a Kotlin class whose members are called through the class name, used where Java would use static. Android code puts intent keys, log tags and factory functions such as newInstance there.
+**Usage:** "Put the extra key in the companion object so the caller and the activity share the same constant."
+**Related:** const val, object declaration, factory function, Intent
+**Plain:** A shared corner of a class for things that belong to the class as a whole, not to any single copy of it.
+**Simple:** A car model's brochure lists facts true for every car of that model, while each car has its own mileage.
+
+### extension function (Kotlin)
+**Meaning:** A function declared outside a type but called as if it were a member of it. It doesn't modify the class and can't reach its private parts. Android KTX uses many of them to shorten calls on framework classes.
+**Usage:** "I added a View.hide() extension function so we stop repeating the visibility line."
+**Related:** Android KTX, scope functions (let, apply, run, also, with), utility class
+**Plain:** A way to teach an existing kind of object a new trick without opening it up and changing it.
+**Simple:** Clipping a bottle opener onto your keyring. The keys are unchanged, but the ring can now do one more thing.
+
+### lateinit and lazy
+**Meaning:** Two ways to delay setting a Kotlin property. lateinit var is assigned later by your code, such as in onCreate, and throws if read too early. by lazy computes a val the first time it is read and then keeps it.
+**Usage:** "The adapter is lateinit, and we crash because the callback reads it before onCreate sets it."
+**Related:** null safety (Kotlin nullable types), property delegation, onCreate
+**Plain:** One says "I promise to fill this in later". The other says "work this out only when someone first asks".
+**Simple:** An empty name tag you must write on before the party, versus soup that is only cooked when the first person asks for it.
+
+### scope functions (let, apply, run, also, with)
+**Meaning:** Five Kotlin functions that run a block with one object in focus. They differ in how the block refers to it, as this or it, and in whether they return the object or the block's result. Android code uses apply to configure objects and let for nullable values.
+**Usage:** "Build the Intent with apply, and please don't nest three scope functions inside each other."
+**Related:** extension function (Kotlin), null safety (Kotlin nullable types), lambda
+**Plain:** Small shortcuts for doing several things to one item without repeating its name every time.
+**Simple:** Instead of saying "the car" before each step, you stand next to it and say: wash, dry, polish.
+
+### Java in Android
+**Meaning:** The original main language for Android apps. Kotlin is now Google's preferred choice, but many codebases and libraries are still Java, both can live in one project, and Android's runtime supports only the Java library features each platform level or desugaring provides.
+**Usage:** "The payment module is still Java, so call it from Kotlin and migrate it file by file."
+**Related:** Kotlin, Java-Kotlin interoperability, desugaring, ART
+**Plain:** Java is the older language for building Android apps. Lots of existing apps still contain it, next to the newer language Kotlin.
+**Simple:** An old house with some original wiring and some new. Both work together while rooms are updated one at a time.
+
+### findViewById
+**Meaning:** The classic Android method that searches a view hierarchy for the view with a given ID and returns it. It fails or returns null if the ID isn't in the current layout, which is why view binding is often preferred.
+**Usage:** "findViewById returns null here because you're calling it before setContentView."
+**Related:** view binding, setContentView and setContent, R class (R.id, R.string), View
+**Plain:** The way old-style app code grabs a particular button or label on the screen by its name tag.
+**Simple:** Walking through a coat room checking tags until you find number 27. If it isn't in this room, you come back empty-handed.
+
+### setContentView and setContent
+**Meaning:** The two calls that give an activity its UI. setContentView takes an XML layout or a View, while setContent from AndroidX takes a Compose lambda. Both are normally called in onCreate.
+**Usage:** "Replace setContentView with setContent once the whole screen has moved to Compose."
+**Related:** Activity, LayoutInflater (inflating a layout), Jetpack Compose, onCreate
+**Plain:** The line that tells an empty app screen what to show. Older screens use a layout file, newer ones describe the screen in code.
+**Simple:** Putting a picture into an empty frame. You can slot in a printed one or draw straight onto a blank card.
+
+### LayoutInflater (inflating a layout)
+**Meaning:** The Android class that reads a compiled XML layout and creates the matching tree of View objects in memory. It is used by setContentView, by list adapters creating rows and by custom views.
+**Usage:** "Pass the parent to the LayoutInflater with attachToRoot false, or the row loses its margins."
+**Related:** XML layout, RecyclerView, view binding, include, merge and ViewStub
+**Plain:** The part that turns a written description of a screen into the actual buttons and text you can see and touch.
+**Simple:** Following a furniture assembly sheet. The sheet only describes the chair, and assembling it produces one you can sit on.
+
+### include, merge and ViewStub
+**Meaning:** Three XML layout tools. include reuses another layout file, merge drops the extra wrapping container when a layout is included, and ViewStub is an invisible placeholder that inflates its layout only when asked.
+**Usage:** "The error panel is rarely shown, so put it behind a ViewStub."
+**Related:** LayoutInflater (inflating a layout), view hierarchy, XML layout
+**Plain:** Ways to reuse a piece of a screen, avoid useless extra boxes around it, or build it only if it is really needed.
+**Simple:** A tent you keep packed in the car and set up only if it rains. Until then it takes almost no room or effort.
+
+### match_parent and wrap_content
+**Meaning:** The two special size values in Android layouts. match_parent makes a view as big as its parent allows, and wrap_content makes it just big enough for what is inside.
+**Usage:** "Set the button to wrap_content, it stretches across the whole tablet with match_parent."
+**Related:** dp, ConstraintLayout, LinearLayout, XML layout
+**Plain:** Two ways to size something on screen: fill all the room available, or take only the space the content needs.
+**Simple:** A stretchy fitted sheet covers the whole mattress, while a gift box is only as big as the present inside.
+
+### CoordinatorLayout
+**Meaning:** An AndroidX container that lets its children react to each other through behaviors, such as a top bar collapsing while a list scrolls or a floating button moving out of the way of a snackbar.
+**Usage:** "For the collapsing header, wrap the screen in a CoordinatorLayout and give the list the scrolling behavior."
+**Related:** AppBarLayout, NestedScrollView, FloatingActionButton, Snackbar
+**Plain:** A screen frame that makes parts move together, for example a large title that shrinks as you scroll.
+**Simple:** Automatic doors linked to a floor mat. Stepping on one thing makes another thing move out of your way.
+
+### NestedScrollView
+**Meaning:** An Android scrolling container that supports nested scrolling, so it can pass scroll movement to parents such as a collapsing app bar. A RecyclerView placed inside it loses view recycling, because it is asked to lay out all its rows.
+**Usage:** "Don't put the RecyclerView inside a NestedScrollView, it inflates all five hundred rows at once."
+**Related:** CoordinatorLayout, RecyclerView, ScrollView, jank
+**Plain:** A scrollable area that cooperates with the other moving parts of the screen around it.
+**Simple:** A small wheel geared to a big one. Turning it can also move the larger part, so the two don't fight each other.
+
+### ViewPager2
+**Meaning:** The AndroidX component for swiping between full pages, horizontally or vertically. It is built on RecyclerView, takes a RecyclerView adapter or FragmentStateAdapter, and replaces the older ViewPager.
+**Usage:** "The onboarding slides are a ViewPager2 with a dot indicator underneath."
+**Related:** RecyclerView, TabLayout, FragmentStateAdapter, fragment
+**Plain:** The part that lets you swipe from one full screen of content to the next, like flipping pages.
+**Simple:** A photo album where each swipe of your finger turns to the next page.
+
+### TabLayout
+**Meaning:** The Material Components view that shows a row of tabs. It is often linked to a ViewPager2 with TabLayoutMediator, so tapping a tab changes the page and swiping the page moves the highlighted tab.
+**Usage:** "Attach the TabLayout with a TabLayoutMediator, otherwise the tabs have no titles."
+**Related:** ViewPager2, Material Design, bottom navigation
+**Plain:** The strip of labels near the top of a screen that lets you switch between sections.
+**Simple:** The colored index tabs on a folder. Pick one and you jump straight to that section.
+
+### SurfaceView and TextureView
+**Meaning:** Two Android views for content drawn by video, camera or game code. SurfaceView has its own surface composited separately, which is efficient. TextureView draws into the normal view hierarchy, so it can be rotated, faded and animated like other views at a higher cost.
+**Usage:** "Use SurfaceView for the video player, we only need TextureView if the preview has to animate."
+**Related:** SurfaceFlinger, RenderThread, Surface, CameraX
+**Plain:** Two kinds of screen windows for fast moving pictures. One is cheaper to run, the other is easier to bend and animate along with the rest of the screen.
+**Simple:** A TV set into a wall plays efficiently but stays put. A portable screen can be tilted and moved, but costs more effort.
+
+### SurfaceFlinger
+**Meaning:** The Android system service that collects the surfaces from apps and system UI and composes them into the picture on the display, in step with its refresh. App developers meet it in traces when frames arrive late.
+**Usage:** "The trace shows our frame missed the SurfaceFlinger deadline, so it appeared one refresh later."
+**Related:** RenderThread, VSync, Perfetto, Hardware Composer
+**Plain:** The part of Android that stacks the app, the status bar and other layers into the single image you see.
+**Simple:** Someone layering clear sheets on top of each other and showing the audience the combined picture.
+
+### RenderThread
+**Meaning:** A separate thread in each Android app process that takes the recorded drawing commands from the main thread and sends them to the GPU. Some animations, such as ripples, can keep running on it while the main thread is busy.
+**Usage:** "The main thread is fine here, the time goes into RenderThread uploading that huge bitmap."
+**Related:** main thread, SurfaceFlinger, jank, GPU overdraw
+**Plain:** A helper inside every app that does the actual painting, so planning the screen and painting it can happen side by side.
+**Simple:** An architect hands drawings to a painter. While the architect plans the next wall, the painter covers the current one.
+
+### Scaffold (Compose)
+**Meaning:** A Material composable that arranges a screen's standard parts in slots: top bar, bottom bar, floating action button, snackbar host and content. It passes padding values to the content so it isn't hidden behind the bars.
+**Usage:** "Apply the Scaffold's inner padding to the list, or the last item hides under the bottom bar."
+**Related:** Material Design, TopAppBar, Snackbar, Jetpack Compose
+**Plain:** A ready-made frame for an app screen with places for the title bar, the buttons and the main content.
+**Simple:** A printed planner page with fixed spaces for the date and notes. You only fill in the boxes.
+
+### Composition and Composer (Compose phases)
+**Meaning:** Compose builds a frame in phases: composition runs composable functions to decide what to show, layout measures and places it, and drawing paints it. The Composer is the internal object that records the composition and its changes.
+**Usage:** "Read the scroll offset in the layout phase so we skip composition on every pixel."
+**Related:** recomposition, Jetpack Compose, Compose compiler plugin, derivedStateOf
+**Plain:** To show a screen, Compose first decides what is on it, then where each piece goes, and finally paints it.
+**Simple:** Arranging a room: choose the furniture, decide where each piece stands, then look at the finished result with the lights on.
+
+### rememberCoroutineScope
+**Meaning:** A Compose function that returns a CoroutineScope tied to the place in the composition where it is called. It is used to start coroutines from event handlers such as clicks, and the scope is canceled when that composable leaves the screen.
+**Usage:** "Get a scope with rememberCoroutineScope and launch the snackbar from the onClick."
+**Related:** CoroutineScope, LaunchedEffect, Composition and Composer (Compose phases), Scaffold (Compose)
+**Plain:** It gives a piece of the screen a way to start a background task when you tap something. The task stops if that piece disappears.
+**Simple:** A hotel key card for errands that stops working once you check out.
+
+### LazyColumn key
+**Meaning:** A stable, unique value given to each item of a Compose lazy list. It lets Compose match rows to data after inserts, removals or reordering, so remembered state and item animations follow the right row. Without it, identity is based on position.
+**Usage:** "Give the LazyColumn a key from the message ID, the checkboxes are jumping to other rows."
+**Related:** LazyColumn, recomposition, remember, RecyclerView
+**Plain:** A name tag for each row of a list, so the app knows which row is which even after the order changes.
+**Simple:** Pupils swap seats. If the teacher tracks chairs, grades get mixed up, but tracking names keeps them right.
+
+### AndroidView and ComposeView (view interop)
+**Meaning:** The two bridges between classic Android views and Jetpack Compose. The AndroidView composable places a View, such as a map or ad banner, inside Compose, and ComposeView places Compose content inside an XML or view-based screen.
+**Usage:** "There's no Compose version of that chart, so wrap it in AndroidView."
+**Related:** Jetpack Compose, XML layout, Fragment, SurfaceView and TextureView
+**Plain:** Adapters that let old and new ways of building screens appear together, so an app can change over bit by bit.
+**Simple:** A travel plug adapter. Your old charger works in a new socket without being replaced.
+
+### Compose compiler plugin
+**Meaning:** A Kotlin compiler plugin that rewrites functions marked @Composable so the Compose runtime can track what they show and which state they read, and skip or rerun them when inputs change. Its reports help explain why something recomposes.
+**Usage:** "Check the Compose compiler report, this class is marked unstable and that may stop skipping."
+**Related:** recomposition, Composition and Composer (Compose phases), stability, Kotlin
+**Plain:** A behind-the-scenes translator that turns the screen code you write into code that can update only the parts that changed.
+**Simple:** A stage manager who marks up the script so each actor knows exactly when a scene needs redoing and when to stay put.
+
+### mutableStateListOf
+**Meaning:** A Compose function that creates a list whose additions, removals and replacements are observed, so composables reading it update. Changing a field inside an item is not noticed unless that field is itself state.
+**Usage:** "A plain ArrayList won't refresh the screen, use mutableStateListOf or hold an immutable list in state."
+**Related:** mutableStateOf, recomposition, LazyColumn key, StateFlow vs LiveData
+**Plain:** A list that tells the screen whenever items are added or taken away, so what you see stays up to date.
+**Simple:** A shop's order board that lights up when a ticket is pinned or removed, but not when someone scribbles on a ticket.
+
+### snapshotFlow
+**Meaning:** A Compose function that turns reads of Compose state into a cold Kotlin Flow. It emits a new value when the state read in its block changes to something different, so you can apply flow operators to things like scroll position.
+**Usage:** "Use snapshotFlow on the first visible item index to log how far people scroll."
+**Related:** cold flow vs hot flow, LaunchedEffect, derivedStateOf, mutableStateListOf
+**Plain:** It turns "a value on screen changed" into a stream of updates that other code can filter and react to.
+**Simple:** A clerk watching a thermometer who sends a note only when the reading is different from last time.
+
+### resource qualifier (values-night, layout-land)
+**Meaning:** A suffix on an Android resource folder that says when its files apply, such as night for dark theme, land for landscape, a language code or a minimum screen width. The system picks the best match for the device at runtime.
+**Usage:** "Put the dark colors in values-night instead of checking the theme in code."
+**Related:** R class (R.id, R.string), string resources, dark theme, configuration change
+**Plain:** Labels on folders that tell the phone which version of a text, color or layout to use for this language or screen.
+**Simple:** A wardrobe with shelves marked winter and summer. You reach for whichever fits today's weather.
+
+### R class (R.id, R.string)
+**Meaning:** A class generated by the Android build that gives every resource an integer ID, so code can write R.string.title or R.id.button. A broken resource file can stop it being generated and cause many unresolved references at once.
+**Usage:** "All those red R references are one typo in an XML file, fix it and rebuild."
+**Related:** findViewById, resource qualifier (values-night, layout-land), assets folder vs res folder, Gradle
+**Plain:** An automatic index of all the app's texts, images and screen parts, so code can refer to them by name.
+**Simple:** A catalog number for every item in a warehouse. You ask for the number and get the right box.
+
+### assets folder vs res folder
+**Meaning:** Files in res are compiled resources with IDs and can vary by qualifier such as language or theme. Files in assets are packed as they are, keep their folder structure and are opened by path through AssetManager.
+**Usage:** "The offline map data goes in assets, we need to keep the folders and open files by name."
+**Related:** R class (R.id, R.string), resource qualifier (values-night, layout-land), AssetManager, APK
+**Plain:** One folder is organized by the system and swaps versions to suit the phone. The other is a box of files the app opens itself.
+**Simple:** A librarian fetches cataloged books for you in your language, but your own shoebox of papers you dig through by name.
+
+### themed icon (monochrome icon)
+**Meaning:** An app icon that the Android launcher recolors to match the user's wallpaper and theme. The app supplies a single-color monochrome layer in its adaptive icon, and only its shape is used for the tint.
+**Usage:** "Add a monochrome layer, our icon is the only full-color one on a themed home screen."
+**Related:** adaptive icon, Material You, launcher
+**Plain:** An app symbol that takes on the colors of your phone's look, so all icons on the home screen match.
+**Simple:** A stencil. The shape stays the same, and the paint is whatever color the room is decorated in.
+
+### foreground service type
+**Meaning:** A declaration of what an Android foreground service is doing, such as location, media playback or phone call. Newer Android versions require it in the manifest, check matching permissions and limit what some types may do.
+**Usage:** "The service crashes on start because we didn't declare a foreground service type for location."
+**Related:** foreground service, AndroidManifest.xml, runtime permission, WorkManager
+**Plain:** An app that keeps working where you can see it must say why, for example to play music or follow your route.
+**Simple:** A parking permit that states the reason, such as delivery or repair, so the warden can check it fits.
+
+### notification priority (channel importance)
+**Meaning:** The level that sets how intrusive an Android notification is. On current versions it belongs to the notification channel as importance, from silent to popping up, and after the channel is created the user controls it, not the app.
+**Usage:** "Raising the importance in code does nothing, the channel already exists on that phone."
+**Related:** notification channel, heads-up notification, push notification, Do Not Disturb
+**Plain:** How loudly a message from an app announces itself. The person using the phone has the final say.
+**Simple:** A visitor may ring, knock or slip a note under the door, but you decide whether the bell is switched on.
+
+### heads-up notification
+**Meaning:** A notification shown briefly as a floating card over whatever is on screen. It generally needs a channel with high importance and is meant for urgent, timely things such as an incoming call or message.
+**Usage:** "Order updates shouldn't be heads-up notifications, only the driver-is-outside one."
+**Related:** notification priority (channel importance), notification channel, full-screen intent
+**Plain:** The little banner that drops down from the top while you're doing something else.
+**Simple:** A colleague leaning into your doorway to say your taxi is here, then stepping away again.
+
+### ContentResolver
+**Meaning:** The Android object an app uses to query, insert, update and delete data offered by content providers, addressed by content URIs. It is how apps reach contacts, media and files picked by the user, subject to permissions.
+**Usage:** "Open the picked file's URI through the ContentResolver, there's no real file path to use."
+**Related:** content provider, content URI, CursorLoader and Cursor, FileProvider
+**Plain:** The front desk an app goes through to get information held by another part of the phone, such as your contacts.
+**Simple:** You don't walk into the records room yourself. You hand the clerk a reference, and the clerk brings what you're allowed to see.
+
+### CursorLoader and Cursor
+**Meaning:** A Cursor is a pointer into the rows returned by a database or content provider query, read one row at a time and closed afterward. CursorLoader is an older helper that ran such queries in the background and is now largely replaced.
+**Usage:** "Close that Cursor, we're leaking one every time the contact list reloads."
+**Related:** ContentResolver, SQLite, Room, ViewModel
+**Plain:** A finger moving down the rows of a result table, reading one line at a time.
+**Simple:** Reading a long receipt with your thumb marking the current line, and putting the receipt away when you're done.
+
+### bound service
+**Meaning:** An Android service that other components connect to with bindService and then call through an interface. It lives as long as someone is bound to it, unless it was also started. Binding can work within one app or across processes.
+**Usage:** "The player screen binds to the playback service to get the current position."
+**Related:** foreground service, Binder, AIDL, Service
+**Plain:** A background part of an app that others can plug into and ask to do things. When the last one unplugs, it can shut down.
+**Simple:** A help line that stays open while callers are connected and closes after the last one hangs up.
+
+### JobIntentService and IntentService (deprecated services)
+**Meaning:** Two old Android classes that ran queued background tasks one at a time on a worker thread. Both are deprecated, and background execution limits made IntentService unreliable. New code normally uses WorkManager or coroutines.
+**Usage:** "That sync still extends IntentService, move it to WorkManager before it bites us."
+**Related:** WorkManager, background execution limits, foreground service, bound service
+**Plain:** Older ways of doing chores in the background that are no longer recommended. Newer tools do the same job within the phone's current rules.
+**Simple:** An old fax machine still in the office. It may work, but everyone has been asked to use email.
+
+### PowerManager and battery optimization exemption
+**Meaning:** PowerManager is the Android class for power state and wake locks, and it can tell whether an app is excluded from battery optimization. Apps may ask users for that exemption, but Google Play restricts the direct request to limited use cases.
+**Usage:** "Check isIgnoringBatteryOptimizations before telling the user why their alarms arrive late."
+**Related:** Doze mode, wake lock, App Standby, WorkManager
+**Plain:** Phones hold apps back to save battery. An app can ask to be treated more freely, but needs a good reason.
+**Simple:** A building switches off heating at night, and you ask for your office to be left on. Facilities only agree for special work.
+
+### OnBackPressedDispatcher
+**Meaning:** The AndroidX class that sends the back action to registered callbacks, the most recently added enabled one first. It replaces overriding onBackPressed and works with the predictive back gesture.
+**Usage:** "Register a callback on the OnBackPressedDispatcher and enable it only while there are unsaved changes."
+**Related:** predictive back, Navigation component, Activity, back stack
+**Plain:** The part that decides what happens when you press or swipe back, such as closing a menu before leaving the screen.
+**Simple:** The top sheet on a pile is dealt with first. Only when it's gone does back reach the one below.
+
+### Google Play services (GMS)
+**Meaning:** Google's background package on certified Android devices, updated through the Play Store, that gives apps APIs for things like location, Google sign-in, maps and push delivery. Devices without Google Mobile Services lack it, so apps must handle its absence.
+**Usage:** "Push doesn't work on that test phone because it has no Google Play services."
+**Related:** Firebase Cloud Messaging, Huawei Mobile Services (HMS), Google Play Store
+**Plain:** A Google helper built into most Android phones that apps call on for maps, location, sign-in and messages.
+**Simple:** Shared utilities in an apartment block. Tenants plug into them instead of each installing their own, and some buildings don't have them.
+
+### Huawei Mobile Services (HMS)
+**Meaning:** Huawei's set of services and APIs, including push, location, maps and app distribution through AppGallery, used on Huawei phones that ship without Google's services. Apps targeting them often need separate builds or an abstraction over both.
+**Usage:** "Hide push behind an interface so the HMS build can swap in its own provider."
+**Related:** Google Play services (GMS), AppGallery, build variant, push notification
+**Plain:** Huawei's own helpers for apps on its phones that don't come with Google's.
+**Simple:** A country with a different power socket. The appliance is the same, but it needs another plug to connect.
+
+### Android TV D-pad navigation (Leanback)
+**Meaning:** Controlling a TV app with the arrow and select buttons of a remote, by moving focus between items. Every control must be reachable and visibly focused. Leanback is the older TV UI library, with Compose for TV as the newer option.
+**Usage:** "The settings button can't get focus, so D-pad users on Android TV can't reach it."
+**Related:** focus management, Jetpack Compose, ten-foot interface
+**Plain:** On a television there is no touching, so you move a highlight around with the remote's arrows and press OK.
+**Simple:** Choosing a square on a board by hopping up, down, left or right until the glowing box is on the one you want.
+
+### Bubbles
+**Meaning:** An Android feature that shows a conversation as a floating icon over other apps, which expands into a small window. Chat bubbles are built on notifications linked to conversation shortcuts, and users decide whether to allow them. Newer Android versions can also open many other apps in a bubble.
+**Usage:** "To support Bubbles, the chat notification needs a conversation shortcut and an embeddable activity."
+**Related:** notification channel, conversation shortcut, heads-up notification
+**Plain:** A small round chat picture that floats on the screen, so you can reply without leaving what you're doing.
+**Simple:** A sticky note with a friend's face on the edge of your desk. Tap it to chat, then get back to work.
+
+### Quick Settings tile
+**Meaning:** A button an app can add to Android's pull-down settings panel through a TileService. It offers a fast toggle or shortcut, such as starting a recording, and the user chooses whether to place it.
+**Usage:** "Add a Quick Settings tile so people can pause the VPN without opening the app."
+**Related:** TileService, app shortcut, widget, notification shade
+**Plain:** An extra button next to Wi-Fi and flashlight that controls something in an app.
+**Simple:** A spare slot on the light switch panel by the door, wired to one thing you use often.

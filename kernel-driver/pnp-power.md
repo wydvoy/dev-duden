@@ -270,3 +270,94 @@
 **Related:** system suspend and resume (system sleep, S3, suspend-to-idle), runtime power management (runtime PM)
 **Plain:** A signal that tells the device not to go to sleep yet because something important is still happening. Forgetting to release it drains the battery.
 **Simple:** Like hanging a 'do not turn off the lights' sign while you finish working, then forgetting to take it down.
+
+### power management
+**Meaning:** The coordinated switching of devices and the whole system into lower power states and back. A driver must save state, stop I/O and restore everything reliably, and can power its device down while idle.
+**Usage:** "The driver works until the laptop sleeps, we never implemented power management properly."
+**Related:** D-state vs S-state vs C-state, suspend and resume callbacks (dev_pm_ops), idle timeout (autosuspend), power policy owner
+**Plain:** Putting hardware to rest to save energy and waking it again without losing anything.
+**Simple:** Switching lights off in empty rooms, and remembering how bright each was set.
+
+### D-state vs S-state vs C-state
+**Meaning:** Three kinds of power state. D-states describe one device, from D0 fully on to D3 off. S-states describe the whole system, such as sleep or hibernation. C-states describe how deeply an idle processor core sleeps.
+**Usage:** "The system is in S0, but our card can still drop to D3 while idle."
+**Related:** D3hot and D3cold, ACPI, Modern Standby, power management
+**Plain:** One label is for a single device, one for the whole computer and one for a resting processor.
+**Simple:** One lamp dimmed, the whole house locked for the night, and one person dozing in a chair.
+
+### D3hot and D3cold
+**Meaning:** Two forms of the deepest device power state. In D3hot the device still has main power and can be reached for configuration. In D3cold main power is removed, so the device loses its context and must be fully reinitialized, with only auxiliary power possible for wake.
+**Usage:** "It resumes fine from D3hot but not D3cold, we're not reloading the firmware."
+**Related:** D-state vs S-state vs C-state, PCIe, wake signal, ACPI
+**Plain:** A device can be asleep but still plugged in, or asleep with its main power cut.
+**Simple:** A TV on standby versus a TV unplugged at the wall, which has to start from scratch.
+
+### sleep battery drain
+**Meaning:** A laptop losing noticeably more charge than expected while asleep, often because a device never reaches its low power state, a driver keeps waking the system or a wake source fires repeatedly. It is a typical concern on Modern Standby machines.
+**Usage:** "The sleep study blames our adapter for the drain, it never left D0."
+**Related:** powercfg (sleep study, energy report), Modern Standby, wake source, D-state vs S-state vs C-state
+**Plain:** The battery runs down while the computer is supposedly asleep, usually because something stays awake.
+**Simple:** A car left with one interior light on, found flat the next morning.
+
+### powercfg (sleep study, energy report)
+**Meaning:** The Windows command line tool for power settings and diagnostics. powercfg /sleepstudy reports activity during Modern Standby, /energy analyzes problems while the system runs, and /requests shows what is currently preventing sleep.
+**Usage:** "Run powercfg /sleepstudy after an overnight sleep and look for our device in the offenders."
+**Related:** sleep battery drain, Modern Standby, Windows Performance Analyzer (WPA, xperf)
+**Plain:** A built-in command that reports what is using power and what keeps the computer from sleeping.
+**Simple:** An electricity bill broken down by appliance, so you see which one ran all night.
+
+### Fast Startup (hybrid shutdown)
+**Meaning:** A Windows feature where shutdown logs users off but hibernates the kernel session, so the next boot restores it. Drivers stay loaded with their state, so DriverEntry doesn't run again. A restart does a full boot instead.
+**Usage:** "Your new driver didn't load because Fast Startup resumed the old kernel, restart instead of shutting down."
+**Related:** hibernation, DriverEntry, boot-start driver, power management
+**Plain:** "Shut down" on Windows can secretly keep the core of the system saved, so it starts quicker.
+**Simple:** Closing a shop with the till still counted and set up, so opening next morning skips that step.
+
+### idle timeout (autosuspend)
+**Meaning:** A driver's setting for how long a device must be unused before it is put into a low power state. Linux runtime PM calls this autosuspend, and KMDF offers idle settings. A timeout that is too short causes constant wake-up delays.
+**Usage:** "Raise the autosuspend delay, the sensor wakes and sleeps between every two reads."
+**Related:** runtime power management, WdfDeviceAssignS0IdleSettings, selective suspend, power management
+**Plain:** After a quiet period the device dozes off to save power, and wakes when needed.
+**Simple:** A screen that dims after a minute. Set it too short and it keeps going dark while you read.
+
+### suspend and resume callbacks (dev_pm_ops)
+**Meaning:** The functions in a Linux driver's dev_pm_ops structure that the power management core calls around system sleep and runtime suspend. Suspend stops I/O and saves state, resume restores registers, interrupts and queues.
+**Usage:** "Add dev_pm_ops with a resume that reprograms the registers, the chip forgets them."
+**Related:** runtime power management, probe, D-state vs S-state vs C-state, wake source
+**Plain:** The two routines a driver uses to pack up before sleep and set up again after waking.
+**Simple:** A street vendor who covers the stall at night and lays everything out again in the morning.
+
+### resume failure (device missing after sleep)
+**Meaning:** A bug where a device doesn't work or vanishes after the system wakes. Typical causes are state the driver didn't restore, firmware that needs reloading, timing too short for the hardware or I/O started before the device is ready.
+**Usage:** "Wi-Fi is gone after resume, check the log for a firmware timeout."
+**Related:** suspend and resume callbacks (dev_pm_ops), firmware reload, hibernation, dmesg
+**Plain:** After waking up, a piece of hardware no longer responds until you restart.
+**Simple:** A coffee machine that lost its settings during a power cut and sits blinking until someone sets it up.
+
+### safe removal (eject)
+**Meaning:** The user's request to remove a device before pulling it out. Windows sends a query-remove so drivers and programs can refuse or finish, then stops the device. Drivers still have to survive surprise removal, since people skip the step.
+**Usage:** "Safe removal fails because our service keeps a handle open and vetoes it."
+**Related:** surprise removal, PnP Manager, query-remove, write caching
+**Plain:** Telling the computer first, so it can finish writing before you unplug something.
+**Simple:** Telling a colleague you're about to end the call, so they can finish their sentence.
+
+### device rebalancing (resource rebalance)
+**Meaning:** A Windows PnP operation in which devices are temporarily stopped so hardware resources such as memory ranges can be reassigned, for example when a new device needs room, and then restarted. Drivers must handle query-stop, stop and a new start.
+**Usage:** "The driver crashes on rebalance because it keeps the old BAR mapping after the restart."
+**Related:** PnP Manager, query-stop, BAR (base address register), EvtDevicePrepareHardware
+**Plain:** Windows briefly pauses devices to redistribute addresses among them, then starts them again.
+**Simple:** Reshuffling assigned seats to fit a newcomer: everyone stands up, gets a new number and sits down.
+
+### device problem code (CM_PROB codes)
+**Meaning:** A number Windows assigns to a device that isn't working properly, shown in Device Manager as a code with a short explanation. Examples are missing driver, failed start and unsigned driver. Device properties often add a problem status from the driver.
+**Usage:** "Device Manager says code 10, look at the problem status to see what our start callback returned."
+**Related:** Device Manager, unsigned driver error (Code 52), setupapi.dev.log, PnP Manager
+**Plain:** An error number that hints at why a piece of hardware doesn't work.
+**Simple:** The blink code on an appliance: each number points to a different kind of fault.
+
+### devcoredump
+**Meaning:** A Linux facility where a driver hands over a snapshot of a failed device's firmware or register state. It appears under /sys/class/devcoredump for user space to save, and is discarded after a while or once written to.
+**Usage:** "Grab the devcoredump right after the firmware crash, it disappears if nobody saves it."
+**Related:** firmware, dev_coredumpv, crash dump, dmesg
+**Plain:** When a device fails, the system keeps a record of its condition for a while so someone can investigate.
+**Simple:** Photos taken at the scene of a fender bender, kept briefly until someone files them.

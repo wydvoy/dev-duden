@@ -1469,3 +1469,276 @@
 **Related:** layer normalization, activation function, transformer, RoPE
 **Plain:** Two standard building blocks inside many modern language AIs.
 **Simple:** Many car makers buy the same proven gearbox, and few drivers ever hear its name.
+
+### model
+**Meaning:** A function learned from data, made of an architecture plus its trained parameters, that turns an input into a prediction or generated output.
+**Usage:** "Which model is in production, last month's or the one we retrained?"
+**Related:** training, learnable parameter vs hyperparameter, prediction, model artifact
+**Plain:** The part of an AI system that learned from examples and now produces answers or guesses.
+**Simple:** A friend who has seen thousands of houses sell and can guess a price when you describe yours.
+
+### training
+**Meaning:** Adjusting a model's parameters on data so that a loss function, which measures its errors, goes down. For neural networks this happens in many small steps using gradients.
+**Usage:** "Training finished overnight, now we need to check it on the held-out set."
+**Related:** loss function, gradient descent, backpropagation, convergence
+**Plain:** The process of teaching a model by showing it examples and correcting it again and again.
+**Simple:** Practicing basketball throws: after each miss you adjust your aim a little until more go in.
+
+### algorithm vs model
+**Meaning:** The algorithm is the learning procedure, such as gradient boosting or gradient descent on a network. The model is what that procedure produces from a particular dataset and what you later use for predictions.
+**Usage:** "Same algorithm, different data, so it's a different model."
+**Related:** model, training, model artifact, inductive bias
+**Plain:** The algorithm is the method of learning. The model is what has been learned.
+**Simple:** A method for learning songs versus the songs you now know: two people using the same method can know very different songs.
+
+### layer
+**Meaning:** A building block of a neural network that transforms its input and passes the result on, for example a linear layer, convolution or attention layer. Stacking layers lets the network build more complex patterns.
+**Usage:** "Freeze the early layers and only train the last two."
+**Related:** neural network, activation (activation tensor, intermediate output), model head (classification head), activation function
+**Plain:** One step in a chain of calculations inside an AI. Information passes through many of them.
+**Simple:** Stations on an assembly line: each one changes the product a bit before handing it to the next.
+
+### perceptron
+**Meaning:** The simplest artificial neuron: it multiplies inputs by weights, adds a bias and outputs one of two classes depending on a threshold. A single one can only separate data with a straight line or plane.
+**Usage:** "A lone perceptron can't learn XOR, you need a hidden layer."
+**Related:** neural network, bias term (intercept), activation function
+**Plain:** The tiniest building block of early AI: it adds up weighted clues and answers yes or no.
+**Simple:** Deciding on a picnic by scoring sun, temperature and free time, and going only if the total is high enough.
+
+### bias term (intercept)
+**Meaning:** A learned constant added to the weighted sum of inputs, which lets a model shift its output up or down even when all inputs are zero. It is unrelated to unfairness in data.
+**Usage:** "Keep the bias term in the linear model, or the line is forced through zero."
+**Related:** weights, linear regression, perceptron
+**Plain:** A fixed starting amount the model adds before counting anything else.
+**Simple:** A taxi meter starts at a base fee, and only then adds money for each kilometer.
+
+### learnable parameter vs hyperparameter
+**Meaning:** Learnable parameters, such as weights and biases, are set by training. Hyperparameters, such as learning rate, number of layers or tree depth, are chosen before or around training, often by comparing validation results.
+**Usage:** "The weights are learned, but the learning rate is a hyperparameter you have to tune."
+**Related:** weights, learning rate, hyperparameter tuning, validation set
+**Plain:** Some settings the model works out by itself, and others a person must choose before it starts learning.
+**Simple:** When baking, you set the oven temperature and time. How the dough rises happens by itself.
+
+### inductive bias
+**Meaning:** The assumptions a learning method makes that lead it to prefer some solutions over others. A convolutional network, for example, assumes nearby pixels are related and patterns can appear anywhere.
+**Usage:** "With this little data, a model with a stronger inductive bias will beat a transformer."
+**Related:** generalization, no free lunch theorem, convolutional neural network (CNN), overfitting
+**Plain:** The expectations built into a learning system before it sees any data, which guide what it learns.
+**Simple:** Someone hunting for lost keys checks tables and pockets first, because of a built-in guess about where keys end up.
+
+### model head (classification head)
+**Meaning:** The small output part of a network that turns shared features into the answer for one task, such as class scores. A pretrained backbone can be given a new head and trained for a different task.
+**Usage:** "Swap the head for one with five classes and keep the backbone frozen."
+**Related:** transfer learning, layer, feature extraction, logits
+**Plain:** The last piece of a model that turns what it understood into the specific kind of answer you need.
+**Simple:** One drill with interchangeable tips: the motor stays the same, and you attach the end suited to the job.
+
+### prediction
+**Meaning:** The output a model gives for one input, such as a number, class probabilities or a next token. Turning it into a decision may need a further rule, such as a threshold.
+**Usage:** "The prediction is 0.7, whether we block the payment depends on the threshold."
+**Related:** inference, decision threshold, model, probability calibration
+**Plain:** The model's answer or guess for one particular case.
+**Simple:** A forecast of a 70 percent chance of rain. Whether you take an umbrella is a separate choice.
+
+### false positive (false alarm)
+**Meaning:** A case where a classifier says yes but the true answer is no, such as a good email marked as spam. More false positives lower precision.
+**Usage:** "Raise the threshold, the fraud model's false positives are blocking real customers."
+**Related:** false negative (miss), precision, decision threshold, confusion matrix
+**Plain:** The system raises an alarm when nothing is actually wrong.
+**Simple:** A smoke detector going off because you made toast.
+
+### false negative (miss)
+**Meaning:** A case where a classifier says no but the true answer is yes, such as a tumor the model fails to flag. More false negatives lower recall.
+**Usage:** "For screening, a false negative costs far more than an extra check."
+**Related:** false positive (false alarm), recall, decision threshold, confusion matrix
+**Plain:** The system fails to notice something that really is there.
+**Simple:** A smoke detector that stays silent while something is burning.
+
+### binary classification
+**Meaning:** Predicting which of two classes an input belongs to, such as fraud or not fraud. Models usually output a score or probability for one class, and a threshold turns it into the decision.
+**Usage:** "Churn is a binary classification problem, but only 3 percent of rows are positive."
+**Related:** logistic regression, decision threshold, ROC curve, class imbalance
+**Plain:** Sorting things into one of two boxes, such as yes or no.
+**Simple:** A mail filter deciding for each message: spam or not spam.
+
+### multiclass vs multilabel classification
+**Meaning:** In multiclass problems each input gets exactly one of three or more classes. In multilabel problems it can get several or none, so each label is usually scored independently, often with a sigmoid instead of a softmax.
+**Usage:** "A ticket can be both billing and bug, so this is multilabel, not multiclass."
+**Related:** binary classification, softmax, sigmoid function, confusion matrix
+**Plain:** Either you must pick one category out of many, or you may stick on several tags at once.
+**Simple:** A fruit is an apple or a banana or a pear. A movie can be funny, romantic and scary all at once.
+
+### ordinal encoding
+**Meaning:** Replacing categories that have a natural order, such as small, medium and large, with integers that keep that order. Using it for unordered categories can suggest a ranking that doesn't exist.
+**Usage:** "Use ordinal encoding for education level, but not for country."
+**Related:** categorical feature, one-hot encoding, numerical feature (continuous feature)
+**Plain:** Turning ranked words into numbers, so that bigger numbers mean higher ranks.
+**Simple:** T-shirt sizes become 1 for small, 2 for medium and 3 for large.
+
+### categorical feature
+**Meaning:** An input column whose values are names or groups, such as country or payment method, not measured amounts. Most models need it encoded as numbers, though some tree libraries handle categories directly.
+**Usage:** "ZIP code looks numeric but it's a categorical feature."
+**Related:** one-hot encoding, ordinal encoding, target encoding, numerical feature (continuous feature)
+**Plain:** Information that puts things into groups by name, such as color or city.
+**Simple:** "Red", "blue" or "green" for a car: you can't average them, you can only group by them.
+
+### numerical feature (continuous feature)
+**Meaning:** An input column holding quantities on a number scale, such as age, price or temperature, where differences are meaningful. Many models train better when such columns are scaled and extreme values checked.
+**Usage:** "Log-transform the income column, that numerical feature is heavily skewed."
+**Related:** categorical feature, normalization, standardization, outlier
+**Plain:** Information that is a real amount you can measure and compare.
+**Simple:** Your height in centimeters: 180 is more than 170, by exactly 10.
+
+### feature extraction
+**Meaning:** Turning raw data into informative inputs for a model, such as word counts from text or edges from images. With deep learning it also means using a pretrained network's internal outputs as features.
+**Usage:** "Use the frozen encoder for feature extraction and train a small classifier on top."
+**Related:** feature engineering, embedding, model head (classification head), transfer learning
+**Plain:** Pulling the useful facts out of raw material so a model can work with them.
+**Simple:** From a whole recipe you note only the cooking time, number of ingredients and whether it needs an oven.
+
+### feature interaction (feature cross)
+**Meaning:** An effect that depends on two or more inputs together. A feature cross makes it explicit by combining them, such as day of week with hour, which helps simpler models that can't find the combination themselves.
+**Usage:** "Add a day-by-hour cross, Friday evening behaves unlike either Fridays or evenings."
+**Related:** feature engineering, polynomial features, linear regression, gradient boosting
+**Plain:** Sometimes two facts only matter in combination, so you give the model the combination as its own clue.
+**Simple:** Rain alone and a bike trip alone are fine. Rain during a bike trip is what makes you wet.
+
+### polynomial features
+**Meaning:** New inputs made from powers and products of existing ones, such as x squared or x times y. They let a linear model fit curves and interactions, but their number grows fast and high degrees overfit easily.
+**Usage:** "A degree two polynomial feature set fits the curve without going to a neural net."
+**Related:** linear regression, feature interaction (feature cross), overfitting, regularization
+**Plain:** Extra columns made by multiplying numbers together, so a simple straight-line method can follow curves.
+**Simple:** A thrown ball follows an arc, so you also give the model time multiplied by time.
+
+### multicollinearity
+**Meaning:** Two or more inputs carrying nearly the same information. In linear models it makes individual coefficients unstable and hard to interpret, even if predictions stay fine.
+**Usage:** "Height in inches and in centimeters are both in there, no wonder the coefficients flip sign."
+**Related:** linear regression, correlation, variance inflation factor, regularization
+**Plain:** Several clues say almost the same thing, so the model can't tell which one deserves the credit.
+**Simple:** Two singers always sing in unison, so you can't tell who is making the song louder.
+
+### stochasticity (training randomness)
+**Meaning:** Randomness in how a model is trained, from weight initialization, data shuffling, dropout and random sampling. Much of it is deliberate and helps learning. Repeated runs can differ, so seeds are fixed and results are compared across several runs.
+**Usage:** "One run isn't proof, train it with three seeds and compare the spread."
+**Related:** random seed, reproducibility, dropout, LLM nondeterminism (different answers at temperature zero)
+**Plain:** Luck plays a part in training, so doing the same thing twice may give slightly different results.
+**Simple:** Shuffle a deck and deal again: same cards and same rules, but a different game.
+
+### convergence
+**Meaning:** The stage of training where the loss and metrics stop improving meaningfully and further updates change little. It doesn't guarantee a good model, only that this setup has settled.
+**Usage:** "Validation loss converged around epoch 12, the rest was wasted GPU time."
+**Related:** loss function, early stopping, learning rate, overfitting
+**Plain:** The point where more practice no longer makes the model noticeably better.
+**Simple:** A runner's lap times drop quickly at first, then level off at about the same number each week.
+
+### gradient checking
+**Meaning:** Testing a hand-written backward pass by comparing its gradients with estimates from tiny changes to each parameter. A clear mismatch points to a bug. It is slow, so it is done on small inputs with high precision.
+**Usage:** "The custom layer doesn't learn, run a gradient check in float64."
+**Related:** backpropagation, automatic differentiation, gradient descent
+**Plain:** Double-checking the math the model learns from by nudging numbers slightly and watching what really happens.
+**Simple:** You calculated that turning the tap a bit adds a cup per minute. You turn it a bit and measure.
+
+### no free lunch theorem
+**Meaning:** A result stating that, averaged over all possible problems, no learning or optimization algorithm outperforms any other. A method does well only because its assumptions fit the problems it faces.
+**Usage:** "No free lunch, so we benchmark a few model types on our own data."
+**Related:** inductive bias, generalization, baseline model
+**Plain:** No single method is best for everything. What works well in one case may work badly in another.
+**Simple:** A hammer is great for nails and poor for screws, so no tool wins every job.
+
+### universal approximation theorem
+**Meaning:** The result that a neural network with at least one hidden layer, a suitable activation and enough units can approximate any continuous function on a bounded region as closely as wanted. It doesn't say training will find those weights.
+**Usage:** "In theory the network can fit it, but the theorem says nothing about our data or optimizer."
+**Related:** neural network, activation function, generalization
+**Plain:** In principle, a big enough network can imitate almost any smooth relationship. Actually teaching it that is another matter.
+**Simple:** With enough tiny bricks you can build any curved shape closely, but that doesn't tell you where each brick goes.
+
+### Occam's razor (parsimony)
+**Meaning:** The preference for the simplest model that explains the data adequately. In practice it means choosing fewer features or parameters when performance is about the same, which is easier to maintain and often generalizes better.
+**Usage:** "Logistic regression is within a point of the ensemble, ship the simple one."
+**Related:** overfitting, regularization, baseline model, bias-variance tradeoff
+**Plain:** If two explanations work equally well, pick the simpler one.
+**Simple:** The lamp is dark: check the bulb before suspecting a problem at the power station.
+
+### parametric vs non-parametric model
+**Meaning:** A parametric model has a fixed number of parameters chosen in advance, as in linear regression. A non-parametric model's complexity can grow with the data, as in k-nearest neighbors, which keeps the training examples.
+**Usage:** "kNN is non-parametric, so memory and latency grow as we add rows."
+**Related:** linear regression, k-nearest neighbors, lazy learner vs eager learner
+**Plain:** Some models boil the data down to a set number of values. Others keep growing as they see more data.
+**Simple:** Summing up your commute as "about 20 minutes" versus keeping a diary of every trip and looking up similar days.
+
+### generative vs discriminative model
+**Meaning:** A generative model learns how the data itself is distributed, possibly per class, and can produce new samples. A discriminative model learns only how to tell outputs apart given the input.
+**Usage:** "We only need to sort the tickets, a discriminative classifier is cheaper."
+**Related:** naive Bayes, logistic regression, diffusion model, large language model (LLM)
+**Plain:** One kind learns what things look like and can make new ones. The other only learns to tell them apart.
+**Simple:** An artist who can draw cats and dogs versus someone who can only point and say which is which.
+
+### online learning (incremental learning)
+**Meaning:** Updating a model one example or small batch at a time as data arrives, instead of retraining on everything. It adapts quickly to change but is exposed to bad or manipulated incoming data.
+**Usage:** "The ad click model learns online, so put monitoring on the update stream."
+**Related:** concept drift, retraining (retraining schedule), stochastic gradient descent, data poisoning
+**Plain:** The model keeps learning little by little as new information comes in.
+**Simple:** A shopkeeper who adjusts tomorrow's order a little after each day's sales.
+
+### lazy learner vs eager learner
+**Meaning:** A lazy learner mostly stores the training data and does its work when asked to predict, like k-nearest neighbors. An eager learner builds its model during training, so prediction is usually fast.
+**Usage:** "A lazy learner trains instantly, but we pay for it on every request."
+**Related:** k-nearest neighbors, parametric vs non-parametric model, decision tree
+**Plain:** One kind waits until you ask before doing the hard work. The other does it in advance.
+**Simple:** Searching your notes during the test versus studying beforehand and answering from memory.
+
+### zero-shot learning
+**Meaning:** Recognizing or handling classes that had no labeled examples in training, by using side information such as text descriptions or shared embeddings. CLIP-style models classify new categories from their names.
+**Usage:** "Try zero-shot with the category names before labeling thousands of images."
+**Related:** few-shot learning, embedding, CLIP, transfer learning
+**Plain:** The model deals with something it was never directly shown, by using what it knows about related things.
+**Simple:** You've never seen a zebra, but you've heard it's a striped horse, so you recognize one at the zoo.
+
+### multi-task learning
+**Meaning:** Training one model on several related tasks together, usually with shared layers and a separate head per task. Shared signal can improve each task, but conflicting tasks can pull the weights apart.
+**Usage:** "Predict click and purchase in one multi-task model with two heads."
+**Related:** transfer learning, model head (classification head), loss function
+**Plain:** One model learns several related jobs at the same time, and what it learns for one can help the others.
+**Simple:** Learning to cook soups and sauces together: the skill of seasoning carries over between them.
+
+### meta-learning (learning to learn)
+**Meaning:** Training across many tasks so that a model can adapt to a new task from very few examples or updates. The aim is to learn a good starting point or learning strategy, not one task's answers.
+**Usage:** "We have five examples per new product, so a meta-learning setup might help."
+**Related:** few-shot learning, transfer learning, multi-task learning
+**Plain:** Practicing on many different tasks so that picking up the next one becomes quick.
+**Simple:** Someone who has learned several board games figures out a new one after a single round.
+
+### symbolic AI (expert system, GOFAI)
+**Meaning:** AI built from explicit symbols, rules and logic written or curated by people, as in expert systems. Its reasoning can be traced, but it copes poorly with messy input and cases nobody wrote a rule for. GOFAI means good old-fashioned AI.
+**Usage:** "The old eligibility engine is basically symbolic AI, every decision maps to a rule."
+**Related:** rule-based system, knowledge graph, machine learning
+**Plain:** Older-style AI where people write down the rules instead of letting the computer learn from examples.
+**Simple:** A troubleshooting chart: if the printer is off, plug it in; if the light blinks, check the paper.
+
+### AGI (artificial general intelligence)
+**Meaning:** A hypothetical AI that can do most intellectual tasks about as well as people or better, and learn new ones. Definitions differ widely, so claims about it depend on which test is meant.
+**Usage:** "Skip the AGI debate, tell me whether it can read our invoices."
+**Related:** narrow AI, large language model (LLM), benchmark
+**Plain:** An imagined AI that is broadly as capable as a person at almost any thinking task. People disagree on what would count.
+**Simple:** A helper that could do your taxes, learn your job and plan a trip, instead of being good at only one of these.
+
+### narrow AI
+**Meaning:** A system built for a specific task or a limited range of tasks, such as spam filtering, route planning or detecting defects. It does not carry its skill over to unrelated problems.
+**Usage:** "This is narrow AI, it spots cracked bottles and nothing else."
+**Related:** AGI (artificial general intelligence), machine learning, model
+**Plain:** An AI that is good at one particular job only.
+**Simple:** A chess computer can beat a champion but cannot make you a sandwich or even play checkers.
+
+### AI winter
+**Meaning:** A period when enthusiasm and funding for AI dropped sharply after promises went unmet, with notable slumps in the 1970s and in the late 1980s and 1990s.
+**Usage:** "People who lived through an AI winter are careful with big promises."
+**Related:** symbolic AI (expert system, GOFAI), perceptron, neural network
+**Plain:** A time when people lost faith in AI and stopped putting money into it.
+**Simple:** A fashionable new gadget disappoints, shops stop stocking it, and only a few fans keep tinkering until it returns.
+
+### black box model
+**Meaning:** A model whose individual decisions can't be understood by reading its parameters, such as a large neural network or a big ensemble. Explanation tools give approximations of its behavior.
+**Usage:** "Compliance won't accept a black box model for credit decisions without explanations."
+**Related:** explainability (XAI), SHAP, interpretability, decision tree
+**Plain:** A system where you see what goes in and what comes out, but not clearly why.
+**Simple:** A judge at a contest who announces scores but can't tell you how they were reached.

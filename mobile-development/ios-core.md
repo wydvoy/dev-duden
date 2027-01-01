@@ -1245,3 +1245,493 @@
 **Related:** Swift, force unwrap, detekt, lint
 **Plain:** An automatic checker that keeps Swift code tidy and consistent.
 **Simple:** A spellchecker for a team that agreed on one house style.
+
+### Apple Developer account
+**Meaning:** An Apple account enrolled in the Apple Developer Program, which has a yearly fee and gives access to distribution certificates, provisioning, TestFlight and App Store publishing. Organizations can add team members with roles.
+**Usage:** "Your device build works, but TestFlight needs a paid Apple Developer account."
+**Related:** provisioning profile, code signing, TestFlight, App Store Connect
+**Plain:** The membership you need with Apple before you can share or sell iPhone apps.
+**Simple:** A market trader's license: you can cook at home without it, but not sell at the stall.
+
+### iOS SDK version and deployment target
+**Meaning:** The SDK version is the set of Apple APIs you build against, while the deployment target is the oldest iOS version the app will install on. Newer APIs need availability checks when the target is older.
+**Usage:** "Raising the deployment target drops some users, check the analytics first."
+**Related:** availability check, Xcode, backward compatibility, minSdk
+**Plain:** One number says which toolbox you build with, the other how old a phone can be and still run the app.
+**Simple:** You can cook from the newest cookbook, but must skip or replace recipes that old ovens can't handle.
+
+### AppDelegate
+**Meaning:** The object that receives app-level events in iOS, such as launch finishing, push notification registration and background download callbacks. SwiftUI apps add one with UIApplicationDelegateAdaptor when they need these.
+**Usage:** "Register the push token in the AppDelegate, SwiftUI has no modifier for that."
+**Related:** SceneDelegate, SwiftUI App protocol (@main, WindowGroup), push notification, app lifecycle
+**Plain:** The app's front desk for messages from the system, such as "you've started" or "here is your notification address".
+**Simple:** A building receptionist who takes deliveries and announcements on behalf of everyone inside.
+
+### viewDidLoad
+**Meaning:** A UIViewController method called once after its view hierarchy has been loaded into memory. It suits one-time setup such as adding subviews and constraints, but final view sizes aren't known yet.
+**Usage:** "Don't calculate frames in viewDidLoad, the size isn't final there."
+**Related:** viewWillAppear and viewDidAppear, UIViewController, Auto Layout, viewDidLayoutSubviews
+**Plain:** The moment a screen has been built for the first time, before anyone necessarily sees it.
+**Simple:** Furnishing a shop once before opening. The shelves go up then, not each time a customer walks in.
+
+### viewWillAppear and viewDidAppear
+**Meaning:** UIViewController callbacks that run every time a screen is about to show and after it has appeared. Use the first to refresh content and the second to start things like animations or analytics.
+**Usage:** "Reload the list in viewWillAppear so edits from the detail screen show up."
+**Related:** viewDidLoad, viewWillDisappear, UINavigationController, UIViewController
+**Plain:** Two signals: "you're about to be seen" and "you're on screen now". Both repeat each time you return.
+**Simple:** A performer checks the costume as the curtain rises, and starts the act once it is fully up.
+
+### IBOutlet and IBAction
+**Meaning:** Annotations that connect code to Interface Builder. An IBOutlet is a property referring to a view in a storyboard or XIB, and an IBAction is a method triggered by a control's event.
+**Usage:** "The app crashes with a nil outlet because the storyboard connection got broken."
+**Related:** storyboard, XIB, UIViewController, selector (#selector)
+**Plain:** Wires between the drawn screen and the code: one lets code reach an item, the other lets a tap reach code.
+**Simple:** A labeled cord to a lamp so you can dim it, and a bell push wired back to you.
+
+### UIStackView
+**Meaning:** A UIKit view that lays out its arranged subviews in a row or column, with configurable distribution, alignment and spacing, creating the Auto Layout constraints for you. Hidden views are removed from the layout.
+**Usage:** "Put the labels in a UIStackView and hiding one will close the gap."
+**Related:** Auto Layout, content hugging and compression resistance, NSLayoutConstraint and layout anchors, SwiftUI stacks (VStack, HStack, ZStack)
+**Plain:** A container that lines things up neatly in a row or a column without you placing each one.
+**Simple:** A tray with slots: take one item out and the others slide together.
+
+### UIScrollView
+**Meaning:** The UIKit view that lets users pan and zoom content larger than its frame. With Auto Layout its content size comes from constraints to the content layout guide. Table and collection views build on it.
+**Usage:** "The page won't scroll because nothing ties the content to the bottom of the UIScrollView."
+**Related:** UITableView, UICollectionView, content size, Auto Layout
+**Plain:** A window you can slide to see content that doesn't fit on screen.
+**Simple:** Looking at a large map through a small frame and dragging the map underneath.
+
+### UILabel and UIButton
+**Meaning:** Basic UIKit views. UILabel shows read-only text, and UIButton is a control that sends actions when tapped, with titles and styles per state. Both should support Dynamic Type and accessibility labels where needed.
+**Usage:** "Use a UIButton, not a tappable UILabel, so VoiceOver announces it properly."
+**Related:** UIControl, Dynamic Type, VoiceOver, IBOutlet and IBAction
+**Plain:** The two everyday iPhone pieces: a bit of writing, and something you press.
+**Simple:** A name plate on a door tells you something. The bell beside it does something when pushed.
+
+### CALayer and Core Animation
+**Meaning:** Every UIKit view is backed by a CALayer that holds its visual content and properties such as corner radius and shadow. Core Animation composites the layers and animates their properties on a separate render server.
+**Usage:** "The shadow stutters, set a shadowPath on the CALayer."
+**Related:** UIView, UIView.animate, offscreen rendering, frame drops
+**Plain:** Behind each item on an iPhone screen is a drawing sheet that the system can move and fade smoothly.
+**Simple:** Cartoon makers move transparent sheets over a background instead of redrawing the whole picture.
+
+### UIHostingController
+**Meaning:** A UIViewController that displays a SwiftUI view inside a UIKit app. It is the usual way to adopt SwiftUI screen by screen, presented or embedded like any other view controller.
+**Usage:** "Wrap the new settings view in a UIHostingController and push it onto the existing stack."
+**Related:** UIViewRepresentable, child view controller (container view controller), UINavigationController
+**Plain:** An adapter that lets a screen made the new Apple way sit inside an older app.
+**Simple:** A picture frame that fits the old wall hooks but holds a new print.
+
+### child view controller (container view controller)
+**Meaning:** A view controller added inside another, which manages part of its screen. The container calls addChild, adds the child's view and then didMove(toParent:), so lifecycle events are forwarded correctly.
+**Usage:** "Make the map a child view controller so this file stops growing."
+**Related:** UIViewController, UIHostingController, UITabBarController, viewWillAppear and viewDidAppear
+**Plain:** One screen section with its own manager, living inside a bigger screen.
+**Simple:** A shop-in-shop: the department store hosts it, but it has its own staff and counter.
+
+### setNeedsLayout and layoutIfNeeded
+**Meaning:** Two UIView methods. setNeedsLayout marks a view so layout happens in the next update cycle, while layoutIfNeeded performs pending layout immediately. Calling layoutIfNeeded inside an animation block animates constraint changes.
+**Usage:** "Update the constraint, then call layoutIfNeeded inside the animation block."
+**Related:** layoutSubviews, Auto Layout, CALayer and Core Animation, NSLayoutConstraint and layout anchors
+**Plain:** One says "tidy up soon", the other says "tidy up right now".
+**Simple:** Adding a chore to tonight's list, or stopping to do it before the guests walk in.
+
+### intrinsic content size
+**Meaning:** The natural size a UIKit view reports based on its content, such as a label's text or a button's title and padding. Auto Layout uses it, so such views often need no explicit width or height.
+**Usage:** "The custom badge collapses to zero until we override intrinsicContentSize."
+**Related:** content hugging and compression resistance, Auto Layout, UILabel and UIButton
+**Plain:** The size something would like to be, judging by what is inside it.
+**Simple:** A parcel wrapped around a book is naturally book-sized unless someone forces it into another box.
+
+### content hugging and compression resistance
+**Meaning:** Auto Layout priorities that settle competition for space. Higher hugging stops a view growing beyond its content, and higher compression resistance stops it being squeezed below it.
+**Usage:** "Raise the compression resistance on the price label so the title truncates instead."
+**Related:** intrinsic content size, Auto Layout, UIStackView, layout priority
+**Plain:** Rules for who gets stretched or squeezed when things don't fit exactly.
+**Simple:** On a crowded bench, one person refuses to be squashed and another happily takes up the spare room.
+
+### NSLayoutConstraint and layout anchors
+**Meaning:** The code form of Auto Layout rules. Anchors such as topAnchor create NSLayoutConstraint objects concisely. Set translatesAutoresizingMaskIntoConstraints to false on code-created views and activate the constraints.
+**Usage:** "Nothing shows because you forgot to activate the constraints from those anchors."
+**Related:** Auto Layout, safe area layout guide, setNeedsLayout and layoutIfNeeded, UIStackView
+**Plain:** Written instructions such as "keep this 16 points below that", which the iPhone uses to place items.
+**Simple:** Hanging pictures by rules like "a hand's width under the shelf", so they stay right if the shelf moves.
+
+### IndexPath
+**Meaning:** A value identifying a position in a list or grid by section and row or item. Table and collection views pass it to data source and delegate methods. It is a position, not a stable identity.
+**Usage:** "Don't store the IndexPath across an update, the row may have moved."
+**Related:** UITableView, UICollectionView, diffable data source, Identifiable and Hashable
+**Plain:** An address for a row in a list: which group, and which place within it.
+**Simple:** "Third shelf, fifth book" finds a spot, but after rearranging, a different book may sit there.
+
+### SwiftUI stacks (VStack, HStack, ZStack)
+**Meaning:** SwiftUI containers that arrange views vertically, horizontally or on top of each other, with spacing and alignment options. VStack and HStack create all their children at once, so long scrolling content needs lazy versions.
+**Usage:** "Overlay the badge with a ZStack and keep the text in a VStack."
+**Related:** LazyVStack, List and ForEach (SwiftUI), Spacer, UIStackView
+**Plain:** Three ways to arrange things on an iPhone screen: down, across or layered.
+**Simple:** Building a sandwich top to bottom, setting plates side by side, or placing a sticker on a lid.
+
+### List and ForEach (SwiftUI)
+**Meaning:** List is SwiftUI's scrolling, platform-styled list of rows. ForEach generates views from a collection and needs stable identifiers so SwiftUI can track each row through inserts, moves and deletes.
+**Usage:** "Don't use the array index as the id in ForEach, swipe to delete will misbehave."
+**Related:** Identifiable and Hashable, LazyVStack, SwiftUI view identity (id modifier), NavigationStack
+**Plain:** Ways to turn a collection of items into rows on screen, each with its own identity.
+**Simple:** Printing a guest list where every guest has a ticket number, so crossing one out removes the right person.
+
+### LazyVStack
+**Meaning:** A SwiftUI vertical stack that creates child views only as they are needed for display, normally inside a ScrollView. It lacks List's built-in features such as swipe actions and separators.
+**Usage:** "Use a LazyVStack for the feed, the plain VStack builds every post at once."
+**Related:** SwiftUI stacks (VStack, HStack, ZStack), ScrollView, List and ForEach (SwiftUI), LazyColumn
+**Plain:** A column that builds each row only when you are about to scroll to it.
+**Simple:** A guide who sets up each exhibit just before the group walks up to it.
+
+### SwiftUI view identity (id modifier)
+**Meaning:** How SwiftUI decides whether a view in a new update is the same as before, by its place in the code or an explicit id. Changing the id makes it a new view, resetting its state.
+**Usage:** "Give the form an id tied to the user, so switching accounts clears the fields."
+**Related:** @State, List and ForEach (SwiftUI), SwiftUI body re-evaluation, transition
+**Plain:** SwiftUI's way of knowing whether something is the old item updated or a brand new one.
+**Simple:** Same name tag, same guest who keeps their seat. A new tag means a new guest with an empty plate.
+
+### SwiftUI body re-evaluation
+**Meaning:** SwiftUI calls a view's body again when state it depends on changes, then updates only what differs. body should be cheap and free of side effects, since it can run often.
+**Usage:** "Move the date formatting out of body, it runs on every update."
+**Related:** @State, @Observable, SwiftUI view identity (id modifier), Instruments
+**Plain:** The screen's description is worked out again whenever the information behind it changes.
+**Simple:** A spreadsheet cell recalculates when its inputs change, so it shouldn't also send an email each time.
+
+### onAppear and task modifier
+**Meaning:** SwiftUI modifiers for starting work when a view shows. onAppear runs synchronous code, while task starts an async task that SwiftUI cancels when the view goes away, and can restart it when a given id changes.
+**Usage:** "Load the data in task so the request is canceled if the user backs out."
+**Related:** async let, Task cancellation (Task.isCancelled), SwiftUI view identity (id modifier), scenePhase
+**Plain:** Hooks that say "when this shows up, do this". One can also stop its work when the view leaves.
+**Simple:** Entering a room flips on a kettle, and the smarter version switches it off when you walk out.
+
+### SwiftUI sheet and fullScreenCover
+**Meaning:** Modifiers that present a screen modally when a Boolean or optional item becomes set. A sheet can usually be swiped down and leaves the context visible, while fullScreenCover takes the whole screen.
+**Usage:** "Drive the editor sheet with an optional item so it always gets the right record."
+**Related:** NavigationStack, @State, @Binding, presentationDetents
+**Plain:** Ways to slide a temporary screen over the current one, either partly or completely.
+**Simple:** A note laid on top of your work, versus a screen pulled down that hides the whole desk.
+
+### withAnimation
+**Meaning:** A SwiftUI function that wraps a state change so the resulting view differences animate, with a chosen curve or spring. It animates everything affected by that change.
+**Usage:** "Wrap the toggle in withAnimation and the panel slides instead of jumping."
+**Related:** transition, animation modifier, matchedGeometryEffect, SwiftUI body re-evaluation
+**Plain:** It makes a screen change happen smoothly rather than all at once.
+**Simple:** Dimming lights with a slow turn of the knob instead of flicking the switch.
+
+### matchedGeometryEffect
+**Meaning:** A SwiftUI modifier that links views sharing an id and namespace so that, on a state change, one appears to move and resize into the other. It suits expanding cards and sliding selection indicators.
+**Usage:** "Use matchedGeometryEffect so the thumbnail grows into the header image."
+**Related:** withAnimation, transition, SwiftUI view identity (id modifier), Namespace
+**Plain:** It makes an item seem to glide and grow from one place on screen to another.
+**Simple:** A magician's smooth swap: two different cards, but your eye sees one card travel.
+
+### Identifiable and Hashable
+**Meaning:** Swift protocols used by SwiftUI. Identifiable gives a value a stable id for lists and ForEach. Hashable lets values be compared and hashed, which navigation paths, selections and sets require.
+**Usage:** "Make Product Identifiable with the server ID, not a UUID created on each load."
+**Related:** List and ForEach (SwiftUI), NavigationStack, Codable, IndexPath
+**Plain:** Labels that let an app tell items apart and keep track of which one you picked.
+**Simple:** A passport number identifies the person, and a fingerprint-like code lets you look them up quickly in a file.
+
+### SwiftUI App protocol (@main, WindowGroup)
+**Meaning:** The entry point of a SwiftUI app: a struct marked @main that conforms to App and returns scenes. WindowGroup defines the main window content and can allow several windows on iPad and Mac.
+**Usage:** "Inject the model container on the WindowGroup in the App struct."
+**Related:** AppDelegate, scenePhase, SwiftData, Scene
+**Plain:** The starting point that tells the system what the app shows when it opens.
+**Simple:** The cover page and floor plan of a building: where you enter and which rooms open first.
+
+### scenePhase
+**Meaning:** A SwiftUI environment value reporting whether a scene is active, inactive or in the background. Apps use it to save data, pause timers or refresh when returning.
+**Usage:** "Save the draft when scenePhase changes to background."
+**Related:** SwiftUI App protocol (@main, WindowGroup), UIBackgroundTask (beginBackgroundTask), onAppear and task modifier, app lifecycle
+**Plain:** It tells the app whether you're using it, briefly looking away or have switched to something else.
+**Simple:** A shop knowing if a customer is at the counter, glancing at their phone or gone home.
+
+### UIBackgroundTask (beginBackgroundTask)
+**Meaning:** A request for extra execution time when an iOS app moves to the background, made with beginBackgroundTask. You must call endBackgroundTask when done or when the expiration handler runs, or the system may kill the app.
+**Usage:** "Wrap the final upload in a background task so leaving the app doesn't cut it off."
+**Related:** BGTaskScheduler, background URLSession, app lifecycle, scenePhase
+**Plain:** The app asks the iPhone for a little more time to finish something after you switch away.
+**Simple:** "Just one minute to lock up" as the building closes. Stay too long and security shows you out.
+
+### Operation and OperationQueue
+**Meaning:** Foundation classes for units of work and the queue that runs them, with dependencies between operations, a limit on concurrent work and cancellation. New Swift code often uses structured concurrency instead.
+**Usage:** "The image pipeline uses an OperationQueue with maxConcurrentOperationCount set to three."
+**Related:** DispatchQueue (main queue, global queue), serial vs concurrent queue, Task cancellation (Task.isCancelled)
+**Plain:** An older iPhone system for lining up jobs, deciding their order and how many run at once.
+**Simple:** A workshop job board where painting can't start until sanding is done, and only three benches work.
+
+### DispatchQueue (main queue, global queue)
+**Meaning:** The Grand Central Dispatch object that starts submitted blocks in order of arrival. The main queue runs on the main thread and handles UI, while global queues run work concurrently on background threads.
+**Usage:** "Decode on a global queue, then hop back with DispatchQueue.main.async to update the label."
+**Related:** serial vs concurrent queue, quality of service (QoS classes), MainActor, Grand Central Dispatch
+**Plain:** Lines where an iPhone app leaves tasks. One line updates the screen, others do heavy work out of sight.
+**Simple:** A front counter that only serves customers, and back rooms where the slow preparation happens.
+
+### serial vs concurrent queue
+**Meaning:** A serial queue runs one task at a time in order, which can protect shared data. A concurrent queue starts tasks in order but lets several run at once, so they can finish in any order.
+**Usage:** "Put the cache writes on a serial queue and the race disappears."
+**Related:** DispatchQueue (main queue, global queue), data race safety (Swift 6 language mode), actor, OperationQueue
+**Plain:** One line handles jobs one by one, the other lets several be worked on together.
+**Simple:** A single ticket window versus a row of self-service machines where whoever is quick leaves first.
+
+### quality of service (QoS classes)
+**Meaning:** Priority labels on iOS work, from userInteractive and userInitiated to utility and background. They tell the system how urgent a task is, affecting CPU scheduling and energy use.
+**Usage:** "Give the prefetch utility QoS so it doesn't compete with scrolling."
+**Related:** DispatchQueue (main queue, global queue), priority inversion, TaskPriority, Time Profiler
+**Plain:** Tags that tell the iPhone which jobs matter right now and which can wait.
+**Simple:** Mail marked urgent goes by express, while holiday catalogs can ride the slow truck.
+
+### sync on main queue deadlock
+**Meaning:** Calling DispatchQueue.main.sync while already on the main queue. The caller waits for a block that can't start until the caller finishes, so neither proceeds and the app stops responding or crashes.
+**Usage:** "That crash is a sync on main queue deadlock, the helper is sometimes called from the main thread."
+**Related:** DispatchQueue (main queue, global queue), deadlock, serial vs concurrent queue, watchdog termination
+**Plain:** The screen's worker waits for itself to finish something, so nothing ever happens and the app freezes.
+**Simple:** You lock your car key in the car and wait for yourself to hand it over.
+
+### async let
+**Meaning:** A Swift construct that starts a child task at the point of declaration so several async calls run concurrently, with the results awaited later. Unawaited children are canceled when the scope ends.
+**Usage:** "Use async let for the avatar and the posts, there's no reason to fetch them one after another."
+**Related:** TaskGroup, structured concurrency, Task cancellation (Task.isCancelled), onAppear and task modifier
+**Plain:** Starts several slow jobs together and collects their results when they are needed.
+**Simple:** Starting the laundry and boiling water at the same time, then picking up each when ready.
+
+### Task cancellation (Task.isCancelled)
+**Meaning:** Swift task cancellation is cooperative: canceling only sets a flag. Code must check Task.isCancelled or call Task.checkCancellation, though many system async APIs respond by throwing.
+**Usage:** "The old search keeps running, check Task.isCancelled before applying the results."
+**Related:** async let, onAppear and task modifier, structured concurrency, CancellationError
+**Plain:** Asking a background job to stop only works if the job looks for the request.
+**Simple:** A "please stop" note on a worker's desk does nothing until they glance at it.
+
+### continuation (withCheckedContinuation)
+**Meaning:** A bridge that turns callback or delegate-based APIs into async functions in Swift. The continuation must be resumed exactly once, and the checked version reports misuse.
+**Usage:** "Wrap the old location callback in withCheckedThrowingContinuation and resume on every path."
+**Related:** async and await, delegate pattern, Task cancellation (Task.isCancelled)
+**Plain:** An adapter that lets old "call me back" code be used in the newer waiting style.
+**Simple:** Handing a phone caller a numbered ticket: you must call back once, never twice and never not at all.
+
+### data race safety (Swift 6 language mode)
+**Meaning:** Compile-time checks in the Swift 6 language mode that reject code where mutable data could be accessed from several concurrency domains unsafely. Fixes use actors, MainActor isolation and Sendable types.
+**Usage:** "Switching to Swift 6 mode flagged the shared cache, make it an actor."
+**Related:** actor, Sendable, MainActor, serial vs concurrent queue
+**Plain:** The compiler refuses code where two things might change the same information at once.
+**Simple:** A building rule that won't approve plans where two doors open into the same spot.
+
+### unowned reference
+**Meaning:** A Swift reference that doesn't keep its object alive, like weak, but is assumed to always point to a live object. Accessing it after the object is freed crashes the app.
+**Usage:** "Use weak there, unowned will crash if the request finishes after the screen closes."
+**Related:** capture list ([weak self]), ARC, retain cycle, deinit
+**Plain:** A pointer to something the app doesn't own and expects to still exist. If it doesn't, the app stops.
+**Simple:** Walking into a friend's apartment without knocking because you're sure they still live there.
+
+### capture list ([weak self])
+**Meaning:** Syntax at the start of a Swift closure that controls how it captures values. [weak self] keeps a closure from retaining the object, which prevents retain cycles that would leak screens.
+**Usage:** "The view controller never deallocates, add [weak self] to that observer closure."
+**Related:** unowned reference, retain cycle, deinit, escaping closure (@escaping)
+**Plain:** A note telling a stored piece of code not to hold on tightly to the screen, so it can be cleared away.
+**Simple:** Keeping a friend's phone number rather than holding their arm, so they can leave whenever they like.
+
+### deinit
+**Meaning:** A Swift method on classes that runs just before an instance is freed, when no strong references remain. It is useful for cleanup and for checking that screens are really released.
+**Usage:** "Add a log in deinit and see if the screen goes away after you dismiss it."
+**Related:** ARC, retain cycle, capture list ([weak self]), Allocations and Leaks instruments
+**Plain:** A last message an object sends as it is thrown away.
+**Simple:** The note you leave when checking out of a room: lights off, keys returned.
+
+### escaping closure (@escaping)
+**Meaning:** A closure parameter that may be stored or run after the function has returned, such as a completion handler for a network call. Swift requires the @escaping mark and makes self captures in it explicit in classes.
+**Usage:** "The completion is saved for later, so it has to be @escaping."
+**Related:** capture list ([weak self]), trailing closure, completion handler, retain cycle
+**Plain:** A piece of code handed over to be run later, after the job that received it has finished.
+**Simple:** Leaving instructions with a neighbor to follow when the parcel arrives, long after you've left.
+
+### trailing closure
+**Meaning:** Swift syntax that lets a final closure argument be written after the parentheses, which can be omitted if it is the only argument. SwiftUI's container views rely on it heavily.
+**Usage:** "That VStack block is just a trailing closure building the content."
+**Related:** SwiftUI stacks (VStack, HStack, ZStack), escaping closure (@escaping), result builder
+**Plain:** A neater way of writing code where the last instruction block sits outside the brackets.
+**Simple:** Putting the long attachment after the letter rather than squeezing it into the middle of a sentence.
+
+### enum with associated values
+**Meaning:** A Swift enum whose cases each carry their own data, such as loading, loaded with items or failed with an error. A switch must handle every case, so UI states stay explicit.
+**Usage:** "Model the screen as an enum with associated values instead of three optionals."
+**Related:** sealed class and sealed interface, switch, Result type (Swift Result), guard statement
+**Plain:** A fixed set of choices, each of which can bring its own details along.
+**Simple:** A delivery update is either "on the way, with arrival time" or "failed, with reason", never both.
+
+### guard statement
+**Meaning:** A Swift statement that requires a condition or optional binding to succeed, otherwise its else block must leave the scope. It keeps the normal path unindented and unwrapped values remain available.
+**Usage:** "Start with a guard statement for the missing URL and return early."
+**Related:** optional binding, enum with associated values, if let, throws, try and catch (Swift errors)
+**Plain:** A check at the door: if something needed is missing, stop here and leave.
+**Simple:** No ticket, no entry. Everyone past the gate can be assumed to have one.
+
+### Swift generics
+**Meaning:** Functions and types written with type placeholders, optionally constrained to protocols, so one implementation works with many types while keeping type checking. Arrays, optionals and many SwiftUI APIs use them.
+**Usage:** "Make the loader generic over Decodable so we don't copy it for every endpoint."
+**Related:** protocol, existential type (any keyword), associated type, JSONDecoder
+**Plain:** Writing one piece of code that works for many kinds of things without losing safety.
+**Simple:** A box mold that works for chocolates or soap, but each box holds only one kind.
+
+### existential type (any keyword)
+**Meaning:** A Swift value typed as any Protocol, whose concrete type is only known at runtime. It allows mixed collections but adds indirection and loses some type information compared with generics.
+**Usage:** "Store the services as any Logger, but prefer generics in the hot loop."
+**Related:** Swift generics, protocol, opaque type, dynamic dispatch
+**Plain:** A slot that accepts anything able to do a certain job, without saying exactly what it is.
+**Simple:** Hiring "any licensed driver": flexible, but you only learn who turns up on the day.
+
+### Result type (Swift Result)
+**Meaning:** A Swift enum with success and failure cases, each carrying a value. It is handy for completion handlers and for storing an outcome, while async code usually just returns or throws.
+**Usage:** "The old completion gives a Result, switch on it and handle the failure case."
+**Related:** throws, try and catch (Swift errors), enum with associated values, continuation (withCheckedContinuation)
+**Plain:** A package that holds either what you wanted or the reason it went wrong.
+**Simple:** An envelope from the lab containing either the test result or a note saying why the sample failed.
+
+### throws, try and catch (Swift errors)
+**Meaning:** Swift's error handling: a function marked throws can fail with an Error, callers use try and handle it in do-catch or pass it up. try? turns a failure into nil, and try! crashes on error.
+**Usage:** "Don't use try? on the decode, we lose the reason it failed."
+**Related:** Result type (Swift Result), JSONDecoder, guard statement, Error protocol
+**Plain:** A way for code to report that something went wrong and for the caller to decide what to do.
+**Simple:** A courier who may come back saying "nobody home", and you choose to retry, reroute or tell the sender.
+
+### computed property and property observer (didSet)
+**Meaning:** A computed property works out its value each time it is read and stores nothing. A property observer such as willSet or didSet runs code when a stored property changes.
+**Usage:** "Reload the label in didSet, and make the full name a computed property."
+**Related:** property wrapper, @State, UILabel and UIButton, stored property
+**Plain:** One kind of value is calculated when asked for. The other kind lets you react when someone changes it.
+**Simple:** Age worked out from a birthday each time, versus a thermostat that switches the fan when you move the dial.
+
+### access control (private, internal, public)
+**Meaning:** Swift keywords limiting where code can be used. private restricts to the enclosing declaration and its extensions in the file, internal, the default, to the module, and public or open to other modules.
+**Usage:** "The app can't see your new function from the package, mark it public."
+**Related:** Swift module and import, fileprivate, encapsulation, Swift Package Manager
+**Plain:** Rules for which parts of a program may use which other parts.
+**Simple:** Your diary, the office noticeboard and the shop window: each is visible to a different crowd.
+
+### CodingKeys
+**Meaning:** An enum conforming to CodingKey that maps Swift property names to different keys in encoded data, such as JSON. It also lets you leave properties out, provided they have defaults.
+**Usage:** "Add CodingKeys so user_id maps to userID."
+**Related:** Codable, JSONDecoder, JSONEncoder, keyDecodingStrategy
+**Plain:** A small translation table between the names in the app and the names in the data it receives.
+**Simple:** A list saying that the form's "surname" box is the same thing as your database's "last name".
+
+### JSONDecoder
+**Meaning:** The Foundation class that turns JSON data into Swift types conforming to Decodable, with settings for key and date formats. It throws a DecodingError describing what didn't match.
+**Usage:** "The JSONDecoder fails on the date, set the dateDecodingStrategy."
+**Related:** CodingKeys, Codable, throws, try and catch (Swift errors), URLSession
+**Plain:** A converter that reads data sent over the internet and builds app objects from it. JSON is a common text format for data.
+**Simple:** Unpacking a flat box by its instructions into a finished chair, and complaining when a screw is missing.
+
+### Documents, Caches and tmp directories
+**Meaning:** Folders in an iOS app's sandbox with different rules. Documents holds user data and is backed up, Library/Caches holds recreatable files that the system may delete, and tmp is for short-lived files.
+**Usage:** "Put downloaded thumbnails in Caches, not Documents, or we bloat users' backups."
+**Related:** app sandbox, FileManager, iCloud backup, UserDefaults
+**Plain:** Three drawers in an app: one for things to keep, one for things that can be fetched again and one for scraps.
+**Simple:** Family albums go in the safe, takeout menus go in a drawer, and wrapping paper lies by the trash can.
+
+### NSManagedObjectContext
+**Meaning:** The Core Data workspace where objects are fetched, created and changed, with nothing persisted until save is called. Each context is tied to a queue, so use perform and don't pass its objects across threads.
+**Usage:** "Import on a background context and merge the changes into the view context."
+**Related:** Core Data, NSPredicate, NSPersistentContainer, NSManagedObject
+**Plain:** A working desk for stored app data: you edit copies there and then save them for good.
+**Simple:** Editing a shared draft on your desk. Nothing reaches the archive until you file it.
+
+### NSPredicate
+**Meaning:** A Foundation object describing a filter condition, used in Core Data fetch requests and to filter collections. Pass values as format arguments rather than building the string yourself.
+**Usage:** "Add an NSPredicate to fetch only unread messages."
+**Related:** NSManagedObjectContext, NSFetchRequest, NSSortDescriptor, SwiftData
+**Plain:** A written rule that picks which items to show, such as only the unread ones.
+**Simple:** Telling a librarian "only books published this year", and receiving just those.
+
+### NSObject and @objc
+**Meaning:** NSObject is the root class of most Objective-C based types, and @objc exposes Swift members to the Objective-C runtime. They are needed for selectors, some delegates and key-value observing.
+**Usage:** "The timer target method needs @objc or the selector won't compile."
+**Related:** selector (#selector), Objective-C runtime, method swizzling, KVO
+**Plain:** A base and a label that let newer Swift code be used by Apple's older system.
+**Simple:** Adding your extension to the old office phone directory so the old switchboard can call you.
+
+### selector (#selector)
+**Meaning:** The name of an Objective-C method, written in Swift with #selector, passed so another object can call it later. iOS uses it for target-action on controls, timers, gesture recognizers and notifications.
+**Usage:** "Hook the button with addTarget and a #selector to the save method."
+**Related:** NSObject and @objc, IBOutlet and IBAction, target-action, closure
+**Plain:** A written-down method name that the system can use to call your code when something happens.
+**Simple:** Leaving a note saying "when the bell rings, call the baker" with the job's name on it.
+
+### Objective-C category
+**Meaning:** An Objective-C feature that adds methods to an existing class, even a system one, without subclassing. A method name that clashes with another can override it unpredictably, so prefixes are used.
+**Usage:** "Prefix the methods in that category so they don't collide with a system one."
+**Related:** extension function (Kotlin), Objective-C runtime, method swizzling, Swift extension
+**Plain:** A way to give an existing kind of object extra abilities without rebuilding it.
+**Simple:** Taping a new instruction card to a machine. If two cards share a title, nobody knows which applies.
+
+### method swizzling
+**Meaning:** Exchanging the implementations of two Objective-C methods at runtime, so calls to one run the other's code. Some SDKs use it to hook lifecycle events, and it can cause hard-to-trace conflicts.
+**Usage:** "Two analytics SDKs swizzle viewDidAppear, that's where the double event comes from."
+**Related:** Objective-C runtime, NSObject and @objc, Objective-C category, third-party SDK
+**Plain:** Secretly swapping what two commands do while the app runs. It is powerful and easy to break.
+**Simple:** Swapping the labels on two light switches' wires. Everyone flips the same switch and gets a different lamp.
+
+### Swift module and import
+**Meaning:** A module is a unit of code distributed together, such as an app target, framework or package product. import makes its public declarations available in a file.
+**Usage:** "Split networking into its own module so previews build faster."
+**Related:** access control (private, internal, public), Swift Package Manager, framework, build target
+**Plain:** Code packed as one unit that other code can ask to use.
+**Simple:** A toolbox you bring to the bench: you say which box you want, and only its outside-facing tools are offered.
+
+### Time Profiler
+**Meaning:** The Instruments template that samples an app's call stacks at short intervals to show where CPU time is spent. Profile a release build on a real device for meaningful numbers.
+**Usage:** "Run Time Profiler while scrolling and look at what the main thread is doing."
+**Related:** Instruments, Allocations and Leaks instruments, main thread, hitches
+**Plain:** A measuring tool that shows which parts of an app keep the processor busiest.
+**Simple:** Glancing at a team every few seconds and noting what each is doing, to learn where the day goes.
+
+### Allocations and Leaks instruments
+**Meaning:** Two Instruments tools for memory. Allocations tracks objects created and still alive, and Leaks finds memory that can no longer be reached. Growth that is still referenced, such as a retain cycle or cache, may need the memory graph.
+**Usage:** "Open and close the screen ten times in Allocations and watch whether the count keeps rising."
+**Related:** Instruments, retain cycle, deinit, Memory Graph Debugger
+**Plain:** Tools that show what an app is holding in memory and whether it forgets to let things go.
+**Simple:** Counting the cups in the office each evening to see whether some never come back to the cupboard.
+
+### UIPasteboard
+**Meaning:** The UIKit class for reading and writing the iOS clipboard. iOS tells the user or asks permission when an app reads content copied elsewhere, so read only on a clear user action.
+**Usage:** "Use UIPasteControl or we'll trigger the paste permission prompt at launch."
+**Related:** UIPasteControl, clipboard, privacy, runtime permission
+**Plain:** The iPhone's clipboard. The phone lets you know when an app looks at what you copied.
+**Simple:** Someone peeking at the note in your pocket sets off a little announcement.
+
+### PhotosPicker and PHPicker
+**Meaning:** The system photo choosers on iOS: PHPickerViewController for UIKit and PhotosPicker for SwiftUI. They run outside the app, which receives only the selected items, so no photo library permission is needed.
+**Usage:** "Replace the custom gallery with PhotosPicker and drop the library permission."
+**Related:** Android photo picker, PhotoKit, UIImagePickerController, least privilege (app permissions)
+**Plain:** Apple's own photo chooser, so an app only gets the pictures you tap.
+**Simple:** A waiter brings the menu and you order two dishes. You never walk into their kitchen, nor they into yours.
+
+### UNUserNotificationCenter
+**Meaning:** The iOS class that manages notifications: asking permission, scheduling local ones, reading settings and, through its delegate, handling taps and foreground delivery.
+**Usage:** "Set the UNUserNotificationCenter delegate at launch or we miss the tap."
+**Related:** push notification, AppDelegate, local notification, APNs
+**Plain:** The iPhone's central desk for an app's alerts: permission, timing and what happens when you tap one.
+**Simple:** A secretary who asks if you want reminders, books them and tells the app which one you opened.
+
+### StandBy and Lock Screen widgets
+**Meaning:** iOS places for glanceable widgets beyond the Home Screen. Lock Screen accessory widgets are small and often tinted, while StandBy shows large widgets when a charging iPhone rests on its side. Both come from WidgetKit.
+**Usage:** "Add accessory families so our widget shows on the Lock Screen."
+**Related:** WidgetKit, Live Activities, widget timeline, Dynamic Island
+**Plain:** Little info panels you can read on a locked or charging iPhone without opening the app.
+**Simple:** A clock on the wall you check in passing, rather than taking out your calendar.
+
+### SwiftUI on macOS (AppKit interop)
+**Meaning:** Using SwiftUI to share views between iOS and Mac apps, adapting to windows, menus and pointer input. Where SwiftUI falls short, NSViewRepresentable or NSHostingView connect it with AppKit.
+**Usage:** "The text editor needs AppKit, wrap it in NSViewRepresentable for the Mac target."
+**Related:** AppKit, UIHostingController, SwiftUI App protocol (@main, WindowGroup), Mac Catalyst
+**Plain:** Reusing iPhone app screens on a Mac, and borrowing older Mac parts where needed.
+**Simple:** Taking your home furniture to an office: most fits, but you buy one proper office desk.
+
+### Apple Intelligence (Writing Tools, Image Playground)
+**Meaning:** Apple's system AI features, available on supported devices. Standard text views get Writing Tools for proofreading and rewriting, apps can present Image Playground to generate images and App Intents expose actions to the system.
+**Usage:** "Check availability before showing the Image Playground button, many users' devices don't support it."
+**Related:** App Intents, Siri, on-device model, UIKit
+**Plain:** Apple's built-in smart helpers for writing and pictures, which apps can plug into on newer devices.
+**Simple:** A shared office assistant every department can call on, as long as the building has one.

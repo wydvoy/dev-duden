@@ -368,3 +368,171 @@
 **Related:** mod loading, asset overrides, mod dependency resolution, mod manifest
 **Plain:** When several add-ons change the same thing, the order decides which change you see. Usually the last one wins.
 **Simple:** Painting a wall twice: people see the color that went on last.
+
+### scripting language (script layer)
+**Meaning:** A higher-level language the engine exposes for game logic on top of its native core. It trades some speed for fast iteration and safety, and calls across the boundary have a cost worth watching.
+**Usage:** "Keep the quest logic in script and move only the pathfinding to C++."
+**Related:** script, C++ in engines (native code), Lua, native code and managed code
+**Plain:** An easier programming language used to tell the game what should happen, while the heavy machinery underneath is written in a faster one.
+**Simple:** A director tells actors what to do in plain words, while the crew handles the rigging and power.
+
+### script
+**Meaning:** A code file that gives behavior to an object, level or system in the game. The engine loads it, creates instances and calls its functions at the right moments, often reloading it without rebuilding the engine.
+**Usage:** "Attach the patrol script to the guard and set the waypoints in the editor."
+**Related:** scripting language (script layer), MonoBehaviour (Unity component script), lifecycle callback (ready, update, destroy hooks)
+**Plain:** A short set of instructions attached to something in a game, for example telling a door to open when you come near.
+**Simple:** A card of stage directions handed to one actor: walk here, wait, then wave.
+
+### C++ in engines (native code)
+**Meaning:** C++ is the usual language for engine cores and performance-critical game code because it compiles to machine code and gives direct control over memory layout and threads, on every major platform. The price is longer builds and memory bugs.
+**Usage:** "The animation update is hot enough that we wrote it in C++ instead of script."
+**Related:** native code and managed code, scripting language (script layer), Rust in game engines, heap corruption
+**Plain:** C++ is a programming language that runs very fast and gives fine control, so the heavy parts of many games are written in it.
+**Simple:** A manual gearbox: more control and speed in skilled hands, but easier to get wrong.
+
+### C# scripting
+**Meaning:** Writing game logic in C#, a managed language with garbage collection, as in Unity and Godot's .NET version. Allocating every frame causes collection pauses, so hot code reuses objects.
+**Usage:** "That string concatenation in Update allocates each frame and the GC spikes show it."
+**Related:** native code and managed code, MonoBehaviour (Unity component script), IL2CPP (Intermediate Language To C++), scripting language (script layer)
+**Plain:** C# is a programming language used in several game engines. It tidies up unused memory on its own, which can cause tiny pauses.
+**Simple:** A cleaner who tidies your desk for you is handy, but you have to lift your hands for a moment when they come by.
+
+### Lua
+**Meaning:** A small, fast, embeddable scripting language that runs in a virtual machine inside a C or C++ program. Engines and games use it for gameplay, UI and mods, exposing only the functions they choose.
+**Usage:** "Expose the spawn function to Lua so modders can add waves."
+**Related:** scripting language (script layer), mod support (modding API), LÖVE (Love2D), script sandbox escape
+**Plain:** A tiny programming language that is easy to plug into a game, so parts of it can be changed without rebuilding everything.
+**Simple:** A small slot in an appliance where you can insert your own program card.
+
+### Python in the pipeline
+**Meaning:** Using Python for the tools around the game rather than the running game itself: importing and checking assets, automating editors and digital content tools, and build scripts.
+**Usage:** "Write a Python script that flags textures that aren't a power of two before they get checked in."
+**Related:** scripting language (script layer), rules in spreadsheets (data tables, CSV import), plugin (extension, add-on)
+**Plain:** Python is an easy programming language that game teams use to automate chores, such as preparing and checking art files.
+**Simple:** The helper robot in the workshop that sorts and labels parts before the real building starts.
+
+### Rust in game engines
+**Meaning:** Using Rust, a systems language whose compiler checks prevent many memory and data race errors, for engines and game code. Bevy is a prominent example; the console and middleware ecosystem is thinner than for C++.
+**Usage:** "The borrow checker caught that we were mutating the entity list while iterating it."
+**Related:** Bevy, Rapier (Rust physics engine), C++ in engines (native code), heap corruption
+**Plain:** Rust is a fast programming language that catches many memory mistakes before the game even runs. Some newer engines use it.
+**Simple:** A power tool with a guard that stops it from switching on while your fingers are in the way.
+
+### visual scripting (node scripting)
+**Meaning:** Building logic by connecting nodes in a graph instead of writing text. It lets designers create behavior with immediate structure, but large graphs get hard to read, diff and merge.
+**Usage:** "Use the node graph for the cutscene triggers and keep the damage math in code."
+**Related:** Blueprint (Blueprint visual scripting), scripting language (script layer), script
+**Plain:** Programming by dragging boxes and drawing lines between them, with no typing of code needed.
+**Simple:** Planning a morning on sticky notes with arrows: alarm, then coffee, and if it rains, take an umbrella.
+
+### native code and managed code
+**Meaning:** Native code is compiled to machine instructions and handles its own memory, as in C++. Managed code runs under a runtime that provides garbage collection and safety checks, as in C#. Engines often mix both across a binding layer.
+**Usage:** "Calling into native code for every particle is slower than passing the whole array once."
+**Related:** C++ in engines (native code), C# scripting, ahead-of-time compilation (AOT), native plugin (GDNative, DLL plugin)
+**Plain:** Some code talks to the computer directly and must clean up after itself. Other code runs with a supervisor that does the cleaning.
+**Simple:** Renting a bare flat where you do all the upkeep, or a serviced room where someone cleans for you.
+
+### plugin (extension, add-on)
+**Meaning:** A separately packaged module that adds features to the engine, editor or game, such as a platform SDK, an importer or a tool window. It is enabled per project and depends on the engine version's interfaces.
+**Usage:** "The Steam features come from a plugin, so disable it in the console build."
+**Related:** native plugin (GDNative, DLL plugin), plugin version mismatch (incompatible engine version), GDExtension
+**Plain:** An add-on that gives a game tool a new ability without changing the tool itself.
+**Simple:** A new attachment for a kitchen mixer: the mixer stays the same, and now it can also make pasta.
+
+### native plugin (GDNative, DLL plugin)
+**Meaning:** A compiled library, such as a DLL or shared object, that engine scripts load and call for speed or platform features. It needs a build per platform, and a crash inside it takes the whole game down. GDNative was Godot 3's version.
+**Usage:** "The native plugin has no ARM build, so the game crashes on the phone at load."
+**Related:** GDExtension, native code and managed code, undefined symbol on plugin load (missing export), plugin (extension, add-on)
+**Plain:** A ready-built piece of fast code that a game loads as an add-on. Each kind of device needs its own version.
+**Simple:** A spare part made for one car model: it works great there and doesn't fit another.
+
+### callback
+**Meaning:** A function your code hands to the engine so it can be called when something happens, such as a collision, a finished load or a button press. The object behind it must still exist when the call arrives.
+**Usage:** "Unregister the callback when the enemy dies, or the loader calls into a freed object."
+**Related:** lifecycle callback (ready, update, destroy hooks), collision events (enter, stay, exit), null pointer crash (null reference), script
+**Plain:** You give the game a piece of code and say: run this when that happens.
+**Simple:** Leaving your number at the repair shop so they ring you when your bike is ready.
+
+### lifecycle callback (ready, update, destroy hooks)
+**Meaning:** Functions the engine calls at set stages of an object's life: when it is created or enters the scene, on each update and when it is removed. Setup and cleanup code goes in the matching one.
+**Usage:** "Subscribe in the ready hook and unsubscribe when the node exits, or you get ghost listeners."
+**Related:** Unity event functions (Awake, Start, Update), Godot process callbacks (_process, _physics_process), callback, script
+**Plain:** Moments the game announces for each object, such as born, still running and about to be removed, where code can act.
+**Simple:** A hotel routine: things happen at check-in, every morning of the stay and at check-out.
+
+### ahead-of-time compilation (AOT)
+**Meaning:** Compiling script or managed code to machine code at build time instead of while the game runs. Platforms that forbid JIT require it, and code generated at runtime or found only by reflection may be missing.
+**Usage:** "The serializer works on PC but throws on console, AOT never generated that generic type."
+**Related:** JIT compilation ban (no-JIT platforms), IL2CPP (Intermediate Language To C++), native code and managed code
+**Plain:** All the code is translated into the machine's language before the game ships, not during play. Some devices only allow this.
+**Simple:** Translating a whole speech before the event, rather than sentence by sentence while someone talks.
+
+### JIT compilation ban (no-JIT platforms)
+**Meaning:** A platform rule, common on consoles and iOS, that apps may not generate executable code at run time. Engines must then precompile scripts or run them in an interpreter, which changes performance and rules out some libraries.
+**Usage:** "That Lua library relies on its JIT, on iOS it'll fall back to the interpreter."
+**Related:** ahead-of-time compilation (AOT), IL2CPP (Intermediate Language To C++), scripting language (script layer)
+**Plain:** Some devices don't allow programs to create new code while running, for security. Games must bring everything ready-made.
+**Simple:** An exam where you may bring finished notes but may not write new ones during the test.
+
+### game mod (modification)
+**Meaning:** A player-made change or addition that a game loads, from new textures and maps to new rules through scripts. Engines make mods practical by loading data from separate files that can override the originals.
+**Usage:** "A mod replaced the item table, so check the bug with all mods disabled first."
+**Related:** mod support (modding API), mod conflict, script sandbox escape
+**Plain:** A change to a game made by players, such as new outfits, maps or rules.
+**Simple:** Adding your own homemade cards to a board game so it plays a little differently.
+
+### mod support (modding API)
+**Meaning:** The official means for players to change a game: documented data formats, a scripting interface, tools, load order rules and sometimes a workshop for sharing. A stable API lets mods survive game updates.
+**Usage:** "If we rename that function, every mod using the modding API breaks."
+**Related:** game mod (modification), mod conflict, Lua, deprecated engine API (obsolete call)
+**Plain:** The game's makers provide tools and rules so players can add their own content safely.
+**Simple:** A model kit maker that publishes the sizes of all connectors, so hobbyists can build extra parts that fit.
+
+### mod conflict
+**Meaning:** Two or more mods change the same asset, value or function, or assume incompatible things, so one overwrites the other or the game misbehaves. Load order, merging and conflict detection reduce it.
+**Usage:** "Both mods override the inventory screen, whichever loads last wins."
+**Related:** game mod (modification), mod support (modding API), plugin version mismatch (incompatible engine version)
+**Plain:** Two player-made changes get in each other's way, so something breaks or one of them has no effect.
+**Simple:** Two people rearrange the same drawer their own way, and only the last arrangement survives.
+
+### script sandbox escape
+**Meaning:** A flaw that lets untrusted script or mod code reach files, the network or the process outside its limits. It is prevented by exposing only safe functions, blocking native loading and bytecode, validating inputs and updating the runtime.
+**Usage:** "Don't hand mods the whole OS library, that's an easy sandbox escape."
+**Related:** mod support (modding API), Lua, game mod (modification)
+**Plain:** A mod is supposed to stay inside a fenced area of the game. An escape means it got out and can touch your computer.
+**Simple:** A visitor with a pass for one room finds an unlocked door into the rest of the building.
+
+### expression evaluator (formula field)
+**Meaning:** A small interpreter that computes formulas designers type as data, such as damage from attack and armor. It offers a limited set of variables and functions, and errors should be caught when the data is loaded.
+**Usage:** "The formula field has a typo in the variable name, so every fireball does zero damage."
+**Related:** rules in spreadsheets (data tables, CSV import), scripting language (script layer), Gameplay Ability System (GAS)
+**Plain:** A box where a designer can type a calculation, and the game works it out while running.
+**Simple:** A spreadsheet cell with a formula: change the inputs and the result follows.
+
+### rules in spreadsheets (data tables, CSV import)
+**Meaning:** Keeping game values such as prices, stats and drop rates in tables that designers edit, then importing them as CSV or similar into engine data. Validation at import catches missing IDs and bad numbers early.
+**Usage:** "Change the sword price in the sheet and reimport, don't edit it in code."
+**Related:** expression evaluator (formula field), ScriptableObject, Python in the pipeline
+**Plain:** The game's numbers live in a table like a spreadsheet, so they can be adjusted without programming. CSV means a simple text table separated by commas.
+**Simple:** A café's menu board: changing a price means wiping one entry, not rebuilding the café.
+
+### undefined symbol on plugin load (missing export)
+**Meaning:** A load error where a plugin expects a function or variable that is not provided, because of a missing export, a library not linked or a build against a different engine version.
+**Usage:** "The plugin fails with an undefined symbol, did you forget to export the entry point?"
+**Related:** native plugin (GDNative, DLL plugin), plugin version mismatch (incompatible engine version), GDExtension
+**Plain:** An add-on asks for a piece that isn't there, so it refuses to load.
+**Simple:** Flat-pack instructions call for a screw that isn't in any bag, and assembly stops right there.
+
+### plugin version mismatch (incompatible engine version)
+**Meaning:** A plugin built for one engine version is loaded by another whose interfaces or binary layout differ. It may be rejected, fail to compile or crash, so it must be rebuilt or updated.
+**Usage:** "We upgraded the engine and the audio plugin needs a new build before anything starts."
+**Related:** undefined symbol on plugin load (missing export), deprecated engine API (obsolete call), plugin (extension, add-on)
+**Plain:** An add-on made for an older or newer version of the game tool doesn't fit the one you have.
+**Simple:** A phone case for last year's model: almost the right shape, but the buttons don't line up.
+
+### deprecated engine API (obsolete call)
+**Meaning:** An engine function or class that still works but is marked for removal, usually with a suggested replacement. Compiler warnings flag it, and ignoring them makes later engine upgrades harder.
+**Usage:** "Fix those obsolete call warnings now, the next engine version removes them."
+**Related:** plugin version mismatch (incompatible engine version), mod support (modding API), undefined symbol on plugin load (missing export)
+**Plain:** An old way of doing something that still works for now but will disappear. It is wise to switch to the new way.
+**Simple:** A road that is still open but has a sign saying it closes next year and points to the new route.

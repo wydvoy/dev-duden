@@ -204,3 +204,325 @@ Names for the moves and movement systems players use, from wall jumps to driftin
 **Related:** mixups and okizeme, knockback, invincibility frames, input buffering
 **Plain:** A well-timed button press that gets you back on your feet right after falling.
 **Simple:** Like a judo student who slaps the mat, rolls and is standing again before the thud is over.
+
+### locomotion
+**Meaning:** All the ways a character or player moves through the world: walking, running, jumping, climbing, swimming and vehicles, plus the animation that matches them. In VR it also means the chosen movement method, which affects comfort.
+**Usage:** "Lock down locomotion first, every level size depends on it."
+**Related:** character controller, locomotion animation, jump (jumping), motion sickness
+**Plain:** How you get around in a game.
+**Simple:** On foot, by ladder, swimming or on horseback: each is a different way of moving, and each needs its own rules.
+
+### jump (jumping)
+**Meaning:** The basic leap, defined by its height, distance, time to the top, gravity on the way down and how much you can steer in the air. Designers tune these numbers together, because levels are built around them.
+**Usage:** "Give the jump a faster fall, it feels like we're on the moon."
+**Related:** coyote time, jump buffering, variable jump height, air control
+**Plain:** Making your character leap. How high and how quickly it happens changes how the whole game feels.
+**Simple:** A ball tossed gently hangs in the air, a heavy one drops fast. Game makers pick which feeling they want.
+
+### wall run
+**Meaning:** A move where the character runs along a vertical surface for a short time or distance before falling or jumping off. The game detects a suitable wall, aligns the character to it and reduces gravity meanwhile.
+**Usage:** "Wall run cancels too early on curved walls, check the surface normal every frame."
+**Related:** wall jump and wall slide, parkour system (freerunning), raycast, traversal flow (parkour line)
+**Plain:** Running sideways along a wall for a moment.
+**Simple:** Like a skateboarder carried along a curved wall by speed: slow down and you drop.
+
+### vault (vaulting)
+**Meaning:** A quick move over a low obstacle such as a fence or table without a full jump. The game checks obstacle height and depth and that there is room beyond, then plays a matched animation.
+**Usage:** "The vault triggers on crates with a wall behind them, check the landing space first."
+**Related:** parkour system (freerunning), motion warping, ledge grab, raycast
+**Plain:** Hopping over something low without stopping.
+**Simple:** Putting one hand on a fence and swinging your legs over it.
+
+### parkour system (freerunning)
+**Meaning:** Movement code that reads the surroundings and picks a fitting climb, vault, slide or jump, often from a single held button, then blends animations to match the exact geometry.
+**Usage:** "The parkour system needs clearly tagged ledges, or it grabs random pipes."
+**Related:** vault (vaulting), wall run, motion warping, traversal flow (parkour line)
+**Plain:** A system that lets your character flow over walls, roofs and obstacles without you controlling every hand and foot.
+**Simple:** You say "go forward", and the character works out whether to hop, climb or slide, like someone who knows the route.
+
+### strafing (sidestep)
+**Meaning:** Moving sideways or diagonally while continuing to face forward, so the player can dodge and keep aiming. Characters need matching side-step animations, and diagonal input must be normalized to avoid extra speed.
+**Usage:** "Diagonal strafing is faster than running, normalize the movement vector."
+**Related:** counter-strafing, strafe acceleration (air strafing), animation blend space, vector normalization
+**Plain:** Stepping left or right while still looking ahead.
+**Simple:** A goalkeeper shuffling along the goal line without ever turning away from the ball.
+
+### walk speed and run speed
+**Meaning:** The base movement values of a character. Together with acceleration they set how the game feels, and they fix travel times, jump distances and therefore how big levels need to be.
+**Usage:** "If we raise run speed now, every gap in the game changes."
+**Related:** level metrics testing (walk time), locomotion, movement speed stat (move speed bonus), acceleration
+**Plain:** How fast your character moves when walking and when running.
+**Simple:** A town that takes ten minutes to stroll across takes far less at a sprint, so speed decides how big it feels.
+
+### backpedal speed (slower backwards movement)
+**Meaning:** A reduced speed when moving away from the facing direction. It stops players from retreating while attacking as fast as pursuers, and matches how backward movement looks and feels.
+**Usage:** "Lower backpedal speed so melee enemies can actually catch a shooter."
+**Related:** kiting, strafing (sidestep), walk speed and run speed, game balance
+**Plain:** Your character walks backwards more slowly than forwards.
+**Simple:** You can jog forward easily, but walking backwards you go carefully, so someone can catch up.
+
+### movement speed stat (move speed bonus)
+**Meaning:** A character value that items and effects raise or lower. Because speed helps with dodging, chasing and escaping at once, games often cap it or reduce the value of stacked bonuses.
+**Usage:** "Everyone builds move speed first, add diminishing returns."
+**Related:** diminishing returns, buff and debuff, soft cap, walk speed and run speed
+**Plain:** A number that says how fast your character is, which gear and effects can change.
+**Simple:** Light running shoes help in tag both to catch others and to get away, which is why everyone wants them.
+
+### jetpack
+**Meaning:** A movement ability giving upward thrust while a button is held, usually limited by fuel or heat that recharges on the ground. It opens vertical routes, which level and combat design must account for.
+**Usage:** "With the jetpack, half our walls aren't walls anymore."
+**Related:** hover, air control, resource meter, out of bounds
+**Plain:** A device that lets your character fly upward for a short while until it runs out.
+**Simple:** Like holding your breath underwater: it works for a short while, then you need a break before doing it again.
+
+### hover
+**Meaning:** An ability that holds a character or vehicle in the air for a short time or slows its fall to almost nothing. It gives time to aim a landing or cross a gap.
+**Usage:** "Let the hover end with a little warning flicker so players aren't dropped by surprise."
+**Related:** jetpack, glide, air control, cooldown
+**Plain:** Floating in the air for a moment instead of falling.
+**Simple:** Like a hummingbird pausing beside a flower before moving on.
+
+### bounce pad (jump pad, launch pad)
+**Meaning:** A surface that throws the player up or across on contact, with a set velocity or an arc to a target point. Designers often limit air control during flight so the landing is reliable.
+**Usage:** "Set the jump pad to a target position instead of a raw force, so landings don't drift."
+**Related:** trigger volume, projectile motion, air control, traversal flow (parkour line)
+**Plain:** A spot that flings you into the air when you step on it.
+**Simple:** A trampoline aimed at a balcony: step on it and you land up there every time.
+
+### conveyor belt
+**Meaning:** A floor or surface that adds its own velocity to anything standing on it. The character controller has to combine that with player movement and decide whether the speed carries over when jumping off.
+**Usage:** "You lose the conveyor momentum when you jump, that feels wrong."
+**Related:** moving platform, character controller, momentum-based movement, moving hazard timing
+**Plain:** A moving floor that carries you along.
+**Simple:** The moving walkway at an airport: walk with it and you're fast, walk against it and you barely advance.
+
+### ice physics (slippery floor)
+**Meaning:** Movement with very low friction or deceleration, so the character starts, turns and stops slowly and keeps sliding. It is usually a surface property that changes the movement values.
+**Usage:** "Ice should slide, but still give a bit of steering or it feels broken."
+**Related:** physics material, friction, momentum-based movement, surface type
+**Plain:** A slippery floor where your character keeps gliding after you let go.
+**Simple:** Walking in socks on a polished floor: you can't stop exactly where you want.
+
+### quicksand and mud (movement slowing terrain)
+**Meaning:** Ground that lowers speed or jump height, or slowly pulls the character under. Clear visuals and an escape method keep it a fair obstacle, and it can force route choices in fights.
+**Usage:** "Halve the speed in mud and disable the dash there."
+**Related:** surface type, trigger volume, buff and debuff, hazard
+**Plain:** Sticky or sinking ground that makes you slow.
+**Simple:** Wading through deep snow: every step takes longer, so you think about walking around it.
+
+### ladder dismount (climb exit)
+**Meaning:** The transition off a ladder at the top or bottom: detecting the end, playing the right animation and placing the character safely on the floor without snapping, falling or getting stuck.
+**Usage:** "The top dismount drops you back down the shaft, move the exit point forward."
+**Related:** climbing system, character controller, root motion, snagging (geometry snag)
+**Plain:** Getting off a ladder cleanly at either end.
+**Simple:** The last step of a ladder onto a roof is the awkward one, and games have to handle it on purpose.
+
+### rope swing
+**Meaning:** Hanging from a rope and swinging like a pendulum, where input adds momentum and the release moment decides the direction and distance of the jump. It is often simulated simply rather than with a full physics rope.
+**Usage:** "Give a little release boost, players miss the ledge by a hair."
+**Related:** grappling hook, momentum-based movement, pendulum motion, coyote time
+**Plain:** Swinging on a rope and letting go at the right moment to fly across.
+**Simple:** On a playground swing, jumping off at the front of the swing carries you farthest.
+
+### ledge drop (drop down, hang)
+**Meaning:** A deliberate way to leave an edge, such as turning to hang from it before letting go. It shortens the fall, prevents accidental drops and lets players peek at what is below.
+**Usage:** "Crouching at an edge should hang, not just walk off."
+**Related:** ledge grab, fall damage, leap of faith, camera framing
+**Plain:** Lowering yourself carefully over an edge instead of jumping off.
+**Simple:** Sitting on a wall and hanging by your hands first makes the drop to the ground much shorter.
+
+### fall damage
+**Meaning:** Health lost when landing after falling too far or too fast, often scaled between a safe height and a lethal one. It adds risk to height, and games with much vertical movement sometimes remove it.
+**Usage:** "Base fall damage on landing speed, so the glide cancels it properly."
+**Related:** ledge drop (drop down, hang), jump (jumping), health system, level metrics testing (walk time)
+**Plain:** Your character gets hurt by falling from high up.
+**Simple:** Hopping off a chair is fine, jumping off a garage roof is not.
+
+### triple jump (combo jump)
+**Meaning:** A chain where jumps timed right after each landing grow stronger, with the third reaching much higher. It rewards rhythm and momentum and is a known move in 3D platformers.
+**Usage:** "The window for the triple jump is too strict, widen it a few frames."
+**Related:** double jump, momentum-based movement, jump buffering, movement tech (advanced movement)
+**Plain:** Three jumps in a row, each timed right, with the last one the biggest.
+**Simple:** Bouncing on a trampoline: each well-timed bounce takes you higher than the one before.
+
+### charged jump (hold to jump higher)
+**Meaning:** A jump whose strength builds while the button is held and launches on release, often with a meter or crouching pose. It adds planning and vulnerability, unlike a jump that starts instantly.
+**Usage:** "Show the charge with a squash animation so players know when it's full."
+**Related:** variable jump height, button hold (long press), jump (jumping), squash and stretch
+**Plain:** Hold the button to gather power, then let go to leap higher.
+**Simple:** Pulling back a spring: the longer you pull, the farther it shoots.
+
+### air dodge
+**Meaning:** A quick evasive move performed in mid-air, often with brief invulnerability and a limit of one per jump. Fighting and action games balance it so airborne players aren't helpless or untouchable.
+**Usage:** "Reset the air dodge on landing only, not when you get hit."
+**Related:** dodge roll, invincibility frames, double jump and dash (air dash), recovery
+**Plain:** Darting out of the way while you're still in the air.
+**Simple:** A basketball player twisting mid-jump to avoid a blocker.
+
+### b-hop cap (bunny hop limiter)
+**Meaning:** A rule that limits the speed gained by jumping again the instant you land, for example by clamping velocity or adding a landing penalty. It keeps chained jumps from outrunning the intended maximum.
+**Usage:** "Without a b-hop cap, players cross the map in seconds."
+**Related:** bunny hopping, strafe acceleration (air strafing), movement tech (advanced movement), friction
+**Plain:** A limit that stops players from getting faster and faster by hopping constantly.
+**Simple:** A speed governor on a scooter: you can keep pushing, but it won't go past the limit.
+
+### strafe acceleration (air strafing)
+**Meaning:** Gaining speed or curving sharply in mid-air by holding a strafe key while turning the view the same way. It grew from how some shooter engines add air velocity and is now often kept on purpose.
+**Usage:** "Air strafing works because the speed check only looks along the input direction."
+**Related:** bunny hopping, b-hop cap (bunny hop limiter), surfing (ramp surfing), air control
+**Plain:** A trick where steering and looking sideways in the air makes you go faster.
+**Simple:** A sailboat can pick up speed by angling across the wind rather than running straight with it.
+
+### counter-strafing
+**Meaning:** Briefly pressing the opposite direction key to cancel momentum and stop faster than by releasing. In tactical shooters where moving spoils accuracy, it lets a player shoot accurately sooner.
+**Usage:** "He counter-strafes before every shot, that's why his first bullet lands."
+**Related:** strafing (sidestep), movement accuracy penalty, deceleration, tactical shooter
+**Plain:** Tapping the other way to stop at once, so your aim is steady.
+**Simple:** Sliding left on a slippery floor, a quick push to the right stops you sooner than just waiting.
+
+### noclip movement (ghost movement)
+**Meaning:** A mode where the character or camera ignores collision and gravity and flies anywhere. Developers use it for debugging and inspecting levels, and spectator cameras work similarly.
+**Usage:** "Fly over with noclip and check what's under the floor."
+**Related:** debug console, free camera, spectator mode, collision detection
+**Plain:** Flying freely through walls and floors, mainly used by developers to look around.
+**Simple:** Like drifting through a house as a ghost to check the wiring behind the walls.
+
+### click to move
+**Meaning:** A control scheme where clicking a spot sends the character there using pathfinding. It is common in strategy games and top-down role-playing games and needs clear feedback for unreachable places.
+**Usage:** "Show a marker where they clicked, and snap it to the nearest walkable point."
+**Related:** pathfinding, navigation mesh, tap to move (touch movement), point-and-click adventure
+**Plain:** You click on a place and your character walks there by itself.
+**Simple:** Telling a taxi driver the address and letting them choose the streets.
+
+### tap to move (touch movement)
+**Meaning:** Touch control where tapping a destination makes the character path there. The game has to tell movement taps apart from taps on objects and buttons and forgive imprecise fingers.
+**Usage:** "Give enemies a bigger tap area, or tap to move walks you into them."
+**Related:** click to move, virtual joystick, pathfinding, touch input (touchscreen gestures)
+**Plain:** Touch a spot on the screen and your character goes there.
+**Simple:** Pointing at a chair and asking a friend to sit there, instead of guiding each step.
+
+### grid-based movement (tile movement)
+**Meaning:** Movement where characters occupy cells and travel from one cell to a neighboring one, often with a short animation between. It makes collision, range and turn rules simple and exact.
+**Usage:** "Check the target tile before starting the step, not halfway through."
+**Related:** tile map, turn-based combat, A* pathfinding, hex grid
+**Plain:** The world is divided into squares, and you move square by square.
+**Simple:** Like pieces on a chessboard: always on one square, never halfway between two.
+
+### eight-direction movement
+**Meaning:** 2D movement restricted to up, down, left, right and the four diagonals, matching a D-pad and letting sprites use a limited set of facing animations. Diagonal speed should be normalized.
+**Usage:** "With eight directions we only draw five facings and mirror the rest."
+**Related:** D-pad (directional pad), sprite sheet, vector normalization, grid-based movement (tile movement)
+**Plain:** Your character can go in eight set directions, like the points of a simple compass.
+**Simple:** A compass showing only north, northeast, east and so on, with nothing in between.
+
+### twin-stick movement
+**Meaning:** A scheme where one stick moves the character and the other independently aims or fires, allowing movement one way while shooting another. It is typical of top-down shooters.
+**Usage:** "Keep the twin-stick aim when the move stick is idle, don't snap back to forward."
+**Related:** analog stick, dead zone, top-down shooter, aim assist
+**Plain:** One thumb moves you and the other chooses where you point.
+**Simple:** Walking past a friend while waving at someone behind you: feet go one way, arm points another.
+
+### momentum-based movement
+**Meaning:** Movement where velocity builds and fades through acceleration, friction and slopes instead of jumping to full speed. Skill lies in keeping and redirecting speed, which makes levels play differently at different paces.
+**Usage:** "Don't zero the velocity on landing, this is momentum-based."
+**Related:** acceleration, friction, traversal flow (parkour line), movement tech (advanced movement)
+**Plain:** Speed builds up gradually and carries on, so you have to plan your stops and turns.
+**Simple:** Pushing a full shopping cart: slow to start, and it wants to keep rolling at the corner.
+
+### skating and grinding (rail grinding)
+**Meaning:** Sliding along rails, cables or edges, where the character snaps to a path and gains or keeps speed. The game follows a spline and handles balance, tricks and jumping off.
+**Usage:** "Widen the snap range on rails, players keep landing just beside them."
+**Related:** spline, momentum-based movement, snap to target, traversal flow (parkour line)
+**Plain:** Riding along a rail or edge, often quickly and with tricks.
+**Simple:** A skateboard locked onto a handrail, following it down the stairs.
+
+### surfing (ramp surfing)
+**Meaning:** Sliding along steep ramps that are too slanted to stand on, steering in the air controls to keep and gain speed. It emerged from certain shooter physics and became its own map type.
+**Usage:** "Make the surf ramps smooth, any seam stops you dead."
+**Related:** strafe acceleration (air strafing), bunny hopping, movement tech (advanced movement), snagging (geometry snag)
+**Plain:** A trick of gliding along the side of a steep slope to go very fast.
+**Simple:** Like a surfer riding the face of a wave: you can't stand still there, but you can steer and speed up.
+
+### vehicle camera and steering assist
+**Meaning:** Helpers that make game driving manageable: a chase camera that smoothly follows and looks into corners, and steering that limits angle at high speed or gently corrects slides. Real cars give cues that a screen can't.
+**Usage:** "Reduce the steering angle at speed, the car spins out on a tap."
+**Related:** camera smoothing, vehicle physics, racing assists (traction control, braking line), dead zone
+**Plain:** The game helps you steer and moves the view so driving isn't too hard.
+**Simple:** Training wheels you barely notice: they stop a small twitch from tipping you over.
+
+### handbrake turn
+**Meaning:** Locking the rear wheels so the back of the car loses grip and swings around a tight corner. Games often tune tire grip specially during the handbrake to make the slide easy to start and recover.
+**Usage:** "Drop rear grip harder while the handbrake is held, it barely slides."
+**Related:** drifting, vehicle physics, tire friction, racing assists (traction control, braking line)
+**Plain:** Pulling the handbrake so the car slides its rear around a sharp bend.
+**Simple:** Running past a lamppost and grabbing it to whip yourself around the corner.
+
+### racing assists (traction control, braking line)
+**Meaning:** Optional aids such as traction control, anti-lock brakes, auto braking, steering help and a colored line showing where to slow down. They widen the audience, and players turn them off as they improve.
+**Usage:** "Let each assist be toggled separately, not just easy or hard."
+**Related:** racing line, vehicle physics, accessibility options, difficulty settings
+**Plain:** Helpers you can switch on to make driving easier, like a painted line showing the best way.
+**Simple:** Parking sensors in a real car: you still drive, but you get help at the tricky moment.
+
+### nitro boost (turbo)
+**Meaning:** A temporary burst of extra acceleration in racing games, limited by a gauge or pickups and often refilled by drifting or risky driving. Timing its use is the main decision.
+**Usage:** "Fill the nitro meter from drifts so there's a reason to take corners sideways."
+**Related:** drifting, resource meter, pickup, rubber banding
+**Plain:** A short rush of extra speed that you can use up and recharge.
+**Simple:** Standing up on the pedals for a hard sprint: fast, but you can't keep it up.
+
+### boat handling (buoyant vehicle movement)
+**Meaning:** Movement for watercraft: buoyancy at several points follows the waves, drag replaces tire grip and steering responds slowly and mostly while moving. It needs wider turns and more open routes than cars.
+**Usage:** "Sample buoyancy at four corners so the boat actually pitches on waves."
+**Related:** buoyancy, water physics, vehicle physics, drag
+**Plain:** How boats float, drift and turn in a game, which is slower and looser than driving.
+**Simple:** Turning a canoe: you keep gliding forward for a while before the new direction takes hold.
+
+### mount stamina (riding)
+**Meaning:** A limited meter on a rideable animal that drains while galloping or jumping and refills at slower pace. It stops constant top speed and gives travel a light resource decision.
+**Usage:** "Don't drain mount stamina in towns or on roads, it only annoys people."
+**Related:** stamina system, mount, fast travel, resource meter
+**Plain:** Your riding animal gets tired if you make it run flat out for too long.
+**Simple:** A horse can gallop for a stretch, then needs to slow to a trot and catch its breath.
+
+### recall (return to base)
+**Meaning:** An ability that teleports a character to base or a home point after a channeled delay that can be interrupted by damage. Common in MOBAs, it adds a timing risk to healing and shopping.
+**Usage:** "Their mid is recalling, push the tower now."
+**Related:** MOBA, channeling, fast travel, cooldown
+**Plain:** A move that sends you home after a short wait, as long as nobody interrupts you.
+**Simple:** Calling a ride home: it takes a moment to arrive, and if you get pulled away you must call again.
+
+### portal movement (linked portals)
+**Meaning:** Two connected openings where entering one makes you exit the other, keeping or rotating your velocity. The game must transform position, direction and camera and often renders the view through the portal.
+**Usage:** "Rotate the velocity by the exit portal's orientation, or you fly out sideways."
+**Related:** teleportation, render texture, quaternion, momentum-based movement
+**Plain:** Step into one doorway and come out of another somewhere else, still moving.
+**Simple:** A mail chute that drops a ball in the cellar and sends it out of a wall upstairs at the same speed.
+
+### size change (shrink and grow)
+**Meaning:** An ability that scales the character to fit through gaps, press heavy switches or reach new places. Collision, camera, speed, jump and physics mass all need adjusting, and growing requires enough free space.
+**Usage:** "Block regrowing under low ceilings, or you end up stuck inside the geometry."
+**Related:** character controller, collision detection, ability gating, environmental puzzle
+**Plain:** Making your character tiny or huge to get into places or solve puzzles.
+**Simple:** Small enough to slip through a mouse hole, but you can't become big again while still inside it.
+
+### burrowing and phasing (pass through terrain)
+**Meaning:** Abilities that let a character travel underground or through solid objects for a while. The game switches off selected collisions, shows where the character is and makes sure it reappears in a valid spot.
+**Usage:** "If the burrow ends inside a rock, push the mole out to the last free point."
+**Related:** noclip movement (ghost movement), collision layers, ability gating, out of bounds
+**Plain:** A power to dig under things or slip through walls.
+**Simple:** A mole goes under the fence instead of around it, but has to come up on open ground.
+
+### movement tech (advanced movement)
+**Meaning:** Skilled techniques that combine or exploit movement rules to go faster or farther, such as cancels and momentum tricks. Some are designed, others discovered by players, and developers must decide whether to keep them.
+**Usage:** "That wall cancel is movement tech now, patching it out will upset the speedrunners."
+**Related:** animation canceling, bunny hopping, speedrunning, emergent gameplay
+**Plain:** Clever ways of moving that expert players learn and practice.
+**Simple:** Like taking stairs two at a time while swinging around the banister: same stairs, far quicker once mastered.
+
+### auto-run (run lock)
+**Meaning:** A toggle that keeps the character moving forward without holding a key or stick, used for long journeys and as an accessibility aid. Any backward input or opening combat normally cancels it.
+**Usage:** "Bind auto-run, nobody wants to hold the stick across the whole desert."
+**Related:** accessibility options, click to move, input remapping, fast travel
+**Plain:** A switch that makes your character keep running so your hand can rest.
+**Simple:** Cruise control in a car: it keeps going until you take over again.

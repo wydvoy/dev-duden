@@ -596,3 +596,101 @@ Terms for measuring, hunting and fixing cost. Every claim here should be backed 
 **Related:** profiling, hot path, YAGNI (you aren't gonna need it), benchmark
 **Plain:** Spending effort making something faster before checking whether it is actually slow, often making it more complicated for no benefit.
 **Simple:** Tuning your bike's gears for a race before checking whether you're even entered in one.
+
+### performance
+**Meaning:** How well software uses time and resources for its job: speed of response, work done per second, and memory, processor, network and battery use. It is judged against what users need and measured, not guessed.
+**Usage:** "The feature is correct, but performance on old phones isn't good enough to release."
+**Related:** latency, throughput, profiling, optimization
+**Plain:** How fast a program feels and how much of the computer it uses while doing its work.
+**Simple:** Two delivery drivers bring the same parcel. One is quicker and burns less fuel.
+
+### optimization
+**Meaning:** Changing code, data or settings so a program runs faster or uses fewer resources without changing what it does. Measure first to find the real bottleneck, because guessed improvements often add complexity for little gain.
+**Usage:** "Profile it before any optimization, I don't think the loop is the slow part."
+**Related:** profiling, bottleneck, benchmark, premature optimization
+**Plain:** Making a program quicker or lighter while it still gives the same results.
+**Simple:** Keeping the tools you use daily on the desk, not in the basement, so each job takes less walking.
+
+### benchmark
+**Meaning:** A repeatable test that measures speed or resource use under defined conditions, so versions or options can be compared. Results mislead if the workload doesn't resemble real use or the runs aren't comparable.
+**Usage:** "Run the benchmark before and after, otherwise we're just guessing it got faster."
+**Related:** profiling, performance, baseline, load testing
+**Plain:** A fair, repeatable speed test for software or hardware.
+**Simple:** Runners timed on the same track over the same distance, so the numbers can be compared.
+
+### lazy loading (lazy evaluation)
+**Meaning:** Putting off loading or computing something until it is actually needed, such as images further down a page or a value nobody has asked for yet. It speeds up startup but can cause a delay at first use.
+**Usage:** "Lazy load the charts, most people never scroll that far."
+**Related:** eager loading, caching, code splitting, startup time
+**Plain:** Don't fetch or work out something until someone wants it.
+**Simple:** A streaming site loads a film only when you press play, not every film on the front page.
+
+### eager loading
+**Meaning:** Loading or computing data up front, before it is requested, for example fetching related records in the same query. It avoids later delays and repeated round trips but may load things that are never used.
+**Usage:** "Eager load the authors, otherwise we run one query per post."
+**Related:** lazy loading, N+1 query problem, caching, preloading
+**Plain:** Getting everything ready at the start so nothing has to be fetched later.
+**Simple:** Packing all your lunch and snacks in the morning, even if you might not eat the apple.
+
+### response time
+**Meaning:** The time from sending a request until the answer arrives, including network travel, waiting in queues and processing. Averages hide slow cases, so teams also watch percentiles such as the 95th or 99th.
+**Usage:** "Average response time looks fine, but one request in twenty takes three seconds."
+**Related:** latency, percentile, throughput, timeout
+**Plain:** How long you wait between asking a program for something and getting it.
+**Simple:** The seconds between pressing an elevator button and the doors opening.
+
+### memory footprint (memory usage)
+**Meaning:** The amount of memory a program occupies while running, including code, data and buffers. A large footprint can cause slowdowns from swapping, get a process killed or raise hosting costs.
+**Usage:** "Loading the whole file doubles our memory footprint, read it line by line."
+**Related:** memory leak, heap, garbage collection, profiling
+**Plain:** How much of the computer's working memory a program takes up.
+**Simple:** How much table space a hobby needs while you're doing it: a crossword takes little, a big puzzle covers everything.
+
+### resource leak (file handle leak)
+**Meaning:** A program acquires something limited, such as a file handle, socket or database connection, and never releases it. Use builds up until opening more fails, often only after long running.
+**Usage:** "The connection pool runs dry every afternoon, we have a leak in the error path."
+**Related:** memory leak, connection pool, too many open files, garbage collection
+**Plain:** The program borrows things from the computer and forgets to give them back.
+**Simple:** People take shopping carts and never return them until none are left at the entrance.
+
+### busy waiting (polling loop)
+**Meaning:** Repeatedly checking in a tight loop whether something has happened, which keeps the processor occupied while nothing gets done. Usually it is better to block, use events or at least sleep between checks.
+**Usage:** "That while loop is busy waiting and pins a whole core."
+**Related:** polling, event-driven programming, sleep, blocking call
+**Plain:** A program keeps asking "is it ready yet?" without a pause and wastes the computer's power.
+**Simple:** Standing at the oven staring at the timer instead of doing something else until it beeps.
+
+### minification and bundling
+**Meaning:** Minification strips comments and unneeded characters and shortens names to shrink web files. Bundling combines many source files into a few. A build tool does both, and source maps let you still debug the original code.
+**Usage:** "The error points to line one of a minified bundle, upload the source maps."
+**Related:** source map, build tool, tree shaking, compression
+**Plain:** Squeezing and packing a website's code files so they download faster.
+**Simple:** Removing the air from clothes and packing them into one suitcase instead of carrying each item.
+
+### queueing (queue length)
+**Meaning:** Work waiting in line because everything that could handle it is busy. Waiting time grows sharply as a system nears full use, and a steadily growing queue means work arrives faster than it is finished.
+**Usage:** "The handler is quick, the delay is all queueing before a worker picks the job up."
+**Related:** message queue, throughput, backpressure, worker
+**Plain:** Tasks have to wait their turn when all the helpers are occupied.
+**Simple:** A checkout line: each customer takes two minutes, but with ten ahead you wait twenty.
+
+### real-time system (hard, soft real-time)
+**Meaning:** A system that must respond within a set deadline, not merely fast on average. In hard real-time a missed deadline is a failure, as in a brake controller, while in soft real-time it only lowers quality, as in video playback.
+**Usage:** "This is hard real-time, so nothing in that loop may pause for an unpredictable time."
+**Related:** deadline, latency, jitter, real-time operating system (RTOS)
+**Plain:** A system where an answer that comes too late counts as wrong.
+**Simple:** An airbag has to inflate in time. A late one is useless, however well it inflates.
+
+### best effort
+**Meaning:** A service or operation that tries to succeed but makes no promise about delivery, speed or completion. The caller must accept losses or add its own checks and retries where they matter.
+**Usage:** "The analytics events are best effort, losing a few is fine."
+**Related:** UDP, retry, service level agreement (SLA), delivery guarantee
+**Plain:** "We'll try, but nothing is guaranteed."
+**Simple:** Leaving a flyer on a door: it will probably be read, but nobody promised.
+
+### resource contention (noisy neighbor)
+**Meaning:** Several processes or customers competing for the same processor, disk, network or lock, so each one slows down. On shared hardware a noisy neighbor is another tenant whose heavy use eats the capacity you expected.
+**Usage:** "Same code, twice as slow on that host, looks like a noisy neighbor."
+**Related:** lock contention, virtual machine, throttling, capacity planning
+**Plain:** Others using the same equipment leave less of it for you, so your work slows down.
+**Simple:** One flatmate's long shower leaves everyone else with a trickle of lukewarm water.

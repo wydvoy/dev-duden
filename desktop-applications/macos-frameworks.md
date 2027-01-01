@@ -573,3 +573,612 @@
 **Related:** launchd, launch agent, launch daemon, systemd
 **Plain:** The command for controlling background programs on a Mac.
 **Simple:** A stage manager's headset for telling crew when to start, stop or report.
+
+### Xcode (Mac app development)
+**Meaning:** Apple's development environment for Mac apps: editor, build system, Interface Builder, debugger, Instruments profiler and tools for signing, notarizing and submitting. It runs only on macOS.
+**Usage:** "Open the project in Xcode, check the signing tab and archive a release build."
+**Related:** xcodebuild, Interface Builder, Swift, notarization
+**Plain:** Apple's main program for making Mac apps, from writing the code to packaging it for users.
+**Simple:** A workshop with every tool on one bench: you design, build, test and box your product there.
+
+### Swift (macOS)
+**Meaning:** Apple's compiled, type-safe language and the usual choice for new Mac apps, used with SwiftUI and AppKit. It works alongside existing Objective-C code in the same project, so older apps can move over file by file.
+**Usage:** "Write the new preferences window in Swift and leave the old document code in Objective-C for now."
+**Related:** SwiftUI, AppKit, Objective-C
+**Plain:** The programming language Apple recommends today for building Mac apps.
+**Simple:** Renovating a house one room at a time: new rooms get the new material, old ones stay as they are.
+
+### Objective-C (macOS)
+**Meaning:** An object-oriented extension of C with message passing, long the main language for Mac apps and still behind much of AppKit. Developers meet it in older codebases, system headers and wrappers around C or C++ libraries.
+**Usage:** "That AppKit sample is Objective-C, but the method names translate almost one to one to Swift."
+**Related:** Swift, AppKit, bridging header
+**Plain:** The older programming language of Apple computers, still found inside many Mac apps and the system itself.
+**Simple:** An old house's wiring: newer additions look different, but much still runs through the original cables.
+
+### app delegate (NSApplicationDelegate)
+**Meaning:** The object that receives application-wide events from AppKit, such as finished launching, files or URLs to open, reopening from the Dock and a request to quit. Apps put their startup and shutdown behavior there.
+**Usage:** "Handle the dropped file in the app delegate's open URLs method, not in the window."
+**Related:** delegate, applicationShouldTerminate, run loop, AppKit
+**Plain:** The one object in a Mac app that the system tells about big moments such as starting, opening a file or quitting.
+**Simple:** A receptionist for the whole app: every message addressed to "the company" lands on their desk first.
+
+### Interface Builder (storyboard, .xib, .nib)
+**Meaning:** Xcode's visual editor for AppKit interfaces. It saves layouts as XML .xib or storyboard files, which the build compiles into nib form that is loaded at run time.
+**Usage:** "Don't resolve the storyboard merge conflict by hand, redo the change in Interface Builder."
+**Related:** outlet and action, Auto Layout, Xcode
+**Plain:** A drag-and-drop editor for designing Mac windows. Its files describe what goes where.
+**Simple:** Arranging furniture on a floor plan, and the movers later set up the real room exactly that way.
+
+### outlet and action (IBOutlet, IBAction)
+**Meaning:** The two connections between Interface Builder and code. An outlet is a property that points to an interface object so code can change it, and an action is a method a control calls when the user operates it.
+**Usage:** "The button does nothing because the IBAction was never connected in the storyboard."
+**Related:** Interface Builder, target-action, AppKit
+**Plain:** Wires between what you see in a window and the code: one lets code change an item, the other lets an item trigger code.
+**Simple:** Pressing a doorbell makes the bell ring: that is an action. The wire the house uses to light up the doorbell button is an outlet.
+
+### target-action
+**Meaning:** The Cocoa mechanism where a control or menu item stores a target object and a method, and calls it when activated. With no target set, the action travels up the responder chain until an object handles it.
+**Usage:** "Leave the menu item's target empty so the action goes to whichever document window is active."
+**Related:** responder chain, outlet and action, menu validation
+**Plain:** Each button remembers whom to tell and what to ask for when it is clicked.
+**Simple:** A "Copy" request with no name on it gets passed along until someone who has something selected takes it.
+
+### delegate (Cocoa delegate pattern)
+**Meaning:** A helper object that a framework object, such as a window or table view, asks for decisions or informs about events. You implement protocol methods in it instead of subclassing the control.
+**Usage:** "Set the window's delegate and return false from windowShouldClose if there are unsaved changes."
+**Related:** app delegate, protocol, data source
+**Plain:** An assistant object that a part of the screen consults, for example to ask whether it may close.
+**Simple:** A window is about to close and asks its assistant: "Any unsaved work? Should I really?"
+
+### NotificationCenter (NSNotification)
+**Meaning:** Foundation's broadcast system inside one app process: one object posts a named notification and every registered observer receives it, without the two knowing each other. It is unrelated to the notification banners users see.
+**Usage:** "Post a notification when the theme changes and let every open window redraw itself."
+**Related:** observer pattern, KVO, delegate
+**Plain:** A way for one part of an app to announce news that other parts can choose to listen for.
+**Simple:** An announcement over the office speakers: whoever cares reacts, the rest carry on.
+
+### KVO (key-value observing)
+**Meaning:** A Cocoa mechanism for being told when a particular property of an object changes. The property must be KVO compliant, which in Swift usually means an Objective-C visible dynamic property.
+**Usage:** "Observe the progress object's fraction with KVO and update the bar from there."
+**Related:** NotificationCenter, Cocoa bindings, @Observable
+**Plain:** Asking to be alerted whenever one specific value in the program changes.
+**Simple:** Watching a single parcel's tracking page: you hear the moment its status changes, and nothing about other parcels.
+
+### run loop (NSRunLoop, CFRunLoop)
+**Meaning:** The loop on a thread that waits for input, timers and other sources and dispatches them. The main run loop drives a Mac app's events, so long work on it freezes the interface, and timers can pause during menu tracking unless scheduled in common modes.
+**Usage:** "The timer stops while the menu is open, add it to the run loop in common modes."
+**Related:** main thread, event loop, Timer, spinning beach ball
+**Plain:** The app's endless cycle of waiting for something to happen, handling it and waiting again.
+**Simple:** A store clerk serving one customer at a time: if one takes ten minutes, the line stands still.
+
+### autorelease pool (@autoreleasepool)
+**Meaning:** A scope that collects Objective-C objects marked for later release and releases them when it ends. The main run loop provides one per cycle; loops creating many temporary objects, or background threads you manage, need their own.
+**Usage:** "Wrap each image in an @autoreleasepool, or memory climbs until the batch finishes."
+**Related:** ARC, memory footprint, run loop
+**Plain:** A basket for short-lived data that gets emptied at a set moment, which frees the memory.
+**Simple:** Clearing the table after each course instead of stacking every dirty plate until dinner ends.
+
+### Core Foundation (CF types, toll-free bridging)
+**Meaning:** Apple's C library of basic types such as CFString and CFArray, used by many lower-level Mac APIs. Toll-free bridging lets certain CF types be used directly as their Foundation counterparts, with ownership rules you must state correctly.
+**Usage:** "This API returns a CFString, take ownership properly when you bridge it or it leaks."
+**Related:** Foundation, ARC, CFRunLoop
+**Plain:** An older, lower-level set of building blocks in macOS. Some of them can be swapped directly with the newer ones.
+**Simple:** One key that opens two doors: the same object works in the old room and the new one.
+
+### Mac Catalyst
+**Meaning:** Apple's technology for building a Mac version of an iPad app from the same project, using UIKit. The app can be adapted with Mac menus, window behavior and control styles, but still differs from a pure AppKit app.
+**Usage:** "We turned on Mac Catalyst and got a working build, now we need real menus and keyboard shortcuts."
+**Related:** UIKit, AppKit, Designed for iPad app on Mac
+**Plain:** A way to turn an iPad app into a Mac app without writing it all again.
+**Simple:** Turning a delivery van into a camper: the same vehicle, with a bed and a kitchen added for its new use.
+
+### Designed for iPad app on Mac
+**Meaning:** An iPad app that runs unchanged on Apple silicon Macs, offered through the Mac App Store unless the developer opts out. It needs no separate Mac build, but touch-based design can feel awkward with mouse and keyboard.
+**Usage:** "Test it as a Designed for iPad app on a Mac, or opt out if the camera flow breaks there."
+**Related:** Mac Catalyst, Apple silicon, Mac App Store
+**Plain:** Newer Macs can run many iPad apps as they are, without the developer changing anything.
+**Simple:** A tablet game appears in a window on your laptop, and your mouse stands in for your finger.
+
+### Metal (macOS)
+**Meaning:** Apple's low-level API for using the GPU for drawing and computation. Mac apps use it directly for custom rendering such as editors and visualizations, and SwiftUI and Core Animation build on it underneath.
+**Usage:** "The waveform view is too slow in Core Graphics, let's draw it with Metal."
+**Related:** MetalKit view, shader, GPU
+**Plain:** Apple's way for programs to give work straight to the graphics chip, for fast drawing and calculations.
+**Simple:** Instead of painting thousands of dots one by one, you hand the job to a team that paints them all at once.
+
+### MetalKit view (MTKView)
+**Meaning:** A view from Apple's MetalKit framework that provides a drawable surface for Metal and calls your delegate to render each frame. It can redraw continuously or only when asked, which saves energy in ordinary apps.
+**Usage:** "Set the MTKView to draw on demand, we don't need sixty frames of a static chart."
+**Related:** Metal, delegate, CADisplayLink
+**Plain:** A ready-made area in a Mac window where graphics drawn by the graphics chip appear.
+**Simple:** A canvas already set on an easel: you only do the painting, not the carpentry.
+
+### Core Image (CIFilter)
+**Meaning:** Apple's framework for image processing. You chain CIFilter objects such as blur or color adjustment, and Core Image combines them and renders the result, usually on the GPU, only when needed.
+**Usage:** "Chain the exposure and blur CIFilters and render once, don't export after every step."
+**Related:** Metal, CIImage, image processing
+**Plain:** A built-in toolbox of photo effects that Mac apps can use.
+**Simple:** Stacking colored glass in front of a lamp: you see the combined effect when the light goes through.
+
+### AVFoundation (Mac media apps)
+**Meaning:** Apple's framework for playing, capturing, editing and exporting audio and video. A Mac app uses it for a player, a recorder or a converter, and needs the user's permission before using the camera or microphone.
+**Usage:** "Use an AVFoundation export session for the conversion instead of bundling another encoder."
+**Related:** AVPlayer, Core Audio, camera permission
+**Plain:** Apple's ready-made tools for working with sound and video in apps.
+**Simple:** A screen recorder app uses it to take the picture and sound and save them as one video file.
+
+### Core Audio (Audio Unit, AUv3)
+**Meaning:** The low-level audio system of Apple platforms. Audio Units are its plugins for effects and instruments, and AUv3 packages them as app extensions that music apps can load.
+**Usage:** "Ship the reverb as an AUv3 so it loads inside people's music software."
+**Related:** App extension, AVFoundation, audio latency
+**Plain:** The part of the Mac that handles sound at a very detailed level. An Audio Unit is a sound add-on for music programs.
+**Simple:** A guitar effect pedal in software: you slot it into your recording app and the sound changes.
+
+### Core Text
+**Meaning:** Apple's low-level engine for laying out and drawing text: fonts, glyphs, lines and complex scripts. Most apps use higher-level text views, while custom editors and renderers use it for precise control.
+**Usage:** "TextKit is too slow for our log viewer, so we lay out the visible lines with Core Text."
+**Related:** TextKit, glyph, font fallback
+**Plain:** The part of the Mac that decides where every letter goes when text is drawn.
+**Simple:** A typesetter placing each letter by hand, so lines break and accents sit exactly right.
+
+### NSEvent (event monitor)
+**Meaning:** AppKit's object describing a key press, click, scroll or gesture. A local event monitor sees events headed to your app, and a global one observes events sent to other apps, which may require user permission for keyboard input.
+**Usage:** "Add a local NSEvent monitor to catch Escape before the text field swallows it."
+**Related:** responder chain, Input Monitoring permission, global hotkey
+**Plain:** The record of something you did with mouse or keyboard. An app can also ask to watch these as they happen.
+**Simple:** A popup closes when you click somewhere else, because the app noticed that click.
+
+### NSWindow style mask (titled, closable, fullSizeContentView)
+**Meaning:** The set of flags that defines a Mac window's frame and abilities: title bar, close, minimize and resize, and whether content extends under the title bar with fullSizeContentView. A borderless window has none of the title bar flags.
+**Usage:** "Add fullSizeContentView to the style mask and make the title bar transparent for that edge-to-edge look."
+**Related:** NSWindow, traffic light buttons, NSToolbar
+**Plain:** A list of switches that says what a window looks like and what you can do with it.
+**Simple:** Ordering a window with options: tick "can close", tick "can resize", leave "has a title" off.
+
+### traffic light buttons (standardWindowButton)
+**Meaning:** The red, yellow and green close, minimize and zoom buttons of a Mac window. Code reaches them with standardWindowButton to hide or move them, and custom title bars must leave room for them.
+**Usage:** "Our custom header overlaps the traffic light buttons, add some left padding."
+**Related:** NSWindow style mask, custom title bar, NSToolbar
+**Plain:** The three colored dots in the corner of every Mac window for closing, shrinking and enlarging it.
+**Simple:** If you design your own window top, leave a parking space for the three dots.
+
+### NSToolbar (unified toolbar)
+**Meaning:** AppKit's native toolbar of buttons, search fields and other items, which users can often customize. In the unified style it shares one strip with the title bar, as in many Apple apps.
+**Usage:** "Use NSToolbar rather than a row of custom buttons, then overflow and customization come for free."
+**Related:** NSWindow style mask, toolbar item, traffic light buttons
+**Plain:** The strip of buttons at the top of a Mac window, built the standard way.
+**Simple:** Shrink the window and the buttons that no longer fit move into a little overflow menu by themselves.
+
+### NSSplitViewController (sidebar on Mac)
+**Meaning:** The AppKit controller for side-by-side resizable panes. A split item marked as a sidebar gets the standard appearance, collapsing behavior and toolbar alignment users know from Finder and Mail.
+**Usage:** "Make the file list a sidebar item in the NSSplitViewController and collapsing works out of the box."
+**Related:** NSToolbar, NSOutlineView, NavigationSplitView
+**Plain:** The standard way to give a Mac window a side list next to the main content.
+**Simple:** A mail window: folders on the left, messages on the right, and a divider you can drag.
+
+### NSCollectionView
+**Meaning:** AppKit's view for showing many items in a grid or another flexible arrangement, reusing item views as you scroll. A layout object decides the placement and a data source supplies the content.
+**Usage:** "The photo grid stutters, check that NSCollectionView is reusing items and we load thumbnails off the main thread."
+**Related:** data source, NSTableView, virtualization
+**Plain:** A Mac building block for showing lots of similar things, such as pictures, in rows and columns.
+**Simple:** A contact sheet of photos that only prints the pictures you're currently looking at.
+
+### NSAlert
+**Meaning:** AppKit's standard alert dialog with a message, explanation, icon and buttons. It is usually presented as a sheet attached to the window it concerns, and can offer a "don't ask again" checkbox.
+**Usage:** "Show the delete warning as an NSAlert sheet on that window, not as a floating dialog."
+**Related:** sheet, modal dialog, NSOpenPanel and NSSavePanel
+**Plain:** The standard Mac warning or question box.
+**Simple:** "Do you want to save your changes?" sliding down from the top of the window you're closing.
+
+### NSOpenPanel and NSSavePanel
+**Meaning:** The standard Mac dialogs for choosing files to open and where to save. In a sandboxed app they run outside the app, and the user's choice grants access to exactly those files.
+**Usage:** "Let the user pick the folder in an NSOpenPanel, then store a security-scoped bookmark."
+**Related:** App Sandbox, security-scoped bookmark, NSAlert
+**Plain:** The usual "Open" and "Save" windows. Picking a file there also gives a restricted app permission to use it.
+**Simple:** A librarian fetches exactly the book you point at; you never get the key to the whole archive.
+
+### NSPasteboard
+**Meaning:** The AppKit object behind copy, paste and drag and drop. It can hold the same content in several types, such as rich text and plain text, and the receiving app takes the best one it understands.
+**Usage:** "Write both HTML and plain text to the NSPasteboard so pasting into a terminal still works."
+**Related:** drag and drop, Uniform Type Identifier, clipboard
+**Plain:** The Mac's clipboard: the holding place for what you copy or drag.
+**Simple:** You copy a table, and a spreadsheet pastes cells while a note app pastes plain words.
+
+### NSImage (SF Symbols)
+**Meaning:** NSImage is AppKit's image class, able to hold several representations for different resolutions. It can also load SF Symbols, Apple's set of icons that scale and match text weight.
+**Usage:** "Use the SF Symbol for the toolbar icon, it adapts to dark mode without extra assets."
+**Related:** asset catalog, template image, NSToolbar
+**Plain:** How Mac apps handle pictures. SF Symbols is a large set of ready-made icons from Apple.
+**Simple:** Icons that grow and thicken along with the text next to them, like letters in a font.
+
+### asset catalog (Assets.xcassets)
+**Meaning:** A folder in an Xcode project that manages images, icons and named colors, with variants for resolution or light and dark appearance. The build compiles it into an optimized file inside the app bundle.
+**Usage:** "Define the accent color in the asset catalog with a dark variant instead of hardcoding it."
+**Related:** application icon, app bundle, dark mode
+**Plain:** An organized drawer in the project for all its pictures and colors.
+**Simple:** Ask for "background color" and you get the light or dark one, depending on the user's setting.
+
+### application icon (AppIcon, Icon Composer)
+**Meaning:** The picture representing a Mac app in Finder and the Dock. It is supplied in the AppIcon set of the asset catalog or, for the newer layered design, as a file made with Apple's Icon Composer tool.
+**Usage:** "Redo the application icon in Icon Composer so the layers look right on the newest macOS."
+**Related:** asset catalog, Liquid Glass, Dock
+**Plain:** The little picture you click to start an app.
+**Simple:** A book cover: it has to be recognizable both large on a table and tiny on a shelf.
+
+### Liquid Glass
+**Meaning:** Apple's translucent interface design introduced with macOS 26 Tahoe and its sibling systems. Toolbars, sidebars and controls refract the content behind them; apps using standard components pick up much of it when built with the newer SDK, while custom controls need checking.
+**Usage:** "Our custom toolbar background fights with Liquid Glass, remove it and let the system draw it."
+**Related:** SwiftUI, NSToolbar, application icon
+**Plain:** A newer Apple look where bars and buttons seem made of glass, showing what is behind them.
+**Simple:** A frosted glass pane over a photo: you see the colors underneath shifting as you scroll.
+
+### NSUndoManager (UndoManager)
+**Meaning:** The Cocoa class that records how to reverse each action and replays it for Undo and Redo. Document apps register an inverse operation with every change, and the Edit menu and unsaved state follow from that.
+**Usage:** "Register the delete with the UndoManager, or Cmd+Z will skip right past it."
+**Related:** NSDocument, Edit menu, command pattern
+**Plain:** The part of a Mac app that remembers your steps so you can take them back.
+**Simple:** A trail of breadcrumbs: each step leaves a note on how to walk it back.
+
+### window restoration (NSWindowRestoration)
+**Meaning:** The AppKit mechanism that reopens an app's windows with their state after a quit or restart, if system settings ask for it. Each window saves identifying data, and a restoration class recreates it at next launch.
+**Usage:** "The inspector window doesn't come back after reboot, it has no window restoration set up."
+**Related:** NSWindow, NSDocument, application state
+**Plain:** When you restart your Mac, apps can bring back the windows you had open, where you left them.
+**Simple:** A desk left exactly as it was: same papers open, same positions, next morning.
+
+### NSScreen
+**Meaning:** AppKit's description of each connected display: its frame, the visible area excluding menu bar and Dock, and its scale factor. Apps use it to place windows, and the list changes when monitors are plugged in or removed.
+**Usage:** "Clamp the saved window position to an NSScreen that still exists, the external monitor may be gone."
+**Related:** backing scale factor, window restoration, Retina display
+**Plain:** The information a Mac app gets about each screen: how big it is and where windows can go.
+**Simple:** You unplug your monitor, and a good app moves its stranded window back onto the laptop screen.
+
+### open command (macOS open)
+**Meaning:** The macOS terminal command that opens files, folders, URLs and apps as if double-clicked. Options choose the app (-a), start a new instance (-n) or pass arguments (--args).
+**Usage:** "Launch the build with open so it behaves like a Finder launch, not like a child of your terminal."
+**Related:** Launch Services, URL scheme, app bundle
+**Plain:** A typed command that does what double-clicking does.
+**Simple:** Type open followed by a photo's name, and the photo appears in your usual viewer.
+
+### window level (NSWindow.Level)
+**Meaning:** The layer that decides which windows sit above which, regardless of which is active. Normal, floating, status bar and screen saver are examples, used for palettes, overlays and always-on-top windows.
+**Usage:** "Set the mini player's window level to floating so it stays above the editor."
+**Related:** NSWindow, collection behavior, always on top
+**Plain:** A setting that says how high a window floats over the others.
+**Simple:** Papers on a desk with a few trays above it: whatever is in a higher tray stays visible.
+
+### collection behavior (NSWindow.CollectionBehavior)
+**Meaning:** Flags that control how a window behaves with Spaces, full screen and Mission Control, such as appearing on all Spaces or being allowed beside a full-screen app.
+**Usage:** "Add canJoinAllSpaces to the collection behavior so the timer follows the user between desktops."
+**Related:** window level, Spaces, full screen mode
+**Plain:** Settings that decide whether a window stays on one virtual desktop or shows up everywhere.
+**Simple:** A wall clock hangs in one room; a wristwatch comes with you to every room.
+
+### activation policy (regular, accessory, prohibited)
+**Meaning:** The setting that decides how a Mac app presents itself. Regular apps appear in the Dock with a menu bar, accessory apps have no Dock icon but can show windows and take focus, and prohibited apps cannot be activated at all.
+**Usage:** "Switch the menu bar utility to accessory, then the Dock icon disappears but its settings window still works."
+**Related:** LSUIElement, menu bar app, Dock
+**Plain:** Whether an app shows up in the row of icons at the bottom of the screen and can come to the front.
+**Simple:** A shop with a sign, a side door without a sign, or a back room nobody can enter.
+
+### applicationShouldTerminate
+**Meaning:** The app delegate method AppKit calls before quitting. It can allow, cancel or delay termination; when delaying, the app must later reply to say whether it may quit. A forced kill never calls it.
+**Usage:** "Return terminate later from applicationShouldTerminate while the upload finishes, then reply."
+**Related:** app delegate, graceful shutdown, Force Quit
+**Plain:** The Mac asks the app "may I close you now?" and the app can say yes, no or wait.
+**Simple:** You press Quit during an upload, and the app asks for a moment to finish before closing.
+
+### applicationWillFinishLaunching
+**Meaning:** An app delegate method called before launch is complete and before pending open events are delivered. Apps use it to register handlers that must exist early, such as for a URL that started the app.
+**Usage:** "Register the Apple event handler in applicationWillFinishLaunching, or the first deep link is lost."
+**Related:** app delegate, applicationDidFinishLaunching, deep link
+**Plain:** An early moment during startup where the app can get ready before anything asks it to do work.
+**Simple:** Setting up the mailbox before moving in, so the first letter has somewhere to go.
+
+### quit vs close window (macOS)
+**Meaning:** On macOS closing a window and quitting an app are separate actions. Many apps keep running with no windows until the user chooses Quit, and should reopen a window when their Dock icon is clicked.
+**Usage:** "Don't exit on last window close on Mac, users expect quit vs close window to behave natively."
+**Related:** app delegate, Dock, close to tray, Command key conventions
+**Plain:** On a Mac, the red button usually only closes the window. The app stays open until you quit it.
+**Simple:** Shutting a book is not the same as leaving the library: you're still there, ready to open another.
+
+### app menu (About, Settings, Quit menu)
+**Meaning:** The bold menu named after the app, next to the Apple menu. Users expect About, Settings, Services, the Hide commands and Quit there, so ports from other systems should move those items into it.
+**Usage:** "Move Preferences out of the File menu into the app menu, and call it Settings."
+**Related:** menu bar, Command key conventions, Edit menu
+**Plain:** The first menu at the top of the screen with the app's own name, where you find its settings and the quit command.
+**Simple:** Every Mac app puts "Quit" in the same spot, like light switches beside the door.
+
+### Command key conventions (Cmd+, and Cmd+W)
+**Meaning:** The standard Mac shortcuts built on the Command key, such as Cmd+Q to quit, Cmd+W to close a window, Cmd+, for settings and Cmd+Z to undo. Cross-platform apps need to map Ctrl shortcuts to these.
+**Usage:** "Cmd+, doesn't open our settings, Mac users will notice that in the first minute."
+**Related:** app menu, keyboard shortcut, menu accelerator
+**Plain:** The usual keyboard shortcuts on a Mac. They use the Command key where Windows mostly uses Control.
+**Simple:** Like pedals in cars: drivers expect the brake in the same place, whatever the brand.
+
+### Edit menu (Mac menu roles, copy and paste menu items)
+**Meaning:** On macOS, shortcuts such as Cmd+C and Cmd+V reach the focused field through Edit menu items. Webview-based apps without that menu, often created from predefined menu roles, can find that copy and paste stop working.
+**Usage:** "Paste is broken only in the Mac build, we removed the default menu and lost the Edit roles."
+**Related:** responder chain, app menu, webview
+**Plain:** The menu with Cut, Copy and Paste. On a Mac the keyboard shortcuts for them depend on it being there.
+**Simple:** Remove the switch panel and the lamps still exist, but nothing turns them on.
+
+### Dock menu (applicationDockMenu)
+**Meaning:** The menu shown when a user right-clicks an app's Dock icon. An app can add its own entries, such as a new window or recent items, by returning a menu from applicationDockMenu.
+**Usage:** "Add 'New Note' to the Dock menu so people don't have to switch to the app first."
+**Related:** app delegate, Dock, jump list
+**Plain:** The shortcuts that appear when you right-click an app's icon at the bottom of the screen.
+**Simple:** Right-click the music app and choose "Pause" without opening its window.
+
+### Shortcuts app actions (App Intents on Mac)
+**Meaning:** Actions a Mac app exposes to Apple's Shortcuts, Spotlight and Siri through the App Intents framework. Each intent declares its parameters and what it does, so users can combine it with other apps' actions.
+**Usage:** "Expose 'Export as PDF' as an App Intent and people can batch it in Shortcuts."
+**Related:** App Intents, Shortcuts, AppleScript
+**Plain:** Ways to let people automate an app: its features become blocks they can chain together.
+**Simple:** One shortcut: take today's photos, resize them with your app, then email them.
+
+### WidgetKit (macOS widgets)
+**Meaning:** Apple's framework for widgets, built in SwiftUI, that appear on the Mac desktop or in Notification Center. The widget is an app extension that supplies a timeline of snapshots the system displays, not a continuously running view.
+**Usage:** "The widget shows old numbers because we never ask WidgetKit to reload the timeline."
+**Related:** App extension, app group container, SwiftUI
+**Plain:** Small information tiles from an app that sit on your Mac screen, such as weather or tasks.
+**Simple:** A printed timetable on the wall that gets swapped at set times, not a live camera.
+
+### StoreKit (Mac in-app purchase)
+**Meaning:** Apple's framework for selling purchases and subscriptions inside apps. Mac App Store apps use it to list products, buy them, verify transactions and restore previous purchases.
+**Usage:** "The Mac App Store build uses StoreKit, the direct download keeps our own license keys."
+**Related:** Mac App Store, receipt validation, license key
+**Plain:** The tool that lets a Mac app from Apple's store sell upgrades or subscriptions inside the app.
+**Simple:** The checkout counter inside the app, run by Apple, where you buy the "Pro" version.
+
+### NetworkExtension (VPN and filter apps)
+**Meaning:** Apple's framework for apps that provide VPN tunnels, proxies, DNS settings or content filters. It requires specific entitlements and user approval, and on the Mac often runs as an app or system extension.
+**Usage:** "Our VPN client needs the NetworkExtension entitlement, the old kernel extension approach is out."
+**Related:** system extension, entitlement, kernel extension
+**Plain:** The official way for a Mac app to steer or filter internet traffic, for example as a VPN (a private tunnel).
+**Simple:** A checkpoint your traffic passes, set up only after you agree to it.
+
+### IOKit
+**Meaning:** Apple's framework for communicating with hardware drivers and devices. Mac apps use it to find USB or HID devices, read power and battery information and create power assertions that delay sleep.
+**Usage:** "Use IOKit to get notified when our USB dongle is plugged in."
+**Related:** DriverKit, caffeinate, hidapi
+**Plain:** A part of macOS that lets programs talk to the machine's hardware and plugged-in gadgets.
+**Simple:** A switchboard: ask it for the connected devices, and it puts you through to the right one.
+
+### Hypervisor framework (Virtualization framework)
+**Meaning:** Two Apple frameworks for virtual machines. Hypervisor gives low-level access to the CPU's virtualization support, while Virtualization is a higher-level API that sets up Linux or macOS guests with virtual disks, network and display.
+**Usage:** "Use the Virtualization framework for the Linux sandbox, we don't need to write a machine emulator."
+**Related:** virtual machine, entitlement, Apple silicon
+**Plain:** Apple's built-in tools for running a computer inside your computer.
+**Simple:** A Linux system running in a window on your Mac, as if it were just another app.
+
+### Endpoint Security (Mac security client)
+**Meaning:** Apple's C API for security products to observe, and in some cases block, system events such as process launches and file access. Using it requires a special entitlement from Apple, and it usually runs as a system extension.
+**Usage:** "The antivirus vendor moved from a kernel extension to Endpoint Security."
+**Related:** system extension, entitlement, Full Disk Access
+**Plain:** The official channel for Mac security software to watch what programs are doing.
+**Simple:** A security guard who may see who enters and stop some, but only with a badge issued by Apple.
+
+### FileManager (NSFileManager)
+**Meaning:** The Foundation class for creating, moving, copying and deleting files and for finding standard folders such as Application Support and Caches. It returns correct paths for both sandboxed and non-sandboxed apps.
+**Usage:** "Ask FileManager for the Application Support URL instead of building the path from the home folder."
+**Related:** Application Support folder, App Sandbox, URL
+**Plain:** The Mac's standard helper for handling files and folders from within an app.
+**Simple:** Ask it where the app's storage drawer is, rather than guessing which cupboard it's in.
+
+### app group container (Group Containers)
+**Meaning:** A folder under the user's Library that apps and extensions from the same developer team can share, granted by an app group entitlement. It is how a sandboxed app and its widget or helper exchange data.
+**Usage:** "The widget can't see the data because it's still in the app's private container, move it to the app group."
+**Related:** App Sandbox, App extension, entitlement, WidgetKit
+**Plain:** A shared folder that an app and its companion pieces are all allowed to use.
+**Simple:** A shared shelf between roommates, while each still has a private room.
+
+### App extension (.appex on Mac)
+**Meaning:** A separate bundle inside an app, ending in .appex, that the system loads to add a feature elsewhere, such as a share action, widget or Quick Look preview. It runs in its own sandboxed process with limited memory and lifetime.
+**Usage:** "The share sheet entry is an appex, so debug that process, not the main app."
+**Related:** app bundle, app group container, XPC, WidgetKit
+**Plain:** A small add-on that comes with an app and lets one of its features appear in other places on the Mac.
+**Simple:** Installing a photo app also adds a "Send to this app" button in other apps' share menus.
+
+### Safari Web Extension
+**Meaning:** A Safari browser extension built with the common WebExtensions APIs and shipped inside a Mac app. The user installs the app and then enables the extension in Safari's settings, and it can message its native app.
+**Usage:** "We converted the Chrome extension into a Safari Web Extension and wrapped it in a small Mac app."
+**Related:** App extension, native messaging host, WebExtensions
+**Plain:** An add-on for Apple's web browser that arrives as part of a normal Mac app.
+**Simple:** A password app installs, and with one switch it can also fill in forms in your browser.
+
+### NSAppleEventsUsageDescription
+**Meaning:** The Info.plist key holding the text shown when an app asks permission to control another app with Apple events. Without it the request fails, and hardened runtime apps also need the matching automation entitlement.
+**Usage:** "Our AppleScript silently does nothing, add NSAppleEventsUsageDescription and the entitlement."
+**Related:** Apple events, Info.plist, hardened runtime, TCC
+**Plain:** The sentence that explains to the user why one app wants to operate another.
+**Simple:** "This app wants to control your mail program to create a draft." You press Allow or Don't Allow.
+
+### local network permission (macOS Sequoia)
+**Meaning:** The consent macOS has required since Sequoia before an app may discover or contact devices on the local network. If refused, connections to printers, servers or other LAN devices fail, often with unclear errors.
+**Usage:** "Discovery finds nothing on Sequoia, check that the local network permission wasn't denied."
+**Related:** local network, Bonjour, privacy prompt
+**Plain:** The Mac asks before letting an app look for other devices in your home or office network.
+**Simple:** The app can't find your speaker until you answer "Allow" to the question about your network.
+
+### Input Monitoring permission
+**Meaning:** The macOS privacy setting that an app needs to read keyboard input while other apps are in front, for example through an event tap or HID access. The user grants it in Privacy & Security.
+**Usage:** "The text expander gets no key events until Input Monitoring is switched on."
+**Related:** Accessibility permission, event tap, global hotkey, TCC
+**Plain:** Consent to let an app notice what you type even when you're using a different app.
+**Simple:** Someone may only read over your shoulder if you've clearly said it's fine.
+
+### app management permission (App Management)
+**Meaning:** The macOS privacy control that an app needs to modify or delete other apps installed on the Mac, with exceptions for software signed by the same developer team or explicitly allowed by the app. Updaters and cleanup tools run into it.
+**Usage:** "The updater fails because the helper is signed by a different team and hits App Management."
+**Related:** TCC, code signing, updater
+**Plain:** The Mac only lets one app change or remove another if you allow it.
+**Simple:** A cleaner may clean your apartment but needs your okay before throwing away your neighbor's parcel.
+
+### damaged and can't be opened
+**Meaning:** A Gatekeeper message that usually means a downloaded, quarantined app fails its signature check: it is unsigned on Apple silicon, was altered after signing or was packaged wrongly. Proper signing and notarization prevents it.
+**Usage:** "Users get 'damaged and can't be opened' because the zip step broke the signature."
+**Related:** Gatekeeper, notarization, quarantine attribute, code signing
+**Plain:** The Mac refuses to open a downloaded app because its seal doesn't check out. The file often isn't actually broken.
+**Simple:** A parcel with a torn security seal gets rejected, even if the contents are fine.
+
+### unidentified developer warning
+**Meaning:** The Gatekeeper warning for an app that is not signed with a Developer ID and notarized. The system blocks the normal launch, and the user must deliberately approve it in Privacy & Security settings.
+**Usage:** "Get a Developer ID certificate and notarize, so nobody sees the unidentified developer warning."
+**Related:** Gatekeeper, Developer ID, notarization
+**Plain:** A warning that the Mac can't confirm who made an app, so it won't just open it.
+**Simple:** A stranger at the door without ID: you'd have to decide on purpose to let them in.
+
+### xcode-select (Command Line Tools)
+**Meaning:** A command that shows or switches which developer tools macOS uses, and installs Apple's Command Line Tools with xcode-select --install. Those provide compilers, headers and git without the full Xcode.
+**Usage:** "The native module won't build, run xcode-select --install first."
+**Related:** Xcode, xcodebuild, clang
+**Plain:** A small command for installing or choosing Apple's basic programming tools.
+**Simple:** Before you can build anything, you fetch the toolbox, and this tells the Mac which toolbox to use.
+
+### xcodebuild (archive and export)
+**Meaning:** The command-line interface to Xcode's build system. In release pipelines, its archive action creates an .xcarchive and -exportArchive turns that into a signed app or package for distribution.
+**Usage:** "CI runs xcodebuild archive, then exports with the Developer ID options and notarizes."
+**Related:** Xcode, notarization, code signing, continuous integration
+**Plain:** A way to build and package an Apple app by typing commands, so a machine can do it automatically.
+**Simple:** The same steps you'd click through in the editor, written as a recipe a build server follows every time.
+
+### provisioning profile (Mac)
+**Meaning:** A file from Apple that ties an app ID and signing certificates to the restricted entitlements the app may use. Mac apps need one for capabilities such as push notifications or iCloud; simple directly distributed apps often need none.
+**Usage:** "The app is killed at launch because the entitlement isn't in the embedded provisioning profile."
+**Related:** entitlement, code signing, Developer ID, App ID
+**Plain:** A permission slip from Apple saying which special features a signed app is allowed to use.
+**Simple:** A festival wristband: your ticket proves who you are, the band says which areas you may enter.
+
+### Swift Package Manager (SPM, SwiftPM)
+**Meaning:** Swift's built-in tool for declaring and fetching library dependencies, integrated into Xcode. A package is described in Package.swift and referenced by source repository and version.
+**Usage:** "Add the updater library through Swift Package Manager and pin the version."
+**Related:** Package.swift, CocoaPods and Carthage, XCFramework
+**Plain:** The tool that downloads other people's ready-made code into your Swift project.
+**Simple:** A shopping list of parts: the tool reads it and brings the right versions to your workbench.
+
+### CocoaPods and Carthage (legacy Mac dependencies)
+**Meaning:** Older dependency managers for Apple projects. CocoaPods generates a workspace that integrates libraries, and Carthage builds frameworks you add yourself. Existing apps still use them, but new work usually chooses Swift Package Manager.
+**Usage:** "Moving off CocoaPods to SwiftPM is on the list, two libraries are blocking it."
+**Related:** Swift Package Manager, XCFramework, Podfile
+**Plain:** Earlier tools for adding other people's code to a Mac app, still found in older projects.
+**Simple:** An old filing system in an office: it still works, but new files go into the new one.
+
+### XCFramework
+**Meaning:** A bundle format that packs builds of one library for several Apple platforms and architectures, with headers or module interfaces. Xcode picks the right slice when building, which suits shipping closed-source binaries.
+**Usage:** "Ask the vendor for an XCFramework, the old fat binary doesn't work on Apple silicon simulators."
+**Related:** universal binary, Swift Package Manager, framework bundle
+**Plain:** One package holding versions of the same code library for different Apple devices.
+**Simple:** A travel adapter kit: one box, and you take out the plug that fits where you are.
+
+### install_name_tool
+**Meaning:** A command that edits the library paths recorded inside Mach-O files: a library's install name, references to dependencies and run-path entries. Used when bundling third-party libraries into an app, after which the file must be signed again.
+**Usage:** "The dylib still points at the build machine, fix it with install_name_tool and re-sign."
+**Related:** Mach-O, otool, RPATH, dylib
+**Plain:** A tool that changes where a Mac program looks for the pieces of code it needs.
+**Simple:** Correcting the address on a label so the program looks inside its own box, not on your desk.
+
+### @Observable (ObservableObject, SwiftUI state)
+**Meaning:** Ways to tell SwiftUI which data to watch. The @Observable macro tracks the properties a view actually reads, while the older ObservableObject protocol publishes changes through @Published properties. Either makes affected views redraw when values change.
+**Usage:** "Switch the model to @Observable, right now every tiny change redraws the whole sidebar."
+**Related:** @State and @Binding, SwiftUI, data binding
+**Plain:** A label on your app's data saying: when this changes, update what's on screen.
+**Simple:** A scoreboard wired to the referee's notes: change the score there and the board updates itself.
+
+### @State and @Binding
+**Meaning:** SwiftUI property wrappers for view data. @State stores a value that a view owns and keeps across redraws, and @Binding gives a child view read and write access to a value owned elsewhere.
+**Usage:** "Keep the toggle as @State in the parent and pass a @Binding down to the row."
+**Related:** @Observable, SwiftUI, @AppStorage
+**Plain:** One marks a value a part of the screen keeps for itself, the other lets another part change that same value.
+**Simple:** The parent owns the lamp; the child gets a switch wired to that lamp, not a second lamp.
+
+### @AppStorage
+**Meaning:** A SwiftUI property wrapper that reads and writes a value in user defaults and updates the view when it changes. It suits small preferences, not large data or secrets.
+**Usage:** "Bind the 'show line numbers' checkbox to @AppStorage and it's remembered for free."
+**Related:** UserDefaults, @State and @Binding, Settings scene
+**Plain:** A shortcut that makes a setting stick, so the app remembers it after you quit.
+**Simple:** You tick "dark theme", close the app, and it's still dark tomorrow.
+
+### SwiftUI commands (CommandMenu)
+**Meaning:** The SwiftUI way to customize the Mac menu bar: the commands modifier on a scene, with CommandMenu for new menus and CommandGroup to add to or replace standard items, each with optional keyboard shortcuts.
+**Usage:** "Add a CommandMenu called Playback and give Play the space bar."
+**Related:** app menu, keyboardShortcut, SwiftUI scenes
+**Plain:** How apps written with Apple's newer interface toolkit add their own items to the menus at the top of the screen.
+**Simple:** Adding a new section to a restaurant's printed menu, with a quick order number for each dish.
+
+### openWindow (SwiftUI environment action)
+**Meaning:** An action a SwiftUI view reads from the environment to open a window declared as a scene, identified by an ID or by the type of value to show. An existing matching window is usually brought forward.
+**Usage:** "Call openWindow with the document ID instead of creating an NSWindow by hand."
+**Related:** SwiftUI scenes, WindowGroup, SwiftUI commands
+**Plain:** The instruction a newer-style Mac app uses to open one of its windows.
+**Simple:** Click "About" and the app opens that window; click again and the same one comes to the front.
+
+### CVDisplayLink (CADisplayLink on Mac)
+**Meaning:** Callbacks synchronized to a display's refresh, used to draw animation frames at the right moment. CVDisplayLink is the older Core Video API, now deprecated; current Mac code can get a CADisplayLink from a view, window or screen.
+**Usage:** "Drive the animation from a display link, a repeating timer drifts and drops frames."
+**Related:** frame pacing, MetalKit view, refresh rate, NSScreen
+**Plain:** A signal that tells the app "the screen is about to update, draw the next picture now".
+**Simple:** A drummer keeping time for the animation, one beat for every screen refresh.
+
+### CGWindowList (window list API)
+**Meaning:** A Core Graphics function family that lists on-screen windows with their owner, position and layer. Reading window titles or contents of other apps needs Screen Recording permission, and capturing images has moved to ScreenCaptureKit.
+**Usage:** "Use the window list to find which windows overlap our capture area."
+**Related:** ScreenCaptureKit, Screen Recording permission, AXUIElement
+**Plain:** A way for an app to ask which windows are currently open and where they are.
+**Simple:** A seating chart of the screen: who sits where and who is in front.
+
+### AXUIElement
+**Meaning:** The macOS accessibility API object representing an interface element of any app. With Accessibility permission, tools use it to read titles and text, press buttons or move and resize other apps' windows.
+**Usage:** "The window manager moves windows by setting the position attribute on their AXUIElement."
+**Related:** Accessibility permission, CGWindowList, UI automation
+**Plain:** A handle on a button or window of another app, made for assistive tools and also used for automation.
+**Simple:** A window snapping tool grabs your browser window and places it on the left half for you.
+
+### Carbon (RegisterEventHotKey)
+**Meaning:** Apple's old C-based Mac API, mostly deprecated. Its RegisterEventHotKey function is still widely used to register system-wide keyboard shortcuts, because it works without accessibility or input monitoring permission.
+**Usage:** "For the global shortcut we still call Carbon's RegisterEventHotKey through a small wrapper."
+**Related:** global hotkey, AppKit, NSEvent
+**Plain:** An old Mac programming toolkit. One small part of it is still used to make a keyboard shortcut work everywhere.
+**Simple:** An old tool at the back of the drawer that still does one job better than the new ones.
+
+### macOS version names (Sequoia, Tahoe)
+**Meaning:** Apple's marketing names for macOS releases, each matching a major version number, for example Sequoia is 15, Tahoe is 26 and Golden Gate is 27. Code and deployment targets use the numbers, while users often report the names.
+**Usage:** "The user says Sequoia, so that's macOS 15, and our minimum target covers it."
+**Related:** deployment target, availability check, SDK
+**Plain:** Each yearly Mac system gets a name as well as a number. Developers translate between the two.
+**Simple:** Like storms with names: people remember the name, the records need the number.
+
+### arch command (arch -x86_64)
+**Meaning:** A macOS command that runs a program using a chosen architecture from a universal binary. On Apple silicon, arch -x86_64 starts the Intel version under Rosetta, which is handy for testing that half.
+**Usage:** "Run it with arch -x86_64 to see if the crash also happens in the Intel slice."
+**Related:** universal binary, Rosetta 2, Apple silicon
+**Plain:** A command that picks which of two built-in versions of a Mac program runs.
+**Simple:** A film disc with two language tracks: you choose which one plays, here to check the other one works.
+
+### caffeinate (IOPMAssertion)
+**Meaning:** caffeinate is a macOS command that prevents sleep while it or a given command runs. Apps do the same from code with IOPMAssertion or ProcessInfo activity APIs, and should release it when the work ends.
+**Usage:** "Prefix the long build with caffeinate -i so the Mac doesn't nod off."
+**Related:** App Nap, IOKit, power events
+**Plain:** Ways to keep a Mac awake until a task is done.
+**Simple:** A cup of coffee for your computer: it stays up until the download finishes, then rests.
+
+### plutil (PlistBuddy)
+**Meaning:** Command-line tools for property list files. plutil checks syntax and converts between XML, binary and JSON formats, and PlistBuddy reads and edits individual keys, which is common in build scripts.
+**Usage:** "Bump the version in Info.plist with PlistBuddy, then run plutil -lint on it."
+**Related:** property list, Info.plist, defaults command
+**Plain:** Two tools that check and change the settings files Mac apps use.
+**Simple:** One proofreads the form and can reformat it, the other changes a single field on it.
+
+### mdls and mdfind
+**Meaning:** Terminal access to Spotlight. mdls lists the metadata attributes of a file, and mdfind searches the Spotlight index by text or attribute, for example to locate an app by its bundle identifier.
+**Usage:** "Use mdfind with the bundle ID to see how many copies of our app are lying around."
+**Related:** Spotlight, Uniform Type Identifier, bundle identifier
+**Plain:** Two commands: one shows the hidden facts about a file, the other searches the Mac quickly.
+**Simple:** One reads the label on a jar, the other finds every jar with that label.
+
+### Intel Mac support (x86_64 Mac phase-out)
+**Meaning:** The decision how long an app keeps building and testing for Intel Macs now that new macOS versions, starting with macOS 27, run only on Apple silicon. It depends on your users' hardware, the minimum macOS version and how much the second architecture costs to maintain.
+**Usage:** "Check how many users are still on Intel before we drop Intel Mac support."
+**Related:** universal binary, Rosetta 2, deployment target, Apple silicon
+**Plain:** Choosing when to stop making an app work on older Macs with Intel processors.
+**Simple:** A shop deciding how long to stock spare parts for an older model that some customers still own.

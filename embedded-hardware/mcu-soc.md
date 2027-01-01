@@ -531,3 +531,332 @@
 **Related:** place and route (P&R), metastability (clock domain crossing, CDC), clock tree (clock configuration)
 **Plain:** Making sure every signal inside a chip reaches its destination in time for each tick of the clock, not too early or too late, so the chip works at its planned speed.
 **Simple:** Like a relay race: each runner must reach the next before the baton handover window closes, or the team is disqualified.
+
+### CPU core
+**Meaning:** The part of a microcontroller or system on chip that executes instructions, such as an Arm Cortex-M or a RISC-V core. The same core design appears in chips from many vendors, with different memory and peripherals around it.
+**Usage:** "Both chips have a Cortex-M4 core, so the math code moves over, but the drivers don't."
+**Related:** instruction set architecture (ISA), system on chip (SoC), dual-core microcontroller (ESP32 cores), peripheral
+**Plain:** The thinking part of a chip. Everything else on the chip serves it or connects it to the outside.
+**Simple:** The same engine can power cars from several brands, each with different seats, trunk and dashboard.
+
+### CPU clock speed vs power use
+**Meaning:** A processor running at a higher clock does work faster but draws more power, partly because switching power grows with frequency and voltage. Battery devices either lower the clock or finish quickly and sleep, and measurement shows which wins.
+**Usage:** "Running at 80 MHz instead of 240 saves current, but we stay awake longer, so measure both."
+**Related:** deep sleep, clock tree (clock source configuration), current consumption
+**Plain:** A faster chip gets things done sooner but uses more energy while doing them.
+**Simple:** Sprinting to the shop and then resting, or strolling there: which tires you less depends on how well you can rest.
+
+### clock tree (clock source configuration)
+**Meaning:** The network of oscillators, multipliers, dividers and switches that delivers clock signals to the core and each peripheral. A wrong setting shows up as bad baud rates, wrong timer periods or a chip running slower than expected.
+**Usage:** "The serial output is garbage because the clock tree assumes an 8 MHz crystal and we fitted 25."
+**Related:** PLL (phase-locked loop), internal RC oscillator, crystal oscillator, baud rate
+**Plain:** The map of how the chip's heartbeat is created and passed, faster or slower, to each of its parts.
+**Simple:** Gears driven by one motor: some wheels turn fast, others slowly, and one wrong gear makes a clock run wrong.
+
+### PLL (phase-locked loop)
+**Meaning:** A circuit that generates a higher frequency locked to a slower reference clock, such as turning an 8 MHz crystal into a core clock of over 100 MHz. Firmware configures its factors and waits for lock before switching to it.
+**Usage:** "Wait for the PLL ready flag before selecting it as the system clock."
+**Related:** clock tree (clock source configuration), crystal oscillator, internal RC oscillator
+**Plain:** A part inside the chip that turns a slow, steady beat into a much faster one that stays in step with it.
+**Simple:** A drummer playing eight quick taps for every tick of a slow metronome, always lining up with the tick.
+
+### internal RC oscillator
+**Meaning:** A clock source built into the chip from resistor and capacitor elements. It needs no external parts and starts quickly, but its frequency varies with temperature, voltage and production, so precise serial or radio timing may need a crystal.
+**Usage:** "Serial errors appear when the board gets hot, we're running UART from the internal RC."
+**Related:** clock tree (clock source configuration), crystal oscillator, PLL (phase-locked loop)
+**Plain:** A built-in timekeeper that costs nothing extra but is not very accurate.
+**Simple:** Counting seconds in your head works for boiling an egg, but not for timing a race.
+
+### memory map
+**Meaning:** The layout of addresses on a chip, showing where flash, RAM, peripheral registers and system areas appear. Linker scripts and drivers rely on it, because reading or writing a register is just accessing its address.
+**Usage:** "That fault address is outside RAM in the memory map, so the pointer is garbage."
+**Related:** linker script, register, memory-mapped I/O, HardFault
+**Plain:** A list of which address numbers inside the chip lead to which kind of storage or hardware.
+**Simple:** House numbers on one long street: low numbers are the archive, higher ones the desks and control switches.
+
+### instruction set architecture (ISA)
+**Meaning:** The contract between software and processor: the instructions, registers and rules a processor family understands, such as Armv7-M or RISC-V. Firmware must be compiled for the right one, including optional extensions such as floating point.
+**Usage:** "The binary crashes on the smaller chip because it was built for an ISA with an FPU."
+**Related:** CPU core, RISC vs CISC, cross-compilation, assembly language (startup assembly)
+**Plain:** The list of basic commands a type of processor understands. Programs must be translated into exactly those.
+**Simple:** Sheet music for piano is no use to a drummer: each instrument family reads its own notation.
+
+### RISC vs CISC
+**Meaning:** Two design styles. RISC (reduced instruction set computer) uses relatively simple instructions with separate load and store, as in Arm and RISC-V. CISC (complex instruction set computer) has richer instructions, as in x86 and 8051.
+**Usage:** "On a RISC core, adding to a variable in RAM takes a load, an add and a store, so it isn't atomic."
+**Related:** instruction set architecture (ISA), pipeline (instruction pipeline), CPU core
+**Plain:** Processors can have a small set of simple commands or a larger set of more elaborate ones.
+**Simple:** One recipe says "crack, whisk, fry" as separate steps. Another just says "make an omelet" and hides the steps inside.
+
+### assembly language (startup assembly)
+**Meaning:** A human-readable form of machine instructions. In firmware it appears mainly in startup code that sets up the stack and vector table before C runs, in context switching and in a few timing-critical or special-instruction routines.
+**Usage:** "The startup assembly copies initialized data to RAM before it calls main."
+**Related:** instruction set architecture (ISA), vector table, linker script, program counter and stack pointer
+**Plain:** A very low-level way of writing programs, one tiny processor step per line.
+**Simple:** Giving directions as "left foot, right foot, turn" instead of "walk to the station".
+
+### program counter and stack pointer
+**Meaning:** Two processor registers. The program counter holds the address of the instruction being executed or fetched, and the stack pointer marks the current top of the stack, where return addresses and local data are kept. Both are vital clues after a crash.
+**Usage:** "The fault dump shows the program counter in the flash driver and the stack pointer below the stack's limit."
+**Related:** register, stack overflow, HardFault, context switch
+**Plain:** Two bookmarks inside the chip: one for where it is in the program, one for where it keeps its temporary notes.
+**Simple:** A finger on the current line of a recipe, plus the top of a pile of "come back to this" slips.
+
+### pipeline (instruction pipeline)
+**Meaning:** A processor technique that overlaps the stages of instructions, such as fetch, decode and execute, so a new one can start before the previous finishes. Branches and data waits can stall it, which makes exact cycle counting harder.
+**Usage:** "The delay loop runs faster than calculated, the pipeline and flash cache change the cycle count."
+**Related:** CPU core, RISC vs CISC, DWT cycle counter, determinism (predictable timing)
+**Plain:** The chip works on several commands at once, each at a different stage, to get more done.
+**Simple:** One load of laundry dries while the next one washes, instead of waiting for the first to be folded.
+
+### interrupt controller (GIC, PLIC)
+**Meaning:** The hardware that collects interrupt signals, applies enables and priorities and forwards them to processor cores. The GIC (Generic Interrupt Controller) serves larger Arm processors, and the PLIC (Platform-Level Interrupt Controller) is common on RISC-V systems.
+**Usage:** "Check the device tree, the GIC interrupt number for that timer is off."
+**Related:** NVIC (nested vectored interrupt controller), device tree, interrupt flag (pending bit), CPU core
+**Plain:** The part of a chip that sorts all the "attention please" signals and passes them to a processor in order of urgency.
+**Simple:** A switchboard operator who takes many incoming calls and puts each through to a free colleague, urgent ones first.
+
+### internal vs external memory (PSRAM)
+**Meaning:** Internal RAM and flash sit on the processor chip and are fast, while external memory is a separate die or chip reached over a bus. PSRAM (pseudo-static RAM) adds several megabytes cheaply but is slower and has restrictions, for example for DMA or during flash writes.
+**Usage:** "Put the camera frame buffer in PSRAM and keep the interrupt data in internal RAM."
+**Related:** memory map, cache, DMA, partition table (flash layout)
+**Plain:** A chip has a small amount of fast memory built in, and extra memory can be added outside it, roomier but slower.
+**Simple:** Tools on your belt are instantly at hand. The big toolbox in the van holds far more but takes a walk.
+
+### chip variant (part number suffix)
+**Meaning:** The letters and digits at the end of a part number that distinguish versions of one chip, such as flash and RAM size, package and pin count, temperature range or packing form. Ordering the wrong suffix can break the design.
+**Usage:** "We ordered the 64 KB variant by mistake, the firmware needs the 128 KB one."
+**Related:** datasheet, temperature grade (industrial, automotive), silicon vendor (ST, NXP, TI, Microchip), footprint
+**Plain:** One chip comes in several versions, and the code at the end of its name tells you which one you are buying.
+**Simple:** The same shirt in the shop has tags for size and color. Grab the wrong tag and it won't fit.
+
+### temperature grade (industrial, automotive)
+**Meaning:** The temperature range over which a manufacturer guarantees a part to meet its specification. Commercial parts commonly cover 0 to 70 degrees Celsius and industrial ones minus 40 to 85, while automotive grades have their own ranges and qualification.
+**Usage:** "This sits in an outdoor cabinet, so every part needs at least industrial grade."
+**Related:** chip variant (part number suffix), AEC-Q100 (automotive grade parts), design margin (worst-case analysis)
+**Plain:** How hot or cold a chip may get while the maker still promises it works.
+**Simple:** A sleeping bag's comfort rating: fine for summer camping does not mean fine on a winter mountain.
+
+### unique device ID (chip ID)
+**Meaning:** An identifier programmed into a chip at the factory that differs from unit to unit. Firmware uses it for serial numbers, network names or licensing, but it is usually readable by anyone, so it must not be treated as a secret.
+**Usage:** "Append the last bytes of the chip ID to the access point name so units don't collide."
+**Related:** unique per-device key, device certificate (X.509, mutual TLS), MAC address
+**Plain:** A built-in number that tells one chip apart from all its twins.
+**Simple:** The frame number stamped on a bicycle identifies yours, but anyone can read it, so it proves nothing by itself.
+
+### option bytes (fuse bits)
+**Meaning:** Non-volatile configuration outside the normal program that controls things such as boot source, clock, brown-out level and read protection. STM32 calls them option bytes and AVR fuse bits, and some settings or true eFuses cannot be undone.
+**Usage:** "Double-check the fuse bits before writing, the wrong clock setting can lock out the programmer."
+**Related:** readout protection (RDP, flash lock), bootloader mode (download mode), brown-out reset
+**Plain:** Basic settings stored inside the chip that decide how it starts up and what outsiders may do with it.
+**Simple:** The tiny switches behind a panel that an installer sets once, unlike the everyday buttons on the front.
+
+### readout protection (RDP, flash lock)
+**Meaning:** A chip setting that blocks debuggers and loaders from reading firmware out of flash. STM32 calls it RDP (readout protection). It raises the effort of copying a product but is not absolute, and removing it typically erases the flash.
+**Usage:** "Enable read protection in the production programming step, not on developer boards."
+**Related:** option bytes (fuse bits), firmware extraction (firmware dump), flash encryption, secure boot
+**Plain:** A lock that stops people from copying the software out of a finished device.
+**Simple:** A sealed recipe box that shreds its contents if someone forces it open.
+
+### reset circuit (reset button, EN pin)
+**Meaning:** The hardware that holds the chip in reset until power is stable and restarts it on demand, using a reset or enable pin, a pull-up, a capacitor or a supervisor chip and often a button. On ESP32 boards the pin is called EN.
+**Usage:** "The board only starts after pressing EN, the capacitor on the enable line is probably missing."
+**Related:** brown-out reset, bootloader mode (download mode), pull-up resistor, undervoltage lockout (UVLO)
+**Plain:** The small circuit that gives the chip a clean start, both when power arrives and when you press reset.
+**Simple:** A starting gun that only fires once all runners are in place, and can call them back for a fresh start.
+
+### silicon vendor (ST, NXP, TI, Microchip)
+**Meaning:** A company that designs and sells chips together with datasheets, SDKs, configuration tools and evaluation boards. Choosing one also commits a project to its software ecosystem, support and supply, which makes switching later costly.
+**Usage:** "The vendor's SDK is half the reason we stay with them."
+**Related:** datasheet, chip shortage (allocation), board support package (BSP), chip variant (part number suffix)
+**Plain:** The maker of the chip, who also provides the manuals and tools you need to use it.
+**Simple:** Picking a camera brand also picks your lenses and accessories, so changing later means replacing much more than the body.
+
+### chip shortage (allocation)
+**Meaning:** A period when demand for parts exceeds supply, causing long lead times and manufacturers to ration them among customers, called allocation. Teams respond with early orders, approved alternates and flexible board designs.
+**Usage:** "That regulator is on allocation, design in a second source footprint."
+**Related:** silicon vendor (ST, NXP, TI, Microchip), bill of materials, chip variant (part number suffix), second source
+**Plain:** There aren't enough chips for everyone, so buyers wait a long time or get only a share.
+**Simple:** When a popular concert sells out, tickets are rationed and you start considering another date.
+
+### ESP32-S3 and ESP32-C3
+**Meaning:** Two later members of Espressif's ESP32 family with Wi-Fi and Bluetooth Low Energy. The S3 has two Xtensa cores, vector instructions and native USB, while the C3 is a smaller, cheaper single-core RISC-V chip. Neither supports Bluetooth Classic.
+**Usage:** "A C3 is enough for the sensor node, take the S3 for the one with the camera and display."
+**Related:** RISC vs CISC, dual-core microcontroller (ESP32 cores), Bluetooth Low Energy (BLE), edge AI (on-device inference)
+**Plain:** Two popular small wireless chips: one stronger for heavier jobs, one simpler and cheaper.
+**Simple:** A delivery van and a scooter from the same maker: both get parcels there, but only one carries the sofa.
+
+### ATmega328P
+**Meaning:** An 8-bit AVR microcontroller with 32 KB of flash and 2 KB of RAM, best known as the chip on the classic Arduino Uno. It usually runs at 16 MHz there and is simple enough to learn registers from its datasheet.
+**Usage:** "The sketch is out of RAM, 2 KB on the 328P goes fast with all those strings."
+**Related:** ATtiny, fuse bits, SAMD21 (Arduino Zero chip), PROGMEM
+**Plain:** The small, well-known brain of the classic Arduino board that many beginners start with.
+**Simple:** The trusty old training bicycle: not fast, but easy to understand and found everywhere.
+
+### ATtiny
+**Meaning:** A range of small 8-bit AVR microcontrollers with few pins and little memory, used for simple jobs such as blinking, sensing or managing power. They are cheap, frugal and often programmed with the same tools as larger AVRs.
+**Usage:** "One ATtiny can handle the power button and wake the main chip."
+**Related:** ATmega328P, CH32V003, internal RC oscillator
+**Plain:** A tiny, inexpensive computer chip for one small job.
+**Simple:** A kitchen timer rather than a full computer: it does one little thing well.
+
+### Renesas RA and RX
+**Meaning:** Two microcontroller families from Renesas, common in industrial, appliance and consumer equipment. RA parts use Arm Cortex-M cores, and RX parts use Renesas's own 32-bit core, so code and tools do not carry over between them unchanged.
+**Usage:** "The Uno R4 uses an RA chip, so the old AVR register code won't compile."
+**Related:** CPU core, silicon vendor (ST, NXP, TI, Microchip), instruction set architecture (ISA)
+**Plain:** Two lines of small control chips from a large Japanese chip maker, often found inside machines and appliances.
+**Simple:** One maker sells two kinds of coffee machine: one takes standard pods, the other its own.
+
+### TI MSP430
+**Meaning:** A 16-bit microcontroller family from Texas Instruments designed for very low power, with several sleep modes and fast wake-up. It has long been used in meters and battery sensors, and some variants include FRAM memory.
+**Usage:** "That old meter runs on an MSP430 and a coin cell for years."
+**Related:** deep sleep, CPU clock speed vs power use, silicon vendor (ST, NXP, TI, Microchip)
+**Plain:** A long-established small chip known for sipping very little battery.
+**Simple:** A sleeper who dozes nearly all day, wakes instantly for a quick task and nods off again.
+
+### CH32V003
+**Meaning:** A very inexpensive 32-bit RISC-V microcontroller from WCH with 16 KB of flash and 2 KB of RAM. It is programmed over a single-wire debug interface and suits simple, high-volume or hobby tasks.
+**Usage:** "For blinking and one sensor a CH32V003 costs less than the connector."
+**Related:** ATtiny, RISC vs CISC, RISC-V
+**Plain:** An extremely cheap little chip for basic control jobs.
+**Simple:** The disposable pen of microcontrollers: it costs so little that you put one wherever a small job needs doing.
+
+### SAMD21 (Arduino Zero chip)
+**Meaning:** A 32-bit Arm Cortex-M0+ microcontroller from Microchip, used on the Arduino Zero and many small hobby boards. It runs at up to 48 MHz, has native USB and flexible serial blocks and uses 3.3 V logic.
+**Usage:** "Careful, the SAMD21 pins aren't 5 V tolerant like your old Uno wiring assumes."
+**Related:** ATmega328P, level shifter, CPU core
+**Plain:** A more modern small chip than the classic Arduino's, faster and working at a lower voltage.
+**Simple:** A newer phone charger standard: quicker and neater, but don't force the old higher-powered plug into it.
+
+### i.MX RT (crossover MCU)
+**Meaning:** NXP's line of high-performance Arm Cortex-M microcontrollers, called crossover because they approach application processor speed while keeping real-time behavior. Most rely on external flash, running code in place or copying it into fast on-chip RAM.
+**Usage:** "Put the audio loop in internal RAM, running it from external flash on the i.MX RT is too slow."
+**Related:** Rockchip and NXP i.MX processors, cache, internal vs external memory (PSRAM)
+**Plain:** A very fast small chip that sits between simple controllers and full computer processors, usually storing its program in a separate memory chip.
+**Simple:** A sports motorbike: nearly as quick as a car, still light and nimble, but luggage goes in an add-on box.
+
+### Helium (MVE)
+**Meaning:** Arm's M-Profile Vector Extension, marketed as Helium, which lets suitable Cortex-M cores process several data values with one instruction. It speeds up signal processing and machine learning when code or libraries are built to use it.
+**Usage:** "Link the DSP library built for Helium, the plain C version ignores the vector unit."
+**Related:** SIMD, NPU on microcontroller (Ethos-U), CPU core, CMSIS-DSP
+**Plain:** Extra instructions that let a small chip do the same calculation on several numbers at once.
+**Simple:** Stamping four envelopes with one press of a wide stamp instead of one at a time.
+
+### NPU on microcontroller (Ethos-U)
+**Meaning:** A small neural processing unit beside the microcontroller core that runs neural network operations much faster and with less energy. Arm's Ethos-U is one design, and unsupported operations fall back to the CPU.
+**Usage:** "Two layers aren't supported by the Ethos-U compiler, so they run on the core and kill our speedup."
+**Related:** edge AI (on-device inference), model quantization (int8 model), Helium (MVE), LiteRT for Microcontrollers (TensorFlow Lite Micro)
+**Plain:** A helper unit in a chip made just for the math behind artificial intelligence. NPU means neural processing unit.
+**Simple:** A dedicated dishwasher beside the sink: it handles the bulk quickly, while odd pans are still washed by hand.
+
+### edge AI (on-device inference)
+**Meaning:** Running a trained model on the device that collects the data, such as detecting a wake word or an unusual vibration, instead of sending raw data to a server. It ranges from camera boxes with a full processor down to TinyML on microcontrollers. It cuts delay, bandwidth and privacy exposure.
+**Usage:** "Classify the sound on the sensor and send only the result, not the audio."
+**Related:** model quantization (int8 model), NPU on microcontroller (Ethos-U), Edge Impulse, latency (sensor-to-cloud delay)
+**Plain:** The device itself does the artificial intelligence work, without asking a computer on the internet.
+**Simple:** A doorbell that recognizes a person itself, rather than mailing every picture to someone far away to ask.
+
+### LiteRT for Microcontrollers (TensorFlow Lite Micro)
+**Meaning:** Google's runtime for running small neural networks on microcontrollers and other devices with very little memory, formerly called TensorFlow Lite for Microcontrollers. It needs no operating system and uses a memory area, the tensor arena, that you size yourself.
+**Usage:** "Allocation failed because the tensor arena is too small for the new model."
+**Related:** model quantization (int8 model), edge AI (on-device inference), Edge Impulse
+**Plain:** A small software engine that lets tiny chips use a trained artificial intelligence model.
+**Simple:** A pocket music player for models: it doesn't compose songs, it only plays the file you load.
+
+### Edge Impulse
+**Meaning:** An online platform for building small machine learning models for devices: collect sensor data, label it, train, estimate memory use and speed and export a library or firmware for the target board.
+**Usage:** "Record more samples of the fan noise in Edge Impulse and retrain."
+**Related:** edge AI (on-device inference), model quantization (int8 model), LiteRT for Microcontrollers (TensorFlow Lite Micro)
+**Plain:** A website that helps you teach a small device to recognize things like sounds, gestures or images.
+**Simple:** A guided kit: you show examples of knocking and clapping, and get back a piece of code that tells them apart.
+
+### model quantization (int8 model)
+**Meaning:** Converting a model's weights and often activations from 32-bit floating point to 8-bit integers. It shrinks the model to roughly a quarter and speeds up inference on small chips, with some possible loss of accuracy that must be checked.
+**Usage:** "The int8 model fits in flash, but test its accuracy with real sensor data."
+**Related:** LiteRT for Microcontrollers (TensorFlow Lite Micro), NPU on microcontroller (Ethos-U), edge AI (on-device inference)
+**Plain:** Storing a model's numbers more coarsely so it takes less space and runs faster on a small chip.
+**Simple:** Writing prices rounded to whole coins makes the list shorter and sums quicker, and usually the choice stays the same.
+
+### LUT and DSP slice (FPGA resources)
+**Meaning:** Building blocks inside an FPGA. A LUT (lookup table) implements a small logic function by storing its outputs, and a DSP slice is a hardwired multiply and add unit. Synthesis reports show how many a design uses.
+**Usage:** "The filter doesn't fit, we're out of DSP slices and the tool is building multipliers from LUTs."
+**Related:** FPGA vs microcontroller, high-level synthesis (HLS), Vivado and Quartus, flip-flop
+**Plain:** The small pieces an FPGA, a rewirable chip, is made of: some decide simple yes or no logic, others are ready-made calculators.
+**Simple:** A box of construction bricks with a few ready-made motors: a design can run out of either.
+
+### FPGA vs microcontroller
+**Meaning:** A microcontroller is fixed hardware that runs a program step by step. An FPGA (field-programmable gate array) is configured into custom circuits that work in parallel with exact timing, at the price of harder design and usually more cost and power.
+**Usage:** "Don't reach for an FPGA, a microcontroller with a timer and DMA can generate that signal."
+**Related:** LUT and DSP slice (FPGA resources), Vivado and Quartus, ASIC (application-specific integrated circuit), high-level synthesis (HLS)
+**Plain:** One chip follows a list of instructions. The other is rewired to become the machine you describe.
+**Simple:** One chef working through a recipe, versus building a kitchen line where every station does its step at the same time.
+
+### Vivado and Quartus
+**Meaning:** The main FPGA design tools of two vendors: Vivado for AMD (formerly Xilinx) devices and Quartus for Altera devices. They handle synthesis, placement and routing, timing analysis and programming the chip.
+**Usage:** "Vivado says timing failed, so the bitstream may work on your desk and not in the field."
+**Related:** constraints file (XDC, PCF), Yosys and nextpnr (open FPGA toolchain), LUT and DSP slice (FPGA resources)
+**Plain:** The programs that turn a hardware description into the settings loaded onto an FPGA, a rewirable chip.
+**Simple:** An architect's software that takes your room plan, places everything on the plot and checks that it all fits.
+
+### Yosys and nextpnr (open FPGA toolchain)
+**Meaning:** Free, open-source tools for FPGA design. Yosys synthesizes the hardware description into logic cells and nextpnr places and routes them, for supported families such as Lattice iCE40 and ECP5.
+**Usage:** "The whole iCE40 build runs in CI with Yosys and nextpnr, no license server needed."
+**Related:** Vivado and Quartus, constraints file (XDC, PCF), LUT and DSP slice (FPGA resources)
+**Plain:** A free set of tools for turning your chip design into something certain rewirable chips can load.
+**Simple:** A community workshop with free tools: it handles only some materials, but you can see how everything works.
+
+### constraints file (XDC, PCF)
+**Meaning:** A file telling FPGA tools which design signals connect to which physical pins, their voltage standards and the clock timing that must be met. Vivado uses XDC, and PCF is used for iCE40 pin assignments.
+**Usage:** "The LED stays dark because the constraints file still has the pin numbers of the old board."
+**Related:** Vivado and Quartus, Yosys and nextpnr (open FPGA toolchain), board support package (BSP)
+**Plain:** A list that says which connection of your design goes to which leg of the chip, and how fast things must be.
+**Simple:** The seating plan for a wedding: the guests exist either way, but someone must say who sits where.
+
+### waveform viewer (GTKWave)
+**Meaning:** A program that displays signals from a hardware simulation as traces over time, so you can see when each changes. GTKWave is a free one that reads formats such as VCD.
+**Usage:** "Open the dump in GTKWave and check whether valid rises before ready."
+**Related:** testbench, Yosys and nextpnr (open FPGA toolchain), logic analyzer, VCD
+**Plain:** A viewer that draws how each signal in a simulated circuit switches on and off over time.
+**Simple:** A sleep tracker graph for wires: you scroll back and see exactly when something woke up.
+
+### high-level synthesis (HLS)
+**Meaning:** Generating hardware logic for an FPGA or ASIC from C, C++ or similar code. It speeds up algorithm-heavy designs, but good results still need hardware thinking about parallelism, memory access and timing, often guided by pragmas.
+**Usage:** "Without the pipeline pragma the HLS block processes one sample every twenty cycles."
+**Related:** FPGA vs microcontroller, LUT and DSP slice (FPGA resources), ASIC (application-specific integrated circuit)
+**Plain:** Writing something that looks like a normal program and having a tool turn it into a circuit.
+**Simple:** Describing the furniture you want and letting software draw the parts, though you still need to know what wood can do.
+
+### ASIC (application-specific integrated circuit)
+**Meaning:** A chip designed for one product or purpose. It can be cheaper per unit, smaller and more efficient than an FPGA or general chip, but design and manufacturing setup cost a lot, and mistakes in silicon are expensive to fix.
+**Usage:** "An ASIC only pays off at our volume if the design is frozen."
+**Related:** FPGA vs microcontroller, system on chip (SoC), chiplet, high-level synthesis (HLS)
+**Plain:** A chip custom-made to do one job, worthwhile mainly when very many are needed.
+**Simple:** A mold for injection plastic costs a fortune, then each part costs pennies. A 3D print is the opposite.
+
+### chiplet
+**Meaning:** A small die that provides part of a system, such as compute or input and output, and is combined with other dies in one package. This allows mixing manufacturing processes and reusing blocks, and can improve yield over one huge die.
+**Usage:** "The vendor reuses the same I/O chiplet across the whole product line."
+**Related:** system on chip (SoC), ASIC (application-specific integrated circuit), package, die
+**Plain:** A small piece of chip that is joined with others to behave like one larger chip.
+**Simple:** A sectional sofa: separate modules, each made on its own, pushed together into one piece of furniture.
+
+### GPU in an SoC (embedded graphics)
+**Meaning:** A graphics processor built into a system on chip that draws user interfaces and composes layers, often alongside separate video decode blocks. It shares memory with the CPU, and on Linux its features depend heavily on driver support.
+**Usage:** "The UI stutters because it's rendering in software, the GPU driver never loaded."
+**Related:** framebuffer and DRM/KMS (embedded display), Qt for embedded (EGLFS), system on chip (SoC)
+**Plain:** The part of a device's main chip that draws pictures on the screen. GPU means graphics processing unit.
+**Simple:** A sign painter working next to the manager: pictures get done quickly while the manager handles everything else.
+
+### heterogeneous multicore (Cortex-A plus Cortex-M)
+**Meaning:** A chip combining different kinds of cores, typically Cortex-A cores running Linux and a Cortex-M core running an RTOS or bare-metal code. The small core handles time-critical or low-power work independently of Linux.
+**Usage:** "Motor control stays on the M core, so a Linux update can't disturb the timing."
+**Related:** mailbox between cores (RPMsg, IPC), real-time Linux (PREEMPT_RT), dual-core microcontroller (ESP32 cores)
+**Plain:** One chip with two different kinds of processor: a strong one for the big jobs and a small one for things that must happen on time.
+**Simple:** A professor writing reports and a night guard on rounds share a building, each doing what they are good at.
+
+### mailbox between cores (RPMsg, IPC)
+**Meaning:** Hardware and software for passing messages between processors on one chip. A mailbox register signals the other core, data sits in shared memory, and protocols such as RPMsg provide channels on top for inter-processor communication (IPC).
+**Usage:** "Linux sends the setpoint over RPMsg and the M4 replies with measurements."
+**Related:** heterogeneous multicore (Cortex-A plus Cortex-M), shared memory, mailbox (single-item queue), dual-core microcontroller (ESP32 cores)
+**Plain:** The way two processors inside one chip leave messages for each other and say "you've got mail".
+**Simple:** Two flatmates on different shifts leave notes in a shared drawer and flip a little flag so the other looks.

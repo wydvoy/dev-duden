@@ -283,3 +283,206 @@ Keeping a database restorable: backup shapes, log shipping, point-in-time recove
 **Related:** continuous archiving (WAL archiving), point-in-time recovery (PITR, time travel recovery), incremental backup
 **Plain:** Tools that regularly back up a PostgreSQL database and keep a running log of changes, so it can be restored to almost any moment.
 **Simple:** A full photo of your desk each night plus a video of every change during the day.
+
+### backup schedule
+**Meaning:** The plan for when database backups run, such as a weekly full backup, daily differential or incremental ones and frequent log backups. The intervals decide how much data can be lost and how long a restore takes.
+**Usage:** "With only a nightly backup schedule we could lose a whole day of orders."
+**Related:** full backup, incremental backup, recovery point objective (RPO), retention policy for backups
+**Plain:** A timetable for making safety copies of the data. The longer the gaps, the more new work you could lose.
+**Simple:** Saving a game only every two hours means a crash can cost you almost two hours of progress.
+
+### backup chain
+**Meaning:** A full backup together with the later differential, incremental or log backups that depend on it. Recovering to a given point needs every required link in order, so one missing or damaged file can make everything after it unusable.
+**Usage:** "Someone took an extra full backup and deleted it, now our differential chain is broken."
+**Related:** full backup, incremental backup, transaction log backup, point-in-time recovery
+**Plain:** A first complete copy plus the later small copies that build on it. All the needed pieces must be there to get the data back.
+**Simple:** A TV series where each episode continues the last. Lose episode three and the rest no longer follows.
+
+### log shipping
+**Meaning:** Regularly copying a database's transaction log files to another server and replaying them there. It keeps a warm standby or a delayed copy that lags behind by however long the shipping and replay take.
+**Usage:** "Log shipping runs every five minutes, so the standby is at most a few minutes behind."
+**Related:** write-ahead log (WAL), standby server, replication, point-in-time recovery
+**Plain:** The database keeps a diary of all changes. Sending that diary to a second machine lets it repeat them and stay nearly up to date.
+**Simple:** A friend copies your chess game from the moves you text them every few minutes.
+
+### restore time
+**Meaning:** How long it really takes to rebuild a working database from backups, including fetching files, loading data, replaying logs and rebuilding indexes. It is often far longer than taking the backup, so it should be measured in practice.
+**Usage:** "The backup takes ten minutes but the restore took four hours in the drill."
+**Related:** recovery time objective (RTO), restore test, parallel dump and restore, backup chain
+**Plain:** The waiting time between "we lost the data" and "everything works again".
+**Simple:** Packing a house into boxes is quick next to unpacking it all and putting every shelf back in order.
+
+### partial restore (table-level restore)
+**Meaning:** Bringing back only selected objects, such as one table, from a backup. Logical dumps often allow this directly, while physical backups usually require restoring to a separate server first and copying the needed data over.
+**Usage:** "Only the price table got mangled, do a table-level restore instead of rolling everything back."
+**Related:** logical backup, physical backup, restore to a different server, pg_restore and psql import
+**Plain:** Recovering just the one thing that broke, without turning the whole database back in time.
+**Simple:** You lost one photo, so you copy that photo from your backup drive and leave the rest of your computer alone.
+
+### restore to a different server
+**Meaning:** Recovering a backup onto a separate machine or instance, leaving production running. Teams use it to compare or extract lost rows, investigate damage and prove that backups work.
+**Usage:** "Restore yesterday's backup to a scratch instance and diff the customer table."
+**Related:** restore test, point-in-time recovery, partial restore (table-level restore), production database
+**Plain:** Rebuilding an old copy next to the live system, so you can look at it without touching what users are using.
+**Simple:** Laying an old draft on a second desk to compare, instead of overwriting the page you're working on.
+
+### accidental deletion (dropped table recovery)
+**Meaning:** Getting data back after a mistaken DROP, DELETE or TRUNCATE. Replicas usually repeat the mistake, so recovery typically means a point-in-time restore to just before the command on a separate server and copying the data back.
+**Usage:** "Note the exact time the table was dropped, we'll restore to one second before it."
+**Related:** point-in-time recovery, replica is not a backup, restore to a different server, soft delete
+**Plain:** Someone removed data by mistake, and it has to be fetched from an earlier state of the database.
+**Simple:** You threw out the wrong folder, so you take it from yesterday's photocopy of the cabinet.
+
+### replica is not a backup
+**Meaning:** A reminder that a replica mirrors the primary database, including wrong deletes, bad updates and often logical corruption, within moments. It protects against a failed server, while backups with history protect against mistakes and damage.
+**Usage:** "We have two replicas, sure, but they dropped the table too. A replica is not a backup."
+**Related:** replication, point-in-time recovery, accidental deletion (dropped table recovery), high availability
+**Plain:** A live second copy changes along with the original, so a mistake appears in both. A backup keeps the older state.
+**Simple:** A mirror shows your bad haircut instantly. Only an old photo shows how you looked before.
+
+### backup monitoring (missed backup alert)
+**Meaning:** Automatically checking that backups run and look plausible, and alerting when one fails, doesn't start or is unusually small or old. Alerting on the absence of success also catches a scheduler that silently stopped.
+**Usage:** "The job had been disabled for weeks and nobody noticed, add a missed backup alert."
+**Related:** backup schedule, restore test, alerting, dead man's switch
+**Plain:** Something that warns you when a safety copy didn't happen or looks wrong.
+**Simple:** A smoke detector for your backups: silence should mean all is well, not that the battery died.
+
+### off-site backup
+**Meaning:** A copy of the database backup kept in a different place from the server, such as another region or provider account. It survives fire, site outages or a compromised account that would destroy local copies along with the data.
+**Usage:** "The backups sit on the same disk as the database, we need an off-site copy."
+**Related:** 3-2-1 backup rule, ransomware recovery, object storage, disaster recovery
+**Plain:** A safety copy stored somewhere else, so one disaster can't take both the data and the copy.
+**Simple:** Leaving a spare house key with a friend across town rather than under your own doormat.
+
+### backup compression
+**Meaning:** Shrinking backup files while or after they are written to save storage and transfer time. It costs processor time on the machine doing it, and already compressed or encrypted data shrinks very little.
+**Usage:** "Switch to a faster compression level, the backup is eating CPU during business hours."
+**Related:** compression, dump formats (plain SQL, custom, directory), restore time, backup encryption
+**Plain:** Squeezing the safety copy so it takes less space. The computer has to work harder to do it.
+**Simple:** Vacuum bags let more clothes fit in the suitcase, but packing and unpacking them takes extra effort.
+
+### dump formats (plain SQL, custom, directory)
+**Meaning:** The output choices of logical dump tools, notably PostgreSQL's pg_dump. Plain SQL is a readable script, custom is a compressed archive that allows selective and parallel restore, and directory writes one file per table and also allows parallel dumping.
+**Usage:** "Dump it in directory format so we can use several jobs both ways."
+**Related:** logical backup, pg_restore and psql import, parallel dump and restore, backup compression
+**Plain:** Different ways to package an exported database. Some are readable text, others make it easier to restore quickly or only in part.
+**Simple:** Moving by writing one long inventory letter, packing one labeled trunk, or packing a separate box for each room.
+
+### pg_restore and psql import
+**Meaning:** The two ways to load PostgreSQL dumps. Plain SQL dumps are run with psql, while custom, directory and tar archives need pg_restore, which can list contents, pick objects and, for custom and directory archives, load in parallel.
+**Usage:** "pg_restore complains because that's a plain SQL file, feed it to psql."
+**Related:** dump formats (plain SQL, custom, directory), logical backup, parallel dump and restore, version mismatch on restore
+**Plain:** Two tools for loading a saved PostgreSQL database back in. Which one you need depends on how it was saved.
+**Simple:** A text recipe you just read out step by step, but a sealed meal kit needs opening with its own tool.
+
+### mysqldump single-transaction
+**Meaning:** The --single-transaction option of mysqldump reads all InnoDB tables from one consistent snapshot, so the application can keep writing during the export. It doesn't protect non-transactional tables, and schema changes during the dump can break it.
+**Usage:** "Add --single-transaction or the nightly dump will block the checkout."
+**Related:** logical backup, InnoDB, isolation level, table lock
+**Plain:** A setting that exports a MySQL database as it looked at one moment, while people keep using it.
+**Simple:** A group photo freezes one instant. People can keep moving afterwards without blurring the picture you took.
+
+### parallel dump and restore
+**Meaning:** Using several workers to export or import different tables at the same time, which can shorten large jobs considerably. The gain is limited by disk, processor and connections, and one huge table may still dominate the run.
+**Usage:** "Run the restore with eight jobs, single-threaded it won't finish before morning."
+**Related:** dump formats (plain SQL, custom, directory), restore time, logical backup, bulk load
+**Plain:** Several helpers copy different parts of the database at once, so the job finishes sooner.
+**Simple:** Four friends unload a moving van faster than one, until the only thing left is a single piano.
+
+### restore order (foreign keys during import)
+**Meaning:** The sequence used when loading a dump so references don't fail. Dump tools typically create tables, load the data and only then add indexes and foreign keys, which also loads faster than checking and indexing row by row.
+**Usage:** "The import fails on foreign keys because you loaded order items before orders."
+**Related:** foreign key, index, bulk load, pg_restore and psql import
+**Plain:** Data has to be put back in a sensible order, with the rules that connect it switched on afterwards.
+**Simple:** Build all the shelves and fill them first, then label which book refers to which.
+
+### globals and roles missing from dump
+**Meaning:** A PostgreSQL dump of one database doesn't contain cluster-wide objects such as roles and tablespaces, so a restore on a fresh server can fail on missing owners or grants. They are exported separately with pg_dumpall --globals-only.
+**Usage:** "The restore is full of role does not exist errors, we never dumped the globals."
+**Related:** role does not exist, logical backup, restore to a different server, permissions
+**Plain:** Exporting one database leaves out the user accounts, because they belong to the whole server. They need their own copy.
+**Simple:** You moved your desk drawers to the new office, but the staff ID badges were managed by the building.
+
+### version mismatch on restore
+**Meaning:** A restore failure caused by incompatible versions, such as an older pg_restore that can't read a newer archive or a dump using features the target server lacks. Using the dump tool of the target version and upgrading forward avoids most problems.
+**Usage:** "Unsupported version in file header, your local pg_restore is older than the server's pg_dump."
+**Related:** pg_restore and psql import, major version upgrade, logical backup, restore test
+**Plain:** The tool or database you are restoring with is too old to understand the saved file.
+**Simple:** An old music player can't open a file saved in a newer format, although the songs are all in there.
+
+### RMAN
+**Meaning:** Recovery Manager, Oracle Database's built-in tool for backing up, restoring and recovering databases. It handles full and incremental backups, archived redo logs, block corruption checks and a catalog of which backups exist.
+**Usage:** "RMAN restored the datafile and rolled it forward with the archived logs."
+**Related:** physical backup, incremental backup, redo log, point-in-time recovery
+**Plain:** Oracle's own program for making safety copies of its database and bringing it back after a problem.
+**Simple:** A librarian for backups who knows which copy is on which shelf and which ones you need to rebuild yesterday.
+
+### SQL Server recovery model (full, simple)
+**Meaning:** A per-database setting in SQL Server that controls log handling. Full keeps log records until they are backed up and allows point-in-time restore. Simple reuses log space automatically and only recovers to a backup. A bulk-logged model sits between.
+**Usage:** "The log file keeps growing because it's in full recovery and nobody takes log backups."
+**Related:** transaction log backup, point-in-time recovery, backup chain, differential backup
+**Plain:** A choice between keeping a detailed change history for precise recovery or saving space and going back only to the last copy.
+**Simple:** Keeping every receipt lets you retrace any moment. Keeping only monthly statements saves drawer space but loses the details.
+
+### Barman
+**Meaning:** Short for Backup and Recovery Manager, an open-source tool that manages physical backups of PostgreSQL servers from a central machine. It collects base backups and WAL files, applies retention rules and supports point-in-time recovery.
+**Usage:** "Barman says WAL archiving stopped an hour ago, check the connection to the primary."
+**Related:** write-ahead log (WAL), physical backup, point-in-time recovery, retention policy for backups
+**Plain:** A program that looks after the safety copies of one or more PostgreSQL databases from one place.
+**Simple:** A caretaker with a separate storeroom who collects copies from every office and throws out expired ones.
+
+### SQLite backup (Online Backup API, VACUUM INTO)
+**Meaning:** Safe ways to copy a SQLite database that may be in use. The Online Backup API copies pages into another database, and VACUUM INTO writes a compact new file. Plainly copying the file during writes, or without its WAL file, can give a broken copy.
+**Usage:** "Don't cp the live database, use VACUUM INTO and upload the result."
+**Related:** SQLite, write-ahead log (WAL), database disk image is malformed, continuous SQLite replication (Litestream)
+**Plain:** Proper methods for copying a small database file while a program is still using it.
+**Simple:** Photocopying a page while someone is writing on it gives half a sentence. These methods wait for a clean page.
+
+### continuous SQLite replication (Litestream)
+**Meaning:** Streaming a SQLite database's changes to another location, typically object storage, as they happen. Litestream does this as a separate process reading the write-ahead log, allowing restore to a recent state, but it is disaster recovery and not automatic failover.
+**Usage:** "The app runs on one box with Litestream shipping the WAL to a bucket."
+**Related:** SQLite, write-ahead log (WAL), object storage, recovery point objective (RPO)
+**Plain:** A helper that keeps sending new changes of a small database to safe online storage, so little is lost if the machine dies.
+**Simple:** Your phone uploading each new photo within moments, instead of backing up once a week.
+
+### automated snapshots in managed databases
+**Meaning:** Copies a database provider takes on a schedule and keeps for a limited retention window, often with logs for point-in-time recovery. They may disappear when the instance is deleted, so important data often gets separate, longer-lived copies too.
+**Usage:** "Automated snapshots only go back seven days on this plan, take a manual one before the migration."
+**Related:** snapshot, managed database (DBaaS), point-in-time recovery, retention policy for backups
+**Plain:** The hosting company makes safety copies for you automatically, but only keeps them for a while.
+**Simple:** A security camera that records by itself and overwrites footage after a week. Save anything you need longer.
+
+### ransomware recovery
+**Meaning:** Rebuilding a database after attackers encrypted or destroyed it, using backups they couldn't alter, such as immutable or offline copies. Teams restore into a clean environment, rotate credentials and check that the chosen copy predates the intrusion.
+**Usage:** "The backup bucket has object lock, so ransomware recovery is possible even if an admin key leaks."
+**Related:** immutable backup, off-site backup, restore test, disaster recovery
+**Plain:** Getting your data back after criminals lock it up, from copies they had no way to change.
+**Simple:** Burglars trashed the office, but copies in a time-locked vault stayed untouched, so you rebuild from those in a clean room.
+
+### runbook (recovery runbook)
+**Meaning:** A written, tested procedure for restoring a database after loss or damage, listing where backups are, which commands to run, who decides and how to verify the result. It should be usable by someone under pressure who didn't write it.
+**Usage:** "Follow the recovery runbook step by step and note every place where it's out of date."
+**Related:** restore test, disaster recovery, recovery time objective (RTO), point-in-time recovery
+**Plain:** A step-by-step instruction sheet for getting the database back when something goes badly wrong.
+**Simple:** The evacuation card on a plane: written calmly beforehand so nobody has to invent the steps in a panic.
+
+### data corruption
+**Meaning:** Stored data that is damaged or inconsistent, such as unreadable pages, indexes that disagree with their tables or records pointing to nothing. Causes include faulty hardware, software bugs and unsafe file copies, and it can go unnoticed into backups.
+**Usage:** "The checksum errors point to corruption, stop writes and find the last good backup."
+**Related:** checksum, amcheck (index corruption check), REPAIR and DBCC CHECKDB, restore test
+**Plain:** Some of the saved information has become garbled or no longer fits together.
+**Simple:** A water-damaged notebook: some pages are unreadable and the table of contents points to pages that make no sense.
+
+### REPAIR and DBCC CHECKDB
+**Meaning:** DBCC CHECKDB is SQL Server's command for checking the logical and physical integrity of a database. Its repair options, above all REPAIR_ALLOW_DATA_LOSS, can delete damaged data to restore consistency, so restoring from a good backup is preferred.
+**Usage:** "Run CHECKDB first, and don't touch REPAIR_ALLOW_DATA_LOSS while we still have a clean backup."
+**Related:** data corruption, checksum, SQL Server Management Studio (SSMS), restore test
+**Plain:** A health check for a SQL Server database. Its repair mode may fix things by throwing damaged parts away.
+**Simple:** A dentist checks every tooth. Pulling the bad one ends the problem, but the tooth is gone.
+
+### amcheck (index corruption check)
+**Meaning:** A PostgreSQL extension with functions that verify the internal consistency of B-tree indexes and, in newer versions, table data. It reports problems without repairing them, and a damaged index can usually be rebuilt with REINDEX.
+**Usage:** "Run amcheck on the replica after the OS upgrade, collation changes can break index order."
+**Related:** data corruption, B-tree, REINDEX, collation
+**Plain:** A checking tool that tests whether a PostgreSQL database's lookup structures are still in order.
+**Simple:** Flipping through a dictionary to confirm the words are still alphabetical. It tells you what's misplaced but doesn't rearrange anything.

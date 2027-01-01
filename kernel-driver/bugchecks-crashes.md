@@ -389,3 +389,192 @@
 **Related:** Bugcheck 0x7F (UNEXPECTED_KERNEL_MODE_TRAP), kernel stack overflow, Exception model (faults and system calls), triple fault
 **Plain:** An error that happens while the processor is already trying to handle another error. It usually means the system must stop.
 **Simple:** Tripping while running to pick yourself up from an earlier fall.
+
+### crash dump (memory dump, .dmp)
+**Meaning:** A file in which Windows saves kernel memory and processor state at the moment of a bugcheck. A debugger such as WinDbg opens it later to show the stop code, the call stack and the loaded drivers, so the crash can be studied away from the broken machine.
+**Usage:** "Send me the dump file, not a photo of the blue screen, so I can see which call stack led there."
+**Related:** minidump folder (C:\Windows\Minidump), WinDbg, bugcheck, symbols
+**Plain:** When Windows crashes, it saves a snapshot of what was in memory. Experts open that file afterwards to find out what went wrong.
+**Simple:** Like the flight recorder of a plane: after the crash, investigators read what was happening in the last moment.
+
+### minidump folder (C:\Windows\Minidump)
+**Meaning:** The default place where Windows writes small memory dumps, one file per crash with the date in its name. Each holds the stop code, its parameters, the crashing stack and the driver list, but very little of the rest of memory.
+**Usage:** "Zip up whatever is in the Minidump folder and attach it to the bug report."
+**Related:** crash dump (memory dump, .dmp), bugcheck, WinDbg
+**Plain:** A folder where Windows keeps a short report for each time the whole computer crashed. The files are small and easy to send to someone.
+**Simple:** A drawer with one short accident note per crash. You see what broke, but not everything that was in the room.
+
+### probably caused by (module guess)
+**Meaning:** The line in WinDbg's automatic crash analysis that names the driver or module the debugger suspects, based mostly on the crashing call stack. It is a heuristic: a driver that damaged memory earlier may not appear at all, and the named one may only be the victim.
+**Usage:** "It says probably caused by the Windows kernel, which almost certainly means someone else corrupted memory."
+**Related:** !analyze -v, call stack, pool corruption, Driver Verifier
+**Plain:** The crash analysis tool guesses which piece of software is to blame. The guess is a starting point, not proof.
+**Simple:** The person standing next to a broken vase gets blamed first, even if someone else bumped the table a minute earlier.
+
+### TDR (Timeout Detection and Recovery)
+**Meaning:** A Windows mechanism that notices when the GPU has not finished or yielded work within a time limit, then resets the graphics driver and card. Programs using the GPU get a device-removed or device-lost error, while the rest of the system keeps running.
+**Usage:** "That compute shader runs so long that TDR kicks in, so split the dispatch into smaller chunks."
+**Related:** Bugcheck 0x116, WDDM, display driver, LiveKernelEvent
+**Plain:** Windows watches the graphics card. If it stops answering for too long, Windows restarts just that part, and the screen may flicker or go black briefly.
+**Simple:** A referee who sees a player lying still too long stops play, gets them up and restarts, without cancelling the whole match.
+
+### LiveKernelEvent
+**Meaning:** A kind of entry in Windows Error Reporting for a serious kernel or device problem that the system survived, without a blue screen. The event code says what kind of fault occurred, and a live dump is often saved. Graphics hangs that were recovered are a common example.
+**Usage:** "Reliability Monitor shows a LiveKernelEvent at the exact time the screen went black."
+**Related:** TDR (Timeout Detection and Recovery), Windows Error Reporting, crash dump
+**Plain:** A note Windows writes when something deep inside went badly wrong but the computer managed to keep running.
+**Simple:** Like a car's warning being stored in its memory: you kept driving, but the mechanic can still read that something failed.
+
+### Bugcheck 0x10D (WDF_VIOLATION)
+**Meaning:** A stop raised by the Windows Driver Frameworks when it detects that a framework-based driver broke its rules, such as using a handle of the wrong type or completing a request twice. The first parameter tells which kind of violation it was.
+**Usage:** "The 0x10D parameters point to a request that we completed and then touched again."
+**Related:** KMDF, Driver Verifier, IRP, bugcheck
+**Plain:** A blue screen saying that a driver used Microsoft's building kit for drivers in a forbidden way.
+**Simple:** A referee blows the whistle the moment a player breaks a rule of the game, before anything worse happens.
+
+### Bugcheck 0xC5 (DRIVER_CORRUPTED_EXPOOL)
+**Meaning:** A stop raised when code touches invalid memory at DISPATCH_LEVEL or above because the pool, the kernel's heap, has been damaged. The driver on the stack is often innocent, since some other code overwrote pool structures earlier. Driver Verifier's special pool helps catch the culprit.
+**Usage:** "A 0xC5 means the pool is already trashed, so turn on special pool and reproduce it."
+**Related:** pool corruption, special pool, IRQL, Driver Verifier
+**Plain:** The shared store of kernel memory got scribbled on, and Windows noticed at a moment when it could not recover.
+**Simple:** You find a page torn in a shared binder. Whoever reads it now discovers the damage, though somebody earlier did it.
+
+### Bugcheck 0xC9 (DRIVER_VERIFIER_IOMANAGER_VIOLATION)
+**Meaning:** A stop raised when Driver Verifier's I/O checks catch a driver handling I/O request packets wrongly, such as completing an IRP while its cancel routine is still set or with a pending status. The parameters identify the broken rule.
+**Usage:** "With I/O verification on we hit 0xC9, we complete the IRP without clearing its cancel routine first."
+**Related:** Driver Verifier, IRP, IoCompleteRequest
+**Plain:** A testing tool built into Windows caught a driver mishandling the slips that describe read and write jobs, and stopped the computer on purpose.
+**Simple:** A driving examiner ends the test as soon as you make a dangerous mistake, even though nobody got hurt yet.
+
+### Bugcheck 0xCE (DRIVER_UNLOADED_WITHOUT_CANCELLING_PENDING_OPERATIONS)
+**Meaning:** A stop that happens when code of an already unloaded driver is about to run, because a timer, DPC, work item or thread was still pending at unload. The unload routine has to cancel or wait for all of them first.
+**Usage:** "We got 0xCE right after disabling the device, so one of our timers is still armed when unload returns."
+**Related:** driver unload routine, draining (flush_work, KeFlushQueuedDpcs), DPC, work item
+**Plain:** A driver was removed while it still had a task scheduled. When the task came due, its instructions were gone.
+**Simple:** You move out but leave an alarm clock that rings someone to come to your flat, and the flat no longer exists.
+
+### Bugcheck 0xFE (BUGCODE_USB_DRIVER)
+**Meaning:** A stop raised by the Windows USB driver stack after a serious internal error in it. It can be caused by a faulty client driver, a misbehaving device or a problem with the host controller. The parameters describe which failure was detected.
+**Usage:** "Every time we unplug the dongle mid-transfer we get 0xFE, so look at how we cancel our URBs."
+**Related:** USB host controller (xHCI), URB, USB device driver
+**Plain:** A blue screen saying something went badly wrong in the software that runs the computer's USB ports.
+**Simple:** The switchboard that connects all the plugged-in gadgets breaks down, and the whole building has to restart.
+
+### Bugcheck 0x154 (UNEXPECTED_STORE_EXCEPTION)
+**Meaning:** A stop raised when the Windows store component, which manages compressed memory, hits an exception it does not expect. The code alone does not name the culprit, so check the disk, the RAM and storage drivers, and compare several dumps.
+**Usage:** "Before you debug our filter, check the SSD health, because 0x154 can simply be bad storage."
+**Related:** page file, storage stack, memtest (RAM test)
+**Plain:** Windows could not correctly get back data it had tucked away to save memory. The disk or memory hardware may be at fault.
+**Simple:** You open a vacuum-packed bag you stored away and find the contents damaged, so you suspect the shelf or the bag.
+
+### Bugcheck 0x109 (CRITICAL_STRUCTURE_CORRUPTION)
+**Meaning:** A stop raised when Kernel Patch Protection finds that protected kernel code or data, such as system tables or the kernel image, has been changed. Causes include drivers that patch the kernel, rootkits and memory faults. The crash can come long after the change.
+**Usage:** "A 0x109 usually means somebody is patching the kernel, so check for old hooking drivers."
+**Related:** PatchGuard (Kernel Patch Protection), rootkit, memtest (RAM test)
+**Plain:** Windows regularly checks that its most important parts are untouched. If something changed them, it shuts down on purpose.
+**Simple:** A night guard finds a broken seal on the control cabinet and shuts the plant, even if the tampering happened hours ago.
+
+### Bugcheck 0x3D (INTERRUPT_EXCEPTION_NOT_HANDLED)
+**Meaning:** A stop that indicates an exception occurred while an interrupt was being handled and nothing dealt with it. The suspects are the interrupt service routine of a driver, the hardware behind it and damaged memory. The call stack usually shows which handler was running.
+**Usage:** "The 0x3D stack ends inside our ISR, so we probably touched the device extension before it was set up."
+**Related:** interrupt service routine, IRQL, call stack
+**Plain:** Something failed while the computer was dealing with an urgent signal from hardware, and there was no safe way to continue.
+**Simple:** A firefighter's truck breaks down on the way to an alarm and no backup exists, so everything comes to a halt.
+
+### green screen of death (GSOD)
+**Meaning:** The green version of the Windows crash screen shown by Windows Insider preview builds in place of the blue or black one on regular builds. The stop codes and dump files work the same way, and the color tells testers and developers that the crash happened on a preview build.
+**Usage:** "That screenshot is a green screen, so the tester is on an Insider build."
+**Related:** blue screen of death, bugcheck, Windows Insider build
+**Plain:** The crash screen of early test versions of Windows. It means the same as the normal crash screen, only the color differs.
+**Simple:** Like a trainee wearing a differently colored vest: same job, but you can see at a glance it's not the regular one.
+
+### boot loop (crash on boot)
+**Meaning:** A state where the machine crashes during startup, reboots and crashes again. A boot-start driver is a typical cause, since it loads before you can log in to remove it. Recovery goes through Safe Mode, WinRE or an offline edit of the installation.
+**Usage:** "The new driver bluescreens during boot, and now the test machine is stuck in a loop."
+**Related:** Safe Mode, Windows Recovery Environment (WinRE), boot-start driver, driver rollback
+**Plain:** The computer keeps restarting and never gets as far as the desktop, because something breaks on every start.
+**Simple:** A door that slams shut each time you step in, so you never reach the switch inside that would fix it.
+
+### Safe Mode
+**Meaning:** A Windows startup option that loads only a minimal set of drivers and services. A faulty third-party driver is usually left out, so the system can come up far enough for you to uninstall it, disable it or roll it back.
+**Usage:** "Boot into Safe Mode, delete our service entry and reboot normally."
+**Related:** boot loop (crash on boot), Windows Recovery Environment (WinRE), driver rollback
+**Plain:** A stripped-down way of starting Windows with only the basics, used to remove whatever is causing trouble.
+**Simple:** Starting a car with every extra gadget unplugged, to see whether one of the gadgets was draining it.
+
+### Windows Recovery Environment (WinRE)
+**Meaning:** A small Windows system stored beside the main installation that starts when Windows cannot boot. From it you can open startup settings or a command prompt, uninstall updates, and rename or disable a broken driver on the offline installation.
+**Usage:** "Safe Mode crashes too, so go into WinRE and rename the driver file from the command prompt."
+**Related:** Safe Mode, boot loop (crash on boot), BCD (Boot Configuration Data, bcdedit)
+**Plain:** A separate emergency toolkit that starts when Windows itself will not, so you can repair it.
+**Simple:** The spare tire and jack in the trunk: kept apart from the wheels, ready for when you cannot drive.
+
+### crash telemetry (Windows Error Reporting)
+**Meaning:** Crash reports sent from many machines to Microsoft and grouped by failure signature. Hardware and driver vendors can view reports for their own signed drivers in Partner Center, which shows which failures happen most often in the field and on which versions.
+**Usage:** "Field reports show one bucket spiking since the last release, and our test lab never hit it."
+**Related:** crash dump, minidump folder (C:\Windows\Minidump), driver regression
+**Plain:** Computers that crash can report what happened, so the makers of a driver learn which problems real users have.
+**Simple:** A car maker collecting repair reports from many garages and noticing that one part keeps failing.
+
+### faulting address
+**Meaning:** The memory address the CPU was trying to read, write or execute when the kernel crashed. Its value is a strong clue: near zero suggests a null pointer with a field offset, and a recognizable fill pattern suggests freed or uninitialized memory.
+**Usage:** "The faulting address is 0x18, so we read a field through a null structure pointer."
+**Related:** null pointer dereference (kernel NULL pointer), page fault, RIP and RSP in an oops
+**Plain:** The exact spot in memory that the program tried to use when things went wrong. It hints at what kind of mistake happened.
+**Simple:** A returned letter with the bad street number on it: number zero tells you nobody ever filled in the address.
+
+### call trace (Linux oops backtrace)
+**Meaning:** The list of kernel functions printed with an oops or warning, showing how execution reached the failure, most recent first. Entries marked with a question mark are unreliable leftovers found on the stack. Scripts such as decode_stacktrace.sh turn offsets into source lines.
+**Usage:** "Paste the whole call trace, and run it through decode_stacktrace.sh so we get line numbers."
+**Related:** kernel oops, RIP and RSP in an oops, kernel log (dmesg, kernel ring buffer)
+**Plain:** A printed trail of which parts of the system called which, right up to the point where it failed.
+**Simple:** Retracing your steps to find lost keys: front door, before that the car, before that the shop.
+
+### BUG: unable to handle page fault
+**Meaning:** The line x86 Linux prints when kernel code accesses an address with no valid mapping or with forbidden permissions and no recovery exists. It is followed by the address, the type of access, registers and a call trace, and the current task is usually killed.
+**Usage:** "dmesg says unable to handle page fault for address, and RIP is in our read handler."
+**Related:** kernel oops, faulting address, page fault, call trace (Linux oops backtrace)
+**Plain:** The core of Linux tried to use a piece of memory that does not exist or is off limits, and it reports the mistake.
+**Simple:** A courier is sent to a room number the building does not have, files an incident report and gives up that delivery.
+
+### RIP and RSP in an oops
+**Meaning:** The x86-64 instruction pointer and stack pointer printed in a kernel oops. RIP shows which function and offset was executing when the fault hit, and RSP shows where the kernel stack was, which helps spot stack overflow or a wild jump.
+**Usage:** "RIP is zero, so we called through a function pointer nobody ever set."
+**Related:** call trace (Linux oops backtrace), faulting address, stack overflow (kernel stack overflow)
+**Plain:** Two notes in a crash report: which instruction was running, and where the processor kept its working notes at that moment.
+**Simple:** A bookmark showing the sentence you were reading, and a finger on top of your pile of sticky notes.
+
+### list_add corruption (list_del corruption)
+**Meaning:** A message from the kernel's linked list debugging, printed when the neighbors of an entry no longer point back correctly. It usually means the same entry was added or removed twice, memory was freed while still listed, or a lock is missing.
+**Usage:** "list_del corruption on the pending queue, and the completion path removes entries without holding the lock."
+**Related:** use-after-free, double free, race condition (driver race), linked list
+**Plain:** The kernel keeps items chained together. This message says the chain is broken, because something handled a link wrongly.
+**Simple:** In a conga line, the person ahead of you no longer agrees that you are behind them, so someone cut in wrongly.
+
+### panic_on_oops
+**Meaning:** A Linux kernel setting, also a sysctl, that makes any oops escalate to a panic instead of only killing the offending task. It stops a possibly damaged system from continuing and lets kdump capture the state close to the fault.
+**Usage:** "Set panic_on_oops on the test rigs so we get a vmcore from the first failure, not the tenth."
+**Related:** kernel oops, kernel panic, kdump
+**Plain:** A switch that tells Linux to stop completely at the first serious internal error instead of limping on.
+**Simple:** A factory rule: at the first strange noise the whole line stops, so nothing more gets damaged and the evidence stays fresh.
+
+### freeze without dump (hard hang)
+**Meaning:** A failure where the machine stops responding but writes no dump or log, for example when CPUs spin with interrupts disabled or the bus or hardware locks up. Hardware watchdogs, a non-maskable interrupt or a kernel debugger are needed to get information out.
+**Usage:** "It's a hard hang with nothing in the log, so enable the NMI watchdog and hook up a serial console."
+**Related:** NMI (non-maskable interrupt), watchdog driver (/dev/watchdog), deadlock, kernel debugger
+**Plain:** The computer just freezes and leaves no report. You need special tools that can still reach it from outside.
+**Simple:** Someone faints without a word. To learn anything you need a monitor that was already attached, not their own account.
+
+### corrected vs uncorrected hardware error
+**Meaning:** Hardware reports errors in two broad classes. A corrected error was repaired by the hardware, for example by ECC, and is only logged. An uncorrected one lost data or state, so the kernel must recover the affected part, kill a process or stop the system.
+**Usage:** "One corrected error is noise, but a steady stream from the same DIMM means replace it."
+**Related:** ECC memory, machine check exception, WHEA, PCIe AER
+**Plain:** Some hardware mistakes are fixed automatically and just noted down. Others cannot be fixed and damage something.
+**Simple:** A typo autocorrect fixes on the fly, compared with a coffee spill that makes half the page unreadable.
+
+### memtest (RAM test)
+**Meaning:** A program that writes patterns across memory and reads them back to find faulty cells, ideally run from boot so almost all RAM can be tested. Driver developers use it to rule out bad hardware when crashes look random. A pass lowers the suspicion but proves nothing.
+**Usage:** "The crashes are all in different modules, so run memtest overnight before we chase ghosts."
+**Related:** pool corruption, corrected vs uncorrected hardware error, ECC memory
+**Plain:** A test that checks whether the computer's working memory stores things correctly, so software is not blamed for broken hardware.
+**Simple:** Before accusing your friend of changing your notes, you check whether your pen has simply been skipping letters.

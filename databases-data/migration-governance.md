@@ -339,3 +339,297 @@ Changing schemas safely while the system runs, and the retention, classification
 **Related:** partitioning for retention, database extension, range partitioning
 **Plain:** Helpers that carry out regular tidying jobs inside the database.
 **Simple:** A robot vacuum on a timer: great, until it is stuck under the sofa unnoticed.
+
+### maintenance window (planned downtime)
+**Meaning:** An agreed period, usually at low traffic, reserved for database work that may interrupt service or slow it down, such as major upgrades or blocking schema changes. It is announced in advance and comes with a rollback plan.
+**Usage:** "The major version upgrade goes into Sunday's maintenance window, writes will be off for a short while."
+**Related:** read-only mode, cutover, rollback plan, zero-downtime migration
+**Plain:** A time set aside and announced beforehand when the database may be unavailable for repairs or upgrades.
+**Simple:** A road is resurfaced at night, with signs put up days earlier.
+
+### breaking schema change
+**Meaning:** A change to database structure that makes existing code fail or misbehave, such as dropping a column still being read, renaming a table or tightening a constraint. It is usually split into backward compatible steps deployed one after another.
+**Usage:** "Renaming that column is a breaking schema change while the old app version is still running."
+**Related:** expand and contract, backward compatibility, migration, zero-downtime migration
+**Plain:** A change to how data is organized that stops programs from working because they still expect the old layout.
+**Simple:** Someone relabels all the kitchen jars overnight, and the morning cook puts salt in the coffee or finds nothing at all.
+
+### adding a column with a default
+**Meaning:** Adding a field that existing rows should fill with a preset value. Current PostgreSQL and MySQL can often do it by changing only metadata, but older versions, or volatile defaults such as a random value, rewrite the whole table and can block it.
+**Usage:** "Adding a column with a default is instant on our version, unless the default is a function like gen_random_uuid()."
+**Related:** ALTER TABLE, table rewrite, table lock, instant DDL
+**Plain:** Adding a new field that starts out with a standard value. Depending on the database, this takes a moment or a long time.
+**Simple:** Saying all old forms count as ticked No takes one sentence. Writing a unique number on each form means handling every sheet.
+
+### renaming a column safely
+**Meaning:** Changing a column's name without breaking running code: add the new column, write to both, copy old values over, move reads to the new one, then remove the old one. A direct rename is quick but instantly breaks code using the old name.
+**Usage:** "Don't rename it in one go, add full_name, backfill it and drop name two releases later."
+**Related:** expand and contract, backfill, dual write, breaking schema change
+**Plain:** The new name is introduced alongside the old one, and the old one is removed only when nothing uses it anymore.
+**Simple:** A shop that moves keeps the old address forwarding mail until every customer knows the new one.
+
+### dropping a column safely
+**Meaning:** Removing a column only after no code reads or writes it: deploy code that ignores it, confirm nothing else such as reports or views depends on it, then drop it in a later migration. The stored values are gone for good without a backup.
+**Usage:** "The ORM still selects every mapped field, so remove it from the model before dropping the column."
+**Related:** breaking schema change, backward compatibility, backup, view
+**Plain:** First make sure no program uses a field anymore, and only then delete it.
+**Simple:** Before tearing out an old light switch, you check for a few weeks that nothing is still wired to it.
+
+### changing a column type
+**Meaning:** Altering what kind of value a column holds, such as INT to BIGINT. Many such changes rewrite the table and its indexes while blocking access, so large tables often need a new column, a backfill and a switch instead.
+**Usage:** "Changing a column type on the events table would lock it for ages, let's do it with a second column."
+**Related:** ALTER TABLE, table rewrite, backfill, table lock
+**Plain:** Changing what sort of data a field stores can force the database to redo every row, which takes time on big tables.
+**Simple:** Switching a whole card file to bigger cards means copying every card, and nobody can use the box meanwhile.
+
+### adding NOT NULL to a large table
+**Meaning:** Requiring a value in an existing column means every row must be checked, which can hold a strong lock. In PostgreSQL you can first add a CHECK constraint as NOT VALID, validate it separately, then set NOT NULL without another full scan.
+**Usage:** "Backfill the nulls first, then validate the check constraint before adding NOT NULL to a large table."
+**Related:** NOT VALID constraint, backfill, table lock, CHECK constraint
+**Plain:** Making a field required on a huge table needs care, because checking all old rows at once can block everyone.
+**Simple:** Rather than closing the shop to inspect every label, first require labels on new goods, then check the old shelves while open.
+
+### instant DDL (ALGORITHM=INSTANT)
+**Meaning:** A MySQL way of altering a table by updating only its metadata, without copying or rebuilding the rows. Writing ALGORITHM=INSTANT makes the statement fail if the change can't be done that way. Only certain changes, such as many column additions, qualify.
+**Usage:** "Specify ALGORITHM=INSTANT, so it errors out instead of quietly rebuilding a huge table."
+**Related:** online DDL, ALTER TABLE, metadata lock, table rewrite
+**Plain:** DDL means commands that change table structure. Instant ones only update the table's description, so size hardly matters.
+**Simple:** Adding a heading to a form's instructions takes seconds, no matter how many filled forms are already in the drawer.
+
+### migration lock (migration already running)
+**Meaning:** A marker or database lock that migration tools take so only one process changes the schema at a time, for example when several app instances deploy together. A crashed run can leave a table-based lock behind that must be cleared after checking.
+**Usage:** "Deploy is stuck on migration already running, check nothing is really running before you clear the lock."
+**Related:** migration, advisory lock, failed migration, migration in CI/CD
+**Plain:** A sign that says someone is already changing the database structure, so others must wait.
+**Simple:** A fitting room curtain that is drawn. If the person left and forgot to open it, check before walking in.
+
+### failed migration (dirty migration state)
+**Meaning:** A schema change that stopped partway, leaving the database partly altered or the tool's history marked as dirty. It must be inspected, repaired or completed by hand and then recorded correctly before further migrations can run.
+**Usage:** "The tool says the state is dirty, see which statements actually ran before forcing the version."
+**Related:** transactional DDL, rollback, migration history table, migration lock
+**Plain:** A database change broke off in the middle, and someone has to tidy up before anything else can be changed.
+**Simple:** A half-painted room with the job marked unfinished: look at which walls are done before anyone continues.
+
+### migration drift (schema drift)
+**Meaning:** A difference between the real database schema and what the recorded migrations say it should be, often caused by manual fixes in production. It makes later migrations fail or behave differently between environments, and schema comparison tools can detect it.
+**Usage:** "Someone added an index by hand in production, that's why the migration says it already exists."
+**Related:** migration, declarative schema, database as code, checksum mismatch in migrations
+**Plain:** The actual database no longer matches the written history of its changes.
+**Simple:** The floor plan shows one door, but someone later cut a second one and never updated the drawing.
+
+### checksum mismatch in migrations
+**Meaning:** An error raised when a migration file that was already applied now differs from the version recorded in the history table. Tools compare checksums to catch this. The usual fix is to restore the file and put the change in a new migration.
+**Usage:** "You edited V3 after it ran on staging, now we get a checksum mismatch. Make it a new file."
+**Related:** migration, migration history table, migration drift, version control
+**Plain:** The tool noticed that an old change script was altered after it had already been used.
+**Simple:** A signed receipt that someone later scribbled on no longer matches the copy in the drawer.
+
+### squashing migrations (baseline migration)
+**Meaning:** Replacing a long chain of migration files with one file that creates the current schema, so new databases set up faster. Existing databases are marked as already at that point instead of running it again.
+**Usage:** "Let's squash the old migrations into a baseline, setting up a test database takes forever."
+**Related:** migration, schema.sql, migration history table, database seeding
+**Plain:** Many small historic change scripts are combined into one that builds the present layout directly.
+**Simple:** Instead of following years of renovation notes step by step, a new builder gets one drawing of the house as it stands.
+
+### idempotent migration (IF NOT EXISTS)
+**Meaning:** A migration written so that running it again causes no error and no extra change, for example by using CREATE TABLE IF NOT EXISTS. Such a guard only checks that the object exists, not that it has the intended definition.
+**Usage:** "Make it idempotent, because the script may be rerun after a timeout."
+**Related:** migration, upsert, failed migration, migration drift
+**Plain:** A change script that is harmless to run twice.
+**Simple:** Pressing an elevator call button again doesn't call a second elevator.
+
+### migration in CI/CD
+**Meaning:** Running schema changes as an automated part of the delivery pipeline: testing them against a fresh or copied database, then applying them before or after the new code ships. CI/CD means continuous integration and continuous delivery.
+**Usage:** "The pipeline runs the migration as its own step, and the deploy stops if it fails."
+**Related:** deployment pipeline, migration lock, staging environment, backward compatibility
+**Plain:** Database changes are tested and applied automatically when a new version of the program is released.
+**Simple:** An assembly line that reshapes the shelf before placing the new box on it, and halts if the shelf work fails.
+
+### declarative schema (Atlas, desired state)
+**Meaning:** Managing structure by writing what the schema should look like and letting a tool such as Atlas compare it with the current database and plan the changes. Generated plans still need review, because a rename can look like a drop plus an add.
+**Usage:** "Edit the schema file and let Atlas diff it, but read the plan before applying."
+**Related:** migration, database as code, migration drift, schema.sql
+**Plain:** You describe the layout you want, and a tool works out the steps to get there.
+**Simple:** Give a navigation app the destination and it plots the turns, though you still glance at the route first.
+
+### schema.sql (schema dump file)
+**Meaning:** A file holding the SQL that creates the whole current structure: tables, indexes, constraints and often views or functions, usually without data. It is used to set up new databases and to review what the structure looks like today.
+**Usage:** "Commit the updated schema.sql with your migration so reviewers can see the final table definition."
+**Related:** schema dump, pg_dump, migration, squashing migrations
+**Plain:** One text file that describes how the database is laid out right now.
+**Simple:** A current blueprint of a house: enough to build the same rooms again, without the furniture.
+
+### data migration vs schema migration
+**Meaning:** A schema migration changes structure, such as adding a column. A data migration changes or moves stored values, such as splitting a name field for every row. Large data migrations are often run separately in batches to avoid long locks.
+**Usage:** "Ship the new column in the schema migration and do the data migration as a background job."
+**Related:** backfill, migration, batch processing, expand and contract
+**Plain:** One kind of change rearranges the containers, the other changes what's inside them.
+**Simple:** Buying a new shelf is the structure change. Moving every book onto it is the data change, and it takes far longer.
+
+### lift and shift
+**Meaning:** Moving a database to new infrastructure, often the cloud, with as few changes as possible to its product, schema and queries. It is the quicker route, but keeps existing design problems and may not use managed features.
+**Usage:** "For now it's lift and shift onto a cloud server, we'll look at a managed service next year."
+**Related:** homogeneous vs heterogeneous migration, replatforming, cutover, managed database
+**Plain:** Moving the database as it is to a new home, without redesigning it.
+**Simple:** Moving house by boxing everything up and setting it out the same way, clutter included.
+
+### homogeneous vs heterogeneous migration
+**Meaning:** A homogeneous migration moves data between the same database product, so native tools and replication usually work. A heterogeneous one changes products, such as Oracle to PostgreSQL, and needs schema, type and query conversion plus more testing.
+**Usage:** "This is heterogeneous, so budget time for rewriting the stored procedures."
+**Related:** schema conversion, logical replication, AWS DMS, lift and shift
+**Plain:** Moving to the same kind of database is fairly direct. Moving to a different kind means translating things along the way.
+**Simple:** Moving a recipe book to a new shelf is easy. Moving it into another language means rewriting and tasting again.
+
+### AWS DMS (Database Migration Service)
+**Meaning:** An Amazon Web Services service that copies data from a source database to a target and can keep applying changes until cutover. It supports same-product and cross-product moves, but does not carry over every schema object by default.
+**Usage:** "DMS has finished the full load and is now replicating changes, check the indexes and sequences before cutover."
+**Related:** change data capture, cutover, homogeneous vs heterogeneous migration, row count comparison
+**Plain:** A cloud service that moves a database's contents elsewhere while the old one can stay in use.
+**Simple:** Movers carry over the furniture while you still live there, then keep bringing whatever you buy until moving day.
+
+### pgloader
+**Meaning:** An open-source tool that loads data into PostgreSQL from files such as CSV and from other databases such as MySQL or SQLite. It can create tables, convert types and set aside rejected rows while the load continues.
+**Usage:** "Run pgloader against the old MySQL database and check the reject files afterwards."
+**Related:** COPY, CSV import, homogeneous vs heterogeneous migration, staging table
+**Plain:** A program that moves data from other places into a PostgreSQL database and translates it on the way.
+**Simple:** A translator who rewrites a pile of forms into a new format and puts the unreadable ones in a separate tray.
+
+### shadow reads (dark reads)
+**Meaning:** Sending real read requests to both the old and the new database during a migration, returning only the old answer to users and logging differences. It tests correctness and load on the new system before switching over.
+**Usage:** "Turn on shadow reads for a week and look at the mismatches before we flip over."
+**Related:** dual write, cutover, row count comparison, load testing
+**Plain:** The new database quietly answers the same questions as the old one, and the answers are compared without users noticing.
+**Simple:** A trainee does each calculation alongside the experienced clerk, but only the clerk's result goes to the customer.
+
+### test fixture
+**Meaning:** A small, known set of rows loaded into a database before tests, so each test starts from predictable data. Fixtures are often kept in files next to the test code and must be updated when the schema changes.
+**Usage:** "The test fails because the fixture has no user with an expired subscription."
+**Related:** database seeding, factory vs fixture, test database isolation, Testcontainers
+**Plain:** Prepared sample data that tests can rely on being there.
+**Simple:** A chess puzzle starts with the pieces set in exact positions, so everyone solves the same problem.
+
+### staging environment
+**Meaning:** A setup resembling production, with its own database of similar version, settings and data size, used to rehearse migrations and releases. Timings and query plans are only trustworthy if the data volume is close to the real one.
+**Usage:** "The migration took two seconds on staging, but staging has a tiny orders table."
+**Related:** production data in test environments, data anonymizer, load testing, migration in CI/CD
+**Plain:** A practice copy of the live system where changes are tried out first.
+**Simple:** A dress rehearsal on a stage like the real one shows problems before the audience arrives.
+
+### production data in test environments
+**Meaning:** Copying live database contents to development or testing gives realistic volume and odd cases, but spreads personal and secret data to less protected places. Values should be masked or removed first, and access and retention limited.
+**Usage:** "Don't restore the raw production data into the test environment, run it through anonymization first."
+**Related:** data anonymizer, data masking, synthetic data, staging environment
+**Plain:** Using real customer data for testing is realistic but risky, so private details have to be taken out first.
+**Simple:** A training class can practice on real patient files only after the names and addresses are blacked out.
+
+### data anonymizer for dumps (Greenmask, anonymization script)
+**Meaning:** A tool or script, such as Greenmask, that replaces or removes personal values while a database is exported or restored, so developers get a safer copy. It should keep keys consistent between tables, and new sensitive columns must be added to its rules.
+**Usage:** "Add the new phone column to the anonymizer config, or it ends up readable in every dev dump."
+**Related:** logical backup, data masking, referential integrity, production data in test environments
+**Plain:** A program that swaps private details for fake ones when copying a database for developers.
+**Simple:** Photocopying a guest list while a stamp replaces every real name with a made-up one, the same one each time.
+
+### factory vs fixture
+**Meaning:** A factory is code that creates test records on demand, filling defaults and letting a test override what matters. A fixture is a fixed set of data, often in files. Factories keep tests explicit, while fixtures load quickly and stay identical.
+**Usage:** "Use a factory here, the test only cares that the order is unpaid."
+**Related:** test fixture, database seeding, test database isolation, synthetic data
+**Plain:** One approach builds fresh test data whenever asked, the other uses the same prepared data every time.
+**Simple:** A sandwich made to order with your changes, compared with a ready-made tray that is always the same.
+
+### Testcontainers
+**Meaning:** A library that starts throwaway databases and other services in containers from test code and removes them afterwards. Tests run against the real database engine instead of an in-memory substitute, at the price of needing a container runtime and some startup time.
+**Usage:** "We switched from SQLite to Testcontainers so the tests hit the same PostgreSQL version as production."
+**Related:** test database isolation, test fixture, integration test, Docker
+**Plain:** A helper that starts a temporary real database just for testing and throws it away afterwards.
+**Simple:** A pop-up practice kitchen with real ovens that is set up for the class and cleared out when it ends.
+
+### test database isolation (rollback after test)
+**Meaning:** Keeping tests from seeing each other's data, often by running each one in a transaction that is rolled back at the end. Code that commits on its own or uses another connection needs a different method, such as truncating tables or separate databases.
+**Usage:** "The tests pass alone and fail together, something commits and escapes the rollback after test."
+**Related:** transaction, ROLLBACK, test fixture, Testcontainers
+**Plain:** Every test cleans up after itself, so one test can't confuse the next.
+**Simple:** Writing on a whiteboard in marker that gets wiped after each round, so every player starts with a blank board.
+
+### database as code
+**Meaning:** Keeping schema, migrations, roles, permissions and database settings as files in version control, reviewed and applied by automated pipelines. Changes become traceable and repeatable, and manual edits on a server show up as drift.
+**Usage:** "That grant isn't in the repo, with database as code it has to go through a pull request."
+**Related:** migration, declarative schema, migration drift, infrastructure as code
+**Plain:** The database's setup is written in files, so changes are reviewed and recorded like program code.
+**Simple:** A written recipe that is updated and signed off, instead of cooks changing things from memory.
+
+### slowly changing dimension (SCD)
+**Meaning:** A technique for descriptive records that change now and then, such as a customer's region. Type 1 overwrites the old value. Type 2 adds a new row with validity dates, so past facts still join to the description that applied then.
+**Usage:** "Use type 2 on the customer table, last year's sales must stay in the old region."
+**Related:** dimension table, fact table, data warehouse, temporal table
+**Plain:** A way to decide whether to replace old details or keep their history when something about a person or product changes.
+**Simple:** Either erase the old address in your notebook, or cross it out, add the new one and note the date.
+
+### ETL
+**Meaning:** Extract, transform, load: pulling data from operational databases and other sources, cleaning and reshaping it, then loading it into a reporting store. Jobs must handle late, changed and repeated records without duplicating results.
+**Usage:** "The nightly ETL copies yesterday's orders into the warehouse, so today's numbers aren't there yet."
+**Related:** data warehouse, staging table, change data capture, ELT
+**Plain:** A process that collects data from several places, tidies it and puts it where reports can use it.
+**Simple:** Fruit is picked from several farms, washed and sorted, then stocked where shoppers can choose it.
+
+### staging table
+**Meaning:** A temporary or intermediate table where incoming data is loaded as it arrives, then checked, cleaned and merged into the real tables. Bad rows can be found without polluting production data, and the table is emptied afterwards.
+**Usage:** "Load the file into a staging table first, then upsert only the valid rows."
+**Related:** ETL, CSV import, upsert, data quality check
+**Plain:** A waiting area where new data is inspected before it joins the real records.
+**Simple:** Parcels land on a receiving bench to be checked before anything goes onto the shelves.
+
+### data warehouse
+**Meaning:** A database built for analysis that gathers history from many operational systems, usually with columnar storage and models such as star schemas. Running heavy reports there keeps them from slowing down the application's own database.
+**Usage:** "Don't run that yearly revenue query on production, it belongs in the data warehouse."
+**Related:** OLAP, ETL, star schema, columnar storage
+**Plain:** A separate store that collects company data over time so people can run big reports on it.
+**Simple:** The shop keeps its busy counter for sales and a back office with years of ledgers for studying trends.
+
+### data modeling
+**Meaning:** Deciding which things a database records, how they are identified and related, and which rules they must obey, based on real needs and queries. The result is tables, keys and constraints, or documents and partitions in a NoSQL store.
+**Usage:** "Let's do some data modeling first: can one order ship to two addresses?"
+**Related:** entity-relationship diagram, normalization, primary key, access pattern
+**Plain:** Planning how information is organized before storing it.
+**Simple:** Before filling a new wardrobe, you decide which drawer holds what and how things that belong together are found.
+
+### data ownership (table owner)
+**Meaning:** Naming the team or service responsible for a table's structure, quality and access, so changes have someone who approves them. It differs from the database's table owner role, which is a technical permission to alter or drop the object.
+**Usage:** "Ask the billing team before touching invoices, they have data ownership of that table."
+**Related:** service account, database as code, data quality check, role
+**Plain:** Every set of data has someone clearly in charge of keeping it correct and deciding about changes.
+**Simple:** Each shared garden bed has a named gardener, and you ask them before digging anything up.
+
+### data quality check
+**Meaning:** A query or rule run regularly or during a load to find missing, duplicated, out-of-range or inconsistent values. Failures raise an alert or stop a pipeline. Rules that must never be broken are better enforced as constraints.
+**Usage:** "Add a data quality check for orders without a customer, we found three last week."
+**Related:** data integrity, constraint, orphaned row, ETL
+**Plain:** An automatic test that looks for wrong or missing information in the stored data.
+**Simple:** A teacher skims the register for blank names, doubled entries and a pupil listed as 200 years old.
+
+### JSON Schema
+**Meaning:** A standard vocabulary for describing the shape of JSON data: required fields, types and allowed values. In databases it validates stored documents or JSON columns, for example through MongoDB's schema validation, which supports a subset of it.
+**Usage:** "Add a JSON Schema validator on the collection so nobody inserts a price as text."
+**Related:** schema validation, document database, JSON column, check constraint
+**Plain:** A written description of what a piece of structured data must look like, used to reject entries that don't fit.
+**Simple:** A form template that says the birth date box takes a date and the name box may not be empty.
+
+### Protobuf
+**Meaning:** Protocol Buffers, a compact binary format in which fields are defined in a schema file and identified by number. Stored in a database column it saves space, but the database usually can't query inside it, and field numbers must never be reused.
+**Usage:** "The payload column is Protobuf, so you need the schema file to read it."
+**Related:** serialization, BYTEA and VARBINARY, schema evolution, Avro
+**Plain:** A space-saving way to pack structured data that is readable only with its matching description.
+**Simple:** A form filled in with numbered boxes instead of labels is short, but you need the key to know what box 4 means.
+
+### CSV import (bulk load file)
+**Meaning:** Loading rows from a comma-separated text file with a bulk command such as COPY or LOAD DATA, far faster than single inserts. Trouble usually comes from encoding, delimiters, quoting, line endings, empty versus NULL and date formats.
+**Usage:** "The CSV import broke on a name with a comma in it, the field wasn't quoted."
+**Related:** COPY, LOAD DATA, staging table, character encoding
+**Plain:** CSV means comma-separated values, a plain text table. Importing one fills the database in one go, if the file is tidy.
+**Simple:** Pouring a sorted box of cards into a cabinet is quick, until one card has its lines run together.
+
+### row count comparison (data validation)
+**Meaning:** Checking after a copy or migration that source and target hold the same number of rows, table by table. It is a quick first test, but equal counts don't prove equal values, so checksums or sampled row comparisons follow.
+**Usage:** "Row counts match, now compare checksums, because a truncated column wouldn't show up in the count."
+**Related:** checksum, cutover, AWS DMS, shadow reads
+**Plain:** Counting the records on both sides of a move to see that nothing was lost, then looking closer.
+**Simple:** After moving, you count the boxes first. The right number doesn't prove nothing inside is broken.

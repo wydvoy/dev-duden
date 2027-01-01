@@ -708,3 +708,206 @@ Terms for recovering readable, ideally byte-matching, source from a compiled gam
 **Related:** decompilation, byte matching, fake match, decomp-permuter
 **Plain:** A language model suggests program code, and a tool checks whether it exactly matches the original.
 **Simple:** A keen apprentice cutting key after key while the lock itself decides which one fits.
+
+### decompiler
+**Meaning:** A tool that reconstructs C-like source code from machine code. In porting it gives a starting point that people then rename, retype and fix until it compiles, behaves correctly or matches the original binary.
+**Usage:** "The decompiler output is a decent first draft, but the types are all guesses."
+**Related:** disassembler, matching decompilation, Ghidra, decompilation project
+**Plain:** A tool that turns a finished program back into something close to readable code.
+**Simple:** Working out a recipe from a finished dish: you get the likely steps, but not the cook's own notes.
+
+### decompilation project (decomp project)
+**Meaning:** A shared effort to rebuild readable source code for a released program, usually a game, from its compiled binary. Contributors work function by function in a repository, and a progress figure shows how much has been recovered. Users normally have to supply their own copy of the original for the game data.
+**Usage:** "The decomp project only has the player code done so far, so a port is still a long way off."
+**Related:** byte matching (byte-identical matching), disassembly (asm dump), porting (port), source code leak
+**Plain:** A group of volunteers works backwards from a finished program to write code that people can read again, one small piece at a time.
+**Simple:** Like neighbors rebuilding the plans of an old clock tower by measuring every gear, each person taking one floor.
+
+### reverse engineering
+**Meaning:** Working out how finished software behaves and is built when its source code is not available, by reading machine code, watching it run and studying its data files. In porting, it produces the knowledge needed to replace the original hardware and libraries.
+**Usage:** "Nobody documented the level format, so reverse engineering it was the first month of the port."
+**Related:** disassembly (asm dump), Ghidra, decompilation project (decomp project)
+**Plain:** Figuring out how a program works by examining it from the outside and the inside, without having the original instructions its authors wrote.
+**Simple:** Taking apart a toy that has no manual to learn which spring makes the arm move.
+
+### assembly language
+**Meaning:** A text form of machine code where each line is usually one processor instruction, with names for operations and registers. Decompilers and porters read it because it is the most faithful view of what the original program does on its processor.
+**Usage:** "The pseudocode looks odd here, so check the assembly language to see what it actually loads."
+**Related:** disassembly (asm dump), machine code, register, instruction set
+**Plain:** Assembly is a very detailed, low-level way of writing a program, where every line is one tiny step the processor carries out.
+**Simple:** Instead of "make tea", it says: lift kettle, open tap, count to five, close tap, press switch.
+
+### disassembly (asm dump)
+**Meaning:** The original binary turned back into assembly text, split into files and labeled. Many decompilation repositories start this way, build back to the original file, and then replace the assembly with source one function at a time.
+**Usage:** "The first commit is just the disassembly, and it already builds a byte-identical ROM."
+**Related:** assembly language, byte matching (byte-identical matching), Ghidra
+**Plain:** A tool translates the program file back into readable low-level steps. It is a starting point, still far from the code people originally wrote.
+**Simple:** Like typing out a recording of music note by note before anyone writes a proper score with parts and titles.
+
+### Ghidra
+**Meaning:** A free, open-source software analysis suite published by the US National Security Agency, with a disassembler and a decompiler for many processors. Decomp and porting work uses it to explore a binary, name functions, define data types and get first-draft C code.
+**Usage:** "Load the ELF into Ghidra and fix the struct types first, then the decompiled output gets much easier to read."
+**Related:** IDA Pro, disassembly (asm dump), reverse engineering
+**Plain:** Ghidra is a free program for looking inside other programs. It shows their low-level steps and guesses what the readable code might have been.
+**Simple:** Like an X-ray viewer for software, which shows the skeleton and lets you stick name labels on the bones.
+
+### IDA Pro
+**Meaning:** A commercial interactive disassembler with decompiler add-ons, long used to analyze binaries. Porters use it to map functions and data, record names and types in a database, and read pseudocode while recovering how a program works.
+**Usage:** "I renamed the render functions in IDA Pro and exported the symbol list for the port."
+**Related:** Ghidra, disassembly (asm dump), reverse engineering
+**Plain:** A paid program that experts use to examine software without its source code and to write down what each part does.
+**Simple:** Like a detective's case board for one program, where every clue gets pinned, named and connected.
+
+### permuter score
+**Meaning:** A number that a code permuter gives each variant of a function, measuring how far its compiled assembly is from the target. Lower is better and zero means a match, so the tool keeps mutating the most promising versions.
+**Usage:** "The permuter score dropped from a few hundred to 20 overnight, so the last difference is probably one register."
+**Related:** byte matching (byte-identical matching), code generation quirk (codegen quirk), instruction reorder (scheduling difference)
+**Plain:** A program tries many small rewrites of some code and gives each a distance score. Zero means the result is exactly like the original.
+**Simple:** Like the hot and cold game: the number tells you whether your last change brought you closer.
+
+### instruction reorder (scheduling difference)
+**Meaning:** A mismatch where the compiled function contains the right instructions in a different order from the original. It usually points to statement order, temporary variables, aliasing or compiler settings that differ from what the original developers had.
+**Usage:** "It's only an instruction reorder, try computing the speed before you store the position."
+**Related:** byte matching (byte-identical matching), code generation quirk (codegen quirk), permuter score
+**Plain:** The rewritten code does the right steps, but the compiler put some of them in another sequence, so the files are not identical.
+**Simple:** You put on the left sock then the right one, the original did right then left. Same result, different order.
+
+### code generation quirk (codegen quirk)
+**Meaning:** A habit of a particular compiler version that turns a certain source pattern into unusual instructions. Matching work has to discover which way of writing the code triggers it, such as a specific loop form or an extra temporary variable.
+**Usage:** "This compiler has a codegen quirk where a ternary uses a different register than an if statement."
+**Related:** byte matching (byte-identical matching), instruction reorder (scheduling difference), permuter score
+**Plain:** Each translator from code to machine steps has its own peculiar habits. To copy a program exactly, you must write code that brings out the same ones.
+**Simple:** Like a particular typewriter whose letter e sits a bit low. A perfect copy needs that same machine and the same keys.
+
+### inline function recovery
+**Meaning:** Recognizing that a stretch of repeated instructions was originally a small function the compiler pasted into its callers, and writing it back as one. It makes the source cleaner and is often needed before the callers will match.
+**Usage:** "That clamp shows up in forty places, so inline function recovery turns it into one helper."
+**Related:** macro recovery, duplicate function detection, byte matching (byte-identical matching)
+**Plain:** The compiler often copies a small piece of code into every spot that uses it. Recovery means spotting the copies and giving the piece its own name again.
+**Simple:** Finding the same paragraph written into ten letters and realizing it came from one template.
+
+### macro recovery
+**Meaning:** Identifying repeated code that was most likely written as a preprocessor macro in the original C, such as the calls that build graphics command lists, and restoring the macro. The source becomes readable while compiling to the same instructions.
+**Usage:** "After macro recovery, those twenty lines of bit shifting became one display list command."
+**Related:** inline function recovery, Fast3D and F3DEX2, byte matching (byte-identical matching)
+**Plain:** Programmers often use a short word that the compiler expands into a long chunk of code. Decompilers work out the short word again.
+**Simple:** Seeing "with best regards from the whole team" spelled out everywhere and guessing there was a keyboard shortcut for it.
+
+### weak function ordering
+**Meaning:** The order in which inline and template functions appear inside an object file. Compilers emit them as weak symbols when first needed, so the includes, declarations and use order in the source must be arranged to reproduce the original layout.
+**Usage:** "Every function matches but the file still differs, it's weak function ordering from that header."
+**Related:** byte matching (byte-identical matching), decompiling C++ versus C, static initializer (sinit function)
+**Plain:** Some small helper pieces end up in the program in an order set by when the compiler first meets them. An exact copy needs the same order.
+**Simple:** Guests are seated in the order they are first mentioned. Change the order of the stories and the seating changes.
+
+### string pooling (merged literals)
+**Meaning:** A compiler or linker optimization that stores identical strings or constants only once and lets all users share the copy. It changes where data sits and how code addresses it, so matching builds need the same setting and the same order of literals.
+**Usage:** "Turn string pooling on for this file, the original loads both messages from one base address."
+**Related:** byte matching (byte-identical matching), code generation quirk (codegen quirk), padding and nop alignment
+**Plain:** If the same text appears several times, the compiler keeps one copy. Rebuilding the program exactly means doing the same merging.
+**Simple:** One printed timetable on the wall that everyone reads, instead of a copy on every desk.
+
+### static initializer (sinit function)
+**Meaning:** A function the compiler generates to set up global C++ objects before the main program starts. Decompilers often see it named with a sinit prefix, and it shows which global objects a source file declares and in what order.
+**Usage:** "The static initializer constructs three timers, so this file must declare three globals in that order."
+**Related:** decompiling C++ versus C, weak function ordering, byte matching (byte-identical matching)
+**Plain:** Some things in a program must be prepared before it really starts. The compiler writes a hidden setup routine for them.
+**Simple:** Like staff arranging chairs before the doors open. Nobody ordered it out loud, but it always happens first.
+
+### debug build leak (unstripped build)
+**Meaning:** A development version that reached the public with symbols, debug text or less optimized code still inside. Decompilers can learn real function names and structures from it and apply them to the retail version, though projects differ on whether using it is acceptable.
+**Usage:** "An unstripped build of the prototype gave us names for half the physics code."
+**Related:** symbol map leak in release (shipped map file), assert strings, source code leak
+**Plain:** A test version of a program that was never meant to get out still carries helpful labels. Those labels explain what many parts do.
+**Simple:** Like finding a furniture prototype with the designer's pencil notes still on every board.
+
+### source code leak
+**Meaning:** Original source code published without the owner's permission, for example after a break-in. Decompilation and port projects usually forbid contributors from reading or copying it, because tainted code invites legal claims against the whole project.
+**Usage:** "If you've looked at the source code leak, please don't contribute to the engine parts."
+**Related:** decompilation project (decomp project), copyright in porting, DMCA takedown
+**Plain:** The company's private program text gets out illegally. Careful volunteer projects stay away from it so their own work remains clean.
+**Simple:** Like a stolen exam answer sheet: even a peek makes people doubt that your answers are your own.
+
+### symbol map leak in release (shipped map file)
+**Meaning:** A linker map file or symbol table accidentally included with a released product, listing function and variable names with their addresses or sizes. It gives a decomp project authentic names and the boundaries between source files.
+**Usage:** "Someone found a shipped map file on the disc, so now we know what every source file was called."
+**Related:** debug build leak (unstripped build), assert strings, disassembly (asm dump)
+**Plain:** A list that names the parts of a program was packed in by mistake. It helps people understand what is where.
+**Simple:** Like a sealed box that accidentally includes the factory's parts list with every screw labeled.
+
+### assert strings
+**Meaning:** Error messages left in a binary by internal checks, often containing the source file name, line number or tested expression. Decompilers use them to name files and functions and to learn variable names the original developers used.
+**Usage:** "One of the assert strings says actor.cpp, so that whole block belongs in that file."
+**Related:** symbol map leak in release (shipped map file), debug build leak (unstripped build), reverse engineering
+**Plain:** Programs often contain warning texts for their developers. Those texts accidentally reveal how the original code was named and organized.
+**Simple:** A note inside a machine saying "check the left drive belt" tells you what that rubber loop is called.
+
+### unused code (cut content)
+**Meaning:** Functions, levels or assets that are present in a released program but never reached during normal play. Decomp projects still have to recover them to rebuild the binary, and ports sometimes restore them as optional extras.
+**Usage:** "There's unused code for a second boss, keep it in the source but don't enable it by default."
+**Related:** decompilation project (decomp project), byte matching (byte-identical matching), enhanced port
+**Plain:** Finished programs often carry leftovers that were dropped before release. People studying the program find them.
+**Simple:** Like a house with a door that was plastered over but is still inside the wall.
+
+### duplicate function detection
+**Meaning:** Finding functions that are identical or nearly identical, within one binary or across related games, by comparing their instructions. Once one copy is matched, the same source can be applied to the others.
+**Usage:** "Duplicate function detection found sixty copies of the same actor destructor, so that was an easy afternoon."
+**Related:** byte matching (byte-identical matching), inline function recovery, disassembly (asm dump)
+**Plain:** A tool looks for pieces of a program that are the same. Solving one of them then solves all its twins.
+**Simple:** Spotting that many puzzles in a book are identical, so you solve one and copy the answer.
+
+### region and revision differences (version differences)
+**Meaning:** Code and data that differ between regional releases and later reprints of the same program. A single source tree handles them with conditional compilation, so each version can be built and checked against its own original.
+**Usage:** "The later revision fixes that item bug, so wrap it in a version check to keep both builds matching."
+**Related:** matching check (make compare), region lock (region coding, NTSC and PAL versions), preprocessor maze (ifdef hell)
+**Plain:** The same game was often released several times with small changes. One set of code is written so it can recreate each of them.
+**Simple:** One recipe card with side notes such as "for the holiday batch, add cinnamon".
+
+### decompiling C++ versus C
+**Meaning:** C++ binaries are harder to recover than C because classes, inheritance, virtual tables, templates and exception data leave much structure only implied. Decompilers have to rebuild the class layout and hierarchy before the function code makes sense.
+**Usage:** "It's a C++ game, so plan time for the vtables before anyone tries to match functions."
+**Related:** weak function ordering, static initializer (sinit function), inline function recovery
+**Plain:** Some programming languages organize code in layered families of objects. Most of that organization disappears in the finished program and must be guessed.
+**Simple:** Rebuilding a family tree from a crowd photo is harder than just counting the people in it.
+
+### portable decompilation (PC port from decomp)
+**Meaning:** A version of decompiled source changed to run natively on modern systems, with console graphics, sound, input and memory assumptions replaced. It gives up byte matching in exchange for portability, higher resolutions and other improvements.
+**Usage:** "Once the decomp hit full matching, someone started a portable decompilation that runs on Linux."
+**Related:** decompilation project (decomp project), porting (port), enhanced port, hardware-dependent code (hardware register access)
+**Plain:** Recovered code is adjusted so the old game runs directly on today's computers, without imitating the old machine.
+**Simple:** Taking the recovered plans of an old house and building it again with modern plumbing and wiring.
+
+### loop unrolling artifact
+**Meaning:** A run of repeated instruction blocks produced because the compiler unrolled a loop to save branch overhead, often with a small extra loop for leftover items. A decompiler has to fold it back into the original short loop.
+**Usage:** "Don't write those eight copies by hand, it's a loop unrolling artifact."
+**Related:** code generation quirk (codegen quirk), inline function recovery, byte matching (byte-identical matching)
+**Plain:** To run faster, the compiler may write a repeated step out several times. The person recovering the code must see that it was one instruction to repeat.
+**Simple:** A note saying "clap, clap, clap, clap" that the composer originally wrote as "clap four times".
+
+### magic division constant
+**Meaning:** A large, odd-looking number that a compiler multiplies by, followed by shifts, to replace a slower division by a fixed value. Decompilers recognize the pattern and restore the plain division in the source.
+**Usage:** "That magic division constant is just a divide by 10, write it that way."
+**Related:** code generation quirk (codegen quirk), sign-extension pattern, assembly language
+**Plain:** Dividing is slow for a processor, so the compiler swaps in a multiplication trick. The strange number is really an ordinary division in disguise.
+**Simple:** Taking a fifth of a price by doubling it and moving the decimal point. Same answer, easier steps.
+
+### sign-extension pattern
+**Meaning:** Instructions that copy the sign bit of an 8-bit or 16-bit value into the upper bits of a register. Their presence or absence tells a decompiler whether a variable was a small signed type, an unsigned type or a full-width integer.
+**Usage:** "See the sign-extension pattern after the load? That field is a signed 16-bit value, not an int."
+**Related:** assembly language, byte matching (byte-identical matching), code generation quirk (codegen quirk)
+**Plain:** When a small number is placed in a bigger box, extra steps keep a minus sign intact. Those steps reveal what kind of number it was.
+**Simple:** Rewriting a short debt slip on a bigger form and making sure the minus sign comes along.
+
+### volatile access pattern
+**Meaning:** A value that the code reloads from memory or rewrites every time, even though it could have stayed in a register. It suggests the original variable was declared volatile, often because hardware or an interrupt can change it.
+**Usage:** "It reads the flag on every pass of the loop, classic volatile access pattern."
+**Related:** busy loop on hardware (polling loop), hardware-dependent code (hardware register access), byte matching (byte-identical matching)
+**Plain:** The program keeps checking the original value again without trusting its memory of it. That hints that something outside can change it at any time.
+**Simple:** Looking at the oven itself every time instead of relying on what you saw a minute ago.
+
+### padding and nop alignment
+**Meaning:** Filler bytes or do-nothing instructions placed between functions and data so each starts on a required address boundary. A matching build must reproduce them, and unusual gaps can reveal where one source file ended and the next began.
+**Usage:** "The last difference is eight bytes of padding between two files, fix the alignment in the linker script."
+**Related:** matching check (make compare), linker script, string pooling (merged literals)
+**Plain:** Programs contain empty spacers so that parts begin at tidy positions. An exact copy needs the same spacers.
+**Simple:** Blank half pages that let every chapter of a book start on a right-hand page.

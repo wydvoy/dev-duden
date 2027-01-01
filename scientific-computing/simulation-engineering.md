@@ -1287,3 +1287,360 @@
 **Related:** differential-algebraic equation, functional mock-up unit, co-simulation, system dynamics
 **Plain:** A language for describing machines and systems by connecting parts. The computer works out how the parts influence each other.
 **Simple:** Building with model railway pieces: you connect the track, and the train knows where it can go.
+
+### mathematical model
+**Meaning:** A description of a real system as equations, variables and parameters, deliberately simplified to the effects that matter for the question. A simulation solves it numerically, so its result can never be better than the model's assumptions.
+**Usage:** "The solver is fine, the mathematical model just ignores friction."
+**Related:** modeling assumption, verification and validation, differential equation, calibration
+**Plain:** A set of equations that stands in for something real, keeping only the parts that matter.
+**Simple:** A subway map is not the city, but it answers how to get from one station to another.
+
+### modeling assumption
+**Meaning:** A simplification built into a model, such as rigid walls, steady flow or constant material properties. It makes the problem solvable and limits the range where results can be trusted, so it should be stated and checked.
+**Usage:** "Incompressible is a fine modeling assumption here, we're nowhere near the speed of sound."
+**Related:** mathematical model, model credibility, sensitivity analysis, ideal gas assumption
+**Plain:** Something the model takes for granted to keep things simple. If it is not true, the results may be wrong.
+**Simple:** Planning travel time by assuming no traffic works at midnight and fails at rush hour.
+
+### ideal gas assumption
+**Meaning:** Treating a gas as obeying pV = nRT, as if its molecules had no size and no attraction. It is accurate for many gases at moderate pressure and temperature, and fails near condensation or at high pressure.
+**Usage:** "At 200 bar the ideal gas assumption is off, plug in a real equation of state."
+**Related:** equation of state, compressible flow, modeling assumption
+**Plain:** A simple rule linking a gas's pressure, volume and temperature, good enough in ordinary conditions.
+**Simple:** Treating people in a nearly empty hall as never bumping into each other, which fails when it gets packed.
+
+### geometry clean-up (defeaturing)
+**Meaning:** Simplifying and repairing a CAD model before meshing by removing small holes, fillets, logos and slivers and closing gaps. It avoids huge numbers of tiny or distorted cells, but removed details must not affect the result.
+**Usage:** "Defeature the screw threads, or the mesher will put a million cells in them."
+**Related:** mesh generation, pre-processing (simulation setup), NURBS, mesh quality
+**Plain:** Tidying a 3D design by removing tiny details that would only slow the simulation.
+**Simple:** Drawing a house for a wind study without the doorknobs.
+
+### pre-processing (simulation setup)
+**Meaning:** Everything done before the solver runs: preparing geometry, generating the mesh, assigning materials, loads, boundary and initial conditions and choosing solver settings. Errors made here often matter more than the numerical method.
+**Usage:** "Most of the week went into pre-processing, the solve itself takes an hour."
+**Related:** post-processing, mesh generation, boundary condition, geometry clean-up (defeaturing)
+**Plain:** Preparing everything the simulation needs before pressing start.
+**Simple:** Washing, cutting and measuring ingredients before anything goes on the stove.
+
+### commercial solver (ANSYS, Abaqus, COMSOL)
+**Meaning:** Licensed engineering simulation packages that combine meshing, physics models, solvers and post-processing with vendor support. Licenses can limit how many jobs or cores run at once, which matters when using them on clusters.
+**Usage:** "The job is pending because all the Abaqus license tokens are in use."
+**Related:** CAE (computer-aided engineering), finite element method, license server, open-source solver
+**Plain:** Paid programs engineers use to simulate stress, heat, flow and similar effects.
+**Simple:** A fully equipped rented workshop: powerful, but only so many people may use it at once.
+
+### CAE (computer-aided engineering)
+**Meaning:** The use of software simulation and analysis, such as finite element and fluid dynamics studies, to evaluate and improve designs during product development, reducing the number of physical prototypes needed.
+**Usage:** "CAE flags the bracket before we cut any metal."
+**Related:** CAD, finite element method, computational fluid dynamics, digital twin
+**Plain:** Testing a product design on the computer before building it. CAE means computer-aided engineering.
+**Simple:** Crash testing a virtual car many times before wrecking a real one.
+
+### mesh refinement
+**Meaning:** Using smaller cells, or higher-order elements, where the solution changes quickly, such as near walls, shocks or notches. It improves accuracy at higher cost, and adaptive methods choose the places automatically from error estimates.
+**Usage:** "Refine the mesh around the hole, leave the far field coarse."
+**Related:** adaptive mesh refinement, mesh convergence study, CFL condition, singularity (stress singularity)
+**Plain:** Making the calculation grid finer in the places where more detail is needed.
+**Simple:** A street map that zooms in on the busy old town but keeps the countryside coarse.
+
+### negative volume (inverted element)
+**Meaning:** A mesh cell that has turned inside out, so its Jacobian or computed volume is negative. It arises from bad meshing or extreme deformation and usually stops the solver. Remeshing, smoothing or smaller load steps can help.
+**Usage:** "It crashed with negative volume in element 5012, the rubber seal folded over."
+**Related:** Jacobian, mesh quality, large deformation (geometric nonlinearity), remeshing
+**Plain:** One little piece of the model gets so squashed that it flips inside out, and the calculation cannot continue.
+**Simple:** A glove finger pushed back through itself no longer has a proper inside and outside.
+
+### singularity (stress singularity)
+**Meaning:** A point where the idealized model predicts infinite values, such as stress at a sharp inside corner or point load. Computed peaks keep rising with refinement, so the geometry should be rounded or the value not used directly.
+**Usage:** "That red spot is a stress singularity, add a fillet radius before you worry about it."
+**Related:** mesh refinement, mesh convergence study, linear elasticity, fracture mechanics
+**Plain:** A spot where the math says a value is endlessly large, which cannot happen in a real part.
+**Simple:** A perfectly sharp needle would press with limitless pressure, but real tips are slightly rounded.
+
+### stress and strain
+**Meaning:** Stress is the internal force per unit area in a material, and strain is its relative deformation, such as change in length over original length. A material law connects them, and structural solvers compute both.
+**Usage:** "Check whether the stress stays below yield and the strain is small enough for linear analysis."
+**Related:** Young's modulus, von Mises stress, linear elasticity, constitutive model
+**Plain:** Stress is how hard the inside of a material is being pushed or pulled. Strain is how much it changes shape.
+**Simple:** Pull a rubber band: the tension in it is stress, how much longer it gets is strain.
+
+### von Mises stress
+**Meaning:** A scalar computed from the full stress state that measures how strongly a material is being distorted. For ductile metals, yielding is predicted when it reaches the yield strength. It is unsuitable for brittle materials.
+**Usage:** "Max von Mises is 180 MPa and yield is 250, so we're fine under this load."
+**Related:** stress and strain, yield strength, safety factor, principal stress
+**Plain:** One number summarizing all the forces inside a metal part, used to judge whether it will bend permanently.
+**Simple:** A single overall fever reading instead of a dozen separate measurements.
+
+### Young's modulus
+**Meaning:** The material property giving the ratio of stress to strain in the linear elastic range, a measure of stiffness. Structural simulations need it as input, and unit mistakes with it are a common source of wildly wrong deflections.
+**Usage:** "The part bends a thousand times too much, check whether Young's modulus is in GPa or MPa."
+**Related:** Poisson's ratio, stress and strain, linear elasticity
+**Plain:** A number saying how stiff a material is, that is, how much force it takes to stretch it.
+**Simple:** Steel has a very high value and barely gives, rubber a very low one and stretches easily.
+
+### Poisson's ratio
+**Meaning:** The ratio of sideways contraction to lengthwise stretch when a material is pulled. Many metals are near 0.3, and rubber approaches 0.5, meaning almost no volume change, which can cause locking in finite element models.
+**Usage:** "Poisson's ratio 0.499 will lock those linear elements, use a mixed formulation."
+**Related:** Young's modulus, linear elasticity, locking (shear locking)
+**Plain:** How much a material gets thinner when you stretch it.
+**Simple:** Pull a lump of chewing gum and watch the middle narrow as it gets longer.
+
+### safety factor
+**Meaning:** The ratio of a part's capacity, such as yield strength or failure load, to the expected load or stress. A value above 1 leaves a margin for uncertainty in loads, materials and the model. Required values depend on the application.
+**Usage:** "The simulation gives a safety factor of 1.2, the spec asks for at least 2."
+**Related:** von Mises stress, yield strength, uncertainty quantification, model credibility
+**Plain:** How many times stronger something is than it strictly needs to be.
+**Simple:** A shelf that can hold 40 kilos but only ever carries 10 has a factor of four.
+
+### buckling analysis
+**Meaning:** A study of when a slender or thin structure under compression suddenly deflects sideways and loses stiffness. Linear eigenvalue analysis gives critical loads and shapes, but imperfections lower the real value, often calling for nonlinear analysis.
+**Usage:** "Stress is low, but run a buckling analysis on those thin struts."
+**Related:** eigenvalue, large deformation (geometric nonlinearity), safety factor, finite element method
+**Plain:** Checking whether a thin part will suddenly fold sideways when squeezed.
+**Simple:** Press down on a drinking straw: it holds, then all at once it kinks.
+
+### resonance
+**Meaning:** A large response that occurs when a structure or system is excited near one of its natural frequencies, limited mainly by damping. Modal analysis finds those frequencies so designs can keep operating loads away from them.
+**Usage:** "The motor runs at 48 Hz and the first mode is 50, that's asking for resonance."
+**Related:** modal analysis, natural frequency, damping, eigenvalue
+**Plain:** Shaking something at just its own favorite rhythm makes the swings grow very large.
+**Simple:** Small, well-timed pushes send a playground swing higher and higher.
+
+### linear elasticity
+**Meaning:** A material and deformation model where stress is proportional to strain, displacements are small and the shape returns fully after unloading. It yields a linear system solved once, and is invalid beyond yield or for large motion.
+**Usage:** "Start with linear elasticity, go nonlinear only if the strains get big."
+**Related:** Young's modulus, Poisson's ratio, large deformation (geometric nonlinearity), plasticity
+**Plain:** The simple model where a part stretches in proportion to the force and springs back afterwards.
+**Simple:** A spring: twice the weight, twice the stretch, and back to normal when you remove it.
+
+### large deformation (geometric nonlinearity)
+**Meaning:** A regime where displacements or rotations are big enough that the changed shape affects stiffness and load direction. Equilibrium must be solved on the deformed geometry, incrementally and iteratively.
+**Usage:** "The tip moves half its own length, switch on large deformation."
+**Related:** linear elasticity, Newton-Raphson method, load stepping, buckling analysis
+**Plain:** When something bends so much that its new shape changes how it reacts to further force.
+**Simple:** A fishing rod gets harder to bend further once it is already curved.
+
+### laminar vs turbulent flow
+**Meaning:** Laminar flow moves in smooth, orderly layers, turbulent flow is irregular and full of swirls that mix strongly. The Reynolds number indicates which to expect, and the choice decides whether a turbulence model is needed.
+**Usage:** "At this Reynolds number it's laminar, turn the turbulence model off."
+**Related:** Reynolds number, turbulence, boundary layer, viscosity
+**Plain:** Fluid can glide along calmly in layers or tumble around chaotically.
+**Simple:** A thin, glassy stream from a tap versus a splashing gush when you open it fully.
+
+### turbulence
+**Meaning:** Chaotic, three-dimensional flow with swirls across a wide range of sizes, where energy passes from large eddies to small ones and dissipates. Resolving all of them is usually too expensive, so simulations model some or most of it.
+**Usage:** "We can't afford to resolve the turbulence, so it's RANS or LES."
+**Related:** direct numerical simulation, large eddy simulation, Reynolds number, k-epsilon and k-omega models
+**Plain:** The messy swirling of air or water, with whirls inside whirls.
+**Simple:** Stirred cream in coffee breaking into ever finer curls until it blends in.
+
+### viscosity
+**Meaning:** A fluid's resistance to deforming and flowing, caused by internal friction between layers. It enters the Navier-Stokes equations and the Reynolds number. Some fluids, such as paint or blood, change viscosity with how fast they are sheared.
+**Usage:** "Check the viscosity units, dynamic and kinematic got mixed up in the input."
+**Related:** Reynolds number, Navier-Stokes equations, non-Newtonian fluid, boundary layer
+**Plain:** How thick or runny a liquid or gas is.
+**Simple:** Honey pours slowly, water splashes: honey has much higher viscosity.
+
+### boundary layer
+**Meaning:** The thin region next to a surface where flow velocity rises from zero at the wall to the free stream value. It governs friction drag, heat transfer and separation, and needs fine wall-normal cells or wall functions.
+**Usage:** "Add prism layers, the boundary layer isn't resolved and the drag is off."
+**Related:** no-slip condition, y plus, wall function, drag and lift coefficient
+**Plain:** The thin skin of slowed-down air or water right next to a surface.
+**Simple:** In a river, water touching the bank barely moves, while a little farther out it runs at full speed.
+
+### drag and lift coefficient
+**Meaning:** Dimensionless numbers obtained by dividing the drag or lift force by dynamic pressure times a reference area. They allow comparison across sizes and speeds, provided the reference area and conditions are stated.
+**Usage:** "Our drag coefficient is 30 percent high, is the reference area the same as the experiment's?"
+**Related:** Reynolds number, boundary layer, computational fluid dynamics, vortex shedding
+**Plain:** Scores for how strongly a shape is held back or pushed upward by air or water, independent of its size.
+**Simple:** Like fuel use per hundred kilometers, it lets you compare very different vehicles fairly.
+
+### vortex shedding
+**Meaning:** The periodic release of swirls from alternating sides of a blunt body in a flow, causing an oscillating side force. If its frequency, described by the Strouhal number, approaches a natural frequency, strong vibration can result.
+**Usage:** "A steady solver won't converge here, the cylinder is shedding vortices. Go transient."
+**Related:** Strouhal number, resonance, Reynolds number, transient simulation
+**Plain:** Wind or water passing an object makes whirls peel off left and right in turn, which can shake it.
+**Simple:** Overhead wires humming in the wind, because swirls peel off above and below them in turn.
+
+### k-epsilon and k-omega models
+**Meaning:** Two-equation turbulence models used in averaged flow simulations. Both solve for turbulent kinetic energy k, plus either its dissipation rate epsilon or specific dissipation omega. The k-omega SST variant blends them to handle walls and separation better.
+**Usage:** "Switch from k-epsilon to SST, we care about where the flow separates."
+**Related:** turbulence, Reynolds-averaged Navier-Stokes, eddy viscosity, wall function
+**Plain:** Two popular shortcut formulas that estimate the effect of swirling flow without simulating every swirl.
+**Simple:** Forecasting how crowded a station gets from averages instead of tracking each traveler.
+
+### pressure-velocity coupling
+**Meaning:** The challenge, in incompressible flow, that velocity must satisfy momentum and continuity while pressure has no equation of its own. Algorithms such as SIMPLE and PISO iterate between them, or coupled solvers solve both at once.
+**Usage:** "Use PISO for the transient case, SIMPLE is meant for steady state."
+**Related:** SIMPLE algorithm, pressure projection, staggered grid (MAC grid), Navier-Stokes equations
+**Plain:** In liquid simulations, pressure and flow speed depend on each other, so they must be worked out together.
+**Simple:** Two people carrying a long table must keep adjusting to each other until it sits level.
+
+### multiphase flow
+**Meaning:** Flow containing more than one phase or immiscible fluid, such as bubbles in liquid, sprays or sand in water. Methods track the interface, treat phases as interpenetrating continua or follow individual particles.
+**Usage:** "For the sloshing tank, treat it as multiphase with volume of fluid."
+**Related:** volume of fluid method, level set, Lagrangian particle tracking
+**Plain:** Simulating mixtures that flow together, such as water with air bubbles or air with dust.
+**Simple:** A fizzy drink being poured: liquid and bubbles move together but behave differently.
+
+### heat conduction, convection and radiation
+**Meaning:** The three modes of heat transfer a thermal model may include: conduction through material, convection carried by moving fluid and radiation as electromagnetic waves, which grows with the fourth power of absolute temperature.
+**Usage:** "At these furnace temperatures you can't drop radiation from the heat model."
+**Related:** heat equation, heat transfer coefficient, view factor, thermal expansion
+**Plain:** Heat travels by touch, by being carried in moving air or liquid, and as invisible glow.
+**Simple:** A hot pan handle, warm air rising above the stove and the warmth you feel from a fire.
+
+### thermal expansion
+**Meaning:** The change in size of a material with temperature. Where parts are constrained, heated unevenly or made of different materials, it produces thermal stress, so thermal results are often passed to a structural analysis.
+**Usage:** "The solder cracks because the two materials have different thermal expansion."
+**Related:** coupled simulation, stress and strain, coefficient of thermal expansion
+**Plain:** Things usually grow a little when heated, which can strain them if they have no room.
+**Simple:** Bridges have gaps in the road so the deck can lengthen on hot days.
+
+### Maxwell's equations
+**Meaning:** The four equations describing how electric and magnetic fields arise from charges and currents and change over time. Electromagnetic simulators solve them for antennas, circuits and optics, using methods such as FDTD or finite elements.
+**Usage:** "The FDTD code just marches Maxwell's equations on a staggered grid."
+**Related:** FDTD method, wave equation, absorbing boundary condition, finite element method
+**Plain:** The basic laws of electricity, magnetism and light, which computers solve to design things like antennas.
+**Simple:** The rulebook telling how a phone signal travels and bounces around a room.
+
+### Schrödinger equation
+**Meaning:** The basic equation of non-relativistic quantum mechanics for the wave function of particles. Exact solutions exist only for very small systems, so quantum chemistry and materials codes use approximations such as density functional theory.
+**Usage:** "We can't solve the Schrödinger equation exactly for 200 atoms, that's why we use DFT."
+**Related:** density functional theory, eigenvalue problem, wave function, Hartree-Fock method
+**Plain:** The rule for how very small things like electrons behave. Computers can usually only solve it approximately.
+**Simple:** Rules of a game simple to state but impossible to play out fully once there are many players.
+
+### energy drift
+**Meaning:** A slow, systematic change in total energy in a simulation of a system that should conserve it. It signals too large a time step, a non-symplectic integrator, discontinuous forces or loose solver tolerances.
+**Usage:** "There's energy drift in the MD run, halve the time step and compare."
+**Related:** symplectic integrator, time step, molecular dynamics, conservation law
+**Plain:** Energy in the simulation slowly appears or vanishes although it should stay constant, a sign something is off.
+**Simple:** A cash box that should balance but is a few coins off more each day.
+
+### multiscale modeling
+**Meaning:** Connecting models that work at different length or time scales, such as atomistic and continuum, either by passing computed properties upward or by running them together in different regions. The handover between scales is the hard part.
+**Usage:** "We get the stiffness from the atomistic runs and feed it to the part-level model, simple multiscale."
+**Related:** molecular dynamics, finite element method, homogenization, coarse graining
+**Plain:** Combining a very detailed simulation of tiny things with a rougher one of the whole object.
+**Simple:** Studying one brick closely to learn its strength, then using that number to design the whole wall.
+
+### weakly vs strongly coupled
+**Meaning:** Ways of linking solvers for interacting physics. Weak or loose coupling exchanges data once per time step, strong coupling iterates within each step until they agree, or solves one combined system. Strong coupling costs more but is more stable.
+**Usage:** "The light flap in water blows up when weakly coupled, we need strong coupling."
+**Related:** coupled simulation, fluid-structure interaction, operator splitting
+**Plain:** Two simulations either swap notes once and move on, or keep swapping until both agree.
+**Simple:** Sending one message and acting on it, versus talking it through until you are both on the same page.
+
+### inverse crime
+**Meaning:** Testing an inversion method on synthetic data generated with the same model and discretization used to invert it. Results look unrealistically good. Generate data on a finer or different model and add noise.
+**Usage:** "You made the test data with the same mesh, that's an inverse crime."
+**Related:** inverse problem, calibration, synthetic data, verification and validation
+**Plain:** Testing a method on made-up data created by the method's own assumptions, which makes it look better than it is.
+**Simple:** Writing an exam yourself and then being proud of your score.
+
+### Kalman filter
+**Meaning:** A recursive estimator that alternates a model forecast with a correction from noisy measurements, weighting each by its uncertainty. It is optimal for linear systems with Gaussian noise, and extended and ensemble versions handle nonlinear ones.
+**Usage:** "Run an ensemble Kalman filter to pull the model state toward the observations."
+**Related:** data assimilation, ensemble Kalman filter, state estimation, forecast ensemble spread
+**Plain:** A method that blends a prediction with imperfect measurements to get a better estimate than either alone.
+**Simple:** Your guess of where you are, from walking speed, gets nudged each time you glimpse a landmark.
+
+### forecast ensemble spread
+**Meaning:** The variation among members of an ensemble forecast started from slightly different states or model settings. A large spread signals low confidence, and a well-calibrated ensemble's spread matches its typical error.
+**Usage:** "The ensemble spread blows up after day six, don't promise anything beyond that."
+**Related:** ensemble forecast, chaos (sensitive dependence, butterfly effect), uncertainty quantification, Kalman filter
+**Plain:** How much repeated forecasts disagree. The more they disagree, the less certain the outlook.
+**Simple:** Ask twenty forecasters: if they all say rain, trust it more than if they are split.
+
+### climate model vs weather model
+**Meaning:** Both solve similar atmospheric physics. A weather model starts from observed conditions to predict specific days ahead. A climate model runs for decades or centuries, coupling ocean, ice and more, to study statistics under given forcings.
+**Usage:** "Don't read that climate model run as a forecast for a particular Tuesday in 2060."
+**Related:** forecast ensemble spread, scenario run (what-if simulation), data assimilation, general circulation model
+**Plain:** A weather model asks what happens this week. A climate model asks what is typical over many years.
+**Simple:** Guessing the next dice roll versus knowing the average after a thousand rolls.
+
+### scenario run (what-if simulation)
+**Meaning:** A simulation carried out under a chosen set of assumptions, such as an emission path, design variant or policy, to compare outcomes. It shows what would follow if the assumptions held, not what will happen.
+**Usage:** "Queue a scenario run with the inflow doubled and compare it to the baseline."
+**Related:** baseline, parameter sweep, sensitivity analysis, climate model vs weather model
+**Plain:** Trying out "what if" questions on a computer model.
+**Simple:** Working out your budget if rent went up, before it actually does.
+
+### epidemic simulation
+**Meaning:** Modeling the spread of an infectious disease, with compartment models such as SIR that group people by state or with agent-based models of individuals and contacts. Results are sensitive to uncertain contact and transmission parameters.
+**Usage:** "The SIR model is enough for the trend, schools and households need an agent-based one."
+**Related:** agent-based model, ordinary differential equation, basic reproduction number, scenario run (what-if simulation)
+**Plain:** A computer model of how an illness moves through a population.
+**Simple:** Like tracking how a rumor spreads: who has heard it, who can still hear it and who stopped passing it on.
+
+### queueing model
+**Meaning:** A model of arrivals waiting for limited servers, described by arrival and service time distributions. Simple cases have formulas, complex ones are studied by discrete event simulation. Waiting times rise steeply as utilization nears 100 percent.
+**Usage:** "A queueing model says one more scanner cuts the wait in half."
+**Related:** discrete event simulation, Poisson process, Little's law, traffic simulation
+**Plain:** Math for waiting lines: how long people or tasks wait when only so many can be served.
+**Simple:** One checkout during a rush: a few extra shoppers make the line grow much longer.
+
+### traffic simulation
+**Meaning:** Computer modeling of road traffic, either as individual vehicles with driving rules or as a continuous density flow. It is used to test signal timing, lane layouts and disruptions, and needs calibration against counts.
+**Usage:** "Run the traffic simulation with the bridge closed and see where it backs up."
+**Related:** agent-based model, cellular automaton, queueing model, calibration
+**Plain:** A virtual road network where you can test changes before building them.
+**Simple:** A toy city where you can retime the lights and watch the jams move.
+
+### financial Monte Carlo simulation
+**Meaning:** Generating many random paths of prices or risk factors from a stochastic model and averaging the outcomes, to price derivatives or estimate risk. Its statistical error shrinks with the square root of the number of paths.
+**Usage:** "Halving the error needs four times as many Monte Carlo paths."
+**Related:** Monte Carlo method, Brownian motion (Wiener process), stochastic differential equation, variance reduction
+**Plain:** Playing out thousands of possible market futures by chance to estimate values and risks.
+**Simple:** Rolling dice for a thousand imaginary years to see how often you would end up broke.
+
+### percolation model
+**Meaning:** A model where sites or links of a lattice or network are occupied at random, studying when a connected cluster spans the system. A sharp threshold appears, used to describe porous flow, conductivity and spreading.
+**Usage:** "Below the percolation threshold no path crosses the sample, so permeability is basically zero."
+**Related:** phase transition, random graph, Monte Carlo method, porous media
+**Plain:** A study of when randomly placed connections suddenly link one side to the other.
+**Simple:** Adding stepping stones at random in a pond until you can suddenly cross it.
+
+### reaction-diffusion model (Turing pattern)
+**Meaning:** Equations for substances that react locally and spread by diffusion. With suitable rates and different diffusion speeds, an even mixture can spontaneously form spots or stripes, known as Turing patterns, a topic in chemistry and biology.
+**Usage:** "Play with the feed rate in the reaction-diffusion model and the spots turn into stripes."
+**Related:** diffusion equation, Gray-Scott model, partial differential equation, pattern formation
+**Plain:** Math showing how chemicals that spread and react can create spots and stripes on their own.
+**Simple:** A proposed explanation for how an animal's coat can grow patterns without anyone drawing them.
+
+### black-box vs white-box model
+**Meaning:** A black-box model maps inputs to outputs learned from data, with no physical meaning inside. A white-box model is built from known physical laws. Gray-box models combine the two, and they differ in how far they extrapolate.
+**Usage:** "The black-box fit is great inside the training range, outside it I'd trust the white-box one."
+**Related:** surrogate model, mathematical model, physics-informed neural network, extrapolation
+**Plain:** One model only learns from examples, the other is built from understanding how the thing works.
+**Simple:** Knowing a vending machine gives cola for button three, versus knowing the mechanism inside.
+
+### foundation model for science
+**Meaning:** A large model pretrained on broad scientific data, such as atmospheric records, molecular structures or simulation output, then adapted to many tasks. It can be much faster than solvers for some of them, but needs validation outside its training data.
+**Usage:** "We fine-tune a foundation model for the potential instead of training from scratch."
+**Related:** surrogate model, fine-tuning, AI weather model (GraphCast), transfer learning
+**Plain:** A big AI system trained on lots of science data that can then be adjusted for many research jobs.
+**Simple:** A person with broad general training who needs only a short course for each new task.
+
+### AI weather model (GraphCast)
+**Meaning:** A neural network trained on decades of reconstructed past weather to step the global atmosphere forward. GraphCast uses a graph neural network. Once trained it forecasts far faster than physics-based models, but depends on their data and initial analyses.
+**Usage:** "The AI weather model produces a ten day forecast on one GPU, compare it against the physics run."
+**Related:** foundation model for science, reanalysis data, graph neural network, climate model vs weather model
+**Plain:** A forecasting program that learned from past weather instead of calculating the physics.
+**Simple:** An old sailor who has seen so many skies that a glance tells what usually comes next.
+
+### quantum circuit simulator
+**Meaning:** A classical program that computes the behavior of a quantum circuit, for example by tracking the full state vector, whose memory doubles with every added qubit. It is used to develop and check algorithms before using real hardware.
+**Usage:** "Test it on the simulator first, 30 qubits already needs about 16 GB for the state vector."
+**Related:** qubit, state vector, tensor network, quantum computing
+**Plain:** Software on an ordinary computer that imitates a quantum computer, practical only for small sizes.
+**Simple:** A flight simulator for a very new kind of machine, fine for small trips only.
+
+### model credibility
+**Meaning:** The degree of justified trust in a simulation for a specific decision. It rests on verification, validation against relevant data, uncertainty estimates, documented assumptions and the consequences of being wrong.
+**Usage:** "Before this result drives the design review, we have to argue model credibility."
+**Related:** verification and validation, uncertainty quantification, modeling assumption, safety factor
+**Plain:** How much you can rely on a computer simulation when a real decision depends on it.
+**Simple:** You trust a friend's restaurant tips more once several have turned out well, and only for food they know.

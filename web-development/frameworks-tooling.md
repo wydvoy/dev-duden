@@ -862,3 +862,472 @@ Rendering strategies, hydration, bundlers, module systems, and package managemen
 **Related:** ES modules, tree shaking, bundle size, module graph
 **Plain:** A file that just collects and passes on the contents of many other files.
 **Simple:** Asking for one key and being handed the caretaker's whole key ring.
+
+### framework and library
+**Meaning:** A library is code you call when you need it, such as a date formatter. A framework provides the structure of your app and calls your code at set points, like Angular or Next.js. That reversal is called inversion of control.
+**Usage:** "It's a library, you can drop it into one page without restructuring the app."
+**Related:** inversion of control, dependency, React, Next.js
+**Plain:** A library is a toolbox you reach into. A framework is a ready-made structure where you fill in your parts.
+**Simple:** Buying a hammer versus buying a prefabricated house frame that dictates where your walls go.
+
+### JavaScript fatigue
+**Meaning:** Slang for the weariness of keeping up with constantly changing frameworks, build tools and best practices in web development, and of configuring many of them before writing features.
+**Usage:** "I have JavaScript fatigue, let's just keep the tools we already know."
+**Related:** boilerplate, framework, tooling, technical debt
+**Plain:** Feeling worn out because the popular tools for building websites keep changing.
+**Simple:** Just as you've learned where everything is in the supermarket, they rearrange the shelves again.
+
+### boilerplate (starter template)
+**Meaning:** Repetitive setup code a project needs before real features, or a ready-made repository providing it: configuration, folder structure, linting and maybe login. Check what a template includes and how current it is.
+**Usage:** "Start from our template, the auth and CI boilerplate is already done."
+**Related:** scaffolding, create-vite, configuration, code generation
+**Plain:** The standard code every project starts with, often copied from a prepared template.
+**Simple:** A blank letter with the address block and greeting already typed, so you only write the message.
+
+### create-react-app
+**Meaning:** A once-official tool for starting React projects with a preconfigured build, now deprecated. React's documentation points new projects to a framework or a build tool such as Vite, and existing apps are usually migrated.
+**Usage:** "This repo is still on create-react-app, let's move it to Vite."
+**Related:** Vite, React, Webpack, migration
+**Plain:** An older starter kit for React websites that is no longer recommended.
+**Simple:** A once-popular road map that is no longer updated: it still shows the town, but not the new roads.
+
+### Turbopack
+**Meaning:** A bundler written in Rust and built into Next.js, designed for fast incremental builds: it caches work so that after a change only the affected parts are rebuilt. It replaces Webpack in the Next.js toolchain, though custom Webpack setups may need adjusting.
+**Usage:** "Dev startup got much faster on Turbopack, but that custom Webpack loader needs checking."
+**Related:** Next.js, Webpack, bundler, hot module replacement
+**Plain:** A fast tool inside Next.js that packages a website's code files for the browser.
+**Simple:** Repacking only the one box you changed, instead of the whole moving van.
+
+### Rolldown and Oxc
+**Meaning:** Rust-based JavaScript tooling from the Vite ecosystem. Rolldown is a bundler with a Rollup-compatible plugin interface used by newer Vite versions; Oxc provides the fast parser, transformer, linter and related pieces underneath.
+**Usage:** "After the Vite upgrade, builds run on Rolldown, so retest our custom plugins."
+**Related:** Vite, Rollup, esbuild, bundler
+**Plain:** Newer, faster engines that process and package website code behind the scenes in the tool Vite.
+**Simple:** Swapping a car's engine for a quicker one while keeping the same steering wheel and pedals.
+
+### Biome
+**Meaning:** A single fast tool written in Rust that formats and lints JavaScript, TypeScript, JSON, CSS and more. Teams use it in place of a separate formatter and linter, such as Prettier and ESLint, with less configuration.
+**Usage:** "One Biome check in CI replaced our ESLint and Prettier setup."
+**Related:** linter, formatter, ESLint, Prettier
+**Plain:** A tool that tidies code layout and points out likely mistakes, both in one go.
+**Simple:** A proofreader who fixes the spacing and flags errors in one pass, instead of two separate people.
+
+### pnpm
+**Meaning:** A package manager for JavaScript that keeps each package version once in a shared store and links it into projects, saving disk space and install time. Its strict node_modules layout exposes undeclared dependencies.
+**Usage:** "The import broke under pnpm because we never listed that package."
+**Related:** npm, Yarn, node_modules, monorepo
+**Plain:** A tool that downloads the code packages a project needs and reuses them between projects.
+**Simple:** One shared library shelf instead of every reader buying their own copy of the same book.
+
+### Yarn
+**Meaning:** An alternative JavaScript package manager to npm, with its own lockfile and workspace support. Modern versions differ a lot from Yarn 1 and can install without a node_modules folder using Plug'n'Play.
+**Usage:** "This repo uses Yarn, don't commit a package-lock from npm."
+**Related:** npm, pnpm, lockfile, workspaces
+**Plain:** Another tool for downloading and managing the code packages a web project depends on.
+**Simple:** A different delivery service for the same goods: same products, but its own order records.
+
+### npm ci
+**Meaning:** A command that deletes node_modules and installs exactly what the lockfile lists, failing if it disagrees with package.json. It gives repeatable installs for CI pipelines and deployments and never rewrites the lockfile.
+**Usage:** "npm ci fails in the pipeline, someone edited package.json without updating the lock."
+**Related:** npm install, lockfile, CI pipeline, node_modules
+**Plain:** A clean install that sets up precisely the same package versions every time.
+**Simple:** Rebuilding a model from the exact parts list, with no substitutions allowed.
+
+### npm install (npm i)
+**Meaning:** A command that downloads a project's dependencies into node_modules, or adds a named package and records it in package.json and the lockfile. Packages may ship install scripts, which older npm versions run automatically and npm 12 blocks unless you allow them.
+**Usage:** "Pull main and run npm install, there are two new packages."
+**Related:** npm ci, package.json, lockfile, node_modules
+**Plain:** The command that fetches the ready-made code a project needs, and notes what was added.
+**Simple:** Going shopping with the ingredient list, and writing any new item onto it.
+
+### npm scripts (npm run dev, build)
+**Meaning:** Named commands in the scripts section of package.json, run with npm run, such as dev, build or test. They put locally installed tools on the path, so everyone uses the same commands and versions.
+**Usage:** "Add a lint script so nobody has to remember the flags."
+**Related:** package.json, dev server, build step, CI pipeline
+**Plain:** Short nicknames for longer commands a project uses, like starting it or building it.
+**Simple:** A speed-dial button: one press instead of typing the whole number.
+
+### npm audit
+**Meaning:** A command that checks installed dependency versions against a database of known vulnerabilities and suggests updates. Judge whether a finding is reachable in your app, and be careful with forced fixes that bring breaking versions.
+**Usage:** "The audit warning is in a build-only tool, upgrade it but it's not an emergency."
+**Related:** dependency vulnerability, lockfile, Dependabot, supply chain security
+**Plain:** A check that tells you whether any borrowed code in your project has known security holes.
+**Simple:** Checking your appliances against the manufacturer's recall list.
+
+### npm publish
+**Meaning:** A command that uploads a package version to a registry so others can install it. A version number can't be reused, so check the included files first with a dry run, protect the account with 2FA or trusted publishing and never ship secrets.
+**Usage:** "Do npm publish --dry-run first, last time the .env almost went out."
+**Related:** npm registry, semantic versioning, package.json, provenance
+**Plain:** Putting your own code package online where other developers can download it.
+**Simple:** Sending a book to print: check the pages first, because copies go out under that edition number.
+
+### npm link
+**Meaning:** A command that symlinks a local package into another project, so changes show up without publishing. It can cause confusing duplicate dependencies, such as two copies of React; workspaces or npm pack are often cleaner.
+**Usage:** "Hooks crash since you npm linked the component library, it's loading a second React."
+**Related:** symlink, workspaces, monorepo, peer dependency
+**Plain:** A shortcut that lets one project use another project's code directly from your computer while you work on both.
+**Simple:** Pinning a link to a live document instead of pasting a printed copy that goes out of date.
+
+### scoped package (@scope/name)
+**Meaning:** A package whose name starts with a user or organization scope, such as @acme/ui. Only members of that scope can publish under it, and a scope can point to a private registry.
+**Usage:** "Publish it under our scope with public access, scoped packages default to private."
+**Related:** npm registry, .npmrc, typosquatting package, monorepo
+**Plain:** A code package filed under an owner's name, so you know who it belongs to.
+**Simple:** A family name before a first name: many people are called Sam, but only one is in this family.
+
+### .npmrc
+**Meaning:** A configuration file for npm and compatible tools, per project or user, setting the registry, scope mappings and authentication tokens. Keep tokens out of version control and use environment variables for them.
+**Usage:** "Add the private registry for our scope to .npmrc, the token comes from CI."
+**Related:** npm registry, scoped package, access token, environment variables
+**Plain:** A settings file telling the package tool where to download from and how to sign in.
+**Simple:** The note for a delivery driver: which warehouse to use and which pass to show.
+
+### dependencies and devDependencies
+**Meaning:** Two lists in package.json. dependencies are needed when the app or package runs; devDependencies only for building and testing, such as linters. Production installs can skip the second, so a misplaced package breaks the deploy.
+**Usage:** "It works locally but crashes in prod, that library is in devDependencies."
+**Related:** package.json, peer dependency, npm ci, production build
+**Plain:** One list of code the finished product needs, and another of tools used only while making it.
+**Simple:** A cake needs flour in it; the mixing bowl is only needed in the kitchen.
+
+### version range (caret and tilde)
+**Meaning:** Notation in package.json saying which versions are acceptable. ^1.4.0 allows later minor and patch releases below 2.0.0, while ~1.4.0 allows only 1.4 patches. Below 1.0.0 the caret is stricter. The lockfile records the exact choice.
+**Usage:** "The caret let a newer minor in on a fresh install, that's why you commit the lockfile."
+**Related:** semantic versioning, lockfile, package.json, breaking change
+**Plain:** A rule saying how much newer a borrowed piece of code may be when it gets installed.
+**Simple:** "Any edition of this textbook's third version is fine" versus "only reprints with small corrections".
+
+### ERESOLVE (npm peer dependency conflict)
+**Meaning:** npm's error when it can't build a dependency tree that satisfies all peer requirements, for instance a plugin that demands an older React. Upgrade or replace the package; legacy-peer-deps or force only hide the mismatch.
+**Usage:** "ERESOLVE again, the date picker doesn't support our React version yet."
+**Related:** peer dependency, version range, overrides, lockfile
+**Plain:** The installation stops because two code packages want different versions of the same thing.
+**Simple:** One appliance needs a European plug and another insists the same single socket be American.
+
+### Module not found (Cannot find module)
+**Meaning:** An error that an import can't be resolved: the package isn't installed, the path or capitalization is wrong, or an alias or exports setting doesn't allow it. Case mistakes often pass on macOS and fail on Linux servers.
+**Usage:** "Module not found only in CI, the file is Button.tsx but we import button."
+**Related:** import, path alias, exports field, node_modules
+**Plain:** The program was told to use a piece of code it can't find at the address given.
+**Simple:** A note says "the keys are in the blue box", but there's no box by that exact label.
+
+### outdated dependency (npm outdated)
+**Meaning:** An installed package that is behind newer releases. npm outdated lists current, wanted and latest versions. Regular small updates are easier than rare large jumps and bring security fixes; tools such as Dependabot or Renovate automate the proposals.
+**Usage:** "Run npm outdated, we're two majors behind on the router."
+**Related:** semantic versioning, Renovate, breaking upgrade, technical debt
+**Plain:** Some borrowed code in a project is older than what is now available.
+**Simple:** An app on your phone that has been waiting months for an update.
+
+### breaking upgrade (major version bump)
+**Meaning:** Moving to a new major version that removes or changes APIs, so your code needs edits. Read the migration guide, upgrade one major step at a time, run codemods where offered and test carefully.
+**Usage:** "The router bump is breaking, give it its own branch."
+**Related:** semantic versioning, codemod, migration guide, deprecation
+**Plain:** An update that changes how things work so much that your own code has to be adjusted.
+**Simple:** A new phone with a different charger port: the upgrade is fine, but old cables no longer fit.
+
+### codemod
+**Meaning:** A script that automatically rewrites source code by parsing it and transforming the syntax tree, used to apply framework or library API changes across a whole project. Review the diff, since unusual patterns may be missed.
+**Usage:** "Run the official codemod first, then fix what it couldn't handle."
+**Related:** abstract syntax tree, jscodeshift, breaking upgrade, refactoring
+**Plain:** A program that edits your code for you, making the same kind of change everywhere.
+**Simple:** Find-and-replace that understands grammar, so it changes the verb but not a name that merely looks like it.
+
+### left-pad incident
+**Meaning:** A 2016 event in which the author of left-pad, a tiny string-padding package, removed it from npm, breaking many builds that depended on it indirectly. It led to tighter unpublish rules and is cited when discussing dependency risk.
+**Usage:** "Do we need a package for three lines of code? Remember left-pad."
+**Related:** transitive dependency, npm registry, lockfile, supply chain security
+**Plain:** A famous case where removing one tiny piece of shared code suddenly stopped many other projects from building.
+**Simple:** One small bolt is no longer sold, and hundreds of machines that rely on it can't be assembled.
+
+### typosquatting package
+**Meaning:** A malicious package published under a name close to a popular one, hoping for a typo or careless copy in an install command. Check the exact name, publisher and history, and use lockfiles and dependency scanning.
+**Usage:** "That dependency is missing a letter, remove it and rotate any tokens the CI had."
+**Related:** supply chain attack, scoped package, npm audit, install script
+**Plain:** A fake code package with a nearly identical name that tricks developers into installing harmful software.
+**Simple:** A shop sign spelled almost like a famous brand, hoping you won't look closely.
+
+### nvm (Node version manager, .nvmrc)
+**Meaning:** A command line tool for installing several Node.js versions and switching between them. A .nvmrc file in the project names the expected version, so running nvm use selects it.
+**Usage:** "Check the .nvmrc and run nvm use, you're on an old Node."
+**Related:** Node.js, Corepack, engines field, development environment
+**Plain:** A tool that lets one computer keep different versions of Node.js and pick the right one for each project.
+**Simple:** A set of different-sized wrenches, with a label on each job saying which one to use.
+
+### Corepack
+**Meaning:** A Node.js tool that runs the package manager version named in the packageManager field of package.json, for Yarn and pnpm. Older Node.js versions include it, though it must be enabled. From Node.js 25 on it has to be installed separately.
+**Usage:** "Enable Corepack so everyone gets the same pnpm version."
+**Related:** pnpm, Yarn, package.json, nvm
+**Plain:** A helper that makes sure everyone on a project uses the same version of the package download tool.
+**Simple:** A recipe card that names the exact mixer to use, and fetches it for you.
+
+### Turborepo and Nx
+**Meaning:** Tools for monorepos that understand dependencies between packages, run builds and tests in the right order, in parallel, and cache results so unchanged work isn't repeated, also across machines with a remote cache.
+**Usage:** "With Turborepo's cache, CI only rebuilds the packages we touched."
+**Related:** monorepo, workspaces, build cache, CI pipeline
+**Plain:** Tools that manage many related projects in one place and only redo the work that actually changed.
+**Simple:** A head chef who knows the sauce must come before the dish, and reuses yesterday's stock if the recipe is unchanged.
+
+### Lerna and Changesets
+**Meaning:** Tools for releasing packages from a monorepo. Lerna manages versioning and publishing across packages; with Changesets, each change includes a small file stating the version bump and note, which later become releases and changelogs.
+**Usage:** "Add a changeset to your branch or the fix won't get released."
+**Related:** monorepo, semantic versioning, changelog, npm publish
+**Plain:** Helpers that keep track of version numbers and release notes when one project produces many code packages.
+**Simple:** Everyone drops a slip in a box describing their change, and on release day the slips become the announcement.
+
+### build step (build process)
+**Meaning:** The processing that turns source files into what the browser or server runs: compiling TypeScript and JSX, bundling, minifying and optimizing assets. Hosting platforms run it on each deployment.
+**Usage:** "The type error only shows in the build step, the dev server ignores it."
+**Related:** bundler, transpiler, minification, CI pipeline
+**Plain:** Before a website goes online, its code is converted and packed into a form that loads quickly.
+**Simple:** A manuscript is typeset and printed before readers get the book.
+
+### development and production build
+**Meaning:** Two outputs of the same code. Development builds rebuild quickly and keep readable code, warnings and hot reload; production builds are minified and optimized with debugging extras removed. Performance must be measured on the production one.
+**Usage:** "Don't profile the dev server, test the production build."
+**Related:** minification, source map, hot module replacement, environment variables
+**Plain:** One version of a website helps developers find mistakes, and another is slimmed down and fast for visitors.
+**Simple:** A film set with cables and markers visible versus the finished movie.
+
+### public folder (static files)
+**Meaning:** A directory whose files are copied or served as they are, at the site root, such as favicon.ico or robots.txt. They aren't processed or given content hashes, and everything in it is publicly reachable.
+**Usage:** "Put robots.txt in public, not in src."
+**Related:** static assets, favicon, robots.txt, cache busting
+**Plain:** A folder for files that go onto the website unchanged, visible to anyone who knows the address.
+**Simple:** The brochure rack in the lobby: items are placed as they are, and any visitor can take one.
+
+### environment variables in frontend builds (NEXT_PUBLIC_, VITE_)
+**Meaning:** Settings read at build time and written into browser code. Next.js exposes those prefixed NEXT_PUBLIC_, and Vite those prefixed VITE_. Anyone can read them, and changing one requires a rebuild.
+**Usage:** "The API URL is still old, NEXT_PUBLIC values are baked in, redeploy."
+**Related:** environment variables, secrets in frontend code, .env file, build step
+**Plain:** Settings copied into the website's code when it is built. They're visible to everyone, so no passwords go there.
+**Simple:** Text printed on a flyer: changing it means printing again, and everyone who gets one can read it.
+
+### path alias (@/ imports)
+**Meaning:** A short prefix, such as @/components, that stands for a folder in import statements, replacing long relative paths. It has to be configured so that TypeScript, the bundler and the test runner all resolve it.
+**Usage:** "Tests can't resolve the @ alias, add it to the Vitest config too."
+**Related:** tsconfig paths, import, Module not found, bundler
+**Plain:** A nickname for a folder, so code can point to files without long chains of dots and slashes.
+**Simple:** Saying "the office" instead of giving directions from wherever you're standing.
+
+### exports field (package exports)
+**Meaning:** A package.json field listing a package's public entry points, possibly with different files for import, require or browser. Paths not listed can't be imported, which hides internals and can break old deep imports.
+**Usage:** "That deep import broke after the upgrade, the exports field doesn't expose it."
+**Related:** package.json, ES modules, CommonJS, Module not found
+**Plain:** A list in a code package saying which parts others are allowed to use.
+**Simple:** A building with marked public entrances: the staff doors stay closed to visitors.
+
+### named and default export
+**Meaning:** Two ways a JavaScript module shares code. A module can have many named exports, imported by exact name in braces, and one default export, imported under any name. Named exports make renaming and autocomplete more predictable.
+**Usage:** "It's a named export, put braces around it in the import."
+**Related:** ES modules, import, tree shaking, barrel file
+**Plain:** A file can offer several labeled items to other files, plus one main item.
+**Simple:** A toolbox with labeled tools you ask for by name, and one main tool you just call "the thing".
+
+### side-effect import
+**Meaning:** An import with no bindings, such as import './styles.css', that loads a module only for what it does when run, like adding styles or a polyfill. Bundlers need the sideEffects setting to be right, or they may drop such code.
+**Usage:** "The styles vanish in production, sideEffects false is shaking out that CSS import."
+**Related:** tree shaking, polyfill, ES modules, sideEffects field
+**Plain:** Loading a file just so it does something, without taking anything from it.
+**Simple:** Switching on the lights when entering a room: you don't carry anything out, but things have changed.
+
+### circular dependency (circular import)
+**Meaning:** Two or more modules importing each other, directly or through a chain. One of them runs before the other's values exist, giving undefined values or initialization errors. Move the shared code into a separate module.
+**Usage:** "That constant is undefined because of a circular import between user and order."
+**Related:** module graph, barrel file, ES modules, refactoring
+**Plain:** Two files each need the other one first, so one of them ends up with something missing.
+**Simple:** Two people each waiting for the other to hand over their half of a key before unlocking the door.
+
+### externals (bundler externals)
+**Meaning:** Dependencies the bundler is told not to include, expecting them to be provided at runtime, for example by a CDN global, the host application or node_modules on the server. Libraries usually externalize React to avoid duplicates.
+**Usage:** "Mark React as external in the library build, the app already has it."
+**Related:** bundler, peer dependency, bundle size, CDN
+**Plain:** Some code is deliberately left out of the package because it will already be there where it runs.
+**Simple:** You don't pack a hairdryer because the hotel room has one.
+
+### asset inlining
+**Meaning:** Embedding a small resource directly in HTML, CSS or JavaScript, such as an image as a data URL or critical styles in the page. It saves a request but enlarges the file and stops separate caching.
+**Usage:** "Lower the inline limit, those icons are bloating the CSS."
+**Related:** data URL, critical CSS, bundler, HTTP caching
+**Plain:** Putting a small picture or style right inside another file, so the browser doesn't have to fetch it separately.
+**Simple:** Writing the short address on the letter itself instead of attaching a separate card.
+
+### legacy bundle (differential serving)
+**Meaning:** Building a second version of the code with older syntax and polyfills for old browsers, while modern ones get the smaller build, often chosen with module and nomodule script tags. Check your browser targets before keeping it.
+**Usage:** "Almost nobody needs the legacy bundle anymore, check analytics and drop it."
+**Related:** polyfill, transpiler, browserslist, bundle size
+**Plain:** An extra copy of a website's code written in an older style, so old browsers can still run it.
+**Simple:** A shop offering large-print leaflets for some customers and the normal ones for the rest.
+
+### JavaScript obfuscation
+**Meaning:** Transforming shipped code to make it hard to understand, by renaming, encoding strings and distorting control flow, beyond normal minification. It slows copying but protects no secrets, and can make the code bigger and slower.
+**Usage:** "Obfuscation won't hide that key, it still has to run in their browser."
+**Related:** minification, source map, reverse engineering, secrets in frontend code
+**Plain:** Scrambling website code so people find it hard to read. It can still be figured out.
+**Simple:** Writing a recipe in messy shorthand: it's harder to copy, but a patient cook can still work it out.
+
+### dev server proxy
+**Meaning:** A setting in a development server, such as Vite's server.proxy, that forwards certain paths like /api to another backend. The browser sees one origin, avoiding CORS locally. It doesn't exist in the deployed build.
+**Usage:** "API calls work locally through the proxy but 404 in production."
+**Related:** CORS, reverse proxy, Vite, localhost
+**Plain:** While you develop, your local server passes certain requests on to another server for you.
+**Simple:** A hotel front desk forwards your calls outside, so you only ever dial the desk.
+
+### localhost:3000 (development port)
+**Meaning:** localhost means your own machine, and 3000 is a port many Node.js and React development servers use by default. Other tools pick other ports. The address works only on that computer unless you expose it.
+**Usage:** "Port 3000 is taken, something's still running from yesterday."
+**Related:** localhost, port, dev server, EADDRINUSE
+**Plain:** The address for looking at a website that runs on your own computer while you're building it.
+**Simple:** An extension number inside your own house: it reaches one particular room, and outsiders can't dial it.
+
+### hot reload not working (file watching)
+**Meaning:** Saved changes don't show up in the running app because the dev server's file watcher misses them or can't update the module. Typical causes are files on network drives, mounted container volumes, too many watched files, or wrong letter case in import paths.
+**Usage:** "Hot reload stopped working inside the container, turn on polling in the watcher settings."
+**Related:** hot module replacement (HMR), dev server, file watcher, polling
+**Plain:** You save a change but the page in the browser stays as it was. The tool that should notice saved files isn't noticing them.
+**Simple:** A motion-sensor light that doesn't switch on. You walked in, but the sensor is pointed the wrong way.
+
+### Emmet
+**Meaning:** A shorthand built into many code editors that expands short abbreviations into full HTML or CSS. Typing ul>li*3 and accepting the suggestion produces a list with three items, using a syntax that looks like CSS selectors.
+**Usage:** "Don't type all those divs by hand, Emmet will expand div.card*4 for you."
+**Related:** HTML, CSS selector, code snippet, autocomplete
+**Plain:** Emmet lets you type a short code and get a whole block of web page code. It saves a lot of repetitive typing.
+**Simple:** Like text shortcuts on a phone, where a few letters turn into a full sentence.
+
+### VS Code
+**Meaning:** Visual Studio Code, a free code editor from Microsoft that is very widely used for web work. It has a built-in terminal, debugger and Git support, and extensions add linting, formatting and framework help.
+**Usage:** "Install the recommended extensions when VS Code asks, so your formatting matches ours."
+**Related:** code editor, extension, integrated terminal, language server
+**Plain:** VS Code is a program for writing code. It colors the text, points out mistakes and can be extended with add-ons.
+**Simple:** Like a word processor made for programmers: it underlines mistakes in code much as a spell checker does in letters.
+
+### CodeSandbox and StackBlitz
+**Meaning:** Online development environments where a whole web project with packages and a live preview runs from a browser tab. StackBlitz can run Node.js inside the browser itself, while CodeSandbox also offers environments running on its servers. Both are popular for demos and bug reproductions.
+**Usage:** "Can you reproduce the bug in a StackBlitz and paste the link into the issue?"
+**Related:** reproduction case, dev server, CodePen and JSFiddle, Node.js
+**Plain:** These websites let you write and run a web project without installing anything. You share it by sending a link.
+**Simple:** A fully equipped workshop you can walk into from anywhere, and you can invite others by giving them the address.
+
+### CodePen and JSFiddle
+**Meaning:** Websites with boxes for HTML, CSS and JavaScript and an instant preview of the result. Developers use them to try an idea, show a small effect or share a snippet that shows a problem.
+**Usage:** "I made a quick CodePen of the animation, have a look before I put it in the app."
+**Related:** code snippet, CodeSandbox and StackBlitz, live preview, reproduction case
+**Plain:** You type a bit of web code on these sites and see right away what it does. Others can open your link and change it.
+**Simple:** A sketch pad for web code, good for trying one button effect before building it for real.
+
+### styled-components and Emotion
+**Meaning:** Two CSS-in-JS libraries that let you write CSS inside JavaScript component files, mostly in React. Styles are scoped to the component and can depend on its props, but generating them at runtime costs some performance and needs extra care with server rendering.
+**Usage:** "The button color comes from a prop in the styled-components definition, not from a stylesheet."
+**Related:** CSS-in-JS, CSS Modules, React component, props
+**Plain:** With these tools a piece of the page carries its own styling in the same file as its code. Styles don't accidentally affect other parts.
+**Simple:** A flat-pack chair that arrives with its own paint, so painting it never colors your table.
+
+### Material UI (MUI)
+**Meaning:** A React component library that started as an implementation of Google's Material Design, with ready buttons, forms, tables and dialogs. A theme object changes colors, fonts and spacing across the whole app.
+**Usage:** "Use the MUI date picker and set our brand color in the theme instead of overriding every component."
+**Related:** component library, Material Design, theme, React
+**Plain:** MUI is a box of ready-made parts for websites, such as buttons and menus. They follow Google's design style and can be recolored.
+**Simple:** Like building with matching furniture from one catalog: everything fits together, and you pick the color.
+
+### Ant Design, Chakra UI and Mantine
+**Meaning:** Three popular React component libraries with ready-styled elements. Ant Design is known for data-heavy business interfaces, Chakra UI for styling through component props, and Mantine for a large set of components and hooks.
+**Usage:** "For the admin panel I'd take Ant Design, its table already does sorting, filtering and paging."
+**Related:** component library, Material UI (MUI), React, design system
+**Plain:** These are collections of finished web page parts that developers can drop into their apps. It saves designing every button and table from zero.
+**Simple:** Three different brands of kitchen cabinets. Each saves you the carpentry, but each has its own look and strengths.
+
+### Tailwind config (theme, @theme)
+**Meaning:** The place where a project defines its own design values for Tailwind, such as colors, spacing, fonts and breakpoints. Newer versions use the @theme rule in CSS, while older ones use a tailwind.config.js file. Each value becomes available through utility classes.
+**Usage:** "Add the brand orange in @theme so we can write bg-brand instead of the hex code."
+**Related:** utility class, design token, Tailwind CSS, CSS custom property
+**Plain:** This is the settings list where you tell Tailwind, a styling toolkit, which colors and sizes your project uses.
+**Simple:** Like setting up a paint box once, so everyone on the job uses exactly the same shades.
+
+### arbitrary value (Tailwind w-[...])
+**Meaning:** Tailwind syntax that puts a one-off CSS value in square brackets inside a class, such as w-[437px] or text-[#1da1f2]. It helps when the theme has no matching value, but frequent use weakens design consistency.
+**Usage:** "That's the third mt-[13px] in this file, let's use the spacing scale or add a token."
+**Related:** utility class, Tailwind config (theme, @theme), magic number in CSS, design token
+**Plain:** Normally you pick from preset sizes and colors. The square brackets let you type any exact value you want for one spot.
+**Simple:** A shop sells shirts in fixed sizes, and this is ordering one sleeve cut to exactly your measurement.
+
+### clsx and tailwind-merge (class name helpers)
+**Meaning:** Small JavaScript helpers for building class strings. clsx joins classes depending on conditions, and tailwind-merge removes conflicting Tailwind classes so that the later one wins, for example when a component accepts extra classes from outside.
+**Usage:** "Wrap it in the cn helper, otherwise the padding you pass in fights with the default padding."
+**Related:** utility class, Tailwind CSS, conditional rendering, component
+**Plain:** A web element gets its look from a list of style names. These helpers build that list and sort out names that contradict each other.
+**Simple:** A coffee order where "small" and later "large" are both written down, and the barista keeps only the last one.
+
+### class-variance-authority (component variants)
+**Meaning:** A JavaScript library, often called cva, for declaring the variants of a component, such as size and intent, and the classes each one gets. It returns a function that builds the class string and gives TypeScript types for the allowed options.
+**Usage:** "Add a ghost variant to the button's cva definition instead of another boolean prop."
+**Related:** component, utility class, clsx and tailwind-merge (class name helpers), design system
+**Plain:** It is a tidy table of the versions a button or similar part can have, and how each version looks.
+**Simple:** A menu listing a pizza in small, medium or large, each with fixed ingredients, so nobody improvises.
+
+### CSS purging (unused CSS removal)
+**Meaning:** Removing style rules that no page uses, so the browser downloads a smaller stylesheet. Build tools scan templates and scripts for class names, so names assembled at runtime from string pieces can be removed or never generated by mistake.
+**Usage:** "The red badge has no style in production because the class name is built dynamically and got purged."
+**Related:** build step, minification, tree shaking, Tailwind CSS
+**Plain:** Before a site goes live, a tool throws out style instructions that nothing uses. The page then loads faster.
+**Simple:** Before moving house you leave behind clothes nobody wears, but anything you forgot to mention might get tossed too.
+
+### Stylelint
+**Meaning:** A linter for CSS and related languages such as SCSS. It reports errors like invalid color codes or duplicate properties, enforces team conventions, and can fix many problems automatically.
+**Usage:** "Stylelint fails the pipeline because you declared margin twice in the same rule."
+**Related:** linter, ESLint, Prettier, CSS
+**Plain:** Stylelint reads your styling code and points out mistakes and sloppy habits before they reach the website.
+**Simple:** A proofreader for style sheets who circles the line where you set the same color twice.
+
+### editorconfig (.editorconfig)
+**Meaning:** A small file in a web project that tells editors how to format text: tabs or spaces, indent size, line endings and final newline. It keeps HTML, CSS and JavaScript consistent even when people use different editors.
+**Usage:** "Check in an .editorconfig so the Windows machines stop committing CRLF line endings in our scripts."
+**Related:** Prettier, line ending, code formatter, linter
+**Plain:** It is a shared settings note in the project. Every editor reads it and indents text the same way.
+**Simple:** A house rule on the fridge saying everyone folds towels the same way, whoever does the laundry.
+
+### Husky and lint-staged
+**Meaning:** Two tools used together in JavaScript projects. Husky manages Git hooks, and lint-staged runs linters and formatters only on the files staged for commit, so problems are caught before they enter the history.
+**Usage:** "The commit was rejected because lint-staged found an unused import in the file you staged."
+**Related:** Git hook, pre-commit hook, linter, Prettier
+**Plain:** These tools automatically check your changed files right when you save them into the project history. Bad code is stopped at the door.
+**Simple:** A bag check at the entrance that only looks at what you are carrying in today, not the whole building.
+
+### MDX
+**Meaning:** A file format that combines Markdown with JSX, so a text document can import and use components such as charts or interactive demos. It is common for documentation sites and blogs.
+**Usage:** "Write the docs page in MDX, then you can embed a live button example right between the paragraphs."
+**Related:** Markdown, JSX, static site generator (Hugo, Eleventy), component
+**Plain:** MDX is a simple way of writing text that also lets you drop interactive parts into the page.
+**Simple:** A recipe where, between the written steps, there is a working kitchen timer you can press.
+
+### static site generator (Hugo, Eleventy)
+**Meaning:** A tool such as Hugo or Eleventy that combines content files, often Markdown, with templates and writes finished HTML pages at build time. The output can be served from any file host or CDN without running application code per request.
+**Usage:** "The blog doesn't need a server, a static site generator and a CDN will do."
+**Related:** build step, Markdown, template engine, CDN
+**Plain:** You write your texts in plain files, and the tool turns them all into finished web pages ahead of time.
+**Simple:** Printing all the flyers before the event instead of drawing one for each visitor who asks.
+
+### Strapi, Sanity and Contentful
+**Meaning:** Popular headless content management systems: editors write content in an admin interface, and websites or apps fetch it through an API. Strapi is usually self-hosted, while Sanity and Contentful run mainly as hosted services.
+**Usage:** "Marketing edits the landing page texts in Contentful and the build picks them up through the API."
+**Related:** headless CMS, API, static site generator (Hugo, Eleventy), webhook
+**Plain:** These are systems where people type in the content of a website. The website then collects that content and decides how it looks.
+**Simple:** A central warehouse of texts and pictures that the website, the app and other shops all order from.
+
+### Electron and Tauri for web developers
+**Meaning:** Frameworks for turning HTML, CSS and JavaScript into installable desktop apps. Electron bundles Chromium and Node.js with each app, while Tauri uses the operating system's web view and a Rust backend, which usually gives smaller downloads but more differences between platforms.
+**Usage:** "We can reuse the whole web frontend in Tauri and only write the file access part natively."
+**Related:** Chromium, WebView (in-app browser), Node.js, desktop app
+**Plain:** With these tools a website's code can become a normal program you install on a computer.
+**Simple:** Like putting a food truck's kitchen into a fixed building: same cooking, but now it has its own front door.
+
+### Webflow, Framer and Wix (website builders)
+**Meaning:** Hosted tools for designing and publishing websites visually by dragging elements and setting properties. They handle hosting and responsive layout, and allow some custom code, but complex logic and moving the site elsewhere can be limiting.
+**Usage:** "The marketing site lives in Webflow, only the product itself is our own code."
+**Related:** no-code, hosting, content management system, responsive design
+**Plain:** These services let you build a website by clicking and dragging, much like arranging a slide. Little or no programming is needed.
+**Simple:** Decorating a rented flat: quick to make it look good, but you can't knock down walls.
+
+### AI app builder (vibe coding tools)
+**Meaning:** Services that generate a working web app from a text description and change it through follow-up messages, often including hosting and a database. They are fast for prototypes, but the code still needs review for security, data access rules and maintainability.
+**Usage:** "The prototype came out of an AI app builder, so check the database permissions before real users get in."
+**Related:** prototype, vibe coding, code review, no-code
+**Plain:** You describe the app you want in ordinary words and artificial intelligence (AI) writes it. Someone should still check that it is safe.
+**Simple:** Telling a very fast builder "I want a garden shed": it appears quickly, but check the door locks before storing your bike.

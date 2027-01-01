@@ -723,3 +723,675 @@
 **Related:** S3, Object storage, Ceph, Egress / data transfer cost
 **Plain:** Storage from other makers that understands the same commands as the best-known cloud storage.
 **Simple:** Third-party building bricks that click onto the famous ones, mostly without a gap.
+
+### AWS (Amazon Web Services)
+**Meaning:** Amazon's public cloud, offering compute, storage, databases, networking and many managed services across worldwide regions. It is widely used, and many cloud tools and terms follow its naming.
+**Usage:** "We run on AWS, so that's EC2 for the servers and S3 for the files."
+**Related:** Microsoft Azure, Google Cloud (GCP), Amazon EC2, cloud computing
+**Plain:** AWS, short for Amazon Web Services, rents out computers, storage and other building blocks over the internet.
+**Simple:** A huge equipment rental yard: take what you need, pay for how long you use it, and hand it back.
+
+### Microsoft Azure
+**Meaning:** Microsoft's public cloud for compute, storage, data and managed services. Resources sit in resource groups inside subscriptions, and identity is handled by Microsoft Entra ID, which makes it common in companies already using Microsoft products.
+**Usage:** "Their staff accounts are already in Microsoft, so Azure was the obvious choice."
+**Related:** Azure resource group, Microsoft Entra ID (Azure Active Directory), AWS (Amazon Web Services)
+**Plain:** Azure is Microsoft's service for renting computing power and storage over the internet.
+**Simple:** Renting office space in a large managed building instead of putting up your own, with your existing staff badges working at the door.
+
+### Google Cloud (GCP)
+**Meaning:** Google's public cloud, where resources belong to projects that can be grouped into folders under an organization. It offers compute, storage and managed services, including BigQuery for analytics and a managed Kubernetes service called GKE.
+**Usage:** "Make a separate GCP project for the experiment so we can delete it all afterward."
+**Related:** BigQuery (cloud data warehouse), Google Cloud Storage (GCS), AWS (Amazon Web Services)
+**Plain:** Google Cloud lets you rent Google's computers and services over the internet.
+**Simple:** Renting a plot in a managed garden: you plant what you like, while water pipes and fences are already there.
+
+### cloud computing
+**Meaning:** Renting compute, storage, networking and higher-level services on demand from a provider, paid by use and created through an API. Infrastructure becomes something you define, scale and delete in minutes instead of buying and installing it.
+**Usage:** "Being in the cloud doesn't make it highly available by itself, we still need two zones."
+**Related:** public cloud and private cloud, managed service, AWS (Amazon Web Services), resource (cloud resource)
+**Plain:** Using computers and storage that belong to another company, over the internet, and paying for what you use.
+**Simple:** Electricity from the grid instead of your own generator: flip the switch, use what you need, get a bill.
+
+### public cloud and private cloud
+**Meaning:** A public cloud is provider infrastructure shared by many customers, isolated from each other in software. A private cloud offers similar self-service on infrastructure dedicated to one organization. Using both together is called hybrid cloud.
+**Usage:** "The patient data stays in our private cloud, the website runs in the public one."
+**Related:** cloud computing, data residency (region restriction), hub-and-spoke network
+**Plain:** A public cloud is rented space in shared data centers. A private cloud is a similar setup reserved for a single organization.
+**Simple:** A public bus versus a company shuttle: both drive you, but only one is reserved for your colleagues.
+
+### cloud account (AWS account, Azure subscription, GCP project)
+**Meaning:** The basic container that holds cloud resources, collects their costs and forms a boundary for permissions and quotas. Teams often use separate ones per environment or application so a mistake or breach stays contained.
+**Usage:** "Production lives in its own account, so a test script can't delete anything real."
+**Related:** AWS Organizations (multi-account setup), cross-account access, cloud root account (root user)
+**Plain:** A cloud account is the box that your rented computers and storage live in, with its own bill and its own access rules.
+**Simple:** Separate apartments in one building: a leaky tap in one doesn't come with a key to the others.
+
+### AWS Organizations (multi-account setup)
+**Meaning:** An AWS service that groups accounts under one management account, with combined billing and organizational units. Service control policies set the maximum permissions available in member accounts, without granting any themselves.
+**Usage:** "An SCP in Organizations blocks every region we don't use, even for account admins."
+**Related:** cloud account (AWS account, Azure subscription, GCP project), explicit deny, cross-account access
+**Plain:** A way to manage many separate cloud accounts together, with one bill and shared ground rules.
+**Simple:** A family phone contract: each person has their own line, one person pays, and some limits apply to all.
+
+### Azure resource group
+**Meaning:** A logical container in an Azure subscription for related resources that share a lifecycle. Access rules can be applied to the group, and deleting it deletes everything inside.
+**Usage:** "Put the whole demo in one resource group so we can remove it in one go."
+**Related:** Microsoft Azure, resource (cloud resource), orphaned resource (zombie resource)
+**Plain:** A folder in Microsoft's cloud for things that belong together, so they can be managed or thrown away at once.
+**Simple:** A moving box labeled "kitchen": hand over the box, and everything inside goes with it.
+
+### cloud console (management console)
+**Meaning:** The provider's web interface for creating, viewing and configuring resources by clicking. It is handy for exploring and troubleshooting, while repeatable changes are better made through infrastructure as code.
+**Usage:** "Look it up in the console, but make the change in Terraform."
+**Related:** ClickOps, AWS CLI (gcloud, az), cloud shell (browser terminal)
+**Plain:** The website where you can see and control everything you rent from a cloud provider.
+**Simple:** The dashboard of a car: you see what's going on and press buttons, without opening the engine.
+
+### ClickOps
+**Meaning:** Slang for managing infrastructure by hand in a web console. Changes made this way are hard to review, repeat or audit, and drift away from what infrastructure code describes.
+**Usage:** "That security group was ClickOps, there's no trace of it in the repo."
+**Related:** cloud console (management console), cloud audit log (CloudTrail), AWS CLI (gcloud, az)
+**Plain:** Setting up servers by clicking around a website instead of writing the setup down as code.
+**Simple:** Rearranging a stage from memory every night instead of following a floor plan, so no two shows look alike.
+
+### AWS CLI (gcloud, az)
+**Meaning:** The command-line tools of the major clouds: aws for AWS, gcloud for Google Cloud and az for Azure. They call the same APIs as the console, can be scripted and use whichever credentials and profile are currently active.
+**Usage:** "Check which profile your AWS CLI is using before you run that delete."
+**Related:** cloud SDK (boto3), cloud shell (browser terminal), cloud console (management console), access key (access key ID, secret access key)
+**Plain:** Programs that let you control your cloud by typing commands instead of clicking on a website.
+**Simple:** Texting an exact order to a supplier instead of walking the aisles and pointing at items.
+
+### cloud SDK (boto3)
+**Meaning:** A software development kit: a library for calling a cloud's APIs from your own code. It handles request signing, retries and finding credentials. boto3 is the AWS SDK for Python.
+**Usage:** "The script uses boto3 to list every bucket and check its settings."
+**Related:** AWS CLI (gcloud, az), IAM condition, eventual consistency (cloud APIs)
+**Plain:** A ready-made code library that lets your own program create and use things in the cloud.
+**Simple:** A universal remote for programmers: your code presses a named button and the library handles the signal.
+
+### access key (access key ID, secret access key)
+**Meaning:** A long-lived credential pair that signs cloud API requests: an ID that names the key and a secret that proves ownership. Leaked keys are abused quickly, so prefer short-lived role credentials, and never commit keys to a repository.
+**Usage:** "An access key ended up in a public repo, deactivate it now and check the audit log."
+**Related:** cloud root account (root user), trust policy, cloud audit log (CloudTrail)
+**Plain:** A username and password pair that programs use to get into a cloud account. Anyone who copies it can act as you.
+**Simple:** A spare house key that never expires: convenient, until it falls out of your pocket.
+
+### cloud root account (root user)
+**Meaning:** The identity created with the account itself, with unrestricted control including billing and closure. It is protected with multi-factor authentication, given no access keys and used only for the few tasks that require it.
+**Usage:** "Nobody logs in as root for daily work, use your role."
+**Related:** cloud account (AWS account, Azure subscription, GCP project), access key (access key ID, secret access key), AWS Organizations (multi-account setup)
+**Plain:** The owner login of a cloud account that can do absolutely anything, so it is locked away.
+**Simple:** The master key of a building stays in a safe, while staff carry keys for their own rooms.
+
+### trust policy
+**Meaning:** The policy attached to an IAM role that states which users, services or accounts may assume it. It answers who can take on the role, while the role's permission policies say what they can then do.
+**Usage:** "The permissions are fine, but the trust policy doesn't let Lambda assume the role."
+**Related:** cross-account access, IAM condition, confused deputy, resource-based policy (bucket policy)
+**Plain:** A rule that lists who is allowed to step into a particular set of powers.
+**Simple:** The list at the door of the control room saying who may put on the operator's badge.
+
+### resource-based policy (bucket policy)
+**Meaning:** An access policy attached to a resource, such as a storage bucket or queue, naming which principals may do what with it. It differs from an identity-based policy, which is attached to the user or role, and can grant access to other accounts.
+**Usage:** "The bucket policy lets the logging account write here, our role policies don't mention it."
+**Related:** cross-account access, explicit deny, public bucket (bucket exposure), trust policy
+**Plain:** The access rules are written on the thing itself, saying who may use it.
+**Simple:** A guest list taped to the door of one room, instead of a list of rooms carried by each person.
+
+### explicit deny
+**Meaning:** A policy statement that denies an action. In AWS policy evaluation it overrides every allow from any other policy, while an action with no matching allow is only denied by default.
+**Usage:** "Adding more permissions won't help, there's an explicit deny in the organization policy."
+**Related:** IAM condition, AccessDenied error (not authorized to perform), AWS Organizations (multi-account setup)
+**Plain:** A "no" written into the rules that wins over any number of "yes" entries.
+**Simple:** A "no entry" sign on a door beats your staff badge, however many other doors it opens.
+
+### IAM condition
+**Meaning:** An extra clause in an identity and access management (IAM) policy that makes it apply only when request details match, such as source IP, resource tag, region or whether MFA was used.
+**Usage:** "Add a condition so the role can only stop instances tagged as dev."
+**Related:** explicit deny, trust policy, resource-based policy (bucket policy)
+**Plain:** A permission with an "only if" attached, for example only from the office or only for test machines.
+**Simple:** A teenager may borrow the car, but only on weekends and only within town.
+
+### AccessDenied error (not authorized to perform)
+**Meaning:** The cloud API's refusal when the calling identity may not perform an action on a resource. The message often names the identity and action, and the cause can be a missing allow, an explicit deny, a boundary or the wrong credentials.
+**Usage:** "It says the role is not authorized to perform s3:PutObject, so check which role the job actually assumed."
+**Related:** explicit deny, IAM condition, cloud audit log (CloudTrail), IAM Access Analyzer
+**Plain:** The cloud says your program isn't allowed to do what it tried to do.
+**Simple:** Your key card flashes red at a door: either it was never given that door, or you're holding someone else's card.
+
+### cross-account access
+**Meaning:** Letting an identity in one cloud account use resources in another, usually by assuming a role there or through a resource-based policy. Both sides typically have to permit it, which keeps accounts separate without copying credentials.
+**Usage:** "The CI account assumes a deploy role in prod, that's the only cross-account access we allow."
+**Related:** trust policy, resource-based policy (bucket policy), AWS Organizations (multi-account setup)
+**Plain:** Giving someone from one cloud account permission to work with certain things in another.
+**Simple:** A neighbor may water your plants: you give them access to that one balcony, and they agree to do it.
+
+### IAM Access Analyzer
+**Meaning:** An AWS tool that reports resources shared with outside accounts or the public and can find unused roles, keys and permissions. It also checks policies for errors and can suggest narrower ones based on recorded activity.
+**Usage:** "Access Analyzer shows that role can be assumed by an account we don't recognize."
+**Related:** trust policy, cross-account access, cloud audit log (CloudTrail), public bucket (bucket exposure)
+**Plain:** An automatic reviewer that points out who from outside can get into your cloud and which permissions nobody uses.
+**Simple:** A locksmith's audit listing which outsiders hold keys and which keys haven't turned a lock in months.
+
+### cloud audit log (CloudTrail)
+**Meaning:** A record of API calls in a cloud account showing who did what, when and from where. AWS calls its service CloudTrail, and high-volume data events usually have to be enabled separately.
+**Usage:** "Check CloudTrail to see who opened that security group."
+**Related:** Amazon CloudWatch, GuardDuty (cloud threat detection), ClickOps
+**Plain:** A diary the cloud keeps of every action taken in your account and who took it.
+**Simple:** The visitor log at a front desk: when something goes missing, you see who came in and at what time.
+
+### Amazon CloudWatch
+**Meaning:** AWS's monitoring service for metrics, logs, dashboards and alarms. Many services report to it automatically, and alarms can notify people or trigger actions such as scaling.
+**Usage:** "The Lambda errors are in CloudWatch Logs, and the alarm on them should have paged us."
+**Related:** cloud audit log (CloudTrail), Amazon EventBridge, desired capacity (min, max, desired)
+**Plain:** A service that watches your cloud systems, collects their numbers and messages, and raises an alarm when something looks wrong.
+**Simple:** The instrument panel of a boiler room, with gauges, a logbook and a bell that rings when pressure climbs.
+
+### VPC flow logs
+**Meaning:** Records of network traffic to and from interfaces in a virtual private cloud (VPC), showing addresses, ports, byte counts and whether it was accepted or rejected. They capture connection metadata, not packet contents.
+**Usage:** "Flow logs show REJECT on port 5432, so the security group is blocking the app."
+**Related:** ENI (elastic network interface), GuardDuty (cloud threat detection), private endpoint (private link)
+**Plain:** A log of which machines talked to which in your cloud network, and which attempts were turned away.
+**Simple:** An itemized phone bill: it shows who called whom and for how long, but not what was said.
+
+### GuardDuty (cloud threat detection)
+**Meaning:** An AWS managed service that analyzes sources such as audit events, flow logs and DNS queries to report suspicious behavior, for example credentials used from an unusual place or an instance mining cryptocurrency. It detects and alerts, and responding is up to you or your automation.
+**Usage:** "GuardDuty says an instance is talking to a known mining pool, isolate it."
+**Related:** cloud audit log (CloudTrail), VPC flow logs, cloud security posture management (CSPM)
+**Plain:** A cloud guard that watches activity for signs of a break-in and sends a warning.
+**Simple:** Your bank noticing a card payment from another country minutes after one at your local shop.
+
+### cloud security posture management (CSPM)
+**Meaning:** Tools that continuously check cloud accounts against security rules and flag risky settings such as public storage, open ports or missing encryption. They find misconfigurations rather than attacks in progress, and some can fix them automatically.
+**Usage:** "The CSPM dashboard has three hundred findings, start with anything exposed to the internet."
+**Related:** public bucket (bucket exposure), GuardDuty (cloud threat detection), IAM Access Analyzer
+**Plain:** An automatic inspector that keeps looking through your cloud for settings that leave it unsafe.
+**Simple:** A caretaker who walks the building every hour looking for unlocked doors and open windows.
+
+### public bucket (bucket exposure)
+**Meaning:** An object storage bucket whose settings let anyone on the internet read or list its contents, sometimes write them. It is a common cause of data leaks, prevented with account-wide public access blocks and found by posture scans.
+**Usage:** "The backups were in a public bucket, turn on block public access for the whole account."
+**Related:** resource-based policy (bucket policy), cloud security posture management (CSPM), server-side encryption (SSE)
+**Plain:** An online storage folder left open so that strangers can see the files in it.
+**Simple:** A filing cabinet put out on the sidewalk with the drawers unlocked.
+
+### server-side encryption (SSE)
+**Meaning:** Encryption that the storage or database service performs when writing data and reverses when an authorized request reads it. Keys can be managed by the provider or by you. It protects stored media, not data exposed through overly broad permissions.
+**Usage:** "SSE was on, but the bucket was public, so anyone still got the plain files."
+**Related:** customer-managed key (CMK), CloudHSM (hardware security module), public bucket (bucket exposure)
+**Plain:** The cloud scrambles your data when saving it and unscrambles it for those who are allowed to read it.
+**Simple:** A valet locks your coat in the cloakroom, but still hands it to whoever is allowed to ask for it.
+
+### customer-managed key (CMK)
+**Meaning:** An encryption key in a cloud key management service that you create and control, deciding who may use it, when it rotates and whether it is disabled. Deleting it makes data encrypted with it unrecoverable.
+**Usage:** "Use a customer-managed key so we can audit every decrypt and cut off access if needed."
+**Related:** server-side encryption (SSE), CloudHSM (hardware security module), cloud audit log (CloudTrail)
+**Plain:** A digital key for scrambling data that you control yourself, instead of leaving it entirely to the provider.
+**Simple:** Your own padlock on a rented storage unit: you choose who gets a copy, and losing it for good locks you out.
+
+### CloudHSM (hardware security module)
+**Meaning:** An AWS service that provides dedicated hardware security modules, tamper-resistant devices that generate and use cryptographic keys without exposing them. You manage the keys and users yourself, typically to meet strict compliance requirements.
+**Usage:** "The auditor requires keys in hardware that only we control, so it's CloudHSM."
+**Related:** customer-managed key (CMK), server-side encryption (SSE), data residency (region restriction)
+**Plain:** A rented, specially protected device that keeps secret keys locked inside and does the locking and unlocking itself.
+**Simple:** A notary's seal kept in a safe that stamps documents you pass in, but never lets the seal come out.
+
+### Amazon EC2
+**Meaning:** Elastic Compute Cloud, the AWS service for renting virtual machines called instances, in many sizes and hardware types. You manage the operating system and what runs on it, and pay for the time and options used.
+**Usage:** "It's just one EC2 instance, so if it dies, we're down."
+**Related:** Amazon EBS (elastic block store), desired capacity (min, max, desired), spot fleet (mixed instances policy)
+**Plain:** A service that rents you computers in Amazon's data centers that you control over the internet.
+**Simple:** Renting an empty workshop by the hour: you get the room and power, and bring your own project.
+
+### Amazon RDS (Aurora)
+**Meaning:** Relational Database Service, AWS's managed relational databases, where the provider handles provisioning, backups, patching and failover options. Aurora is its cloud-built engine compatible with MySQL and PostgreSQL. Schema and query tuning remain your job.
+**Usage:** "RDS takes the nightly snapshot, but nobody has tested restoring one."
+**Related:** managed service, Amazon DynamoDB, regional and zonal resource, cross-region replication
+**Plain:** A database that Amazon sets up and looks after for you, while you decide what goes into it.
+**Simple:** Leasing a car with servicing included: someone else changes the oil, but you still decide where to drive.
+
+### Amazon DynamoDB
+**Meaning:** AWS's serverless key-value and document database, which scales without servers for you to manage. Performance depends on choosing partition keys that match your access patterns and spread load evenly.
+**Usage:** "All writes hit the same partition key, that's why DynamoDB is throttling us."
+**Related:** Amazon RDS (Aurora), managed service, Amazon Kinesis
+**Plain:** A database run entirely by Amazon where you look items up by a key, and it grows as you need.
+**Simple:** A coat check: hand over the ticket number and get exactly that coat, however many hang there.
+
+### Amazon EBS (elastic block store)
+**Meaning:** Network-attached block storage volumes that EC2 instances use like disks. A volume lives in one availability zone, can persist independently of the instance and is backed up through snapshots.
+**Usage:** "The instance is gone, but the EBS volume survived, attach it to a new one."
+**Related:** Amazon EC2, regional and zonal resource, orphaned resource (zombie resource)
+**Plain:** A virtual hard drive for a rented computer, which can be kept even when the computer is thrown away.
+**Simple:** A removable drive you can plug into a replacement computer, as long as it's in the same building.
+
+### Amazon CloudFront
+**Meaning:** AWS's content delivery network, which caches and serves content from edge locations in front of origins such as S3 buckets or load balancers. Cached objects stay until they expire or are invalidated.
+**Usage:** "Users still see the old script, create an invalidation in CloudFront."
+**Related:** edge location (local zone), Amazon Route 53, cloud load balancer (ALB, NLB)
+**Plain:** A service that keeps copies of your website's files around the world so visitors get them from somewhere close.
+**Simple:** A popular magazine stocked at every corner kiosk, so nobody has to travel to the printer.
+
+### Amazon Route 53
+**Meaning:** AWS's DNS service for hosting zones and registering domains, with health checks and routing policies such as weighted, latency-based and failover. Changes reach users as cached DNS answers expire.
+**Usage:** "Route 53 fails over to the second region when the health check goes red."
+**Related:** traffic shifting (weighted routing), multi-region deployment, Amazon CloudFront
+**Plain:** A service that turns website names into server addresses and can send visitors elsewhere if a server is down.
+**Simple:** A phone directory that gives callers the backup office's number when the main one stops answering.
+
+### ECS (Elastic Container Service)
+**Meaning:** AWS's own container orchestrator. Task definitions describe containers, and services keep the desired number running on EC2 instances or on Fargate, where you manage no servers. It has fewer concepts than Kubernetes but is tied to AWS.
+**Usage:** "The ECS service keeps restarting the task because the load balancer health check fails."
+**Related:** ECR (Elastic Container Registry), Amazon EC2, cloud load balancer (ALB, NLB)
+**Plain:** An Amazon service that starts your packaged programs, keeps the right number running and replaces ones that fail.
+**Simple:** A shift manager who makes sure three people are always at the counter and calls in a replacement when one leaves.
+
+### ECR (Elastic Container Registry)
+**Meaning:** AWS's managed registry for container images, private by default and controlled through IAM. It can scan images for vulnerabilities and expire old ones with lifecycle rules.
+**Usage:** "Add a lifecycle rule to ECR, we're paying to store two years of old images."
+**Related:** ECS (Elastic Container Service), GitHub Container Registry (GHCR), docker push and docker pull
+**Plain:** Amazon's private storage for packaged applications, from which servers download what they should run.
+**Simple:** A locked warehouse of ready meals, where only approved kitchens may collect them.
+
+### Amazon EventBridge
+**Meaning:** An AWS event bus that matches incoming events against rules and forwards them to targets such as functions or queues. It carries events from AWS services and your applications, and its scheduler can start tasks at set times.
+**Usage:** "An EventBridge rule fires the cleanup function whenever an instance is terminated."
+**Related:** AWS Step Functions, event source mapping (serverless trigger), Amazon CloudWatch
+**Plain:** A switchboard that notices something happened and tells the right part of the system to react.
+**Simple:** A mail sorter who reads each envelope and drops it in the trays of whoever asked for that kind.
+
+### AWS Step Functions
+**Meaning:** A managed service for workflows defined as state machines that chain functions and other AWS calls, with branching, retries, waiting and error handling. The execution history shows where a run stopped.
+**Usage:** "Move the retry logic out of the Lambda and into Step Functions."
+**Related:** function timeout, Amazon EventBridge, managed service
+**Plain:** A service that runs a series of cloud tasks in order and decides what to do if one of them fails.
+**Simple:** A flowchart that actually moves a work order from desk to desk and tries again when a desk is empty.
+
+### Amazon Kinesis
+**Meaning:** AWS services for streaming data, mainly Kinesis Data Streams, where producers write records into shards and several consumers read them in order per shard. Records are retained for a period, so they can be replayed.
+**Usage:** "One consumer is falling behind the Kinesis stream, check its iterator age."
+**Related:** event source mapping (serverless trigger), managed Kafka (Amazon MSK, Confluent Cloud), Amazon DynamoDB
+**Plain:** A service that takes in a constant flow of small messages and lets programs read them, even again later.
+**Simple:** A conveyor belt that records every parcel, so each team can work through them at its own speed.
+
+### API Gateway (managed API front door)
+**Meaning:** A cloud service that receives API requests and takes care of routing, authentication, rate limits and logging before passing them to functions or services. Timeouts and payload limits of the gateway apply even if the backend could handle more.
+**Usage:** "The Lambda finished, but API Gateway had already returned a 504."
+**Related:** function timeout, cloud load balancer (ALB, NLB), event source mapping (serverless trigger)
+**Plain:** A hired receptionist for your programming interface, which checks requests and passes them to the right place.
+**Simple:** A clinic's front desk checks your appointment, turns away crowds and sends you to the right room.
+
+### Azure Functions
+**Meaning:** Azure's serverless compute, running code in response to triggers such as HTTP requests, timers or queue messages. Bindings connect a function to other services with configuration instead of client code, and hosting plans affect scaling and cold starts.
+**Usage:** "The timer trigger in Azure Functions runs the report every morning."
+**Related:** cold start, Microsoft Azure, event source mapping (serverless trigger)
+**Plain:** A Microsoft service that runs a small piece of your code only when something happens, with no server for you to manage.
+**Simple:** A motion-activated light: nothing runs until something sets it off.
+
+### Azure Blob Storage
+**Meaning:** Azure's object storage for files of any kind, called blobs, organized into containers within a storage account. Access tiers trade storage price against access cost and retrieval delay.
+**Usage:** "The uploads go to a blob container, and the app hands out time-limited SAS links."
+**Related:** Google Cloud Storage (GCS), intelligent tiering (automatic storage tiering), public bucket (bucket exposure)
+**Plain:** Microsoft's online storage for large numbers of files such as pictures, videos and backups.
+**Simple:** A self-storage company: you rent an account, divide it into units and fill them with whatever you like.
+
+### Google Cloud Storage (GCS)
+**Meaning:** Google Cloud's object storage, where objects live in buckets with globally unique names and a chosen location. Storage classes range from frequently accessed to archive, and access is controlled with IAM.
+**Usage:** "The build uploads its reports to a GCS bucket."
+**Related:** Azure Blob Storage, object lock (bucket lock), Google Cloud (GCP)
+**Plain:** Google's service for keeping files online and fetching them from programs.
+**Simple:** A giant cloakroom where each item gets a unique name tag and can be fetched by that tag.
+
+### BigQuery (cloud data warehouse)
+**Meaning:** Google Cloud's serverless data warehouse for running SQL over very large datasets, with storage separate from compute. On-demand queries are billed by bytes processed, while capacity pricing reserves compute instead.
+**Usage:** "That SELECT star scanned the whole table, filter on the partition column."
+**Related:** Google Cloud (GCP), Google Cloud Storage (GCS), cost anomaly detection
+**Plain:** A Google service for asking questions of enormous tables of data without setting up any servers.
+**Simple:** A research service that charges by how many shelves it must search, so asking precisely costs less.
+
+### Microsoft Entra ID (Azure Active Directory)
+**Meaning:** Microsoft's cloud identity service for users, groups and applications, providing sign-in, multi-factor authentication and access policies. Managed identities let Azure resources authenticate without stored passwords. It is not the same as on-premises Active Directory.
+**Usage:** "Give the app a managed identity in Entra ID so we can delete that connection password."
+**Related:** Microsoft Azure, cross-account access, cloud root account (root user)
+**Plain:** Microsoft's online register of who everyone is and what they may sign in to.
+**Simple:** The central office that issues staff badges which open the doors of many different buildings.
+
+### Cloudflare Workers
+**Meaning:** A serverless platform that runs JavaScript, TypeScript or WebAssembly in lightweight isolates at Cloudflare's locations near users. Startup is very fast, but CPU time, memory and available APIs are more limited than on a full server.
+**Usage:** "We rewrite the redirect in a Worker so it never reaches our origin."
+**Related:** edge location (local zone), cold start, Amazon CloudFront
+**Plain:** Small programs that run in many places around the world, close to whoever is visiting the website.
+**Simple:** Instead of phoning head office, you ask a helper at the local branch who can settle simple requests on the spot.
+
+### DigitalOcean and Hetzner (smaller cloud providers)
+**Meaning:** Cloud and hosting providers with a narrower service catalog and simpler, often lower pricing than the largest clouds. Teams use them for virtual servers and basic managed services, doing more of the setup themselves.
+**Usage:** "A couple of Hetzner servers are enough, we don't need the whole AWS catalog."
+**Related:** AWS (Amazon Web Services), vendor lock-in, Railway, Render and Fly.io (app hosting platforms)
+**Plain:** Smaller companies that rent out servers, with fewer extras and easier price lists.
+**Simple:** A neighborhood hardware shop: less choice than the giant warehouse store, but you find the basics fast.
+
+### Railway, Render and Fly.io (app hosting platforms)
+**Meaning:** Platforms that take your repository or container image, build it if needed and run it with networking, TLS and logs handled for you. They trade some control over infrastructure for a much shorter path to a running app.
+**Usage:** "For the prototype just connect the repo to Render and skip the cluster."
+**Related:** Heroku, managed service, containerization
+**Plain:** Services that put your app online with very little setup, so you don't have to configure servers.
+**Simple:** A furnished apartment: move in your things and live there, without installing the plumbing.
+
+### Heroku
+**Meaning:** An early and well-known platform as a service: you push code with Git, it builds it with buildpacks and runs it in containers called dynos, with databases and other extras available as add-ons.
+**Usage:** "git push heroku main, and the app is live."
+**Related:** Railway, Render and Fly.io (app hosting platforms), managed service, containerization
+**Plain:** A service where sending it your code is enough for it to run your app online.
+**Simple:** Dropping film off at a photo lab: you hand over the roll and get finished pictures, without a darkroom.
+
+### cold start
+**Meaning:** The extra delay when a serverless platform has to create a new execution environment, load code and initialize it before handling a request. Package size, runtime and startup work affect how long it takes.
+**Usage:** "The first request after lunch takes three seconds, that's a cold start."
+**Related:** provisioned concurrency, scale to zero, function timeout
+**Plain:** When a service has been idle, the first visitor waits a bit longer while it is started up.
+**Simple:** A car on a winter morning takes a moment to get going, while one already running pulls away at once.
+
+### provisioned concurrency
+**Meaning:** An AWS Lambda setting that keeps a chosen number of execution environments initialized and ready, so those requests avoid cold starts. It costs money while configured, even without traffic.
+**Usage:** "Put provisioned concurrency on the login function before the campaign starts."
+**Related:** cold start, scale to zero, warm pool (instance warm-up)
+**Plain:** Paying to keep a few copies of your function awake and ready, so nobody waits for it to start.
+**Simple:** Keeping two taxis waiting with engines on outside a venue: riders leave at once, but you pay for the waiting.
+
+### function timeout
+**Meaning:** The maximum time a serverless invocation may run before the platform terminates it. It is configurable up to a platform limit, and work cut off this way may be left half done or retried.
+**Usage:** "The export hits the function timeout, split it into batches."
+**Related:** AWS Step Functions, cold start, API Gateway (managed API front door)
+**Plain:** A time limit for a small cloud program. If it isn't finished in time, it is stopped.
+**Simple:** A pay phone that cuts the call when time runs out, even in the middle of a sentence.
+
+### event source mapping (serverless trigger)
+**Meaning:** A Lambda resource that polls a queue or stream, such as SQS or Kinesis, and invokes a function with batches of records. Batch size and error handling settings matter, and processing should tolerate receiving a record again.
+**Usage:** "One bad message makes the whole batch retry, enable partial batch responses on the event source mapping."
+**Related:** Amazon Kinesis, Amazon EventBridge, function timeout
+**Plain:** A connector that watches for new messages and hands them to your code in small bundles.
+**Simple:** A runner who checks the order tray, grabs a handful of slips and takes them to the person who fills them.
+
+### Lambda layer
+**Meaning:** A zip archive of libraries, a custom runtime or other files that AWS Lambda makes available to a function alongside its own code. Several functions can share one, and each function references a specific layer version.
+**Usage:** "Put the shared database driver in a layer so the deployment packages stay small."
+**Related:** cold start, function timeout, cloud SDK (boto3)
+**Plain:** A shared bundle of extra code that several small cloud programs can use without each carrying its own copy.
+**Simple:** A shared toolbox that several workers take along, so each one only packs their own special items.
+
+### managed service
+**Meaning:** A service where the provider operates the software and infrastructure, including patching, and often backups and failover, while you configure and use it. You give up some control and still own your data, access settings and usage costs.
+**Usage:** "Use the managed database, I don't want to be paged for failed disk upgrades."
+**Related:** Amazon RDS (Aurora), vendor lock-in, cloud computing
+**Plain:** The provider does the upkeep of a system for you, and you just use it.
+**Simple:** Renting an apartment with a caretaker who fixes the boiler, while you still have to lock your own door.
+
+### resource (cloud resource)
+**Meaning:** Any individual object you create and manage in a cloud, such as a server, bucket, database, network rule or role. Each has an identifier, can usually be tagged and may cost money until it is deleted.
+**Usage:** "Tag every resource with the team name, otherwise we can't tell who's paying for what."
+**Related:** regional and zonal resource, orphaned resource (zombie resource), Azure resource group
+**Plain:** Each single thing you set up in the cloud, from a computer to a storage folder.
+**Simple:** Every item on a rental invoice, whether it's a truck, a ladder or a padlock, listed with its own number.
+
+### control plane and data plane (cloud services)
+**Meaning:** The control plane is the set of APIs that create and change resources. The data plane is the part that does their work, such as serving requests or reading data. One can fail while the other keeps running.
+**Usage:** "During the outage our instances kept serving, but we couldn't launch new ones because the control plane was down."
+**Related:** region outage, resource (cloud resource), multi-region deployment
+**Plain:** One side of a cloud service handles setting things up, the other does the everyday work.
+**Simple:** The office that installs new vending machines can be closed while the machines still sell drinks.
+
+### regional and zonal resource
+**Meaning:** A zonal resource lives in a single availability zone and becomes unavailable if that zone fails. A regional resource is spread or managed across zones by the provider. Which one you have decides what you must duplicate yourself.
+**Usage:** "That disk is zonal, so a zone outage takes it with it."
+**Related:** multi-region deployment, Amazon EBS (elastic block store), region outage
+**Plain:** Some cloud things exist in only one data center area, others are covered by several nearby ones.
+**Simple:** A single bakery closes if its street floods, while a chain in three neighborhoods can still sell bread.
+
+### multi-region deployment
+**Meaning:** Running a system in two or more cloud regions to survive a regional failure or to be closer to users. It can be active-active or active-passive, and data replication, consistency and failover testing are the hard parts.
+**Usage:** "Multi-region for the static site is easy, for the database it's a whole project."
+**Related:** cross-region replication, regional and zonal resource, Amazon Route 53, region outage
+**Plain:** The same system runs in several parts of the world, so one area failing doesn't take it down.
+**Simple:** Keeping an emergency office in another city, fully equipped, so work continues if the main one is flooded.
+
+### cross-region replication
+**Meaning:** Automatic, usually asynchronous copying of stored objects or database changes to another region. The copy can lag behind, and deletions or corrupted data may be replicated too, so it doesn't replace backups.
+**Usage:** "Replication was running fine, it faithfully copied the bad delete to the second region."
+**Related:** multi-region deployment, eventual consistency (cloud APIs), object lock (bucket lock)
+**Plain:** The cloud keeps a second copy of your data in a faraway location and updates it for you.
+**Simple:** A carbon copy sent to another city, arriving a little later, mistakes included.
+
+### eventual consistency (cloud APIs)
+**Meaning:** The delay after a change before every part of a cloud service sees it. A new role or permission may not work for several seconds, so automation should wait for a ready state or retry with backoff.
+**Usage:** "The role exists but the function can't assume it yet, it's eventual consistency, just retry."
+**Related:** control plane and data plane (cloud services), cloud SDK (boto3), AccessDenied error (not authorized to perform)
+**Plain:** A change in the cloud can take a moment to be known everywhere, so right after making it things may seem missing.
+**Simple:** A new employee is hired, but the door system at the far entrance learns their badge a few minutes later.
+
+### global accelerator (anycast front end)
+**Meaning:** A service that gives an application fixed IP addresses announced from many provider locations. Users' traffic enters the provider's network nearby and travels over it to a healthy regional endpoint. AWS calls its version Global Accelerator.
+**Usage:** "The client needs two fixed IPs to allowlist, so put a global accelerator in front of both regions."
+**Related:** edge location (local zone), multi-region deployment, Amazon CloudFront, cloud load balancer (ALB, NLB)
+**Plain:** An entrance with one permanent address that lets users join the provider's fast network close to home.
+**Simple:** A nearby on-ramp to a private highway, instead of driving local roads the whole way.
+
+### cloud load balancer (ALB, NLB)
+**Meaning:** A provider-run load balancer that spreads traffic across healthy targets. In AWS, the Application Load Balancer understands HTTP and can route by path or host, while the Network Load Balancer works at the TCP and UDP level.
+**Usage:** "Use an ALB for the path routing, an NLB only sees connections."
+**Related:** load balancer listener and rule, connection draining (deregistration delay), ECS (Elastic Container Service)
+**Plain:** A managed traffic director that shares incoming requests among several servers and skips broken ones.
+**Simple:** A greeter who sends each arriving guest to a free waiter and stops using one who has gone home sick.
+
+### load balancer listener and rule
+**Meaning:** A listener waits for connections on a protocol and port. Its rules, evaluated in priority order on a layer 7 load balancer, match things such as host or path and forward to a target group, redirect or return a fixed response.
+**Usage:** "Add a rule on the 443 listener sending /api to the other target group."
+**Related:** cloud load balancer (ALB, NLB), maintenance page, traffic shifting (weighted routing)
+**Plain:** The listener is the door the balancer watches, and the rules decide where each visitor goes next.
+**Simple:** A receptionist at one entrance with a list: deliveries go around back, job applicants go upstairs, everyone else waits here.
+
+### connection draining (deregistration delay)
+**Meaning:** Letting a server being removed finish its in-flight requests while the load balancer sends it no new ones, up to a set time. AWS calls the setting deregistration delay.
+**Usage:** "Users got errors on every deploy until we set a proper deregistration delay."
+**Related:** zero-downtime deployment, cloud load balancer (ALB, NLB), desired capacity (min, max, desired)
+**Plain:** Before a server is shut down, it gets time to finish what it's doing and receives nothing new.
+**Simple:** A shop at closing time locks the front door but still serves the customers already inside.
+
+### warm pool (instance warm-up)
+**Meaning:** A warm pool keeps pre-initialized instances, often stopped, ready to join an auto scaling group quickly. Instance warm-up is a related setting: the time a new instance is given before its metrics count in scaling decisions.
+**Usage:** "Boot takes six minutes, so we keep a warm pool for traffic spikes."
+**Related:** predictive scaling, desired capacity (min, max, desired), provisioned concurrency
+**Plain:** Spare machines are prepared in advance so extra capacity is available sooner when demand rises.
+**Simple:** Substitutes already changed and stretched on the bench, ready to run on without going to the locker room first.
+
+### desired capacity (min, max, desired)
+**Meaning:** The number of instances or tasks a scaling group currently tries to keep running. Scaling policies move it up and down between the configured minimum and maximum, and failed members are replaced to restore it.
+**Usage:** "I terminated it by hand and a new one appeared, because desired is still three."
+**Related:** predictive scaling, Amazon EC2, scale to zero
+**Plain:** The number of machines you want running right now, kept within a lower and upper limit.
+**Simple:** A thermostat setting for staff: at least two on shift, never more than ten, and today aim for four.
+
+### predictive scaling
+**Meaning:** Auto scaling that forecasts demand from past patterns and adds capacity ahead of time. It suits regular daily or weekly cycles and is usually combined with reactive scaling for surprises.
+**Usage:** "Traffic jumps every morning at eight, predictive scaling starts the instances before that."
+**Related:** desired capacity (min, max, desired), warm pool (instance warm-up), Amazon CloudWatch
+**Plain:** The system learns when it is usually busy and gets more machines ready before the rush.
+**Simple:** A café that brings in extra staff before lunch because it's busy every day at noon.
+
+### scale to zero
+**Meaning:** Removing all running instances of a service when there is no demand and starting them again on the next request or event. Compute cost drops to nothing while idle, though storage may still bill, and the first request waits for startup.
+**Usage:** "The preview environments scale to zero overnight, so they cost almost nothing."
+**Related:** cold start, provisioned concurrency, desired capacity (min, max, desired)
+**Plain:** When nobody is using a service it shuts off completely, and wakes up when someone returns.
+**Simple:** An escalator that stops when empty and starts moving again when someone steps on.
+
+### InsufficientInstanceCapacity
+**Meaning:** An EC2 error meaning AWS currently lacks free hardware for the requested instance type in that availability zone. It isn't your quota. Retrying later, using another zone or allowing several instance types usually helps.
+**Usage:** "We got InsufficientInstanceCapacity for the GPU type, let the group use a second zone."
+**Related:** spot fleet (mixed instances policy), Amazon EC2, regional and zonal resource
+**Plain:** The cloud has run out of that particular kind of computer in that location for the moment.
+**Simple:** The rental counter has no vans left today at this branch, even though you're allowed to rent one.
+
+### spot fleet (mixed instances policy)
+**Meaning:** Requesting capacity across several instance types and zones, including discounted spot instances that can be reclaimed at short notice. In AWS, Auto Scaling groups do this with a mixed instances policy, alongside the older Spot Fleet API.
+**Usage:** "Give the mixed instances policy eight types, so one shortage doesn't empty the group."
+**Related:** InsufficientInstanceCapacity, desired capacity (min, max, desired), Amazon EC2
+**Plain:** Renting cheap spare computers of many kinds at once, so losing one kind doesn't stop the work.
+**Simple:** Booking standby seats on several different flights, so a full plane doesn't strand the whole group.
+
+### cloud pricing calculator
+**Meaning:** A provider's web tool for estimating monthly costs from the services, sizes and usage you enter. The estimate is only as good as those assumptions, and data transfer and request charges are easy to miss.
+**Usage:** "Run it through the pricing calculator before we promise the customer a number."
+**Related:** free tier (always free, trial credits), cross-AZ traffic cost, cost anomaly detection
+**Plain:** A website where you enter what you plan to use in the cloud and get an expected bill.
+**Simple:** Pricing a kitchen with the store's online planner before buying, knowing forgotten parts will raise the total.
+
+### free tier (always free, trial credits)
+**Meaning:** The cloud usage a provider offers without charge: some services have permanent monthly allowances, others a time-limited trial or credits. Usage beyond the limits is usually billed automatically once payment details are on file.
+**Usage:** "The instance was free tier, the extra disk and the public IP weren't."
+**Related:** spend limit (billing hard cap), cost anomaly detection, orphaned resource (zombie resource)
+**Plain:** A small amount of cloud use that costs nothing. Going past it can bring a real bill.
+**Simple:** Free samples at a counter, where taking a second plateful quietly goes on your tab.
+
+### orphaned resource (zombie resource)
+**Meaning:** A resource left behind after its purpose ended, such as an unattached disk, reserved IP address or idle load balancer, that still costs money or poses a risk. Tags, infrastructure as code and regular cleanup help find them.
+**Usage:** "We're paying for forty unattached volumes from servers deleted last year."
+**Related:** resource (cloud resource), cost anomaly detection, Amazon EBS (elastic block store)
+**Plain:** Something forgotten in the cloud that nobody uses but that keeps appearing on the bill.
+**Simple:** A gym membership still charging your card years after you stopped going.
+
+### cost anomaly detection
+**Meaning:** A billing feature that learns normal spending patterns and alerts when costs deviate, for example after a runaway job or abused credentials. Billing data arrives with a delay, so the alert is not instant and doesn't stop anything by itself.
+**Usage:** "The anomaly alert caught a logging loop that tripled our ingestion costs."
+**Related:** spend limit (billing hard cap), orphaned resource (zombie resource), cloud pricing calculator
+**Plain:** An automatic warning when your cloud bill starts growing in an unusual way.
+**Simple:** A water company texting you because usage jumped overnight, which suggests a burst pipe.
+
+### cross-AZ traffic cost
+**Meaning:** Charges that some providers apply to data moving between availability zones in a region. Chatty services, replication and load balancing across zones can make it a noticeable line on the bill.
+**Usage:** "Keep the cache reads in the same zone, cross-AZ traffic is eating the savings."
+**Related:** regional and zonal resource, cloud load balancer (ALB, NLB), cloud pricing calculator
+**Plain:** A fee for sending data between the separate data center areas within one region.
+**Simple:** A small toll every time you cross the river between your two offices, painful if you cross all day.
+
+### vendor lock-in
+**Meaning:** Dependence on one provider's services, APIs, data formats or pricing that makes moving away costly. Using managed features deliberately can be a fair trade, as long as the exit cost, including data transfer, is understood.
+**Usage:** "Step Functions is great, but it's lock-in, the workflow only runs on AWS."
+**Related:** managed service, cloud migration (6 Rs), DigitalOcean and Hetzner (smaller cloud providers)
+**Plain:** You rely so much on one company's tools that switching to another would be hard and expensive.
+**Simple:** A coffee machine that only takes its maker's capsules: switching brands means buying a new machine.
+
+### data residency (region restriction)
+**Meaning:** A requirement that certain data be stored, and sometimes processed, only within a particular country or area. In the cloud it is enforced by choosing regions, blocking others by policy and checking where backups, logs and global services put data.
+**Usage:** "Data must stay in the EU, so the backup replication to a US region has to go."
+**Related:** cross-region replication, AWS Organizations (multi-account setup), public cloud and private cloud
+**Plain:** A rule that some information must stay inside a certain country or region.
+**Simple:** Medical files that may be filed in any cabinet you like, as long as the cabinet stays in this country.
+
+### cloud migration (6 Rs)
+**Meaning:** Moving systems to the cloud, planned per application with strategies often called the 6 Rs: rehost (move as is), replatform (small changes), repurchase (switch to SaaS), refactor, retire and retain.
+**Usage:** "We rehost the legacy app first and refactor it later, otherwise we miss the data center deadline."
+**Related:** vendor lock-in, managed service, containerization
+**Plain:** Moving a company's software from its own machines to the cloud, deciding for each program how much to change it.
+**Simple:** Moving house: some furniture goes as it is, some gets altered, some is replaced, thrown out or left behind.
+
+### hub-and-spoke network
+**Meaning:** A network design where a central hub connects many isolated networks, the spokes, and hosts shared services such as firewalls or VPN access. Spokes talk to each other only through the hub, if at all.
+**Usage:** "New projects get their own spoke VPC and reach the office through the hub."
+**Related:** default VPC, private endpoint (private link), cloud account (AWS account, Azure subscription, GCP project)
+**Plain:** Many separate networks all connect to one central one, which holds the things they share.
+**Simple:** An airline routing flights through one big airport instead of flying directly between every pair of towns.
+
+### default VPC
+**Meaning:** The ready-made virtual network that an AWS account gets in each region, with public subnets that give new instances public IP addresses. It is convenient for experiments, while production usually uses a network designed on purpose.
+**Usage:** "The database is in the default VPC with a public address, we need to move it."
+**Related:** ENI (elastic network interface), hub-and-spoke network, cloud security posture management (CSPM)
+**Plain:** A preset network that lets you start quickly, but connects things to the internet more readily than you may want.
+**Simple:** A router straight out of the box: it works at once, but you should change settings before trusting it.
+
+### ENI (elastic network interface)
+**Meaning:** A virtual network card in an AWS VPC, with private IP addresses, security groups and a MAC address. Secondary interfaces can be detached and attached to another instance in the same availability zone, and many managed services create them in your subnets.
+**Usage:** "We can't delete the subnet because a Lambda ENI is still in it."
+**Related:** private endpoint (private link), VPC flow logs, Amazon EC2
+**Plain:** A virtual version of the network plug of a computer, carrying its address and access rules.
+**Simple:** A desk phone line with its number: unplug it from one desk, plug it in at another, and calls follow.
+
+### session manager (agent-based shell access)
+**Meaning:** Shell access to a server through the cloud API using an agent on the machine that connects outward, so no inbound SSH port or key is needed. AWS offers it as Systems Manager Session Manager, with IAM control and session logging.
+**Usage:** "Close port 22 and use Session Manager, we get an audit trail for free."
+**Related:** cloud shell (browser terminal), cloud audit log (CloudTrail), default VPC
+**Plain:** A way to type commands on a cloud server without leaving any door open to the internet.
+**Simple:** Instead of leaving a window unlatched, someone inside calls you and you give instructions over that call.
+
+### cloud shell (browser terminal)
+**Meaning:** A terminal opened inside the cloud console, running on a temporary provider-hosted machine with command-line tools installed and your login already applied. Only a limited home directory, if any, persists between sessions.
+**Usage:** "Open the cloud shell and run it there, you don't need to set up keys on your laptop."
+**Related:** AWS CLI (gcloud, az), cloud console (management console), access key (access key ID, secret access key)
+**Plain:** A command window in your web browser that is already set up to control your cloud account.
+**Simple:** A loaner computer at the service desk with all the tools installed and you already signed in.
+
+### edge location (local zone)
+**Meaning:** A provider site closer to users than a full region. Edge locations mainly serve CDN caching, DNS and small functions, while AWS Local Zones extend a region with compute and storage in a particular city for low latency.
+**Usage:** "The images are served from the edge, but the API call still goes all the way to the region."
+**Related:** Amazon CloudFront, Cloudflare Workers, global accelerator (anycast front end)
+**Plain:** A small outpost of a cloud provider near users, so some things respond faster.
+**Simple:** A parcel pickup point in your neighborhood, while the big warehouse stays far away.
+
+### region outage
+**Meaning:** A failure that degrades many services across a whole cloud region at once, often through a shared internal dependency. Redundancy across zones doesn't help here, and recovery plans must not rely on tools hosted only in that region.
+**Usage:** "During the region outage we couldn't even open our runbook, it was hosted there."
+**Related:** multi-region deployment, regional and zonal resource, control plane and data plane (cloud services)
+**Plain:** A whole area of a cloud provider has serious trouble, and many websites fail at the same time.
+**Simple:** A citywide power cut: having a second socket in the same house doesn't help.
+
+### spend limit (billing hard cap)
+**Meaning:** A setting that suspends or blocks services once spending reaches a chosen amount, unlike a budget alert, which only notifies. Many large clouds offer no complete hard cap, and stopping services to save money can take your application offline.
+**Usage:** "That's a budget alert, not a spend limit, it'll email us and keep charging."
+**Related:** cost anomaly detection, free tier (always free, trial credits), cloud pricing calculator
+**Plain:** A maximum amount you're willing to pay, after which things are switched off instead of billing more.
+**Simple:** A prepaid phone card stops calls when the money is gone, while a contract just sends a bigger bill.
+
+### confused deputy
+**Meaning:** A security problem where a trusted service with its own permissions is tricked by one customer into acting on another's resources. In AWS it is prevented with conditions such as an external ID or the source account in the trust policy.
+**Usage:** "The vendor role needs an external ID, otherwise we have a confused deputy risk."
+**Related:** trust policy, IAM condition, cross-account access
+**Plain:** A helper with many keys is talked into opening your door for someone else.
+**Simple:** A valet who fetches any car named by anyone, without checking the ticket that proves it's theirs.
+
+### cloud storage gateway
+**Meaning:** A virtual or physical appliance that presents cloud storage to local systems as file shares, block volumes or virtual tapes, keeping frequently used data cached on site. AWS calls its service Storage Gateway.
+**Usage:** "The old backup software writes to the gateway as if it were a tape library."
+**Related:** storage retrieval fee (archive tier), intelligent tiering (automatic storage tiering), vendor lock-in
+**Plain:** A go-between that makes online storage look like an ordinary drive to the computers in your building.
+**Simple:** A mailbox slot in your office wall that actually leads to a huge warehouse, with recent items kept in a tray nearby.
+
+### managed Kafka (Amazon MSK, Confluent Cloud)
+**Meaning:** Apache Kafka or a Kafka-compatible event streaming service operated by a provider, which handles brokers, upgrades and replacement of failed nodes. Topics, partitions, consumer lag and client settings are still your responsibility.
+**Usage:** "MSK keeps the brokers healthy, but the consumer lag is our problem."
+**Related:** managed service, Amazon Kinesis, vendor lock-in
+**Plain:** A company runs the message streaming system for you, while your programs send and read the messages.
+**Simple:** A post office runs the sorting machines, but you still have to collect your own mail before it piles up.
+
+### object lock (bucket lock)
+**Meaning:** A storage setting that prevents object versions from being deleted or overwritten for a retention period or while a legal hold is in place. Used for compliance and ransomware protection, its strictest mode can't be lifted early, even by administrators.
+**Usage:** "Backups go into a bucket with object lock, so stolen admin credentials can't wipe them."
+**Related:** public bucket (bucket exposure), cross-region replication, Google Cloud Storage (GCS)
+**Plain:** A time lock on stored files so nobody can delete or change them until the period ends.
+**Simple:** A time capsule sealed until a set date, which even its owner can't open early.
+
+### requester pays
+**Meaning:** A bucket setting where whoever downloads the data is billed for requests and transfer, while the owner still pays for storage. Requesters must authenticate and explicitly accept the charge, so anonymous access doesn't work.
+**Usage:** "The dataset is requester pays, add the flag or you'll get access denied."
+**Related:** public bucket (bucket exposure), cross-AZ traffic cost, Google Cloud Storage (GCS)
+**Plain:** The person fetching the files pays the download cost instead of the person who shares them.
+**Simple:** Goods offered for collection: the seller stores them, and you pay for your own shipping.
+
+### intelligent tiering (automatic storage tiering)
+**Meaning:** Automatic movement of stored objects between price tiers according to how recently they were accessed. It suits unpredictable access patterns. Amazon S3 Intelligent-Tiering charges a small monitoring fee per object, while objects under 128 KB are neither monitored nor moved.
+**Usage:** "We don't know which reports get reopened, so let intelligent tiering sort it out."
+**Related:** storage retrieval fee (archive tier), Azure Blob Storage, cost anomaly detection
+**Plain:** The storage service moves files you rarely open to cheaper shelves by itself.
+**Simple:** A closet helper who moves clothes you haven't worn in months to the attic and brings them back when you reach for them.
+
+### storage retrieval fee (archive tier)
+**Meaning:** A charge for reading data from cheaper, infrequently accessed storage classes. Deep archive tiers may also need a restore that takes hours and can bill early deletion, so they only pay off for data rarely read.
+**Usage:** "Restoring the whole archive cost more than a year of storing it."
+**Related:** intelligent tiering (automatic storage tiering), cloud storage gateway, cloud pricing calculator
+**Plain:** Very cheap storage for old files charges extra, and sometimes makes you wait, when you want them back.
+**Simple:** Keeping boxes in a distant depot is cheap, but asking for one back costs a fee and takes a while.

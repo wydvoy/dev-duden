@@ -607,3 +607,73 @@
 **Related:** debugging, pair programming, code review, printf debugging (print debugging, log debugging)
 **Plain:** Finding a mistake by explaining your work step by step to someone, or even a toy, until you notice the problem yourself.
 **Simple:** Reading your essay aloud to your cat and suddenly hearing the sentence that makes no sense.
+
+### debugging
+**Meaning:** Finding why a program misbehaves and removing the cause. It usually means reproducing the fault, narrowing down where it happens, checking assumptions with logs or a debugger, fixing it and confirming the fix.
+**Usage:** "I spent the whole afternoon debugging and it was a typo in the config."
+**Related:** logging, bug fix, root cause vs symptom, remote debugging
+**Plain:** Hunting down the reason something in a program goes wrong and putting it right.
+**Simple:** A lamp stays dark, so you check the plug, then the bulb, then the fuse until you find the faulty part.
+
+### logging
+**Meaning:** Having a program record timestamped messages about what it does, with levels such as debug, info, warning and error. Logs are the main evidence for diagnosing problems in running systems and must not contain secrets.
+**Usage:** "Add some logging around the payment call so we can see what it returns."
+**Related:** debugging, verbose mode (debug flag), error tracking service, retention policy
+**Plain:** The program keeps a diary of what happened and when, which people read when something goes wrong.
+**Simple:** A ship's logbook: if the journey went wrong, you read what was noted hour by hour.
+
+### bug fix
+**Meaning:** A change to code, configuration or data that corrects faulty behavior. A good fix addresses the cause, comes with a test that would have caught the fault and doesn't break other things.
+**Usage:** "It's just a bug fix, we can release it today as a patch."
+**Related:** debugging, root cause vs symptom, workaround, known issue
+**Plain:** A change that repairs something in a program that wasn't working as it should.
+**Simple:** Tightening the loose screw so the chair stops wobbling.
+
+### root cause vs symptom
+**Meaning:** The symptom is what you observe, such as a crash or slow page. The root cause is the underlying reason it happens. Treating only the symptom lets the problem return, often in another form.
+**Usage:** "Restarting the server hides the symptom, the root cause is a memory leak."
+**Related:** debugging, bug fix, workaround, logging
+**Plain:** What you notice going wrong is often not the real reason. Lasting repair means finding what lies behind it.
+**Simple:** Mopping up water treats the symptom. The leaking pipe is the root cause.
+
+### known issue
+**Meaning:** A fault or limitation the team is aware of and has documented but not yet fixed, often listed in release notes with a workaround. Listing it saves users and support from investigating it again.
+**Usage:** "That's a known issue, there's a ticket and a workaround in the release notes."
+**Related:** workaround, bug fix, showstopper, cannot reproduce
+**Plain:** A problem the makers already know about and haven't repaired yet.
+**Simple:** A sign on a vending machine saying "coin slot sticks, please use a card".
+
+### cannot reproduce
+**Meaning:** A bug report status meaning the fault did not occur when someone else tried the described steps. The cause may depend on data, timing, device or settings, so more details or logs are needed.
+**Usage:** "I closed it as cannot reproduce, can you send your browser version and a screen recording?"
+**Related:** debugging, works on my machine, logging, Mandelbug and Bohrbug
+**Plain:** Someone tried to make the problem happen again and couldn't, which makes it hard to fix.
+**Simple:** Your car makes a strange noise every day except when the mechanic is listening.
+
+### verbose mode (debug flag)
+**Meaning:** A setting, often a command line option like --verbose, that makes a tool print much more detail about what it is doing. It helps find where something fails, but the output may include sensitive values.
+**Usage:** "Run the install again with the verbose flag and paste the output."
+**Related:** logging, debugging, command not found, error message
+**Plain:** A switch that makes a program explain each step as it works.
+**Simple:** Instead of saying only "dinner failed", the cook narrates every step, so you hear where it went wrong.
+
+### remote debugging
+**Meaning:** Controlling and inspecting a program on another machine, device or container with a debugger that runs on your computer, connected over a network or cable. An open debug port grants powerful access and must not be exposed publicly.
+**Usage:** "The bug only shows on the test server, attach the debugger remotely."
+**Related:** debugging, logging, dev container, tunnel to localhost
+**Plain:** Examining a program that is running somewhere else, as if it were on your own computer.
+**Simple:** A technician views your screen from their office and steps through the problem with you.
+
+### showstopper (release blocker)
+**Meaning:** A defect so serious that the product must not ship until it is fixed, such as data loss, a crash at start or a major security hole.
+**Usage:** "Login fails on all tablets, that's a showstopper."
+**Related:** known issue, bug fix, data loss, ship it
+**Plain:** A problem bad enough to delay the whole launch.
+**Simple:** A new car with faulty brakes does not leave the factory, whatever the delivery date says.
+
+### Mandelbug and Bohrbug
+**Meaning:** Slang for two kinds of faults. A Bohrbug behaves predictably and shows up under the same conditions every time. A Mandelbug has causes so tangled, often involving timing or environment, that it seems to act chaotically.
+**Usage:** "This one vanishes when I add logging, definitely not a Bohrbug."
+**Related:** cannot reproduce, debugging, root cause vs symptom
+**Plain:** Some errors happen reliably and are easy to track. Others appear and disappear for reasons that are very hard to untangle.
+**Simple:** A door that always sticks is a Bohrbug. One that sticks only on some days, for no clear reason, is a Mandelbug.

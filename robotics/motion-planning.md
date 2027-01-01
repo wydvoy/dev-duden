@@ -784,3 +784,430 @@
 **Related:** legged robot, gait, zero moment point, elevation map
 **Plain:** Working out where a walking robot should put its feet so it doesn't trip or fall.
 **Simple:** Picking your stones before crossing a stream.
+
+### planner
+**Meaning:** The software component that computes how a robot gets from its current state to a goal, producing a path, trajectory or sequence of actions under constraints such as obstacles and limits. A controller then executes the result.
+**Usage:** "The planner returns a path through the gap, but the controller can't follow it."
+**Related:** Motion Planning, Global Planner, Local Planner, control loop
+**Plain:** The part of the robot's software that works out the route or the steps before it moves.
+**Simple:** Before crossing a room full of toys, you look and decide where to step. Then your legs do it.
+
+### goal tolerance
+**Meaning:** The allowed difference in position and orientation within which a navigation or motion goal counts as reached. Values that are too tight cause endless small corrections or failure reports, and loose ones leave the robot poorly placed for docking or grasping.
+**Usage:** "It keeps spinning at the goal, loosen the yaw goal tolerance."
+**Related:** navigation goal (goal pose), on-target tolerance (settle tolerance), Local Planner, Nav2
+**Plain:** How near the target is near enough for the robot to call the trip finished.
+**Simple:** Meeting a friend at the fountain, you don't need to stand on an exact tile.
+
+### replanning
+**Meaning:** Computing a new path or action sequence during execution because something changed, such as a new obstacle, a moved goal, drift from the route or a failed step. The new plan should connect smoothly to the current motion.
+**Usage:** "A pallet appeared in the aisle and replanning sent the robot around the other side."
+**Related:** D* Lite, receding horizon, dynamic replanning rate (planner frequency), Recovery Behavior
+**Plain:** Making a new plan on the way because the old one no longer fits.
+**Simple:** A navigation app finds another route when the road ahead is closed.
+
+### dynamic replanning rate (planner frequency)
+**Meaning:** How often a planner recomputes while the robot is moving, in updates per second. Higher rates react sooner to moving obstacles but need more computation and can make the path flip between similar options.
+**Usage:** "Lower the planner frequency, it keeps switching sides around the chair."
+**Related:** replanning, Global Planner, Control Frequency, Local Planner
+**Plain:** How many times per second the robot rethinks its route while driving.
+**Simple:** Checking your map every few minutes is sensible. Checking every step makes you dither at each fork.
+
+### planning failed (no valid path)
+**Meaning:** The planner's report that it found no allowed solution within its limits. Common causes are a start or goal in collision, a goal outside reach, an obstacle map with leftover points, too much inflation, tight constraints or too short a time limit.
+**Usage:** "Planning failed again, the start state is in collision with the table in the planning scene."
+**Related:** Feasibility, planning scene, inflation radius, allowed collision matrix (ACM)
+**Plain:** The robot could not work out any permitted way to reach the goal, so it does not move.
+**Simple:** Asked to get a sofa through a doorway that is too narrow, you report that there is no way.
+
+### path following
+**Meaning:** Steering a robot to stay on a given geometric path without requiring it to be at particular points at particular times. The controller reduces sideways and heading error and chooses speed separately, unlike trajectory tracking.
+**Usage:** "Path following is stable at walking pace but cuts corners when we speed up."
+**Related:** pure pursuit, Stanley controller, cross-track error, trajectory tracking control
+**Plain:** Keeping the robot on the planned line, without a strict timetable for where it must be when.
+**Simple:** Walking a painted trail in a park: stay on the line, and go at whatever pace suits you.
+
+### cross-track error
+**Meaning:** The sideways distance between a robot or vehicle and the nearest point of its planned path, usually signed to show left or right. Path followers steer to drive it toward zero, and test reports track its maximum.
+**Usage:** "Cross-track error peaks at 30 centimeters on the tight bend."
+**Related:** path following, Stanley controller, lookahead distance, tracking error (following error)
+**Plain:** How far the robot is off to the side of its planned line.
+**Simple:** Driving, it is how far your car has strayed from the middle of the lane.
+
+### lookahead distance
+**Meaning:** How far ahead along the path a follower such as pure pursuit picks the point it steers toward. A short distance tracks tightly but tends to weave, and a long one is smooth but cuts corners. Often it grows with speed.
+**Usage:** "The robot wobbles on straights, increase the lookahead distance."
+**Related:** pure pursuit, path following, cross-track error
+**Plain:** How far down the route the robot aims while steering.
+**Simple:** Cycling, if you stare at the ground just before your wheel you wobble, and looking farther steadies you.
+
+### clearance (safety margin)
+**Meaning:** The distance a planned motion keeps between the robot's body and obstacles, beyond merely not touching. It covers localization error, control error and moving people. More clearance is safer but can close off narrow passages.
+**Usage:** "Require five centimeters of clearance around the arm or it will graze the fixture."
+**Related:** inflation radius, Collision Checking, Signed Distance Field (SDF), narrow passage problem
+**Plain:** The spare space the robot leaves between itself and things, in case it is slightly off.
+**Simple:** You pass a parked car with a gap for the door that might open, not just enough to avoid the paint.
+
+### inflation radius
+**Meaning:** The distance by which obstacles are expanded in a costmap, raising the cost of cells near them so that paths keep away. Too large blocks doorways, too small lets the robot brush corners.
+**Usage:** "With an inflation radius of one meter the doorway vanishes from the costmap."
+**Related:** Inflation Layer, Costmap, clearance (safety margin), collision geometry (robot collision model)
+**Plain:** An extra padded border drawn around obstacles on the robot's map so it keeps some distance.
+**Simple:** Imagine every table wrapped in a thick pillow that you try not to walk through.
+
+### local minimum
+**Meaning:** A place where every small move looks worse to the method even though the goal has not been reached, such as a potential field balancing attraction and repulsion in a U-shaped obstacle. The robot stalls or circles unless a global planner or escape behavior helps.
+**Usage:** "The robot sits in the alcove, the potential field found a local minimum."
+**Related:** Potential Field, Bug Algorithm, Global Planner, stuck robot (stuck detection)
+**Plain:** A dead spot where the robot thinks any move would take it further from the goal, so it stays.
+**Simple:** A ball in a small dip on a hillside rests there, although the valley bottom is much lower.
+
+### stuck robot (stuck detection)
+**Meaning:** Recognizing that a robot is not making progress although it is trying, by comparing commanded motion with measured movement, distance to goal or motor current over a time window. Detection triggers recovery actions or a call for help.
+**Usage:** "Stuck detection fired because the wheels spun on the cable cover and the pose never changed."
+**Related:** Recovery Behavior, slip, intervention, local minimum
+**Plain:** The robot notices it is trying to move but getting nowhere.
+**Simple:** A car with wheels spinning in mud: the speedometer moves, but the scenery does not.
+
+### narrow passage problem
+**Meaning:** The difficulty sampling-based planners have with tight gaps in configuration space, because random samples rarely land inside them. Biased sampling near obstacles, bidirectional search or hand-given waypoints help.
+**Usage:** "RRT needs a minute to get the part through the window, it's the narrow passage problem."
+**Related:** RRT (Rapidly-exploring Random Tree), PRM (Probabilistic Roadmap), Configuration Space (C-space), Bidirectional RRT (RRT-Connect)
+**Plain:** A planner that guesses positions at random has a hard time finding a very small opening.
+**Simple:** Throwing darts blindfolded, you will hit the wall many times before you hit a keyhole.
+
+### sampling-based vs search-based planning
+**Meaning:** Sampling-based planners such as RRT and PRM connect random configurations and suit high-dimensional arms. Search-based planners such as A* explore a discretized grid or lattice, giving repeatable results with optimality guarantees for that resolution, and suit low-dimensional navigation.
+**Usage:** "For sampling-based vs search-based planning here: lattice for the truck, RRT for the arm."
+**Related:** RRT (Rapidly-exploring Random Tree), A* Search, Lattice Planner, Completeness
+**Plain:** One approach tries random positions and links them up. The other checks the squares of a grid in an organized way.
+**Simple:** Looking for your keys, you can peek in random places or search the house room by room.
+
+### anytime planner (ARA*)
+**Meaning:** A planner that returns a usable solution quickly and keeps improving it while time remains. ARA*, Anytime Repairing A*, starts with an inflated heuristic and lowers the inflation, reusing earlier search work.
+**Usage:** "With an anytime planner we take whatever path exists after 100 milliseconds and refine it while driving."
+**Related:** A* Search, Heuristic, RRT*, Asymptotic Optimality
+**Plain:** It gives a rough answer fast, then polishes it for as long as you let it.
+**Simple:** Writing a quick draft first and improving it until the deadline means you always have something to hand in.
+
+### Informed RRT*
+**Meaning:** A version of RRT* that, once a first path is found, samples only within the ellipsoidal region that could still contain a shorter one. It converges to short paths much faster when that region is small.
+**Usage:** "Switch to Informed RRT* so it stops sampling far corners that can't improve the path."
+**Related:** RRT*, Sampling, Asymptotic Optimality, Heuristic
+**Plain:** After finding one route, the planner only looks for better ones in places where a shortcut is still possible.
+**Simple:** Once you have a 20-minute way to work, you ignore streets so far off that they would take longer anyway.
+
+### Jump Point Search (JPS)
+**Meaning:** A speed-up of A* for uniform-cost grids that skips over many equivalent intermediate cells and expands only jump points where the best direction can change. It finds paths of the same length, but does not apply directly to varying costmap values.
+**Usage:** "JPS is fast on the binary occupancy grid, but our inflated costmap breaks its assumption."
+**Related:** A* Search, Grid Search, Occupancy Grid, Theta*
+**Plain:** A quicker way to find the shortest route on a grid by jumping along stretches where nothing interesting happens.
+**Simple:** On a long straight corridor you walk to the next junction without reconsidering at every floor tile.
+
+### Reeds-Shepp and Dubins curves
+**Meaning:** Shortest paths between two poses for a car with a minimum turning radius, built from arcs and straight segments. Dubins curves drive forward only, while Reeds-Shepp curves also allow reversing. Hybrid A* and lattice planners use them.
+**Usage:** "Allow Reeds-Shepp instead of Dubins so the truck can make a three-point turn."
+**Related:** turning radius, Hybrid A*, Nonholonomic Constraint, Motion Primitive
+**Plain:** Ways of building the shortest drive for a vehicle that cannot move sideways, with or without backing up.
+**Simple:** Parking a car takes a mix of straight bits and curves. Using reverse often makes it much shorter.
+
+### clothoid (Euler spiral)
+**Meaning:** A curve whose curvature changes linearly with distance traveled, so steering can be turned at a steady rate. It joins straight and circular path segments without a sudden jump in steering angle.
+**Usage:** "Blend the lane change with clothoids, arcs alone make the steering jerk."
+**Related:** Path Smoothing, Spline, Reeds-Shepp and Dubins curves, Jerk Limit
+**Plain:** A smooth curve that gets tighter gradually, which is comfortable to drive.
+**Simple:** Turning a steering wheel slowly and evenly while driving at steady speed traces this shape.
+
+### curvature
+**Meaning:** How sharply a robot's path bends at a point, equal to one divided by the turning radius. Planners limit it because a car-like robot has a minimum turning radius, and controllers slow down where it is high to avoid skidding or tipping.
+**Usage:** "The global path has curvature spikes at the corners, so the controller keeps braking there."
+**Related:** turning radius, path smoothing, Ackermann Steering, Velocity Profile
+**Plain:** Curvature says how tight a bend is. A tight corner has high curvature, a straight line has none.
+**Simple:** A gentle highway bend lets a car keep its speed. A hairpin on a mountain road forces it to crawl.
+
+### speed limit zone
+**Meaning:** An area marked on the robot's map where it must drive no faster than a set value, such as near doors or walkways. In navigation stacks it is often a mask layered over the costmap that scales the controller's maximum speed.
+**Usage:** "Add a speed limit zone in front of the elevator, the robot comes out of that corner way too fast."
+**Related:** keepout map filter, costmap, Geofence, Velocity Limit
+**Plain:** Parts of the map where the robot has to slow down, for example where people often cross its way.
+**Simple:** Like a school zone on a road: the same car, the same driver, but a lower limit on that stretch.
+
+### keepout map filter
+**Meaning:** A costmap filter that reads a separate mask image and marks the painted cells as forbidden or expensive, so planners route around them. It blocks places that sensors cannot recognize as dangerous, such as a stairwell edge or a staff-only area.
+**Usage:** "Don't edit the SLAM map, paint the no-go area into the keepout map filter mask."
+**Related:** Keep-out Zone, costmap, speed limit zone, map server
+**Plain:** A second picture laid over the map where someone colors in the places the robot must not enter.
+**Simple:** Taping off part of a floor plan with red marker: there is no wall there, but nobody plans a route through it.
+
+### waypoint following
+**Meaning:** A navigation behavior in which the robot drives to a list of poses one after another, optionally doing a task at each stop, such as waiting or taking a photo. The planner computes the route between points, and the follower handles failures by retrying or skipping.
+**Usage:** "Waypoint following aborts the whole patrol if one point is blocked, so let it skip to the next one."
+**Related:** Waypoint, navigation goal (goal pose), global planner, coverage path planning
+**Plain:** The robot visits a series of chosen spots in order, like a patrol.
+**Simple:** A night guard walks from door to door on a fixed list and checks each lock before moving on.
+
+### three-point turn (recovery maneuver)
+**Meaning:** A sequence of driving forward, reversing and driving forward again with changed steering to turn around where there is no room for one arc. Robots with a limited turning radius use it to escape dead ends when normal path following fails.
+**Usage:** "The tractor got stuck at the end of the aisle until we enabled reversing for a three-point turn."
+**Related:** Recovery Behavior, Hybrid A*, curvature, Ackermann Steering
+**Plain:** Turning around in a tight spot by going forward, backing up and going forward again.
+**Simple:** A delivery van in a narrow dead end swings toward one curb, backs toward the other and drives out.
+
+### social navigation
+**Meaning:** Navigation that treats people as more than obstacles: the robot keeps comfortable distance, passes on the expected side, avoids cutting between people talking and moves so others can guess its intent.
+**Usage:** "The path is collision-free, but social navigation testers say it still creeps up behind people too closely."
+**Related:** crowd navigation, trajectory prediction, human pose estimation, costmap
+**Plain:** Teaching a robot good manners when it moves among people, so nobody feels startled or crowded.
+**Simple:** A considerate person in a hallway steps to one side early instead of swerving at the last moment.
+
+### crowd navigation
+**Meaning:** Moving through dense groups of walking people, where a planner that treats everyone's motion as fixed may find no safe path and stop. Methods predict how people react to the robot, often with velocity obstacle models or learned policies.
+**Usage:** "In crowd navigation the robot froze at lunchtime, because every predicted trajectory crossed its path."
+**Related:** social navigation, Velocity Obstacle, reciprocal velocity obstacle, trajectory prediction
+**Plain:** Getting a robot through a busy room full of moving people without bumping into them or giving up.
+**Simple:** You cross a packed station by slipping into gaps that open up, expecting others to shift a little too.
+
+### off-road navigation
+**Meaning:** Driving where there are no roads or flat floors, such as fields, forests or rubble. The robot must judge slope, roughness and what can be driven over, like tall grass, instead of treating every raised point as an obstacle.
+**Usage:** "For off-road navigation we replaced the flat costmap with an elevation map and a traversability score."
+**Related:** traversability (terrain classification), elevation map, legged robot, slip
+**Plain:** Letting a robot find its way over rough ground, where it has to work out what is safe to drive on.
+**Simple:** A hiker walks straight through knee-high grass but goes around a boulder and a steep drop.
+
+### parking planner
+**Meaning:** A planner for getting a vehicle into a tight target pose, combining forward and reverse segments that respect its turning radius. It often uses Hybrid A* or similar search in open areas where there are no lanes to follow.
+**Usage:** "The lane planner can't do that bay, hand over to the parking planner at the entrance."
+**Related:** Hybrid A*, curvature, three-point turn (recovery maneuver), Ackermann Steering
+**Plain:** The part of a self-driving system that works out how to back or pull into a parking spot.
+**Simple:** Fitting into a space between two cars: pull past, reverse while steering in, then straighten with a short move forward.
+
+### lane keeping (lane following)
+**Meaning:** Controlling the steering so a vehicle stays near the center of its lane, using the lane position and heading error measured by cameras or a high-definition map.
+**Usage:** "Lane keeping oscillates at highway speed, so lower the gain and look further ahead."
+**Related:** lane detection, pure pursuit, Stanley controller, adaptive cruise control (ACC)
+**Plain:** The car steers itself just enough to stay in the middle of its lane.
+**Simple:** Riding a bike along a painted path: you keep making tiny handlebar corrections so the wheel stays between the lines.
+
+### adaptive cruise control (ACC)
+**Meaning:** A driving function that holds a set speed but automatically slows down to keep a chosen time gap to the vehicle ahead, measured with radar or cameras. It controls throttle and brakes, not steering.
+**Usage:** "Adaptive cruise control brakes too late when a car cuts in, so check how fast the radar picks up a new target."
+**Related:** radar (mmWave radar), time to collision (TTC), lane keeping (lane following), Model Predictive Control (MPC)
+**Plain:** Cruise control that also watches the car in front and slows down or speeds up to keep a safe distance.
+**Simple:** Following a friend's car on a trip: when they ease off, you ease off, and when they pull away, you catch up.
+
+### automatic emergency braking (AEB)
+**Meaning:** A safety function that applies the brakes on its own when sensors show a collision is imminent and the driver has not reacted in time. It must balance stopping early enough against braking for things that are not a real threat.
+**Usage:** "Automatic emergency braking fired on a metal bridge joint, we need better confirmation from the camera."
+**Related:** time to collision (TTC), false positive (phantom obstacle), obstacle detection, radar
+**Plain:** The car brakes by itself when it sees that a crash is about to happen.
+**Simple:** A driving instructor with a second brake pedal who stamps on it only when the student clearly won't stop in time.
+
+### behavior planner
+**Meaning:** The decision layer of a self-driving or mobile robot stack that chooses what to do next, such as following, overtaking, yielding or stopping. The motion planner below then turns that choice into a concrete trajectory.
+**Usage:** "The behavior planner keeps flipping between overtake and follow, add some hysteresis."
+**Related:** motion planning, Behavior Tree, finite state machine, local planner
+**Plain:** The part that decides which maneuver to make, before another part works out exactly how to steer it.
+**Simple:** A driver first decides "I'll pass that tractor" and only then turns the wheel and presses the pedal.
+
+### prediction horizon (trajectory horizon)
+**Meaning:** How far into the future a navigation or driving system estimates where other road users or people will move. In model predictive control it is the time span over which the controller simulates its own motion. Longer horizons allow earlier reactions but add uncertainty and computation.
+**Usage:** "With a two-second prediction horizon we only notice the cyclist merging when it's already tight."
+**Related:** trajectory prediction (motion forecasting), time to collision (TTC), Model Predictive Control (MPC)
+**Plain:** How many seconds ahead the robot looks when it guesses what others will do or works out its own next moves.
+**Simple:** A weather forecast for the next hour is reliable. One for three weeks ahead is mostly a guess.
+
+### time to collision (TTC)
+**Meaning:** The time left before two objects hit if they keep their current motion, in the simplest case distance divided by closing speed. Driving and robot safety logic use it to warn, slow down or brake.
+**Usage:** "Trigger the slowdown on time to collision, not raw distance, or fast forklifts get too close."
+**Related:** automatic emergency braking (AEB), velocity obstacle, prediction horizon (trajectory horizon)
+**Plain:** The number of seconds until a crash if nobody changes speed or direction.
+**Simple:** A ball 10 meters away flying at 5 meters per second gives you two seconds to duck.
+
+### right of way rules (yielding)
+**Meaning:** Rules that settle which vehicle or robot goes first when paths conflict, such as at crossings or narrow passages. Road vehicles follow traffic law, while robot fleets use fixed priorities or a central scheduler to avoid standoffs.
+**Usage:** "Both robots waited politely at the doorway forever, we need right of way rules based on priority."
+**Related:** traffic management (fleet traffic control), zone reservation (intersection locking), deadlock, behavior planner
+**Plain:** An agreement about who moves first and who waits when two want the same space.
+**Simple:** At a narrow bridge, the car already on it drives across and the one arriving waits at the end.
+
+### traffic management (fleet traffic control)
+**Meaning:** Software that coordinates many robots sharing aisles and doors, assigning routes, speeds and waiting points so they don't collide, block each other or deadlock. It usually runs centrally in the fleet manager.
+**Usage:** "Traffic management sends two robots head-on into aisle three, make that aisle one-way."
+**Related:** zone reservation (intersection locking), multi-agent path finding, VDA 5050, Open-RMF
+**Plain:** A control system that organizes many robots so they don't get in each other's way.
+**Simple:** Air traffic controllers tell planes when to wait and which runway to use, so they never meet.
+
+### zone reservation (intersection locking)
+**Meaning:** A traffic control method where a robot must claim a crossing, narrow aisle or elevator before entering and release it after leaving. Other robots wait outside. Reservations held in a circle can deadlock, so claims need ordering or timeouts.
+**Usage:** "The robot crashed while holding the crossing, and zone reservation never released it."
+**Related:** traffic management (fleet traffic control), deadlock, right of way rules (yielding), mutex
+**Plain:** A robot books a piece of floor before driving into it, so only one uses it at a time.
+**Simple:** A single-track railway section: a train enters only after the signal shows the section is empty.
+
+### grasping
+**Meaning:** Taking hold of an object with a gripper or hand so that it stays put while the robot moves it. It covers finding where to hold, approaching, closing with suitable force and checking that the hold succeeded.
+**Usage:** "Grasping is fine on boxes, but shiny cylinders still slip out on the first lift."
+**Related:** grasp pose (grasp quality), grasp planning, gripper, force closure
+**Plain:** The robot picking something up and holding it firmly enough to move it without crushing or dropping it.
+**Simple:** You hold an egg gently and a hammer tightly, and choose where to put your fingers on each.
+
+### pre-grasp pose
+**Meaning:** The gripper pose a short distance before the grasp, with fingers open and aligned with the object. The arm plans freely to this pose, then moves the last stretch in a straight line to avoid knocking the object.
+**Usage:** "Put the pre-grasp pose ten centimeters above the part and go straight down from there."
+**Related:** grasp pose, approach path, Cartesian path (straight-line tool path), retreat motion
+**Plain:** The ready position just before the robot closes in on an object.
+**Simple:** Before picking up a glass, your open hand stops beside it, then slides in.
+
+### grasp failure (slip detection)
+**Meaning:** A pick that misses the object or loses it during the move. It is noticed from finger position, motor current, vacuum pressure or tactile signals that reveal an empty or slipping gripper, and the robot then regrips or retries.
+**Usage:** "If the fingers close all the way, flag a grasp failure and try the next candidate."
+**Related:** grip force, Tactile Sensor, grasping, regrasp
+**Plain:** The robot noticing that it grabbed nothing, or that the object is sliding out of its hold.
+**Simple:** You feel a wet glass slipping and squeeze harder before it falls.
+
+### antipodal grasp
+**Meaning:** A two-finger grasp whose contact points lie on opposite sides of an object, with the line between them close to the surface normals. Friction then holds the object against pulling and shaking, which makes it a common goal for grasp detectors.
+**Usage:** "The network only proposes antipodal grasps, so flat plates lying on the table get no candidates."
+**Related:** force closure, surface normal, grasp pose, friction
+**Plain:** Holding something by pressing on two sides that face each other.
+**Simple:** Picking up a die between thumb and finger, each on an opposite face, so neither pushes it sideways.
+
+### suction grasp
+**Meaning:** Picking an object by pressing a vacuum cup onto a reasonably flat, sealed patch of its surface. The software chooses a spot near the center of mass that is smooth and not porous, and checks the vacuum level to confirm the hold.
+**Usage:** "For the cartons a suction grasp beats fingers, but the mesh bags leak too much air."
+**Related:** suction cup, vacuum generator (ejector), grasp pose, surface normal
+**Plain:** Lifting an object with a sucking cup instead of grabbing it with fingers.
+**Simple:** A glazier carries a window pane with suction handles stuck to the smooth glass.
+
+### regrasp
+**Meaning:** Setting an object down or passing it to the other hand and gripping it again differently, because the first grasp does not allow the needed final orientation or is not stable enough.
+**Usage:** "The part comes out of the bin upside down, so we regrasp it on a fixture before inserting."
+**Related:** grasping, task and motion planning, in-hand manipulation, place pose
+**Plain:** The robot puts something down and picks it up again to get a better hold.
+**Simple:** You grab a screwdriver by the tip, set it down and pick it up again by the handle.
+
+### place pose
+**Meaning:** The target position and orientation for setting down a held object, including the gripper pose that achieves it. It depends on how the object sits in the gripper, so any grasp offset shifts where it lands.
+**Usage:** "The place pose assumes the box is centered in the gripper, which it often isn't."
+**Related:** grasp pose, retreat motion, 6D object pose estimation, palletizing
+**Plain:** Exactly where and which way round the robot should put an object down.
+**Simple:** Setting a mug on its coaster with the handle pointing right, not just anywhere on the table.
+
+### retreat motion
+**Meaning:** The short, defined movement away from an object after placing or releasing it, usually straight back along the tool axis or upward, so the gripper does not drag or tip what it just set down.
+**Usage:** "Add a retreat motion straight up, the fingers keep catching the stack on the way out."
+**Related:** approach path, place pose, pre-grasp pose, Cartesian path (straight-line tool path)
+**Plain:** How the robot pulls its hand away after letting go, without bumping anything.
+**Simple:** After adding the top card to a card house, you lift your hand straight up before moving it aside.
+
+### bimanual manipulation (dual-arm)
+**Meaning:** Using two robot arms together on one task, such as holding a jar while unscrewing its lid or carrying a large tray. The arms must be planned and timed together so they don't collide or pull against each other.
+**Usage:** "For bimanual manipulation we plan both arms as one group, otherwise they fight over the box."
+**Related:** dexterous manipulation, compliance control, self-collision, ACT (Action Chunking with Transformers, ALOHA)
+**Plain:** A robot working with two arms at once, the way people use both hands.
+**Simple:** One hand holds the bottle steady while the other twists off the cap.
+
+### mobile manipulation
+**Meaning:** Doing manipulation with an arm mounted on a moving base, so navigation and arm motion must be coordinated. Base position errors carry through to the gripper, so the robot usually looks again at the object after arriving.
+**Usage:** "Mobile manipulation failed because the base stopped five centimeters short and the arm never re-detected the shelf."
+**Related:** mobile robot, whole-body control, robot arm, visual servoing
+**Plain:** A robot that can drive somewhere and then use its arm to pick up or operate things there.
+**Simple:** A waiter both walks to your table and sets the plate down, adjusting the arm to where they ended up standing.
+
+### pushing (non-prehensile manipulation)
+**Meaning:** Moving or reorienting an object by contact without gripping it, by pushing, sliding or tipping. It helps with objects too large or flat to grasp, but depends on friction that is hard to predict, so vision feedback is usually needed.
+**Usage:** "The plate is flush with the table, so first try pushing it over the edge and then pinch it."
+**Related:** friction, grasping, contact-rich manipulation, regrasp
+**Plain:** Shifting things by nudging them instead of picking them up.
+**Simple:** You slide a coin to the table edge with one finger before you can pick it up.
+
+### deformable object manipulation
+**Meaning:** Handling things that change shape when touched, such as cloth, cables, bags or food. Their state cannot be described by one pose, so robots rely on vision, learned models or demonstrations instead of rigid-object planning.
+**Usage:** "Deformable object manipulation is why cable plugging is still done by hand on that line."
+**Related:** imitation learning, bimanual manipulation (dual-arm), Tactile Sensor, soft gripper
+**Plain:** Getting a robot to handle floppy things like towels or wires that never keep the same shape.
+**Simple:** Folding a T-shirt is harder than stacking a box, because every touch changes how the shirt lies.
+
+### human-robot handover
+**Meaning:** Passing an object between a person and a robot. The robot must pick a reachable, comfortable spot, detect when the other side has a firm hold, often from force changes, and only then release.
+**Usage:** "In the human-robot handover the gripper opens as soon as it senses a tug on the tool."
+**Related:** Force-Torque Sensor, collaborative robot, human pose estimation, grip force
+**Plain:** A robot giving something to a person, or taking it from them, without dropping it.
+**Simple:** Handing over scissors: you offer the handle and let go only when you feel the other person holding it.
+
+### guarded move
+**Meaning:** A slow motion that continues until a force, torque or current threshold is reached, then stops. It is used to find surfaces or seat parts when their exact position is unknown.
+**Usage:** "Do a guarded move down until ten newtons and record that height as the table."
+**Related:** force control, Force-Torque Sensor, peg-in-hole (contact-rich manipulation), compliance control
+**Plain:** The robot creeps forward until it feels it has touched something, then stops.
+**Simple:** Lowering your foot in a dark stairwell until you feel the next step.
+
+### convex decomposition
+**Meaning:** Splitting a complex collision shape, such as a gripper or shelf, into several convex pieces. Checking convex pieces against each other is much faster than checking a detailed mesh, and hollows stay usable, unlike with one big convex hull.
+**Usage:** "Run convex decomposition on the bin, its single hull makes the planner think it's solid."
+**Related:** collision geometry, Collision Checking, convex hull, broad phase and narrow phase
+**Plain:** Breaking a complicated shape into a few simple bulge-only pieces, so the robot can quickly check whether it would hit them.
+**Simple:** Describing a chair as a seat block, a back board and four sticks instead of one giant box around it.
+
+### broad phase and narrow phase
+**Meaning:** The two stages of collision checking. The broad phase uses cheap bounding volumes to discard object pairs that are far apart, and the narrow phase runs exact geometry tests only on the remaining pairs.
+**Usage:** "Most planning time is in narrow phase, because the broad phase boxes around the arm are huge."
+**Related:** Bounding Volume Hierarchy (BVH), Collision Detection, convex decomposition
+**Plain:** First a quick rough check to rule out things nowhere near each other, then a careful check for the rest.
+**Simple:** To see whether two people can touch, first ask if they're in the same room, and only then measure arm lengths.
+
+### padding and scale (link padding)
+**Meaning:** Settings that inflate a robot's collision shapes, by a fixed margin or a factor, so planned motions keep extra clearance despite model and tracking errors. Too much of it makes narrow but feasible motions look like collisions.
+**Usage:** "Planning fails at the shelf because link padding is three centimeters, try one."
+**Related:** collision geometry, Collision Checking, planning scene, Inflation Layer
+**Plain:** Pretending the robot is slightly fatter than it is, so it never cuts things too close.
+**Simple:** Carrying a ladder indoors, you imagine it a bit wider than it is and keep further from the walls.
+
+### Cartesian path (straight-line tool path)
+**Meaning:** A motion in which the tool follows a straight line or another defined curve in space. The planner computes inverse kinematics at small steps along it, which can fail near singularities, joint limits or obstacles.
+**Usage:** "Use a Cartesian path for the last five centimeters, a free plan might swing in sideways."
+**Related:** inverse kinematics, Cartesian path fraction, joint-space vs Cartesian planning, Singularity
+**Plain:** Moving the robot's hand along a straight line, even though its joints all have to turn to do it.
+**Simple:** Drawing a ruler line with your arm: shoulder, elbow and wrist bend together so the pencil goes straight.
+
+### Cartesian path fraction
+**Meaning:** The share of a requested straight-line path that the planner could actually compute, from 0 to 1, as reported for example by MoveIt. A value below 1 means the path stopped early because of collisions, joint limits or inverse kinematics failure.
+**Usage:** "The Cartesian path fraction was 0.6, so don't execute it, the tool would stop halfway."
+**Related:** Cartesian path (straight-line tool path), MoveIt (MoveIt 2), inverse kinematics
+**Plain:** A score that says how much of the straight line the robot found a way to follow.
+**Simple:** A route planner that says it can get you only six of the ten kilometers before the road ends.
+
+### joint-space vs Cartesian planning
+**Meaning:** Joint-space planning searches over joint angles and finds motions easily, but the tool may take a curved route. Cartesian planning prescribes the tool's path in space, which is predictable but can fail at joint limits or singularities.
+**Usage:** "Joint-space vs Cartesian planning: travel in joint space, and switch to a straight line only near the part."
+**Related:** Joint Space, Cartesian Space, Cartesian path (straight-line tool path), PTP and linear motion
+**Plain:** Two ways to tell an arm to move: say how each joint should turn, or say how the hand should travel.
+**Simple:** Reaching for a cup, your hand naturally swoops in a curve. Keeping a full glass level takes a deliberately controlled path.
+
+### Pilz industrial motion planner
+**Meaning:** A deterministic planner in MoveIt that produces industrial-style point-to-point, linear and circular moves with trapezoidal velocity profiles. It does not search around obstacles: if the requested motion collides or breaks limits, planning simply fails.
+**Usage:** "Use the Pilz industrial motion planner for the gluing pass, we need the same line every cycle."
+**Related:** MoveIt (MoveIt 2), PTP and linear motion (MoveJ, MoveL), OMPL, blend radius
+**Plain:** A planning tool that makes a robot arm move in the same simple, predictable ways every time: direct, straight or in an arc.
+**Simple:** A drafting kit with a ruler and compass: it draws exact lines and arcs, but won't invent a detour.
+
+### cuRobo
+**Meaning:** An NVIDIA library that generates collision-free robot arm motions on the GPU by running many inverse kinematics and trajectory optimization attempts in parallel, which makes planning much faster than typical CPU methods.
+**Usage:** "With cuRobo the replan takes a fraction of a second, so the arm can react to a moved box."
+**Related:** Trajectory Optimization, inverse kinematics solver, MoveIt (MoveIt 2), Isaac Sim
+**Plain:** Software that uses a graphics chip to work out a robot arm's movements very quickly.
+**Simple:** Instead of one person trying routes through a maze one at a time, thousands try different routes at once.
+
+### STOMP
+**Meaning:** Stochastic Trajectory Optimization for Motion Planning: it creates noisy variations of a trajectory, scores them for collisions and smoothness, and blends them into a better one. It needs no gradients of the cost function.
+**Usage:** "STOMP gives smoother motions than our sampling planner, but it can get stuck behind the shelf."
+**Related:** CHOMP, Trajectory Optimization, model predictive path integral (MPPI), OMPL
+**Plain:** A planning method that tries many slightly different versions of a movement and combines the good ones.
+**Simple:** Throwing paper balls at a bin: each try varies a little, and you lean toward the ones that landed closest.
+
+### Ruckig
+**Meaning:** A library for online trajectory generation that computes, within one control cycle, a time-optimal motion from the current state to a target while respecting velocity, acceleration and jerk limits.
+**Usage:** "Feed the new target to Ruckig every cycle and the arm changes course without jerking."
+**Related:** Jerk Limit, S-curve Profile, Time Parameterization, MoveIt Servo
+**Plain:** Software that plans a smooth, fast movement on the spot, even if the goal changes while the robot is moving.
+**Simple:** A good driver heading to a new address mid-trip eases into the new direction without slamming brakes or yanking the wheel.

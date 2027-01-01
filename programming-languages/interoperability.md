@@ -382,3 +382,136 @@
 **Related:** FFI, research, safer, tooling
 **Plain:** FFI future refers to where calling between languages is heading: research toward safer type checks, better tools and more modular designs.
 **Simple:** Engineers sketch chargers that will fit any phone automatically, so nobody has to carry adapters.
+
+### API (application programming interface)
+**Meaning:** The functions, types and rules a library or module exposes for other code to call. Callers depend on this surface, so changing it can break them even if the internals improve.
+**Usage:** "Keep the helper private, once it's in the public API we have to support it."
+**Related:** library, ABI, semantic versioning, encapsulation
+**Plain:** The agreed set of requests one piece of software accepts from another. API stands for application programming interface.
+**Simple:** A car's pedals and wheel are what you use. The engine behind them can be rebuilt without you relearning to drive.
+
+### dependency
+**Meaning:** External code that your program needs to build or run, usually a library declared with a version in a manifest file and fetched by a package manager. Each one brings updates and risks to manage.
+**Usage:** "Do we really want a dependency for ten lines of date formatting?"
+**Related:** transitive dependency, package manager, lockfile, semantic versioning
+**Plain:** Code written by someone else that your program can't work without.
+**Simple:** A coffee machine needs a particular capsule: if the capsule maker changes it, your machine is affected.
+
+### transitive dependency
+**Meaning:** A library your project doesn't request directly but gets because one of your dependencies needs it. It can cause version conflicts or security issues, and lockfiles record the exact versions.
+**Usage:** "We don't import it ourselves, it's a transitive dependency of the HTTP client."
+**Related:** dependency, lockfile, DLL hell (version conflict), software bill of materials
+**Plain:** Something your program needs only because something else it uses needs it.
+**Simple:** You invite a friend, who brings a partner, who brings a dog. You never asked for the dog, but it is here.
+
+### C ABI
+**Meaning:** The binary conventions of C on a given platform: how arguments are passed, how structs are laid out and how symbols are named. Most languages can call it, so it serves as the common meeting point between them.
+**Usage:** "Expose the Rust library over the C ABI and Python, Go and C# can all call it."
+**Related:** calling convention, ownership across FFI, foreign function interface, name mangling
+**Plain:** A shared low-level agreement that lets programs written in different languages call each other. ABI means application binary interface.
+**Simple:** A standard wall socket: appliances from different makers all work because the plug shape and voltage are agreed.
+
+### wrapper library
+**Meaning:** A library that puts a friendlier or safer interface around another one, for example idiomatic classes over a raw C API. It adds convenience but can lag behind the original's features.
+**Usage:** "Use the wrapper library so you don't have to free the handles yourself."
+**Related:** adapter pattern, facade pattern, language binding, API (application programming interface)
+**Plain:** A more comfortable layer over existing code, so you don't deal with its awkward parts.
+**Simple:** A phone case with a handle and buttons makes the same phone easier to hold.
+
+### SWIG
+**Meaning:** A tool that reads C and C++ declarations, often with an interface file, and generates glue code so that languages such as Python, Java or Ruby can call them. The name stands for Simplified Wrapper and Interface Generator.
+**Usage:** "We regenerate the bindings with SWIG whenever the C header changes."
+**Related:** pybind11 and nanobind, language binding, code generation, C ABI
+**Plain:** A program that automatically writes the connecting code between C software and other programming languages.
+**Simple:** A machine that reads a parts catalog and makes the right adapter for each customer's socket.
+
+### pybind11 and nanobind
+**Meaning:** C++ libraries for writing Python extension modules, exposing functions and classes with a few lines of binding code. nanobind comes from the author of pybind11 and aims for smaller binaries and faster builds.
+**Usage:** "Wrap the C++ solver with pybind11 and call it from the notebook."
+**Related:** SWIG, extension module, language binding, ownership across FFI
+**Plain:** Tools that let Python use fast code written in C++.
+**Simple:** A dashboard that puts simple knobs on a powerful engine, so the driver never opens the hood.
+
+### P/Invoke (DllImport, LibraryImport)
+**Meaning:** The .NET mechanism for calling functions in native libraries. You declare the signature in C# with DllImport, or with the source-generated LibraryImport, and the runtime converts the arguments.
+**Usage:** "The crash is a P/Invoke signature mismatch, that parameter is a pointer, not an int."
+**Related:** marshaling, C ABI, string conversion across FFI, native library
+**Plain:** A way for C# programs to use code from libraries written outside the .NET world.
+**Simple:** Dialing an outside line from an office phone: you enter the exact number, and the system connects you beyond the building.
+
+### Foreign Function and Memory API (Project Panama)
+**Meaning:** A Java API for calling native functions and accessing memory outside the heap without writing JNI glue in C. Arenas control how long that memory lives, and it came out of Project Panama.
+**Usage:** "With the Foreign Function and Memory API we can drop the JNI shim entirely."
+**Related:** JNI, C ABI, off-heap memory, P/Invoke (DllImport, LibraryImport)
+**Plain:** A newer way for Java to use code and memory outside its own managed world.
+**Simple:** A direct door into the workshop next door, where before you had to build a passage yourself.
+
+### serialization
+**Meaning:** Converting in-memory objects into bytes or text, such as JSON, so they can be stored or sent and rebuilt later. Things like open files, functions or cyclic references may need special handling.
+**Usage:** "Serialization fails because the object holds a database connection."
+**Related:** deserialization, JSON, schema, protocol buffers
+**Plain:** Turning data a program is using into a form that can be saved or sent.
+**Simple:** Writing down your chess position on paper so a friend can set up the same board elsewhere.
+
+### deserialization
+**Meaning:** Rebuilding objects from serialized bytes or text. Input must be treated as untrusted, since formats that can create arbitrary types, such as Python's pickle, can run code while loading.
+**Usage:** "Never use pickle deserialization on uploads, switch to JSON with validation."
+**Related:** serialization, input validation, JSON.parse and JSON.stringify, schema
+**Plain:** Reading saved or received data and turning it back into something the program can work with.
+**Simple:** Following assembly instructions to rebuild a shelf from its box, after checking the parts are what they claim.
+
+### JSON
+**Meaning:** A text format for data with objects, arrays, strings, numbers, booleans and null, which almost every language can read and write. It has no comments or date type, and large integers may lose precision in some parsers.
+**Usage:** "The Go service and the Python job just exchange JSON."
+**Related:** serialization, schema, YAML, JSON.parse and JSON.stringify
+**Plain:** A simple written format for sharing data that different programs all understand. JSON stands for JavaScript Object Notation.
+**Simple:** A standard shipping form that every country's clerks can fill in and read.
+
+### embedding a scripting language
+**Meaning:** Including an interpreter such as Lua or Python inside a larger application, which exposes some of its functions to scripts. Behavior can then change without recompiling the host program.
+**Usage:** "Embed Lua and let customers write their own pricing rules, sandboxed."
+**Related:** plugin, sandboxing, C ABI, domain-specific language
+**Plain:** Putting a small language inside a big program so people can customize it without rebuilding it.
+**Simple:** A sewing machine that reads pattern cards: new designs need a new card, not a new machine.
+
+### ownership across FFI
+**Meaning:** The agreement about which side frees memory or handles passed between languages. Memory should be released by the same allocator that created it, and garbage-collected sides must keep objects alive while native code uses them.
+**Usage:** "Rust allocated that string, so give it back to a Rust free function, don't call free from C."
+**Related:** C ABI, memory leak, use-after-free, string conversion across FFI
+**Plain:** When two languages share data, someone has to be clearly responsible for cleaning it up, exactly once. FFI means foreign function interface.
+**Simple:** A borrowed casserole dish goes back to its owner. If you both assume the other washes it, trouble follows.
+
+### exceptions across language boundaries
+**Meaning:** Exceptions and panics generally must not pass through a C interface into another runtime, where the result may be a crash or undefined behavior. Catch them at the boundary and convert them to error codes or the target language's exceptions.
+**Usage:** "Wrap every exported function in try and catch and return an error code."
+**Related:** C ABI, call stack, error as value, ownership across FFI
+**Plain:** An error raised in one language can't simply jump into another, so it has to be translated at the border.
+**Simple:** A spoken warning is useless to someone who only reads sign language, so someone must translate it at the doorway.
+
+### string conversion across FFI
+**Meaning:** Translating strings between language representations, which differ in encoding, such as UTF-8 or UTF-16, and in marking length by a field or a terminating zero byte. It usually means copying and deciding who frees the copy.
+**Usage:** "The text is garbled because we pass UTF-16 to a function that expects null-terminated UTF-8."
+**Related:** character encoding, ownership across FFI, marshaling, C ABI
+**Plain:** Different languages store text differently, so it must be converted when handed from one to another.
+**Simple:** Dates written day first must be rewritten month first before a form from another country accepts them.
+
+### IDL (interface definition language)
+**Meaning:** A language-neutral description of types and operations, from which tools generate matching code for different languages. Examples are Protocol Buffers definitions and Web IDL.
+**Usage:** "Change the IDL file first, then regenerate the client and server stubs."
+**Related:** code generation, protocol buffers, schema, language binding
+**Plain:** One shared description of how parts talk to each other, used to write the code for each language.
+**Simple:** An architect's drawing that a carpenter and an electrician both work from, each in their own trade.
+
+### WebAssembly Component Model (WIT, WASI)
+**Meaning:** A specification that lets WebAssembly modules built from different languages interact through typed interfaces with strings, records and results. WIT describes those interfaces, and WASI defines standard system interfaces built on them.
+**Usage:** "Define the plugin interface in WIT and people can write plugins in Rust or Python."
+**Related:** IDL (interface definition language), WebAssembly from JavaScript, sandboxing, C ABI
+**Plain:** A standard way for small compiled building blocks from different languages to plug into each other.
+**Simple:** Toy bricks from different factories that share one stud pattern can be built into the same house.
+
+### DLL hell (version conflict)
+**Meaning:** Conflicts where programs or libraries need incompatible versions of the same shared library, so installing or updating one breaks another. The name comes from Windows DLLs, but the problem occurs in any dependency system.
+**Usage:** "Two plugins want different major versions of the same library, welcome to DLL hell."
+**Related:** transitive dependency, semantic versioning, dependency, static linking
+**Plain:** Different programs want different editions of the same shared part, and only one can be in place.
+**Simple:** Two roommates share one thermostat and each needs a different temperature to keep their plants alive.

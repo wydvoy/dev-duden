@@ -365,3 +365,262 @@ Terms for moving game data (textures, models, audio, archives) between original 
 **Related:** endianness, byte swapping, ROM image, ROM set verification
 **Plain:** The same game copy can be stored with its bytes in a different order, depending on the device that read it.
 **Simple:** The same book bound from the front, or with every two pages swapped.
+
+### asset
+**Meaning:** Any data a program loads that isn't code, such as textures, models, sounds, levels and text. In ports and decompilations, assets usually can't be redistributed and are extracted from the user's own copy, then used as is or converted.
+**Usage:** "The repo ships no assets, the extractor pulls them from your own disc."
+**Related:** archive extraction (unpacking), bring your own assets, file format, texture dumping
+**Plain:** The pictures, sounds and other content of a game or program, as opposed to its instructions.
+**Simple:** In a puppet show, the script tells what happens, while puppets and backdrops are the things it uses. A new stage still needs both.
+
+### file format
+**Meaning:** The agreed layout of data in a file: headers, fields, byte order and compression. Porters often meet undocumented formats from the original platform and must work them out, then load them directly or convert them to modern ones.
+**Usage:** "Nobody documented the model file format, so we're reverse engineering it from the loader."
+**Related:** file header parser, magic number (file signature), endianness, Kaitai Struct (binary format description)
+**Plain:** The rules for how information is arranged inside a file, so a program knows what each part means.
+**Simple:** A tax form has fixed boxes. Knowing which box holds the name and which the income lets you read anyone's form.
+
+### archive extraction (unpacking)
+**Meaning:** Taking the individual files out of a game's packed container, which may be indexed, compressed or encrypted. It is the usual first step in modding, translating or porting, because the assets have to be reached before they can be converted.
+**Usage:** "Unpack the main archive first, the textures are all inside it."
+**Related:** asset, offset and pointer table, compression, file header parser
+**Plain:** Opening the big bundle a game ships its files in and pulling out the single items.
+**Simple:** Unpacking a moving box using the list taped to its lid, which says where each item sits.
+
+### ISO 9660 and disc file systems
+**Meaning:** The layouts that organize files on optical discs, with ISO 9660 the common standard for CDs and several consoles using their own or UDF. Tools and emulators parse them to read files straight from a disc image.
+**Usage:** "The extractor parses the ISO 9660 directory and grabs the executable by name."
+**Related:** disc image, CUE and BIN, CHD (Compressed Hunks of Data), UDF
+**Plain:** The filing system of a CD or DVD, which records what files are on it and where.
+**Simple:** The table of contents in a cookbook: look up a dish and it tells you which page to turn to.
+
+### CHD (Compressed Hunks of Data)
+**Meaning:** A lossless compressed image format from the MAME project for hard disks, CDs and other media. It splits data into blocks that can be read individually, and many emulators accept it to save space.
+**Usage:** "Convert the CUE and BIN files to CHD, it saves a lot of disk space and stays one file."
+**Related:** CUE and BIN, MAME, disc image, lossless compression
+**Plain:** A way to store a copy of a disc in a smaller file without losing anything.
+**Simple:** Vacuum bags for winter clothes, packed one per outfit, so you can open just the bag you need.
+
+### CUE and BIN
+**Meaning:** A disc image pair: the BIN file holds the raw sector data, and the CUE sheet is a small text file describing the tracks, their types and start positions. Emulators need both for games with audio tracks.
+**Usage:** "The music is missing because you loaded the BIN without its CUE sheet."
+**Related:** disc image, CHD (Compressed Hunks of Data), ISO 9660 and disc file systems, CD audio
+**Plain:** A disc copy in two parts: one file with all the content and a short list saying where each track begins.
+**Simple:** A long recording of a concert plus a printed setlist with the time each song starts.
+
+### RVZ and WBFS
+**Meaning:** Compact formats for GameCube and Wii disc images. RVZ comes from the Dolphin emulator and compresses losslessly; WBFS grew out of Wii loaders, drops unused space and may not preserve the full original disc.
+**Usage:** "Dump to ISO, verify the hash, then convert to RVZ for storage."
+**Related:** Dolphin, disc image, lossless compression, CHD (Compressed Hunks of Data)
+**Plain:** Two ways to store copies of GameCube and Wii discs in smaller files.
+**Simple:** One method folds everything neatly into a smaller suitcase, the other leaves the empty packing material behind.
+
+### NSP and XCI
+**Meaning:** File formats of Nintendo Switch software: NSP is a package in the form used for digital installs, XCI is an image of a game cartridge. Their contents are encrypted, and tools need keys from a console to read them.
+**Usage:** "The loader reads both NSP packages and XCI cartridge dumps."
+**Related:** Switch emulation (Switch emulators), encryption keys, disc image, ROM dumping
+**Plain:** Two kinds of files for Switch games: one matches downloaded games, the other a copy of a game cartridge.
+**Simple:** The same album as a download bundle or as an exact copy of the record: similar songs, packaged differently.
+
+### iNES header (NES 2.0)
+**Meaning:** A 16-byte header in front of NES ROM files stating program and graphics sizes, mapper number and mirroring. NES 2.0 is a backward-compatible extension with more detail; without correct values an emulator may imitate the wrong cartridge hardware.
+**Usage:** "The game shows garbage graphics because the iNES header names the wrong mapper."
+**Related:** mapper, file header parser, ROM, magic number (file signature)
+**Plain:** A small label at the start of an NES game file that tells the emulator what kind of cartridge it came from.
+**Simple:** A washing label inside a shirt: it tells the machine's user which program to pick before anything goes wrong.
+
+### patch file
+**Meaning:** A small file holding only the differences between an original and a modified version, in formats such as IPS, BPS or xdelta. Translations and hacks are shared this way so that no copyrighted game is distributed; users apply the patch to their own copy.
+**Usage:** "We release a BPS patch, so you apply it to your own clean ROM."
+**Related:** checksum (CRC32, MD5, SHA-1), fan translation, ROM hacking, binary diff
+**Plain:** A file listing only what to change, which you apply to your own original.
+**Simple:** Sending a friend your margin corrections instead of a copy of the whole book.
+
+### checksum (CRC32, MD5, SHA-1)
+**Meaning:** A short value computed from a file's bytes. Porting and patching tools compare it with a known value to confirm the user supplied the exact expected revision, and matching decompilations use it to prove the rebuilt binary is identical.
+**Usage:** "Your ROM's SHA-1 doesn't match, you probably have the European revision."
+**Related:** matching decompilation, patch file, bring your own assets, hash function
+**Plain:** A fingerprint of a file. If it matches the expected one, you have exactly the right version.
+**Simple:** Weighing a sealed parcel precisely: a different weight tells you the contents aren't what the list says.
+
+### magic number (file signature)
+**Meaning:** A fixed sequence of bytes, usually at the start of a file or block, that identifies its format. Extractors and loaders check it to pick the right parser, and in unknown game archives it helps locate embedded files and byte order.
+**Usage:** "Search the dump for the texture magic number and you'll find every image in there."
+**Related:** file format, file header parser, hex editor, endianness
+**Plain:** A few special bytes at the start of a file that announce what kind of file it is.
+**Simple:** The colored stripe on a recycling bin tells you what belongs inside before you open the lid.
+
+### file header parser
+**Meaning:** Code that reads the fields at the beginning of a file, such as signature, version, entry counts, sizes and offsets, and validates them before the rest is loaded. In ports it also converts byte order and field widths for the host.
+**Usage:** "The parser has to swap the counts, the header is big-endian."
+**Related:** magic number (file signature), offset and pointer table, endianness, file format
+**Plain:** The part of a program that reads a file's opening information to learn how to handle the rest.
+**Simple:** Reading the packing slip first: it says how many items are in the box and where to find them.
+
+### offset and pointer table
+**Meaning:** A list in a binary file or ROM giving where each item starts, either as distances from a base point or as addresses from the original machine. Changing an item's size, as in translation, means updating the table.
+**Usage:** "The translated lines are longer, so we rebuild the text pointer table."
+**Related:** file header parser, pointer relocation in assets, fan translation, hex editor
+**Plain:** An index inside a file that records where every piece begins.
+**Simple:** A building directory listing which room each office is in. Move an office and the board must be updated.
+
+### pointer relocation in assets
+**Meaning:** Converting addresses or offsets stored inside loaded data into pointers valid in the ported program's memory. It is needed because assets were built for a fixed memory layout, byte order or 32-bit width.
+**Usage:** "Level files contain 32-bit pointers, so the loader relocates them into a new 64-bit structure."
+**Related:** offset and pointer table, guest pointer (32-bit pointer in 64-bit host), relocation, serialization
+**Plain:** Saved data contains old memory addresses, and they must be rewritten to match where things are now.
+**Simple:** After moving house, every note saying "in the old hall cupboard" has to be changed to the new spot.
+
+### hex editor
+**Meaning:** A tool that shows and edits a file's raw bytes as hexadecimal numbers beside their text form. Porters and modders use it to study unknown formats, find signatures and sizes and test small changes.
+**Usage:** "Open it in a hex editor, the first four bytes look like a file count."
+**Related:** magic number (file signature), file format, endianness, Kaitai Struct (binary format description)
+**Plain:** A program that shows the raw contents of any file, number by number, and lets you change them.
+**Simple:** A magnifying glass that shows the single threads of a fabric, where you can swap one thread for another.
+
+### Kaitai Struct (binary format description)
+**Meaning:** A language for describing binary file formats declaratively in YAML-based files, from which a compiler generates parser code for several programming languages. Reverse engineers use it to document formats once and reuse the description in tools.
+**Usage:** "Write the archive layout as a Kaitai Struct file and generate the Python parser from it."
+**Related:** file format, file header parser, hex editor, code generation
+**Plain:** You describe how a file is laid out, and the tool writes the code that reads it.
+**Simple:** Draw the floor plan once, and guides in several languages are printed from it automatically.
+
+### texture dumping
+**Meaning:** Saving every texture an emulator or wrapper sees a game use to image files on disk. Artists use the dumps as the source for higher-resolution replacement packs.
+**Usage:** "Turn on texture dumping and play through the level so every image gets written out."
+**Related:** texture hash, texture replacement, AI upscaling of textures, emulator
+**Plain:** Having the emulator save copies of the game's images while you play, so they can be redrawn.
+**Simple:** Photographing every wallpaper you pass on a house tour, so you can design a nicer version of each.
+
+### texture hash
+**Meaning:** A value computed from a texture's pixel data, and often its palette, that names the texture. Emulators use it to match a texture at run time with its replacement file from a texture pack.
+**Usage:** "The replacement doesn't load because the palette changes, which gives a different texture hash."
+**Related:** texture dumping, texture replacement, hash function, paletted texture (indexed color, CI4, CI8)
+**Plain:** A fingerprint of an image that lets the emulator find the right new picture to swap in.
+**Simple:** A coat check ticket: the number on it leads the attendant to exactly your coat.
+
+### AI upscaling of textures
+**Meaning:** Using machine learning models to enlarge a game's low-resolution textures, adding plausible detail, for remasters and texture packs. Results usually need manual cleanup, since text, faces, seams and transparency often come out wrong.
+**Usage:** "We upscaled the dumped textures with a model, then fixed the signs by hand."
+**Related:** texture dumping, super-resolution, texture replacement, mipmap generation
+**Plain:** A computer model makes small old pictures bigger and sharper by guessing the missing detail.
+**Simple:** A restorer repainting a blurry poster at large size, inventing fine lines that look right but weren't in the original.
+
+### paletted texture (indexed color, CI4, CI8)
+**Meaning:** A texture whose pixels store indexes into a color table instead of colors. CI4 uses 4 bits for 16 colors and CI8 uses 8 bits for 256. Ports convert them on load or look up the palette in a shader.
+**Usage:** "The enemy color variants are the same CI4 texture with different palettes."
+**Related:** palette, texture hash, texture format, shader
+**Plain:** Each dot stores a color number, and a separate small list says what color each number means.
+**Simple:** Paint by numbers: the picture holds only numbers, and swapping the paint set changes all the colors.
+
+### mipmap generation
+**Meaning:** Creating a chain of progressively smaller copies of a texture. Ports and texture packs often need to generate them, because the original game lacked them or replacement textures at high resolution would shimmer in the distance.
+**Usage:** "The replacement textures sparkle at a distance, we forgot mipmap generation on load."
+**Related:** mipmap, texture replacement, aliasing, texture filtering
+**Plain:** Making smaller versions of an image ahead of time, so faraway objects look calm instead of flickering.
+**Simple:** A shop prints the same logo in large, medium and tiny, drawing each size cleanly instead of squinting at the big one.
+
+### DDS and KTX
+**Meaning:** Container files for textures that can hold GPU-compressed data, mipmaps and cube maps ready to upload. DDS comes from Microsoft's DirectX; KTX is the Khronos format, with KTX 2 supporting supercompression. Texture packs and converted assets commonly use them.
+**Usage:** "Ship the replacement textures as DDS with mipmaps so loading stays fast."
+**Related:** texture compression, mipmap generation, BC7, Basis Universal
+**Plain:** Two file types that store game images in a form the graphics card can use directly.
+**Simple:** Flat-pack furniture with holes already drilled: it goes into place without further work on site.
+
+### glTF and FBX
+**Meaning:** Two common formats for 3D models, skeletons and animations used as targets when converting assets from a game's own format. glTF is an open Khronos standard; FBX is Autodesk's proprietary format, widely supported by art tools.
+**Usage:** "The extractor exports models to glTF so you can open them in Blender."
+**Related:** bone weight conversion, asset pipeline, mesh, level format conversion (map conversion)
+**Plain:** Two widely understood file types for 3D objects, so models can be opened in ordinary tools.
+**Simple:** Converting a handwritten recipe into a standard printed layout that every cook can follow.
+
+### bone weight conversion
+**Meaning:** Adapting skinning data, which says how strongly each bone moves each vertex, to the limits and number formats of a new engine. Reducing or expanding influences per vertex means choosing and renormalizing weights so joints still bend correctly.
+**Usage:** "The target supports four influences, so we keep the strongest four and renormalize."
+**Related:** skinning, vertex, skeletal animation, glTF and FBX
+**Plain:** Adjusting the settings that say which parts of a character's skin follow which bones, so it moves properly elsewhere.
+**Simple:** A puppet rebuilt with fewer strings per hand: you keep the strings that matter most and retighten them.
+
+### ADPCM
+**Meaning:** Adaptive differential pulse-code modulation, a simple lossy audio compression that stores the differences between samples with an adapting step size. Many consoles used their own variants, so a port needs the matching decoder for each.
+**Usage:** "It plays as loud noise because we decode their ADPCM variant with the wrong coefficients."
+**Related:** PCM, streamed audio (XMA, ATRAC, DSP-ADPCM), vgmstream, audio resampling
+**Plain:** A cheap way to shrink sound files by storing how much the sound changes from one moment to the next.
+**Simple:** Noting "up two floors, down one" in an elevator instead of writing the floor number at every stop.
+
+### sequenced music (MIDI, tracker)
+**Meaning:** Music stored as note and control events that are played through instrument samples or synthesis at run time, as with MIDI-like formats and tracker modules. A port has to reproduce the original sequencer and instruments to sound right.
+**Usage:** "The soundtrack isn't recorded audio, it's sequenced music, so we need the instrument bank too."
+**Related:** sound bank (soundfont), MIDI, tracker module, audio resampling
+**Plain:** The file holds the score instead of a recording, and the program performs it while you play.
+**Simple:** A music box cylinder holds only pins for the notes. The metal comb decides how they actually sound.
+
+### sound bank (soundfont)
+**Meaning:** A collection of instrument or effect samples with settings such as pitch range, loop points and volume envelopes. Sequenced music refers to it for playback; SoundFont is one specific standard format, while games often use their own.
+**Usage:** "The melody is right but the instruments are wrong, load the game's own sound bank."
+**Related:** sequenced music (MIDI, tracker), sample, envelope, MIDI
+**Plain:** The set of recorded instrument sounds a game uses to play its music.
+**Simple:** The drawer of rubber stamps for a card maker: the layout says where to press, the stamps give the shapes.
+
+### audio resampling
+**Meaning:** Converting sound from one sample rate to another, for example from a console's odd native rate to the rate of a modern audio device. Poor resampling causes aliasing or dullness, and rate mismatches cause wrong pitch and crackling.
+**Usage:** "Everything sounds slightly high because we skip resampling from the console's rate."
+**Related:** sample rate, interpolation, audio buffer, ADPCM
+**Plain:** Recalculating sound so it plays at the right speed and pitch on different equipment.
+**Simple:** Redrawing a comic for a page with a different panel count: you work out the in-between pictures so the story keeps its pace.
+
+### streamed audio (XMA, ATRAC, DSP-ADPCM)
+**Meaning:** Long music and speech that consoles decode piece by piece from storage, often in platform formats such as XMA on Xbox 360, ATRAC on PlayStation systems and DSP-ADPCM on GameCube and Wii. Ports decode them in software or convert the files.
+**Usage:** "The cutscene voices are XMA, so we decode them with an FFmpeg-based path."
+**Related:** ADPCM, vgmstream, FFmpeg, audio resampling
+**Plain:** Long sound files in special console formats, played bit by bit, that a computer needs extra code to read.
+**Simple:** A serial delivered one chapter at a time in a foreign language: you translate each as it arrives, or all beforehand.
+
+### vgmstream
+**Meaning:** An open source library and command line tool that decodes a very large range of audio formats used in video games, including loop information. Porters and modders use it to play or convert extracted sound.
+**Usage:** "Run the files through vgmstream to get WAV and check the loop points."
+**Related:** streamed audio (XMA, ATRAC, DSP-ADPCM), ADPCM, FFmpeg, archive extraction (unpacking)
+**Plain:** A free tool that can play the unusual sound files found inside games.
+**Simple:** A universal remote that already knows the codes for hundreds of old devices.
+
+### pre-rendered video (FMV conversion, Bink)
+**Meaning:** Cutscenes and intros stored as finished video files, often in game-specific or middleware codecs such as Bink. A port needs a decoder for the format or re-encodes the files, keeping timing, audio sync and aspect ratio correct.
+**Usage:** "The port skips the intro because we don't have a Bink decoder hooked up yet."
+**Related:** codec, FFmpeg, transcoding, cutscene
+**Plain:** The movie scenes in a game are ready-made videos, and old video types need special handling to play today.
+**Simple:** Old home movies on film: you either keep a working projector or transfer them to a modern format.
+
+### FFmpeg
+**Meaning:** An open source set of libraries and command line tools for decoding, encoding and converting audio and video. Ports and emulators use it to play original cutscenes and console audio or to convert extracted media.
+**Usage:** "Use FFmpeg to transcode the extracted cutscenes during first-time setup."
+**Related:** codec, transcoding, pre-rendered video (FMV conversion, Bink), vgmstream
+**Plain:** A free toolkit that reads almost any sound or video file and turns it into another type.
+**Simple:** A translator who speaks nearly every language and can rewrite a letter into whichever one you need.
+
+### Shift JIS
+**Meaning:** A Japanese character encoding using one or two bytes per character, common in older Japanese games. Ports and translations must decode it correctly, since reading it as another encoding produces garbled text.
+**Usage:** "The debug strings are Shift JIS, that's why they look like junk in your editor."
+**Related:** character encoding, UTF-8, mojibake, text table file (TBL file)
+**Plain:** An older way of storing Japanese text as numbers. Read it the wrong way and you get nonsense symbols.
+**Simple:** Decoding a secret message with the wrong codebook gives letters, but no words.
+
+### text table file (TBL file)
+**Meaning:** A plain text file used in ROM translation that maps a game's byte values to characters or control codes. Extraction and insertion tools use it because many old games use their own encoding instead of a standard one.
+**Usage:** "I worked out that 80 is the letter A, so now I can build the table file."
+**Related:** fan translation, character encoding, offset and pointer table, ROM hacking
+**Plain:** A lookup list saying which number stands for which letter inside a particular game.
+**Simple:** The key of a homemade cipher: 1 means A, 2 means B, and with it the notes become readable.
+
+### fan translation
+**Meaning:** An unofficial translation of a game made by volunteers, usually distributed as a patch. Beyond translating, it often requires extracting text, redrawing fonts and graphics, expanding space limits and changing code.
+**Usage:** "The fan translation needed a new font routine because the original only drew fixed-width Japanese characters."
+**Related:** patch file, text table file (TBL file), ROM hacking, localization
+**Plain:** Fans translate a game that never came out in their language and share the changes.
+**Simple:** Volunteers adding their own subtitles to a foreign film, and shrinking the lettering so the lines fit on screen.
+
+### level format conversion (map conversion)
+**Meaning:** Translating a game's level data, including geometry, collision, object placement and triggers, into the format of another engine or tool. Differences in units, coordinate axes and scripting mean the result usually needs checking and fixes.
+**Usage:** "The converted map loads, but everything is mirrored because the axes differ."
+**Related:** coordinate system, collision mesh, file format, glTF and FBX
+**Plain:** Rewriting a game's stages so a different game engine can load them.
+**Simple:** Rebuilding a model railway layout on another brand of track: the route stays, but pieces and measurements need adjusting.

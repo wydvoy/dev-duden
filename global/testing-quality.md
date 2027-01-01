@@ -477,3 +477,115 @@ Terms for test design, verification strategy and measuring how much a suite is w
 **Related:** integration test, test double, test isolation, container image
 **Plain:** A tool that starts a real, temporary database or service just for a test.
 **Simple:** Rehearsing with a rented piano instead of a drawing of one.
+
+### end-to-end test (E2E test)
+**Meaning:** An automated test that drives the whole application the way a user would, through the interface and real components, to check a complete flow such as signing up and paying. It is slower and more fragile than smaller tests.
+**Usage:** "The unit tests pass, but the end-to-end test shows the checkout button does nothing."
+**Related:** unit test, integration test, test automation, flaky test
+**Plain:** A test that goes through the whole app from start to finish, like a real person clicking through it.
+**Simple:** Not just checking each part of a bike, but riding it around the block.
+
+### test case
+**Meaning:** One defined check: the starting conditions, the input or steps, and the expected result. It passes if the actual result matches.
+**Usage:** "Add a test case for an empty cart."
+**Related:** test suite, assertion, edge case, test plan
+**Plain:** A single thing to try, written down together with what should happen.
+**Simple:** "Press the doorbell once. Expected: it rings once."
+
+### load test (stress test)
+**Meaning:** Sending a system simulated users or requests to see how it behaves. A load test uses expected traffic, while a stress test pushes beyond it to find the breaking point and see how it recovers.
+**Usage:** "Run a load test before the sale so we know the database holds up."
+**Related:** performance test, throughput, latency, capacity planning
+**Plain:** Pretending lots of people use the system at once to see whether it copes.
+**Simple:** Filling a new bridge with heavy trucks before opening it to the public.
+
+### performance test
+**Meaning:** A test that measures speed and resource use, such as response time, throughput or memory, under defined conditions and compares them with a target.
+**Usage:** "The performance test says the search is twice as slow as last release."
+**Related:** load test, benchmark, latency, profiling
+**Plain:** A check of how fast something is and how much computer power it needs.
+**Simple:** Timing a runner on the same track each month to see whether they've slowed down.
+
+### test plan
+**Meaning:** A document or outline stating what will be tested, how, in which environments, by whom and what must be true before release.
+**Usage:** "Put the payment cases in the test plan and assign who checks which device."
+**Related:** test case, test strategy, release, quality assurance
+**Plain:** The written plan for how a product will be checked.
+**Simple:** Before a trip, a list saying who checks the tires, who checks the passports, and when.
+
+### exploratory testing
+**Meaning:** Testing by freely using the product, learning as you go and following hunches, instead of following fixed scripts. It often finds problems nobody thought to write a test for.
+**Usage:** "Spend an hour on exploratory testing and try to confuse the new form."
+**Related:** manual testing, edge case, bug report, test case
+**Plain:** A person plays around with the software on purpose, looking for things that go wrong.
+**Simple:** Poking around a new flat: opening odd cupboards and running taps to see what's off.
+
+### visual regression testing (screenshot diff)
+**Meaning:** Automatically taking screenshots of pages or components and comparing them with approved images to catch unintended visual changes. Differences are reviewed and either fixed or accepted as the new baseline.
+**Usage:** "The screenshot diff shows the footer moved, was that on purpose?"
+**Related:** regression testing, end-to-end test, baseline, design system
+**Plain:** The computer compares before and after pictures of the screens to spot anything that looks different.
+**Simple:** A spot-the-difference puzzle solved automatically after every change.
+
+### test automation
+**Meaning:** Using code and tools to run tests and check results without manual work, usually on every change in a pipeline. It gives fast, repeatable feedback but only covers what was written.
+**Usage:** "With test automation we find out in ten minutes, not the day before release."
+**Related:** continuous integration, unit test, end-to-end test, regression testing
+**Plain:** Programs that check other programs, so people don't have to repeat the same clicks.
+**Simple:** A smoke detector checks the air all day, so nobody has to stand there sniffing.
+
+### green and red build (broken build)
+**Meaning:** A build is green when compilation and checks succeed and red when any of them fail. A red main branch blocks others, so fixing or reverting the cause comes first.
+**Usage:** "The build is red since your merge, can you take a look?"
+**Related:** continuous integration, pipeline, revert, test suite
+**Plain:** Green means all automatic checks passed. Red means something is broken and needs attention.
+**Simple:** A traffic light for the project: green carry on, red stop and fix.
+
+### false positive vs false negative
+**Meaning:** A false positive reports a problem that isn't there, such as a test failing on correct code. A false negative misses a real problem. Reducing one often increases the other.
+**Usage:** "The scanner has so many false positives that people ignore it."
+**Related:** flaky test, alert fatigue, accuracy, assertion
+**Plain:** One is a false alarm. The other is silence when something really is wrong.
+**Simple:** A smoke alarm that shrieks at toast versus one that sleeps through a real fire.
+
+### skipped test (disabled test)
+**Meaning:** A test marked so the test runner doesn't execute it, often because it is flaky or unfinished. The run still looks green, so skips should carry a reason and be followed up.
+**Usage:** "That test has been skipped for half a year, fix it or delete it."
+**Related:** flaky test, test suite, technical debt, green build
+**Plain:** A check that has been switched off. It no longer protects anything and is easily forgotten.
+**Simple:** Tape over a warning light on the dashboard: the car looks fine, and nobody knows.
+
+### shift left
+**Meaning:** Moving testing, security and quality checks earlier in development, into design, coding and pull requests instead of just before release, where problems are cheaper to fix.
+**Usage:** "Shift left: let the scanner run on every pull request, not the week of launch."
+**Related:** continuous integration, code review, static analysis, DevSecOps
+**Plain:** Check for problems early instead of at the very end. "Left" refers to the start of a timeline.
+**Simple:** Tasting the soup while cooking, not after it has been served.
+
+### beta testing (closed beta, open beta)
+**Meaning:** Letting real users try a nearly finished version to find bugs and gather feedback before the full release. A closed beta is limited to invited or selected people, while an open beta lets anyone join.
+**Usage:** "Keep it a closed beta until the sync problems are sorted out."
+**Related:** alpha, release candidate, user feedback, feature flag
+**Plain:** People try an early version of a product and report what's wrong before everyone gets it.
+**Simple:** A game maker lends an almost finished board game to a few families, who report which rules are confusing.
+
+### security test (security scan)
+**Meaning:** Checking software for weaknesses, often with automated scanners that examine source code, dependencies or a running application. Results need review, and a clean scan doesn't prove something is secure.
+**Usage:** "The security scan flagged an outdated library in the image."
+**Related:** static analysis, dependency scanning, penetration test, false positive
+**Plain:** An automatic check for known security problems in a program.
+**Simple:** A metal detector at a door: it catches many things quickly, but not everything.
+
+### compatibility testing
+**Meaning:** Checking that software works across the devices, operating systems, browsers and versions it is meant to support, including upgrades from older data or clients.
+**Usage:** "Compatibility testing caught that the date picker breaks on older phones."
+**Related:** cross-browser testing, backward compatibility, supported platforms, regression testing
+**Plain:** Making sure the program works on different kinds of computers and phones, old and new.
+**Simple:** Trying a phone charger in several cars before you promise it works in any of them.
+
+### localization testing (pseudo-localization)
+**Meaning:** Checking that a translated product displays and behaves correctly, including text length, dates, numbers and text direction. Pseudo-localization fills the interface with altered, longer fake text to expose hardcoded or clipped strings before translation.
+**Usage:** "Pseudo-localization shows the button labels get cut off."
+**Related:** localization, internationalization, UI testing, string resources
+**Plain:** Testing that an app still looks and works right in other languages.
+**Simple:** Before ordering signs in another language, you try extra-long dummy words to see whether they fit.

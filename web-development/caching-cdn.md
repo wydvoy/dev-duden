@@ -393,3 +393,80 @@ HTTP caching, validators, edge behaviour, invalidation, and cache abuse.
 **Related:** Reverse Proxy, full-page cache, surrogate key
 **Plain:** Software placed in front of a website that remembers pages and hands out copies very quickly, so the main server does less work.
 **Simple:** Like a receptionist who memorizes common answers so the expert upstairs isn't disturbed.
+
+### clear cache (stale files after deploy)
+**Meaning:** Removing cached copies so new versions load, through a hard reload, cleared browser data or a CDN purge. If users must do it after every release, fix caching headers and use content hashes in file names.
+**Usage:** "They still see the old button, either purge the CDN or check why index.html is cached."
+**Related:** cache busting, CDN purge, content hash, service worker
+**Plain:** Throwing away saved copies of a website so you get the newest version.
+**Simple:** Your printed bus schedule is out of date, so you throw it away and pick up the current one.
+
+### Redis for web apps
+**Meaning:** An in-memory data store web backends use for sessions, cached query results, rate limit counters, queues and pub/sub. It is very fast and supports expiry times; treat it as losable unless persistence is configured.
+**Usage:** "Keep the rate limit counters in Redis so all instances share them."
+**Related:** caching, session store, job queue, TTL
+**Plain:** A very fast storage service that websites use to remember short-term things, like who is logged in.
+**Simple:** Sticky notes on your monitor: quicker than the filing cabinet, and many are thrown away after a while.
+
+### cache hit ratio
+**Meaning:** The share of requests answered from a cache instead of the origin. A higher ratio means faster responses and less server load. Query strings, cookies and Vary headers that split entries can pull it down.
+**Usage:** "Hit ratio collapsed after marketing added tracking parameters to every link."
+**Related:** CDN, cache key, origin server, Vary header
+**Plain:** How often a saved copy could be used instead of fetching the page fresh.
+**Simple:** Of ten times you look for a pen, how often it's already on your desk instead of in the storeroom.
+
+### cache-aside (lazy caching)
+**Meaning:** The app first looks in the cache; on a miss it reads the database, stores the result with an expiry and returns it. On updates it deletes or refreshes the entry, otherwise readers get stale data.
+**Usage:** "We cache-aside the product lookup and delete the key when a product is edited."
+**Related:** Redis, TTL, cache invalidation, cache stampede
+**Plain:** The program checks its quick storage first, and only goes to the main database if the answer isn't there, then keeps a copy.
+**Simple:** You check your notes for a phone number, look it up if missing and write it down for next time.
+
+### cache warming
+**Meaning:** Requesting or precomputing popular content after a deploy or purge, before visitors do, so the first users don't hit slow uncached paths. A crawler or script often walks the most visited URLs.
+**Usage:** "Warm the cache for the top product pages before the sale opens."
+**Related:** CDN, cache miss, cache stampede, prerendering
+**Plain:** Preparing saved copies of popular pages in advance, so the first visitors don't have to wait.
+**Simple:** A bakery bakes the popular rolls before opening, so the first customer isn't waiting for the oven.
+
+### hit, miss and bypass (CF-Cache-Status)
+**Meaning:** Values CDNs report to show how a request was served: HIT from cache, MISS fetched from the origin and perhaps stored, BYPASS deliberately not cached. Cloudflare uses the CF-Cache-Status header and also has values such as DYNAMIC and EXPIRED.
+**Usage:** "Every request says BYPASS, the origin is setting a cookie on that route."
+**Related:** CDN, Cache-Control, origin server, cache hit ratio
+**Plain:** A label on each response saying whether it came from a saved copy, had to be fetched or was never meant to be saved.
+**Simple:** A warehouse note: "from the shelf", "ordered from the factory" or "always made to order".
+
+### memory cache and disk cache
+**Meaning:** Two places a browser can serve a resource from without the network, shown in the DevTools Network panel. Memory cache is held in RAM for quick reuse and is short-lived; disk cache persists between visits according to caching headers.
+**Usage:** "It says from disk cache, tick Disable cache in DevTools before testing."
+**Related:** HTTP cache, DevTools, Cache-Control, service worker
+**Plain:** The browser keeps some files in fast temporary memory and others saved on the drive for later visits.
+**Simple:** What you're holding in your hand versus what you put away in a drawer for tomorrow.
+
+### heuristic caching
+**Meaning:** A browser or proxy deciding by itself how long to reuse a response that has no explicit expiry, often a fraction of the time since its Last-Modified date. Set Cache-Control explicitly to avoid surprise stale files.
+**Usage:** "No Cache-Control header, so the browser is guessing and keeping the old JSON."
+**Related:** Cache-Control, Last-Modified, revalidation, stale content
+**Plain:** When a website doesn't say how long a file stays fresh, the browser makes its own guess.
+**Simple:** Food without a date label: you guess it's still fine because it hasn't changed in ages.
+
+### Next.js data cache (revalidate, cacheTag)
+**Meaning:** Next.js features that keep fetched or computed data across requests. You set how often it refreshes with revalidation times, and tag entries, for example with cacheTag, so they can be invalidated on demand. Defaults differ between versions.
+**Usage:** "After saving the post, revalidate its tag so the page shows the new text."
+**Related:** Next.js, incremental static regeneration, revalidateTag, cache invalidation
+**Plain:** The website framework remembers data it already fetched and refreshes it on a schedule or when told to.
+**Simple:** A notice board copy of the menu that's replaced every hour, or at once when the chef says it changed.
+
+### personalized content caching
+**Meaning:** The risk that a response made for one user, such as an account page, gets stored in a shared cache and served to others. Mark it Cache-Control private or no-store, and make sure cache keys cover anything that changes the output.
+**Usage:** "Someone saw another customer's name, the CDN cached the profile page."
+**Related:** Cache-Control private, cache key, CDN, web cache deception
+**Plain:** A page meant only for you must not be saved somewhere and shown to the next visitor.
+**Simple:** A barista hands the next customer the cup with your name and your special order.
+
+### precache (app shell)
+**Meaning:** A service worker downloading and storing an app's core HTML, CSS and scripts during installation, so the basic interface opens instantly and offline. The list needs versioning so updates replace old files.
+**Usage:** "Precache the shell with Workbox, fetch the actual data at runtime."
+**Related:** service worker, progressive web app, Cache Storage, Workbox
+**Plain:** The website saves its basic frame on your device ahead of time, so it opens even with no internet.
+**Simple:** Packing the tent frame before the trip, so you only need to add supplies when you arrive.

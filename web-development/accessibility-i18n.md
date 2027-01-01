@@ -638,3 +638,143 @@ WCAG, ARIA, assistive technology, keyboard and focus patterns, and localisation 
 **Related:** passkey, CAPTCHA, magic link, cognitive accessibility
 **Plain:** A rule that logging in must not require remembering or solving things without help.
 **Simple:** A door that also opens with a key, not only with a riddle.
+
+### div as button (clickable div)
+**Meaning:** A plain div given a click handler so it acts like a button. It can't be reached with the Tab key, ignores Enter and Space, and screen readers don't announce it as a control. A real button element brings all of that for free.
+**Usage:** "Swap that clickable div for a button, keyboard users can't open the menu at all."
+**Related:** semantic HTML, keyboard accessibility, ARIA role, tabindex
+**Plain:** Something on a page looks like a button and works with a mouse, but the browser doesn't know it is one. People using a keyboard or a screen reader get stuck.
+**Simple:** A door painted on a wall with a hidden switch. Those who see it can press the right spot, but nobody feeling for a handle finds one.
+
+### NVDA, JAWS and VoiceOver
+**Meaning:** The screen readers web teams most often test with. NVDA is a free, open-source reader for Windows, JAWS is a commercial one for Windows, and VoiceOver is built into macOS and iOS. Each can announce the same page a little differently, especially with custom widgets.
+**Usage:** "The dropdown reads fine in NVDA, but VoiceOver on iPhone skips the options."
+**Related:** screen reader, accessibility testing, ARIA, accessibility tree
+**Plain:** These are programs that read a website aloud for people who can't see the screen. Developers try their pages with them to check that everything can be understood and used.
+**Simple:** Like three different people reading your recipe out loud. Mostly they sound the same, but a messy part gets read differently by each.
+
+### screen magnifier (browser zoom)
+**Meaning:** Tools that enlarge page content for people with low vision. Browser zoom scales the whole layout, which then has to reflow, while a screen magnifier shows only a small part of the screen at a time, so related messages and controls should sit close together.
+**Usage:** "At 400% zoom the sidebar covers the form, so stack the columns below that width."
+**Related:** reflow, responsive design, text spacing, WCAG
+**Plain:** People who see poorly make things on screen bigger. A website should still fit and work when everything on it is much larger than usual.
+**Simple:** Reading a newspaper through a magnifying glass: you see a few words at once, so a note printed far away is easily missed.
+
+### captions and transcripts
+**Meaning:** Text versions of audio on a site. Captions appear on the video in time with the sound and include speakers and important noises, while a transcript is the full text on the page. In HTML, captions are usually added to a video with a track element.
+**Usage:** "Upload a caption file with the product video and put the transcript under the player."
+**Related:** WebVTT, audio description, track element, video element
+**Plain:** Captions are the words shown on a video as people speak. A transcript is all of it written out, so you can read it instead of listening.
+**Simple:** Watching a video on a train with the sound off: the words at the bottom still let you follow it.
+
+### audio description
+**Meaning:** Extra narration on web video that says what is only shown, such as on-screen text, actions or a chart, for viewers who can't see it. Sites provide it as a second audio track or a described version of the video, or avoid the need by saying everything in the main script.
+**Usage:** "The demo only says click here, so we need audio description or a new voice-over."
+**Related:** captions and transcripts, WCAG, video element, screen reader
+**Plain:** A voice tells you what is happening in the picture when the normal sound doesn't. It helps blind people follow a video.
+**Simple:** A friend next to you on the sofa quietly saying "she opens the letter" while nobody on screen is talking.
+
+### accessible table headers (scope, caption)
+**Meaning:** HTML that tells assistive technology how a data table is organized: th cells for headers, the scope attribute to say whether a header belongs to a column or a row, and a caption element to name the table. Screen readers can then announce the matching headers with each cell.
+**Usage:** "Those bold cells are plain td, make them th with scope so the prices make sense when read aloud."
+**Related:** semantic HTML, screen reader, th element, data table
+**Plain:** A table on a web page is marked up so a screen reader can say which column and row each number belongs to.
+**Simple:** Someone reading a train timetable to you over the phone says "Berlin, departure, 9:15" and not just "9:15".
+
+### decorative image (empty alt)
+**Meaning:** A picture that adds no information, such as a background flourish. It gets an empty alt attribute (alt="") so screen readers skip it. Leaving the attribute out is different: the reader may then read the file name aloud.
+**Usage:** "That wavy divider is decoration, give it an empty alt instead of describing it."
+**Related:** alt text, screen reader, CSS background image, accessibility tree
+**Plain:** Some pictures are only there to look nice. The page marks them so that the program reading aloud says nothing about them.
+**Simple:** When describing a gift over the phone, you mention what's inside and leave out the pattern on the wrapping paper.
+
+### forced colors mode (Windows High Contrast)
+**Meaning:** A browser state in which the user's chosen system colors replace a site's colors, most commonly through Windows contrast themes. Backgrounds and shadows can vanish, so borders, focus outlines and icons need checking. The forced-colors media query lets CSS adjust for it.
+**Usage:** "In forced colors mode our focus ring disappears because it was only a box shadow."
+**Related:** prefers-contrast, focus indicator, system colors, media query
+**Plain:** Some people set their computer to use only a few strongly different colors. Websites then show those colors, and buttons and outlines still need to be visible.
+**Simple:** Like photocopying a colorful flyer in black and white: anything marked only by a soft color or shading can disappear.
+
+### prefers-contrast
+**Meaning:** A CSS media feature that reports whether the user has asked their system for more or less contrast. A site can respond with darker text, stronger borders or solid backgrounds.
+**Usage:** "Under prefers-contrast more, drop the translucent header and use a solid color."
+**Related:** media query, forced colors mode, color contrast ratio, prefers-reduced-motion
+**Plain:** A website can notice that you've asked your device for clearer colors, and then show sharper text and edges.
+**Simple:** A waiter who hears you find the menu hard to read and hands you the large, black-on-white version.
+
+### route announcement (page change in SPAs)
+**Meaning:** Telling assistive technology that a single-page app has switched views. Since no full page load happens, a screen reader may say nothing, so apps update the document title, move focus to the new heading or write the page name into a live region.
+**Usage:** "After navigation, focus the h1, otherwise screen reader users don't know the page changed."
+**Related:** single-page application, ARIA live region, focus management, client-side routing
+**Plain:** In many web apps the screen changes without loading a new page. The app has to say so, or a blind user may think nothing happened.
+**Simple:** A silent elevator changes floors without telling a blind passenger. A voice saying "third floor" solves it.
+
+### autoplaying content (pause control)
+**Meaning:** Video, carousels, tickers or animations that start on their own. Accessibility guidelines require a way to pause, stop or hide moving content that lasts more than a few seconds, and to stop or silence sound. Browsers also block most autoplay with sound.
+**Usage:** "Add a pause button to the hero carousel and don't start it if reduced motion is set."
+**Related:** prefers-reduced-motion, WCAG, carousel, autoplay policy
+**Plain:** Things on a page that move or make noise by themselves need an off button, because they can distract people or drown out a screen reader.
+**Simple:** A shop display that talks nonstop is hard to think next to. A visible mute button lets you finish your own thought.
+
+### translation key
+**Meaning:** An identifier such as checkout.payButton used in code in place of visible text. At runtime the translation library looks it up in the file for the current language, so the code stays the same while each language supplies its own wording.
+**Usage:** "Don't reuse the key for the verb and the noun, German needs two different words."
+**Related:** message catalog, internationalization, i18next, fallback language
+**Plain:** Instead of writing a sentence directly into the program, developers write a short name for it. Each language has its own list saying what that name should say.
+**Simple:** Numbers on a menu: you order number 12, and the English and Japanese menus each describe that dish in their own words.
+
+### hard-coded text (untranslated string)
+**Meaning:** Visible words written straight into a component or template instead of coming from the translation files. They stay in the original language after the user switches, and often hide in error messages, placeholders, alt texts and emails.
+**Usage:** "The German page still says Submit, someone hard-coded it in the form component."
+**Related:** translation key, pseudo-localization, internationalization, missing translation
+**Plain:** Some words are fixed inside the program, so changing the language doesn't change them. You end up with a page in two languages.
+**Simple:** A sign with a removable card for each language, except one word painted directly on the board.
+
+### language switcher
+**Meaning:** A control that lets visitors choose the site's language, usually in the header or footer. Good ones name each language in that language, such as Deutsch, keep you on the same page and remember the choice.
+**Usage:** "The language switcher throws you back to the homepage, keep the current path."
+**Related:** locale in URL, internationalization, hreflang, Accept-Language header
+**Plain:** It's the menu where you pick which language a website speaks to you.
+**Simple:** The language button on a ticket machine: it should say "Français", so a French speaker recognizes it without reading anything else.
+
+### locale in URL (/en/, /de/)
+**Meaning:** Putting the language or region in the address, as a path segment, subdomain or domain, so every translation has its own URL. Links can be shared in the right language, search engines can index each version and caches keep them apart.
+**Usage:** "Move the language from a cookie into the path, Google only sees the English pages."
+**Related:** hreflang, language switcher, routing, search engine optimization
+**Plain:** The web address itself shows which language the page is in. That way a link you send opens in the same language for the other person.
+**Simple:** Two shelves in a shop, one labeled English and one German: you can point a friend to the exact shelf.
+
+### i18next (react-intl)
+**Meaning:** Popular JavaScript libraries for translating web apps. i18next works with many frameworks and plugins, while react-intl, part of FormatJS, serves React and uses ICU message syntax. Both look up messages, fill in variables, handle plurals and format locale-specific values.
+**Usage:** "We load the i18next namespaces per route so visitors don't download every language."
+**Related:** translation key, ICU message format, pluralization, Intl API
+**Plain:** These are ready-made code packages that help a website show its text in several languages, including correct forms for one item and many items.
+**Simple:** Like a form letter with blanks: pick the language version, and the name and number are filled into the right places.
+
+### machine translation in the browser
+**Meaning:** The browser's built-in or add-on page translation, which rewrites text nodes on the visitor's device. It can break apps that expect the DOM to stay as rendered, and can mangle brand names or code. The translate="no" attribute excludes parts.
+**Usage:** "The React crash only happens with auto-translate on, it wraps our text in extra elements."
+**Related:** DOM, translate attribute, lang attribute, localization
+**Plain:** The browser can translate a website by itself. This sometimes produces odd wording and can even stop parts of the page from working.
+**Simple:** Someone pasting translated labels over your control panel: mostly helpful, until a label covers a button or renames a part wrongly.
+
+### locale date and number formats
+**Meaning:** The same value is written differently by region, such as 1,234.50 versus 1.234,50, or month before day. Web apps store a neutral value and format it for display, typically with the browser's Intl API, instead of building strings by hand.
+**Usage:** "Send ISO dates from the API and let Intl.DateTimeFormat handle the display."
+**Related:** Intl API, ISO 8601, locale, currency formatting
+**Plain:** Countries write dates, decimals and prices differently. A website should show them the way the visitor is used to, so nothing gets misread.
+**Simple:** 03/04 means March 4th to one reader and April 3rd to another, which matters when it's your flight date.
+
+### user time zone
+**Meaning:** The zone a visitor lives in, used to show times correctly. The browser reports it through the Intl API, while the server usually stores moments in UTC and needs the zone name, such as Europe/Berlin, for emails and scheduled actions.
+**Usage:** "Save the zone name in the profile, an offset goes wrong when daylight saving time changes."
+**Related:** UTC, daylight saving time, Intl API, IANA time zone database
+**Plain:** People around the world have different clock times. A website keeps one shared time and converts it to each visitor's local clock when showing it.
+**Simple:** A video call set for one moment: it's afternoon in your calendar and breakfast time in your colleague's.
+
+### missing translation
+**Meaning:** A text with no entry for the selected language, so the page shows the raw key, an empty space or the fallback language. Teams catch it with build checks that compare language files, runtime warnings and a defined fallback.
+**Usage:** "The French checkout shows cart.total.label, add the key or fail the build next time."
+**Related:** translation key, fallback language, message catalog, localization
+**Plain:** A sentence hasn't been translated yet, so you see a strange code name or another language in the middle of the page.
+**Simple:** A multilingual museum sign where one exhibit only has the English card, or just the catalog number.

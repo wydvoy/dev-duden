@@ -579,3 +579,269 @@
 **Related:** entitlement, idempotency, telemetry pipeline, virtual currency sinks and faucets
 **Plain:** A complete list of everything a player earned and spent, not just what is left.
 **Simple:** Like a bank statement instead of only the number on the cash machine's screen.
+
+### monetization
+**Meaning:** The ways a game earns money, such as an upfront price, in-game purchases, subscriptions, season passes and advertising. The choice shapes design, so it is planned with the game and not bolted on at the end.
+**Usage:** "Decide on monetization early, a premium game and a free one need different progression."
+**Related:** free-to-play, in-app purchase, premium game, battle pass vs. season pass
+**Plain:** How a game makes money: by being sold, by selling extras or by showing ads.
+**Simple:** A museum can charge at the door, sell things in its shop or take sponsor posters. Many do more than one.
+
+### game economy
+**Meaning:** The system of currencies, items and resources in a game, with sources that create them and sinks that remove them. Designers balance the flow so rewards stay meaningful and prices don't inflate.
+**Usage:** "Players are sitting on millions of gold, the economy needs a new sink."
+**Related:** currency sink, soft currency / hard currency, progression system, inflation
+**Plain:** How money and items are earned and spent inside a game.
+**Simple:** A bathtub: the faucet adds coins, the drain takes them away. If the drain is too small, coins pile up and mean little.
+
+### expansion (expansion pack)
+**Meaning:** A large paid addition to an existing game with new areas, story, characters or systems. It usually requires the base game and has to fit old saves, balance and progression.
+**Usage:** "The expansion raises the level cap, so old gear has to stay sensible."
+**Related:** downloadable content (DLC), base game, battle pass vs. season pass, sequel
+**Plain:** A big extra you buy that adds new things to a game you already own.
+**Simple:** A new wing added to a house: you need the house first, and the new rooms have to connect to it.
+
+### free trial weekend
+**Meaning:** A limited event where the full game or a large part of it is free to play for a few days, often with a discount. It brings new players, lifts sales and stress-tests servers.
+**Usage:** "Scale up the servers before the free weekend, logins will spike."
+**Related:** demo, player spike, discount, retention metrics
+**Plain:** For a few days anyone can try the game without paying.
+**Simple:** Like free samples at a shop, except you get the whole product until Sunday night.
+
+### cosmetic-only monetization
+**Meaning:** A model where paid items change only how things look or sound, such as skins and emotes, and give no gameplay advantage. Visibility of others' items still matters, and a skin that hides a player would break the promise.
+**Usage:** "We're cosmetic-only, so that camouflage skin can't ship as is."
+**Related:** skin, pay-to-win, free-to-play, soft currency / hard currency
+**Plain:** Money buys new looks, not extra strength.
+**Simple:** A gold-colored tennis racket that hits exactly like the plain one.
+
+### pay-to-skip (time savers)
+**Meaning:** Purchases that shorten waiting or grinding, such as instant build completion or experience boosts. The risk is that designers make the free path tedious to sell the shortcut, which players notice and resent.
+**Usage:** "If the wait only exists to sell time savers, players will see through it."
+**Related:** pinch point, energy system, grinding, pay-to-win
+**Plain:** Paying money so you don't have to wait or repeat things as long.
+**Simple:** Buying a fast pass at a theme park to skip the line for the same ride.
+
+### value pack anchoring (price anchoring)
+**Meaning:** Showing a large or expensive bundle so that other offers look more reasonable by comparison, often with a "best value" label. It relies on how people judge prices relatively, and misleading reference prices can be illegal.
+**Usage:** "The biggest gem pack is there mostly as an anchor for the middle one."
+**Related:** soft currency / hard currency, bundle, in-app purchase, A/B testing
+**Plain:** A very pricey option is placed next to others so they seem cheap.
+**Simple:** A huge popcorn at a high price makes the medium one look like a sensible choice.
+
+### direct purchase vs random purchase
+**Meaning:** A direct purchase shows exactly which item the money buys. A random purchase, such as a loot box or gacha pull, gives a chance at items, which raises fairness and gambling concerns and legal duties in some places.
+**Usage:** "Sell the skin directly instead of hiding it in a crate."
+**Related:** loot box, gacha, drop rate disclosure (published odds), loot box regulation
+**Plain:** Either you see what you're buying, or you pay and find out what you got afterwards.
+**Simple:** Picking a chocolate bar off the shelf versus buying a sealed surprise bag.
+
+### drop rate disclosure (published odds)
+**Meaning:** Showing players the probability of each item or rarity in paid random purchases before they buy. Some countries and app stores require it, and the published numbers must match the actual code.
+**Usage:** "The published odds come from this table, so the server has to roll from the same one."
+**Related:** loot box, gacha, pity system, loot box regulation
+**Plain:** The game tells you your chances of getting each prize before you pay.
+**Simple:** A raffle that states "1 winning ticket in 100" on the box.
+
+### loot box regulation
+**Meaning:** Laws, rulings and platform rules on paid random items, which in some countries treat them as gambling or require odds disclosure, age limits or warnings. They differ by region and change, so check each target market.
+**Usage:** "Legal says loot box regulation means we disable paid crates in some regions."
+**Related:** drop rate disclosure (published odds), loot box, age rating, direct purchase vs random purchase
+**Plain:** Rules about selling surprise boxes in games, because paying for a random prize can work like gambling.
+**Simple:** Some places let a shop sell mystery bags freely, others demand a sign with the odds or forbid them.
+
+### spending limit (parental controls)
+**Meaning:** A cap or approval step on purchases, set by parents, the platform or the player, sometimes required by law for minors. The game should respect a refused or pending purchase cleanly and not push around it.
+**Usage:** "Handle the pending state, a parent may need to approve the purchase first."
+**Related:** in-app purchase, receipt validation, age rating, refund abuse (chargeback)
+**Plain:** A limit on how much can be spent in a game, often so children can't run up big bills.
+**Simple:** A child's allowance: once it's used up, or without a parent's yes, nothing more gets bought.
+
+### refund abuse (chargeback)
+**Meaning:** Getting money back, through a store refund or bank chargeback, after already using or transferring what was bought. Games watch refund notifications and can remove items or apply a negative balance, while treating honest refunds fairly.
+**Usage:** "Process refund notifications on the server, or people keep the gems and the money."
+**Related:** receipt validation, in-app purchase, soft currency / hard currency, fraud detection
+**Plain:** Someone buys something, uses it and then takes the money back.
+**Simple:** Eating the meal and then having the bank cancel your payment to the restaurant.
+
+### receipt validation
+**Meaning:** Checking on a trusted server, with the store's verification service or signed data, that a purchase is genuine, belongs to this app and hasn't already been redeemed, before granting the item.
+**Usage:** "Never grant gems from the client, do receipt validation on the server first."
+**Related:** in-app purchase, server authority, restore purchases, refund abuse (chargeback)
+**Plain:** The game's server makes sure you really paid before handing over what you bought.
+**Simple:** A cloakroom checks that your ticket is real and not already used before giving out a coat.
+
+### restore purchases
+**Meaning:** A function that asks the store what the account already owns and unlocks it again after a reinstall or on a new device. It covers lasting items and subscriptions, not used-up consumables, and some stores require a visible button.
+**Usage:** "Add a restore purchases button in settings."
+**Related:** in-app purchase, receipt validation, cloud save, consumable
+**Plain:** A button that gives you back the things you paid for if you get a new phone or reinstall.
+**Simple:** A locksmith's record of your purchase: lose the copy, and you can get it again without paying twice.
+
+### web shop (direct-to-consumer store)
+**Meaning:** A publisher's own website selling game currency or items linked to a player account, outside the app store's payment system. It can lower fees, but the developer handles payments, tax and refunds, and store rules on linking to it vary.
+**Usage:** "The web shop credits the account by player ID after the payment is confirmed."
+**Related:** in-app purchase, receipt validation, soft currency / hard currency, platform fee
+**Plain:** A website where you buy game items straight from the game's maker.
+**Simple:** Buying bread at the bakery's own counter instead of through a supermarket that keeps a cut.
+
+### season reset
+**Meaning:** Clearing or lowering ranks, ladders or some progress when a new season begins, to give everyone a fresh goal. A soft reset keeps part of the old rating, and players should know what is kept before it happens.
+**Usage:** "Do a soft reset on rank, but leave cosmetics untouched."
+**Related:** ranked mode, battle pass vs. season pass, leaderboard, live ops
+**Plain:** At the start of a new period, rankings start over, fully or partly.
+**Simple:** A new football season: last year's standings are wiped, but the teams keep their skill and trophies.
+
+### event currency (limited-time token)
+**Meaning:** A temporary currency earned during a limited event and spent in its own shop. It keeps rewards separate from the main economy, and the rules should say what happens to leftovers when the event ends.
+**Usage:** "Convert leftover event tokens into gold when the event closes."
+**Related:** live ops calendar, game economy, soft currency / hard currency, battle pass vs. season pass
+**Plain:** Special coins that only work during one event.
+**Simple:** Tickets from a summer fair that you can trade for prizes only while the fair is open.
+
+### comeback rewards (win-back campaign)
+**Meaning:** Gifts, catch-up boosts or a guided summary offered to players returning after an absence, sometimes announced by email or notification. They should help people rejoin without insulting those who stayed.
+**Usage:** "Returning players get catch-up gear and a short what's new screen."
+**Related:** lapsed player, churn rate, push notification (re-engagement), catch-up mechanic
+**Plain:** A welcome-back present for people who haven't played in a while.
+**Simple:** A club that gives a returning member a free month and a quick tour of what changed.
+
+### push notification (re-engagement)
+**Meaning:** A message the game sends to a player's phone, even when closed, about finished timers, events or rewards, to bring them back. It needs permission, and too many lead to opt-outs or uninstalls.
+**Usage:** "Send a push when the build finishes, not three random ones a day."
+**Related:** retention metrics, comeback rewards (win-back campaign), live ops calendar, opt-in
+**Plain:** A pop-up on your phone from the game, telling you there is something to come back for.
+**Simple:** A laundry machine's beep: useful when your wash is done, annoying if it beeps for no reason.
+
+### daily and weekly quests
+**Meaning:** Short tasks that refresh on a fixed schedule and grant currency or progress. They give a reason to return and try different modes, but too many can make play feel like chores.
+**Usage:** "Make the weekly quests stackable so busy players can finish them on Sunday."
+**Related:** daily login rewards (daily rewards), battle pass vs. season pass, retention metrics, live ops
+**Plain:** Small jobs in a game that renew every day or week and give rewards.
+**Simple:** A list of household tasks that reappears each Monday, with an allowance for ticking them off.
+
+### content drought
+**Meaning:** A long stretch in a live game without new content, when experienced players run out of goals and activity falls. Teams bridge it with events, rotating modes or repeatable challenges.
+**Usage:** "The next map slipped, plan a rotating mode to cover the content drought."
+**Related:** live ops calendar, seasonal content roadmap, churn rate, endgame
+**Plain:** A time when a game gets nothing new and players grow bored.
+**Simple:** A favorite series on a long break: some viewers wait, others find something else to watch.
+
+### patch notes
+**Meaning:** The written list of changes in a game update: new content, balance adjustments, fixes and known issues. Clear notes explain what changed for the player and sometimes why.
+**Usage:** "Mention the damage nerf in the patch notes, or people will think it's a bug."
+**Related:** changelog, hotfix, balance patch, seasonal content roadmap
+**Plain:** A list that tells players what an update changed.
+**Simple:** A note on the fridge: "moved the mugs, fixed the drawer, new coffee in the cupboard".
+
+### live ops calendar
+**Meaning:** The shared schedule of events, sales, content drops, season changes and maintenance for a running game. It helps teams prepare assets and configuration in time and avoid clashes with holidays or other releases.
+**Usage:** "Check the live ops calendar, we already have a double XP weekend then."
+**Related:** live ops, seasonal content roadmap, event currency (limited-time token), remote config
+**Plain:** A timetable of what happens in an online game and when.
+**Simple:** A school year planner with exams, holidays and open days marked, so nothing collides.
+
+### maintenance mode (end of active support)
+**Meaning:** A stage where a game stays available but gets no significant new content, only essential fixes and server upkeep. It should be announced honestly, and paid offers adjusted to match.
+**Usage:** "The game goes into maintenance mode after this season, stop selling future content."
+**Related:** live ops, server shutdown, patch notes, player count decline (dead game)
+**Plain:** The game still works, but the makers have stopped adding new things.
+**Simple:** A park that is still open and mowed, but no new playground equipment is coming.
+
+### player count decline (dead game)
+**Meaning:** A fall in active players that, in online games, lengthens queues and widens skill gaps in matches, which drives more players away. Teams respond with merged queues, cross-play, bots or fewer modes.
+**Usage:** "Queues are too long now, merge the modes before people call it a dead game."
+**Related:** churn rate, matchmaking, cross-play, bot backfill
+**Plain:** Fewer people play, so finding others to play with takes longer.
+**Simple:** A dance hall with few guests: it's harder to find a partner, so even more people stay home.
+
+### KPI dashboard
+**Meaning:** A screen showing a live game's key performance indicators (KPIs), such as daily active users, retention, revenue per user and crash rate, so the team sees quickly when something changes.
+**Usage:** "The dashboard shows crashes doubling since this morning's patch."
+**Related:** daily active users (DAU), retention metrics, ARPU, game analytics
+**Plain:** One screen with the most important numbers about how the game is doing.
+**Simple:** A car's dashboard: a glance tells you speed and fuel, and a warning light says something is wrong.
+
+### ad frequency cap (ad load)
+**Meaning:** A limit on how often a player sees ads, for example per session or with a minimum gap. It balances ad income against annoyance and churn, and is often set remotely so it can be tested.
+**Usage:** "Cap interstitials at one every few levels and test it through remote config."
+**Related:** interstitial ad, ad placement (natural break), churn rate, remote config
+**Plain:** A rule for the most ads a player will be shown in a given time.
+**Simple:** A radio station promising no more than one commercial break every so often.
+
+### ad placement (natural break)
+**Meaning:** Choosing where ads appear, ideally at pauses such as the end of a level or as an optional reward, never during action or next to buttons where taps happen by accident.
+**Usage:** "Don't show it on restart, that's the most frustrating moment. Put it after a win."
+**Related:** interstitial ad, rewarded ad, ad frequency cap (ad load), retention metrics
+**Plain:** Picking the moment for an ad so it bothers players as little as possible.
+**Simple:** A good TV show cuts to commercials between scenes, not in the middle of a sentence.
+
+### ad fill rate
+**Meaning:** The percentage of ad requests that actually return an ad. Low fill means lost income and rewarded buttons that do nothing, and it varies with region, ad format, price floors and the networks used.
+**Usage:** "Hide the revive button when no ad is loaded, fill rate is poor in that region."
+**Related:** rewarded ad, waterfall and bidding (ad auction), eCPM, ad network
+**Plain:** How often the game gets an ad when it asks for one.
+**Simple:** If you hail ten taxis and seven stop, your fill rate is seven out of ten.
+
+### waterfall and bidding (ad auction)
+**Meaning:** Two ways of selling an ad slot. A waterfall asks networks one after another in a set order until one fills it, while bidding lets them offer prices at the same time and the highest wins.
+**Usage:** "Moving to bidding saved us from hand-tuning the waterfall every week."
+**Related:** ad network, ad mediation, eCPM, ad fill rate
+**Plain:** Either advertisers are asked one by one, or they all make offers at once and the best one gets the spot.
+**Simple:** Phoning buyers in turn to sell a bike, versus holding an auction with all of them in the room.
+
+### ad revenue vs IAP revenue (revenue mix)
+**Meaning:** The split between money from advertising and from in-app purchases (IAP). Heavy ads can discourage spending, while ads reach non-payers, so designers tune both together, sometimes by player segment.
+**Usage:** "Our revenue mix leans on ads, so removing them for buyers has to be priced carefully."
+**Related:** in-app purchase, rewarded ad, ARPU, hybrid monetization
+**Plain:** How much of a game's money comes from ads and how much from people buying things.
+**Simple:** A free newspaper lives on ads, a magazine on sales. Many games are a bit of both.
+
+### payback period
+**Meaning:** The time until the revenue, usually after store fees, from a group of acquired players covers what it cost to get them. A shorter period frees money sooner and carries less risk.
+**Usage:** "We only scale campaigns whose payback period stays within our target."
+**Related:** user acquisition, lifetime value (LTV), cost per install (CPI), return on ad spend
+**Plain:** How long it takes to earn back the money spent on advertising for new players.
+**Simple:** You buy a lemonade stand and count the days until sales have covered its price.
+
+### creative testing (ad creatives)
+**Meaning:** Running several ad videos or images at small scale and comparing click, install and later retention or revenue figures to keep the ones that attract suitable players.
+**Usage:** "This creative gets cheap installs, but those players leave on day one."
+**Related:** user acquisition, A/B testing, cost per install (CPI), fake ads (misleading game ads)
+**Plain:** Trying different advertisements to see which one brings in players who like the game.
+**Simple:** Handing out two different flyers and counting which one brings more people who come back.
+
+### fake ads (misleading game ads)
+**Meaning:** Advertisements showing gameplay, choices or quality that the game doesn't contain. They may lower install costs but bring disappointed players, bad reviews and possible action from stores or advertising regulators.
+**Usage:** "That puzzle in the ad isn't in the game, that's a fake ad and it'll hurt ratings."
+**Related:** creative testing (ad creatives), user acquisition, churn rate, store reviews
+**Plain:** Ads that show a game which isn't what you actually get.
+**Simple:** A menu photo of a towering burger, and a flat little one on your plate.
+
+### lapsed player
+**Meaning:** Someone who used to play but hasn't for a set period, such as some weeks. Live games define the threshold, study why these players left and decide how to welcome them back.
+**Usage:** "Tag anyone inactive for thirty days as lapsed and show them the recap on return."
+**Related:** churn rate, comeback rewards (win-back campaign), retention metrics, player segmentation
+**Plain:** A person who stopped playing a while ago but might come back.
+**Simple:** A library card that hasn't been used in months, though its owner could walk in any day.
+
+### pinch point
+**Meaning:** A planned moment in a game economy where a needed resource runs short, so the player must wait, grind, change tactics or pay. Harsh or frequent pinches feel like a trap and cause churn.
+**Usage:** "The wood pinch at level eight is too tight, most players just quit there."
+**Related:** game economy, currency sink, pay-to-skip (time savers), energy system
+**Plain:** A point where you suddenly don't have enough of something you need, on purpose.
+**Simple:** Halfway through painting a room the paint runs out: wait for a delivery or pay for express.
+
+### gifting
+**Meaning:** Letting a player buy or send items, currency or passes to another. It needs limits, account age or friendship checks and refund handling, because it attracts fraud and resale.
+**Usage:** "Require a few days of friendship before gifting, to cut down on stolen card abuse."
+**Related:** friends list, in-app purchase, refund abuse (chargeback), trading system
+**Plain:** Giving something in the game to another player as a present.
+**Simple:** Buying a friend a movie ticket that appears on their phone instead of yours.
+
+### merchandise (merch)
+**Meaning:** Physical products based on a game, such as shirts, figures, posters or plush toys, sold by the developer or licensed partners. It adds income and visibility and depends on owning or licensing the art and names.
+**Usage:** "Keep high-resolution character art ready, the merch partner will ask for it."
+**Related:** intellectual property, licensing, art bible, community management
+**Plain:** Things you can buy and hold that show characters or logos from a game.
+**Simple:** A plush version of the game's little blob sitting on a fan's desk.

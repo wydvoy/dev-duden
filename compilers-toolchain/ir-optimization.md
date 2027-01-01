@@ -1258,3 +1258,262 @@
 **Related:** MLIR, loop fusion, just-in-time compiler, Triton
 **Plain:** A tool that looks at a whole calculation for artificial intelligence and makes it run faster on special chips.
 **Simple:** Planning all errands as one round trip instead of driving home after each stop.
+
+### data flow (data-flow graph)
+**Meaning:** The paths values take from where they are computed to where they are used. A compiler models this as a graph of operations linked by value dependencies, which shows what can be reordered, removed or run in parallel.
+**Usage:** "There's no data flow from that load to the branch, so the scheduler is free to move it."
+**Related:** data-flow analysis, control flow, def-use chain, static single assignment
+**Plain:** It tracks where each result goes next. The compiler uses this to see which steps depend on each other and which don't.
+**Simple:** In cooking, the sauce needs the chopped onions first, but the table can be set at any time.
+
+### control flow
+**Meaning:** The order in which the parts of a program may execute, including branches, loops, calls and exceptions. Compilers represent it as a control-flow graph of basic blocks and base many analyses and optimizations on it.
+**Usage:** "The early return complicates the control flow, check the graph before and after the pass."
+**Related:** control-flow graph, basic block, data flow, dominator tree
+**Plain:** It is the route a program can take through its instructions: which step comes next, where it chooses and where it repeats.
+**Simple:** A choose-your-own-adventure book: finish a page, then turn to the next one, jump ahead or loop back depending on your choice.
+
+### dominance frontier
+**Meaning:** For a block, the set of blocks just beyond the region it dominates: places where control can also arrive from paths that skip it. SSA construction uses dominance frontiers to decide where phi functions are needed.
+**Usage:** "The variable is assigned in the then block, so it gets a phi in that block's dominance frontier."
+**Related:** dominator tree, phi function, static single assignment, control-flow graph
+**Plain:** It marks the first meeting points where a route through one part of the code joins routes that never went there. Values may differ there and need to be merged.
+**Simple:** Where the road from your town first meets traffic from elsewhere, you can no longer assume every driver came through your town.
+
+### dominator tree
+**Meaning:** A tree over a function's basic blocks in which each block's parent is its closest dominator, the last block every path from the entry must pass through before reaching it. Passes use it for SSA, code motion and loop detection.
+**Usage:** "Walk the dominator tree and reuse any expression an ancestor already computed."
+**Related:** dominance frontier, post-dominator, control-flow graph, global value numbering
+**Plain:** It is a family tree of code sections showing which ones you must have gone through to get to another. The compiler uses it to know what has surely already happened.
+**Simple:** To reach the gate you must pass security, and to pass security you must pass check-in. Anyone at the gate has done both.
+
+### post-dominator
+**Meaning:** A block that every path from a given block to the function's exit must pass through. It tells the compiler what is certain to happen later, which helps with control dependence, code placement and finding where branches rejoin.
+**Usage:** "The unlock sits in a post-dominator of the lock, so every path releases it."
+**Related:** dominator tree, control-flow graph, control dependence, code sinking
+**Plain:** It is a point in the code that you can't avoid on the way out. Whatever route the program takes from here, it will get there.
+**Simple:** Whichever aisles you wander through in a shop, you pass the checkout before leaving.
+
+### back edge (natural loop)
+**Meaning:** A jump in the control-flow graph from a block to one that dominates it. The target is the loop header, and the natural loop consists of that header plus all blocks that can reach the jump without passing through the header.
+**Usage:** "No back edge here, so what looks like a loop in the source was fully unrolled."
+**Related:** control-flow graph, loop header and preheader, dominator tree, irreducible control flow
+**Plain:** It is the jump that sends a program back to the start of a section it came through before. That jump is how the compiler recognizes a loop.
+**Simple:** On a running track, the stretch that brings you back past the starting line is what turns a path into laps.
+
+### loop header and preheader
+**Meaning:** The header is the single entry block of a natural loop, executed at the start of every iteration. A preheader is a block placed just before it that runs once on entry, giving optimizations a place to move loop-invariant work.
+**Usage:** "The pass created a preheader and hoisted the length lookup into it."
+**Related:** natural loop, loop-invariant code motion, back edge, induction variable
+**Plain:** The header is the doorway of a repeated section. The preheader is a spot right before the doorway for things that only need doing once.
+**Simple:** Before painting ten fences you open the paint can once outside the routine, then start each fence at the same post.
+
+### induction variable
+**Meaning:** A variable that changes by a regular amount on each loop iteration, such as a counter or an array offset derived from it. Compilers analyze it to compute trip counts, simplify address arithmetic, unroll and vectorize.
+**Usage:** "The compiler replaced the multiply with an add because the index is an induction variable."
+**Related:** strength reduction, trip count, loop unrolling, scalar evolution
+**Plain:** It is a number in a repeating section that goes up or down by the same step each round. Because it is predictable, the compiler can take shortcuts.
+**Simple:** House numbers that rise by two along a street let you work out the tenth house without walking past the other nine.
+
+### trip count
+**Meaning:** The number of times a loop body runs for a given entry into the loop. When the compiler knows or can estimate it, it decides whether unrolling, peeling or vectorizing is worth the extra code.
+**Usage:** "The trip count is only known at runtime, so the vectorizer added a scalar loop for the leftovers."
+**Related:** induction variable, loop unrolling, vectorization, profile-guided optimization
+**Plain:** It is how many rounds a loop goes. A compiler that knows this number can prepare the loop better.
+**Simple:** Whether you carry plates one by one or fetch a trolley depends on how many trips you'd otherwise make.
+
+### hot path and cold path
+**Meaning:** The hot path is the code that runs very often in real use, while the cold path runs rarely, such as error handling. Compilers use hints or profiles to inline and lay out hot code tightly and move cold code out of the way.
+**Usage:** "Mark the error branch as cold so it stops bloating the hot path."
+**Related:** profile-guided optimization, code layout, inlining, branch hint
+**Plain:** Some parts of a program run all the time and others almost never. The compiler puts its effort into the busy parts and tucks the rare ones aside.
+**Simple:** You keep the coffee mugs at arm's reach and the fondue set in the back of the cupboard.
+
+### redundant load elimination
+**Meaning:** An optimization that removes a memory read when the value is already available from an earlier read or write and nothing in between could have changed it. Alias analysis decides whether that can be proven.
+**Usage:** "It reads the field twice because the call in between might modify it, so redundant load elimination can't fire."
+**Related:** alias analysis, MemorySSA, global value numbering, dead store elimination
+**Plain:** If the program already fetched a value and it can't have changed, the compiler reuses it and skips fetching it again.
+**Simple:** You checked the oven temperature a second ago and nobody touched the dial, so you don't walk over to look again.
+
+### unreachable code elimination
+**Meaning:** A compiler pass that deletes basic blocks no execution path can enter, for example after an unconditional return or behind a condition proven false. It shrinks code and simplifies the control-flow graph for later passes.
+**Usage:** "After constant folding the debug branch is gone, unreachable code elimination swept it away."
+**Related:** dead code elimination, constant propagation, control-flow graph, compiler warning
+**Plain:** The compiler throws out instructions that the program could never get to. It makes the result smaller without changing what it does.
+**Simple:** Pages that come after "The End" and that no chapter points to can be cut from the book.
+
+### flow sensitivity and path sensitivity
+**Meaning:** Two measures of how precise a program analysis is. A flow-sensitive analysis respects statement order and keeps facts per program point, while a path-sensitive one also distinguishes branches by their conditions instead of merging them.
+**Usage:** "The warning is a false positive because the checker is flow-sensitive but not path-sensitive."
+**Related:** data-flow analysis, abstract interpretation, may and must analysis, type narrowing
+**Plain:** One kind of checking pays attention to the order of steps. The other also remembers which choices led there, which is more accurate and more work.
+**Simple:** A doctor can note when each symptom appeared, and can also keep separate notes for days you did or didn't take the medicine.
+
+### points-to set
+**Meaning:** In pointer analysis, the set of memory objects that a pointer might refer to at some point in the program. Small or disjoint sets let the compiler prove that two accesses don't overlap and resolve indirect calls.
+**Usage:** "The points-to set has only one function in it, so we can turn that indirect call into a direct one."
+**Related:** alias analysis, pointer analysis, escape analysis, devirtualization
+**Plain:** For each arrow in a program, it lists everything the arrow could be pointing at. A short list lets the compiler be braver.
+**Simple:** A spare key could open the flat or the garage and nothing else. Knowing that list tells you which doors you never need to worry about.
+
+### program slicing
+**Meaning:** Extracting only the statements that can affect the value of a chosen variable at a chosen point, or, going forward, the statements it can affect. It follows data and control dependencies and helps debugging and analysis.
+**Usage:** "Slice backwards from the wrong total and you only have a dozen lines to read."
+**Related:** data flow, control dependence, static analysis, test case reduction
+**Plain:** It cuts a program down to just the parts that matter for one particular result. Everything unrelated is left out.
+**Simple:** To find out why the soup is salty, you look only at steps that put something into the soup, not at how you set the table.
+
+### whole-program optimization (WPO)
+**Meaning:** Optimizing with visibility into all source files or modules at once instead of one at a time. It enables cross-module inlining, removal of unused functions and devirtualization, at the cost of longer and more memory-hungry builds.
+**Usage:** "Turn on whole-program optimization for release builds only, it doubles the link on my laptop."
+**Related:** link-time optimization, inlining, translation unit, devirtualization
+**Plain:** The compiler looks at the entire program together, not file by file. Seeing everything lets it cut and combine more, but building takes longer.
+**Simple:** Planning meals for the whole week at once lets you use up leftovers that planning each day alone would waste.
+
+### -Os and -Oz
+**Meaning:** Compiler options that favor small output over top speed. -Os applies most optimizations while avoiding ones that grow the code, and -Oz, supported by Clang and newer GCC, shrinks size more aggressively.
+**Usage:** "The firmware no longer fits in flash, try -Os before we start deleting features."
+**Related:** optimization level, code size, inlining, -Og
+**Plain:** These are switches that tell the compiler to make the finished program as compact as it reasonably can, even if it runs a bit slower.
+**Simple:** Packing a carry-on bag: you roll the clothes tight and leave out bulky extras, even if unpacking takes a little longer.
+
+### -Og
+**Meaning:** An optimization level meant for the edit, compile and debug cycle. It enables optimizations that don't badly disturb debugging, so code runs faster than with -O0 while variables and line stepping stay more usable than at higher levels.
+**Usage:** "Build the dev profile with -Og, plain -O0 is too slow to test and -O2 hides half the variables."
+**Related:** optimization level, debug symbols, -Os and -Oz, debugger
+**Plain:** It is a middle setting that speeds the program up a little while keeping it easy to inspect when something goes wrong.
+**Simple:** Tidying your desk enough to work fast, but leaving papers where you can still trace what you did.
+
+### missed optimization
+**Meaning:** A case where the compiler could legally have produced better code but didn't, often because an analysis couldn't prove something or a heuristic decided against it. Optimization remarks help find the reason.
+**Usage:** "File it as a missed optimization, the loop doesn't vectorize although the arrays can't overlap."
+**Related:** optimization remarks, cost model, alias analysis, auto-vectorization
+**Plain:** The compiler had a chance to make the program faster or smaller and didn't take it. Often it simply couldn't be sure the change was safe.
+**Simple:** A driver sticks to the long route because the shortcut had no sign saying it was open.
+
+### deforestation (fusion)
+**Meaning:** A transformation that removes the temporary lists or trees built between chained operations, such as a map followed by a filter, by merging them into one traversal. It is common in functional language compilers and stream libraries.
+**Usage:** "Fusion didn't kick in, so we're still allocating a whole intermediate list between the two maps."
+**Related:** loop fusion, inlining, lazy evaluation, operator fusion
+**Plain:** Instead of making a complete new list after every step, the compiler makes each item go through all steps at once. Less temporary stuff gets created.
+**Simple:** Peel and chop each potato right away rather than filling a bowl with peeled ones first and then chopping them all.
+
+### term rewriting
+**Meaning:** Transforming expressions by repeatedly replacing parts that match a left-hand pattern with its right-hand side until no rule applies. Compilers use it for simplification and lowering rules, and must take care that rules terminate and don't undo each other.
+**Usage:** "Adding that rule made term rewriting loop forever, because another rule turns it straight back."
+**Related:** peephole optimization, pattern matching, instruction selection, e-graph
+**Plain:** The compiler keeps swapping small pieces of a formula for simpler ones, following fixed rules, until nothing else can be swapped.
+**Simple:** Swapping coins for bigger ones: five ones become a five, two fives become a ten, until no swap is left.
+
+### binary decision diagram (BDD)
+**Meaning:** A compact graph representing a Boolean function as a series of yes or no decisions with shared sub-results. Some program analyses use it to store very large sets and relations, such as points-to facts, efficiently.
+**Usage:** "The analysis ran out of memory until we encoded the points-to relation as a BDD."
+**Related:** points-to set, SAT solver, model checking, variable ordering
+**Plain:** It is a flowchart of yes or no questions in which repeated parts are drawn only once. That saves a lot of space for complicated logic.
+**Simple:** A troubleshooting chart where many different answers lead into the same follow-up box instead of copying that box each time.
+
+### SMT solver (Z3)
+**Meaning:** A program that decides whether logical formulas over things like bit vectors, integers and arrays can be satisfied, and returns an example if so. Compiler developers use solvers such as Z3 to verify rewrites and search for counterexamples.
+**Usage:** "Ask Z3 whether the shift rewrite holds for every 32-bit input before we merge it."
+**Related:** SAT solver, Alive2, formal verification, symbolic execution
+**Plain:** It is a tool that answers whether some set of mathematical conditions can ever be true at once. People use it to check that a shortcut in a compiler is never wrong.
+**Simple:** Rather than trying every key by hand, you ask a locksmith who can tell whether any key at all would open this lock.
+
+### Alive2
+**Meaning:** A tool that checks whether an LLVM IR function after optimization still refines the original, using an SMT solver. It reports a counterexample when a transformation is wrong, and its checking is bounded, for example for loops.
+**Usage:** "Paste both functions into Alive2, it found an input where our rewrite introduces poison."
+**Related:** SMT solver, miscompilation, undefined behavior, translation validation
+**Plain:** It compares a piece of code before and after the compiler changed it and looks for any input where the new version behaves in a way the old one didn't allow.
+**Simple:** A proofreader who compares the original and the translation and points to the exact sentence where the meaning changed.
+
+### polyhedral optimizers (Polly, Pluto)
+**Meaning:** Tools that model loop iterations and array accesses as points in geometric shapes, then reshape the schedule to improve locality and parallelism. Polly works on LLVM IR, and Pluto transforms C source code.
+**Usage:** "Polly tiled the matrix multiply without us touching the source."
+**Related:** loop tiling, loop interchange, data dependence, automatic parallelization
+**Plain:** These tools treat nested loops like a grid of squares and find a smarter order to visit them. That makes better use of fast memory and several processor cores.
+**Simple:** Tiling a floor in small square patches, so the tools and tiles you need stay within reach instead of crossing the room each time.
+
+### tail merging (cross jumping)
+**Meaning:** A size optimization that finds blocks ending in the same instruction sequence and keeps one copy, with the others jumping to it. It saves space but can make stack traces and line numbers point to surprising places.
+**Usage:** "The crash shows the wrong line because tail merging folded both error exits into one."
+**Related:** code size, -Os and -Oz, identical code folding, basic block
+**Plain:** When several parts of the code finish the same way, the compiler writes that ending once and sends everyone there.
+**Simple:** Three recipes that all end with the same glaze print it once and say "now go to the glaze page".
+
+### if-conversion
+**Meaning:** Replacing a branch with instructions that compute both outcomes and select one, such as a conditional move or predicated instructions. It avoids branch mispredictions but does extra work, so the compiler weighs the cost.
+**Usage:** "If-conversion turned that unpredictable branch into a conditional move and the loop got much faster."
+**Related:** branch prediction, conditional move, predication, vectorization
+**Plain:** Instead of stopping to choose a route, the processor prepares both small results and then keeps the right one.
+**Simple:** Unsure whether a guest wants tea or coffee, you prepare both small cups and hand over the one they name.
+
+### MemorySSA
+**Meaning:** An LLVM analysis that builds an SSA-like form over memory operations, linking each read to the writes that may define what it sees. Passes use it to find clobbering stores quickly without rescanning instructions.
+**Usage:** "Ask MemorySSA for the clobbering access instead of walking back through the block yourself."
+**Related:** static single assignment, alias analysis, redundant load elimination, phi function
+**Plain:** It keeps track of which earlier write each read might be getting its value from. That helps the compiler decide what it can safely reuse or remove.
+**Simple:** A logbook for a shared whiteboard: each time someone reads it, you can look up who wrote on it last.
+
+### block arguments (basic block arguments)
+**Meaning:** A way to merge values in SSA form by giving basic blocks parameters, with each jump passing values for them. They serve the role of phi functions and are used in IRs such as MLIR, Cranelift and Swift's SIL.
+**Usage:** "This IR has block arguments, so the loop counter is passed along on the branch back to the header."
+**Related:** phi function, static single assignment, basic block, MLIR
+**Plain:** A section of code states which values it expects, and whoever jumps there hands them over, much like calling a small function.
+**Simple:** A checkout desk that asks every customer for a receipt number, whichever door they came in through.
+
+### region (nested IR region)
+**Meaning:** In IRs such as MLIR, a list of basic blocks nested inside an operation, such as the body of a loop or function. The enclosing operation defines what the region means and how control enters and leaves it.
+**Usage:** "The loop op keeps its body in a region, so we don't have to rediscover the loop from jumps."
+**Related:** MLIR dialect, basic block, block arguments, structured control flow
+**Plain:** It is a box of code placed inside a single instruction, such as everything that belongs to one loop. The structure stays visible to the compiler.
+**Simple:** A folder inside a to-do list item holding the smaller steps that belong only to that item.
+
+### dialect (MLIR dialect)
+**Meaning:** In MLIR, a named set of operations, types and attributes that models one domain or abstraction level, such as arithmetic, linear algebra or LLVM IR. Several dialects can be mixed in one module and converted into one another.
+**Usage:** "Keep it in the linalg dialect as long as possible, we lose the structure once it drops to loops."
+**Related:** MLIR, progressive lowering, region, intermediate representation
+**Plain:** It is a specialized vocabulary inside a compiler framework. Each vocabulary describes programs at one level of detail, from broad math down to machine-like steps.
+**Simple:** Architects, electricians and plumbers each draw the same house with their own symbols.
+
+### progressive lowering
+**Meaning:** Translating a program from high-level to low-level form through several intermediate stages instead of one jump. Each stage keeps enough structure for the optimizations that are easiest at that level.
+**Usage:** "With progressive lowering we fuse at the tensor level first and only then generate loops."
+**Related:** lowering, MLIR dialect, intermediate representation, code generation
+**Plain:** The compiler breaks a program down into simpler forms step by step, improving it at each step while the big picture is still visible.
+**Simple:** Building a house plan from sketch to floor plan to wiring diagram, fixing each kind of problem at the stage where it shows best.
+
+### tensor compiler (ML compiler, TVM)
+**Meaning:** A compiler that takes a computation on multidimensional arrays, typically a neural network, and generates efficient code for CPUs, GPUs or accelerators. It fuses operations, picks memory layouts and schedules loops. Apache TVM is one example.
+**Usage:** "The tensor compiler fused the normalization into the convolution and latency dropped."
+**Related:** operator fusion, computation graph, progressive lowering, accelerator
+**Plain:** It turns the math of an AI model into fast instructions for a particular chip.
+**Simple:** A coach turns a general workout into a plan fitted to the machines in your particular gym.
+
+### operator fusion
+**Meaning:** Combining several tensor operations, such as a multiply followed by an add and an activation, into one kernel. Intermediate results then stay in registers or local memory instead of being written out and read back.
+**Usage:** "Fusion fails across that reshape, so we're round-tripping the whole tensor through memory."
+**Related:** tensor compiler, deforestation, loop fusion, computation graph
+**Plain:** Several small math steps are done in one pass, so half-finished results don't have to be stored and fetched again.
+**Simple:** Wash, dry and put away each plate in one motion instead of stacking all the wet ones first.
+
+### automatic parallelization (OpenMP)
+**Meaning:** Splitting work such as loop iterations across CPU threads with compiler help. Fully automatic parallelization needs proof that iterations are independent, while OpenMP directives let the programmer state it and have the compiler generate the threading code.
+**Usage:** "The compiler won't parallelize that loop on its own, add the OpenMP pragma and declare the reduction."
+**Related:** data dependence, vectorization, thread pool, race condition
+**Plain:** The compiler divides a repetitive job among several processor cores. Often you have to tell it that the pieces don't depend on each other.
+**Simple:** Four people can each address a quarter of the envelopes, but only if no envelope needs the one before it finished first.
+
+### may and must analysis
+**Meaning:** Two kinds of data-flow analysis. A may analysis collects facts that hold on at least one path, such as possible aliases, while a must analysis keeps only facts that hold on every path, such as variables definitely assigned.
+**Usage:** "Definite assignment is a must analysis, so one branch without an initializer is enough to fail."
+**Related:** data-flow analysis, flow sensitivity and path sensitivity, points-to set, lattice
+**Plain:** One asks what could possibly be true, the other what is guaranteed to be true no matter which route the program takes.
+**Simple:** You might take an umbrella if any forecast says rain, but only promise a picnic if every forecast says sun.
+
+### cache (processor cache in optimization)
+**Meaning:** The small fast memory near the CPU that compilers try to use well. Loop reordering, tiling, field layout and code placement aim to reuse data and instructions while they are still cached, because fetching from main memory is far slower.
+**Usage:** "Interchange the loops so we walk the array row by row and stop missing the cache."
+**Related:** data locality, loop tiling, cache miss, code layout
+**Plain:** The processor keeps recently used things close by. A compiler arranges the work so that the next thing needed is usually already there.
+**Simple:** Cooking goes faster when you use each spice several times while its jar is on the counter, before putting it back.

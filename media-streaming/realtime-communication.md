@@ -741,3 +741,199 @@
 **Related:** SIP signalling, Opus, sampling rate
 **Plain:** The classic sound format of telephone calls. It works almost everywhere but sounds muffled.
 **Simple:** Listening to an orchestra through a closed door: you follow the tune, but the sparkle is gone.
+
+### active speaker detection
+**Meaning:** Working out who is talking in a call, usually from audio levels reported with each packet, smoothed so a cough doesn't take over. The result drives highlighting, layout and which video streams a media server forwards in high quality.
+**Usage:** "Active speaker detection keeps jumping to the guy with the mechanical keyboard."
+**Related:** gallery view and speaker view, room (call room), mute (track disabled vs track stopped)
+**Plain:** The call software notices who is speaking and puts that person in the spotlight.
+**Simple:** A camera operator at a panel turning toward whoever has just started talking.
+
+### gallery view and speaker view
+**Meaning:** Two common call layouts. Gallery view shows many participants as equal tiles, and speaker view shows one large with the rest small or hidden. The layout tells the client which resolutions to request, which saves bandwidth and decoding power.
+**Usage:** "In gallery view request the low layer for each tile, nobody needs 720p in a postage stamp."
+**Related:** active speaker detection, participant (peer), room (call room)
+**Plain:** Either everyone appears in a grid, or the person talking fills most of the screen.
+**Simple:** A class photo versus a close-up of whoever is giving the speech.
+
+### room (call room)
+**Meaning:** The logical space on a media server or signaling service that participants join, where their tracks are published and subscribed. It carries permissions and events such as joined or left, and usually closes after everyone is gone.
+**Usage:** "Both users are connected but in different rooms, check the room ID in the token."
+**Related:** participant (peer), subscriber (stream subscriber), token (playback token)
+**Plain:** The virtual meeting place of one call. People in the same one can see and hear each other.
+**Simple:** A meeting room with a number on the door: walk into the wrong one and you'll wait alone.
+
+### participant (peer)
+**Meaning:** One connected endpoint in a call, such as a person's browser, a phone or a bot, with its own published and received tracks. One human joining from two devices counts as two participants unless the app merges them.
+**Usage:** "The recorder joins as a hidden participant, so don't count it in the tile grid."
+**Related:** room (call room), mesh call (peer-to-peer call), subscriber (stream subscriber)
+**Plain:** Anyone or anything that has joined a call from one device.
+**Simple:** Every phone dialed into a conference counts as one attendee, even if two of them are on your own desk.
+
+### mute (track disabled vs track stopped)
+**Meaning:** Setting a track's enabled property to false keeps the device open and sends silence or black, so unmuting is instant. Calling stop() ends the track and releases the device, turning off its indicator, and a new getUserMedia call is needed to resume.
+**Usage:** "Users complain the camera light stays on when muted, stop the video track instead of disabling it."
+**Related:** media permission denied (NotAllowedError in getUserMedia), device in use (NotReadableError), screen sharing (getDisplayMedia)
+**Plain:** Mute can mean "keep the microphone or camera open but send nothing" or "switch it off completely".
+**Simple:** Covering a phone with your hand versus hanging up: one resumes at once, the other needs a new call.
+
+### screen sharing (getDisplayMedia)
+**Meaning:** Capturing a tab, window or whole screen as a video track in a call. In browsers getDisplayMedia shows a picker every time and needs a user gesture. Text content benefits from favoring sharpness over frame rate.
+**Usage:** "Set the content hint to text on the screen share so code stays readable."
+**Related:** degradation preference, mute (track disabled vs track stopped), data track vs media track
+**Plain:** Showing others in a call what is on your screen.
+**Simple:** Turning your laptop around so the colleague across the table can see it, one window if you like.
+
+### media permission denied (NotAllowedError in getUserMedia)
+**Meaning:** getUserMedia rejects with NotAllowedError when the user or a policy blocks camera or microphone access, or an embedding iframe doesn't allow it. The app can't prompt again at will, so it should explain how to change the site permission.
+**Usage:** "The call widget gets NotAllowedError because the iframe lacks the allow attribute for camera and microphone."
+**Related:** device in use (NotReadableError), mute (track disabled vs track stopped), embed (embedded player)
+**Plain:** The call can't use your camera or microphone because access was refused.
+**Simple:** A visitor was told "no" at the door and can't keep knocking. You have to go and unlock it yourself.
+
+### device in use (NotReadableError)
+**Meaning:** getUserMedia fails with NotReadableError when permission is granted but the hardware or operating system can't deliver the camera or microphone, often because another program holds it or a driver is stuck. Offer another device and a retry.
+**Usage:** "NotReadableError on Windows, ask them to close the other meeting app that has the camera."
+**Related:** media permission denied (NotAllowedError in getUserMedia), participant (peer), source (input source)
+**Plain:** You allowed the camera, but the computer can't open it, frequently because another app is using it.
+**Simple:** You may borrow the bike, but someone else is out riding it right now.
+
+### echo (acoustic echo)
+**Meaning:** Callers hearing their own voice back, because sound from the far end's loudspeaker enters that microphone and is sent again. Echo cancellation subtracts the known playback signal. Headphones avoid it, and two devices in one room commonly cause it.
+**Usage:** "The echo is coming from whoever is on speakers, not from the person hearing it."
+**Related:** double talk, RNNoise, barge-in, mute (track disabled vs track stopped)
+**Plain:** You hear yourself a moment later because the other side's speaker is picked up by their microphone.
+**Simple:** Shouting near a cliff: your own words bounce off the far wall and come back to you.
+
+### double talk
+**Meaning:** Moments when both ends of a call speak at once. The echo canceller must remove the loudspeaker signal while keeping the local voice, and a poor one clips or ducks speech, making the call feel like a walkie-talkie.
+**Usage:** "Their headsets are fine, but on the speakerphone double talk cuts one side off."
+**Related:** echo (acoustic echo), barge-in, latency (stream latency)
+**Plain:** Two people talking at the same time in a call, which the software has trouble handling.
+**Simple:** Wiping the neighbor's radio out of a recording while your friend is singing over it, without losing the friend.
+
+### robotic voice (choppy audio)
+**Meaning:** Speech that sounds metallic, stretched or broken because audio packets are lost or arrive late and the receiver invents or speeds up sound to cover the gaps. Check packet loss, jitter and CPU load before blaming the microphone.
+**Usage:** "Robotic voice only on the train, that's packet loss, not our codec."
+**Related:** RTP sequence number, webrtc-internals, stable connection (wired vs Wi-Fi streaming)
+**Plain:** Voices turn strange and stuttery because bits of sound go missing on the way.
+**Simple:** Reading a letter with words blotted out and guessing them: it comes out halting and a bit odd.
+
+### push-to-talk voice chat
+**Meaning:** Voice chat that transmits only while a button or key is held. It keeps keyboard noise, echo and side conversations out, which suits games and dispatch use. Apps often keep capture open and toggle sending, so the first syllable isn't lost.
+**Usage:** "Bind push-to-talk to a thumb button so you're not broadcasting your chips."
+**Related:** mute (track disabled vs track stopped), VoIP (voice over IP), echo (acoustic echo)
+**Plain:** Others hear you only while you hold a button down.
+**Simple:** A walkie-talkie: squeeze to speak, let go to listen.
+
+### mesh call (peer-to-peer call)
+**Meaning:** A call design where every participant sends media directly to every other. No media server is needed, but each client encodes and uploads separate copies, so bandwidth and CPU grow with group size and it suits only a few people.
+**Usage:** "The mesh call dies at six people, move to an SFU."
+**Related:** participant (peer), trickle ICE, end-to-end encrypted call (E2EE)
+**Plain:** Everyone in a call sends their picture straight to everyone else, which only works for small groups.
+**Simple:** Telling news by phoning each friend one after another: fine for three, exhausting for thirty.
+
+### ICE connection state (checking, connected, failed)
+**Meaning:** The WebRTC property showing progress in finding a working network path: new, checking, connected, completed, disconnected, failed or closed. Disconnected may recover by itself, while failed usually calls for an ICE restart or a missing TURN server.
+**Usage:** "It sits in checking and then goes to failed on the office network, we need TURN over TCP."
+**Related:** trickle ICE, webrtc-internals, mesh call (peer-to-peer call)
+**Plain:** A status that tells you whether two devices in a call have managed to reach each other. ICE means Interactive Connectivity Establishment.
+**Simple:** A phone display saying dialing, connected or call failed.
+
+### trickle ICE
+**Meaning:** Sending each network candidate to the other peer as soon as it is found, instead of waiting until gathering finishes. Connectivity checks can start earlier and calls connect faster. Candidates that arrive before the remote description is set must be queued.
+**Usage:** "Calls take five seconds to connect, we're not using trickle ICE."
+**Related:** ICE connection state (checking, connected, failed), participant (peer), time to first frame (TTFF)
+**Plain:** The devices share possible routes to each other one by one as they find them, so the call starts sooner.
+**Simple:** Texting a friend each possible meeting spot as you think of it, so they can start checking right away.
+
+### webrtc-internals
+**Meaning:** The diagnostic page at chrome://webrtc-internals showing every peer connection's API calls, ICE candidates, and live graphs of bitrate, packet loss, frame rate and more. It can export a dump to attach to a bug report.
+**Usage:** "Open webrtc-internals before joining and send me the dump after the freeze."
+**Related:** ICE connection state (checking, connected, failed), robotic voice (choppy audio), degradation preference
+**Plain:** A hidden page in the Chrome browser that shows what is happening inside a video call, with charts.
+**Simple:** A mechanic's diagnostic screen plugged into a car while the engine runs.
+
+### end-to-end encrypted call (E2EE)
+**Meaning:** A call where media is encrypted so only participants hold the keys. With a forwarding server, ordinary WebRTC encryption ends at the server, so an extra layer encrypts frames before sending, which rules out server-side recording, transcription and mixing of content.
+**Usage:** "If we turn on E2EE, the cloud recording button has to go."
+**Related:** mesh call (peer-to-peer call), room (call room), PSTN gateway (dial-in number)
+**Plain:** Only the people in the call can understand the sound and picture, not even the company passing them along.
+**Simple:** The courier carries a locked box to your friend and has no key to it.
+
+### data track vs media track
+**Meaning:** A media track carries audio or video through codecs that prefer timeliness over perfect delivery. A data channel, called a data track by some services, carries arbitrary messages such as chat or cursor positions, with configurable ordering and retransmission.
+**Usage:** "Send the drawing strokes over a data track, don't encode them into the video."
+**Related:** screen sharing (getDisplayMedia), room (call room), timestamp
+**Plain:** In a call, one lane carries sound and picture and another carries small messages.
+**Simple:** On a video call you talk out loud and also paste a link in the side chat.
+
+### Agora, Twilio and Daily (CPaaS video)
+**Meaning:** Vendors offering real-time voice or video as a service: SDKs and hosted media servers that an app integrates and pays for by usage. They handle scaling and global routing, while the app keeps control of users, tokens and interface.
+**Usage:** "Use a CPaaS video SDK for the first release and revisit our own SFU later."
+**Related:** SDK (player SDK, streaming SDK), libwebrtc, Pion, room (call room)
+**Plain:** Companies that rent out the call technology so an app can add video chat without building it. CPaaS means communications platform as a service.
+**Simple:** Renting a fully equipped stage for your show instead of building a theater.
+
+### Pion
+**Meaning:** An open-source WebRTC implementation written in pure Go, used to build media servers, bots, gateways and test tools. It exposes the protocol pieces to server code and doesn't capture or encode media by itself.
+**Usage:** "Write the recording bot with Pion, no need to run a headless browser."
+**Related:** libwebrtc, data track vs media track, gateway (media gateway)
+**Plain:** A free code library that lets programs written in the Go language join or serve live calls.
+**Simple:** A box of well-made plumbing parts: you build your own water system, but bring your own water.
+
+### libwebrtc
+**Meaning:** The native C++ WebRTC implementation maintained mainly by Google, used in Chromium and other browsers and embedded in mobile and desktop apps. It includes codecs, echo cancellation and congestion control, and is large and fiddly to build.
+**Usage:** "Pin the libwebrtc version, their API changes broke our Android build twice."
+**Related:** Pion, webrtc-internals, echo (acoustic echo)
+**Plain:** The main ready-made engine behind live calls in many browsers and apps.
+**Simple:** A complete car engine that many manufacturers put under their own bodywork.
+
+### VoIP (voice over IP)
+**Meaning:** Carrying phone-style voice calls as packets over IP networks, often with SIP for setup and RTP for audio. In call apps it means dealing with codecs, jitter buffers, echo and ways to reach the ordinary phone network.
+**Usage:** "Our VoIP calls sound fine on Wi-Fi but break up when the phone switches to mobile data."
+**Related:** PSTN gateway (dial-in number), DTMF, robotic voice (choppy audio)
+**Plain:** Phone calls that travel over the internet instead of old telephone lines. IP means internet protocol.
+**Simple:** Your voice is chopped into tiny parcels, mailed at high speed and reassembled at the other end.
+
+### PSTN gateway (dial-in number)
+**Meaning:** A service bridging the public switched telephone network and an internet call, so someone can join by dialing a number. It converts signaling and narrowband phone audio, and the phone leg can't be covered by the call's end-to-end encryption.
+**Usage:** "Add a dial-in through the PSTN gateway for people stuck driving with bad data."
+**Related:** VoIP (voice over IP), DTMF, gateway (media gateway)
+**Plain:** A bridge that lets an ordinary telephone join an online meeting by calling a number. PSTN is the traditional phone network.
+**Simple:** An interpreter at the door who lets a guest speaking "telephone" join a party speaking "internet".
+
+### DTMF
+**Meaning:** Dual-tone multi-frequency signaling, the key tones of a phone pad, each a pair of frequencies. In internet calls they are usually sent as separate telephone events instead of audio, so compression doesn't distort them, to drive menus and enter codes.
+**Usage:** "The menu ignores key presses because DTMF is going in-band through a lossy codec."
+**Related:** PSTN gateway (dial-in number), VoIP (voice over IP), RTP payload type
+**Plain:** The beeps you hear when pressing phone keys, which tell automated menus what you chose.
+**Simple:** Press 1 for billing: each key plays its own little chord that the machine recognizes.
+
+### real-time voice agent (voice AI pipeline)
+**Meaning:** Software that joins a call and converses: it detects speech, transcribes it, generates a reply and speaks it, either as chained stages or one speech-to-speech model. Keeping each stage streaming and handling interruptions decide whether it feels natural.
+**Usage:** "The voice agent waits a full second after I stop, tune the turn detection."
+**Related:** barge-in, latency budget, echo (acoustic echo), speech-to-text for captions (ASR)
+**Plain:** A computer program you can talk to on a call, which listens and answers out loud.
+**Simple:** A phone receptionist made of software: it hears your question, works out an answer and says it back.
+
+### barge-in
+**Meaning:** A caller starting to speak while a voice system is still talking. The system must detect real speech despite its own echo, stop playback immediately, drop queued audio and remember how much the caller actually heard.
+**Usage:** "Barge-in triggers on coughs, raise the speech detection threshold."
+**Related:** real-time voice agent (voice AI pipeline), double talk, echo (acoustic echo)
+**Plain:** Interrupting a talking machine, which should then stop and listen.
+**Simple:** You cut off a long phone menu by saying "billing", and it hushes at once.
+
+### degradation preference
+**Meaning:** A WebRTC sender setting saying what to sacrifice when bandwidth or CPU runs short: maintain-framerate lowers resolution, maintain-resolution lowers frame rate, and balanced trades some of both. Slides want sharpness, moving people usually want smoothness.
+**Usage:** "Set degradation preference to maintain-resolution for screen share."
+**Related:** screen sharing (getDisplayMedia), webrtc-internals, motion smoothness (24 vs 60 fps look)
+**Plain:** A choice about what should suffer first on a weak connection: a sharp picture or smooth movement.
+**Simple:** Low on time, you either write fewer pages neatly or all the pages in a scrawl.
+
+### RNNoise
+**Meaning:** A small open-source noise suppression library that combines classic signal processing with a recurrent neural network. It runs in real time on ordinary CPUs and removes steady and changing background noise from speech, but is not meant for music.
+**Usage:** "Turn on RNNoise in the mic filters, it kills the fan hum."
+**Related:** echo (acoustic echo), push-to-talk voice chat, OBS plugin
+**Plain:** A free tool that cleans background noise out of your voice while you speak.
+**Simple:** A sieve that lets your words through and catches the hum of the fan and the clatter behind you.

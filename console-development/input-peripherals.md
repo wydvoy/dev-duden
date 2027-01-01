@@ -120,3 +120,262 @@ Terms for controllers, haptics and other console input devices.
 **Related:** NFC / RFID, touchpad and touchscreen input, downloadable content
 **Plain:** Placing a small toy figure on the controller to unlock something in the game.
 **Simple:** Tapping a hotel key card on the lift panel to reach your own floor.
+
+### gamepad (controller)
+**Meaning:** The main input device of a console, with sticks, D-pad, face buttons, bumpers and triggers. Console games are designed so every function, including menus and text entry, works with it alone.
+**Usage:** "Every screen has to be usable with just the gamepad, there's no mouse on the sofa."
+**Related:** analog stick (thumbstick), face buttons, button mapping (input mapping), user-controller pairing (controller-to-user association)
+**Plain:** A gamepad is the handheld device with sticks and buttons used to play.
+**Simple:** A TV remote for games: everything you want to do has to be reachable with the keys on it.
+
+### analog stick (thumbstick)
+**Meaning:** A small stick reporting two axis values, so a game knows both direction and how far it is pushed. Console games use it for movement and camera and must apply dead zones and curves.
+**Usage:** "A gentle push on the left stick should walk, a full push should run."
+**Related:** dead zone (stick dead zone), response curve (stick sensitivity curve), stick drift (analog drift), Hall effect stick (magnetic analog stick)
+**Plain:** It is the little thumb lever on a controller that you can tilt in any direction, gently or all the way.
+**Simple:** A tap handle: a small turn gives a trickle, a full turn gives a strong stream.
+
+### trigger (analog trigger)
+**Meaning:** A lower shoulder control that reports how far it is pulled, typically as a value from released to fully pressed. Games use it for throttle or braking, or apply a threshold to treat it as a button.
+**Usage:** "Feed the right trigger value straight into the throttle, don't treat it as on or off."
+**Related:** bumper (shoulder button), adaptive triggers, axis value (raw input value), impulse triggers (trigger rumble)
+**Plain:** It is the button under your index finger that notices whether you squeeze a little or a lot.
+**Simple:** The gas pedal in a car: press lightly to creep, press hard to speed up.
+
+### bumper (shoulder button)
+**Meaning:** The digital button above each trigger, labeled L1 and R1 on PlayStation, LB and RB on Xbox and L and R on Nintendo. It is only pressed or not, and often switches weapons or menu tabs.
+**Usage:** "Put tab switching on the bumpers, the triggers are already zooming the map."
+**Related:** trigger (analog trigger), face buttons, button mapping (input mapping), button prompt (input glyph)
+**Plain:** Bumpers are the two small buttons at the top edge of a controller, under your index fingers.
+**Simple:** A light switch: it is either on or off, unlike the dimmer-style trigger below it.
+
+### D-pad (directional pad)
+**Meaning:** The cross-shaped digital control for up, down, left and right. Console games use it for menu navigation, quick item slots and precise steps, usually alongside the left stick.
+**Usage:** "Menus need to move with both the D-pad and the stick, testers always try both."
+**Related:** analog stick (thumbstick), face buttons, fight stick (arcade stick), gamepad (controller)
+**Plain:** The D-pad (directional pad) is the plus-shaped button for moving in four directions.
+**Simple:** The arrow keys on a keyboard, arranged as a cross under one thumb.
+
+### face buttons
+**Meaning:** The four main buttons under the right thumb. PlayStation labels them with shapes, Xbox and Nintendo with A, B, X and Y in different positions, so code should address them by position and show platform-correct icons.
+**Usage:** "Bind jump to the bottom face button, not to the letter A."
+**Related:** confirm and cancel button convention (button swap), button prompt (input glyph), button mapping (input mapping), SDL gamepad support (SDL controller mapping)
+**Plain:** These are the four round buttons on the right side of a controller that do the main actions.
+**Simple:** "The top left drawer" means the same in every kitchen, while what is written on the label may differ.
+
+### confirm and cancel button convention (button swap)
+**Meaning:** Which face button accepts and which goes back. Nintendo confirms with the right button, Xbox and PS5 with the bottom one, and older Japanese PlayStation releases used Circle. Games follow the platform's convention.
+**Usage:** "On Switch the menus accept with B, the confirm and cancel swap never made it into the port."
+**Related:** face buttons, input requirements, button prompt (input glyph), locale and region handling (system locale)
+**Plain:** Different consoles use different buttons for "yes" and "back", and a game should do what that console's owners expect.
+**Simple:** Drivers expect the same pedal layout in every car; swap two and everyone presses the wrong one.
+
+### dead zone (stick dead zone)
+**Meaning:** A small range around a stick's center that the game ignores, because worn or imperfect sticks rarely rest at exactly zero. Too large feels sluggish; too small lets the camera or character drift.
+**Usage:** "Make the dead zone adjustable, players with worn pads are seeing the camera creep."
+**Related:** stick drift (analog drift), axis value (raw input value), response curve (stick sensitivity curve), analog stick (thumbstick)
+**Plain:** The game pretends a tiny nudge of the stick didn't happen, so nothing moves by itself.
+**Simple:** A doorbell that ignores a fly landing on it and rings only for a real press.
+
+### response curve (stick sensitivity curve)
+**Meaning:** A function that converts how far a stick is tilted into movement or turn speed. A curve that starts gently gives fine aiming near the center while keeping fast turns at the edge.
+**Usage:** "The camera feels twitchy, try a curve with less speed in the first half of the stick."
+**Related:** dead zone (stick dead zone), analog stick (thumbstick), aim assist, axis value (raw input value)
+**Plain:** It decides how fast something moves for each amount you push the stick.
+**Simple:** A shower knob where the first turn changes the temperature only slightly, and the last part changes it a lot.
+
+### axis value (raw input value)
+**Meaning:** The number an SDK reports for one stick direction or trigger, often between -1 and 1 or 0 and 1. The game applies its own dead zone, curve and scaling before using it.
+**Usage:** "Log the raw axis value, I think this pad never returns to zero."
+**Related:** dead zone (stick dead zone), response curve (stick sensitivity curve), input polling (controller state read), analog stick (thumbstick)
+**Plain:** It is the number telling the game exactly how far a stick or trigger is moved right now.
+**Simple:** Like a bathroom scale reading: the plain number, before anyone decides what it means.
+
+### polling rate
+**Meaning:** How many times per second a controller reports or is asked for its state, measured in hertz. It differs between devices and between wired and wireless links, and affects input delay and motion precision.
+**Usage:** "The pad reports much faster than we render, so don't throw away the gyro samples in between."
+**Related:** input polling (controller state read), input latency (system latency), motion sensor (gyroscope, accelerometer), frame rate (FPS target)
+**Plain:** It is how often the controller tells the console what you are doing.
+**Simple:** A parent checking on a child every minute notices trouble sooner than one checking every ten.
+
+### input polling (controller state read)
+**Meaning:** Code reading the current state of buttons, sticks and triggers, typically once per frame or on a separate thread. Reading as late as possible before game logic reduces the delay between press and reaction.
+**Usage:** "Move the input polling to right before the simulation step and you save almost a frame of lag."
+**Related:** polling rate, edge detection (pressed this frame), input latency (system latency), input services (platform input)
+**Plain:** The game keeps asking the controller which buttons are down at this moment.
+**Simple:** A waiter who takes the order just before the kitchen starts cooking, not long in advance.
+
+### edge detection (pressed this frame)
+**Meaning:** Comparing this frame's button state with the previous one to tell a new press or release from a held button. Without it, one press can confirm several menus in a row.
+**Usage:** "The dialog closes instantly because we check held instead of pressed this frame."
+**Related:** input polling (controller state read), input buffering, button mapping (input mapping), axis value (raw input value)
+**Plain:** The game notices the moment a button goes down, not just that it is being held.
+**Simple:** A visitor counter counts each person walking through the door once, not every second they stand in it.
+
+### input buffering
+**Meaning:** Remembering a button press for a few frames and carrying it out as soon as the character is able. It makes combos and jumps feel fair despite tight timing and some display delay.
+**Usage:** "Buffer the jump for a few frames so pressing it just before landing still works."
+**Related:** edge detection (pressed this frame), input latency (system latency), responsiveness (system responsiveness), game mode (TV game mode)
+**Plain:** If you press a button a tiny bit too early, the game remembers it and does it at the right moment.
+**Simple:** You press the elevator button while the doors are still closing, and it remembers your floor.
+
+### button mapping (input mapping)
+**Meaning:** The table that connects physical controls to game actions such as jump or interact. Keeping game code on actions lets each console use its own layout and prompts without changing logic.
+**Usage:** "Don't check for the Cross button in gameplay code, go through the input mapping."
+**Related:** control remapping (rebinding), button prompt (input glyph), platform abstraction layer, face buttons
+**Plain:** It is the list saying which button does what in the game.
+**Simple:** A label sheet for a fuse box: change the label list and the rest of the house wiring stays.
+
+### control remapping (rebinding)
+**Meaning:** A settings feature that lets players assign actions to other buttons. It is an important accessibility option, must avoid conflicts that lock someone out of menus and should update on-screen prompts.
+**Usage:** "After rebinding dodge, the tutorial still shows the old button."
+**Related:** button mapping (input mapping), accessibility requirements, adaptive controller (accessibility controller), button prompt (input glyph)
+**Plain:** Players can change which button does which action to suit their hands.
+**Simple:** Rearranging the apps on your phone so the ones you use most sit under your thumb.
+
+### button prompt (input glyph)
+**Meaning:** The on-screen icon telling players what to press. Console games must show the symbols of the controller in use, switch them when the device changes and use the platform holder's approved names and art.
+**Usage:** "Swap the glyphs when the player picks up a different controller, not only at boot."
+**Related:** face buttons, control remapping (rebinding), advertising and branding rules, Steam Input
+**Plain:** It is the little picture of a button on screen that says "press this now".
+**Simple:** A sign showing the exact kind of key you need, not a key from another building.
+
+### rumble (vibration)
+**Meaning:** Vibration from motors inside a controller, set by strength and duration to mark hits, engines or explosions. Games need an option to turn it off and should stop it when paused or suspended.
+**Usage:** "The pad keeps rumbling on the pause screen, zero the motors when we lose focus."
+**Related:** haptic feedback, impulse triggers (trigger rumble), HD haptics (voice-coil haptics, HD Rumble), suspend/resume semantics
+**Plain:** The controller shakes in your hands when something happens in the game.
+**Simple:** A phone buzzing in your pocket, only here it buzzes harder for a crash than for a bump.
+
+### adaptive triggers
+**Meaning:** Triggers on the PS5 DualSense whose resistance a game can change while playing, such as a stiffening bowstring, a jammed weapon or a brake pedal. Players can weaken or disable the effect in system settings.
+**Usage:** "Give the rifle a clear break point in the adaptive trigger, but never require force to progress."
+**Related:** DualSense, trigger (analog trigger), haptic feedback, accessibility requirements
+**Plain:** The buttons under your fingers can become harder to press to match what happens in the game.
+**Simple:** Squeezing a brake lever on a bicycle, you feel it push back more the further you pull.
+
+### haptic feedback
+**Meaning:** Precise, varied vibration that conveys textures and events, such as rain, gravel or a sword strike, through actuators in controllers like the DualSense. It is often authored as waveforms, much like audio.
+**Usage:** "The sound designer is authoring haptic feedback for each surface the player walks on."
+**Related:** rumble (vibration), HD haptics (voice-coil haptics, HD Rumble), DualSense, adaptive triggers
+**Plain:** Haptic means related to touch: the controller makes fine little vibrations that feel different for different things.
+**Simple:** With your eyes closed, you can tell whether a finger taps, scratches or drums on your palm.
+
+### gyro aiming (motion controls)
+**Meaning:** Aiming or turning the camera by tilting the controller, read from its gyroscope. Players often combine it with the right stick, using the stick for large turns and the gyro for fine correction.
+**Usage:** "Add a sensitivity slider and a button to pause gyro aiming so players can recenter."
+**Related:** motion sensor (gyroscope, accelerometer), aim assist, analog stick (thumbstick), response curve (stick sensitivity curve)
+**Plain:** You turn the controller itself a little to point where you want in the game.
+**Simple:** Nudging a flashlight to move the spot of light exactly onto something.
+
+### motion sensor (gyroscope, accelerometer)
+**Meaning:** Sensors in most current console controllers: the gyroscope measures rotation speed and the accelerometer measures acceleration including gravity. Games combine them to estimate how the pad is being held and moved.
+**Usage:** "Use the accelerometer to correct gyro drift, otherwise the steering slowly goes off center."
+**Related:** gyro aiming (motion controls), camera accessory (motion camera), polling rate, calibration
+**Plain:** Tiny parts inside the controller notice when you tilt, turn or shake it.
+**Simple:** The same thing that makes your phone picture flip when you turn the phone sideways.
+
+### aim assist
+**Meaning:** Help that makes stick aiming at targets easier, for example by slowing the crosshair near an enemy or pulling gently toward it. Cross-play games often tune or restrict it to keep matches with mouse players fair.
+**Usage:** "Lower the aim assist slowdown in ranked, mouse players say pads stick to them."
+**Related:** response curve (stick sensitivity curve), cross-play matchmaking pool, gyro aiming (motion controls), analog stick (thumbstick)
+**Plain:** The game gives a small helping hand when you aim with a thumb stick.
+**Simple:** Bumpers in a bowling lane that nudge a slightly crooked ball back toward the pins.
+
+### controller battery level
+**Meaning:** The remaining charge of a wireless controller, shown by the system and on some platforms readable by games. A game should cope calmly when a pad runs empty, by pausing and asking for reconnection.
+**Usage:** "If the battery dies mid-race, pause and show the reconnect screen."
+**Related:** controller disconnect (pad disconnect handling), controller pairing (Bluetooth pairing), system overlay (guide button, home menu), battery level API (handheld power state)
+**Plain:** It shows how much power the wireless gamepad has left.
+**Simple:** The fuel gauge of a car: you want warning before you stop in the middle of the road.
+
+### controller pairing (Bluetooth pairing)
+**Meaning:** Linking a wireless controller to a console so the two remember each other, through a cable, a sync button or Bluetooth depending on the platform. It is separate from assigning that controller to a user in a game.
+**Usage:** "The kit doesn't see the pad, plug it in with a cable once to pair it."
+**Related:** user-controller pairing (controller-to-user association), wireless dongle (controller adapter), controller disconnect (pad disconnect handling), detachable controllers (Joy-Con)
+**Plain:** You introduce the controller to the console once, so it can connect wirelessly afterwards.
+**Simple:** Saving a friend's number in your phone so you can reach them again without asking.
+
+### wireless dongle (controller adapter)
+**Meaning:** A small USB receiver that connects wireless controllers or headsets to a console or PC using their own radio link or Bluetooth. Consoles accept only approved devices, so unofficial adapters may stop working after system updates.
+**Usage:** "The tester's pad goes through a third-party dongle, retest with a direct connection."
+**Related:** third-party controller (licensed accessory), controller pairing (Bluetooth pairing), input latency (system latency), system software update (OS update)
+**Plain:** A dongle is a tiny plug-in receiver that lets a wireless controller talk to a machine.
+**Simple:** A travel adapter for plugs: it joins two things that wouldn't fit together directly.
+
+### fight stick (arcade stick)
+**Meaning:** A controller with an arcade-style joystick and large buttons, popular for fighting games. It usually appears to the console as a gamepad with digital directions only, so games must not require analog sticks.
+**Usage:** "Character select doesn't respond to the fight stick because we only read the left analog stick."
+**Related:** D-pad (directional pad), third-party controller (licensed accessory), input buffering, button mapping (input mapping)
+**Plain:** It is a box with a joystick and big buttons, like on an old arcade machine.
+**Simple:** A full-size piano keyboard next to a phone app: same notes, but your hands have real keys to hit.
+
+### light gun
+**Meaning:** A gun-shaped pointer that older consoles used for shooting games, detecting where it aimed from the light of a CRT screen. It doesn't work that way on modern flat TVs, so re-releases map it to sticks, motion or pointers.
+**Usage:** "The original relies on light gun timing, our re-release has to fake it with gyro aiming."
+**Related:** gyro aiming (motion controls), NTSC and PAL timing (60 Hz and 50 Hz versions), emulator (development emulator), camera accessory (motion camera)
+**Plain:** It is a toy-like gun you point at the TV to shoot things in old games.
+**Simple:** The gun looks for a flash at the spot it faces, much as your eye catches a camera flash in a dark room.
+
+### dance mat and instrument controllers
+**Meaning:** Special input devices for rhythm and party games, such as floor mats, toy guitars and drum kits. Games need per-device mapping and timing calibration, and console support depends on approved hardware.
+**Usage:** "Add a calibration screen, the drum kit hits register late on this TV."
+**Related:** third-party controller (licensed accessory), input latency (system latency), game mode (TV game mode), button mapping (input mapping)
+**Plain:** These are controllers shaped like something else: a mat you step on or a pretend instrument you play.
+**Simple:** Practicing on a floor piano: your feet press the keys instead of your fingers.
+
+### headset and microphone (headset jack)
+**Meaning:** Audio hardware for private game sound and voice chat, connected by a controller jack, USB or wireless. The system routes audio and handles mute and permissions, and games react to devices being added or removed.
+**Usage:** "Unplugging the headset mid-match left voice chat playing nowhere, handle the device change."
+**Related:** voice chat (platform voice), audio requirements, party (voice party, group chat), privacy settings (data preferences)
+**Plain:** Headphones with a microphone let you hear the game privately and talk to other players.
+**Simple:** A phone headset: you hear the other side in your ears and they hear you through the little mic.
+
+### camera accessory (motion camera)
+**Meaning:** A camera connected to a console to track a player's body or head, or to show their face while streaming. Games using it need permission, must handle poor lighting and should work without it where possible.
+**Usage:** "The motion camera loses the player in a dim room, show a hint about lighting."
+**Related:** motion sensor (gyroscope, accelerometer), broadcasting (live streaming from console), privacy requirements (user data requirements), PlayStation VR2 (PS VR2)
+**Plain:** It is a camera for the console that can see your movements or put your face on a live stream.
+**Simple:** A mirror that watches you dance and lets the game copy your steps.
+
+### HOTAS (hands on throttle-and-stick)
+**Meaning:** A flight control set with a joystick in one hand and a throttle in the other. Some console flight and space games support licensed models, which add many axes and buttons that need their own mapping.
+**Usage:** "The HOTAS throttle reads inverted, let players flip each axis in settings."
+**Related:** axis value (raw input value), button mapping (input mapping), force feedback wheel (sim racing wheel, FFB), third-party controller (licensed accessory)
+**Plain:** HOTAS (hands on throttle-and-stick) is a pretend cockpit control set for flying games.
+**Simple:** Like a pilot: one hand steers with the stick, the other pushes the lever for speed.
+
+### XInput
+**Meaning:** Microsoft's simple Windows interface for Xbox-style controllers, reporting buttons, sticks, triggers and vibration for up to four pads. Newer console-style code on Microsoft platforms often uses GameInput instead.
+**Usage:** "The PC build only uses XInput, so PlayStation pads aren't detected without a wrapper."
+**Related:** GameInput (Microsoft GameInput API), DirectInput (DInput), Xbox Wireless Controller, SDL gamepad support (SDL controller mapping)
+**Plain:** XInput is a standard way for Windows games to read an Xbox-type controller.
+**Simple:** A form with fixed boxes: easy to fill in for one controller shape, with no room for extra gadgets.
+
+### SDL gamepad support (SDL controller mapping)
+**Meaning:** The part of SDL that presents many controllers as one standard layout, using a database that maps each device's raw inputs. Games code against positions and can still ask which type of pad is connected for prompts.
+**Usage:** "This odd pad has its buttons scrambled, add a mapping string for SDL."
+**Related:** SDL (Simple DirectMedia Layer on consoles), Steam Input, button mapping (input mapping), button prompt (input glyph)
+**Plain:** A free software library translates many different controllers into one common layout for the game.
+**Simple:** An interpreter who turns many accents into one language, so the listener only needs to learn that one.
+
+### split-screen input routing
+**Meaning:** Delivering each controller's input to the right local player and screen section. On consoles each pad may be tied to a user profile, so joining, leaving and reconnecting must keep players and saves matched.
+**Usage:** "When player two reconnects they take over player one's car, fix the routing by device ID."
+**Related:** user-controller pairing (controller-to-user association), local multiplayer (multiple local users), split-screen rendering cost, controller disconnect (pad disconnect handling)
+**Plain:** When several people play on one screen, each controller must move only its own character.
+**Simple:** A hotel switchboard connecting each call to the right room.
+
+### third-party controller (licensed accessory)
+**Meaning:** A controller or accessory made by a company other than the platform holder, under a license that lets it authenticate with the console. Features such as motion or trigger effects can differ or be missing.
+**Usage:** "This licensed pad has no motion sensor, so don't hide the only way to aim behind gyro."
+**Related:** wireless dongle (controller adapter), fight stick (arcade stick), feature detection (capability detection), rear paddles (back buttons, grip buttons)
+**Plain:** It is a gamepad from another brand that the console maker has approved.
+**Simple:** A phone charger from another company that carries the official approval mark, but may lack fast charging.
+
+### game mode (TV game mode)
+**Meaning:** A television setting that skips most picture processing to reduce delay between a button press and the image. Consoles can request it automatically over HDMI on supporting TVs.
+**Usage:** "Before you file an input lag bug, check that the test TV is in game mode."
+**Related:** auto low latency mode (ALLM), input latency (system latency), variable refresh rate (VRR), display output (AV output, video output)
+**Plain:** It is a TV setting that shows the game's picture sooner, so controls feel quicker.
+**Simple:** Sending a photo straight away instead of first adding filters to it.

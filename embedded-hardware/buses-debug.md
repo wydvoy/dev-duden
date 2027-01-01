@@ -566,3 +566,353 @@
 **Related:** UDS, ECU, CAN, Telemetry
 **Plain:** A socket in most modern cars where a reader can be plugged in to see what is wrong.
 **Simple:** The little hatch where the meter reader checks your electricity use.
+
+### bus (communication bus)
+**Meaning:** A set of shared signal lines that several chips or devices use to exchange data, with rules for who may transmit and when. I2C, SPI, CAN and RS-485 are common examples in embedded work.
+**Usage:** "Three sensors hang on the same bus, so one bad wire takes all of them down."
+**Related:** I2C, SPI, CAN bus, bus contention
+**Plain:** Wires that several electronic parts share to pass information to each other, taking turns.
+**Simple:** Like one hallway connecting many rooms: everyone uses it, so you need manners about who walks when.
+
+### serial communication
+**Meaning:** Sending data one bit after another over a single line or a pair, instead of many bits side by side. On microcontrollers "serial" often means the UART link used for logging and talking to a PC.
+**Usage:** "Print the sensor values over serial so we can see what the board reads."
+**Related:** UART, baud rate, serial vs parallel interface, SPI
+**Plain:** Passing information along a wire one tiny piece at a time, very quickly.
+**Simple:** Like people going through a narrow door in single file: one after another, but the line moves fast.
+
+### serial vs parallel interface
+**Meaning:** A serial interface moves bits in sequence over few wires, while a parallel one sends several bits at once over many lines. Serial saves pins and routing, and parallel can reach high throughput at lower clock rates, as on some displays and memories.
+**Usage:** "The parallel display is faster, but it eats twelve pins we don't have."
+**Related:** SPI, parallel RGB interface (8080 display bus), serial communication, length matching (trace tuning)
+**Plain:** The choice between sending information through a few wires in turn or through many wires side by side. Fewer wires are simpler.
+**Simple:** One checkout lane needs one cashier. Eight lanes move more shoppers at once but take much more room.
+
+### synchronous vs asynchronous communication
+**Meaning:** Synchronous links such as SPI and I2C carry a clock line that tells the receiver when to read each bit. Asynchronous links such as UART have no clock, so both ends must agree on the speed and resynchronize at every start bit.
+**Usage:** "UART is asynchronous, so a sloppy internal oscillator can corrupt bytes, while SPI wouldn't care."
+**Related:** baud rate, UART, SPI, clock skew (sampling edge error)
+**Plain:** Either one side sends a ticking signal so the other knows when to look, or both agree on a speed beforehand.
+**Simple:** Rowers can follow a drummer's beat, or agree on a tempo before starting and each count for themselves.
+
+### TX and RX (crossed wires)
+**Meaning:** TX is a device's transmit pin and RX its receive pin. In a UART link one side's TX goes to the other's RX and back, with a shared ground, although some modules label pins from the host's point of view.
+**Usage:** "No data at all? Swap TX and RX, it's the first thing to try."
+**Related:** UART, serial communication, ground reference, level shifter
+**Plain:** One pin talks and one listens. The talking pin of one device must connect to the listening pin of the other.
+**Simple:** Two people on tin-can phones: your mouth cup leads to their ear cup, never mouth to mouth.
+
+### master and slave (controller and target, peripheral)
+**Meaning:** Roles on a bus: one side starts transfers and usually provides the clock, and the other responds when addressed or selected. Newer documents use controller and target or peripheral, but older datasheets and pin names still say master and slave.
+**Usage:** "The microcontroller is the controller here, the sensor only answers when asked."
+**Related:** I2C, SPI, chip select, I2C address (7-bit address)
+**Plain:** One device leads the conversation and asks, and the other waits and answers.
+**Simple:** A teacher calls on a student by name, and only that student replies while the others stay quiet.
+
+### MOSI, MISO and SCK (SPI pins)
+**Meaning:** The shared SPI lines: MOSI carries data from controller to peripheral, MISO carries it back and SCK is the clock. Each peripheral also needs a chip select line, and newer names such as COPI and CIPO or SDO and SDI appear too.
+**Usage:** "Reads come back as all ones, so check that MISO is actually connected."
+**Related:** SPI, chip select, master and slave (controller and target, peripheral), logic analyzer
+**Plain:** Names for three wires: one sends data out, one brings data back and one keeps both sides in step.
+**Simple:** Like a two-lane road with a traffic light: one lane goes out, one comes back, and the light sets the pace.
+
+### I2C address (7-bit address)
+**Meaning:** The number a controller sends first to pick one device on an I2C bus, usually 7 bits followed by a read or write bit. Some datasheets quote the shifted 8-bit form, which libraries such as Arduino Wire don't expect.
+**Usage:** "The datasheet says 0xD0, but in the Wire library that's address 0x68."
+**Related:** I2C, I2C multiplexer (TCA9548A), I2C scanner, ACK and NACK
+**Plain:** A house number for each chip on a shared pair of wires, so a message reaches only the right one.
+**Simple:** Two flats with the same door number confuse the mail carrier, just as two identical sensor addresses collide on the wires.
+
+### I2C speed modes (100 kHz, 400 kHz)
+**Meaning:** Standard mode clocks I2C at up to 100 kHz and fast mode at up to 400 kHz, with faster modes on some parts. Every device on the bus and the pull-ups and wiring must cope with the chosen rate.
+**Usage:** "Drop back to 100 kHz and see if the errors stop with that long cable."
+**Related:** pull-up strength (I2C pull-up value), clock stretching, rise time and fall time, I2C
+**Plain:** The set speeds at which chips can chat over this two-wire link. Faster only works if all parts and wires can keep up.
+**Simple:** When you read a list aloud to a group, you can only go as fast as the slowest person writing it down.
+
+### I2C repeated start
+**Meaning:** A new start condition sent without a stop first, so the controller keeps the bus while changing from writing to reading. It is typically used to write a register number and then read its value in one unbroken transaction.
+**Usage:** "This sensor needs a repeated start, so call endTransmission(false) before the read."
+**Related:** I2C, peripheral register, ACK and NACK, master and slave (controller and target, peripheral)
+**Plain:** A way to ask a question and get the answer without hanging up in between.
+**Simple:** On a phone call you say "one more thing" and keep talking, so nobody else can grab the line meanwhile.
+
+### stuck bus (SDA held low)
+**Meaning:** An I2C fault where a device keeps the data line low, often because the controller reset in the middle of a read. A common recovery is to pulse SCL up to nine times and then send a stop condition, or to power cycle the device.
+**Usage:** "After a watchdog reset the bus hangs, so clock SCL nine times during startup."
+**Related:** I2C, bus contention, watchdog timer, clock stretching
+**Plain:** One chip is caught halfway through a sentence and blocks the shared wire, so nothing else can talk.
+**Simple:** Like a revolving door with someone stopped halfway: a few gentle pushes let them finish stepping out.
+
+### garbage characters in serial monitor
+**Meaning:** Unreadable symbols in the serial output, usually because the monitor's baud rate differs from the firmware's or the chip's clock is configured wrong. Bad ground, wrong voltage levels or mismatched data format settings can also cause it.
+**Usage:** "All I get is squiggles, set the monitor to 115200."
+**Related:** baud rate, UART, COM port (/dev/ttyUSB0, ttyACM0), system clock
+**Plain:** The screen shows nonsense instead of text, mostly because the two sides are talking at different speeds.
+**Simple:** A record played at the wrong speed: the song is there, but you cannot make out the words.
+
+### protocol (communication protocol)
+**Meaning:** The agreed rules for the bytes a device exchanges: message layout, order of fields and bytes, commands, replies, timing and error handling. It sits on top of a wire-level link such as UART or CAN.
+**Usage:** "Write the protocol down before both teams start coding, including what happens on a timeout."
+**Related:** packet framing (start byte, length, COBS), checksum, payload (message payload), endianness
+**Plain:** The shared rules that tell two devices how to read each other's messages.
+**Simple:** Two friends agree that one knock means yes and two mean no. Without that agreement the knocking is just noise.
+
+### packet framing (start byte, length, COBS)
+**Meaning:** Marking where each message starts and ends in a raw byte stream, for example with a start byte plus length field, or with COBS, which removes zero bytes from the data so zero can serve as the delimiter. It lets a receiver resynchronize after lost bytes.
+**Usage:** "Without framing, one dropped byte shifts everything and we never recover."
+**Related:** protocol (communication protocol), checksum, UART, ring buffer
+**Plain:** Putting clear start and end marks around each message, so the receiver knows which bytes belong together.
+**Simple:** Like capital letters and periods in a long text: miss a word, and you can still find where the next sentence starts.
+
+### payload (message payload)
+**Meaning:** The part of a frame or packet that carries the actual data, such as a sensor reading or command arguments, as opposed to headers, addresses and checksums. Its size limit matters on small links, since classic CAN allows only 8 data bytes.
+**Usage:** "That struct won't fit in one CAN frame, the payload is limited to eight bytes."
+**Related:** packet framing (start byte, length, COBS), checksum, CAN ID (standard and extended frame), protocol (communication protocol)
+**Plain:** The useful content of a message, without the extra bits around it that help it arrive.
+**Simple:** In a parcel, the payload is the gift. The box, label and tape only get it there.
+
+### checksum
+**Meaning:** A small value calculated from a message or memory block and sent or stored with it, so the receiver can recalculate it and detect corruption. Firmware uses simple sums or stronger CRCs for serial frames, settings and update images.
+**Usage:** "Reject the frame if the checksum doesn't match, don't act on a garbled motor command."
+**Related:** CRC, packet framing (start byte, length, COBS), parity bit, firmware update
+**Plain:** An extra number that shows whether data arrived unchanged. If the numbers disagree, something got damaged.
+**Simple:** You send a friend a list and add "12 items". If they count eleven, they know to ask again.
+
+### timing diagram
+**Meaning:** A drawing in a datasheet showing how signals change over time, with arrows marking minimum and maximum delays between edges. It is the reference when writing a bit-banged driver or comparing against a logic analyzer capture.
+**Usage:** "Look at the timing diagram, chip select has to go low before the first clock edge."
+**Related:** datasheet, setup time and hold time, logic analyzer, bit banging
+**Plain:** A chart showing which wire switches on or off, in what order and how quickly.
+**Simple:** Like a dance chart that shows which foot moves on which beat, for each dancer on its own line.
+
+### setup time and hold time
+**Meaning:** Setup time is how long data must be stable before a sampling clock edge, and hold time how long it must stay stable after it. Violating either can make a chip capture the wrong bit or behave unpredictably.
+**Usage:** "At this SPI speed we miss the sensor's setup time, slow the clock down."
+**Related:** timing diagram, clock skew (sampling edge error), metastability, datasheet
+**Plain:** Data has to be ready a moment before it is read and stay put a moment after.
+**Simple:** For a group photo you must stand still just before the click and not walk off during it.
+
+### clock skew (sampling edge error)
+**Meaning:** A timing mismatch between the clock and the data where they are sampled, caused by different path delays, so a bit is read as it is changing. On fast links it shows up as corrupted bytes that vanish at lower speed.
+**Usage:** "The long ribbon cable adds skew, try the other sampling edge or a slower clock."
+**Related:** setup time and hold time, SPI mode, length matching (trace tuning), synchronous vs asynchronous communication
+**Plain:** The signal that says "read now" arrives slightly early or late compared with the data, so the wrong value gets picked up.
+**Simple:** A conductor seen late from the back row makes those players come in off the beat.
+
+### bus load (bus utilization)
+**Meaning:** The share of a bus's time that is taken up by traffic. On CAN, high load delays low-priority messages first, so designers calculate it from frame sizes and send rates and leave headroom.
+**Usage:** "Bus load jumps to ninety percent when diagnostics run, cut the update rate of the temperature frames."
+**Related:** CAN ID (standard and extended frame), CAN bus, arbitration, CAN bus analyzer (PCAN, CANable)
+**Plain:** How busy the shared wire is. When it is nearly full, less urgent messages have to wait.
+**Simple:** A single-lane bridge crossed by ambulances first: if traffic is heavy, the delivery vans queue for a long time.
+
+### bus contention
+**Meaning:** Two outputs driving the same line to different levels at once, for instance when two SPI peripherals are selected together. It produces garbled data and excess current that can damage pins.
+**Usage:** "Both chip selects float at boot, so the flash and the display fight over MISO."
+**Related:** tri-state (three-state output), chip select, open drain, short to ground
+**Plain:** Two parts push the same wire in opposite directions. The message gets scrambled and parts can heat up.
+**Simple:** Two people tug one light switch, one up and one down: the light is unclear and the switch suffers.
+
+### differential bus transceiver (CAN transceiver, MAX485)
+**Meaning:** A chip that converts a microcontroller's logic signals into a voltage difference on a wire pair, and back, for CAN or RS-485. Differential signaling resists noise over long cables, and the controller logic itself is separate from the transceiver.
+**Usage:** "The chip has a CAN controller, but you still need a transceiver to reach the cable."
+**Related:** CAN bus, RS-485, termination resistor, twisted pair
+**Plain:** A small adapter chip that turns a board's weak signals into ones that can travel far along a cable without getting muddled.
+**Simple:** Like a megaphone and hearing aid in one, between a quiet speaker and a noisy factory floor.
+
+### CAN ID (standard and extended frame)
+**Meaning:** The identifier at the start of a CAN frame that says what the message is and sets its priority, with lower values winning arbitration. Standard frames use 11 bits and extended frames 29 bits.
+**Usage:** "Give the brake message a low CAN ID so it always gets through first."
+**Related:** CAN bus, arbitration, DBC file, bus load (bus utilization)
+**Plain:** A number on each message telling everyone what it is about. Smaller numbers go first when two devices talk at once.
+**Simple:** In a clinic waiting room with numbered tickets, the lowest number is called first, whoever stood up at the same moment.
+
+### CAN bus analyzer (PCAN, CANable)
+**Meaning:** A USB adapter with software that lets a PC listen to, log, decode and send CAN frames. PCAN is PEAK-System's product line and CANable is an open-hardware design. The adapter's bit rate must match the bus.
+**Usage:** "Hook up the CANable in listen-only mode first, so we don't disturb the vehicle."
+**Related:** SocketCAN (candump), CAN ID (standard and extended frame), DBC file, logic analyzer
+**Plain:** A plug that lets a computer eavesdrop on the messages inside a car or machine network, and send its own.
+**Simple:** Like a headset plugged into a crew's radio channel, so you hear every call and can speak up.
+
+### SocketCAN (candump)
+**Meaning:** The Linux kernel's CAN support, which presents adapters as network interfaces that programs use through sockets. The can-utils package adds tools such as candump to log frames and cansend to transmit them.
+**Usage:** "Bring up can0 at 500 kbit and run candump to see if anything arrives."
+**Related:** CAN bus analyzer (PCAN, CANable), CAN bus, network interface, cansend
+**Plain:** Linux treats the car-style network like any other network connection, with small commands to watch and send messages.
+**Simple:** Like getting a radio channel onto your ordinary phone, so the apps you know can listen and talk.
+
+### FlexRay and Automotive Ethernet
+**Meaning:** Vehicle networks built for more data or stricter timing than classic CAN. FlexRay uses scheduled time slots for predictable control traffic, and Automotive Ethernet carries high-bandwidth data such as camera streams over a single twisted pair in common variants.
+**Usage:** "Camera data goes over Automotive Ethernet, the door modules stay on CAN and LIN."
+**Related:** CAN bus, LIN bus, CAN FD, electronic control unit
+**Plain:** Faster ways for the computers inside a car to talk, used where the older wiring cannot keep up.
+**Simple:** A town keeps its side streets but adds a train with a fixed timetable and a wide highway for heavy loads.
+
+### SPI display wiring (DC pin, reset pin)
+**Meaning:** Besides clock, data and chip select, most small SPI screens need a DC (data or command) pin that tells the controller how to read each byte, plus a reset pin. A backlight pin is often present too.
+**Usage:** "Screen stays white, you probably swapped the DC and reset pins."
+**Related:** ILI9341 (ST7789), SSD1306 (0.96 inch OLED), chip select, MOSI, MISO and SCK (SPI pins)
+**Plain:** A small screen needs a couple of extra wires: one says whether you are sending an instruction or picture data, one restarts it.
+**Simple:** Telling a painter something, you flag "this is an order" or "this is a color", or "blue" gets taken the wrong way.
+
+### parallel RGB interface (8080 display bus)
+**Meaning:** Two many-wire ways to feed a display. An 8080-style bus writes commands and pixels into the panel controller over 8 or 16 data lines, while an RGB interface streams pixels continuously with sync signals, so the host must keep refreshing the screen.
+**Usage:** "An RGB panel needs a framebuffer in external RAM, an 8080 one can hold the image itself."
+**Related:** serial vs parallel interface, framebuffer, ILI9341 (ST7789), LCD controller
+**Plain:** Ways of sending picture data to a screen over many wires at once, for quicker drawing than a few wires allow.
+**Simple:** You can hand a wall painter a finished sketch to keep, or keep calling out every color again and again.
+
+### USB mass storage (MSC)
+**Meaning:** A USB device class that makes a device appear to the computer as a removable drive. Bootloaders use it for drag-and-drop firmware updates, but the computer and the firmware must not write the same filesystem at once.
+**Usage:** "Hold BOOTSEL, the Pico shows up as a drive and you drop the UF2 file onto it."
+**Related:** UF2, USB HID, USB CDC, bootloader
+**Plain:** A way for a gadget to show up on your computer like a USB stick, so you can copy files onto it. MSC means mass storage class.
+**Simple:** The board wears a USB stick costume: you drag a file in, and inside it installs the new program.
+
+### USB transfer types (bulk, interrupt, isochronous)
+**Meaning:** USB's delivery styles, alongside control transfers for setup. Bulk moves large data reliably when there is spare bandwidth, interrupt polls small data at a guaranteed interval, and isochronous reserves bandwidth for audio or video without retrying lost packets.
+**Usage:** "Use an interrupt endpoint for button events and bulk for downloading the log."
+**Related:** USB endpoint, USB HID, USB mass storage (MSC), USB descriptor
+**Plain:** Different delivery services over the same cable: careful bulk shipping, regular small check-ins, or a steady live stream.
+**Simple:** Freight moves when trucks are free, a guard makes rounds at set times, and live radio never repeats a missed word.
+
+### USB device not recognized (descriptor request failed)
+**Meaning:** A host error meaning the device did not answer enumeration correctly. Typical causes are firmware that crashes or starts too late, a wrong USB clock, faulty descriptors, swapped data lines, or a bad cable or supply.
+**Usage:** "Descriptor request failed right after my change, check the 48 MHz USB clock."
+**Related:** USB descriptor, enumeration, charge-only USB cable, USB transfer types (bulk, interrupt, isochronous)
+**Plain:** The computer noticed something was plugged in, but the gadget could not properly introduce itself.
+**Simple:** Someone rings your doorbell and only mumbles when you ask who they are, so you do not let them in.
+
+### USB power limit (500 mA)
+**Meaning:** A classic USB 2.0 port supplies up to 500 mA to a configured device, and only 100 mA before that. USB 3 ports and USB-C can offer more, but a board should not draw extra current without being allowed to.
+**Usage:** "The motors pull way over 500 mA, power them separately or the port shuts off."
+**Related:** power budget (current budget), CC resistors (USB-C 5.1k resistors), brownout, USB Power Delivery
+**Plain:** A computer's USB socket can only feed a limited amount of power. Hungry parts such as motors need their own supply.
+**Simple:** A garden tap can fill a bucket but not run a fire hose, however hard you open it.
+
+### Zadig (WinUSB, libusb driver)
+**Meaning:** A Windows utility that installs generic USB drivers such as WinUSB or libusbK for a chosen device, so tools built on libusb can access debuggers, DFU bootloaders or custom hardware. Replacing the wrong device's driver can stop it from working normally.
+**Usage:** "OpenOCD can't open the probe, run Zadig and give that interface WinUSB, not the serial port."
+**Related:** libusb, OpenOCD, DFU, CH340 driver (CP2102 driver)
+**Plain:** A small Windows program that changes which software handles a USB gadget, so development tools can talk to it directly.
+**Simple:** Like changing which app opens a certain file type. Pick the wrong file type and something else stops opening.
+
+### USB host shield (USB host mode)
+**Meaning:** In host mode the microcontroller takes the computer's role and drives attached USB devices such as keyboards or flash drives, and must supply their power. Boards without host hardware can add it with a shield carrying a USB host controller chip.
+**Usage:** "The Uno can't act as a host by itself, stack a USB host shield for the barcode scanner."
+**Related:** USB OTG, USB HID, USB mass storage (MSC), shield
+**Plain:** Normally the board plugs into a computer. This lets the board be the boss, so you can plug a keyboard into it.
+**Simple:** A guest usually gets served at dinner, but with this add-on the board becomes the host who serves.
+
+### PCI Express and M.2 (embedded PCIe)
+**Meaning:** PCI Express is a fast serial link used on embedded boards for NVMe storage, network cards and AI accelerators. M.2 is a compact connector and card format that may carry PCIe, SATA or USB, so the slot's keying and wired signals must match the module.
+**Usage:** "The M.2 slot on that board only wires USB, your NVMe drive won't show up."
+**Related:** NVMe, M.2 key, Compute Module, device tree blob (DTB)
+**Plain:** A very fast connection inside a device, with a small slot where add-on cards such as storage fit in.
+**Simple:** A slot can look right and still be wrong, like a wall socket that fits your plug but has no power behind it.
+
+### OpenOCD
+**Meaning:** Open On-Chip Debugger, an open-source program that drives a debug probe over JTAG or SWD and offers a GDB server for stepping through and flashing firmware. Configuration files describe which probe and target chip are used.
+**Usage:** "Start OpenOCD with the probe and target config, then connect GDB to port 3333."
+**Related:** GDB (arm-none-eabi-gdb), ST-Link (CMSIS-DAP, Picoprobe), SWD, JTAG
+**Plain:** A free go-between that lets the debugging software on your computer control a chip through a small adapter.
+**Simple:** Like an interpreter relaying your orders, "stop", "look", "continue", to someone who speaks only the chip's language.
+
+### GDB (arm-none-eabi-gdb)
+**Meaning:** The GNU debugger, used in firmware work as a cross build that connects to a debug server such as OpenOCD. With the ELF file it loads code, sets breakpoints, steps through source and inspects memory and registers on the chip.
+**Usage:** "Break in HardFault_Handler, then check the backtrace in arm-none-eabi-gdb."
+**Related:** OpenOCD, debug symbols (ELF with -g), breakpoint, J-Link
+**Plain:** A tool for pausing the program on a chip and looking inside to find out what went wrong.
+**Simple:** Like freezing a film and examining one frame, then moving forward frame by frame until the mistake appears.
+
+### J-Link
+**Meaning:** SEGGER's family of debug probes for many microcontroller architectures, known for fast flashing and broad chip support. It comes with a GDB server and tools such as RTT for low-overhead logging.
+**Usage:** "Use the J-Link and RTT, our UART pins are already taken."
+**Related:** ST-Link (CMSIS-DAP, Picoprobe), SWD, GDB (arm-none-eabi-gdb), RTT
+**Plain:** A small box between your computer and a chip that loads programs and lets you inspect them as they run.
+**Simple:** Like a doctor's scope cable: plugged in, you can look inside the patient while everything keeps working.
+
+### ST-Link (CMSIS-DAP, Picoprobe)
+**Meaning:** Inexpensive debug probes. ST-Link is ST's probe for its chips, CMSIS-DAP is Arm's open probe protocol used by many adapters, and Picoprobe, since renamed debugprobe, is firmware that turns a Raspberry Pi Pico into such a probe.
+**Usage:** "No probe handy? Flash a spare Pico as a Picoprobe and debug over SWD."
+**Related:** SWD, OpenOCD, J-Link, Nucleo and Discovery boards
+**Plain:** Cheap adapters for loading and debugging programs on chips through a few wires.
+**Simple:** Like budget versions of a mechanic's diagnostic cable: they plug into the service port and do the everyday jobs well.
+
+### step debugging (single stepping)
+**Meaning:** Halting the processor and executing firmware one line or instruction at a time through a debug probe, watching variables and registers change. Halting can upset timing, since radios, motors or external devices keep running.
+**Usage:** "Don't single step through the motor loop with the power stage on."
+**Related:** breakpoint, watchpoint, GDB (arm-none-eabi-gdb), printf debugging
+**Plain:** Running a program one small step at a time to see exactly where it goes wrong.
+**Simple:** Following a recipe and tasting after every single step to find where the salt went in twice.
+
+### printf debugging
+**Meaning:** Finding faults by having firmware print values and markers over UART, RTT or the debug port. It is quick and needs little setup, but printing takes time and memory and can hide or create timing bugs.
+**Usage:** "The bug disappears when I add the print, so it's probably a timing problem."
+**Related:** serial communication, semihosting, step debugging (single stepping), logging
+**Plain:** Making the program write notes about what it is doing, so you can read them and spot the mistake.
+**Simple:** Like leaving sticky notes along your way through a maze to see later which turns you actually took.
+
+### debug symbols (ELF with -g)
+**Meaning:** Information the compiler adds to the ELF file with the -g option, linking machine addresses to source lines, variables and types. The debugger reads it on the PC, and it isn't written to flash as part of the program image.
+**Usage:** "Keep the ELF of every release, or that crash address means nothing later."
+**Related:** ELF file, GDB (arm-none-eabi-gdb), addr2line, compiler optimization (-Os, -O0)
+**Plain:** A map from the chip's raw numbers back to your written code. It stays on your computer and takes no space on the device.
+**Simple:** Like the key that says which seat number belongs to which guest. The seats work without it, but you need it to find someone.
+
+### register view (SVD file)
+**Meaning:** A debugger panel that shows a chip's peripheral registers and their named bit fields with current values. It is built from a System View Description file, an XML description that chip vendors publish.
+**Usage:** "Open the register view and check whether the UART clock enable bit is set."
+**Related:** peripheral register, Cortex-Debug (VS Code embedded extension), reference manual, bitfield (struct bitfields)
+**Plain:** A screen that shows the chip's internal switches with readable names, so you can see which are on.
+**Simple:** Like a labeled fuse box: instead of guessing what switch seven does, you read its name and see its position.
+
+### semihosting
+**Meaning:** A mechanism where firmware asks the attached debugger to perform input and output on the PC, such as printing or opening files. It is slow because it halts the core, and code using it can fault when no debugger is connected.
+**Usage:** "It runs under the debugger but crashes standalone, someone left semihosting enabled."
+**Related:** printf debugging, ST-Link (CMSIS-DAP, Picoprobe), OpenOCD, HardFault
+**Plain:** The chip borrows your computer's screen and files through the debugging cable to report what it is doing.
+**Simple:** A child who cannot reach the phone asks a parent to make each call. Without the parent around, nothing happens.
+
+### cannot connect to target
+**Meaning:** A debugger error meaning the probe can't talk to the chip. Check power, ground and SWD or JTAG wiring, lower the probe speed, and consider that sleep modes, reused debug pins or readout protection block access, which holding reset can often get around.
+**Usage:** "Cannot connect to target since the last flash, try connect under reset."
+**Related:** SWD, JTAG, ST-Link (CMSIS-DAP, Picoprobe), readout protection
+**Plain:** The computer's debugging adapter gets no answer from the chip, often because of a loose wire, no power or a locked setting.
+**Simple:** You knock and nobody opens: maybe wrong door, maybe the lights are out, maybe they locked it and went to sleep.
+
+### Tag-Connect (pogo pins)
+**Meaning:** A programming cable with spring-loaded pins that press onto bare pads on the board, so no connector has to be mounted. Similar pogo pin jigs are used to flash and test boards in production.
+**Usage:** "Put a Tag-Connect footprint on the board and we save the header."
+**Related:** test point, SWD, test fixture, pin header (header pins)
+**Plain:** A cable with tiny springy pins you press against the board to load software, without soldering a plug on.
+**Simple:** Like a stethoscope: held against the right spot, it connects without being fixed to the patient.
+
+### sigrok (PulseView)
+**Meaning:** sigrok is open-source software for capturing signals from logic analyzers and other instruments, and PulseView is its graphical interface. Protocol decoders turn the recorded edges into readable I2C, SPI or UART data, even with very cheap hardware.
+**Usage:** "Capture it in PulseView and add the I2C decoder, then we see which address NACKs."
+**Related:** logic analyzer, timing diagram, oscilloscope trigger, protocol decoder
+**Plain:** Free software that records the fast on and off signals on wires and translates them into messages you can read.
+**Simple:** Like recording a conversation in Morse code and getting the words printed underneath.
+
+### oscilloscope trigger
+**Meaning:** The condition that tells a scope when to capture and align the waveform, such as an edge crossing a chosen level, a pulse of a certain width or a bus message. Single-shot mode catches a rare event once and holds it.
+**Usage:** "Trigger on the falling edge of reset in single mode and see what the supply does."
+**Related:** oscilloscope, rise time and fall time, sigrok (PulseView), glitch
+**Plain:** A rule that makes the measuring screen take its picture at exactly the interesting moment.
+**Simple:** Like a wildlife camera that shoots only when something moves past, so you do not sit watching all night.
+
+### differential probe (current probe)
+**Meaning:** A differential probe measures the voltage between two points that may both sit away from ground, which an ordinary grounded scope probe can't do safely. A current probe senses the current in a wire, often by its magnetic field.
+**Usage:** "Don't clip the ground lead on the high side, use a differential probe."
+**Related:** oscilloscope, current clamp (power meter), shunt resistor, ground loop
+**Plain:** Special measuring leads for spots where a normal one could cause a short, and for seeing how much electricity flows.
+**Simple:** To compare two shelves' heights you measure between them, without assuming one of them rests on the floor.
+
+### spectrum analyzer (near-field probe)
+**Meaning:** An instrument that shows signal strength across frequencies. With a small near-field probe held over a board, engineers locate which clock, regulator or cable is emitting noise before an EMC test.
+**Usage:** "Sweep the near-field probe over the board, that peak comes from the buck converter."
+**Related:** EMC pre-compliance test, Faraday cage (shielding can), switching noise (ripple), harmonics
+**Plain:** A device that shows which radio frequencies something is giving off, and helps find the part causing it.
+**Simple:** Like walking around a room with your ear out to find which appliance is humming.

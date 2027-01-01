@@ -762,3 +762,87 @@
 **Related:** embargo, day-one patch, entitlement, release candidate
 **Plain:** A free code that lets journalists play and judge the game before it goes on sale.
 **Simple:** Inviting food critics to a trial dinner a week before the restaurant opens.
+
+### file size optimization (duplicate asset removal)
+**Meaning:** Shrinking a game's download and install size by removing repeated or unused content, compressing data and splitting optional languages or texture sets into separate packages. Duplicates once placed for faster disc seeks can often go on solid-state storage.
+**Usage:** "The same rock texture is packed in twelve level bundles, deduplicate it before the next submission."
+**Related:** pak file (archive file, asset bundle), asset manifest, texture compression, patch size
+**Plain:** Making the game take less space by not storing the same thing twice and squeezing what remains.
+**Simple:** Packing one shared phone charger for the family instead of one in every suitcase.
+
+### pak file (archive file, asset bundle)
+**Meaning:** A container holding many game files with an index, which makes reading, compression and patching easier than with loose files. How its contents are ordered affects load times and how large an update becomes.
+**Usage:** "Keep new content in a separate pak file so the patch doesn't rewrite the big one."
+**Related:** asset manifest, patch size, asset streaming, file size optimization (duplicate asset removal)
+**Plain:** Many game files are bundled into one big package with a table of contents.
+**Simple:** A binder with an index instead of hundreds of loose sheets.
+
+### asset manifest
+**Meaning:** A list of the files or bundles in a build with details such as versions, sizes and hashes. The game uses it to find content, and build tools compare manifests to work out what a patch or download must contain.
+**Usage:** "Diff the asset manifest against the last release to see why the patch grew."
+**Related:** pak file (archive file, asset bundle), patch size, checksum, downloadable content (DLC)
+**Plain:** A packing list of everything the game contains and which version of each item it is.
+**Simple:** A moving inventory: compare the old and new list to see what has to be sent.
+
+### beta branch (test branch)
+**Meaning:** A separate version of a game on a store's distribution system that only chosen accounts or code holders can install. Testers get upcoming builds there while ordinary players stay on the public release.
+**Usage:** "I pushed the fix to the beta branch, so testers can verify it before it goes public."
+**Related:** open beta and closed beta, nightly build, test account (sandbox account), release build
+**Plain:** A side version of the game where changes are tried out before everyone gets them.
+**Simple:** A shop offering a new recipe to a few regulars before it goes on the counter.
+
+### open beta and closed beta
+**Meaning:** Pre-release tests with outside players. A closed beta admits only invited accounts or code holders, while an open beta lets anyone with the platform join. Both test servers and stability, and console betas need the platform holder's process.
+**Usage:** "The open beta is our load test for matchmaking, so watch the server graphs."
+**Related:** beta branch (test branch), load testing, early access, certification
+**Plain:** Players try the game before it is finished, either by invitation or open to all.
+**Simple:** A restaurant's friends-and-family evening, followed by a preview night for the whole street.
+
+### content delivery network (CDN)
+**Meaning:** A spread-out set of servers that hold copies of game builds, patches and downloadable content close to players. Console downloads come through the platform's own delivery system, while games may use a CDN for their own live content.
+**Usage:** "Put the event assets on the CDN and have the game check the manifest at startup."
+**Related:** asset manifest, patch size, downloadable content (DLC), live operations
+**Plain:** Copies of a download are kept on servers in many places, so each player gets it from somewhere nearby.
+**Simple:** A popular book stocked in every town's shop instead of mailed from one warehouse.
+
+### microtransaction consumable vs durable
+**Meaning:** Two kinds of in-game purchase on console stores. A consumable, such as a currency pack, is used up and can be bought again, while a durable, such as a costume, stays owned and must be restored on reinstall or another console.
+**Usage:** "Register the coin pack as consumable, and only mark it fulfilled after the coins are saved."
+**Related:** entitlement, downloadable content (DLC), virtual currency, purchase restore
+**Plain:** Some things you buy get used up, like potions. Others stay yours, like a new outfit.
+**Simple:** A bus ticket is spent on one ride, while a bicycle you buy stays yours.
+
+### deluxe edition (ultimate edition)
+**Meaning:** A higher-priced store version of a game that bundles extras such as downloadable content, cosmetic items or early access. On console stores it is set up as a bundle of separate products, so each right must unlock correctly.
+**Usage:** "Deluxe owners aren't getting the soundtrack skin, check the entitlement in the bundle."
+**Related:** entitlement, downloadable content (DLC), season pass, store bundle
+**Plain:** A more expensive version of the same game that comes with bonus content.
+**Simple:** The same hotel room with breakfast and late checkout added for a higher price.
+
+### free weekend (free trial period)
+**Meaning:** A limited time when a platform lets players use the full game or a large part without buying it. The title has to detect the temporary license, end access properly and keep progress for those who purchase.
+**Usage:** "Test what happens when the free weekend expires in the middle of a match."
+**Related:** entitlement, game trial, save data, store promotion
+**Plain:** For a few days anyone can play for free, in the hope that they buy it afterwards.
+**Simple:** Free samples at a market stall, offered only on Saturday and Sunday.
+
+### online-only game (always-online)
+**Meaning:** A game that needs a network connection and its servers to be played at all. On console it must handle lost connections, sign-in problems, maintenance and resume from suspend with clear messages, which certification checks.
+**Usage:** "Since it's online-only, waking from rest mode has to reconnect or return to the title screen."
+**Related:** suspend and resume, server shutdown (sunsetting), certification, error handling
+**Plain:** You can only play while connected to the internet. If the company's servers are off, the game stops working.
+**Simple:** A phone call: without a line to the other end, there is nothing to do.
+
+### delisted game
+**Meaning:** A game removed from sale in a digital store, for reasons such as expired music or brand licenses or a publisher's decision. People who already own it can usually still download it, though online features may end.
+**Usage:** "The music license runs out next year, so plan a patch or the game gets delisted."
+**Related:** entitlement, music licensing, server shutdown (sunsetting), digital storefront
+**Plain:** The game can no longer be bought, but earlier buyers often keep it.
+**Simple:** A magazine issue no longer sold at the kiosk, while your copy stays on the shelf.
+
+### wallet funds (platform wallet)
+**Meaning:** Money stored in a player's platform account, added by card or gift code and spent in the console's store. Games do not handle it directly but request purchases through the platform's commerce interface.
+**Usage:** "If wallet funds are too low, the store overlay handles the top-up and we just wait for the result."
+**Related:** in-game purchase, entitlement, virtual currency, store overlay
+**Plain:** A prepaid balance on your console account that you use to buy games and extras.
+**Simple:** A prepaid cafeteria card: load it once, then pay from it at the counter.

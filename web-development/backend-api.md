@@ -624,3 +624,451 @@ REST, GraphQL, RPC, webhooks, pagination, rate limiting, idempotency and version
 **Related:** XML, polling, sitemap
 **Plain:** A file that lets programs tell you when a website has something new.
 **Simple:** A magazine subscription where you keep the list of titles, not the publisher.
+
+### API (web API, endpoint collection)
+**Meaning:** In web development, the set of URLs a server offers so that frontends, mobile apps and other services can read and change data, usually over HTTP with JSON. It defines which requests are allowed, what to send and what comes back.
+**Usage:** "The frontend is done, we're just waiting for the orders API."
+**Related:** endpoint, REST, GraphQL, JSON
+**Plain:** An API (application programming interface) is the agreed way for one program to ask another for information or actions over the internet.
+**Simple:** A drive-through window: a fixed menu, you order in the expected way and get your food without entering the kitchen.
+
+### endpoint
+**Meaning:** One callable address of a web API together with its HTTP method, such as GET /users/42 or POST /orders. Each endpoint has its own inputs, responses and permission rules, and is handled by a particular piece of server code.
+**Usage:** "Add a POST endpoint for invites and reuse the existing auth middleware."
+**Related:** API, route handler, HTTP method, REST
+**Plain:** A specific web address on a server that does one job, such as listing your orders or creating a new one.
+**Simple:** One button on a vending machine: pressing it gets one particular thing.
+
+### REST API design (resource naming)
+**Meaning:** Shaping an API around resources: plural nouns in paths such as /users/42/orders, HTTP methods for the action and fitting status codes for the result. Consistent naming, filtering and pagination let developers guess how new parts work.
+**Usage:** "Rename /getAllUsers to GET /users, the method already says it's a read."
+**Related:** REST, HTTP methods, status codes, pagination
+**Plain:** Choosing clear, consistent web addresses for a server's data, named after things and not after commands.
+**Simple:** A well-labeled filing cabinet: drawers named customers and invoices, and you open, add or remove in the same way everywhere.
+
+### CRUD
+**Meaning:** Create, read, update and delete, the four basic operations most web apps perform on records. In an HTTP API they usually map to POST, GET, PUT or PATCH and DELETE, and frameworks can generate much of this code.
+**Usage:** "It's a plain CRUD admin panel, we don't need anything fancy."
+**Related:** REST, HTTP methods, ORM, admin panel
+**Plain:** The four everyday things you do with stored information: add it, look at it, change it and remove it.
+**Simple:** Your phone contacts: you add a person, look them up, edit their number or delete them.
+
+### public and private API
+**Meaning:** A public API is offered to outside developers, with documentation, keys, limits and a promise not to break it. A private API serves only your own apps and can change freely, but it is still reachable on the internet and needs the same security.
+**Usage:** "It's only a private API for our dashboard, so we can rename that field today."
+**Related:** API key, API versioning, rate limiting, documentation
+**Plain:** Some server interfaces are meant for anyone who signs up, others only for the company's own apps. Both must be protected.
+**Simple:** A restaurant's printed menu for guests versus the staff meal, which can change any day but still needs a locked kitchen.
+
+### third-party API (API integration)
+**Meaning:** Calling another company's service from your app, for payments, maps or email. Keys stay on the server, and the code has to cope with rate limits, outages, changes and costs that are outside your control.
+**Usage:** "Wrap the payment provider in one module so a change on their side hits one place."
+**Related:** API key, webhook, rate limiting, SDK
+**Plain:** Your website uses another company's service to do part of the job. If that service has a problem, your site has to handle it.
+**Simple:** A café that buys bread from a bakery: it saves effort, but a late delivery is still the café's problem.
+
+### API contract
+**Meaning:** The agreed description of an API's requests, responses, types and errors that frontend and backend teams rely on. It is often written as an OpenAPI or GraphQL schema, which can generate types and be checked automatically.
+**Usage:** "Let's agree the contract first, then you mock it and I build the endpoint."
+**Related:** OpenAPI, schema, contract testing, API mocking
+**Plain:** A written promise between the people building the two sides of an app about exactly what will be sent and what will come back.
+**Simple:** A plug and socket standard: both makers can work separately because the shape is agreed in advance.
+
+### error response format
+**Meaning:** One consistent JSON shape for all API failures, with the right status code, a stable machine-readable code, a readable message and often a request ID. Problem Details (RFC 9457) is a standard for this. Internal stack traces stay out.
+**Usage:** "Every endpoint returns errors differently, the client has three parsers just for that."
+**Related:** HTTP status codes, Problem Details, request ID, error handling
+**Plain:** When something goes wrong, the server always explains it in the same layout, so apps can react properly.
+**Simple:** A standard rejection slip with the same boxes every time: reason code, explanation and reference number.
+
+### API timeout and retry (client side)
+**Meaning:** Limiting how long a client waits for a response and repeating failed calls carefully, with growing random delays and a maximum number of tries. Retries are safe for reads, while actions such as payments need an idempotency key.
+**Usage:** "Add a timeout with AbortController and retry twice with backoff, but never the charge call."
+**Related:** exponential backoff, jitter, idempotency key, AbortController
+**Plain:** The app doesn't wait forever for an answer and tries again a few times, being careful not to do the same thing twice.
+**Simple:** If a friend doesn't pick up, you hang up and call again later, not every second, and you don't order the gift twice.
+
+### HMAC request signing
+**Meaning:** The sender computes a keyed hash over the request, often including a timestamp, with a secret both sides know. The server recomputes and compares it in constant time, showing the request came from a key holder and wasn't changed.
+**Usage:** "Sign the raw body plus the timestamp and reject anything older than five minutes."
+**Related:** HMAC, webhook signature, replay attack, API key
+**Plain:** The sender adds a fingerprint made with a shared secret. The receiver can tell whether anything was altered on the way.
+**Simple:** A sealed envelope with a stamp only you and the recipient own: a broken or wrong seal means don't trust the letter.
+
+### session affinity for WebSockets
+**Meaning:** Load balancer routing that keeps sending one client to the same server. It matters when a live connection has setup steps over several HTTP requests, as with Socket.IO's polling fallback, or when connection state lives in one server's memory.
+**Usage:** "Enable sticky sessions, the handshake keeps landing on a different instance."
+**Related:** load balancer, sticky sessions, Socket.IO, pub/sub
+**Plain:** When a website runs on several servers, each visitor keeps being sent to the one that already knows their live connection.
+**Simple:** Going back to the same hairdresser who remembers what you were in the middle of discussing.
+
+### Socket.IO
+**Meaning:** A JavaScript library for live two-way messaging between browser and server. It uses WebSocket when it can, falls back to HTTP long polling and adds reconnection, named events and rooms. It has its own protocol, so a plain WebSocket client can't talk to it.
+**Usage:** "Emit the new message to the room, everyone in that chat gets it."
+**Related:** WebSocket, long polling, rooms, real-time
+**Plain:** A code package that lets a website send updates back and forth instantly, as in a chat, and reconnects by itself.
+**Simple:** A walkie-talkie set with channels: talk on one channel and everyone tuned to it hears you right away.
+
+### WebSocket heartbeat (ping/pong)
+**Meaning:** Small messages sent at intervals over a WebSocket to check that the other side is still there. If no pong returns in time, the connection is closed and reopened. It also keeps proxies from dropping idle connections.
+**Usage:** "The load balancer cuts idle sockets, so send a heartbeat well before its timeout."
+**Related:** WebSocket, WebSocket reconnect, idle timeout, keepalive
+**Plain:** The two sides regularly ask each other "still there?" to notice when a connection has silently died.
+**Simple:** On a long phone call you say "hello?" after a silence, and redial if nobody answers.
+
+### WebSocket reconnect
+**Meaning:** Client code that opens a new WebSocket after the old one drops, since browsers don't do it automatically. It waits with increasing random delays, signs in again, resubscribes and fetches the messages missed while offline.
+**Usage:** "After reconnect, ask for everything since the last message ID or the chat has gaps."
+**Related:** WebSocket heartbeat, exponential backoff, Socket.IO, offline handling
+**Plain:** When a live connection breaks, for example in a tunnel, the app connects again and catches up on what it missed.
+**Simple:** After a dropped call you ring back and ask "what was the last thing you heard?"
+
+### presence (online status)
+**Meaning:** Showing who is currently connected or viewing something in a web app, such as green dots or avatars on a document. The server tracks open connections and heartbeats, with a short grace period so a page reload doesn't flicker.
+**Usage:** "Store presence in Redis with a short expiry and refresh it on each heartbeat."
+**Related:** WebSocket, heartbeat, pub/sub, typing indicator
+**Plain:** The little signs that show who is online or looking at the same page right now.
+**Simple:** A sign-in board at an office entrance that flips your name to "in" and back to "out" when you leave.
+
+### pub/sub for web apps
+**Meaning:** A messaging pattern where server processes publish events to named channels and subscribers receive them. With several web servers, it lets a message arriving on one reach users connected to the others, often through Redis or a managed service.
+**Usage:** "Chat only works for people on the same instance, put Redis pub/sub between them."
+**Related:** Redis, WebSocket, message broker, horizontal scaling
+**Plain:** One part announces news on a topic, and everyone who signed up for that topic hears it, without knowing each other.
+**Simple:** A radio station broadcasts once, and every radio tuned to that frequency plays it.
+
+### realtime collaboration (CRDT, operational transform)
+**Meaning:** Letting several people edit the same content at once and end up with identical results. Operational transform adjusts incoming edits against concurrent ones, usually through a server. CRDTs are data structures designed to merge in any order. Yjs is a common CRDT library.
+**Usage:** "Don't send the whole document on save, use a CRDT so two editors don't overwrite each other."
+**Related:** CRDT, operational transform, Yjs, WebSocket
+**Plain:** Several people type in the same document at the same time and nobody's changes get lost.
+**Simple:** Friends adding sticky notes to one wall at once: every note stays, and everyone ends up seeing the same wall.
+
+### WebRTC
+**Meaning:** Browser APIs for sending audio, video and data directly between peers, used for video calls and screen sharing. Apps supply their own signaling to exchange connection details, plus STUN and TURN servers for getting through routers and firewalls.
+**Usage:** "Calls fail on the office network, we need a TURN server as a relay."
+**Related:** signaling server, STUN, TURN, peer-to-peer
+**Plain:** Technology built into browsers that lets two people talk or video chat, often sending the picture straight from one device to the other.
+**Simple:** A matchmaker swaps two people's phone numbers, then they talk directly. If that's impossible, a relay passes the words along.
+
+### WebTransport
+**Meaning:** A browser API for low-delay communication with a server over HTTP/3. It offers several independent streams and unreliable datagrams, so a lost packet in one stream doesn't stall the others, unlike a single WebSocket.
+**Usage:** "Send cursor positions as WebTransport datagrams, old ones aren't worth resending."
+**Related:** HTTP/3, QUIC, WebSocket, datagram
+**Plain:** A newer way for a web page and server to exchange data quickly, where some messages may be dropped instead of causing delays.
+**Simple:** Several conveyor belts instead of one: a jammed parcel on one belt doesn't stop the others.
+
+### MVC (model-view-controller)
+**Meaning:** A way to organize web backends: models hold data and rules, views build the HTML or response, and controllers receive requests and connect the two. Frameworks such as Ruby on Rails and Laravel are built around it.
+**Usage:** "That price calculation belongs in the model, not in the controller or the template."
+**Related:** controller, template engine, routing, ORM
+**Plain:** Splitting a website's code into three parts: the information, what the visitor sees and the part that handles what they ask for.
+**Simple:** In a restaurant, the waiter takes the order, the kitchen prepares the food and the plate presents it.
+
+### controller, service and repository layers
+**Meaning:** A layered backend structure. Controllers translate HTTP requests and responses, services hold business rules and repositories run database queries. Each layer can be tested and changed with less effect on the others.
+**Usage:** "Move the discount logic into the service, the cron job needs it too."
+**Related:** MVC, separation of concerns, dependency injection, ORM
+**Plain:** Server code is sorted into one part that receives requests, one that makes decisions and one that reads and writes stored data.
+**Simple:** At a pharmacy, one person takes your prescription, the pharmacist checks it and another fetches the box from storage.
+
+### ORM (Prisma, Drizzle, TypeORM)
+**Meaning:** An object-relational mapper lets web code read and write database rows as typed objects instead of writing SQL strings. It saves repetitive work and escapes values, but can produce slow queries, such as one query per item in a list.
+**Usage:** "Check what Prisma actually sends, this page fires a query for every comment."
+**Related:** N+1 query problem, SQL, database migration, query builder
+**Plain:** A tool that lets programmers work with stored data in their normal programming language, and translates it into database commands.
+**Simple:** An interpreter between you and a clerk who speaks another language: convenient, though sometimes it takes many trips to the counter.
+
+### database migration (migration file)
+**Meaning:** A versioned script that changes the database schema, such as adding a column, kept in the repository with the app code. Deployments apply pending migrations in order, so every environment ends up with the same structure.
+**Usage:** "Don't edit the old migration, it already ran in production. Write a new one."
+**Related:** schema, ORM, rollback, seed data
+**Plain:** A written, numbered step that changes how data is organized, so every copy of the app gets the same change.
+**Simple:** Numbered renovation instructions for identical apartments: follow them in order and every one ends up the same.
+
+### seed data
+**Meaning:** Sample or required records inserted by a script into a fresh database, such as test users, categories and roles. It lets developers and preview deployments work with realistic content right away without copying real customer data.
+**Usage:** "Run the seed script after the reset, you'll get an admin user and some demo products."
+**Related:** database migration, test fixtures, local development, preview deployment
+**Plain:** Starter content put into an empty database so there's something to look at while building the app.
+**Simple:** A furniture showroom puts books on the shelves so you can see how it looks in use.
+
+### database connection in serverless functions
+**Meaning:** Serverless platforms run many function instances that each open their own database connections, which can exhaust the database's limit during traffic spikes. Common fixes are a connection pooler, reusing the client between invocations or an HTTP-based database driver.
+**Usage:** "Too many connections again, point the functions at the pooler URL."
+**Related:** connection pooling, serverless, cold start, PgBouncer
+**Plain:** Many short-lived pieces of server code all try to talk to the database at once, and it can only handle so many.
+**Simple:** A hundred people each installing their own phone line to one helpdesk, instead of sharing a few lines in turn.
+
+### transaction (database transaction in a request)
+**Meaning:** A group of database changes made while handling a request that either all take effect or none do, such as creating an order and reducing stock. Keep external calls like payment APIs outside it, since they can't be rolled back.
+**Usage:** "Wrap the order and stock update in a transaction so a crash can't leave half of it."
+**Related:** ACID, rollback, isolation level, idempotency
+**Plain:** Several changes that belong together are saved as one. If any step fails, everything goes back to how it was.
+**Simple:** Swapping trading cards: both cards change hands, or neither does.
+
+### soft delete
+**Meaning:** Marking a record as deleted, often with a deleted_at timestamp, instead of removing the row. The app can offer undo and keep history, but every query must filter these rows out, and privacy rules may still require real deletion.
+**Usage:** "Deleted projects still show in search, that query ignores the soft delete flag."
+**Related:** trash bin, audit log, data retention, GDPR
+**Plain:** Something you delete is only hidden at first, so it can be brought back.
+**Simple:** The recycle bin on your computer: the file is out of sight but still there until you empty it.
+
+### slug and ID in URLs (UUID)
+**Meaning:** A slug is a readable address part made from a title, such as /blog/my-first-post. An ID identifies a record reliably; random UUIDs are hard to guess, unlike counting numbers. Neither replaces a permission check, and changed slugs need redirects.
+**Usage:** "Use the ID plus slug in the path, then renaming the article won't break old links."
+**Related:** URL, UUID, redirect, IDOR
+**Plain:** Web addresses point to a particular item either with readable words or with a long unique code (UUID, a universally unique identifier).
+**Simple:** A friend can be found by nickname or passport number: one is easy to read, the other never gets mixed up.
+
+### job queue (BullMQ, Celery, Sidekiq)
+**Meaning:** A list of background tasks that the web server adds to and separate worker processes carry out, so slow work such as sending mail or resizing images doesn't delay the response. Libraries add retries and scheduling. Common choices are BullMQ, Celery and Sidekiq.
+**Usage:** "Don't generate the PDF inside the request, push it onto the queue."
+**Related:** background job, worker, Redis, retry
+**Plain:** The website writes down slow chores to be done later and answers you right away, while other programs work through the list.
+**Simple:** A dry cleaner takes your coat, hands you a ticket at once and cleans it while you're gone.
+
+### cron job (scheduled task)
+**Meaning:** Code that runs automatically at set times, described by a cron expression, such as a nightly cleanup or daily report. Web hosts often trigger it by calling a protected endpoint. With several servers, make sure it runs only once.
+**Usage:** "The digest went out three times, every instance runs its own cron."
+**Related:** cron expression, job queue, background job, idempotency
+**Plain:** A task the server does by itself on a timetable, like every night at two.
+**Simple:** A sprinkler timer: you set it once, and it waters the garden at the same hour without anyone there.
+
+### email sending service (SMTP, Resend, SendGrid)
+**Meaning:** A provider that delivers an app's email through an HTTP API or SMTP, such as Resend or SendGrid. It handles sending reputation, bounces and delivery logs, which is hard to do well from your own server.
+**Usage:** "Switch from our own mail server to a sending service, half the resets were never arriving."
+**Related:** SMTP, transactional email, email deliverability, SPF
+**Plain:** A company that sends your website's emails for you and tells you which ones arrived. SMTP is the standard way mail is sent.
+**Simple:** Using a parcel company with tracking instead of driving every package across town yourself.
+
+### transactional email
+**Meaning:** Automatic messages triggered by one user's action, such as a receipt, password reset or verification link. They must arrive quickly and reliably, so they are often sent separately from marketing mail to protect deliverability.
+**Usage:** "Send the reset mail from its own subdomain so newsletters can't hurt it."
+**Related:** email verification, password reset, email sending service, magic link
+**Plain:** The emails a website sends because you did something, like buying or asking for a new password.
+**Simple:** The receipt a shop prints for your purchase, as opposed to the flyer it hands to everyone passing by.
+
+### SPF, DKIM and DMARC
+**Meaning:** DNS records that let receivers check email from your domain. SPF lists allowed sending servers, DKIM adds a signature verified with a published key and DMARC says what to do when checks fail or don't match the From domain, and requests reports.
+**Usage:** "Add the DKIM records from the mail provider, Gmail is rejecting our receipts."
+**Related:** DNS, email deliverability, email spoofing, transactional email
+**Plain:** Settings for a web domain that help mail services tell your real emails from fakes pretending to be you.
+**Simple:** A company lists its official couriers, seals each letter and tells recipients what to do with letters that fail the check.
+
+### email deliverability (spam folder)
+**Meaning:** Whether an app's mail reaches the inbox instead of being filtered or rejected. It depends on domain authentication, sender reputation, bounce and complaint rates and content. Removing dead addresses and offering easy unsubscribe help.
+**Usage:** "Sign-ups dropped because verification mails land in spam, check our DMARC and bounces."
+**Related:** SPF, DKIM, bounce rate, sender reputation
+**Plain:** It's about whether your website's emails actually show up where people look, not in the junk folder.
+**Simple:** A neighbor who keeps stuffing mailboxes with junk soon finds all their letters thrown away unread.
+
+### HTML email
+**Meaning:** Email formatted with HTML. Mail clients support far less CSS than browsers and differ widely, so layouts often use tables and inline styles, images may be blocked and a plain text version is sent too. Scripts don't run.
+**Usage:** "Flexbox breaks in Outlook, build the template with tables or use MJML."
+**Related:** MJML, inline styles, transactional email, dark mode
+**Plain:** An email with design and pictures. Building one is fussier than a web page because every mail app shows it a bit differently.
+**Simple:** Printing one flyer on very old and very new printers: you keep the layout simple so all of them get it right.
+
+### file upload to object storage (presigned upload)
+**Meaning:** The server creates a short-lived signed URL, and the browser sends the file straight to a storage bucket with it. Large files skip your app server. Limit type and size, and check the file after upload.
+**Usage:** "The function times out on big videos, hand the browser a presigned URL instead."
+**Related:** object storage, presigned URL, CORS, multipart upload
+**Plain:** Your website gives the browser a temporary pass to put a file directly into online storage.
+**Simple:** A warehouse gives a driver a one-time gate code to drop off at dock 3, without carrying the boxes through the office.
+
+### chunked upload (resumable upload)
+**Meaning:** Splitting a large file into parts that are sent separately and assembled on the server or storage service. After a dropped connection only missing parts are resent. The tus protocol and S3 multipart upload support this.
+**Usage:** "Use resumable uploads, nobody wants to restart a large video at 90 percent."
+**Related:** multipart upload, tus, Blob.slice, progress bar
+**Plain:** A big file is sent in small pieces, so if the internet drops, the upload continues where it stopped.
+**Simple:** Moving house box by box: if the van breaks down, the boxes already delivered don't need moving again.
+
+### JSON:API and OData
+**Meaning:** Published conventions for REST-style APIs. JSON:API defines how resources, relationships, errors and pagination look in JSON. OData, common in enterprise and Microsoft systems, also standardizes query options such as filtering and sorting in the URL.
+**Usage:** "The ERP exposes OData, so we can just add a filter parameter to the request."
+**Related:** REST, OpenAPI, pagination, JSON
+**Plain:** Agreed rulebooks for how a server lays out its answers, so tools can handle them without guessing. JSON is a common text format for data.
+**Simple:** Standard paper forms: once you know where each box is, you can read one from any office that uses them.
+
+### JSON Schema
+**Meaning:** A standard for describing what valid JSON looks like: types, required fields, formats and limits. Web projects use it to validate requests and configuration, generate forms and types, and document APIs in OpenAPI.
+**Usage:** "Define the body as JSON Schema once and get validation and docs from it."
+**Related:** OpenAPI, request validation, Ajv, TypeScript
+**Plain:** A description of what a piece of data must contain, so a program can check it automatically. JSON is a text format for data.
+**Simple:** A packing list that says which items must be in the box, how many, and of what kind.
+
+### GraphQL introspection
+**Meaning:** A built-in query that asks a GraphQL server for its types, fields and operations. Editors and code generators rely on it. Public production APIs often switch it off to avoid handing out a full map, though access checks are still required.
+**Usage:** "Codegen fails against prod because introspection is disabled there, point it at staging."
+**Related:** GraphQL, schema, GraphiQL, code generation
+**Plain:** You can ask this kind of server to list everything it offers. That helps developers, and also curious strangers.
+**Simple:** Asking a waiter for the whole menu, including every ingredient you're allowed to choose.
+
+### GraphQL fragment
+**Meaning:** A named, reusable selection of fields on a GraphQL type that queries can include with the spread syntax. In frontends, components often declare a fragment for exactly the data they display, and the page query combines them.
+**Usage:** "Add avatarUrl to the UserCard fragment and every query using it picks it up."
+**Related:** GraphQL, query, colocation, Apollo Client
+**Plain:** A saved list of details you want, which you can reuse in many requests instead of writing it again.
+**Simple:** A saved "my usual" coffee order that you add to any larger group order.
+
+### Apollo and urql (GraphQL clients)
+**Meaning:** JavaScript libraries that send GraphQL queries and mutations from the frontend and manage loading states, errors and caching. Apollo Client has a normalized cache and many features; urql is smaller and extended through plugins called exchanges.
+**Usage:** "The list didn't update after the mutation, Apollo's cache still holds the old items."
+**Related:** GraphQL, mutation, normalized cache, TanStack Query
+**Plain:** Code packages that help a website fetch data from a GraphQL server and remember it so it isn't requested again and again.
+**Simple:** A personal assistant who fetches documents for you and keeps copies on your desk for next time.
+
+### LLM API streaming (token streaming)
+**Meaning:** Delivering a language model's answer piece by piece while it is still being generated, usually as server-sent events or a readable stream. The backend forwards chunks to the browser, which appends them, so users see text almost immediately.
+**Usage:** "Stream the response, people think the chat is frozen while it waits for the whole answer."
+**Related:** server-sent events, ReadableStream, large language model, token
+**Plain:** An AI chat shows its answer word by word as it is written. LLM means large language model, the kind of AI behind chatbots.
+**Simple:** Listening to someone speak instead of waiting for them to hand you a finished letter.
+
+### CORS proxy
+**Meaning:** A server that fetches from another site on the browser's behalf and returns the response with headers your page may read. It works because CORS only binds browsers. Public proxies can see your traffic, so run your own and restrict the targets.
+**Usage:** "That feed sends no CORS header, route it through our own API instead of a public proxy."
+**Related:** CORS, same-origin policy, reverse proxy, dev server proxy
+**Plain:** A middle server that collects information from another website for your page, because the browser won't let the page take it directly.
+**Simple:** You aren't allowed into the archive, so a clerk who is allowed brings you the copy.
+
+### API mocking (mock server)
+**Meaning:** Returning fake but realistic responses in place of a real backend, through a mock server or request interception such as Mock Service Worker. Frontend work and tests can then proceed, including error cases that are hard to trigger for real.
+**Usage:** "Mock the endpoint to return a 500 so we can check the error state."
+**Related:** Mock Service Worker, API contract, test fixtures, integration test
+**Plain:** A stand-in that answers like the real server would, so developers can build and test before the real one is ready.
+**Simple:** Actors rehearse with a cardboard phone that "rings" whenever the director says.
+
+### API playground (Swagger UI, GraphiQL)
+**Meaning:** An interactive web page for exploring an API and sending real requests from the browser. Swagger UI builds one from an OpenAPI description, and GraphiQL does it for GraphQL with autocomplete. Decide carefully whether to expose it in production.
+**Usage:** "Try the call in Swagger UI first, then you'll know if it's your code or the API."
+**Related:** OpenAPI, GraphQL introspection, API documentation, Postman
+**Plain:** A page where you can try out a server's functions by filling in fields and clicking, without writing a program.
+**Simple:** A demo keyboard in a music shop: press the keys and hear what it does before taking it home.
+
+### sandbox API (sandbox environment)
+**Meaning:** A separate test version of a service with its own keys and fake data, where payments, messages or shipments have no real effect. Developers build and test integrations there before switching to live credentials.
+**Usage:** "You're using the live key, switch to the sandbox before you test refunds."
+**Related:** API key, test mode, staging environment, third-party API
+**Plain:** A practice copy of a service where you can try everything and nothing real happens.
+**Simple:** Play money in a training cash register: the new cashier can practice without losing a cent.
+
+### API sunset (Sunset header)
+**Meaning:** The planned date when an API version or endpoint stops working. Servers can announce it with the Sunset HTTP response header, alongside notices and migration guides, so clients know to move before requests start failing.
+**Usage:** "Their responses carry a Sunset header for v1, put the migration in this sprint."
+**Related:** deprecation, API versioning, breaking change, changelog
+**Plain:** The announced day an old way of connecting to a service gets switched off.
+**Simple:** A sign at a bridge saying it closes in June: you still cross today, but you plan another route.
+
+### search API (full-text search, Algolia, Meilisearch)
+**Meaning:** A service that indexes a site's content and returns ranked matches through an API, handling typos, partial words and filters. Algolia is hosted; Meilisearch can be self-hosted. The index has to be updated when content changes.
+**Usage:** "The new article doesn't show up, the indexing job didn't run."
+**Related:** full-text search, search index, typo tolerance, autocomplete
+**Plain:** A ready-made search engine for your own website that finds things fast, even with spelling mistakes.
+**Simple:** The index at the back of a book, updated whenever pages are added, and forgiving if you misspell the word.
+
+### geocoding and maps API
+**Meaning:** Services that turn addresses into coordinates (geocoding), coordinates into addresses (reverse geocoding) and provide map tiles, routes or places. Web apps should check usage terms, restrict browser keys and cache only as the provider allows.
+**Usage:** "Restrict the maps key to our domain, anyone can read it in the page source."
+**Related:** latitude and longitude, map tiles, API key, Geolocation API
+**Plain:** A service that finds where an address is on the map, or which address belongs to a spot.
+**Simple:** Telling a taxi driver a street name, and the driver knowing the exact point on the map to head for.
+
+### webhook retry
+**Meaning:** A webhook sender repeats a delivery, usually with growing delays, when your endpoint doesn't answer with success in time. Events can therefore arrive more than once or out of order, so handlers should record event IDs and skip repeats.
+**Usage:** "The customer got two welcome mails because the handler was slow and the event was retried."
+**Related:** webhook, idempotency, exponential backoff, event ID
+**Plain:** If your server doesn't confirm it got a notification, the sender tries again later. Your code must not act twice on the same news.
+**Simple:** A courier rings again if nobody signed, so you check whether you already received that parcel number.
+
+### webhook tunnel (local webhook testing)
+**Meaning:** A temporary public URL that forwards incoming requests to a server on your own computer, so outside services can reach code you're still developing. Tools such as ngrok or a provider's CLI do this. Close it when finished.
+**Usage:** "Start a tunnel and paste its URL into the payment dashboard to test the events."
+**Related:** webhook, ngrok, localhost, webhook handler
+**Plain:** It lets a service on the internet send messages to the program running on your laptop while you build it.
+**Simple:** A temporary forwarding number, so calls to it ring the phone in your own pocket.
+
+### webhook handler (raw body)
+**Meaning:** The endpoint that receives events from another service. It verifies the signature over the exact raw request bytes, before any JSON parsing changes them, stores the event, answers quickly and leaves slow work to a background job.
+**Usage:** "Signature check fails because the body parser runs first, give that route the raw body."
+**Related:** webhook signature, HMAC request signing, job queue, idempotency
+**Plain:** The part of your server that receives notices from other services, checks they're genuine and acts on them.
+**Simple:** A receptionist checks a delivery's unbroken seal before opening it, signs quickly and passes the work on.
+
+### server logs (access log, error log)
+**Meaning:** Timestamped records written by a web server and application. Access logs list each request with path, status and timing; error logs capture failures and stack traces. Keep passwords, tokens and unnecessary personal data out of them.
+**Usage:** "The page just says 500, check the error log for the stack trace."
+**Related:** log levels, request ID, stack trace, monitoring
+**Plain:** A diary the server keeps of who asked for what and what went wrong, which developers read to find problems.
+**Simple:** A building's visitor book and incident book: one lists who came, the other what broke.
+
+### request ID (correlation ID)
+**Meaning:** A unique value attached to each incoming request, passed to other services and written into every related log line. It is often returned in a response header or error body, so a user's report can be traced through the whole system.
+**Usage:** "Send me the request ID from the error page and I'll find it in the logs."
+**Related:** server logs, distributed tracing, error response format, observability
+**Plain:** A unique number for each visit to the server, so everything that happened because of it can be found together.
+**Simple:** A parcel tracking number: every depot that handles the package notes it down.
+
+### monolithic web app
+**Meaning:** A web application whose user interface, business logic and data access live in one codebase and are deployed as one unit. It is simple to build, test and run, and can still be well structured and scaled by running copies.
+**Usage:** "Keep it a monolith for now, three people don't need ten services."
+**Related:** microservices, modular monolith, MVC, horizontal scaling
+**Plain:** The whole website is one program that is updated all at once.
+**Simple:** A single food truck does ordering, cooking and payment. Easy to manage, and for more customers you park a second truck.
+
+### microservices for web apps
+**Meaning:** Splitting a backend into small services that are deployed separately and talk over APIs or messages, such as users, payments and search. Teams can work and scale independently, at the price of network failures, harder debugging and more operations work.
+**Usage:** "One slow inventory service is stalling checkout, add a timeout and a fallback."
+**Related:** monolithic web app, API gateway, message queue, distributed tracing
+**Plain:** The server side of a website is built as several small programs, each with its own job, that work together.
+**Simple:** A food court instead of one kitchen: each stall runs itself, but a combined order needs coordination.
+
+### multi-tenant web app (SaaS tenant)
+**Meaning:** One deployed application serving many customer organizations, called tenants, whose data and settings are kept apart. The app identifies the tenant by subdomain, path or login, and separates data by a tenant ID, schema or database.
+**Usage:** "Resolve the tenant from the subdomain and never trust a tenant ID from the request body."
+**Related:** tenant isolation check, SaaS, row-level security, subdomain
+**Plain:** Many companies use the same online software, each seeing only its own space. SaaS means software as a service, rented over the internet.
+**Simple:** An apartment building: one structure and one set of pipes, but every household has its own locked door.
+
+### LAMP stack
+**Meaning:** A classic combination for running dynamic websites: Linux as operating system, Apache as web server, MySQL or MariaDB as database and PHP (sometimes Python or Perl) for the application. It is widely supported by inexpensive hosting.
+**Usage:** "The old site runs on a LAMP stack on a shared host, no containers anywhere."
+**Related:** Apache HTTP Server, PHP, MySQL, shared hosting
+**Plain:** A well-known set of four free tools that together run many websites: Linux, Apache, MySQL and PHP.
+**Simple:** A standard starter kit of stove, pan, pantry and cook, which together can run a small café.
+
+### MERN stack (MEAN stack)
+**Meaning:** A JavaScript-based combination: MongoDB for data, Express for the server, React for the interface and Node.js as runtime. MEAN swaps React for Angular. One language is used from browser to server.
+**Usage:** "It's a MERN app, so you can work on both ends with just JavaScript."
+**Related:** Node.js, React, MongoDB, Express
+**Plain:** A popular set of four tools for building web apps that all work with the same programming language, JavaScript.
+**Simple:** A matching furniture set: the pieces are different, but they're designed around one style and fit together.
+
+### tech stack
+**Meaning:** The set of languages, frameworks, databases and services a web application is built and run with, from frontend to hosting. It shapes hiring, costs and what's easy to change later.
+**Usage:** "Our stack is Next.js, Postgres and a few serverless functions."
+**Related:** framework, frontend, backend, hosting
+**Plain:** The list of main tools and technologies used to make and run a website or app.
+**Simple:** The materials list of a house: wood or brick, which heating, which roof.
+
+### Apache HTTP Server (.htaccess)
+**Meaning:** A long-established open-source web server. Besides its main configuration, it can read .htaccess files in individual folders to set redirects, rewrites or access rules without a restart, which shared hosts rely on, at some performance cost.
+**Usage:** "Add the rewrite rule to .htaccess or the routes 404 on refresh."
+**Related:** web server, nginx, URL rewriting, shared hosting
+**Plain:** A widely used program that delivers websites. Small settings files in folders can change how each part of a site behaves.
+**Simple:** A building manager with general rules, plus a note on certain doors that adds rules for just that room.
+
+### PHP
+**Meaning:** A server-side scripting language designed for the web. The server runs PHP code for each request and sends the resulting HTML or JSON to the browser. It powers WordPress and frameworks such as Laravel and Symfony.
+**Usage:** "The contact form posts to a PHP script that sends the mail."
+**Related:** WordPress, Laravel, Composer, web server
+**Plain:** A programming language that runs on the website's server and builds pages before they reach you.
+**Simple:** A cook who assembles your sandwich in the back and hands you the finished thing, never the recipe.
+
+### session ID (PHPSESSID, connect.sid)
+**Meaning:** A random value in a cookie that points to data the server keeps about a visitor, such as who is logged in. Default names include PHPSESSID in PHP and connect.sid in Express. Anyone holding it can act as that user, so protect it.
+**Usage:** "Regenerate the session ID after login to block session fixation."
+**Related:** session cookie, HttpOnly, session store, session hijacking
+**Plain:** A hard-to-guess ticket number your browser shows on each visit, so the server remembers you. Your details stay on the server.
+**Simple:** A cloakroom ticket: it's just a number, but whoever hands it over gets your coat.

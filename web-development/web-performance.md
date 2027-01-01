@@ -519,3 +519,129 @@ Core Web Vitals, the critical rendering path, loading strategies, and budgets.
 **Related:** web font, font subsetting, font loading, CSS custom properties
 **Plain:** One font file that can appear in many thicknesses or widths.
 **Simple:** A dimmer switch instead of a drawer full of different bulbs.
+
+### latency (network delay)
+**Meaning:** The time data needs to travel between browser and server and back, separate from how much fits through per second. A page with many dependent requests pays it again and again, so web developers use CDNs, connection reuse and fewer round trips.
+**Usage:** "The files are tiny, it's latency: every request goes to the other side of the world and back."
+**Related:** round-trip time, bandwidth, CDN, critical request chain
+**Plain:** It is the waiting time between asking a website for something and the answer starting to arrive.
+**Simple:** A phone call over a long distance line: each answer comes a moment late, however short your questions are.
+
+### bandwidth and download size
+**Meaning:** Bandwidth is how much data a connection can carry per second, download size is how much a page asks for. Together they shape transfer time, so web developers compress, resize images and split code, especially for mobile users.
+**Usage:** "On a weak mobile link that 4 MB hero image alone takes ages, serve a smaller one."
+**Related:** page weight, compression, latency, responsive images
+**Plain:** One is how wide the pipe to your device is, the other is how much has to flow through it.
+**Simple:** Filling a bathtub through a thin hose takes far longer than filling a glass.
+
+### page weight (page size)
+**Meaning:** The total amount of data a browser downloads to show a page: HTML, CSS, JavaScript, images, fonts and third-party files. Lighter pages load faster and cost users less data, though JavaScript also costs processing time beyond its bytes.
+**Usage:** "Page weight doubled since the redesign, mostly fonts and an uncompressed banner."
+**Related:** performance budget, compression, lazy loading, bundle size
+**Plain:** It is how heavy a web page is, meaning how much has to be downloaded to see it.
+**Simple:** A suitcase: every extra item makes it slower to carry up the stairs.
+
+### slow 3G simulation (network throttling)
+**Meaning:** Using browser developer tools to limit speed and add delay, so you see how a site behaves on a weak connection. Names and values of the presets differ between tools. It imitates real networks only roughly.
+**Usage:** "Throttle to slow 3G and you'll see the button shows long before the script that handles it arrives."
+**Related:** DevTools, latency, loading state, lab data
+**Plain:** Developers make their own fast internet act slow to feel what visitors with poor reception experience.
+**Simple:** Training with a heavy backpack to learn how the walk feels for someone carrying a load.
+
+### CPU throttling in DevTools
+**Meaning:** A developer tools setting that slows JavaScript and rendering by a chosen factor to imitate weaker devices. It is relative to your own computer, so it only approximates a real phone, which you should still test.
+**Usage:** "It feels instant on my laptop, but with 4x CPU throttling the menu takes half a second."
+**Related:** DevTools, long task, Performance panel, device emulation
+**Plain:** CPU means the processor. This setting makes your computer act slower, so you notice what would lag on a cheap phone.
+**Simple:** Trying a recipe on one small burner to see whether dinner is still ready on time.
+
+### Performance panel (performance recording)
+**Meaning:** The part of browser developer tools that records a page while you use it and shows a timeline of JavaScript, style, layout, painting and network activity. It helps find long tasks and the code that caused them.
+**Usage:** "Record a performance trace while you open the filter, then look for the long task."
+**Related:** flame chart, long task, main thread, DevTools
+**Plain:** It films what the browser is busy doing, moment by moment, so you can see what makes a page slow.
+**Simple:** A sports replay in slow motion that shows exactly where the runner lost time.
+
+### flame chart
+**Meaning:** A chart in profiling tools that shows function calls over time as stacked bars: width is duration, and the stacking shows which function called which. Wide bars point to where the time goes in a recording.
+**Usage:** "That wide block in the flame chart is us formatting every date on each keystroke."
+**Related:** profiler, call stack, Performance panel, self time
+**Plain:** It is a picture showing which parts of the program ran, for how long, and which part started which.
+**Simple:** A day planner drawn in blocks: "cooking" is long, and inside it sits a big "searching for the pan".
+
+### Coverage tab (unused JavaScript)
+**Meaning:** A Chrome DevTools tool that shows how much of each loaded JavaScript and CSS file actually ran or applied. Code unused on first load may be a candidate for splitting, but it can be needed after clicks, so interact before deciding.
+**Usage:** "Coverage shows most of the chart library is unused on the home page, load it lazily."
+**Related:** code splitting, tree shaking, lazy loading, bundle analyzer
+**Plain:** It shows which downloaded parts of a page were never used, so they can be sent later or dropped.
+**Simple:** Checking after a trip which clothes in your suitcase you never wore.
+
+### memory profiling (heap snapshot)
+**Meaning:** Inspecting which objects a web page keeps in memory. Comparing heap snapshots taken before and after repeating an action shows what keeps growing, such as detached DOM nodes or forgotten event listeners, and what still holds a reference to them.
+**Usage:** "Take a heap snapshot, open and close the dialog ten times, take another and compare."
+**Related:** memory leak, garbage collection, detached DOM node, event listener
+**Plain:** It is a photo of everything the page is holding in memory, used to find things that should have been thrown away.
+**Simple:** Photograph a room before and after each party. Whatever keeps piling up is what nobody clears away.
+
+### lab data
+**Meaning:** Performance measurements taken in a controlled test with a set device and network, for example by Lighthouse. Results are fairly repeatable and good for debugging and comparing versions, but can differ a lot from what real visitors experience.
+**Usage:** "Lab data says loading is fine, but the field numbers from real users are much worse."
+**Related:** field data, Lighthouse, Core Web Vitals, real user monitoring
+**Plain:** These are speed results from a test run under set conditions, not from real visitors.
+**Simple:** A car's fuel use measured on a test stand, which differs from your own commute in traffic.
+
+### 75th percentile (p75)
+**Meaning:** The value that 75 percent of measured visits are at or below. Core Web Vitals are judged at p75, so a page passes a metric only if at least three quarters of visits meet the target, which an average could hide.
+**Usage:** "Our median load looks great, but p75 is over the limit, so slow phones are dragging us down."
+**Related:** percentile, median, field data, Core Web Vitals
+**Plain:** Line up all visits from fastest to slowest and look at the one three quarters of the way along.
+**Simple:** Sort 100 deliveries by time: the 75th tells you the longest wait for the quickest three quarters of customers.
+
+### perceived performance
+**Meaning:** How fast a site feels to users, which can differ from measured time. Showing content early, reacting to clicks at once, optimistic updates and stable layouts make the same wait feel shorter.
+**Usage:** "The request still takes a second, but showing the new comment immediately makes it feel instant."
+**Related:** optimistic UI, skeleton screen, loading indicator, FCP
+**Plain:** It is about how quick a website seems to the person using it, not just what a stopwatch says.
+**Simple:** A waiter who brings water and bread at once makes the wait for the meal feel shorter.
+
+### third-party script facade
+**Meaning:** A lightweight stand-in, such as a static video thumbnail or chat button, shown in place of a heavy third-party widget. The real script loads only when the user interacts, which speeds up the first load.
+**Usage:** "Replace the embedded video with a facade, it pulls in a lot of script before anyone presses play."
+**Related:** lazy loading, third-party script, page weight, embed
+**Plain:** A simple picture of a button or video stands in until you actually click it. Only then is the real thing fetched.
+**Simple:** A shop puts an empty game box on the shelf and fetches the real one from the back when you ask.
+
+### memoization
+**Meaning:** Caching a function's result for the same inputs so it isn't computed again. Web apps use it for expensive calculations, derived state and repeated lookups within one request. React offers it through hooks such as useMemo. It costs memory, so use it where measuring shows a need.
+**Usage:** "Memoize the filtered list, we're sorting thousands of rows on every keystroke."
+**Related:** useMemo, caching, rerender, pure function
+**Plain:** The program remembers an answer it already worked out and reuses it when asked the same thing again.
+**Simple:** After measuring your window once, you write the size down instead of measuring again each time you shop for curtains.
+
+### compression dictionary (shared dictionary)
+**Meaning:** Data the browser and server both already have, used as a reference while compressing, for example the previous version of a JavaScript bundle. Mostly only the differences take space. It works with Brotli or Zstandard where browser and server support it.
+**Usage:** "With a shared dictionary, returning visitors download only a sliver of the new bundle."
+**Related:** Brotli, Zstandard, HTTP caching, content encoding
+**Plain:** The server uses files you already have as a reference, so it only needs to send what is new.
+**Simple:** Telling a friend "same recipe as last week, but add ginger" instead of reading out the whole thing.
+
+### Save-Data (data saver mode)
+**Meaning:** A signal that the user wants less data used, sent by some browsers as the Save-Data request header and readable through navigator.connection.saveData. Sites can answer with smaller images, no autoplay or fewer extras. Support is limited.
+**Usage:** "If Save-Data is on, skip preloading the video."
+**Related:** HTTP header, page weight, prefers-reduced-data, responsive images
+**Plain:** Your browser can tell a website you are trying to save mobile data, so it sends a leaner version.
+**Simple:** You ask for a small portion, and a thoughtful cook leaves off the extra sides too.
+
+### critical request chain
+**Meaning:** A sequence of important files where each one is only discovered after the previous one arrives, such as HTML, then CSS, then a font. Every link adds a round trip before the page can show properly, so inline, preload or flatten the chain.
+**Usage:** "The font is third in the chain behind two stylesheets, preload it."
+**Related:** preload, render-blocking resource, latency, waterfall chart
+**Plain:** Some files can only be requested after another one has arrived, so the waiting adds up.
+**Simple:** A treasure hunt where each clue reveals the next, so you can't fetch them all at once.
+
+### performance regression
+**Meaning:** A change that makes a site noticeably slower or heavier than before, such as a new dependency growing the bundle. Performance budgets in CI and field monitoring per release catch it before or soon after users notice.
+**Usage:** "The last release added 300 KB to the bundle, that's a performance regression."
+**Related:** performance budget, bundle size, real user monitoring, CI
+**Plain:** A new version of the website is slower than the old one.
+**Simple:** After new shelves were fitted, it suddenly takes twice as long to find anything in the shop.

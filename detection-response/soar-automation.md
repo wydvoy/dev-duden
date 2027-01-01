@@ -280,3 +280,121 @@
 **Plain:** Security teams weigh fast automatic responses against keeping a person in charge where the situation needs context or a wrong action could cause wide damage.
 **Simple:** A car brakes by itself for a ball rolling out, but leaves the driver to decide whether to swerve onto a busy road.
 
+### security automation
+**Meaning:** Using scripts and workflows to do repetitive security work, such as enriching alerts, closing known benign cases and running routine response steps. Actions that could disrupt the business usually keep a human approval.
+**Usage:** "Automate the lookups, but keep a human click before anything disables an account."
+**Related:** SOAR, playbook, enrichment, human in the loop
+**Plain:** Letting computers handle the boring, repeated security chores so people can focus on the hard cases.
+**Simple:** A porch light with a motion sensor switches itself on. Deciding whether to call the police is still up to you.
+
+### webhook (alert webhook)
+**Meaning:** An HTTP request a security tool sends to a set address the moment something happens, such as a new alert, to start a workflow. The receiving end should verify the sender, or anyone who finds the address could trigger actions.
+**Usage:** "Point the SIEM's alert webhook at the SOAR and include the alert ID in the payload."
+**Related:** trigger (playbook trigger), SOAR, REST API call (SOAR action), authentication token
+**Plain:** An automatic message one program sends another over the web when something happens.
+**Simple:** A doorbell between two programs: one presses it when an alarm goes off, and the other comes running to handle it.
+
+### REST API call (SOAR action)
+**Meaning:** A web request a workflow step sends to another security tool to read information or change something, such as looking up a hash or blocking a domain. The step checks the status code and response before continuing.
+**Usage:** "The block step returned 401, the token for the firewall API expired."
+**Related:** API (security tool API), API rate limit (playbook throttling), error branch (failed playbook step), webhook (alert webhook)
+**Plain:** A message from one program to another over the web, asking it to fetch something or do something. API means application programming interface.
+**Simple:** A slip passed through a counter window: "please block this address". The reply says whether it was done or refused.
+
+### API key handling (secrets vault for playbooks)
+**Meaning:** Keeping the credentials that workflows use in a vault or the platform's secret store instead of in playbook code, logs or tickets. Keys get the fewest permissions possible, are rotated and have their use monitored.
+**Usage:** "Don't paste the key into the step, reference it from the vault and rotate the old one."
+**Related:** secrets management, least privilege, key rotation, API (security tool API)
+**Plain:** An API key is like a password for programs. This means storing it somewhere locked instead of writing it into the automation itself.
+**Simple:** The cleaner's master key stays in a locked key box and gets signed out, not taped to the door.
+
+### trigger (playbook trigger)
+**Meaning:** The condition that starts an automated workflow, such as a new alert of a given type, a reported phishing mail, a webhook or a schedule. A trigger that is too broad runs actions on cases it was never designed for.
+**Usage:** "Narrow the trigger to high severity phishing alerts, it's firing on every informational event."
+**Related:** playbook, webhook (alert webhook), SOAR, filter condition
+**Plain:** The thing that sets an automated routine going.
+**Simple:** A sprinkler timer or a rain sensor: it decides when the system starts, so a badly set one waters during a storm.
+
+### artifact extraction (observable extraction)
+**Meaning:** Automatically pulling items such as IP addresses, domains, URLs, file hashes and email addresses out of alerts or reported mails, so they can be enriched and searched. Internal and known safe values are filtered out first.
+**Usage:** "The parser grabbed our own mail domain as an observable, add it to the exclusion list."
+**Related:** observable, enrichment, IOC, regex (regular expression)
+**Plain:** Having software pick the useful clues, like web addresses and file fingerprints, out of a message so they can be checked.
+**Simple:** Highlighting every phone number and address in a suspicious letter so you can look each one up.
+
+### Cortex XSOAR (Splunk SOAR)
+**Meaning:** Commercial security orchestration, automation and response platforms, Cortex XSOAR from Palo Alto Networks and SOAR from Splunk. They connect to many tools, run playbooks on alerts and keep case records with each action taken.
+**Usage:** "The phishing playbook in XSOAR pulls the headers, checks the URLs and asks the analyst before purging."
+**Related:** SOAR, playbook, Tines (Torq), case management
+**Plain:** Products that let security teams write down their response steps once and have software carry them out. SOAR means security orchestration, automation and response.
+**Simple:** A stage manager with a script: when the cue comes, lights, sound and curtain happen in the right order.
+
+### Sentinel automation (Logic Apps playbook)
+**Meaning:** In Microsoft Sentinel, automation rules handle incidents as they are created or updated, for example by assigning or tagging them, and can run playbooks built on Azure Logic Apps that call other services. Playbooks need their own permissions.
+**Usage:** "The automation rule runs the playbook, but the managed identity can't disable users yet."
+**Related:** SOAR, playbook, managed identity, KQL operators (where, summarize, join)
+**Plain:** Automatic follow-up steps in Microsoft's security monitoring service when it opens a case.
+**Simple:** When a new complaint lands, a rule files it to the right person and sends the standard follow-up messages on its own.
+
+### Shuffle (n8n)
+**Meaning:** Workflow automation tools that can be self-hosted. Shuffle is an open-source SOAR built for security teams, while n8n is a general, source-available workflow tool. Small teams use them to connect alerts, lookups, chat messages and tickets.
+**Usage:** "We built the hash lookup and Slack notification in Shuffle in an afternoon."
+**Related:** SOAR, webhook (alert webhook), TheHive (Cortex), low-code playbook
+**Plain:** Tools where you link boxes together so that one thing happening sets off the next steps automatically.
+**Simple:** A marble run you build yourself: drop in an alert and it rolls past the lookup, the message and the ticket.
+
+### Tines (Torq)
+**Meaning:** Commercial no-code and low-code automation platforms used by security teams to build workflows that receive alerts, call APIs, make decisions and notify people, without writing and hosting their own scripts.
+**Usage:** "The Tines workflow asks the user in chat and closes the ticket if they confirm."
+**Related:** SOAR, low-code playbook, Cortex XSOAR (Splunk SOAR), REST API call (SOAR action)
+**Plain:** Services for automating security chores by arranging steps on screen instead of programming them.
+**Simple:** Like snapping together building bricks, each brick doing one job, such as "check this address" or "send a message".
+
+### Microsoft Graph Security API
+**Meaning:** The security part of Microsoft Graph, the shared API for Microsoft's cloud. Scripts and workflows use it to read and update alerts and incidents and run hunting queries, while user and device actions go through related Graph endpoints and permissions.
+**Usage:** "Pull the incidents through the Graph security API and sync them to our case system."
+**Related:** Advanced hunting (Microsoft Defender hunting tables), Microsoft Entra ID (Azure AD), API (security tool API), OAuth consent
+**Plain:** A single programming doorway into Microsoft's security information, so other programs can read and update it.
+**Simple:** One reception desk for several departments: ask there for the security files instead of visiting each office.
+
+### response action (EDR response action)
+**Meaning:** A containment or cleanup step taken through a security tool, such as isolating a host, killing a process, quarantining a file or collecting a forensic package. An analyst or a workflow starts it, and each one is recorded in the case.
+**Usage:** "Isolate the host from the EDR console, it keeps its link to us but nothing else."
+**Related:** network containment, quarantine, EDR, remote shell
+**Plain:** A button that does something about a threat on a computer, like cutting it off from the network or stopping a program.
+**Simple:** The guard can lock one room from the control desk without walking there, trapping the problem inside.
+
+### API rate limit (playbook throttling)
+**Meaning:** The cap a service puts on how many requests it accepts in a period. During an alert flood, workflows can hit it and have lookups or actions refused, so playbooks cache results, batch calls and retry with backoff.
+**Usage:** "The reputation service returned 429 for half the lookups, add caching before the next flood."
+**Related:** exponential backoff, caching, REST API call (SOAR action), alert storm
+**Plain:** A tool only answers so many requests at a time. If automation asks too fast, it gets told to wait.
+**Simple:** A ticket counter serves ten people a minute. Send a whole busload at once and most get turned back.
+
+### error branch (failed playbook step)
+**Meaning:** The path a workflow takes when a step fails, for example because a token expired or a tool is down. It records the failure and hands the case to a human, so nobody assumes a containment step happened when it didn't.
+**Usage:** "If the isolate call fails, the error branch has to page the on-call analyst."
+**Related:** playbook, retry, human in the loop, monitoring
+**Plain:** A backup route in an automated process that tells a person when something went wrong.
+**Simple:** If the automatic payment bounces, you get a message. Otherwise you'd think the rent was paid.
+
+### AI triage summary (LLM in the SOC)
+**Meaning:** A generated explanation of an alert that gathers related events and suggests a verdict or next steps, using a large language model. It speeds up reading but can be wrong or miss context, and text in attacker-controlled logs can try to steer it.
+**Usage:** "The summary says benign, but open the process tree yourself before you close it."
+**Related:** alert triage, prompt injection, enrichment, human in the loop
+**Plain:** An AI writes a short explanation of a security warning. A person still needs to check it. LLM means large language model.
+**Simple:** A helpful intern's summary of a long file: handy to read first, but you don't sign anything without checking the pages.
+
+### low-code playbook
+**Meaning:** A response workflow built mostly by arranging and configuring blocks in a visual editor, with small code snippets where needed. Analysts can change it without being developers, but it still needs testing, versioning and review.
+**Usage:** "It's low-code, but export it to the repo so we can see who changed the block step."
+**Related:** playbook, SOAR, Tines (Torq), detection as code
+**Plain:** An automated routine you mostly draw as boxes and arrows instead of typing program code.
+**Simple:** Making a flowchart that actually runs: move a box, and the machine follows the new order.
+
+### user confirmation bot (did you do this)
+**Meaning:** An automated chat message asking an employee whether they performed an activity that raised an alert, such as a new sign-in. A no or no answer escalates. The reply is weak evidence if the attacker controls that account, so another channel is safer.
+**Usage:** "The bot asked about the new MFA device, the user said no, so it opened an incident."
+**Related:** alert triage, authentication logs (login logs), security automation, out-of-band communication
+**Plain:** An automatic message that asks "was this you?" and alerts the security team if the answer is no or never comes.
+**Simple:** Your bank texts about an odd purchase. But if the thief has your phone, their "yes, that was me" means nothing.

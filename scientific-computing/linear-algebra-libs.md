@@ -895,3 +895,339 @@
 **Related:** NumPy, CUDA, host-device transfer, Python array API standard
 **Plain:** A Python package that does familiar number crunching on the graphics card. It pays off for large amounts of data.
 **Simple:** A freight train instead of a van: brilliant for tons of cargo, silly for one parcel.
+
+### vector
+**Meaning:** In numerical computing, an ordered list of numbers treated as one object, such as all unknown temperatures of a mesh. Solvers add, scale and multiply vectors, and one can hold millions of entries.
+**Usage:** "The right-hand side vector has one entry per mesh node."
+**Related:** matrix, linear system, norm, dot product
+**Plain:** A long column of numbers handled together as a single thing.
+**Simple:** A shopping receipt's list of prices, where you can double every line at once.
+
+### matrix
+**Meaning:** A rectangular table of numbers representing a linear map, a system of equations or a dataset. In simulations it is often huge and mostly zeros, so how it is stored and solved dominates the cost.
+**Usage:** "Don't store that matrix densely, almost every entry is zero."
+**Related:** vector, sparse matrix, linear system, matrix factorization
+**Plain:** A grid of numbers with rows and columns, used to describe many linked equations at once.
+**Simple:** A price table with one row per shop, one column per product and a number in every box.
+
+### tensor (multidimensional array)
+**Meaning:** In array libraries and machine learning, an array with any number of axes, such as time by height by width. This usage ignores the transformation rules that define a tensor in physics.
+**Usage:** "The field comes out as a 4D tensor with time as the first axis."
+**Related:** array shape (shape mismatch), axis (array axis), tensor contraction, tensor decomposition
+**Plain:** A block of numbers arranged in several directions, not just rows and columns.
+**Simple:** One page is a table, a book of such pages is a block, and a shelf of books adds another direction.
+
+### array shape (shape mismatch)
+**Meaning:** The tuple of lengths along each axis of an array. Operations need compatible shapes, and a mismatch raises an error, or worse, broadcasting silently produces an unintended larger result.
+**Usage:** "Print the shapes, one array is (100,) and the other is (100, 1)."
+**Related:** broadcasting, axis (array axis), reshape and flatten, NumPy
+**Plain:** The size of a block of numbers in each direction. Blocks that don't fit together cause errors.
+**Simple:** A lid for a 20 centimeter pot won't close a 28 centimeter one.
+
+### axis (array axis)
+**Meaning:** One dimension of an array, numbered from 0 in NumPy. Functions such as sum or mean take an axis argument that names the dimension to collapse, so axis 0 of a 2D array gives one result per column.
+**Usage:** "You averaged over the wrong axis, that's per sensor, not per time."
+**Related:** array shape (shape mismatch), NumPy, array slicing, tensor (multidimensional array)
+**Plain:** One of the directions in a table of numbers, such as down the rows or across the columns.
+**Simple:** A class grade sheet can be averaged down for each test or across for each pupil.
+
+### array slicing
+**Meaning:** Selecting a range or regular pattern of array elements with start, stop and step syntax, without writing loops. In NumPy, basic slices return views into the same data.
+**Usage:** "Use slicing to take every tenth time step and drop the boundary cells."
+**Related:** view vs copy, boolean masking, stride / strided access, NumPy
+**Plain:** Picking out a portion of a list or table in one short instruction.
+**Simple:** Asking for pages 10 to 20 of a report instead of requesting each page separately.
+
+### view vs copy
+**Meaning:** A view is a new array object that reads and writes the original data, while a copy has its own memory. In NumPy basic slicing gives views and fancy or boolean indexing gives copies, so edits may or may not affect the original.
+**Usage:** "That slice is a view, so normalizing it changed the raw data too. Call copy first."
+**Related:** array slicing, boolean masking, in-place algorithms, footprint (memory footprint)
+**Plain:** Sometimes a selection is a window onto the same data, and sometimes it is a separate duplicate.
+**Simple:** Writing on a shared online document changes it for all, while writing on a printout changes only yours.
+
+### dtype (data type)
+**Meaning:** The number format of all elements in a NumPy array, such as float64, float32 or int32. It determines precision, range and memory use, and assigning values into an array converts them to its dtype.
+**Usage:** "The results are truncated because the array's dtype is int, make it float64."
+**Related:** double precision, single precision, integer overflow in NumPy, NumPy
+**Plain:** The kind of number a table holds, which decides how exact and how big the values can be.
+**Simple:** A form with boxes for whole numbers only forces you to drop the decimals.
+
+### integer overflow in NumPy
+**Meaning:** NumPy integers have a fixed width, and array arithmetic that exceeds the range wraps around without an error, for example a large int32 product turning negative. Use int64, floating point or explicit range checks.
+**Usage:** "The pixel sum went negative, that's int32 overflow."
+**Related:** dtype (data type), arbitrary-precision arithmetic, floating-point number, data cleaning
+**Plain:** A number grows past what its box can hold and silently turns into a wrong one.
+**Simple:** A car's mileage counter rolls past all nines and starts again from zero.
+
+### ufunc (universal function)
+**Meaning:** A NumPy function that operates element by element on arrays in compiled code, such as add, exp or sin. It supports broadcasting, output arrays and, for binary ones, methods such as reduce.
+**Usage:** "Use the exp ufunc on the whole array, not math.exp in a loop."
+**Related:** broadcasting, array programming, NumPy, in-place algorithms
+**Plain:** A ready-made operation that applies itself to every number in a block.
+**Simple:** A stamp roller that marks every envelope in the row with one pass.
+
+### boolean masking
+**Meaning:** Selecting or modifying array elements with an array of true and false values, usually built from a condition. In NumPy, reading with a mask returns a copy, and assigning through it changes the original.
+**Usage:** "Mask out the negative readings before you take the log."
+**Related:** array slicing, view vs copy, missing data (NaN handling), NumPy
+**Plain:** Picking only the numbers that pass a yes or no test.
+**Simple:** A stencil laid over a sheet lets paint reach only the holes you chose.
+
+### reshape and flatten
+**Meaning:** Operations that change how an array's elements are arranged into axes without changing their values or count. reshape often returns a view, while NumPy's flatten always returns a one-dimensional copy.
+**Usage:** "Flatten the 2D field into a vector for the solver, then reshape the answer back."
+**Related:** array shape (shape mismatch), view vs copy, row-major vs column-major order, NumPy
+**Plain:** Rearranging the same numbers into a different layout, such as a grid into one long line.
+**Simple:** Twelve eggs can sit in two rows of six or three rows of four, or go into one long line.
+
+### matrix multiplication (matmul)
+**Meaning:** Combining two matrices so each result entry is the dot product of a row of the first and a column of the second. Inner sizes must match, order matters, and in NumPy the @ operator does it.
+**Usage:** "That star is elementwise, use the @ operator for a real matrix multiplication."
+**Related:** GEMM, Hadamard product, dot product, cache blocking
+**Plain:** A specific way of combining two tables of numbers, row against column.
+**Simple:** One table says how much of each item you need, another each shop's prices per item. Combined, they give the cost of your list at every shop.
+
+### matrix-vector product (matvec)
+**Meaning:** Multiplying a matrix by a vector to get another vector. It is the core operation of iterative solvers and eigenvalue methods, which often need only a routine that applies the matrix, not the stored matrix.
+**Usage:** "Give GMRES a matvec function and we never have to assemble the matrix."
+**Related:** SpMV, Krylov subspace method, matrix-free method, memory bandwidth
+**Plain:** Running a list of numbers through a table to produce a new list.
+**Simple:** Feeding your list of ingredients through a nutrition table to get totals of protein, fat and sugar.
+
+### diagonal matrix
+**Meaning:** A square matrix whose entries off the main diagonal are zero. Multiplying or solving with it just scales each component, costing one operation per unknown, which is why it serves as a cheap preconditioner.
+**Usage:** "Try a diagonal preconditioner first, it's nearly free."
+**Related:** identity matrix, preconditioner, triangular matrix, diagonal scaling / equilibration
+**Plain:** A table with numbers only along the slanted middle line, so each value is handled on its own.
+**Simple:** Each runner has a personal lane and multiplier, and nobody affects anyone else.
+
+### triangular matrix
+**Meaning:** A matrix that is zero above or below the main diagonal. A system with it is solved one unknown at a time by forward or back substitution, which is why factorizations aim to produce triangular factors.
+**Usage:** "After the LU step we only solve two triangular systems per right-hand side."
+**Related:** forward/back substitution, LU factorisation, Cholesky factorisation, TRSM
+**Plain:** A table whose numbers fill only one corner half, which makes equations easy to solve step by step.
+**Simple:** A riddle chain where the first clue gives one answer, which unlocks the next, and so on.
+
+### symmetric and Hermitian matrix
+**Meaning:** A symmetric matrix equals its transpose, and a Hermitian one equals its conjugate transpose. Real symmetric and Hermitian matrices have real eigenvalues, and special solvers save about half the work and storage.
+**Usage:** "The stiffness matrix is symmetric, so use the symmetric solver."
+**Related:** symmetric positive definite matrix, transpose, conjugate gradient method, symmetric eigenvalue problem
+**Plain:** A table that mirrors itself across its diagonal, which lets the computer take shortcuts.
+**Simple:** A chart of distances between towns reads the same from either direction, so you only need half.
+
+### block matrix
+**Meaning:** A matrix viewed as a grid of smaller matrices, which can be multiplied and factorized block by block. This view matches coupled physics and lets algorithms reuse data in cache.
+**Usage:** "Write the system as a block matrix with velocity and pressure parts."
+**Related:** block preconditioner, Schur complement, blocked algorithm, saddle-point problem
+**Plain:** A big table treated as a few smaller tables placed side by side.
+**Simple:** A quilt is handled square by square instead of stitch by stitch.
+
+### sparsity pattern (nonzeros, nnz)
+**Meaning:** The positions of the nonzero entries in a sparse matrix, with nnz counting them. The pattern drives storage format, fill-in, cache behavior and how work splits across processors.
+**Usage:** "Plot the sparsity pattern, the bandwidth is huge until we reorder."
+**Related:** sparse matrix, fill-in, reverse Cuthill-McKee ordering, CSR format
+**Plain:** The map of where the numbers that matter sit in a mostly empty table.
+**Simple:** A seating chart showing which few chairs in a big hall are taken.
+
+### eigenvalue and eigenvector
+**Meaning:** An eigenvector is a nonzero vector that a matrix only scales, and the scale factor is its eigenvalue. They reveal vibration frequencies, stability, energy levels and dominant directions in data.
+**Usage:** "The lowest eigenvalue gives the first resonance frequency of the beam."
+**Related:** eigendecomposition, eigenvalue problem, spectral radius, principal component analysis (PCA)
+**Plain:** Special directions that a transformation only stretches or shrinks without turning, and the amount of stretch.
+**Simple:** Stretch a rubber sheet sideways: arrows pointing along or across the pull keep their direction, others tilt.
+
+### singular value
+**Meaning:** A nonnegative number measuring how much a matrix stretches along one of its principal directions. The largest over the smallest gives the condition number, and tiny ones signal near rank deficiency.
+**Usage:** "Two singular values are nearly zero, so the data only really has three directions."
+**Related:** singular value decomposition, conditioning, low-rank approximation, rank
+**Plain:** A measure of how strongly a table of numbers acts in each of its main directions.
+**Simple:** Squashing a ball into an egg shape, the length of each axis shows how much that direction was stretched.
+
+### linear independence (basis)
+**Meaning:** Vectors are linearly independent if none is a combination of the others. An independent set that spans a space is a basis, and nearly dependent vectors make computations numerically fragile.
+**Usage:** "Those two features are almost dependent, so the fit can't separate them."
+**Related:** rank, orthogonality (orthonormal basis), nullspace, overdetermined and underdetermined system
+**Plain:** A set of building directions where none is redundant, and together they can make any point in the space.
+**Simple:** North and east can describe any spot on a flat map, while adding northeast tells you nothing new.
+
+### orthogonality (orthonormal basis)
+**Meaning:** Vectors are orthogonal when their dot product is zero, and orthonormal when each also has length one. Working in such a basis keeps rounding errors from being amplified and makes projections cheap.
+**Usage:** "The Krylov vectors lose orthogonality, so reorthogonalize them."
+**Related:** QR factorisation, orthogonal / unitary matrix, Gram-Schmidt orthogonalisation, orthogonal projection
+**Plain:** Directions at right angles to each other, which keeps calculations clean and steady.
+**Simple:** On graph paper with square lines, moving across never changes how far up you are.
+
+### trace (matrix trace)
+**Meaning:** The sum of the diagonal entries of a square matrix. It equals the sum of the eigenvalues, stays the same under a change of basis and appears in statistics, physics and matrix norms.
+**Usage:** "Check that the trace of the density matrix stays at one."
+**Related:** eigenvalue and eigenvector, Frobenius norm, determinant, covariance matrix
+**Plain:** Add up the numbers on the slanted middle line of a square table.
+**Simple:** In a grid of the coffee people ordered against the coffee they got, adding the diagonal counts the correct orders.
+
+### cross product
+**Meaning:** An operation on two 3D vectors giving a vector perpendicular to both, with length equal to the area of the parallelogram they span. It computes torque, angular momentum and surface normals, and swapping the order flips the sign.
+**Usage:** "The torque is the cross product of the lever arm and the force, in that order."
+**Related:** dot product, rotation matrix, sign error, scalar, vector and tensor
+**Plain:** A way to combine two arrows into a third that sticks out at right angles to both.
+**Simple:** Push a wrench handle sideways and the bolt turns and moves along a third direction.
+
+### rotation matrix
+**Meaning:** An orthogonal matrix with determinant 1 that rotates vectors without changing lengths or angles. Repeatedly multiplying rotations accumulates rounding error, so codes re-orthonormalize or use quaternions.
+**Usage:** "The molecule slowly shrinks, our rotation matrix is drifting from orthogonal."
+**Related:** orthogonal / unitary matrix, Givens rotation, determinant, error accumulation
+**Plain:** A small table of numbers that turns points around without stretching them.
+**Simple:** Spinning a photo on a table moves every dot, but the distances between dots stay the same.
+
+### overdetermined and underdetermined system
+**Meaning:** An overdetermined system has more equations than unknowns and is usually solved approximately by least squares. An underdetermined one has fewer, so it has many solutions or none, and extra criteria choose among them.
+**Usage:** "We have 500 measurements and 3 unknowns, it's overdetermined, so fit it."
+**Related:** least-squares problem, pseudoinverse, Tikhonov regularization, rank deficiency / singular matrix
+**Plain:** Too many conditions to satisfy all exactly, or too few to pin down one answer.
+**Simple:** Ten friends each suggest a dinner time that can't all be met, or nobody suggests one at all.
+
+### ill-conditioned matrix (nearly singular matrix)
+**Meaning:** A matrix for which tiny changes in the data can change the solution enormously, shown by a large condition number. Rounding errors get amplified, so a small residual does not guarantee a correct answer.
+**Usage:** "The matrix is ill-conditioned, rescale the variables or regularize before trusting those coefficients."
+**Related:** conditioning, preconditioner, Tikhonov regularization, singular value
+**Plain:** A set of equations so touchy that a hair of difference in the input gives a wildly different answer.
+**Simple:** Two nearly parallel roads on a map: nudge one slightly and their crossing point jumps far away.
+
+### matrix factorization
+**Meaning:** Writing a matrix as a product of simpler ones, such as triangular, orthogonal or diagonal factors. The expensive factorization can be reused to solve many right-hand sides cheaply.
+**Usage:** "Factorize once and reuse it for every time step, the matrix doesn't change."
+**Related:** LU factorisation, Cholesky factorisation, QR factorisation, singular value decomposition
+**Plain:** Breaking a table of numbers into easier pieces that can be used again and again.
+**Simple:** Prepare a stock once, then turn it quickly into many different soups.
+
+### spectral radius
+**Meaning:** The largest absolute value among a matrix's eigenvalues. A stationary iteration converges for every starting vector exactly when the spectral radius of its iteration matrix is below one, and smaller means faster.
+**Usage:** "The spectral radius of the Jacobi iteration is almost one, that's why it crawls."
+**Related:** eigenvalue and eigenvector, Jacobi / Gauss-Seidel / SOR iterations, convergence rate (linear, quadratic convergence), power iteration
+**Plain:** The strongest stretching factor of a table of numbers, which tells whether repeating it shrinks or grows things.
+**Simple:** An echo that keeps under full strength dies out, and one that comes back louder builds forever.
+
+### spectral gap
+**Meaning:** The separation between chosen eigenvalues, often the largest and second largest, or between the smallest ones of a graph Laplacian. A wide gap makes methods such as power iteration converge quickly and indicates good connectivity in networks.
+**Usage:** "The spectral gap is tiny, so power iteration will need thousands of steps."
+**Related:** power iteration, graph Laplacian, Lanczos method, Markov matrix (stochastic matrix)
+**Plain:** The distance between the most important special numbers of a table. A bigger distance makes the leader easier to find.
+**Simple:** In a race, a clear leader is spotted quickly, while two neck and neck take a long look.
+
+### graph Laplacian
+**Meaning:** A matrix for a network, equal to the diagonal matrix of node degrees minus the adjacency matrix. Its eigenvectors describe connectivity and are used in clustering, partitioning and diffusion on graphs.
+**Usage:** "Use the second eigenvector of the graph Laplacian to cut the mesh in two."
+**Related:** eigenvalue and eigenvector, spectral gap, METIS, sparse matrix
+**Plain:** A table describing who is linked to whom in a network, set up so math can reveal its weak spots and groups.
+**Simple:** For a web of water tanks joined by pipes, it says how water flows from fuller tanks to emptier neighbors.
+
+### PageRank
+**Meaning:** An algorithm scoring nodes of a directed graph by the dominant eigenvector of a random surfer matrix: a node ranks high if high-ranking nodes link to it. Power iteration computes it on huge sparse graphs.
+**Usage:** "Run PageRank on the citation graph to find the influential papers."
+**Related:** Markov matrix (stochastic matrix), power iteration, eigenvalue and eigenvector, SpMV
+**Plain:** A way to rank items by how many important others point to them.
+**Simple:** A person recommended by widely trusted people earns more trust than one praised by strangers.
+
+### Markov matrix (stochastic matrix)
+**Meaning:** A square matrix of nonnegative transition probabilities where each column, or each row by another convention, sums to one. Applying it repeatedly evolves a probability distribution, and its eigenvector with eigenvalue one is a stationary state.
+**Usage:** "Check the columns sum to one, otherwise your Markov matrix is leaking probability."
+**Related:** probability distribution, PageRank, spectral gap, power iteration
+**Plain:** A table of chances for moving from each situation to every other one.
+**Simple:** A board game chart that says where your piece goes next from each square and how likely that is.
+
+### principal component analysis (PCA)
+**Meaning:** A method that finds orthogonal directions along which centered data varies most, computed with an SVD or a covariance eigendecomposition. Keeping the first few reduces dimensions, and results depend strongly on how variables are scaled.
+**Usage:** "The first two principal components separate the samples, but standardize the columns first."
+**Related:** singular value decomposition, covariance matrix, normalization (data scaling), low-rank approximation
+**Plain:** A way to boil many measurements down to a few that capture most of the differences.
+**Simple:** Photograph a teapot from the angle that shows the most of its shape.
+
+### covariance matrix
+**Meaning:** A symmetric table whose diagonal holds each variable's variance and whose other entries show how pairs vary together. It feeds principal component analysis, uncertainty propagation and multivariate statistics.
+**Usage:** "The covariance matrix shows those two fitted parameters are strongly linked."
+**Related:** variance, principal component analysis (PCA), symmetric and Hermitian matrix, uncertainty
+**Plain:** A table showing how much each quantity varies and which ones move together.
+**Simple:** A chart noting that when one child's shoe size goes up, height tends to go up too.
+
+### OpenBLAS
+**Meaning:** An open-source, optimized implementation of BLAS and much of LAPACK with kernels tuned for many processors. It commonly backs NumPy installs and runs multithreaded by default.
+**Usage:** "This NumPy is linked to OpenBLAS, so set its thread count in the job script."
+**Related:** BLAS, Intel MKL (oneMKL), BLIS, NumPy threading (BLAS threads)
+**Plain:** A free, very fast engine for basic math on tables of numbers that other programs rely on.
+**Simple:** A free tuned engine that many car makers drop into their models.
+
+### Intel MKL (oneMKL)
+**Meaning:** Intel's math library, now part of the oneAPI toolkit, with tuned BLAS, LAPACK, FFT, sparse and random number routines. It is tuned mainly for Intel hardware.
+**Usage:** "Link against oneMKL on the Intel nodes and compare the solve times."
+**Related:** OpenBLAS, BLIS, BLAS, SYCL / oneAPI
+**Plain:** A ready-made collection of fast math routines from the chip maker Intel.
+**Simple:** A car maker's own tuning kit, which fits its own models best.
+
+### BLIS
+**Meaning:** An open-source framework for building high-performance BLAS-like libraries. By writing a small optimized microkernel for a processor, much of the matrix multiplication family gets fast on that hardware.
+**Usage:** "BLIS only needed a new microkernel to run well on that chip."
+**Related:** BLAS, OpenBLAS, GEMM, cache blocking
+**Plain:** A kit for assembling very fast basic matrix math for different processors.
+**Simple:** Build one excellent small gear and the rest of the standard machine works quickly around it.
+
+### Armadillo
+**Meaning:** A C++ library for linear algebra and scientific computing with syntax similar to MATLAB. It uses templates to combine operations and calls BLAS and LAPACK for the heavy work.
+**Usage:** "Port the MATLAB prototype to Armadillo, most lines translate almost directly."
+**Related:** Eigen, C and C++, MATLAB, LAPACK
+**Plain:** An add-on that makes matrix math in C++ read almost like it does in friendlier tools.
+**Simple:** A familiar dashboard fitted onto a race car, so a road driver finds the controls.
+
+### JAX
+**Meaning:** A Python library with a NumPy-like interface that can differentiate functions automatically and compile them for CPUs, GPUs and TPUs. In simulation work it is used for differentiable solvers, parameter fitting and running the same calculation over many inputs at once.
+**Usage:** "We rewrote the solver in JAX, so now we get gradients with respect to the material parameters for free."
+**Related:** automatic differentiation, just-in-time compilation (JIT), NumPy, PyTorch
+**Plain:** JAX is a toolkit for fast math in Python. It can run the same code on graphics chips and work out how the result changes when an input changes.
+**Simple:** You write the recipe for a calculation once, and it also tells you which ingredient to nudge to improve the result.
+
+### PyTorch
+**Meaning:** A Python library for GPU arrays, called tensors, with automatic gradients. Outside AI, scientists use it to speed up array math, fit physical parameters by gradient descent and write differentiable simulations, often without any neural network at all.
+**Usage:** "There's no network in this, we just use PyTorch to run the stencil on the GPU and get gradients."
+**Related:** automatic differentiation, JAX, CuPy, gradient descent
+**Plain:** PyTorch is a math toolkit known for artificial intelligence, but it also works as a fast calculator on graphics chips for other science.
+**Simple:** A tool sold for baking that chemists also buy, because it happens to be a very precise and fast scale.
+
+### Matrix Market (.mtx)
+**Meaning:** A plain text file format for exchanging matrices, mostly sparse test matrices. A header line states the layout and number type, a size line follows, and in the sparse layout each further line gives a row, column and value, counting from 1.
+**Usage:** "Download the .mtx file and load it with scipy.io.mmread before running the benchmark."
+**Related:** SuiteSparse Matrix Collection, sparse matrix, COO format
+**Plain:** A simple text file that stores a large table of numbers, so different programs can share it. Usually only the non-zero entries are written down.
+**Simple:** Instead of drawing a whole chessboard, you list only the squares with pieces: row, column, piece.
+
+### SuiteSparse Matrix Collection
+**Meaning:** A public collection of sparse matrices taken from real applications such as structural analysis, circuit simulation and networks. Researchers use it to test solvers and storage formats on realistic sparsity patterns instead of made-up ones.
+**Usage:** "The solver looked great on our toy problem, now run it on twenty matrices from the SuiteSparse collection."
+**Related:** Matrix Market (.mtx), sparse matrix, sparse direct solver, preconditioner
+**Plain:** A free library of large, mostly empty number tables from real science and engineering problems, used to test calculation software.
+**Simple:** Like a set of real test roads for car makers, including the bumpy ones a smooth test track would never show.
+
+### microkernel (GEMM kernel)
+**Meaning:** The small, highly tuned routine at the center of a fast matrix multiplication. It updates a tiny block of the result held in CPU registers, usually written with vector instructions or assembly, and the rest of the library only packs data and loops around it.
+**Usage:** "Porting the BLAS to the new chip is mostly writing a good microkernel."
+**Related:** BLAS, cache blocking, register, AVX-512
+**Plain:** The tiny piece of code that does most of the actual arithmetic when large number tables are multiplied. Experts tune it by hand for each processor type.
+**Simple:** On a tiling job, everything else is carrying boxes around. This is the one hand movement that lays tiles, practiced until it is perfect.
+
+### Strassen algorithm
+**Meaning:** A recursive matrix multiplication method that uses seven block multiplications instead of eight, so its cost grows more slowly than the classic cubic method. It pays off only for large matrices and has somewhat weaker error bounds.
+**Usage:** "Strassen would save a few percent at this size, but the extra memory and rounding error aren't worth it."
+**Related:** matrix multiplication, computational complexity, BLAS
+**Plain:** A clever way to multiply large number tables with fewer multiplications, at the price of more additions and a bit less accuracy.
+**Simple:** Doing some extra sums on paper so you can skip one of eight expensive steps, then repeating that trick inside every smaller piece.
+
+### expression templates
+**Meaning:** A C++ technique where operators on vectors or matrices return lightweight objects describing the calculation instead of computing it at once. The whole expression is evaluated in one loop on assignment, which avoids temporary arrays. Libraries such as Eigen use it.
+**Usage:** "Don't store that Eigen expression with auto, expression templates mean it isn't evaluated yet."
+**Related:** Eigen, lazy evaluation, operator overloading, template metaprogramming
+**Plain:** A programming trick in the C++ language that lets math code read like a formula while still running as fast as a hand-written loop.
+**Simple:** Instead of walking to the shop once per item, you write the whole list first and then make one trip.
+
+### LinAlgError (singular matrix error)
+**Meaning:** The exception NumPy raises when a linear algebra routine fails, typically "Singular matrix" from solve or inv. It usually points to the model, such as a duplicated equation or a missing boundary condition, although a nearly singular matrix may pass silently with garbage results.
+**Usage:** "LinAlgError: Singular matrix. I bet we forgot to fix one node, so the whole structure can float."
+**Related:** condition number, rank, least squares, boundary condition
+**Plain:** An error saying the computer cannot solve a set of equations, because they do not pin down one single answer.
+**Simple:** Being told "two apples and two pears cost 4" twice gives no way to find the price of one apple.

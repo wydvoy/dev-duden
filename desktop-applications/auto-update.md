@@ -496,3 +496,59 @@
 **Related:** telemetry, privacy, update check
 **Plain:** Making sure an app's update checks reveal as little as possible about the user to the server, sharing only what is needed to answer.
 **Simple:** Your app asks "any update for version 5 on Mac?" without mentioning your name or anything else about you.
+
+### release (new version)
+**Meaning:** A specific tested build of a desktop app published to users, with a version number, signed installers for each platform and release notes. Once installed it stays on people's machines, so a mistake is fixed by shipping another version.
+**Usage:** "Don't tag the release until the Windows and Mac installers are both signed and tested."
+**Related:** semantic versioning (app version number), changelog (release notes), code signing
+**Plain:** A finished new version of a program that people can download and install.
+**Simple:** A printed edition of a magazine: once copies are in people's homes, corrections go in the next issue.
+
+### hotfix (emergency update)
+**Meaning:** A small release shipped quickly to repair one urgent problem, such as a crash on startup or a security hole. It skips unrelated changes. Users only benefit once their copy updates, so the updater itself must still work.
+**Usage:** "Ship a hotfix today, and keep the new sidebar out of it."
+**Related:** release (new version), background updater service, update failed error
+**Plain:** A quick update that fixes one serious problem without waiting for the next big version.
+**Simple:** Patching a leaking roof tile tonight instead of waiting for the planned renovation in spring.
+
+### changelog (release notes)
+**Meaning:** A readable list of what changed in each version, such as new features, fixes and removals. Desktop updaters often show it before or after installing, and it helps users and support staff find which version introduced or fixed something.
+**Usage:** "Write the changelog for users, not commit messages like 'refactor window manager'."
+**Related:** release (new version), semantic versioning (app version number), update prompt
+**Plain:** A short list telling you what is new or repaired in this version of a program.
+**Simple:** The note on a café menu saying which dishes are new and which are gone.
+
+### GitHub Releases (update hosting)
+**Meaning:** A GitHub feature for publishing tagged versions with downloadable files. Many desktop projects put installers and update metadata there, and updaters such as electron-updater can read it. Putting an access token in the app to reach private releases would expose it.
+**Usage:** "The updater finds nothing because the release is still a draft on GitHub."
+**Related:** electron-updater, release (new version), Tauri updater plugin
+**Plain:** A place on the GitHub website where developers can offer their program's installer for download.
+**Simple:** A public pickup shelf: the newest package is put there, and each installed copy checks whether a newer one has arrived.
+
+### update failed error
+**Meaning:** An updater could not download, verify or install a new version. Usual causes are a lost connection, a blocked download, a signature or checksum mismatch, missing write access, low disk space or files still in use. Logs should record which step failed.
+**Usage:** "Half the 'update failed' reports are signature mismatches after we changed certificates."
+**Related:** background updater service, corporate proxy (firewall blocking updates), file in use error (sharing violation)
+**Plain:** The program tried to install its newer version and something stopped it.
+**Simple:** A parcel delivery can fail because the road is closed, the seal is broken or nobody can open the door.
+
+### version fragmentation (old versions in use)
+**Meaning:** Many different versions of a desktop app staying in use at once because people postpone updates, cannot install them or have updates turned off. Servers, file formats and support staff must cope with old clients, or set and communicate a minimum supported version.
+**Usage:** "We can't remove the old API yet, a fifth of installs are two major versions behind."
+**Related:** data migration on update, release (new version), background updater service
+**Plain:** Not everyone updates, so many old and new copies of the same program are in use at the same time.
+**Simple:** Households own the same appliance from different years, and the repair person has to know all the models.
+
+### background updater service
+**Meaning:** A privileged helper, such as a Windows service or scheduled task, that installs app updates without asking the user for admin rights each time. Because it runs with high privileges, it must verify signatures strictly and accept instructions only from trusted sources.
+**Usage:** "The updater service applies the patch overnight, so standard users never see a password prompt."
+**Related:** update failed error, code signing, privilege escalation
+**Plain:** A small helper program that keeps the main program up to date quietly, without bothering you.
+**Simple:** A building caretaker with their own key changes the light bulbs, but should only accept bulbs from the approved supplier.
+
+### corporate proxy (firewall blocking updates)
+**Meaning:** Company networks often route web traffic through a proxy that requires authentication, inspects HTTPS or blocks some downloads. A desktop app should use the system proxy and certificate settings, and report clearly when an update server cannot be reached.
+**Usage:** "Updates work at home but fail at the customer's office, their proxy blocks the installer download."
+**Related:** update failed error, net module (Electron), TLS certificate
+**Plain:** A company's internet gatekeeper can stop a program from downloading its updates.
+**Simple:** A mailroom that checks every parcel: some are held back, and the sender needs to follow its rules.

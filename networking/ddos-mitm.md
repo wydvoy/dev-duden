@@ -497,3 +497,129 @@
 **Related:** TCP SYN Flood, TCP three-way handshake, Protocol DDoS, TCP Rate Limiting
 **Plain:** A trick that lets a server answer connection requests without remembering them, so a flood of fake requests can't fill up its memory.
 **Simple:** A coat check giving a ticket with your details encoded, so it needn't keep a list for people who never return.
+
+### DoS (denial of service)
+**Meaning:** Making a service slow or unavailable to real users, here from a single source, by exhausting bandwidth, connections or processing or by triggering a crash. Rate limits, timeouts, patching and blocking the source help against it.
+**Usage:** "One address keeps opening connections and never finishing them, that's a plain DoS and easy to block."
+**Related:** DDoS mitigation service, traffic spike vs DDoS, IP blocking limits, socket timeout
+**Plain:** DoS (denial of service) means someone deliberately keeps a website or service so busy that others can't use it.
+**Simple:** One person keeps calling a pizza shop and staying silent, so hungry customers only get the busy tone.
+
+### traffic spike vs DDoS
+**Meaning:** Telling a sudden rush of real visitors from a distributed attack. Real spikes usually follow an event and browse normally, while attacks tend to show odd request patterns, repeated targets or sources with no interest in the content.
+**Usage:** "Check the referrers before blocking anything, this might just be the launch post going viral."
+**Related:** bits, packets and requests per second, bot management (challenge page), DDoS mitigation service
+**Plain:** A busy site isn't always under attack. DDoS (distributed denial of service) is a flood from many machines meant to knock it over.
+**Simple:** A crowd buying concert tickets versus a crowd standing in the doorway buying nothing.
+
+### bits, packets and requests per second
+**Meaning:** The three usual ways to size attacks and traffic. Bits per second fill links, packets per second strain routers and firewalls, and requests per second exhaust web applications, so a small figure in one can still be severe in another.
+**Usage:** "It's only a few hundred megabits, but the packets per second are killing the firewall."
+**Related:** DDoS mitigation service, traffic spike vs DDoS, wire speed (line rate)
+**Plain:** Traffic can be measured by amount of data, number of small parcels or number of questions asked. Each overwhelms something different.
+**Simple:** A mail room can be swamped by one huge crate, by thousands of tiny envelopes or by letters that each need research.
+
+### DDoS mitigation service
+**Meaning:** A provider that receives your traffic, filters out attack traffic across its large network and passes on the rest. It is reached through DNS proxying or BGP route announcements.
+**Usage:** "Our uplink is full before the traffic even hits the firewall, we need upstream DDoS mitigation."
+**Related:** always-on vs on-demand mitigation, origin IP exposure, anycast load balancing, Cloudflare proxy (orange cloud)
+**Plain:** A company stands in front of your service and throws away the fake flood of traffic, so real visitors still get through.
+**Simple:** A water treatment plant takes in the whole muddy river and sends only clean water down your pipe.
+
+### always-on vs on-demand mitigation
+**Meaning:** Two ways to use attack filtering. Always-on sends all traffic through the scrubbing provider permanently, while on-demand redirects it only once an attack is detected, which saves cost or delay but leaves a gap at the start.
+**Usage:** "On-demand is cheaper, but can we live with the minutes until it kicks in?"
+**Related:** DDoS mitigation service, anycast load balancing, traffic spike vs DDoS
+**Plain:** Either the protection filters your traffic all the time, or it is switched in only when trouble starts.
+**Simple:** A guard who is always at the door, versus one you phone after the trouble has begun.
+
+### booter (stresser service)
+**Meaning:** A paid service that launches denial-of-service attacks for its customers, often posing as a load testing tool. Using one against systems without permission is illegal, and authorities have seized such sites.
+**Usage:** "The log pattern looks like a cheap booter, short bursts every time our match starts."
+**Related:** DoS (denial of service), DDoS mitigation service, ransom DDoS, Mirai
+**Plain:** A booter is an illegal service where someone pays to have another person's connection or website flooded and knocked offline.
+**Simple:** Like paying a gang to crowd a rival's shop entrance: hiring them is an offense too.
+
+### Mirai
+**Meaning:** Malware that took over badly secured IoT devices such as cameras and routers, mainly through default logins, and used them as a DDoS botnet. Its published code spawned many variants. Changing default passwords, updating firmware and closing remote access counter it.
+**Usage:** "Telnet open with factory credentials is exactly how Mirai variants get in."
+**Related:** DDoS mitigation service, VLAN for IoT devices (IoT segmentation), booter (stresser service)
+**Plain:** Mirai is harmful software that hijacks poorly protected smart devices and makes them flood targets all together.
+**Simple:** Thousands of doorbells still using the factory code get secretly taught to all ring one person's house at once.
+
+### carpet bombing DDoS
+**Meaning:** A DDoS pattern that spreads traffic across many addresses in a target's range, so no single address crosses a detection threshold even though the shared links fill up. Detection has to look at whole prefixes.
+**Usage:** "Per-host alerts stayed quiet, it was carpet bombing across the entire /24."
+**Related:** DDoS mitigation service, bits, packets and requests per second, IP blocking limits
+**Plain:** Instead of hammering one target, the flood is spread thinly over a whole block of addresses so it is harder to notice.
+**Simple:** Every house on a street gets a little too much junk mail, and together it buries the mail carrier.
+
+### ransom DDoS
+**Meaning:** Extortion where attackers threaten, sometimes after a short demonstration attack, to flood a service unless paid. The usual response is to keep records, alert the DDoS provider and authorities, and not pay.
+**Usage:** "We got a ransom DDoS mail, forward it to security and switch mitigation to always-on."
+**Related:** DDoS mitigation service, booter (stresser service), always-on vs on-demand mitigation
+**Plain:** Criminals demand money and threaten to knock your website offline if you don't pay.
+**Simple:** A caller demands cash or says a mob will block your shop door. Paying may only invite the next call.
+
+### origin IP exposure
+**Meaning:** The real address of a server behind a CDN or protection proxy becoming known, for example through old DNS records or outgoing mail, so attackers can bypass the filter. Allow only the proxy's addresses and change the exposed IP.
+**Usage:** "The proxy is fine, they're hitting the origin directly, lock the firewall to the CDN ranges."
+**Related:** Cloudflare proxy (orange cloud), content delivery network (CDN), DDoS mitigation service, allowlist and blocklist
+**Plain:** The hidden home address of your server leaks, so people can go around the protection standing in front of it.
+**Simple:** You use a post office box for privacy, but an old letterhead still shows your street address.
+
+### bot management (challenge page)
+**Meaning:** Judging whether a request comes from a person's browser or an automated client, using signals such as behavior and browser properties, then allowing, limiting, challenging or blocking it. Legitimate bots and API clients need exceptions.
+**Usage:** "The mobile app gets the challenge page and can't solve it, exclude the API path."
+**Related:** traffic spike vs DDoS, DDoS mitigation service, IP reputation list, IP blocking limits
+**Plain:** A website checks whether a visitor is a human or a program, sometimes showing a short check before letting them in.
+**Simple:** A bouncer waves regular-looking guests through and asks the odd one a quick question.
+
+### IP blocking limits
+**Meaning:** Why banning addresses often fails: attacks come from huge numbers of sources that change, some traffic has forged addresses, and many real users can share one address. Rate limits and behavior-based filtering are needed too.
+**Usage:** "Stop adding IPs by hand, half of those are carrier NAT with real customers behind them."
+**Related:** IP reputation list, geo-blocking (country block), bot management (challenge page), DDoS mitigation service
+**Plain:** Blocking a network address helps less than expected, because attackers use many and innocent people may share the same one.
+**Simple:** Banning license plates fails when troublemakers keep swapping cars and some arrive on the public bus.
+
+### eavesdropping (packet sniffing attack)
+**Meaning:** Secretly capturing network traffic to read what others send, for example on open Wi-Fi or a mirrored switch port. Encryption such as TLS or a VPN keeps contents unreadable, though addresses and timing remain visible.
+**Usage:** "That tool still uses plain HTTP, anyone sniffing the network can read the login."
+**Related:** on-path attacker, ARP spoofing, session hijacking (stolen session), captive portal phishing
+**Plain:** Someone quietly listens in on network traffic. If it is encrypted, they see that you are talking but not what you say.
+**Simple:** Reading a postcard on its way is easy. A sealed envelope still shows the address but hides the message.
+
+### ARP spoofing
+**Meaning:** Sending false ARP messages on a local network so other devices send traffic for an address, often the gateway's, to the wrong machine. Dynamic ARP inspection on managed switches and encrypted protocols defend against it.
+**Usage:** "The gateway's MAC keeps flipping between two values, looks like ARP spoofing."
+**Related:** on-path attacker, MAC address table (CAM table), eavesdropping (packet sniffing attack), unmanaged vs managed switch
+**Plain:** ARP (address resolution protocol) is how local devices find each other. Faking its answers tricks them into sending data to an intruder.
+**Simple:** Someone swaps the name plate on an office door, and the post for the manager lands on their desk.
+
+### session hijacking (stolen session)
+**Meaning:** Taking over someone's logged-in session, usually by obtaining the session cookie or token, so the service treats the intruder as that user. HTTPS, protected cookies, short lifetimes and alerts on sudden client changes limit it.
+**Usage:** "The same session is active from two continents, revoke it and check how the token leaked."
+**Related:** eavesdropping (packet sniffing attack), on-path attacker, replay attack, captive portal phishing
+**Plain:** After you log in, the site remembers you with a secret ticket. Whoever steals that ticket can act as you.
+**Simple:** Someone copies your festival wristband and walks in as you without ever buying a ticket.
+
+### replay attack
+**Meaning:** Capturing a valid message, such as an authentication request or a command, and sending it again later to repeat its effect. Nonces, timestamps with a short window and sequence numbers let the receiver reject repeats.
+**Usage:** "The webhook is signed but has no timestamp, so anyone who captured one can replay it."
+**Related:** on-path attacker, session hijacking (stolen session), eavesdropping (packet sniffing attack), idempotent request
+**Plain:** Someone records a genuine message and sends it again so it gets accepted twice.
+**Simple:** Photocopying a signed payment slip and handing it in again. A unique number on each slip stops that.
+
+### on-path attacker
+**Meaning:** An attacker positioned on the route between two parties, able to read and possibly change or block their traffic. The term is a neutral replacement for man-in-the-middle. Certificate checks and authenticated encryption expose tampering.
+**Usage:** "Don't disable certificate validation, that hands any on-path attacker the whole session."
+**Related:** ARP spoofing, eavesdropping (packet sniffing attack), captive portal phishing, DNS hijacking
+**Plain:** Someone sits between you and the service you're talking to and can read or alter what passes.
+**Simple:** A dishonest messenger who opens your letters and may rewrite them, unless they carry a seal that can't be faked.
+
+### captive portal phishing
+**Meaning:** A rogue Wi-Fi network or page that imitates a hotel or airport sign-in screen to collect passwords or card details. Warning signs include requests for email passwords or installs. Avoid entering reused credentials on such pages.
+**Usage:** "A Wi-Fi login asking for your work password is captive portal phishing, close it."
+**Related:** eavesdropping (packet sniffing attack), on-path attacker, DNS hijacking
+**Plain:** A fake "sign in to use the Wi-Fi" page tries to get your password or payment data.
+**Simple:** A fake ticket booth set up beside the real entrance, happily taking your card details.

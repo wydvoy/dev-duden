@@ -391,3 +391,115 @@
 **Related:** Hypothesis-driven hunting, Baselining, Threat hunting, Hunt-to-detection handoff
 **Plain:** A step-by-step guide for searching a network for hidden attackers: prepare, search, then use what you learned.
 **Simple:** A treasure hunt with a plan, a dig and a logbook, instead of random holes.
+
+### hunt query
+**Meaning:** A search written to test an idea about hidden malicious activity when no alert has fired, such as listing rare parent and child process pairs. Its results need human review, and a reliable one may become a detection rule.
+**Usage:** "Save that hunt query with notes on what normal looks like, we'll run it again next month."
+**Related:** threat hunting, hunting hypothesis, detection rule, anomaly
+**Plain:** A question you ask the records to look for trouble that nothing has warned you about.
+**Simple:** Checking the bank statement for strange charges even though the bank sent no warning.
+
+### false lead (rabbit hole)
+**Meaning:** A trace that looks promising during a hunt or investigation but turns out to be harmless or leads nowhere. Time limits, a written hypothesis and asking a colleague help analysts step back before it eats the shift.
+**Usage:** "I spent two hours on that odd DLL, total rabbit hole, it ships with the printer driver."
+**Related:** hunting hypothesis, false positive, timebox, investigation (security investigation)
+**Plain:** A clue that seems important but isn't, and wastes your time.
+**Simple:** Following muddy footprints across the house for an hour, only to find they're from your own boots.
+
+### prevalence (file or domain prevalence)
+**Meaning:** How many machines or users in an environment, or across a vendor's data, have seen a file, process or domain. Rare items deserve a closer look, though rare doesn't mean bad and widespread doesn't mean safe.
+**Usage:** "Sort by prevalence, anything running on only one host goes to the top."
+**Related:** stacking, anomaly, hash (MD5, SHA-256 file hash), domain reputation
+**Plain:** How common something is. Things seen almost nowhere are worth checking.
+**Simple:** In a room full of school uniforms, the one person in a ski mask is the one you look at.
+
+### LOLBin hunt
+**Meaning:** Hunting for misuse of legitimate system programs, known as living-off-the-land binaries, such as certutil downloading a file or mshta running remote content. The hunt compares command lines, parents and users with normal administrative use.
+**Usage:** "For the LOLBin hunt, list every certutil command line with a URL in it."
+**Related:** LOLBin, process tree, command line logging, baseline
+**Plain:** Looking for attackers who misuse tools already built into the computer. LOLBin means living-off-the-land binary.
+**Simple:** A burglar may use your own ladder. So you don't look for strange tools, you look for your ladder leaning against the upstairs window.
+
+### hunting for web shells
+**Meaning:** Searching web servers for scripts an attacker planted to run commands remotely. Typical clues are new or changed files in web folders, the web server process starting shells, and one rarely visited page receiving repeated POST requests.
+**Usage:** "We hunted for web shells by listing every command shell started by the web server process."
+**Related:** web shell, application logs (web server access logs), file integrity monitoring, process tree
+**Plain:** Looking for hidden back doors that intruders leave on a website's server.
+**Simple:** Checking your house for an extra cat flap you never installed, and for footprints leading only to it.
+
+### service account hunting
+**Meaning:** Proactively checking how service accounts are used: interactive logons, new source hosts, activity outside their job, odd hours or recent permission changes. A baseline per account makes the exceptions easy to list.
+**Usage:** "The service account hunt turned up one logging on to a laptop, which it has no reason to do."
+**Related:** service account, baseline, authentication logs (login logs), lateral movement
+**Plain:** Looking through login records for program accounts that are behaving like people or turning up in new places.
+**Simple:** The automatic cleaning robot should stay in the hallway. Finding it in the manager's office means someone is steering it.
+
+### RMM hunt (unapproved remote tools)
+**Meaning:** Searching for remote monitoring and management software that isn't approved. Attackers install legitimate remote support tools to keep access because antivirus often allows them, so analysts compare installed and running tools against the approved list.
+**Usage:** "The RMM hunt found a remote desktop tool on two finance PCs that IT never deployed."
+**Related:** RMM, application allowlisting, persistence, prevalence (file or domain prevalence)
+**Plain:** RMM means remote monitoring and management, software for controlling computers from afar. The hunt looks for copies nobody approved.
+**Simple:** The tool is like a spare key. Your landlord's is expected, but an unknown second spare is a problem.
+
+### long connection analysis
+**Meaning:** Reviewing network data for sessions that stay open unusually long, or add up to many hours, to destinations with no clear purpose. Such links can be tunnels or command channels, though backups, VPNs and streaming also run long.
+**Usage:** "Sort connections by duration, one workstation held a session to a bare IP for 19 hours."
+**Related:** NetFlow (IPFIX, flow records), beaconing, RITA (beacon analysis tool), tunneling
+**Plain:** Looking for computers that stay connected to an unknown place for a very long time.
+**Simple:** A phone call that has been open since yesterday to a number nobody recognizes deserves a question.
+
+### RITA (beacon analysis tool)
+**Meaning:** Real Intelligence Threat Analytics, an open-source tool that reads Zeek logs and scores connections for beaconing regularity, long sessions and DNS tunneling signs, giving hunters a ranked list to examine.
+**Usage:** "Feed last week's Zeek logs into RITA and check the top beacon scores."
+**Related:** beaconing, Zeek, long connection analysis, jitter
+**Plain:** A free tool that looks through network records for computers calling somewhere with suspicious regularity.
+**Simple:** Noticing that someone rings the same number every ten minutes, all night, almost to the second.
+
+### Jupyter notebook (hunting notebook)
+**Meaning:** A document mixing runnable code, query results, charts and written notes, used to carry out and record a hunt. Others can rerun it and follow the reasoning, but saved outputs may contain sensitive data.
+**Usage:** "Put the queries and your conclusions in a notebook so the next hunt starts from there."
+**Related:** Python (security scripting), MSTICPy, hunt query, ThreatHunter-Playbook (HEARTH)
+**Plain:** A digital notebook where your searches, their results and your comments sit together.
+**Simple:** A lab notebook that can repeat its own experiments when you press a button.
+
+### MSTICPy
+**Meaning:** An open-source Python library from Microsoft Threat Intelligence Center staff for use in notebooks. It queries sources such as Sentinel, enriches indicators with threat intelligence, decodes data and visualizes timelines and process trees.
+**Usage:** "Use MSTICPy to look up all these addresses and plot the logons on one timeline."
+**Related:** Jupyter notebook (hunting notebook), Python (security scripting), enrichment, hunt query
+**Plain:** A free toolbox of ready-made code that helps security people investigate without building everything themselves.
+**Simple:** A detective kit with magnifier, fingerprint powder and timeline board already packed, instead of making each one.
+
+### ThreatHunter-Playbook (HEARTH)
+**Meaning:** Community collections that share hunting knowledge. ThreatHunter-Playbook documents hunts with queries and notebooks, and HEARTH, the Hunting Exchange and Research Threat Hub, gathers hunt hypotheses contributed by practitioners.
+**Usage:** "Browse HEARTH for a hypothesis about scheduled tasks before we design our own."
+**Related:** hunting hypothesis, hunt query, MITRE ATT&CK, Jupyter notebook (hunting notebook)
+**Plain:** Public idea collections showing defenders what to search for and how.
+**Simple:** A shared recipe box for hunters: someone else already tried this one and wrote down the steps.
+
+### LOLDrivers
+**Meaning:** A community list of drivers that are vulnerable or outright malicious, with hashes and related details. Attackers load such signed drivers to reach the kernel and disable defenses, so teams use the list for blocking and hunting.
+**Usage:** "Compare the driver hashes from our fleet against LOLDrivers."
+**Related:** BYOVD, kernel driver, driver blocklist, hash (MD5, SHA-256 file hash)
+**Plain:** A public list of low-level system add-ons that attackers abuse. Defenders check whether any are on their computers.
+**Simple:** A list of door locks known to open with a hairpin, so you can check whether any are fitted in your building.
+
+### TaHiTI methodology
+**Meaning:** Targeted Hunting integrating Threat Intelligence, a hunting method developed in the Dutch financial sector. It has phases to initiate, hunt and finalize, starts from a trigger often drawn from intelligence, and records results for follow-up.
+**Usage:** "Using TaHiTI, the new report is our trigger, so write the abstract and hypothesis first."
+**Related:** threat hunting, hunting hypothesis, threat intelligence, PEAK
+**Plain:** A step-by-step way to search for hidden attackers, guided by what is known about how they work.
+**Simple:** Police hear how a burglary gang operates, then plan which streets to check and what signs to look for.
+
+### unknown unknowns
+**Meaning:** Threats or behaviors nobody has thought about, so no rule or indicator exists for them. Teams look for them by baselining normal activity, reviewing rare events and hunting without waiting for alerts.
+**Usage:** "Rules cover what we expect, the hunting time is for unknown unknowns."
+**Related:** threat hunting, anomaly, baseline, detection coverage
+**Plain:** Dangers you don't even know to look for.
+**Simple:** You lock doors against burglars, but only a walk around the house finds the raccoon nesting in the attic that you never imagined.
+
+### domain name entropy
+**Meaning:** A measure of how random the characters in a domain name look, used to surface names created by domain generation algorithms or DNS tunneling. Content delivery and cloud services also produce random names, so it needs other signals.
+**Usage:** "High entropy alone flags half the CDN traffic, combine it with domain age."
+**Related:** DGA, DNS tunneling, prevalence (file or domain prevalence), entropy analysis
+**Plain:** A score for how much a web address looks like random typing.
+**Simple:** "flowershop.com" reads like words. "xq7vz9kd2.com" looks like a cat walked over the keyboard.

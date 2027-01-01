@@ -662,3 +662,276 @@
 **Related:** function composition, method chaining, pipe (shell pipeline), functional programming (FP)
 **Plain:** A symbol that feeds the result of one step straight into the next step, so a chain of steps reads in order.
 **Simple:** An assembly line where each station passes the item straight to the next station.
+
+### design pattern
+**Meaning:** A named, reusable way of arranging code to solve a recurring design problem, such as Observer or Strategy. It is a template to adapt, not finished code, and many are built into modern language features.
+**Usage:** "That's basically the strategy pattern, here it's just a function you pass in."
+**Related:** idiom, factory pattern, anti-pattern, refactoring
+**Plain:** A well-known solution shape that programmers reuse and can refer to by name.
+**Simple:** Knitting has named stitches: say the name and another knitter knows what to do, whatever the sweater.
+
+### idiom
+**Meaning:** The customary way to express something in a particular language, such as a list comprehension in Python. Idiomatic code works with the language's features and reads naturally to others who use it.
+**Usage:** "It runs, but it's Java written in Python, use the idiom with enumerate."
+**Related:** design pattern, code style, linter, list comprehension
+**Plain:** The way experienced users of a language would normally write something.
+**Simple:** A learner says I have twenty years. A native speaker says I'm twenty. Both are understood, one sounds right.
+
+### abstract factory
+**Meaning:** A design pattern providing an interface for creating a family of related objects, such as buttons and menus of one theme, without naming their concrete classes. Swapping the factory swaps the whole family consistently.
+**Usage:** "An abstract factory keeps us from mixing dark theme buttons with light theme dialogs."
+**Related:** factory pattern, design pattern, dependency injection (DI), builder pattern
+**Plain:** One supplier that hands out a matching set of parts, and you can switch suppliers to get a different matching set.
+**Simple:** Order from the oak furniture line and table, chairs and shelf all arrive in oak.
+
+### flyweight pattern
+**Meaning:** A design pattern that saves memory by sharing the unchanging data among many similar objects, while each keeps only what differs. Examples are shared glyph data for characters or interned strings.
+**Usage:** "Every cell holds its own style object, use a flyweight and share them."
+**Related:** string interning, immutability, object pool, design pattern
+**Plain:** Many objects share one copy of the parts they have in common, so less memory is used.
+**Simple:** A choir shares one score projected on the wall, and each singer only remembers where they stand.
+
+### bridge pattern
+**Meaning:** A design pattern that splits an abstraction and its implementation into separate hierarchies connected by a reference, so both can vary independently. It avoids a subclass for every combination.
+**Usage:** "Bridge the report types to the output formats, or we end up with PdfInvoice, HtmlInvoice and so on."
+**Related:** adapter pattern, composition over inheritance, strategy pattern, design pattern
+**Plain:** Keep what something does separate from how it does it, so each side can change on its own.
+**Simple:** Any remote control style can pair with any TV brand, so nobody builds a new set for each pair.
+
+### prototype pattern
+**Meaning:** A design pattern that creates new objects by cloning an existing instance instead of building from scratch. The clone method decides which parts are copied and which are shared.
+**Usage:** "Clone the preconfigured request and change the URL, that's the prototype pattern."
+**Related:** deep copy, factory pattern, design pattern, copy constructor
+**Plain:** Make a new item by copying a ready-made example and then adjusting it.
+**Simple:** You duplicate last month's filled-in timesheet and change only the dates.
+
+### interpreter pattern
+**Meaning:** A design pattern that represents each grammar rule of a small language as a class, and evaluates a sentence by walking the resulting object tree. It suits simple rule or filter languages.
+**Usage:** "For the search filters, an interpreter pattern with And, Or and Equals nodes is enough."
+**Related:** abstract syntax tree, visitor pattern, domain-specific language, composite pattern
+**Plain:** Code that understands a tiny made-up language by having one building block for each kind of phrase.
+**Simple:** Working out 2 + 3 x 4 by hand: each sign has its own rule, and the small results feed the bigger one.
+
+### publish-subscribe (pub/sub)
+**Meaning:** A pattern where publishers send messages to named topics and subscribers receive those they registered for, without either knowing the other. Inside a program it is often called an event bus.
+**Usage:** "The order service just publishes an event, and email and billing subscribe on their own."
+**Related:** event emitter, observer pattern, message broker, loose coupling
+**Plain:** Senders post news under a topic, and whoever signed up for that topic gets it.
+**Simple:** A magazine subscription: the writers don't know who you are, yet each new issue reaches you.
+
+### event emitter
+**Meaning:** An object that lets other code register listeners for named events and calls them when it emits one. Node.js provides EventEmitter, and forgotten listeners can cause memory leaks.
+**Usage:** "Make the uploader an event emitter so the UI can listen for progress and done."
+**Related:** publish-subscribe (pub/sub), observer pattern, callback, event listener
+**Plain:** An object that announces when things happen, and anyone interested can ask to be told.
+**Simple:** A kitchen timer rings, and whoever chose to listen for it comes to take out the bread.
+
+### dependency injection (DI)
+**Meaning:** Giving an object or function the collaborators it needs from outside, typically through constructor parameters, instead of having it create them. This makes them easy to replace, especially in tests.
+**Usage:** "Inject the clock, then the test can pretend it's midnight."
+**Related:** inversion of control, mocking (mock object), service locator, factory pattern
+**Plain:** Handing a piece of code its helpers, not letting it go and fetch its own.
+**Simple:** A lamp with a plug works with any socket, while one wired into the wall is stuck with that supply.
+
+### service locator
+**Meaning:** A central registry that code asks for services at run time. It is simple to wire up but hides what a class depends on and turns missing registrations into runtime errors, so it is often considered an anti-pattern.
+**Usage:** "Constructor injection is clearer than reaching into the service locator from everywhere."
+**Related:** dependency injection (DI), singleton, anti-pattern, inversion of control
+**Plain:** One place where code looks up the helpers it needs by asking for them.
+**Simple:** A hotel front desk that fetches whatever you ask for, so nobody can tell from your booking what you will need.
+
+### middleware (interceptor chain)
+**Meaning:** Functions layered around a request or operation, each doing one job such as logging or authentication and then passing control to the next. Any of them can change the input or output, or stop the chain.
+**Usage:** "Put the auth check in middleware so handlers don't repeat it."
+**Related:** decorator pattern, chain of responsibility, higher-order function, request handler
+**Plain:** A series of checkpoints that every request passes through before and after the main work.
+**Simple:** At an airport you pass check-in, security and the gate in order, and any of them can send you back.
+
+### model-view-controller (MVC)
+**Meaning:** An architectural pattern that separates data and rules (model), presentation (view) and handling of user actions (controller). Many web frameworks follow a variant of it.
+**Usage:** "That SQL query doesn't belong in the view, MVC says it goes in the model layer."
+**Related:** separation of concerns, observer pattern, web framework, data access object (DAO)
+**Plain:** A way of keeping a program's information, its screen and its handling of clicks in separate parts.
+**Simple:** In a puppet show the story, the visible puppets and the person pulling strings are three separate jobs.
+
+### data access object (DAO)
+**Meaning:** An object that hides how data is stored behind methods such as findById or save, keeping queries out of business code. The storage can then change or be faked in tests.
+**Usage:** "Call the user DAO, don't write SQL in the service."
+**Related:** repository pattern, unit of work, separation of concerns, mocking (mock object)
+**Plain:** A dedicated helper that does all the saving and loading, so the rest of the program doesn't care how.
+**Simple:** You ask the archivist for a file and get it, without knowing which shelf or cabinet holds it.
+
+### unit of work
+**Meaning:** A pattern that tracks the objects created, changed and deleted during one operation and writes them together, usually in one transaction. Object-relational mappers implement it in their sessions or contexts.
+**Usage:** "Nothing is saved until the unit of work commits, so don't expect the ID before flush."
+**Related:** data access object (DAO), transaction, object-relational mapper, rollback
+**Plain:** Collect all the changes and save them in one go, so either everything is stored or nothing is.
+**Simple:** You fill a whole online cart and pay once, instead of paying each time you pick something.
+
+### specification pattern
+**Meaning:** A design pattern that wraps a business rule in an object with a method testing whether something satisfies it. Specifications can be combined with and, or and not.
+**Usage:** "Combine the IsPremium and HasOverdueInvoice specifications instead of writing another if chain."
+**Related:** predicate, composite pattern, combinator, strategy pattern
+**Plain:** Each rule becomes its own small object, and rules can be joined to make bigger ones.
+**Simple:** Search filters in a shop: red, under twenty euros and in stock can each be switched on and combined.
+
+### lazy initialization (lazy loading)
+**Meaning:** Delaying the creation or loading of something until it is first needed, then keeping it. It saves startup time, but shared lazy values need thread-safe setup.
+**Usage:** "Lazy load the dictionary, most commands never touch it."
+**Related:** lazy evaluation, memoization, singleton, proxy pattern
+**Plain:** Don't prepare something until someone actually asks for it.
+**Simple:** You brew coffee when the first guest wants a cup, not at dawn in case anyone shows up.
+
+### dispatch table (jump table of functions)
+**Meaning:** A map or array from keys to functions, used to pick behavior by lookup instead of a long if or switch chain. Adding a case means adding an entry.
+**Usage:** "Replace that giant switch with a dispatch table keyed on the command name."
+**Related:** higher-order function, strategy pattern, switch statement, virtual method table
+**Plain:** A lookup list that says for this word, run that piece of code.
+**Simple:** A phone menu: press 1 for billing, press 2 for repairs, and each number connects straight to its desk.
+
+### options object
+**Meaning:** A single object or struct holding a function's optional settings, passed in place of many positional parameters. Call sites become readable and new settings don't shift the argument order.
+**Usage:** "Take an options object, nobody remembers what the third true means."
+**Related:** named arguments, default value, functional options pattern, destructuring
+**Plain:** Bundle all the optional settings into one labeled package instead of a long list in a fixed order.
+**Simple:** A custom bike order form with labeled boxes beats reciting eight choices from memory in the right order.
+
+### tap function
+**Meaning:** A helper that passes a value to a side-effecting function, such as logging, and then returns the original value unchanged. It lets you inspect a chain or pipeline without breaking it.
+**Usage:** "Drop a tap in the pipeline and log what comes out of the filter."
+**Related:** pipeline, method chaining, side effect, print debugging (printf debugging)
+**Plain:** A way to peek at data in the middle of a series of steps without altering it.
+**Simple:** A glass window in a pipe lets you watch the water pass without changing its flow.
+
+### combinator
+**Meaning:** A function that builds new behavior by combining other functions or values, such as compose or a parser that runs two parsers in sequence. In lambda calculus it also means a function with no free variables.
+**Usage:** "Write the parser from small combinators and it reads like the grammar."
+**Related:** higher-order function, function composition, parser combinator, point-free style
+**Plain:** A piece that glues smaller pieces of behavior together into a bigger one.
+**Simple:** Toy track connectors join short pieces into a long route, and the result can be joined again.
+
+### lens
+**Meaning:** A functional programming tool pairing a getter and an immutable setter for one part of a larger structure. Lenses compose, so deeply nested fields can be updated without copying each level by hand.
+**Usage:** "A lens for address.city saves us three levels of spread syntax."
+**Related:** immutability, function composition, spread copy (shallow object copy), optics
+**Plain:** A reusable focus on one spot inside nested data, for reading it or making a changed copy.
+**Simple:** A magnifier fixed on one house on a map lets you read it, or print a new map with just that house repainted.
+
+### scope guard (ScopeExit)
+**Meaning:** An object or construct that runs a cleanup action automatically when the current block is left, whether by normal flow, return or exception. It is a C++ idiom, and Go's defer and Swift's defer serve a similar purpose.
+**Usage:** "Add a scope guard to remove the temp file, then every early return is covered."
+**Related:** RAII, defer, call stack, resource leak
+**Plain:** Set the cleanup up right when you start, and it happens no matter how you leave.
+**Simple:** A door that swings shut by itself closes whether you stroll out or run out.
+
+### execute around idiom
+**Meaning:** A helper does the setup, calls the code you pass in and then does the cleanup, so callers can't forget either side. It is common for transactions, files and timing.
+**Usage:** "Give them a withTransaction helper so nobody has to remember the commit."
+**Related:** higher-order function, scope guard (ScopeExit), context manager, resource leak
+**Plain:** A wrapper that handles the before and after, while you only write the middle.
+**Simple:** At a pottery studio they set out the clay, you shape it, and they clean the wheel afterwards.
+
+### catamorphism (recursion schemes)
+**Meaning:** A general fold that collapses a recursive data structure into one result by supplying a function for each case. Recursion schemes are a family of such reusable traversal shapes, separating the recursion from the logic.
+**Usage:** "Evaluating the expression tree is just a catamorphism over the node types."
+**Related:** fold, recursion, algebraic data type, visitor pattern
+**Plain:** A standard recipe for boiling a nested structure down to one answer, piece by piece from the inside out.
+**Simple:** Totaling a family tree of lemonade sales: each branch adds up its children first, then reports one number upward.
+
+### trampolining
+**Meaning:** Replacing deep recursion with a loop: each step returns a function describing the next call instead of making it, and the loop runs these until a final value appears. The call stack stays flat.
+**Usage:** "The language has no tail call optimization, so we trampoline the walker."
+**Related:** tail call optimization, RecursionError (maximum recursion depth exceeded), continuation-passing style (CPS), stack overflow
+**Plain:** A way to do a task that calls itself many times without piling up until the program breaks.
+**Simple:** Instead of each clerk waiting on the next, each leaves a note for the following step and goes home.
+
+### continuation-passing style (CPS)
+**Meaning:** A style where a function never returns its result directly but passes it to a function given as an argument, which represents what happens next. Compilers and async machinery use it internally.
+**Usage:** "Those nested callbacks are just continuation-passing style written by hand."
+**Related:** callback, trampolining, async/await, higher-order function
+**Plain:** Instead of handing back an answer, you give the function instructions for what to do with it.
+**Simple:** Rather than calling you with the test result, the lab forwards it straight to the doctor you named.
+
+### dynamic programming
+**Meaning:** An algorithm technique that solves a problem through overlapping subproblems and stores each answer so it is computed once. It can work top down with memoization or bottom up by filling a table.
+**Usage:** "The recursive version is exponential, make it dynamic programming with a table."
+**Related:** memoization, divide and conquer, recursion, time complexity
+**Plain:** Solve small pieces of a problem once, write down the answers and reuse them.
+**Simple:** Adding a long column again after one new number is silly when you wrote down the previous total.
+
+### backtracking
+**Meaning:** A search technique that builds a solution step by step and undoes the latest choice when it leads to a dead end, then tries the next one. Sudoku solvers and many regex engines work this way.
+**Usage:** "That regex backtracks badly on long input, rewrite the nested quantifiers."
+**Related:** recursion, depth-first search, catastrophic backtracking, dynamic programming
+**Plain:** Try a choice, and if it leads nowhere, step back and try another.
+**Simple:** Trying keys and doors in a maze: at a dead end you return to the last fork and take the other path.
+
+### divide and conquer
+**Meaning:** An algorithm strategy that splits a problem into smaller independent parts, solves each, often recursively, and combines the results. Merge sort is the classic example.
+**Usage:** "Divide and conquer works here, and the halves can run in parallel."
+**Related:** recursion, merge sort, dynamic programming, binary search
+**Plain:** Cut a big job into small ones, do them separately and put the answers together.
+**Simple:** Four friends each count one shelf of coins and add their four totals at the end.
+
+### two-phase initialization
+**Meaning:** Creating an object first and making it usable with a separate init call later. It allows failure reporting or late wiring, but leaves a window where the object exists and must not be used.
+**Usage:** "Avoid two-phase initialization, someone will call send before init."
+**Related:** constructor, factory pattern, lazy initialization (lazy loading), invariant
+**Plain:** The object is built in one step and switched on in another, and it isn't ready in between.
+**Simple:** A new phone comes out of the box, but it can't make calls until you insert the card and set it up.
+
+### unit test
+**Meaning:** A small automated check of one function, method or class in isolation, comparing actual behavior with expected results. It runs fast, so it can be run on every change.
+**Usage:** "Write a unit test for the rounding bug before you fix it."
+**Related:** mocking (mock object), table-driven test, integration test, test-driven development
+**Plain:** A short program that checks one small part of another program still works.
+**Simple:** Testing each light bulb on its own before hanging the whole string tells you which one is dead.
+
+### mocking (mock object)
+**Meaning:** Replacing a real dependency with a fake object in a test, to control what it returns and check how it was called. Too many mocks make tests pass while the real integration fails.
+**Usage:** "Mock the payment client so the test doesn't hit the real API."
+**Related:** unit test, dependency injection (DI), stub, test double
+**Plain:** A pretend version of a helper, used in tests so nothing real happens.
+**Simple:** A flight simulator stands in for the plane, and it records which switches the pilot flipped.
+
+### code comment smell (commented-out code)
+**Meaning:** Old code left inside comments instead of being deleted. It goes stale, confuses readers about whether it matters, and is unnecessary because version control keeps the history.
+**Usage:** "Delete the commented-out block, we can get it back from git."
+**Related:** dead code, version control, code review, technical debt
+**Plain:** Leftover lines that are switched off but never removed, which only clutter the file.
+**Simple:** Keeping crossed-out ingredients on a recipe card makes the next cook wonder whether to add them.
+
+### dead code
+**Meaning:** Code that can never run, or whose results are never used, such as statements after a return or a function nobody calls. Compilers and linters can often detect it, and removing it eases maintenance.
+**Usage:** "That whole branch is dead code since we dropped the old format."
+**Related:** code comment smell (commented-out code), tree shaking, linter, unreachable code marker (unreachable!, assert_never)
+**Plain:** Parts of a program that never do anything useful.
+**Simple:** A light switch that isn't wired to any lamp: it is still on the wall, but flipping it changes nothing.
+
+### premature optimization
+**Meaning:** Making code faster or more complex before measuring whether that part matters. It costs readability and time, often for no noticeable gain.
+**Usage:** "Don't cache it yet, that's premature optimization until the profiler says so."
+**Related:** profiling (profiler), hot path, microbenchmark, technical debt
+**Plain:** Working hard to speed something up before knowing whether it is slow.
+**Simple:** Tuning the doorbell's wiring to ring a millisecond sooner while the front door sticks for a minute.
+
+### hot path
+**Meaning:** The code that runs most often or dominates execution time, such as an inner loop or per-request handler. Small costs there, like an allocation, add up.
+**Usage:** "No string formatting in the hot path, it runs a million times a second."
+**Related:** profiling (profiler), premature optimization, inner loop, allocation
+**Plain:** The part of a program that runs over and over, where speed counts most.
+**Simple:** The hallway everyone walks all day is where a squeaky floorboard is worth fixing first.
+
+### profiling (profiler)
+**Meaning:** Measuring a running program to see which functions take time or allocate memory, either by sampling or by instrumentation. It replaces guesses about bottlenecks with data.
+**Usage:** "Run the profiler first, I bet the time isn't where you think."
+**Related:** hot path, flame graph, microbenchmark, premature optimization
+**Plain:** Watching a program while it runs to find out what makes it slow or hungry for memory.
+**Simple:** A fitness tracker shows where your day really went, which is rarely where you assumed.
+
+### microbenchmark
+**Meaning:** A timing test of a very small piece of code. Compiler optimizations, warm-up, caching and unused results can easily distort it, so a proper harness and caution are needed.
+**Usage:** "Your microbenchmark measures nothing, the compiler removed the loop."
+**Related:** profiling (profiler), Go benchmark (testing.B), dead code, premature optimization
+**Plain:** A speed test of one tiny operation, which can easily give a wrong picture.
+**Simple:** Timing how fast you tie one shoelace says little about how long your whole morning takes.

@@ -610,3 +610,192 @@
 **Related:** Localization, Place Recognition, Teleoperation, autonomous docking
 **Plain:** You show the robot a route once, and afterwards it drives it alone.
 **Simple:** Walking a child to school once, and the next day they lead the way.
+
+### navigation map (robot map)
+**Meaning:** A stored representation of the surroundings that a robot uses to localize and plan, such as an occupancy grid, point cloud or graph of places, often with added keep-out zones and named destinations.
+**Usage:** "The navigation map still shows the old wall, remap that section."
+**Related:** occupancy grid, costmap, SLAM, topological map
+**Plain:** The robot's own stored drawing of a place, showing where it can and cannot go.
+**Simple:** Like a floor plan on which you mark walls, no-entry rooms and where the kitchen is.
+
+### map resolution
+**Meaning:** The size of one grid cell in the real world, usually in meters per cell. Finer cells show narrow gaps and details better but cost more memory and planning time.
+**Usage:** "At that map resolution the chair legs disappear."
+**Related:** occupancy grid, navigation map (robot map), costmap, map saving (pgm and yaml)
+**Plain:** How big each little square of the robot's map is in real life. Smaller squares mean more detail.
+**Simple:** A picture made of tiny tiles shows a face; made of large tiles it shows only blobs.
+
+### map saving (pgm and yaml)
+**Meaning:** Storing a finished 2D grid map as an image file, often PGM, plus a YAML file giving resolution, origin and thresholds for occupied and free cells. In ROS 2, Nav2's map_saver tool writes both.
+**Usage:** "Save the map before you stop SLAM, or the whole drive is gone."
+**Related:** occupancy grid, map resolution, mapping run, navigation map (robot map)
+**Plain:** Writing the map to a picture file and a small note describing its scale, so the robot can use it again.
+**Simple:** Keeping a sketch of your garden together with a note saying how long each square is.
+
+### initial pose (2D Pose Estimate)
+**Meaning:** A rough starting position and heading given to localization so it can lock onto the map, often clicked in RViz with the 2D Pose Estimate tool. A badly wrong one can leave the robot mislocalized.
+**Usage:** "Set the initial pose in RViz, the scan doesn't line up with the walls yet."
+**Related:** AMCL, localization, RViz, localization lost (lost robot)
+**Plain:** Telling the robot roughly where it is standing and which way it faces when it starts.
+**Simple:** Before using a paper map you point and say: we are about here, facing the church.
+
+### localization lost (lost robot)
+**Meaning:** The state where the robot's estimated position no longer matches reality, after being moved by hand, slipping, or entering a changed or featureless area. It should notice this, stop and relocalize or ask for help.
+**Usage:** "Someone carried the robot to another aisle and now localization is lost."
+**Related:** kidnapped robot problem, relocalization, particle filter, initial pose (2D Pose Estimate)
+**Plain:** The robot is wrong about where it is, so its route no longer makes sense.
+**Simple:** You nod off on the bus and wake up unsure which stop you're at.
+
+### feature matching
+**Meaning:** Pairing keypoints from different images or scans that show the same physical spot, by comparing their descriptors. The matches are used to estimate camera motion or relocalize, after wrong pairs are filtered out.
+**Usage:** "Feature matching pairs the wrong windows because the facade repeats."
+**Related:** keypoint, descriptor, outlier rejection, RANSAC
+**Plain:** Finding the same details in two pictures, to work out how the camera moved between them.
+**Simple:** Spotting the same chimney in two holiday photos taken from different places.
+
+### outlier rejection
+**Meaning:** Detecting and discarding measurements or matches that cannot fit with the rest, so a few bad values do not distort the estimate. Common tools are RANSAC, gating on the expected error and robust cost functions.
+**Usage:** "Add outlier rejection, one bad GPS jump throws the whole filter off."
+**Related:** RANSAC, innovation (residual), feature matching, robust loss function
+**Plain:** Throwing out readings that are clearly wrong before they mislead the robot.
+**Simple:** If nine friends say the party is Saturday and one says a date in another year, you ignore that one.
+
+### motion model
+**Meaning:** A mathematical prediction of how the robot's pose changes from commands or odometry, including how uncertain that change is. Filters use it to predict where the robot is before checking sensor measurements.
+**Usage:** "The motion model assumes no sideways movement, which is wrong for our omni base."
+**Related:** sensor model (measurement model), odometry, Bayes filter, particle filter
+**Plain:** A rule for guessing where the robot should be now, given how it was told to move.
+**Simple:** Walking ten steps forward in the dark, you guess you are about ten steps ahead, not exactly.
+
+### Gaussian noise (normal distribution)
+**Meaning:** Random error following a bell-shaped distribution, described by a mean and a spread. Kalman filters assume it for motion and sensor noise, and large one-sided errors that break the assumption need separate handling.
+**Usage:** "The range errors aren't Gaussian noise near glass, so the filter gets overconfident."
+**Related:** covariance matrix, Kalman filter, sensor model (measurement model), outlier rejection
+**Plain:** Small random errors, where being slightly off is common and being far off is rare.
+**Simple:** Throwing darts at the center: most land close, a few stray farther out, evenly around.
+
+### uncertainty (pose uncertainty)
+**Meaning:** How unsure the robot is about its position and heading, usually expressed as a covariance matrix or a cloud of particles. It grows while driving on odometry alone and shrinks with informative measurements.
+**Usage:** "Slow down when pose uncertainty grows, don't squeeze through the door blind."
+**Related:** covariance matrix, particle filter, Kalman gain, localization
+**Plain:** The robot keeps track of how much it might be wrong about where it is.
+**Simple:** On a weather-beaten trail you say you're somewhere around here and draw a circle, not a dot.
+
+### innovation (residual)
+**Meaning:** The difference between what a sensor actually measured and what the filter predicted it would measure. It drives the state correction, and unusually large values point to bad data or a wrong model.
+**Usage:** "Plot the innovation, if it stays on one side you have an unmodeled bias."
+**Related:** Kalman gain, Kalman filter, outlier rejection, sensor model (measurement model)
+**Plain:** The surprise: how far the new reading is from what the robot expected.
+**Simple:** You expect the last step of the stairs, and your foot meets the floor earlier. That gap is the surprise.
+
+### Kalman gain
+**Meaning:** The weight a Kalman filter gives a new measurement compared with its own prediction. It is computed from their uncertainties: a precise sensor or an unsure prediction gives a high gain, a noisy sensor a low one.
+**Usage:** "The Kalman gain is near zero, so the filter basically ignores GPS."
+**Related:** Kalman filter, innovation (residual), covariance matrix, sensor fusion
+**Plain:** A number saying how much the robot should believe a new reading over what it already thought.
+**Simple:** You trust a clear road sign more than your memory, but a faded, unreadable one hardly at all.
+
+### Bayes filter
+**Meaning:** The general recursive method of keeping a probability over the robot's state: predict using a motion model, then correct using a sensor measurement. Kalman and particle filters are practical forms of it.
+**Usage:** "It's all a Bayes filter underneath, only the way we store the belief differs."
+**Related:** Kalman filter, particle filter, motion model, sensor model (measurement model)
+**Plain:** Make a guess about where you are, look around, then adjust the guess, over and over.
+**Simple:** Searching for your keys, you start with likely spots and change your odds after checking each one.
+
+### error-state Kalman filter (ESKF)
+**Meaning:** A Kalman filter that propagates a full nominal state, usually from IMU readings, and estimates only the small error around it, which is then folded back in. Small errors are nearly linear and easier to handle, including rotations.
+**Usage:** "We use an error-state filter so the quaternion update stays well behaved."
+**Related:** extended Kalman filter (EKF), quaternion, inertial measurement unit (IMU), sensor fusion
+**Plain:** Instead of re-estimating everything, the filter keeps a running answer and estimates only how wrong it is.
+**Simple:** You keep your planned budget and track only the small differences from it, then adjust the plan.
+
+### particle depletion (resampling)
+**Meaning:** In a particle filter, repeated resampling can copy a few likely guesses and lose all others, so the filter cannot recover if those are wrong. Resampling only when needed and injecting random particles help.
+**Usage:** "Particle depletion killed every guess in the right aisle before the robot saw anything unique."
+**Related:** particle filter, AMCL, localization lost (lost robot), perceptual aliasing
+**Plain:** The robot drops too many of its possible guesses and becomes sure of one that may be wrong.
+**Simple:** A class that only copies the most popular answer soon has nobody left suggesting the right one.
+
+### wheel slip error
+**Meaning:** Odometry error that arises when wheels turn without moving the robot as expected, on wet, dusty or uneven floors or during hard starts and turns. Encoders cannot see it, so other sensors must correct it.
+**Usage:** "The map smears at the loading dock from wheel slip on the wet floor."
+**Related:** wheel odometry, sensor fusion, inertial measurement unit (IMU), acceleration
+**Plain:** The wheels spin or slide, so the robot believes it traveled a different distance than it really did.
+**Simple:** On ice your legs make walking movements while you stay almost in place.
+
+### degenerate environment (long corridor problem)
+**Meaning:** Surroundings with too little geometric variation to fix every direction of motion, such as a long smooth corridor, tunnel or open field. Scan matching then slides along the unconstrained axis without noticing.
+**Usage:** "In the tunnel the lidar can't tell how far we've gone, it's a degenerate environment."
+**Related:** scan matching, sensor fusion, wheel odometry, perceptual aliasing
+**Plain:** A place so plain and uniform that the sensors can't tell how far the robot has moved along it.
+**Simple:** In an endless hallway with bare walls, every step looks just like the one before.
+
+### perceptual aliasing
+**Meaning:** Different places producing nearly the same sensor data, such as identical aisles or office floors. It can fool localization and create false loop closures that badly distort a map.
+**Usage:** "Perceptual aliasing made SLAM glue two aisles into one."
+**Related:** loop closure, place recognition, outlier rejection, fiducial marker
+**Plain:** Two places look alike to the robot, so it mistakes one for the other.
+**Simple:** In a hotel where every floor looks the same, you try your key on the wrong door.
+
+### bag of words (DBoW)
+**Meaning:** A method that describes an image by which visual words, clusters of local feature descriptors, it contains. SLAM systems use libraries such as DBoW2 to find similar earlier images quickly as loop closure candidates.
+**Usage:** "The bag of words proposes candidates, geometry checks decide whether the loop is real."
+**Related:** loop closure, place recognition, keypoint, feature matching
+**Plain:** A quick way to find a picture the robot has seen before, by counting which typical details appear in it.
+**Simple:** You recognize a recipe by its ingredient list before reading any of the steps.
+
+### scale ambiguity
+**Meaning:** A single moving camera can recover the shape of a scene and its own path only up to an unknown scale factor. Stereo, depth, IMU data or an object of known size supply real distances.
+**Usage:** "Monocular SLAM gives us the shape, but scale ambiguity means the meters are made up."
+**Related:** monocular camera, stereo camera, visual-inertial odometry, visual odometry
+**Plain:** With one camera the robot can't tell whether it sees a small thing nearby or a big thing far away.
+**Simple:** In a photo, a toy car close to the lens can look the same size as a real one down the street.
+
+### mapping run
+**Meaning:** A dedicated drive, often by teleoperation, during which the robot records data to build a new map. Covering all areas slowly and returning to known spots lets loop closure correct accumulated error.
+**Usage:** "Do the mapping run at night, when no forklifts are moving around."
+**Related:** SLAM, loop closure, navigation map (robot map), map saving (pgm and yaml)
+**Plain:** A first tour of a place so the robot can draw its map before working there.
+**Simple:** Walking through a new school to learn where every room is before the first class.
+
+### lifelong mapping
+**Meaning:** Keeping a map up to date over months of operation as furniture, stock and walls change, by adding new observations and forgetting outdated ones without corrupting the stable structure.
+**Usage:** "The warehouse changes daily, so a one-off map won't do, we need lifelong mapping."
+**Related:** SLAM, dynamic objects in SLAM, pose graph, navigation map (robot map)
+**Plain:** The robot keeps correcting its map as the place changes instead of trusting the first version forever.
+**Simple:** Updating your mental picture of your town whenever a shop closes or a new one opens.
+
+### dynamic objects in SLAM
+**Meaning:** People, vehicles and other moving things that break the assumption of a static world. They can corrupt motion estimates and leave ghost obstacles in maps, so SLAM detects and excludes them.
+**Usage:** "Filter out dynamic objects, or the map keeps a smear where people walked."
+**Related:** SLAM, outlier rejection, semantic segmentation, lifelong mapping
+**Plain:** Moving things can confuse a robot that is drawing a map, because it expects the world to hold still.
+**Simple:** Drawing a street, you leave out the passing bus; it won't be there tomorrow.
+
+### RTAB-Map
+**Meaning:** Real-Time Appearance-Based Mapping, an open-source SLAM library with ROS support that works with depth, stereo and lidar sensors. It uses visual loop closure detection and memory management to handle large areas.
+**Usage:** "RTAB-Map with the depth camera gives us a 3D map and a 2D grid for navigation."
+**Related:** SLAM, loop closure, RGB-D camera, occupancy grid
+**Plain:** A free software package that lets a robot build a map and recognize places it has already visited.
+**Simple:** Like an explorer who sketches the rooms and says: I've seen this painting before, so I'm back here.
+
+### FAST-LIO (lidar-inertial odometry)
+**Meaning:** An open-source lidar-inertial odometry method that fuses lidar points with IMU data in an iterated Kalman filter, built to run efficiently on board. It estimates motion and builds a local point map.
+**Usage:** "FAST-LIO keeps up on the drone even during quick turns."
+**Related:** lidar-inertial odometry, inertial measurement unit (IMU), point cloud, error-state Kalman filter (ESKF)
+**Plain:** A fast program that tracks how a robot moves by combining its laser scanner with its motion sensor.
+**Simple:** You feel yourself turn and also see the walls shift, and together you know where you went.
+
+### KISS-ICP
+**Meaning:** An open-source lidar odometry method that shows a simple point-to-point ICP pipeline, with a motion guess and adaptive thresholds, works well on many platforms with little tuning. It is odometry, without loop closure.
+**Usage:** "Try KISS-ICP as a baseline before we tune anything fancier."
+**Related:** iterative closest point (ICP), lidar odometry, scan matching, point cloud
+**Plain:** A deliberately simple tool that works out a robot's movement by lining up one laser scan with the previous ones. ICP means iterative closest point.
+**Simple:** Sliding one tracing over another until the lines match shows how far you shifted.
+
+### ground truth trajectory
+**Meaning:** A trusted record of where the robot actually was over time, from motion capture, surveying instruments or high-grade satellite positioning, against which an estimated path is compared.
+**Usage:** "Without a ground truth trajectory we only know the map looks nice, not that it's right."
+**Related:** absolute trajectory error (ATE), motion capture, ground truth, SLAM
+**Plain:** The true path the robot took, measured by a much better method, used to check the robot's own estimate.
+**Simple:** A referee's video replay that shows where the runner really went, next to where the runner thinks they did.

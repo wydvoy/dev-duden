@@ -749,3 +749,150 @@
 **Related:** three-point lighting, light layers, cine camera, look development
 **Plain:** A ready-made group of lights that travels with a character so that they always look good.
 **Simple:** Like a photographer's assistants who follow the star around with lamps and reflectors.
+
+### light source (light types)
+**Meaning:** An object that adds light to a scene. Engines typically offer directional lights for sun or moon, point lights for bulbs, spot lights for cones and area lights for glowing surfaces, each with different costs and shadow behavior.
+**Usage:** "Use one directional light for the sun and keep the point lights few."
+**Related:** directional light, point light, spot light, area light
+**Plain:** Anything in the game that gives off light. There are different kinds for the sun, lamps and flashlights.
+**Simple:** A sunny sky, a ceiling bulb, a flashlight and a bright window each light a room in their own way.
+
+### point light
+**Meaning:** A light that shines equally in all directions from a single position, fading with distance up to a set range. It is used for bulbs, torches and explosions, and its shadows are relatively expensive.
+**Usage:** "Shorten the point light's range, it's lighting the next room through the wall."
+**Related:** spot light, light attenuation, point light shadows (cubemap shadows), light source (light types)
+**Plain:** A light that glows outward in every direction from one spot, like a light bulb.
+**Simple:** A bare bulb hanging in the middle of a room: bright nearby, weaker in the far corners.
+
+### diffuse and specular light
+**Meaning:** Diffuse light is scattered evenly by a surface and looks about the same from any viewpoint. Specular light reflects mainly in one direction, making highlights that move with the camera and grow sharper on smoother surfaces.
+**Usage:** "The metal looks like plastic because the specular is barely there."
+**Related:** roughness, PBR, BRDF, specular highlight
+**Plain:** Surfaces either spread light softly in all directions or bounce it into a bright shiny spot.
+**Simple:** Chalk looks matte from everywhere. A polished apple has a glint that slides as you move your head.
+
+### direct and indirect light
+**Meaning:** Direct light travels from a lamp or the sky straight to a surface. Indirect light has bounced off other surfaces first, filling shadows and carrying their color, and it is much more expensive to compute.
+**Usage:** "The shadows are pitch black because we have direct light only."
+**Related:** global illumination, light baking, ambient occlusion, light probe
+**Plain:** Some light comes straight from the lamp, and some arrives after bouncing off walls and floors.
+**Simple:** Under a table no lamp shines on you directly, yet you can still see thanks to light bouncing off the floor.
+
+### soft shadows
+**Meaning:** Shadows whose edges fade gradually, because a light with some size is only partly hidden there. Games imitate this by filtering shadow maps, varying blur with distance or tracing several rays toward the light.
+**Usage:** "Soften the shadows a bit, they look cut out with scissors on a cloudy day."
+**Related:** hard shadows, shadow mapping, percentage closer filtering (PCF), area light
+**Plain:** Shadows with blurry edges, like the ones you see under a big lamp or a cloudy sky.
+**Simple:** Your hand's shadow under a long ceiling tube has fuzzy borders, more so the higher you hold it.
+
+### hard shadows
+**Meaning:** Shadows with a crisp border between lit and unlit, as produced by a very small or very distant light. They are cheap and suit stylized or retro looks, though low shadow resolution makes the edges jagged.
+**Usage:** "For the low-poly style we're keeping hard shadows."
+**Related:** soft shadows, shadow mapping, stencil shadows, shadow resolution
+**Plain:** Shadows with sharp, clear outlines and no blurry edge.
+**Simple:** A single small flashlight in a dark room throws a shadow of your hand with edges like a paper cutout.
+
+### shadow distance
+**Meaning:** The range from the camera within which real-time shadows are rendered. A shorter distance gives sharper nearby shadows and costs less, while beyond it objects lose shadows unless baked or fading methods cover them.
+**Usage:** "Shadows pop in ten meters ahead, increase the shadow distance or fade them out."
+**Related:** cascaded shadow maps, shadow resolution, level of detail, draw distance
+**Plain:** How far away from your viewpoint the game still bothers to draw shadows.
+**Simple:** Like a flashlight's reach: you see detail up close, and beyond a certain point the game doesn't draw that detail at all.
+
+### casting and receiving shadows (cast shadows setting)
+**Meaning:** Per-object options deciding whether a mesh throws shadows and whether shadows appear on it. Turning casting off for tiny or far objects saves draw work, and some surfaces such as skies or effects should receive none.
+**Usage:** "Disable cast shadows on the grass tufts, nobody will notice and we gain frames."
+**Related:** shadow mapping, draw call, contact shadows, static and dynamic objects (light baking flags)
+**Plain:** For each object you can choose whether it makes a shadow and whether other shadows can fall on it.
+**Simple:** A pencil can throw a shadow on the desk, and the desk can catch it. The two are separate switches.
+
+### point light shadows (cubemap shadows)
+**Meaning:** Shadows from an omnidirectional light are often stored in a cube shadow map, which means rendering the nearby scene six times, once per face. That is why many games limit how many point lights cast shadows.
+**Usage:** "Every torch casting shadows is six extra passes, turn it off on most of them."
+**Related:** cubemap (environment cubemap), shadow mapping, point light, draw call
+**Plain:** A lamp that shines every way needs the game to check for shadows in six directions, which is costly.
+**Simple:** To photograph a whole room from its center you take six pictures: four walls, floor and ceiling.
+
+### static and dynamic objects (light baking flags)
+**Meaning:** Marking an object as static tells the engine it won't move, so it can take part in precomputed lighting and receive a lightmap. Dynamic objects are lit at runtime or from light probes.
+**Usage:** "The door is marked static, so its shadow stays on the floor after it opens."
+**Related:** light baking, lightmap, light probe, casting and receiving shadows (cast shadows setting)
+**Plain:** You tell the game which things never move, so it can work out their lighting once in advance.
+**Simple:** A mural's painted shadow works for a statue bolted down, but looks wrong if the statue walks away.
+
+### black splotches in baked light (lightmap artifacts)
+**Meaning:** Dark spots or patches after baking, commonly caused by overlapping lightmap UVs, geometry that intersects or faces the wrong way, too little padding or too few samples. Checking the UV view and bake settings usually finds the cause.
+**Usage:** "Black splotches on that arch, I bet its lightmap UVs overlap."
+**Related:** lightmap, UV unwrapping, light baking, lightmap seams (visible joins)
+**Plain:** Odd dark stains on surfaces after the game's lighting has been calculated in advance.
+**Simple:** Wallpaper cut with overlapping pieces: where two claim the same spot, the pattern comes out wrong.
+
+### lightmap seams (visible joins)
+**Meaning:** Visible lines or brightness jumps where separate lightmap UV islands or modular pieces meet, because each side was baked and filtered separately. More padding, higher resolution, seam stitching or better UV layout reduce them.
+**Usage:** "You can see a lightmap seam between every wall module."
+**Related:** lightmap, UV unwrapping, modular level kit, black splotches in baked light (lightmap artifacts)
+**Plain:** A thin line shows where two pieces of a surface meet because their stored lighting doesn't quite match.
+**Simple:** Two wall panels painted on different days: same color on the can, but you can still see where they join.
+
+### overexposed scene (blown highlights)
+**Meaning:** Areas of the image clipped to plain white, losing all detail, because lights, sky or exposure are too strong for the display range. Fixes include lowering intensity, adjusting exposure and using tone mapping.
+**Usage:** "The snow is totally blown out, pull the exposure down."
+**Related:** tone mapping, auto exposure, HDR rendering, scene too dark (crushed blacks)
+**Plain:** Parts of the picture are so bright that they turn into flat white blobs.
+**Simple:** A photo taken straight into a sunny window: the view outside becomes a white rectangle.
+
+### scene too dark (crushed blacks)
+**Meaning:** Dark areas that collapse into solid black so shape and detail vanish, due to weak fill light, exposure, color grading or the player's screen. Developers check with histograms on several displays and offer a brightness setting.
+**Usage:** "On my laptop the cave is just black, we're crushing the shadows in the grade."
+**Related:** overexposed scene (blown highlights), color grading, gamma correction, night lighting readability
+**Plain:** The picture is so dark that you can't make out what is there.
+**Simple:** A black cat on a black sofa at night: you know something is there, but you can't see its shape.
+
+### fake light (light sprite, glow card)
+**Meaning:** A textured plane, sprite or additive mesh that looks like a light beam, halo or pool of light without lighting anything. It is very cheap and used for distant lamps, window glows and shafts of light.
+**Usage:** "Don't add real lights down the street, glow cards will do."
+**Related:** additive blending, billboard, bloom, decal
+**Plain:** A picture of glowing light placed in the scene, which looks like a lamp effect without being a real light.
+**Simple:** A stage set paints a warm yellow window on the backdrop instead of building a lit room behind it.
+
+### flickering light (light animation)
+**Meaning:** Changing a light's brightness, color or position over time with curves or noise to suggest fire, candles or a faulty tube. Harsh rapid flashing can trigger seizures, so keep it gentle and offer a way to reduce it.
+**Usage:** "Drive the torch flicker with smooth noise, random values every frame look like a strobe."
+**Related:** Perlin noise, point light, animation curve, photosensitivity
+**Plain:** Making a light waver like a candle or a broken lamp.
+**Simple:** A candle flame dances and the shadows on the wall breathe with it, without jumping wildly.
+
+### night lighting readability
+**Meaning:** Making night scenes look dark while players can still see paths, enemies and items. Common tools are a bluish moon fill, rim light on characters, warm points of interest and a lifted black level.
+**Usage:** "Add a rim light to the enemies, they vanish into the trees at night."
+**Related:** scene too dark (crushed blacks), rim lighting, color grading, lighting as guidance (light leads the player)
+**Plain:** Night in a game should feel dark but still let you see what matters.
+**Simple:** Movie night scenes are lit bluish and fairly bright, so you believe it's night yet see every face.
+
+### maximum lights per object (additional light limit)
+**Meaning:** A cap in many forward renderers on how many lights can affect one object or screen area. Lights beyond it are ignored or simplified, so they seem to pop off. Smaller ranges, split meshes or other rendering paths help.
+**Usage:** "The floor is one giant mesh, so it hits the light limit and half the lamps drop out."
+**Related:** forward rendering, deferred rendering, clustered shading, point light
+**Plain:** Some games can only handle a few lights on one object, so extra lamps just stop having an effect on it.
+**Simple:** A power strip with four sockets: the fifth lamp stays dark until something else is unplugged.
+
+### indoor lighting (interior light setup)
+**Meaning:** Lighting enclosed rooms, where daylight enters through openings and most brightness comes from bounced light. It relies on global illumination or baking, local reflection probes, controlled exposure and care against light leaking through walls.
+**Usage:** "The indoor setup needs a reflection probe per room or the floor mirrors the sky."
+**Related:** direct and indirect light, light leaking, reflection probe, light baking
+**Plain:** Making rooms look naturally lit by windows and lamps, including light bouncing around.
+**Simple:** Open one curtain in a white room and the whole room brightens, not just the patch the sun hits.
+
+### golden hour and blue hour
+**Meaning:** Two lighting moods taken from photography. Golden hour has a low warm sun with long shadows, and blue hour has cool soft light with the sun just below the horizon. Games use them to set mood and guide color choices.
+**Usage:** "Shift the village to golden hour, noon makes everything look flat."
+**Related:** directional light, day night cycle, color grading, skybox
+**Plain:** The warm glow just before sunset and the soft blue light just after it, used to give scenes a feeling.
+**Simple:** The same street feels cozy in orange evening sun and quiet or lonely in blue dusk.
+
+### Cornell box
+**Meaning:** A standard test scene: a small room with a white floor, ceiling and back wall, one red and one green side wall, a ceiling light and a few objects. It makes errors in bounced light, shadows and color bleeding easy to spot.
+**Usage:** "Before testing our GI on the whole level, check it in a Cornell box."
+**Related:** global illumination, path tracing, color bleeding, rendering equation
+**Plain:** A simple test room that graphics programmers use to check whether light behaves correctly.
+**Simple:** In a room with one red wall, a white box beside it should pick up a faint pink tint.

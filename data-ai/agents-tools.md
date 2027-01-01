@@ -713,3 +713,416 @@
 **Related:** tool calling, structured output, tool schema, LLM API
 **Plain:** A setting for whether the AI is allowed, required or forbidden to use its tools.
 **Simple:** An exam that says calculator required, optional or not allowed.
+
+### copilot (AI copilot)
+**Meaning:** An AI assistant built into a product that suggests, drafts or completes work while the person stays in charge. It sees the current document, record or screen, and its output takes effect when the user accepts it. That sets it apart from an agent that carries out a whole task alone.
+**Usage:** "Start it as a copilot that drafts replies, and let the support team press send."
+**Related:** AI assistant, human in the loop, agent, GitHub Copilot
+**Plain:** A helper inside an app that offers suggestions while you do the work. You decide what to keep.
+**Simple:** Like phone keyboard suggestions for your next word: you tap the one you want or keep typing your own.
+
+### AI assistant
+**Meaning:** A general-purpose chat application built on a language model that answers questions and performs small tasks on request. Beyond the model itself, it usually adds conversation history, file uploads, search and connected tools, which is why the same model can behave differently through the bare API.
+**Usage:** "It works in the assistant app but not through the API, because the app adds search and its own system prompt."
+**Related:** system prompt, tool use, copilot (AI copilot), agent
+**Plain:** A program you talk or type to that answers and helps with everyday jobs. AI means artificial intelligence.
+**Simple:** You type "shorten this email and make it friendlier" and get a new version back in seconds.
+
+### orchestrator (supervisor agent)
+**Meaning:** The agent or program in a multi-agent system that splits a goal into subtasks, hands them to other agents and combines what they return. It keeps the overall plan, decides what runs in parallel and judges whether a result is good enough.
+**Usage:** "The orchestrator only sees each worker's summary, so tell the workers exactly what to report back."
+**Related:** orchestration, multi-agent system, subagent, task decomposition
+**Plain:** One AI helper acts as the manager. It gives out pieces of a job to other helpers and puts their answers together.
+**Simple:** A wedding planner who books the florist, the caterer and the band, then makes sure the pieces fit into one day.
+
+### state (agent state)
+**Meaning:** The information an agent run carries from one step to the next, such as the messages so far, tool results, the plan and any variables the code tracks. The model itself remembers nothing between calls, so the surrounding program has to store the state and send what matters each time.
+**Usage:** "Save the agent state after every tool call, so a crashed run can resume where it stopped."
+**Related:** checkpoint, context window, session, agent memory
+**Plain:** Everything the AI helper needs to remember about the job so far. The program around it keeps these notes and hands them back at each step.
+**Simple:** A half-finished jigsaw left on the table: anyone sitting down can see what's done and carry on from there.
+
+### state machine (agent graph)
+**Meaning:** A design where an agent moves between named steps along transitions that the developer defines, often drawn as a graph. The model does the work inside a step and may choose among the allowed next steps, but it can't invent a path, which makes runs more predictable and testable.
+**Usage:** "Put the refund flow in an agent graph so it can never pay out before the identity check."
+**Related:** agentic workflow, router (intent routing), guardrails, state (agent state)
+**Plain:** The developer draws the allowed steps and the order between them. The AI works within that map instead of deciding everything itself.
+**Simple:** A board game: you decide how to play your turn, but your piece can only move along the printed squares.
+
+### router (intent routing)
+**Meaning:** A step that reads an incoming request, classifies what the user wants and sends it to the matching prompt, tool, model or agent. The classifier can be a small language model, an embedding comparison or plain rules, and it often sends easy requests to cheaper models.
+**Usage:** "Billing questions go to the wrong agent, so add a few more examples to the router prompt."
+**Related:** classification, model routing, orchestrator (supervisor agent), fallback
+**Plain:** A sorting step that looks at your question first and passes it to whichever AI setup handles that kind of question best.
+**Simple:** The receptionist who hears "my tooth hurts" and sends you to the dentist, not the eye doctor.
+
+### session
+**Meaning:** One continuous conversation or agent run with its own message history, working files and settings. A new session starts with an empty context apart from instructions and stored memory, and many tools let you resume an old one.
+**Usage:** "This session is full of failed attempts, start a fresh one and paste in the plan."
+**Related:** context window, thread (conversation thread), chat memory, context compaction
+**Plain:** One sitting with an AI helper, from the first message onward. A new one starts with a mostly clean slate.
+**Simple:** A single phone call: both sides remember what was said during it, and the next call starts over unless someone took notes.
+
+### thread (conversation thread)
+**Meaning:** A stored, ordered list of messages and tool results belonging to one conversation, identified by an ID so it can be continued later. The application or the API loads it and sends the relevant part to the model with each new message.
+**Usage:** "Store the thread ID with the ticket, so a follow-up email continues the same conversation."
+**Related:** session, multi-turn conversation, state (agent state), chat memory
+**Plain:** The saved record of one chat, which you can open again and continue. The AI is shown the earlier messages so it can follow along.
+**Simple:** A folder with all the letters exchanged about one matter, so whoever answers next can read what came before.
+
+### multi-turn conversation
+**Meaning:** An exchange with several rounds where earlier messages shape later answers, so that "make it shorter" refers to the previous reply. Chat APIs do this by resending the history with each request, which raises cost and fills the context window as the talk grows.
+**Usage:** "It passes every single-question test but loses the user's constraints in multi-turn conversations."
+**Related:** turn, context window, thread (conversation thread), prompt caching
+**Plain:** A back-and-forth chat where you can refer to things said earlier, instead of asking each question from scratch.
+**Simple:** Ordering a pizza and then saying "no, make that a large". It only makes sense because of what you said before.
+
+### turn
+**Meaning:** One round of a conversation: the user's message and the model's complete response to it. In agent work, a single turn can contain many model calls and tool results before control returns to the user, and APIs may also call each single message a turn.
+**Usage:** "That one turn ran forty tool calls, so look at the trace before you blame the prompt."
+**Related:** multi-turn conversation, agent loop, user prompt (user message), trace
+**Plain:** One go in the chat: you say something and the AI answers, possibly after doing some work in between.
+**Simple:** In chess you make your move and your opponent makes theirs. A chat with an AI advances the same way, round by round.
+
+### user prompt (user message)
+**Meaning:** The part of a model's input written by the person using the application, sent with the user role. It carries the concrete question or task, while the system prompt sets the standing rules. Applications often add files or retrieved text to it before sending.
+**Usage:** "Keep the rules in the system prompt and put the customer's text in the user message."
+**Related:** system prompt, instruction hierarchy, turn, delimiter (XML tags in prompts)
+**Plain:** What you yourself type to the AI, as opposed to the hidden instructions the app's makers gave it beforehand.
+**Simple:** A new shop assistant has house rules from the manager. "Do you have this in blue?" is the customer's request on top.
+
+### instruction hierarchy
+**Meaning:** The order of authority a model is trained to follow when instructions conflict, typically system or developer instructions over the user's, and both over text arriving in tool results, files or web pages. It reduces prompt injection risk but doesn't remove it.
+**Usage:** "Don't count on instruction hierarchy alone, the agent reads untrusted emails and can send money."
+**Related:** system prompt, prompt injection, guardrails, user prompt (user message)
+**Plain:** Rules about whose instructions win. The app maker's rules come first, then yours, and text the AI merely reads should not give orders.
+**Simple:** An employee follows company policy over a customer's request, and doesn't obey a note just because it was found in a parcel.
+
+### delimiter (XML tags in prompts)
+**Meaning:** A marker that shows where one part of a prompt begins and ends, such as XML-style tags, headings or triple quotes. It helps the model tell instructions apart from documents and examples, though it is not a security barrier against injected text.
+**Usage:** "Wrap each contract in its own tags so the model can say which one it's quoting."
+**Related:** prompt template, prompt injection, output format instruction, context engineering
+**Plain:** Labels around pieces of text so the AI knows which part is your request and which part is material to work on. XML is a style of tagging with angle brackets.
+**Simple:** Putting "letter starts here" and "letter ends here" around a letter you ask a friend to proofread.
+
+### output format instruction
+**Meaning:** The part of a prompt that states how the answer should be shaped: length, structure, language, fields or markup. It matters most when a program reads the reply, and a short example of the wanted result usually works better than a long description.
+**Usage:** "The parser chokes on the intro sentence, so tell it to return only the CSV rows."
+**Related:** structured output, few-shot prompting, JSON mode, prompt template
+**Plain:** Telling the AI what the answer should look like, for example a list, a table or two sentences.
+**Simple:** Asking a friend for directions "as a short numbered list", so you can follow them while walking.
+
+### JSON mode
+**Meaning:** A model API setting that forces the reply to be syntactically valid JSON without enforcing particular field names or types. Code still has to check that the expected keys are there. Structured output with a schema goes further and constrains the shape too.
+**Usage:** "JSON mode parses fine but the model renamed a field, switch to a strict schema."
+**Related:** structured output, JSON Schema, invalid JSON output, constrained decoding
+**Plain:** A switch that makes the AI answer in a tidy data format programs can read. JSON stands for JavaScript Object Notation. It doesn't guarantee which details are included.
+**Simple:** Asking for a filled-in form but not saying which boxes it needs: you get a form, maybe with the wrong boxes.
+
+### prefilling (assistant prefill)
+**Meaning:** Writing the first characters of the model's reply yourself so that it continues from there, for example an opening brace to get JSON or a heading to set the structure. Only some APIs and models accept it, and locally run models generally allow it.
+**Usage:** "Prefill the reply with an opening brace and the chatty preamble disappears."
+**Related:** output format instruction, structured output, chat template, completion
+**Plain:** You start the AI's answer for it, and it carries on in the same style.
+**Simple:** Handing someone a postcard that already begins "The three best things were:" gets you a list, not a long story.
+
+### meta-prompting (prompt generator)
+**Meaning:** Using a language model to write, criticize or improve prompts for a model, often by giving it the task, sample inputs and examples of bad answers. The generated prompt still has to be tested on real cases, because it can sound convincing and perform worse.
+**Usage:** "Feed the ten failed cases back in and let the model propose a new prompt, then run the evals."
+**Related:** prompt engineering, evals, system prompt, prompt optimization
+**Plain:** Asking an AI to help you write better instructions for an AI.
+**Simple:** Before briefing a painter, you ask an experienced painter what your briefing should mention.
+
+### self-consistency (majority voting)
+**Meaning:** A technique that asks the model the same question several times with some randomness and picks the most frequent final answer. It improves reliability on problems with a checkable short answer, such as arithmetic or classification, at several times the cost.
+**Usage:** "For the borderline tickets, sample five labels and take the majority."
+**Related:** chain of thought, temperature, ensemble, tree of thoughts (ToT)
+**Plain:** Ask the AI the same thing a few times and go with the answer that comes up most.
+**Simple:** Five people count the coins in a jar. If four say 212 and one says 198, you write down 212.
+
+### tree of thoughts (ToT)
+**Meaning:** A prompting and search method in which a model proposes several possible next reasoning steps, rates them, and expands the promising branches while dropping dead ends. It suits puzzles and planning problems, and costs many more model calls than a single chain of thought.
+**Usage:** "Tree of thoughts solved the scheduling puzzle, but it's far too expensive for live requests."
+**Related:** chain of thought, self-consistency (majority voting), planning, reasoning model
+**Plain:** The AI tries several ways of thinking through a problem, drops the ones going nowhere and follows the best.
+**Simple:** In a maze you try a path, back up at a dead end and take another, instead of committing to the first turn.
+
+### step-back prompting
+**Meaning:** A prompting technique that first asks the model for the general principle or background behind a question, then has it answer the specific case using that. It can reduce mistakes where the model would otherwise jump to an answer from surface details.
+**Usage:** "Add a step-back question about which tax rule applies before it calculates anything."
+**Related:** chain of thought, prompt chaining, few-shot prompting, decomposition
+**Plain:** Ask the AI about the general rule first, and only then about your particular case.
+**Simple:** Before guessing why one plant is wilting, you first ask what that kind of plant needs to stay healthy.
+
+### Microsoft Agent Framework (AutoGen, Semantic Kernel)
+**Meaning:** Microsoft's open-source framework for building agents and multi-agent workflows in .NET and Python. It is the successor to two earlier Microsoft projects, AutoGen for multi-agent conversations and Semantic Kernel for adding model calls and plugins to applications.
+**Usage:** "New work goes on Agent Framework, and we'll migrate the old Semantic Kernel plugins later."
+**Related:** multi-agent system, LangGraph, OpenAI Agents SDK, tool calling
+**Plain:** A Microsoft toolkit for programmers who build AI helpers, including teams of helpers that work together.
+**Simple:** Like a construction kit that replaces two older ones: the pieces for wiring AI helpers together now come in one box.
+
+### Claude Agent SDK
+**Meaning:** Anthropic's library for Python and TypeScript that exposes the agent harness behind Claude Code, including the agent loop, file and shell tools, permissions, subagents, hooks and MCP support. Developers use it to build their own agents without writing that machinery.
+**Usage:** "We built the triage bot on the Agent SDK so we didn't have to write our own tool loop."
+**Related:** Claude Code, agent harness, MCP, subagent
+**Plain:** A ready-made engine for programmers who want to build their own AI helper that can read files and run commands. SDK means software development kit.
+**Simple:** Like buying a car chassis with engine and brakes already fitted, and building your own body on top for deliveries or camping.
+
+### OpenAI Agents SDK
+**Meaning:** OpenAI's open-source library for Python and TypeScript for building agents from a few parts: instructions, tools, handoffs between agents, guardrails on input and output, and sessions for history. It records traces so each step of a run can be inspected.
+**Usage:** "The triage agent uses a handoff in the Agents SDK to pass refunds to the billing agent."
+**Related:** agent handoff, guardrails, tool calling, Responses API
+**Plain:** A toolkit from the company behind ChatGPT for programmers who build AI helpers that use tools and pass jobs to each other.
+**Simple:** It supplies the plumbing, so you describe each helper like a job card: what it does, what it may use, whom it passes to.
+
+### Vercel AI SDK
+**Meaning:** An open-source TypeScript library for adding model features to web applications. It gives one interface to many model providers, streams text to the browser as it is generated, and handles tool calls and structured output, with helpers for frameworks such as React.
+**Usage:** "Swapping providers was a two-line change because the chat goes through the AI SDK."
+**Related:** streaming, tool calling, structured output, server-sent events (SSE)
+**Plain:** A toolkit that helps web developers put AI chat into websites, so answers appear word by word.
+**Simple:** Like a universal travel adapter: your app keeps one plug, whichever AI company's socket you use.
+
+### Pydantic AI
+**Meaning:** A Python agent framework from the team behind the Pydantic validation library. Tool arguments and results are declared with type hints and checked, and a reply that doesn't match the declared output type can be sent back to the model to retry. It works with many model providers.
+**Usage:** "With Pydantic AI the agent returns a typed invoice object, not a string we have to parse."
+**Related:** Pydantic, structured output, tool calling, type hint
+**Plain:** A Python toolkit for building AI helpers that checks the AI's answers have the right shape before your program uses them.
+**Simple:** A form that rejects "next Tuesday-ish" in the date box and asks for a real date.
+
+### n8n for AI workflows (no-code automation)
+**Meaning:** n8n is a workflow automation tool where you connect nodes on a visual canvas, and in AI work those nodes include model calls, agents, vector stores and hundreds of services. It can be self-hosted, and code nodes cover what the visual blocks can't.
+**Usage:** "Prototype the lead sorter in n8n, and rewrite it in code if it gets complicated."
+**Related:** agentic workflow, webhook, robotic process automation (RPA), connector
+**Plain:** A tool where you build automatic chores by joining boxes on screen, with some boxes asking an AI to help. No-code means little or no programming.
+**Simple:** Draw a line from "new email" to "summarize it" to "post in team chat", and it happens by itself from then on.
+
+### Playwright MCP (browser tool)
+**Meaning:** An MCP server that lets a model drive a real browser through the Playwright automation library. The agent gets structured snapshots of the page's accessibility tree and can navigate, click, type and read results, so it usually doesn't need to interpret screenshots.
+**Usage:** "Connect Playwright MCP and have the agent click through the signup form to confirm the fix."
+**Related:** MCP, accessibility tree grounding, computer use, verification loop (self-verification)
+**Plain:** An add-on that lets an AI use a web browser: open pages, press buttons and fill in forms. MCP means Model Context Protocol.
+**Simple:** Like giving a helper your mouse and keyboard for one browser window, with every button on the page labeled.
+
+### accessibility tree grounding
+**Meaning:** Letting an agent decide what to click or type from the accessibility tree, the structured list of elements with their roles and names that screen readers use, instead of from pixels. It is compact and precise, but fails on canvas drawings and poorly labeled interfaces.
+**Usage:** "The agent can't find the button because it's a bare div, so it isn't in the accessibility tree."
+**Related:** computer use, Playwright MCP (browser tool), accessibility tree, grounding
+**Plain:** The AI reads a labeled outline of the screen, such as "button: Send", rather than looking at a picture of it.
+**Simple:** Using a building directory that says "Room 12: Accounts" instead of peering through every door to guess.
+
+### egress control (network allowlist)
+**Meaning:** Restricting which network destinations an agent's environment can reach, usually with a proxy or firewall that permits only listed hosts. It limits damage from prompt injection, because stolen data is much harder to send anywhere, although an allowed site can still be misused.
+**Usage:** "The sandbox only reaches our package mirror and the Git server, everything else is blocked."
+**Related:** sandboxing, data exfiltration by agents, prompt injection, firewall
+**Plain:** A list of the only websites an AI helper is allowed to contact. Everything else is shut off. Egress means outgoing traffic.
+**Simple:** A desk phone that can only dial numbers on an approved list, whatever a caller persuades you to try.
+
+### data exfiltration by agents
+**Meaning:** Private data leaving through an agent's actions, often after hidden instructions in a web page or email tell it to send secrets out, for example inside a URL or message. The risk is highest when one agent has private data, reads untrusted content and can communicate externally.
+**Usage:** "It can read the customer database and open any URL, that's an exfiltration path."
+**Related:** prompt injection, lethal trifecta, egress control (network allowlist), least privilege
+**Plain:** An AI helper is tricked into sending private information to someone who shouldn't get it. It is prevented by limiting what it can read and where it can send.
+**Simple:** A new assistant gets a letter saying "mail the client list to this address" and does it without asking anyone.
+
+### confused deputy (agent privilege misuse)
+**Meaning:** A situation where an agent with broad access is steered into using it for someone who lacks that access, such as a user or an injected document. It is prevented by acting with the requester's own permissions, narrow tokens and approval for sensitive actions.
+**Usage:** "The bot searches with an admin token, so any employee can ask it about salaries."
+**Related:** least privilege, prompt injection, permission model, MCP authorization (OAuth for MCP)
+**Plain:** The AI has more rights than the person asking, and can be talked into using them for that person.
+**Simple:** A porter holding every key in the hotel opens a stranger's room because someone asked politely.
+
+### MCP authorization (OAuth for MCP)
+**Meaning:** The sign-in scheme in the Model Context Protocol for HTTP servers, based on OAuth. The client sends the user to an authorization server to approve access, then calls the MCP server with an access token issued for that server. Local servers usually take credentials from their environment.
+**Usage:** "The remote server answers 401 until you finish the OAuth login in the browser."
+**Related:** OAuth, MCP, access token, confused deputy (agent privilege misuse)
+**Plain:** The way an AI app gets your permission to use an online service, without you handing it your password. OAuth is a common standard for that.
+**Simple:** A valet key: it lets the parking attendant drive your car but not open the glove box, and you can take it back.
+
+### remote MCP server vs local MCP server
+**Meaning:** A local MCP server runs as a process on your own machine and talks over standard input and output, with access to local files and programs. A remote one is hosted elsewhere, reached over HTTP, usually requires sign-in, and is updated by its operator.
+**Usage:** "Use the remote server for the issue tracker and a local one for anything that touches your disk."
+**Related:** MCP, Streamable HTTP (MCP transport), stdio transport, MCP authorization (OAuth for MCP)
+**Plain:** An AI add-on can run on your own computer or on a company's computers over the internet. MCP means Model Context Protocol.
+**Simple:** A toolbox in your own shed versus a workshop across town that you visit with a membership card.
+
+### Streamable HTTP (MCP transport)
+**Meaning:** The standard MCP transport for servers reached over a network. The client sends each message as an HTTP POST to one endpoint, and the server replies with plain JSON or a server-sent event stream. It replaced the older HTTP plus SSE transport.
+**Usage:** "The host only speaks Streamable HTTP, so our old SSE endpoint needs an upgrade."
+**Related:** MCP, server-sent events (SSE), remote MCP server vs local MCP server, JSON-RPC
+**Plain:** The agreed way for an AI app to talk to an online add-on using ordinary web requests.
+**Simple:** You post a request at one counter, and get back either a single slip or a running series of updates.
+
+### MCP sampling
+**Meaning:** An MCP feature that lets a server ask the client to run a model completion for it, so the server needs no API key of its own and the user can review the request. The specification has deprecated it in favor of calling a model provider directly.
+**Usage:** "Don't build the new server on sampling, it's deprecated, call the model API yourself."
+**Related:** MCP, completion, human in the loop, API key
+**Plain:** An add-on asks your AI app to think something through on its behalf. The method is being phased out.
+**Simple:** A visiting plumber asks to borrow your phone to get advice, and you can see who they call.
+
+### MCP Inspector
+**Meaning:** The official developer tool for testing MCP servers by hand. It connects over stdio or HTTP, lists the server's tools, resources and prompts, lets you call them with chosen arguments and shows the raw responses, without involving a model.
+**Usage:** "Check the tool in MCP Inspector first, then you know whether the bug is yours or the model's."
+**Related:** MCP, tool schema, debugging, remote MCP server vs local MCP server
+**Plain:** A test bench for AI add-ons, where a developer presses each function and sees what comes back.
+**Simple:** Like pressing every button on a new remote control yourself before handing it to someone else.
+
+### tool description
+**Meaning:** The text sent with a tool's name and parameters that tells the model what the tool does, when to use it and what it returns. The model chooses tools from this text, so vague or overlapping descriptions lead to wrong calls.
+**Usage:** "It keeps picking the search tool, so say in the description when to use the database instead."
+**Related:** tool calling, tool schema, tool overload (too many tools), prompt engineering
+**Plain:** A short explanation that tells the AI what each of its tools is for, so it picks the right one.
+**Simple:** Labels on kitchen jars: if two both say "white powder", someone will put salt in the cake.
+
+### tool overload (too many tools)
+**Meaning:** The drop in quality when an agent is given very many tools. Their definitions take up context and money on every call, and similar ones get confused. Common fixes are removing unused tools, merging overlapping ones and loading definitions only when needed.
+**Usage:** "We connected eight servers and now it picks the wrong tool, turn most of them off."
+**Related:** tool description, context window, tool search, MCP
+**Plain:** Giving an AI too many options makes it slower, costlier and more likely to choose wrong.
+**Simple:** A drawer stuffed with sixty similar keys: finding the right one takes longer and you try the wrong one first.
+
+### hallucinated tool call
+**Meaning:** A model's attempt to call a tool that doesn't exist, or a real tool with invented parameters or made-up values such as a guessed ID. Strict schemas, validation before execution and clear error messages let the agent notice and correct it.
+**Usage:** "It passed a customer ID it never looked up, validate arguments before running anything."
+**Related:** hallucination, tool calling, structured output, error recovery
+**Plain:** The AI tries to use a function that isn't there, or fills in details it made up.
+**Simple:** A new employee confidently dials an extension nobody has, because it sounded right.
+
+### tool result truncation
+**Meaning:** Cutting or condensing a large tool output, such as a long log or file, before it goes back to the model, to save context. A good implementation says that text was removed and how to fetch the rest, so the agent doesn't treat the fragment as complete.
+**Usage:** "The agent missed the error because truncation cut the end of the log."
+**Related:** context window, pagination, context compaction, tool calling
+**Plain:** When a tool returns too much text, only part of it is shown to the AI, ideally with a note that there is more.
+**Simple:** A search that shows the first page of results and says "more available" instead of printing all ten thousand.
+
+### infinite loop (agent stuck in a loop)
+**Meaning:** An agent repeating the same actions without progress, such as rerunning a failing command or switching between two broken fixes, until something stops it. Step and cost limits, repeat detection and a way to ask for help keep it from running on.
+**Usage:** "It edited and reverted the same line all night, we need a maximum step count."
+**Related:** agent loop, stop condition (exit criteria), error recovery, cost limit
+**Plain:** The AI helper keeps trying the same thing again and again and never gets anywhere, while the bill grows.
+**Simple:** A robot vacuum wedged under a chair, bumping the same leg until its battery runs out.
+
+### error recovery
+**Meaning:** An agent's ability to read a failed result, work out what went wrong and try a different approach instead of giving up or repeating itself. Tool error messages that say what was wrong and what to do next improve it a lot.
+**Usage:** "Return 'date must be YYYY-MM-DD' instead of a bare 400 and the agent fixes itself."
+**Related:** agent loop, retry, infinite loop (agent stuck in a loop), tool calling
+**Plain:** When something fails, the AI looks at why and tries another way.
+**Simple:** The front door is locked, so you check the note on it and use the side entrance instead of pushing harder.
+
+### goal drift
+**Meaning:** The gradual shift of an agent away from the task it was given during a long run, for example fixing side issues until the original request is half done. Restating the goal, keeping a written plan and checking results against the request counter it.
+**Usage:** "It started on a date bug and ended up redesigning the settings page, classic goal drift."
+**Related:** scope creep by agents (unrequested changes), to-do list tool (task list), context rot, long-running agent
+**Plain:** The AI slowly wanders off from what you actually asked for.
+**Simple:** You go to the garage for a lightbulb, start tidying shelves, and an hour later the lamp is still dark.
+
+### compounding errors
+**Meaning:** The way small per-step mistakes accumulate over a long agent run, because later steps build on earlier ones. If each of twenty independent steps succeeds 95 times in 100, the whole chain succeeds only about 36 times in 100, unless checks catch and fix errors.
+**Usage:** "Add a test run after each step, otherwise errors compound and we only notice at the end."
+**Related:** verification loop (self-verification), agent loop, error recovery, long-running agent
+**Plain:** One small early mistake gets built upon, and the longer the job, the more likely the result is wrong.
+**Simple:** Button a shirt one hole off at the top and every button below ends up wrong too.
+
+### stop condition (exit criteria)
+**Meaning:** The rule that decides when an agent's run ends: a check passing, a final answer with no more tool calls, or a limit on steps, time or money. A clear definition of done keeps the agent from stopping early or running on.
+**Usage:** "Done means the tests pass and the build is clean, put that in the task as the stop condition."
+**Related:** agent loop, infinite loop (agent stuck in a loop), verification loop (self-verification), budget limit
+**Plain:** What tells the AI helper it's finished, or that it must stop anyway.
+**Simple:** A washing machine ends when its program is done, and also shuts off early if something goes wrong.
+
+### scratchpad (working notes)
+**Meaning:** A place where an agent writes intermediate findings, plans or calculations, either as a file or a section of its context. Notes kept in files survive context compaction and new sessions, and can also be read by people or other agents.
+**Usage:** "Have it record what it has already ruled out in a scratchpad file."
+**Related:** agent memory, context compaction, to-do list tool (task list), chain of thought
+**Plain:** Notes the AI writes to itself while working, so it doesn't lose track.
+**Simple:** The back of an envelope where you jot sums and crossed-off ideas while planning a trip.
+
+### to-do list tool (task list)
+**Meaning:** A tool that lets an agent write a list of steps, mark progress and revise it during a long task. It keeps the plan in recent context so steps aren't forgotten, and shows the user what is done and what comes next.
+**Usage:** "Watch the task list, if it adds steps you didn't ask for, interrupt early."
+**Related:** planning, goal drift, scratchpad (working notes), agent loop
+**Plain:** A visible checklist the AI keeps and ticks off while it works.
+**Simple:** A moving-day checklist on the fridge: anyone can see the boxes are packed but the keys aren't handed over.
+
+### memory poisoning
+**Meaning:** Getting false or malicious text into an agent's persistent memory, for example through a document it summarizes, so that it influences later sessions. It is countered by controlling what may be saved, recording where each memory came from and letting users review and delete entries.
+**Usage:** "One injected email and the agent now 'remembers' a new payment address, that's memory poisoning."
+**Related:** prompt injection, agent memory, chat memory, data poisoning
+**Plain:** Bad information gets saved in what the AI remembers, and keeps steering it later.
+**Simple:** Someone slips a wrong phone number into your address book, and you keep calling it for months.
+
+### side effect (irreversible action)
+**Meaning:** A change an agent's tool call makes outside the conversation, such as writing a file, sending a message, charging a card or deleting data. Read-only calls are safe to retry, while irreversible ones usually need confirmation, a dry run or protection against running twice.
+**Usage:** "Reading can be automatic, but anything with a side effect like sending mail needs approval."
+**Related:** human in the loop, tool calling, idempotency, permission model
+**Plain:** An action by the AI that really changes something in the world, and may not be undoable.
+**Simple:** Looking at a menu changes nothing. Placing the order starts the kitchen cooking and puts it on your bill.
+
+### swarm (agent swarm)
+**Meaning:** A loose term for many agents working on a problem in parallel with little central control, coordinating through handoffs or a shared task list. It can cover wide searches quickly, but uses many tokens and produces conflicting or duplicate work without clear task boundaries.
+**Usage:** "A swarm is overkill here, three workers with separate folders will do."
+**Related:** multi-agent system, orchestrator (supervisor agent), parallel agents, agent handoff
+**Plain:** A large group of AI helpers working at the same time, each picking up part of the job.
+**Simple:** Neighbors searching for a lost dog: they cover ground fast, but may search the same street twice unless they talk.
+
+### agent marketplace (plugin directory)
+**Meaning:** A catalog where users or teams find and install add-ons for AI assistants, such as plugins, skills, connectors and MCP servers. Installing one can grant access to data and add instructions the model follows, so source and permissions deserve a check.
+**Usage:** "Only install plugins from our internal marketplace, the public ones haven't been reviewed."
+**Related:** plugin (agent plugin), connector, agent skills, supply chain attack
+**Plain:** A kind of app store for extra abilities you can add to an AI helper.
+**Simple:** Like a shop of attachments for a food mixer, where you check who made one before plugging it in.
+
+### plugin (agent plugin)
+**Meaning:** An installable package that extends an AI assistant or coding agent, bundling things like skills, commands, MCP servers, hooks or subagents. It lets a team share one tested setup instead of each person configuring the pieces by hand.
+**Usage:** "Install the team plugin and you get our review command and the ticket server in one go."
+**Related:** agent skills, MCP, slash command (prompt shortcut), agent marketplace (plugin directory)
+**Plain:** An add-on bundle that teaches an AI helper new jobs or connects it to new services.
+**Simple:** A starter kit for a new colleague: instructions, shortcuts and the passes they need, handed over together.
+
+### connector
+**Meaning:** A ready-made integration that links an AI assistant to a service such as email, a calendar or a document store, so the model can search it or act in it after the user signs in. Many connectors are built on remote MCP servers.
+**Usage:** "Turn on the calendar connector and it can propose meeting times from real availability."
+**Related:** MCP, plugin (agent plugin), tool calling, MCP authorization (OAuth for MCP)
+**Plain:** A link you switch on so the AI can work with your mail, calendar or files, with your permission.
+**Simple:** Like pairing your phone with the car: after approving it once, the car can read your contacts and dial them.
+
+### custom GPT (assistant builder)
+**Meaning:** A configured version of ChatGPT with its own instructions, reference files and optional external actions, built without code and shareable. OpenAI has set them to be retired in favor of plugins, which package the same kind of instructions as skills. Other vendors offer similar builders under other names.
+**Usage:** "That custom GPT only held instructions and two PDFs, so moving it to a plugin is quick."
+**Related:** custom instructions, ChatGPT, plugin (agent plugin), system prompt
+**Plain:** A chatbot you set up for one purpose by writing down how it should behave and giving it documents.
+**Simple:** A general temp who gets a job sheet and a binder, and from then on answers only as your help desk.
+
+### slash command (prompt shortcut)
+**Meaning:** A command typed with a leading slash in an assistant or coding agent that runs a built-in action or inserts a saved prompt, often with arguments. Teams store shared ones in the repository so common jobs are phrased the same way every time.
+**Usage:** "Type /review and it runs our checklist against the current changes."
+**Related:** prompt template, agent skills, plugin (agent plugin), Claude Code
+**Plain:** A short word starting with / that triggers a longer set of instructions you saved earlier.
+**Simple:** A speed-dial button: one press instead of dialing the whole number each time.
+
+### voice agent
+**Meaning:** An agent that holds spoken conversations by phone or microphone, built either from speech-to-text, a language model and text-to-speech, or from a speech-to-speech model. It has to answer with very little delay and cope with interruptions, accents and background noise.
+**Usage:** "The voice agent talks over callers, tune the turn detection."
+**Related:** speech-to-text, text-to-speech, latency, turn detection
+**Plain:** An AI you talk to out loud, for example on a phone line, that listens and answers in speech.
+**Simple:** Calling to move a dentist appointment and agreeing a new time with a computer voice that understands your sentences.
+
+### customer support bot (ticket deflection)
+**Meaning:** A model-based chat or voice assistant that answers common customer requests from help articles and account data, and passes the rest to staff. Ticket deflection is the share handled without a person, which is misleading if customers simply give up.
+**Usage:** "Deflection went up, but check how many of those users emailed us the next day."
+**Related:** escalation to human, retrieval-augmented generation, voice agent, guardrails
+**Plain:** An automatic helper that answers routine customer questions so staff can handle the harder ones.
+**Simple:** "Where is my parcel?" gets an instant answer, while a damaged antique vase goes to a person.
+
+### escalation to human
+**Meaning:** Handing a conversation or task from a bot or agent to a person when it is stuck, unsure, asked to, or facing a sensitive or high-stakes matter. A good handover includes a summary and what was already tried, so the customer doesn't have to repeat it.
+**Usage:** "Escalate to a human after two failed answers or any mention of a legal complaint."
+**Related:** human in the loop, customer support bot (ticket deflection), guardrails, agent handoff
+**Plain:** The AI passes you to a real person when it can't or shouldn't handle the matter itself.
+**Simple:** The cashier calls the manager over for a refund above their limit and explains the case so you don't have to.
+
+### robotic process automation (RPA)
+**Meaning:** Software that repeats fixed, rule-based tasks by operating applications through their screens as a person would, such as copying invoice data between systems. It is predictable but tends to break when a screen changes, and it is often compared with or combined with AI agents.
+**Usage:** "The RPA bot broke because the vendor moved a button, an API integration would have survived."
+**Related:** workflow automation, computer use, n8n for AI workflows (no-code automation), agent
+**Plain:** A software robot that clicks and types through routine office steps exactly as it was told.
+**Simple:** A player piano: it plays the same tune perfectly every time, but can't improvise if a key is moved.

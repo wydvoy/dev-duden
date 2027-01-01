@@ -525,3 +525,241 @@
 **Related:** Ethernet, IPsec, 802.1X, network tap
 **Plain:** It encrypts everything on a single cable between two devices. Each device along the way unlocks and locks it again.
 **Simple:** An armoured tunnel between two buildings, while people inside each building walk openly.
+
+### firewall rule
+**Meaning:** One instruction in a firewall that matches traffic by properties such as source, destination, protocol and port, and says whether to allow or block it. Rules are evaluated as a set, with a default for anything unmatched.
+**Usage:** "Add a rule allowing the monitoring server to reach port 9100, nothing else."
+**Related:** rule order (first match wins), any-any rule, firewall log
+**Plain:** A firewall is a network gatekeeper. Each rule tells it which traffic to let through or stop.
+**Simple:** One line on a guard's instructions: "couriers may use the side door between the loading dock and storage".
+
+### allow, deny, drop and reject
+**Meaning:** Firewall verdicts. Allow or accept lets traffic pass, drop discards it silently so the sender waits for a timeout, and reject blocks it and sends back an error. Deny is a general word whose exact behavior depends on the product.
+**Usage:** "Reject inside the office network so people get an instant error, drop at the internet edge."
+**Related:** firewall rule, ICMP blocking, socket timeout
+**Plain:** A firewall can let traffic through, silently ignore it, or turn it away and say so.
+**Simple:** A visitor is let in, gets no answer at the door however long they knock, or hears "go away".
+
+### rule order (first match wins)
+**Meaning:** Many firewalls check rules from top to bottom and apply the first one that matches, so a broad rule placed early can make later, narrower ones useless. Some systems instead use priorities or the most specific match.
+**Usage:** "Your allow sits below a block-all for that subnet, move it up."
+**Related:** firewall rule, shadowed rule (unused firewall rule), network ACL (NACL)
+**Plain:** The order of rules matters: once one fits, the rest are often never read.
+**Simple:** "No bags inside" written above "doctors may bring bags" means the doctor is stopped before the exception is read.
+
+### allowlist and blocklist
+**Meaning:** An allowlist permits only the listed addresses, names or applications and blocks the rest. A blocklist blocks the listed ones and permits the rest. Allowlists are stricter but need more upkeep.
+**Usage:** "The payment provider wants our egress IP on their allowlist."
+**Related:** firewall rule, IP reputation list, least privilege network access, geo-blocking (country block)
+**Plain:** One list names who is welcome, the other names who is banned.
+**Simple:** A wedding guest list lets in only those named. A pub's barred list keeps out only those named.
+
+### any-any rule
+**Meaning:** A firewall rule that permits any source to reach any destination, usually on any port. It is often added while troubleshooting and forgotten, which leaves the filter doing almost nothing.
+**Usage:** "Who left the temporary any-any rule in production?"
+**Related:** firewall rule, least privilege network access, firewall change request, shadowed rule (unused firewall rule)
+**Plain:** It is a rule that lets everything through from everywhere, which defeats the point of the gatekeeper.
+**Simple:** Propping the front door open to receive one parcel and leaving it that way for a year.
+
+### Windows Defender Firewall
+**Meaning:** The firewall built into Windows, with separate domain, private and public profiles. By default it blocks unsolicited incoming connections and can prompt when a program starts listening for them.
+**Usage:** "The LAN game can't be joined because you denied the Defender Firewall prompt."
+**Related:** firewall rule, opening a port, macOS firewall (Application Firewall)
+**Plain:** It is the built-in Windows guard that stops other computers from connecting to yours unless you permit it.
+**Simple:** A new program wants to receive visitors, and Windows asks at the door whether that is fine.
+
+### macOS firewall (Application Firewall)
+**Meaning:** The built-in macOS filter that decides per application whether incoming connections are accepted. It is managed in System Settings and does not filter outgoing traffic.
+**Usage:** "Allow node in the Mac firewall or your phone can't open the dev server."
+**Related:** Windows Defender Firewall, application control, router firewall
+**Plain:** It is the Mac's built-in guard that controls which apps may be contacted from outside.
+**Simple:** A receptionist with a list of which staff may receive visitors. Staff going out are not checked.
+
+### router firewall
+**Meaning:** Filtering on the home or office router that, by default, blocks connections started from the internet while allowing replies to those started inside. Port forwarding creates deliberate exceptions.
+**Usage:** "The server works on Wi-Fi but not from outside, the router firewall has no forward for it."
+**Related:** opening a port, port triggering, consumer router (home router), DMZ host (exposed host)
+**Plain:** Your router turns away strangers from the internet unless you asked for their reply or made an exception.
+**Simple:** A doorman lets in the pizza you ordered and turns away unannounced callers.
+
+### opening a port
+**Meaning:** Allowing incoming connections to a particular port number and protocol, through the host firewall and, behind NAT, a forwarding rule on the router. Something must be listening there, and each open port is reachable by others.
+**Usage:** "Open TCP 25565 for the game server, and close it again when you're done."
+**Related:** firewall rule, router firewall, port triggering, bind() (bind a port)
+**Plain:** You let outside computers reach one particular service on your machine through a numbered door.
+**Simple:** Unlocking just the serving hatch, not the whole kitchen, and only useful if someone stands behind it.
+
+### port triggering
+**Meaning:** A router feature that watches for an outgoing connection on a chosen port and then temporarily forwards related incoming ports to the device that made it. The mapping closes after inactivity.
+**Usage:** "Use port triggering so whichever console starts the game gets the ports."
+**Related:** opening a port, router firewall, NAT table (translation entry), strict, moderate and open NAT (NAT type)
+**Plain:** The router opens a way in only after one of your devices starts something, and closes it later.
+**Simple:** The building door buzzes open for a delivery only after a resident has placed an order.
+
+### strict, moderate and open NAT (NAT type)
+**Meaning:** Labels game consoles and games use for how easily your connection accepts links from other players. Open connects with almost anyone, moderate with most, and strict mainly only with open ones, which affects matchmaking and voice chat.
+**Usage:** "He has strict NAT, that's why he can't join the party chat."
+**Related:** UDP hole punching (NAT traversal), double NAT, port triggering, full cone, restricted and symmetric NAT
+**Plain:** NAT (network address translation) lets home devices share one internet address. The label says how much that gets in the way of playing together.
+**Simple:** Two people behind very fussy doormen can't visit each other. If one door is wide open, they can.
+
+### full cone, restricted and symmetric NAT
+**Meaning:** Older categories of NAT behavior. Full cone lets any outside host use a mapping, restricted variants accept only hosts or ports already contacted, and symmetric NAT creates a different mapping per destination, which defeats simple hole punching.
+**Usage:** "Both peers sit behind symmetric NAT, so traffic has to go through TURN."
+**Related:** UDP hole punching (NAT traversal), NAT table (translation entry), double NAT
+**Plain:** Routers differ in how strict they are about who may answer through an opening they made.
+**Simple:** One office accepts anyone calling your temporary extension, another only people you rang first, another gives each contact a new extension.
+
+### static NAT (one-to-one NAT)
+**Meaning:** A fixed translation that maps one private address to one public address for all ports. It is used to publish an internal server, with firewall rules still deciding what may reach it.
+**Usage:** "The mail server has a one-to-one NAT, so outbound mail leaves from its own public IP."
+**Related:** NAT table (translation entry), opening a port, DMZ host (exposed host), elastic IP (reserved public IP)
+**Plain:** One inside computer is permanently paired with one public internet address.
+**Simple:** A direct outside line assigned to one desk, which the switchboard always connects both ways.
+
+### NAT table (translation entry)
+**Meaning:** The router's or firewall's list of active translations, linking each inside address and port to the public ones used for it, so replies find their way back. Entries expire when idle, and a full table stops new connections.
+**Usage:** "The torrent client filled the NAT table and nobody else can open a connection."
+**Related:** NAT timeout, static NAT (one-to-one NAT), port triggering, double NAT
+**Plain:** The router keeps a notebook of who inside started which conversation, so answers reach the right device.
+**Simple:** A cloakroom ticket list: the number on the returned coat tells the attendant which guest gets it.
+
+### NAT timeout
+**Meaning:** A NAT or firewall removing the entry for a connection that has been quiet too long, so later packets are dropped although both ends think it is open. Keepalive messages sent more often than the timeout prevent it.
+**Usage:** "The SSH session freezes after a while idle, set ServerAliveInterval."
+**Related:** NAT table (translation entry), heartbeat (keepalive message), socket timeout, UDP hole punching (NAT traversal)
+**Plain:** If a connection stays silent too long, the router forgets it and replies no longer get through.
+**Simple:** A restaurant gives away your table because you've been out of sight too long, though you think it's still yours.
+
+### DMZ host (exposed host)
+**Meaning:** A home router setting that sends all unsolicited incoming traffic without another forwarding rule to one internal device. That device is exposed to the internet and is not isolated like a real demilitarized zone.
+**Usage:** "Don't put your PC in the DMZ host field to fix one game, forward the port."
+**Related:** router firewall, opening a port, static NAT (one-to-one NAT)
+**Plain:** The router passes every unknown visitor from the internet to one chosen device.
+**Simple:** Telling the doorman "send every stranger to flat 3", while flat 3 still has keys to the shared hallway.
+
+### firewall log
+**Meaning:** The record of connections a firewall allowed or blocked, with time, addresses, ports, protocol and often the rule that matched. It is the first place to check whether traffic arrived and what happened to it.
+**Usage:** "The firewall log shows no packet at all, so the problem is before us."
+**Related:** firewall rule, false positive (firewall alert), shadowed rule (unused firewall rule)
+**Plain:** It is the gatekeeper's diary of who tried to get through and whether they were allowed.
+**Simple:** A guard's visitor book: if your guest isn't in it, they never reached the gate.
+
+### iptables chains (INPUT, OUTPUT, FORWARD)
+**Meaning:** In Linux iptables, ordered rule lists in the filter table for different paths: INPUT for traffic to the machine itself, OUTPUT for traffic it generates and FORWARD for traffic passing through it.
+**Usage:** "Docker traffic goes through FORWARD, so your INPUT rule never sees it."
+**Related:** nftables table and chain, firewall rule, rule order (first match wins), Docker port mapping (publish port)
+**Plain:** Linux keeps separate rule lists for data coming to the computer, leaving it, and merely passing through.
+**Simple:** A warehouse has separate checklists for goods it receives, goods it sends and goods just crossing the yard.
+
+### nftables table and chain
+**Meaning:** In nftables, the successor to iptables, you define your own tables for an address family and put chains of rules in them. A base chain names the hook, such as input or forward, its priority and default policy.
+**Usage:** "The rules are loaded but the chain has no hook, so nothing ever reaches it."
+**Related:** iptables chains (INPUT, OUTPUT, FORWARD), firewall rule, rule order (first match wins)
+**Plain:** It is the newer Linux way of organizing gatekeeper rules: folders of lists, each plugged in at a chosen point.
+**Simple:** A binder of checklists does nothing until a checklist is handed to the guard at a particular gate.
+
+### ICMP blocking
+**Meaning:** Filtering the Internet Control Message Protocol, which carries ping and error reports. Blocking all of it can break path MTU discovery, which makes large transfers stall. Allow at least the needed error messages.
+**Usage:** "Small requests work but big ones hang, someone is blocking ICMP and breaking MTU discovery."
+**Related:** firewall rule, allow, deny, drop and reject, Path MTU Discovery
+**Plain:** Networks use small notices to report problems such as "your packet is too big". Blocking them all causes odd failures.
+**Simple:** Throwing away every "undeliverable, parcel too large" note, then wondering why the parcel never arrives.
+
+### east-west firewall (internal firewall)
+**Meaning:** Filtering traffic between systems inside a data center or cloud, as opposed to north-south traffic crossing the perimeter. It limits how far an intruder can move after getting into one server.
+**Usage:** "The web tier has no business talking to backup servers, block it east-west."
+**Related:** least privilege network access, security group, NetworkPolicy, firewall rule
+**Plain:** It guards the doors between your own servers, not just the entrance from the internet.
+**Simple:** Locked doors between departments, so a visitor who got past reception can't roam the whole building.
+
+### application control
+**Meaning:** A firewall capability that identifies the application or service behind a connection from its traffic, not just its port, and allows or blocks it accordingly. Encrypted traffic limits what it can recognize.
+**Usage:** "Port 443 is open, but application control blocks the file sharing service."
+**Related:** URL filtering, deep inspection bypass (pinned apps), firewall rule
+**Plain:** The firewall looks at which program or service is talking, not only which numbered door it uses.
+**Simple:** A guard who checks who you actually are, not just that you came through the visitors' entrance.
+
+### URL filtering
+**Meaning:** Allowing or blocking web requests by address or by category, such as gambling or malware. Without decrypting HTTPS, a filter typically sees only the host name, not the full path.
+**Usage:** "The docs site is miscategorized by URL filtering, file a recategorization request."
+**Related:** DNS filtering (protective DNS), application control, deep inspection bypass (pinned apps), allowlist and blocklist
+**Plain:** The network stops people from opening certain websites, based on a list sorted by topic.
+**Simple:** A library shelves some books behind the counter by subject.
+
+### geo-blocking (country block)
+**Meaning:** Refusing traffic according to the country an IP address appears to belong to. Location databases can be wrong and VPNs or proxies get around it, so it reduces noise more than it secures.
+**Usage:** "A customer traveling abroad is locked out by our country block."
+**Related:** IP reputation list, allowlist and blocklist, IP blocking limits, content delivery network (CDN)
+**Plain:** A service turns visitors away based on which country their internet address seems to come from.
+**Simple:** A shop refusing callers by their area code, even though phones travel and codes can mislead.
+
+### IP reputation list
+**Meaning:** A regularly updated feed of addresses seen sending spam, scanning, hosting malware or attacking, used to block or scrutinize traffic. Addresses get reassigned, so stale entries cause wrong blocks.
+**Usage:** "Our new server inherited an address that's still on an IP reputation list."
+**Related:** allowlist and blocklist, false positive (firewall alert), IP blocking limits, DNS filtering (protective DNS)
+**Plain:** It is a shared list of internet addresses with a bad record, which systems use to decide whom to distrust.
+**Simple:** Your new phone number gets flagged as spam because its previous owner made nuisance calls.
+
+### IDS signature vs anomaly detection
+**Meaning:** Two ways an intrusion detection system spots trouble. Signatures match known attack patterns precisely but miss new ones, while anomaly detection flags departures from normal behavior and raises more false alarms.
+**Usage:** "No signature fired, but the anomaly engine noticed the printer uploading gigabytes."
+**Related:** false positive (firewall alert), firewall log, honeypot (network decoy), application control
+**Plain:** One method looks for known bad patterns. The other notices when something behaves unlike usual.
+**Simple:** A guard with wanted posters versus one who wonders why the cleaner is leaving at 3 a.m. with a server.
+
+### false positive (firewall alert)
+**Meaning:** Legitimate traffic that a firewall or intrusion system flags or blocks as dangerous. Confirm it in the logs and fix it with a narrow exception for that signature, source or destination, not by disabling the whole protection.
+**Usage:** "The backup job trips the scan signature every night, it's a false positive."
+**Related:** firewall log, IDS signature vs anomaly detection, IP reputation list, URL filtering
+**Plain:** The network guard raises the alarm about something that is actually harmless.
+**Simple:** A smoke detector goes off because of toast. You move the detector, you don't remove it.
+
+### honeypot (network decoy)
+**Meaning:** A deliberately attractive but fake system or service that no legitimate user needs, so any contact with it is worth investigating. It must be isolated so it cannot be used to reach real systems.
+**Usage:** "Something just logged into the honeypot from the accounting VLAN."
+**Related:** IDS signature vs anomaly detection, east-west firewall (internal firewall), firewall log
+**Plain:** It is a fake computer set up as bait. Anyone poking at it is probably up to no good.
+**Simple:** A dummy safe in the office with an alarm on it: staff know to leave it alone.
+
+### least privilege network access
+**Meaning:** Permitting only the connections each system or user actually needs, by source, destination and port, and blocking everything else by default. Unused openings are removed over time.
+**Usage:** "The worker only needs the queue and the database, that's all its rules should allow."
+**Related:** any-any rule, security group, east-west firewall (internal firewall), firewall change request
+**Plain:** Each machine may talk only to those it has a real reason to talk to.
+**Simple:** A cleaner gets keys to the rooms they clean, not a master key to the whole building.
+
+### firewall high availability
+**Meaning:** Running two or more firewalls so a standby or peer takes over when one fails. The pair shares configuration and often the connection state, so existing sessions survive the switch.
+**Usage:** "Failover worked, but state sync was off, so every open connection dropped."
+**Related:** VRRP virtual IP (floating IP), keepalived, NAT table (translation entry)
+**Plain:** A spare gatekeeper stands ready, already knowing who was allowed in, and steps in if the main one breaks.
+**Simple:** A second pilot who has been watching the instruments all along can take the controls without restarting the flight.
+
+### firewall change request
+**Meaning:** A documented request to add, change or remove access, stating source, destination, ports, reason, owner and often an expiry date. It is reviewed before being applied, which keeps the rule set explainable.
+**Usage:** "I've filed the firewall change request for the new API, it needs security's approval."
+**Related:** firewall rule, least privilege network access, shadowed rule (unused firewall rule), DNS as code (octoDNS, Terraform)
+**Plain:** Before the gatekeeper's rules change, someone writes down what is needed and why, and another person checks it.
+**Simple:** Asking for a new office key with a form that says which door, for whom, why and until when.
+
+### shadowed rule (unused firewall rule)
+**Meaning:** A rule that never takes effect because an earlier one matches all its traffic. Related clutter is rules with no hits because the systems are gone. Both confuse reviews and should be removed after checking.
+**Usage:** "This rule has zero hits because it's shadowed by the subnet-wide allow above it."
+**Related:** rule order (first match wins), firewall log, firewall change request, any-any rule
+**Plain:** A rule that is never reached or no longer needed, but still sits in the list confusing everyone.
+**Simple:** A sign saying "no red cars" placed after a barrier that already stops all cars.
+
+### deep inspection bypass (pinned apps)
+**Meaning:** Excluding certain destinations or apps from TLS decryption at the firewall, because software that pins certificates or uses client certificates fails when the firewall substitutes its own, or because the data is too sensitive to inspect.
+**Usage:** "The banking app won't connect, add it to the decryption bypass list."
+**Related:** application control, URL filtering, on-path attacker, allowlist and blocklist
+**Plain:** Some firewalls open encrypted traffic to check it. Apps that refuse this need to be let through unopened.
+**Simple:** Mail staff open parcels to inspect them, but a tamper-sealed one that would be rejected if opened goes through sealed.
+
+### VLAN for IoT devices (IoT segmentation)
+**Meaning:** Putting smart home or building devices in their own virtual network, with firewall rules so they reach the internet but not your computers. Casting and discovery features may then need specific exceptions.
+**Usage:** "Move the cheap cameras to the IoT VLAN and block them from the office machines."
+**Related:** least privilege network access, Mirai, east-west firewall (internal firewall), unmanaged vs managed switch
+**Plain:** A VLAN (virtual local network) splits one network into separate rooms, so a weak smart gadget can't reach your laptop.
+**Simple:** Houseguests you don't quite trust get the garden room, with no door into the study.

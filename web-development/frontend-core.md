@@ -939,3 +939,290 @@ Browser fundamentals: the DOM and BOM, the render tree, the event loop, workers,
 **Related:** browser extension, DOM manipulation, postMessage, service worker
 **Plain:** The part of a browser add-on that works directly on the page you are viewing.
 **Simple:** An interpreter sitting at the table with you, phoning the office when something needs approval.
+
+### browser
+**Meaning:** The program that requests web pages, turns HTML, CSS and JavaScript into what you see, and keeps each site isolated from the others. For web developers it is the runtime to build and test for, and its developer tools are the main debugging aid.
+**Usage:** "It works on your machine, but which browser and version is the customer on?"
+**Related:** rendering engine, JavaScript engine, DevTools, web page
+**Plain:** A browser is the app you use to visit websites, such as Chrome, Firefox or Safari.
+**Simple:** Like a TV set for websites: the content is sent from far away, and the set turns it into a picture.
+
+### website and web app
+**Meaning:** A website is a collection of pages mainly for reading, such as a blog or company site. A web app is mainly for doing things, such as editing documents or booking, and keeps more state and logic. The line between them is fluid.
+**Usage:** "This is a web app, not a website, so people stay logged in and expect nothing to get lost."
+**Related:** web page, single-page application (SPA), progressive web app (PWA), frontend
+**Plain:** A website mostly tells you things. A web app lets you get work done in the browser.
+**Simple:** A printed brochure compared with a ticket machine: one you read, the other you operate.
+
+### web page
+**Meaning:** A single document shown by a browser at one URL, usually built from HTML with its stylesheets, scripts and images. In single-page applications one HTML document can present many views that feel like separate pages.
+**Usage:** "The pricing page is a plain web page, there's no need to load the whole app for it."
+**Related:** URL, HTML, website and web app, single-page application (SPA)
+**Plain:** A web page is one screen's worth of a website, reached at its own address. It can be longer than your screen.
+**Simple:** One leaf in a magazine, where the magazine is the website and the page number is the address.
+
+### state (application state)
+**Meaning:** The data that decides what a web page currently shows, such as the logged-in user, cart items, an open menu or form input. Frontend frameworks redraw the interface when it changes, and part of it may live on the server or in the URL.
+**Usage:** "The badge shows three items and the cart shows two, we're keeping that state in two places."
+**Related:** state management, re-render, props, URL state (state in query parameters)
+**Plain:** State is what the app remembers right now, such as what you typed or which tab is open. The screen is drawn from it.
+**Simple:** A scoreboard: change the numbers in the record, and what everyone sees changes with it.
+
+### client-side and server-side
+**Meaning:** Client-side code runs in the user's browser and can react instantly, but the user can read and change it. Server-side code runs on your servers, where secrets, permission checks and database access belong.
+**Usage:** "Validate it client-side for quick feedback, but check it again server-side or anyone can skip it."
+**Related:** frontend, backend, input validation, server-side rendering (SSR)
+**Plain:** Some code of a website runs on your own device, and some on the company's computer far away. Only the second kind can be trusted with secrets.
+**Simple:** Filling in a form at home versus the clerk checking it at the office. You can scribble anything at home.
+
+### parsing (HTML parser)
+**Meaning:** The browser reading HTML text and building the DOM tree from it, piece by piece as it arrives. The HTML parser repairs many mistakes by fixed rules, and an ordinary script tag without defer or async pauses it.
+**Usage:** "The parser closes your p tag as soon as it sees the div, that's why the layout looks odd."
+**Related:** DOM, render-blocking resource, defer attribute, HTML validator (W3C validator)
+**Plain:** The browser reads the page's code from top to bottom and builds an internal family tree of everything on the page.
+**Simple:** Like assembling furniture while reading the instructions line by line, and guessing sensibly when a line is garbled.
+
+### rendering pipeline (style, layout, paint, composite)
+**Meaning:** The browser's steps from code to pixels: calculate styles, compute sizes and positions, paint the drawing instructions into pixels and composite the layers. Changing transform or opacity can often skip layout and paint, which makes animations smoother.
+**Usage:** "Animate transform instead of left, so the browser doesn't redo layout on every frame."
+**Related:** reflow, repaint, compositing layer, DOM
+**Plain:** To show a page, the browser first works out the looks, then where things go, then draws them and stacks the drawings.
+**Simple:** Planning a poster: choose colors, measure where each item goes, paint, then lay the transparent sheets on top of each other.
+
+### tab and window (browsing context)
+**Meaning:** Each tab or window holds its own browsing context with a separate document, JavaScript variables and history. Pages of the same origin still share cookies and localStorage, while sessionStorage stays with one tab.
+**Usage:** "Logging out in one tab doesn't update the other, we need to tell it through a BroadcastChannel."
+**Related:** sessionStorage, BroadcastChannel, same-origin policy, iframe
+**Plain:** Two tabs with the same site are like two separate copies running side by side. They share some saved things, such as your login, but not what is on screen.
+**Simple:** Two notepads from the same office: each has its own scribbles, but both use the same filing cabinet.
+
+### top layer
+**Meaning:** A browser layer drawn above the whole page, used by modal dialogs, popovers and fullscreen elements. Elements in it aren't clipped by parent overflow and aren't affected by z-index values in the rest of the page.
+**Usage:** "Use the native dialog, it goes into the top layer and you can stop raising the z-index."
+**Related:** dialog element, popover attribute, z-index, stacking context
+**Plain:** It is a special level above everything else on a page, where pop-ups can sit without being hidden behind other things.
+**Simple:** A pane of glass laid over a desk: whatever you put on the glass stays above all the papers underneath.
+
+### incognito mode (private browsing)
+**Meaning:** A browser mode with a temporary profile whose cookies, storage and history are discarded when it is closed. Developers use it to test as a new, logged-out visitor, usually without extensions. It doesn't hide traffic from the network or the website.
+**Usage:** "Open it in incognito to see whether the bug comes from an old cookie."
+**Related:** cookie, localStorage, browser cache, hard refresh (empty cache and reload)
+**Plain:** A private window forgets what you did once you close it. Websites and your internet provider can still see your visit.
+**Simple:** Writing on a whiteboard that gets wiped when you leave. People who watched you still saw it.
+
+### hard refresh (empty cache and reload)
+**Meaning:** Reloading a page while skipping or clearing cached files, so the browser fetches fresh copies. It is the usual check when a deployed change doesn't appear, though a CDN can still serve old content and a service worker may show its old copy again on the next normal load.
+**Usage:** "Do a hard refresh, your browser is still holding last week's stylesheet."
+**Related:** browser cache, cache busting, service worker, CDN
+**Plain:** The browser keeps copies of files to load faster. A hard refresh makes it fetch them again.
+**Simple:** Instead of eating the leftovers in the fridge, you cook the dish fresh.
+
+### service worker lifecycle (install, activate, skipWaiting)
+**Meaning:** The stages a service worker passes through. A new version installs, then waits until no pages use the old one before activating. Calling skipWaiting() ends the wait, and clients.claim() lets it control pages that are already open.
+**Usage:** "Users still see the old version because the new worker is stuck in waiting until every tab is closed."
+**Related:** service worker, Cache API, progressive web app (PWA), Workbox
+**Plain:** A website can install a helper script that works offline. A new helper normally waits until the old one is no longer in use before taking over.
+**Simple:** A new shift worker stands by until the previous one finishes, unless told to take over right now.
+
+### Workbox
+**Meaning:** A set of JavaScript libraries from Google for building service workers. It provides ready caching strategies, such as cache first or network first, precaching of build files and helpers for routing requests and retrying failed ones.
+**Usage:** "Let Workbox precache the build output, writing the cache cleanup by hand is asking for trouble."
+**Related:** service worker, caching strategy, progressive web app (PWA), background sync
+**Plain:** Workbox is a toolkit that makes it easier for websites to keep working without an internet connection.
+**Simple:** A ready-made emergency kit: you don't have to decide from scratch what to store for a power cut.
+
+### background sync
+**Meaning:** A browser feature where a service worker is woken after connectivity returns, to send data that couldn't be sent earlier, even if the page has been closed. Support is limited to some browsers, so apps also need a fallback.
+**Usage:** "Queue the comment in IndexedDB and register a background sync, so it goes out once the train leaves the tunnel."
+**Related:** service worker, IndexedDB, offline first, retry
+**Plain:** If you press send while offline, the site remembers it and sends it later when the connection is back.
+**Simple:** A letter left in your outbox that gets mailed automatically the next time the mail carrier passes.
+
+### add to home screen (beforeinstallprompt)
+**Meaning:** Installing a web app so it gets its own icon and window. Chromium-based browsers can fire the beforeinstallprompt event, which lets the site offer its own install button. On iPhone and iPad users add it through the browser's menu instead.
+**Usage:** "Catch beforeinstallprompt and show the install button only after the user has finished their first order."
+**Related:** progressive web app (PWA), web app manifest, service worker, standalone display mode
+**Plain:** You can put some websites on your phone's start screen so they open like normal apps.
+**Simple:** Pinning a favorite shop's card to your wall so you reach it in one tap instead of searching.
+
+### storage quota (QuotaExceededError)
+**Meaning:** The limit a browser puts on how much data one origin may store. Writing past it throws QuotaExceededError. Web Storage allows only a few megabytes, while IndexedDB and the Cache API usually allow far more, depending on browser and disk space.
+**Usage:** "Catch the QuotaExceededError around that write, people with full phones are losing their drafts."
+**Related:** localStorage, IndexedDB, Cache API, storage eviction (persistent storage)
+**Plain:** A website only gets a certain amount of space on your device. When it is full, saving more fails.
+**Simple:** A gym locker: it holds a bag or two, and trying to stuff in a bicycle simply doesn't work.
+
+### storage eviction (persistent storage)
+**Meaning:** The browser deleting a site's stored data on its own, typically when disk space runs low or, in some browsers, after long inactivity. A site can ask with navigator.storage.persist() to be kept, but data that matters should also live on the server.
+**Usage:** "Don't treat IndexedDB as the only copy, the browser can evict it without asking."
+**Related:** storage quota (QuotaExceededError), IndexedDB, Cache API, offline first
+**Plain:** Data a website saves on your device can vanish if space runs short. Sites can ask to be spared.
+**Simple:** A shared office fridge that gets cleared out when it's too full, unless your box has a keep label.
+
+### Dexie.js (IndexedDB wrapper)
+**Meaning:** A JavaScript library that wraps the browser's IndexedDB database in a simpler, promise-based API. It adds readable queries, bulk operations, transactions and schema versioning for upgrades.
+**Usage:** "With Dexie the offline todo list is a few lines, raw IndexedDB needed a page of event handlers."
+**Related:** IndexedDB, Promise, offline first, schema migration
+**Plain:** Browsers have a built-in database that is awkward to use. Dexie makes saving and finding data in it much easier.
+**Simple:** A friendly receptionist in front of a confusing archive: you ask plainly and they fetch the folder.
+
+### URL state (state in query parameters)
+**Meaning:** Keeping view settings such as filters, search text, sorting or page number in the address's query string. The view then survives a reload, works with the back button and can be shared as a link.
+**Usage:** "Put the filters in the URL, so support can send a colleague exactly what they're looking at."
+**Related:** query string (query parameters), History API, state (application state), deep link
+**Plain:** The web address itself notes what you have selected. Send the link to a friend and they see the same view.
+**Simple:** A shared map link that already contains the zoom and the pin, not just the map.
+
+### form state (dirty, touched)
+**Meaning:** Bookkeeping that form libraries keep per field. Dirty means the value differs from its starting value, touched means the user has focused and left the field. It controls when to show errors and whether to warn about unsaved changes.
+**Usage:** "Only show the email error once the field is touched, not while the page is still empty."
+**Related:** form validation, focus and blur events, controlled component, state (application state)
+**Plain:** The app notes which boxes in a form you have visited and which you changed, so it doesn't scold you too early.
+**Simple:** A teacher who only marks the questions you have actually attempted, not the whole blank sheet.
+
+### double submit
+**Meaning:** The same form or request being sent twice, usually because the user clicks again while waiting. It can create duplicate orders or payments. Disabling the button helps, but the server should also detect repeats, for example with an idempotency key.
+**Usage:** "We charged two customers twice yesterday, classic double submit on the pay button."
+**Related:** idempotency key, POST request, debounce, 303 See Other (POST/Redirect/GET)
+**Plain:** Someone clicks send twice and the website does the thing twice, such as ordering two of something.
+**Simple:** Pressing the order button again because nothing seemed to happen, and two identical parcels arrive.
+
+### empty, loading and error states
+**Meaning:** The three views a data display needs besides the successful one: nothing to show yet, data still on its way, and the request failed. Each should tell the user what is happening and what they can do next.
+**Usage:** "The table looks great with demo data, but where are the empty, loading and error states?"
+**Related:** skeleton screen, spinner, error boundary, conditional rendering
+**Plain:** A screen must also make sense when there is nothing yet, when it is still fetching and when something went wrong.
+**Simple:** A shop needs signs for "coming soon", "restocking now" and "delivery failed", not only full shelves.
+
+### scroll restoration
+**Meaning:** Putting the user back at the same scroll position after going back or forward. Browsers do this for normal page loads, but single-page applications often have to handle it themselves, especially when content loads late.
+**Usage:** "Going back from a product drops you at the top of the list, scroll restoration is broken."
+**Related:** History API, client-side routing, infinite scroll, single-page application (SPA)
+**Plain:** When you go back to a long list, you should land where you left off, not at the top.
+**Simple:** A bookmark that puts you on the same line of the same page when you reopen the book.
+
+### focus and blur events
+**Meaning:** Events fired when an element gains (focus) or loses (blur) keyboard input. They don't bubble, so for delegation you use focusin and focusout. Common uses are validating a field on leaving it and closing menus.
+**Usage:** "The dropdown closes on blur before the click on the option registers."
+**Related:** event bubbling, tabindex, focus management, form state (dirty, touched)
+**Plain:** The page is told when you step into a box to type and when you leave it again.
+**Simple:** A desk lamp that switches on when you sit down and off when you get up.
+
+### Selection and Range API
+**Meaning:** Browser interfaces for reading and changing what text is marked. Selection is what the user has highlighted or where the caret is, and a Range is a span between two points in the DOM that code can create, measure or edit.
+**Usage:** "Use the Range's bounding rectangle to place the little toolbar above the selected text."
+**Related:** DOM, contenteditable, Clipboard API, rich text editor
+**Plain:** These let a website know which text you highlighted and do something with it, such as offer a share button.
+**Simple:** Like two paper clips marking where a passage starts and ends, so someone else can find and copy it.
+
+### execCommand
+**Meaning:** The old document.execCommand method for editing actions such as bold, insert link or copy in editable content. It is deprecated and behaves differently across browsers, although some editors still rely on it. Copying should use the Clipboard API now.
+**Usage:** "The bold button still calls execCommand, we should move to a proper editor library."
+**Related:** contenteditable, Clipboard API, Selection and Range API, deprecation
+**Plain:** An outdated way of telling the browser to format or copy text. It still works in places but shouldn't be used in new code.
+**Simple:** An old fax machine in the office: it often still sends, but nobody should plan new work around it.
+
+### navigator object (navigator.onLine)
+**Meaning:** A built-in browser object with information about the browser and device, such as language and access to features like the clipboard. navigator.onLine reliably reports only being offline: true means a network exists, not that the internet or your server is reachable.
+**Usage:** "Don't trust navigator.onLine on hotel Wi-Fi, ping the API to know whether we're really connected."
+**Related:** User-Agent header, feature detection, offline first, Clipboard API
+**Plain:** The page can ask the browser about itself, for instance which language you prefer or whether you seem to be offline.
+**Simple:** A phone showing full signal bars while the website still won't load: connected to something, not necessarily to what you need.
+
+### Permissions API
+**Meaning:** A browser interface that tells a page whether a capability such as camera, microphone, location or notifications is granted, denied or still needs asking. It only reports the state; the prompt appears when the feature itself is requested.
+**Usage:** "Query the permission first, and if it's denied show instructions instead of a button that does nothing."
+**Related:** getUserMedia, Geolocation API, notifications, secure context
+**Plain:** The website can check whether you have already allowed or blocked things like the camera.
+**Simple:** Checking the guest list to see whether you're already allowed in before walking up to knock.
+
+### Credential Management API
+**Meaning:** A browser interface that lets a site store and retrieve login credentials through the browser and sign users in with less typing. It is also the entry point for passkeys through WebAuthn, and support for its password features varies between browsers.
+**Usage:** "We call the Credential Management API for passkeys, the browser shows the account picker itself."
+**Related:** passkey, WebAuthn, autocomplete attribute (autofill), password manager
+**Plain:** The website can ask your browser to remember how you log in and offer it next time.
+**Simple:** A key cabinet kept by a doorman who hands you the right key for this door.
+
+### Payment Request API
+**Meaning:** A browser interface that opens a native payment sheet with saved cards or wallets and returns the chosen details to the page. The payment itself is still processed by your payment provider, and support differs between browsers.
+**Usage:** "With the Payment Request API people pay from their wallet without filling in our checkout form."
+**Related:** checkout, payment provider, digital wallet, secure context
+**Plain:** The browser itself shows a pay window using cards it already knows, so you type less when buying.
+**Simple:** Tapping your phone at the till instead of counting out coins: the shop still gets paid through the usual channels.
+
+### EventTarget and EventEmitter
+**Meaning:** Two ways to send and receive your own events. EventTarget is the browser standard behind addEventListener and dispatchEvent, and EventEmitter is the Node.js class with on and emit. Code can announce something without knowing who listens.
+**Usage:** "Make the store extend EventTarget and let the widgets subscribe to a change event."
+**Related:** event listener, custom event, publish-subscribe, callback
+**Plain:** One part of a program can shout that something happened, and any other part that signed up gets told.
+**Simple:** A school bell: it rings without knowing who is listening, and each class reacts in its own way.
+
+### feature detection
+**Meaning:** Checking whether the browser actually offers an ability before using it, such as testing for a property in JavaScript or using @supports in CSS. It is more reliable than guessing from the browser's name.
+**Usage:** "Do feature detection for the share API and hide the button if it isn't there."
+**Related:** polyfill, progressive enhancement, @supports (feature query), User-Agent header
+**Plain:** The website asks the browser "can you do this?" before trying it.
+**Simple:** Flipping the light switch to see if there's power, instead of judging by how old the house looks.
+
+### graceful degradation
+**Meaning:** Building a site for modern browsers while making sure that older or limited ones, or failed scripts, still get a usable simpler version. Progressive enhancement approaches the same goal from the opposite side, starting simple and adding extras.
+**Usage:** "If the map script fails, degrade gracefully and show the address as text."
+**Related:** progressive enhancement, fallback, feature detection, polyfill
+**Plain:** When something fancy can't work on a device, the page still does its job in a plainer way.
+**Simple:** A broken escalator still works as stairs.
+
+### Interop project
+**Meaning:** A yearly joint effort by browser makers and other organizations to pick web features that behave differently and improve them together. Progress is measured with shared automated tests and published on a public dashboard.
+**Usage:** "That grid bug was a focus area in Interop, so it behaves the same everywhere now."
+**Related:** web platform tests, CSS Baseline status, WHATWG and W3C, cross-browser testing
+**Plain:** The companies that make browsers agree each year on differences to fix, so websites work the same in all of them.
+**Simple:** Rival plug makers sitting down together so that every charger fits every socket.
+
+### WHATWG and W3C
+**Meaning:** Two groups that write web standards. The WHATWG, led by browser vendors, maintains the HTML and DOM Living Standards, which are updated continuously. The W3C publishes many other specifications, including CSS and accessibility guidelines.
+**Usage:** "Check the WHATWG HTML spec if you want to know what the parser really does."
+**Related:** web standard, living standard, MDN Web Docs, ECMAScript (ES6, ES2015)
+**Plain:** These organizations write the rulebooks for how the web should work, so browsers can agree. W3C stands for World Wide Web Consortium.
+**Simple:** Like the committees that set the rules of a sport, so a match works the same in every stadium.
+
+### MDN Web Docs
+**Meaning:** A free reference for HTML, CSS, JavaScript and browser APIs, run by Mozilla with community contributions. Pages include examples and browser compatibility tables, which makes it a common first stop for web developers.
+**Usage:** "Check the compatibility table on MDN before you use that selector."
+**Related:** browser compatibility, CSS Baseline status, web standard, documentation
+**Plain:** MDN is a large online handbook that explains how to build web pages and which browsers support what.
+**Simple:** The dictionary on the web developer's desk: you look something up rather than guess how it's spelled.
+
+### evergreen browser
+**Meaning:** A browser that updates itself automatically, so users mostly run a recent version without doing anything. It lets developers adopt new features sooner, although some devices and managed company machines still lag behind.
+**Usage:** "We only support evergreen browsers, so we can drop most of those polyfills."
+**Related:** polyfill, browserslist, CSS Baseline status, Internet Explorer support
+**Plain:** These browsers keep themselves up to date in the background, like many phone apps do.
+**Simple:** A subscription that always delivers the latest edition, so nobody is reading last year's copy.
+
+### Internet Explorer support
+**Meaning:** The extra work once needed to make sites run in Microsoft's old Internet Explorer browser, with polyfills, transpiled JavaScript and CSS workarounds. Microsoft has retired it, so most projects dropped support, apart from some legacy company systems.
+**Usage:** "We can delete that whole polyfill bundle, Internet Explorer support ended long ago for us."
+**Related:** legacy code, polyfill, transpiler, evergreen browser
+**Plain:** An old browser that didn't understand many newer things, so developers had to write special code just for it.
+**Simple:** Keeping a cassette player around because one relative still sends tapes.
+
+### WebView (in-app browser)
+**Meaning:** A browser view embedded in another app, such as when a link opens inside a social or messaging app. Your site runs there with possibly separate cookies, missing features or blocked popups and logins, so it needs testing of its own.
+**Usage:** "Google sign-in fails in the app's WebView, tell users to open the page in their real browser."
+**Related:** Chromium, iOS Safari quirks, deep link, User-Agent header
+**Plain:** Some apps show websites inside themselves instead of in your usual browser. Things can behave differently there.
+**Simple:** A shop inside a shopping mall that has to follow the mall's rules, unlike its store on the street.
+
+### iOS Safari quirks
+**Meaning:** Behavior particular to Safari and its WebKit engine on iPhone and iPad that often needs separate handling: toolbars changing the viewport height, autoplay limits, zooming on inputs with small text and differences in scrolling. Other iOS browsers usually share the engine.
+**Usage:** "It's fine on desktop, but the fixed footer jumps when the keyboard opens, one of those iOS Safari quirks."
+**Related:** WebKit, 100vh problem on mobile, viewport, cross-browser testing
+**Plain:** The iPhone's browser does a few things its own way, so web pages have to be checked on a real iPhone.
+**Simple:** One door in the house that sticks a little: it works, but you have to know how to push it.
+
+### Chromium
+**Meaning:** The open-source browser project that Chrome, Edge, Opera, Brave and others are built on, including the Blink rendering engine and the V8 JavaScript engine. A site that works in one of them usually works in the rest, but Firefox and Safari need separate testing.
+**Usage:** "We only tested in Chromium, so run the checkout in Firefox and Safari before release."
+**Related:** Blink, V8, WebKit, cross-browser testing
+**Plain:** Chromium is the shared free foundation under many popular browsers.
+**Simple:** Several car brands using the same engine under different bodywork.

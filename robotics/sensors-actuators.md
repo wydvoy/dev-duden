@@ -969,3 +969,367 @@
 **Related:** Encoder Resolution, Quadrature Encoder, Wheel Odometry, Gear Ratio
 **Plain:** How many ticks a sensor gives for one full turn. Mixing up two ways of counting gives wrong distances.
 **Simple:** Counting a dozen eggs as twelve boxes: the number is right, the unit isn't.
+
+### sampling frequency (sensor rate)
+**Meaning:** How many readings a sensor takes per second, in hertz. It must be high enough to capture the motion of interest; sampling too slowly can make fast vibration appear as false slow movement.
+**Usage:** "Raise the IMU sampling frequency, we're missing the impacts from the bumps."
+**Related:** Nyquist frequency, aliasing, publish rate (topic frequency), low-pass filter
+**Plain:** How often the sensor takes a fresh measurement each second.
+**Simple:** In an old film, a spinning wheel can seem to turn backwards because the camera takes too few pictures.
+
+### sensor resolution
+**Meaning:** The smallest change a sensor can distinguish and report, such as one encoder count or a millimeter step in distance. It is not accuracy: a fine-grained sensor can still be consistently wrong.
+**Usage:** "At low speed the encoder resolution is too coarse and the velocity estimate jumps."
+**Related:** accuracy (sensor accuracy), quantization, encoder counts per revolution, noise
+**Plain:** The finest step a sensor can notice.
+**Simple:** A ruler marked only in centimeters can't tell two lengths apart that differ by a hair.
+
+### range (sensing range)
+**Meaning:** The span between the shortest and longest distance a sensor can measure reliably. The maximum often depends on target color, shine and sunlight, so usable range can be much less than the datasheet figure.
+**Usage:** "The lidar's range drops a lot on black pallets."
+**Related:** blind range (minimum range), reflectivity, field of view, stopping distance
+**Plain:** How near and how far a sensor can see properly.
+**Simple:** You can read a sign across the street, but not one far off, and not one pressed against your nose.
+
+### accuracy (sensor accuracy)
+**Meaning:** How close a sensor's readings are to the true value, including systematic error as well as noise. It differs from precision, which is how closely repeated readings agree, and it can change with distance and temperature.
+**Usage:** "The readings are very stable but off by a few centimeters, so it's precision without accuracy."
+**Related:** precision, bias (sensor bias), calibration, sensor resolution
+**Plain:** How near the sensor's answer is to the truth.
+**Simple:** A clock that is always exactly five minutes fast is very consistent, but not accurate.
+
+### bias (sensor bias)
+**Meaning:** An offset added to a sensor's readings that stays roughly constant over a short time, such as a gyroscope reporting rotation while still. It is estimated and subtracted, and it can change between power-ups and with temperature.
+**Usage:** "Keep the robot still for a few seconds at startup so we can measure the gyro bias."
+**Related:** sensor drift, scale factor error, calibration, gyroscope
+**Plain:** A sensor that always reads a little too high or too low by about the same amount.
+**Simple:** A kitchen scale showing a few grams with nothing on it: subtract those and the rest is right.
+
+### scale factor error
+**Meaning:** An error proportional to the measured value: readings come out consistently a certain percentage too large or small. Wrong wheel diameter in odometry is a typical case, and calibration against a known reference fixes it.
+**Usage:** "Odometry says ten meters but the tape says a bit less, that's a scale factor error."
+**Related:** bias (sensor bias), calibration, wheel odometry, accuracy (sensor accuracy)
+**Plain:** The error grows with the measurement: small values are a little off, large values are off by much more.
+**Simple:** A stretched measuring tape: one meter is barely wrong, fifty meters is clearly wrong.
+
+### sensor drift
+**Meaning:** An error that changes slowly over time, often with temperature or aging, or that accumulates when a signal such as a gyroscope rate is integrated. Other sensors or periodic recalibration are needed to correct it.
+**Usage:** "The heading drift gets worse after the electronics warm up."
+**Related:** bias (sensor bias), warm-up time, sensor fusion, loop closure
+**Plain:** A sensor slowly wandering away from the truth the longer it runs.
+**Simple:** Counting steps with your eyes closed: each is nearly right, but after a long walk you're far off.
+
+### warm-up time
+**Meaning:** The period after power-on before a sensor's output settles, while its electronics and optics reach a stable temperature. Calibrating or relying on precise readings too early builds an error into the result.
+**Usage:** "Give the depth camera some warm-up time before you calibrate it."
+**Related:** sensor drift, calibration, bias (sensor bias), bring-up
+**Plain:** The few minutes a sensor needs after switching on before its readings are steady.
+**Simple:** A car engine on a cold morning runs unevenly until it has warmed up.
+
+### false return (ghost point)
+**Meaning:** A lidar or radar detection where no object exists, caused by glass or mirrors, dust, rain, mixed pixels at object edges or multiple reflections. Filtering must remove them without erasing small real obstacles.
+**Usage:** "The robot braked for a ghost point behind the glass door."
+**Related:** multipath, point cloud filtering, outlier rejection, sensor degradation (dirty lens)
+**Plain:** The sensor reports something that isn't there, and the robot may try to avoid thin air.
+**Simple:** Seeing your own reflection in a shop window and stepping aside for the person who isn't there.
+
+### multipath
+**Meaning:** A signal reaching the receiver after bouncing off walls, buildings or metal as well as directly, or only by a detour. It makes GNSS positions, radar targets or radio ranges wrong, especially indoors and between tall buildings.
+**Usage:** "GPS jumps next to the metal warehouse, classic multipath."
+**Related:** false return (ghost point), ultra-wideband (UWB positioning), GNSS-denied environment, outlier rejection
+**Plain:** A signal takes a detour by bouncing off things, so the distance looks longer than it is.
+**Simple:** An echo in a canyon can make a shout seem to come from the far wall, not from your friend.
+
+### dead zone (blind spot)
+**Meaning:** A region around the robot that no sensor observes, because of mounting position, field of view or its own body. Obstacles there are invisible, so designers add sensors, restrict motion or remember what was seen earlier.
+**Usage:** "There's a blind spot right behind the mast, don't reverse without the rear sensor."
+**Related:** field of view, blind range (minimum range), sensor mount (sensor placement), sensor redundancy
+**Plain:** A place around the robot that it cannot see at all.
+**Simple:** The area beside a truck where the driver's mirrors show nothing, even though a cyclist may be there.
+
+### blind range (minimum range)
+**Meaning:** The distance close to a sensor within which it cannot measure correctly, because echoes return too soon, views do not overlap or the signal saturates. Very near objects may vanish or be misreported.
+**Usage:** "The box was inside the lidar's minimum range, so it simply disappeared from the scan."
+**Related:** range (sensing range), dead zone (blind spot), ultrasonic sensor, bumper sensor
+**Plain:** Things that are too close to the sensor cannot be measured properly.
+**Simple:** Hold a page right against your eyes and you can't read a word of it.
+
+### RPLIDAR (hobby lidar)
+**Meaning:** A family of affordable spinning 2D laser scanners from Slamtec, popular on small and educational robots for mapping and obstacle avoidance. It sees only one horizontal slice, so objects above or below it are missed.
+**Usage:** "The RPLIDAR maps the room fine but never sees the low table edge."
+**Related:** 2D lidar, SLAM, laser scan, dead zone (blind spot)
+**Plain:** A low-cost spinning laser that measures distances all around a small robot, at one height only.
+**Simple:** Like sweeping a flat beam of a flashlight around a dark room at knee height.
+
+### Velodyne and Ouster (spinning multi-beam lidar)
+**Meaning:** Two well-known names in spinning 3D lidar, which rotate many laser beams to build point clouds all around a vehicle or robot. The two companies merged under the Ouster name, but Velodyne units and drivers are still met in projects and datasets.
+**Usage:** "The dataset was recorded with a Velodyne, our robot carries an Ouster, so retune the filters."
+**Related:** 3D lidar, point cloud, ring (lidar channel), KITTI and nuScenes
+**Plain:** Brands of rotating laser scanners that give a robot a 3D picture of distances around it.
+**Simple:** A lighthouse with many beams stacked on top of each other, measuring how far away everything is.
+
+### RealSense and Kinect
+**Meaning:** Two well-known families of depth cameras that deliver a color image plus distance per pixel, widely used in robot research for grasping and navigation. Depth quality suffers on glass, shiny or dark surfaces and in strong sunlight.
+**Usage:** "The RealSense gets holes in the depth image on the shiny metal parts."
+**Related:** RGB-D camera, depth image, point cloud, time-of-flight camera
+**Plain:** Cameras that see color and also how far away each spot is.
+**Simple:** A normal photo shows a ball. These cameras also tell you it is an arm's length away.
+
+### single-point rangefinder (laser distance sensor)
+**Meaning:** A sensor that measures distance along one line, used for drone altitude, docking, presence checks or simple obstacle stops. It tells nothing about what lies beside the beam.
+**Usage:** "A single-point rangefinder under the drone is enough for smooth landing."
+**Related:** time-of-flight sensor, lidar, ultrasonic sensor, blind range (minimum range)
+**Plain:** A sensor that answers one question: how far away is the thing straight ahead?
+**Simple:** Like a builder's laser measure pointed at one wall.
+
+### FMCW lidar
+**Meaning:** Frequency-modulated continuous-wave lidar: it sends a laser whose frequency sweeps and compares the echo with the outgoing light. This gives distance and each point's speed toward or away from the sensor, with good rejection of other light.
+**Usage:** "With FMCW lidar we know that point is approaching without tracking it over frames."
+**Related:** lidar, Doppler effect, radar, time-of-flight sensor
+**Plain:** A laser sensor that tells how far something is and how fast it is coming closer or moving away.
+**Simple:** You can tell an approaching siren from a departing one by its pitch; this sensor does something similar with light.
+
+### beam divergence
+**Meaning:** The widening of a laser beam with distance, so the spot is small up close and much larger far away. A large spot can straddle an edge and give mixed distances, or spread past thin objects.
+**Usage:** "At that distance, beam divergence makes the spot wider than the cable."
+**Related:** angular resolution, false return (ghost point), range (sensing range), lidar
+**Plain:** A laser dot grows the farther it travels, so distant details get blurred.
+**Simple:** A flashlight makes a small circle on a near wall and a big faint one on a far wall.
+
+### ring (lidar channel)
+**Meaning:** The points produced by one laser of a multi-beam lidar as it rotates, each at a fixed vertical angle. Point data often carries the ring number, which helps ground removal and scan matching.
+**Usage:** "Drop every second ring to lighten the processing."
+**Related:** point cloud, Velodyne and Ouster (spinning multi-beam lidar), ground segmentation, vertical field of view
+**Plain:** Each laser draws its own circle around the robot, and the ring number says which laser made a point.
+**Simple:** Like the lines on a lampshade, stacked from bottom to top, each traced by its own pen.
+
+### eye safety class (Class 1 laser)
+**Meaning:** The rating of a laser product under laser safety standards. Class 1 is safe under normal use, including long exposure, so lidar on robots near people usually aims for it. Opening or modifying a device can void that.
+**Usage:** "Confirm the scanner is Class 1 before we run it in a public hallway."
+**Related:** lidar, functional safety, risk assessment, safety laser scanner
+**Plain:** A label saying how dangerous a laser is to eyes. Class 1 is the safest group.
+**Simple:** Like a toy's age label: it tells you it is fine to have around people when used as intended.
+
+### magnetic encoder
+**Meaning:** A sensor that reads the angle of a shaft from a magnet turning near a sensing chip. It is compact and tolerates dust well, but off-center mounting and nearby magnetic fields cause errors.
+**Usage:** "The magnetic encoder reading wobbles once per turn, the magnet isn't centered."
+**Related:** optical encoder, absolute encoder, calibration, brushless motor (BLDC)
+**Plain:** A small sensor that knows how far a shaft has turned by watching a magnet on its end.
+**Simple:** Like a compass needle that follows a magnet you spin beneath it, showing its angle.
+
+### index pulse (Z channel)
+**Meaning:** An extra encoder signal that fires once per revolution at a fixed shaft angle. An incremental encoder uses it during homing to recover a repeatable reference and to correct missed counts.
+**Usage:** "Home slowly until the index pulse, then zero the count."
+**Related:** incremental encoder, quadrature encoder, homing, single-turn vs multi-turn encoder
+**Plain:** A single marker on each turn that tells the robot it is back at a known angle.
+**Simple:** The one red spoke on a wheel: every time it passes the top, you know one full turn is done.
+
+### single-turn vs multi-turn encoder
+**Meaning:** A single-turn absolute encoder reports the angle within one revolution. A multi-turn one also keeps the revolution count, even across power loss, using gears, a battery or energy harvested from rotation.
+**Usage:** "With a high gear ratio we need a multi-turn encoder on the motor, or we home after every restart."
+**Related:** absolute encoder, homing, gear ratio, index pulse (Z channel)
+**Plain:** One kind knows only where the shaft points; the other also remembers how many full rounds it has made.
+**Simple:** A minute hand shows only the minutes. The hour hand tells you how many times it has gone round.
+
+### hard iron and soft iron calibration
+**Meaning:** Correcting magnetometer errors from metal on the robot. Magnetized parts add a fixed offset (hard iron), and other metal bends the field differently by direction (soft iron). Rotating the robot collects data to fit both.
+**Usage:** "Redo hard and soft iron calibration now that the battery moved."
+**Related:** magnetometer, compass interference, 6-axis vs 9-axis IMU, calibration
+**Plain:** Teaching the compass to ignore the pull of the robot's own metal parts.
+**Simple:** A compass next to a fridge magnet points wrong. Measure how wrong in each direction and correct for it.
+
+### compass interference
+**Meaning:** Magnetic disturbance of a robot's magnetometer by motor currents, power cables, steel structures or magnets. Unlike the robot's fixed metal it can change with throttle or location, so heading estimates jump or drift.
+**Usage:** "Heading swings when the motors spool up, that's compass interference."
+**Related:** magnetometer, hard iron and soft iron calibration, dual-antenna GNSS (GNSS heading), heading (yaw angle)
+**Plain:** Electric currents and metal confuse the robot's compass, so it thinks it faces another way.
+**Simple:** A compass held beside a running motor twitches and stops pointing north.
+
+### 6-axis vs 9-axis IMU
+**Meaning:** A 6-axis inertial measurement unit has a three-axis accelerometer and gyroscope. A 9-axis one adds a magnetometer for an absolute heading reference, which is only useful where the magnetic field is undisturbed.
+**Usage:** "Indoors near steel shelving we ignore the magnetometer and treat the 9-axis as a 6-axis."
+**Related:** inertial measurement unit (IMU), magnetometer, gyroscope, compass interference
+**Plain:** Both feel movement and turning. The nine-axis one also has a compass to know which way north is.
+**Simple:** With eyes closed you feel yourself turning; a compass in your hand also tells you which way you ended up.
+
+### tilt sensor (inclinometer)
+**Meaning:** A sensor that measures the angle of a robot or part relative to gravity. It is used to detect slopes and tipping risk and to level platforms. Accelerations while moving can disturb simple versions.
+**Usage:** "Stop the lift if the inclinometer reads more than the allowed slope."
+**Related:** inertial measurement unit (IMU), accelerometer, stability, emergency stop (E-stop)
+**Plain:** A sensor that tells how far the robot is leaning from level.
+**Simple:** Like the bubble in a spirit level, which moves off center when the shelf is crooked.
+
+### optical flow sensor
+**Meaning:** A downward-facing sensor that tracks how ground texture shifts between images to estimate sideways motion, commonly to reduce drone drift without GNSS. It needs light, texture and a known height to give real speed.
+**Usage:** "Over the plain white floor the optical flow sensor loses track and the drone drifts."
+**Related:** visual odometry, single-point rangefinder (laser distance sensor), position hold, GNSS-denied environment
+**Plain:** A tiny camera looking down that works out how the robot is sliding by watching the ground go past.
+**Simple:** Looking out of a train at the ground, you can tell how fast you move from how the pebbles rush by.
+
+### pressure sensor
+**Meaning:** A sensor that measures pressure: air pressure for drone altitude or pneumatic grippers, water pressure for underwater depth, or contact pressure on fingers and feet to detect grip and ground contact.
+**Usage:** "The vacuum pressure sensor tells us whether the suction cup actually caught the box."
+**Related:** barometer, suction gripper, tactile sensor, force
+**Plain:** A sensor that feels how hard air, water or a touch is pushing.
+**Simple:** Pressing a finger on a balloon, you feel how firm it is; the sensor turns that feeling into a number.
+
+### current sensor (shunt)
+**Meaning:** A circuit that measures motor current, often as the voltage across a small shunt resistor. Because motor torque is roughly proportional to current, it supports torque control, overload protection and collision detection, with gear friction limiting accuracy.
+**Usage:** "The current sensor shows a spike whenever the gripper hits the end stop."
+**Related:** torque, joint torque sensing, motor driver, overcurrent protection
+**Plain:** A sensor that measures how much electricity a motor draws, which hints at how hard it is working.
+**Simple:** Hearing an electric drill strain tells you it has met something hard.
+
+### joint torque sensing
+**Meaning:** Measuring the torque at each robot joint, directly with strain-based sensors or indirectly from motor current or spring deflection. It lets an arm feel contact, control force, compensate loads and be guided by hand.
+**Usage:** "Joint torque sensing stops the arm when someone bumps the elbow."
+**Related:** force-torque sensor, compliance, collaborative robot (cobot), current sensor (shunt)
+**Plain:** Sensors in the robot's joints that feel how much twisting effort each one is under.
+**Simple:** Carrying a tray, your wrist tells you at once when someone puts a glass on it.
+
+### temperature sensor (thermistor)
+**Meaning:** A sensor that watches heat in motors, drivers and batteries. A thermistor is a resistor whose value changes with temperature. Software reduces power or stops before parts are damaged.
+**Usage:** "The knee motor is derating because its thermistor says it's too hot."
+**Related:** thermal limit, battery management system (BMS), duty cycle (robot duty cycle), diagnostics
+**Plain:** A small heat sensor that warns when a motor or battery is getting too hot.
+**Simple:** Like touching a phone charger to check it, except the robot checks all the time.
+
+### microphone array
+**Meaning:** Several microphones in a known layout whose slightly different arrival times let software estimate where a sound comes from and focus on it, helping a robot turn toward a speaker and hear over noise.
+**Usage:** "The microphone array points the head at whoever said the wake word."
+**Related:** beamforming, sound source localization, speech interface (voice control), echo cancellation
+**Plain:** A group of microphones that together can tell which direction a voice comes from.
+**Simple:** With two ears you know whether someone called from the left or the right; more ears do it better.
+
+### line sensor (reflectance sensor)
+**Meaning:** A sensor that shines light at the floor and measures how much comes back, so dark and light surfaces can be told apart. A row of them shows where a line lies under the robot.
+**Usage:** "Calibrate the line sensor on the actual track, this floor is glossy."
+**Related:** line follower (line-following robot), photodiode, threshold, calibration
+**Plain:** A sensor that looks at the floor and notices whether it is dark or light there.
+**Simple:** A black road feels hotter than white paint because it soaks up light. The sensor notices that difference in reflection.
+
+### light barrier (photoelectric sensor)
+**Meaning:** A sensor with a light source and receiver that signals when something interrupts or reflects the beam, used to detect parts on conveyors. Protective light curtains for people are a separate, safety-rated kind.
+**Usage:** "The robot picks as soon as the light barrier sees the part."
+**Related:** light curtain, inductive sensor, PLC (programmable logic controller), trigger signal
+**Plain:** An invisible beam that notices when something passes through it.
+**Simple:** The beam in a shop doorway that chimes when a customer walks in.
+
+### inductive sensor
+**Meaning:** A sensor that detects nearby metal without contact by sensing how it affects an oscillating magnetic field. It is common for end positions and part presence, since oil and dust hardly affect it. Range is short.
+**Usage:** "Use an inductive sensor for the home position, the optical one keeps getting oily."
+**Related:** proximity sensor, limit switch, homing, capacitive sensor
+**Plain:** A sensor that notices metal close by without touching it.
+**Simple:** Like a small metal detector that beeps only when something metal is right next to it.
+
+### barcode and QR scanner
+**Meaning:** A reader or camera that decodes printed codes so a robot can identify goods, bins and stations, or correct its position from markers on the floor. Print quality, angle, distance and lighting affect read rates.
+**Usage:** "The robot scans the QR code on the floor to square itself up at the station."
+**Related:** fiducial marker, RFID, warehouse robot, localization
+**Plain:** A device that reads the black-and-white codes on labels so the robot knows what or where something is.
+**Simple:** The supermarket checkout beep that tells the till which item it is.
+
+### RFID
+**Meaning:** Radio-frequency identification: readers pick up stored IDs from small tags without line of sight. Robots use it to identify parts, racks or tools, and floor tags as position points; metal and liquids can disturb reading.
+**Usage:** "The guided vehicle resets its position every time it drives over an RFID tag."
+**Related:** barcode and QR scanner, automated guided vehicle (AGV), inventory robot, localization
+**Plain:** Tiny radio labels that a reader can recognize without seeing them.
+**Simple:** Like tapping a key card on a door: the door knows who you are without you showing your face.
+
+### ultra-wideband (UWB positioning)
+**Meaning:** Short radio pulses used to measure distances between a tag on the robot and fixed anchors, from which position is computed. It works indoors, but blocked paths and reflections introduce errors.
+**Usage:** "With four UWB anchors the drone holds position inside the hall."
+**Related:** anchor, time of flight, GNSS-denied environment, multipath
+**Plain:** A radio system that works like indoor satellite navigation, using beacons fixed around the room.
+**Simple:** If you know your distance from three lampposts, you can mark your spot on a map.
+
+### GNSS-denied environment
+**Meaning:** A place where satellite positioning is unavailable or unreliable, such as indoors, underground, under dense trees or near jamming. Robots there rely on onboard sensing, maps or local beacons. GNSS means global navigation satellite system.
+**Usage:** "The mine is GNSS-denied, so the drone navigates on lidar and IMU."
+**Related:** SLAM, visual odometry, ultra-wideband (UWB positioning), multipath
+**Plain:** Somewhere satellite navigation like GPS doesn't work, so the robot must find its way by other means.
+**Simple:** In a tunnel your car's map loses you and has to guess from speed and direction.
+
+### RTK fix vs float
+**Meaning:** Two states of real-time kinematic satellite positioning. Fix means the carrier-wave ambiguities are resolved, giving centimeter-level results. Float means they are only estimated, with noticeably larger and wandering error.
+**Usage:** "Don't start the mower until RTK shows fix, float can be off by decimeters."
+**Related:** RTK GNSS, NTRIP (correction stream), NavSatFix, multipath
+**Plain:** Fix means the satellite position is locked in very precisely; float means it is still only approximate.
+**Simple:** A jigsaw piece snapped into place versus one lying loosely near its spot.
+
+### NTRIP (correction stream)
+**Meaning:** An internet protocol that streams satellite correction data, usually RTCM, from a reference station or network to a receiver so it can compute RTK positions. The robot needs a data connection and a suitable nearby station.
+**Usage:** "The fix drops to float whenever the NTRIP connection stalls over mobile data."
+**Related:** RTK GNSS, RTCM, RTK fix vs float, base station
+**Plain:** A way to receive live corrections over the internet that make satellite positioning far more exact.
+**Simple:** A friend at a known spot keeps telling you how far off the satellites are right now.
+
+### dual-antenna GNSS (GNSS heading)
+**Meaning:** Two satellite antennas a fixed distance apart on a robot, whose relative positions give its heading even while standing still and without a magnetic compass. A wider spacing generally improves accuracy.
+**Usage:** "With dual-antenna GNSS the boat knows its heading before it moves."
+**Related:** heading (yaw angle), RTK GNSS, compass interference, magnetometer
+**Plain:** With two satellite receivers at front and back, the robot can tell which way it points.
+**Simple:** Mark where your heels and toes are on a map, and the line between shows which way you face.
+
+### NMEA sentence
+**Meaning:** A line of comma-separated text in the NMEA 0183 format that GNSS receivers output, starting with a dollar sign and a type code. A GGA sentence, for example, carries time, position, fix quality and satellite count.
+**Usage:** "Parse the GGA sentence and check the fix quality field first."
+**Related:** NavSatFix, serial port, checksum, sensor driver
+**Plain:** A short text line that a satellite receiver sends, listing where it is and how good the reading is.
+**Simple:** Like a postcard with fixed spots for time, place and weather, always in the same order.
+
+### pulse per second (PPS)
+**Meaning:** An electrical pulse emitted once per second, typically by a GNSS receiver, whose edge marks the exact start of a second. Computers and sensors use it to align their clocks and timestamps.
+**Usage:** "Wire the PPS line to the lidar so its points share the same time base."
+**Related:** precision time protocol (PTP, IEEE 1588), timestamp, sensor synchronization, NMEA sentence
+**Plain:** A precise tick once a second that helps all devices agree on the time.
+**Simple:** Like an orchestra all watching one conductor's downbeat.
+
+### precision time protocol (PTP, IEEE 1588)
+**Meaning:** A network protocol that synchronizes device clocks over Ethernet far more precisely than ordinary internet time sync, especially with hardware timestamping. Robots use it so lidar, cameras and computers share a time base.
+**Usage:** "Enable PTP on the sensors, their clocks differ enough to smear the point cloud."
+**Related:** pulse per second (PPS), timestamp, sensor fusion, Network Time Protocol (NTP)
+**Plain:** A method for setting the clocks of all devices on a cable network to almost exactly the same time.
+**Simple:** Before a mission, everyone sets their watch to one master watch, and keeps checking it.
+
+### sensor driver
+**Meaning:** Software that talks to a sensor, configures it and publishes its data in a standard form to the rest of the robot, with correct units, frame name and timestamps. In ROS it is usually a node.
+**Usage:** "The driver stamps scans on arrival instead of at capture, that's our offset."
+**Related:** node, timestamp, message, bring-up
+**Plain:** The program that translates what a sensor says into something the rest of the robot understands.
+**Simple:** An interpreter who turns a visitor's foreign words into your language, and notes when they were said.
+
+### sensor mount (sensor placement)
+**Meaning:** Where and how a sensor is attached to the robot. It sets field of view, blind spots, vibration and exposure to damage, and its measured position and angle must match the transform in the software.
+**Usage:** "The camera mount sags a little, so obstacles appear lower than they are."
+**Related:** field of view, static transform (static_transform_publisher), calibration, dead zone (blind spot)
+**Plain:** The spot and angle where a sensor is fixed, which decides what it can and cannot see.
+**Simple:** A doorbell camera mounted too high sees hats but no faces.
+
+### self-filter (robot body filter)
+**Meaning:** Processing that removes the robot's own body, arm or carried load from sensor data, using its model and current joint positions, so it is not treated as an obstacle.
+**Usage:** "The planner thinks it's in collision with its own wrist, fix the self-filter."
+**Related:** URDF, point cloud filtering, transform tree, costmap
+**Plain:** The robot learns to ignore itself when it looks around, so it doesn't try to avoid its own arm.
+**Simple:** You always see your nose, but your brain leaves it out of the picture.
+
+### sensor redundancy
+**Meaning:** Covering the same task with overlapping sensors, ideally of different kinds, so one failure or weakness does not leave the robot blind. Software must detect disagreement and decide what to trust.
+**Usage:** "Radar gives us sensor redundancy when fog blinds the camera."
+**Related:** sensor fusion, fault detection, functional safety, sensor degradation (dirty lens)
+**Plain:** Having a backup sense, so the robot can still notice things if one sensor fails.
+**Simple:** In a dark room you still find your way by touch.
+
+### sensor degradation (dirty lens)
+**Meaning:** Loss of data quality from dirt, mud, scratches, rain, fog, dust or glare, often gradual and without any error message. Robots monitor data quality and slow down, clean or ask for help.
+**Usage:** "Detection got worse over the week, it was just a dirty lens."
+**Related:** diagnostics, false return (ghost point), sensor redundancy, maintenance
+**Plain:** The sensor still runs but sees poorly because something is in the way or on it.
+**Simple:** Driving with a smeared windshield: nothing is broken, yet you miss things.
+
+### sensor model (measurement model)
+**Meaning:** A mathematical description of what a sensor should read for a given robot state and world, plus how noisy or wrong it may be. Filters and SLAM use it to judge how well a measurement fits a guess.
+**Usage:** "The filter trusts the lidar too much, loosen the noise in the sensor model."
+**Related:** motion model, Bayes filter, Gaussian noise (normal distribution), covariance matrix
+**Plain:** A rule that predicts what a sensor ought to report and how much it might be off.
+**Simple:** If you stand two steps from a wall, you expect the tape to read about two steps, give or take.

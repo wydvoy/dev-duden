@@ -377,3 +377,451 @@
 **Related:** Structured Log, Cardinality, Traces, correlation ID
 **Plain:** Instead of many small notes there is one complete record of each process.
 **Simple:** One full patient file per visit instead of loose slips from every room.
+
+### observability (o11y)
+**Meaning:** How well you can understand what a system is doing from the data it emits, mainly metrics, logs and traces, including questions you didn't plan for. In operations it drives instrumentation, dashboards, alerting and incident debugging.
+**Usage:** "We can see the error rate but not why, that's an observability gap."
+**Related:** telemetry, distributed tracing, log aggregation, monitoring
+**Plain:** Being able to tell what is going on inside a running system by looking at what it reports. The "11" in o11y stands for the skipped letters.
+**Simple:** A patient who can be examined with a thermometer, heart monitor and notes, instead of guessing from outside.
+
+### telemetry
+**Meaning:** The metrics, logs, traces and profiles that services and infrastructure send out about their own behavior. Teams instrument code, collect the data through agents or collectors and decide what to keep, since volume drives cost.
+**Usage:** "The new service ships no telemetry, so we're blind when it breaks."
+**Related:** observability (o11y), OpenTelemetry, collector, sampling
+**Plain:** Measurements and messages that systems automatically send back so people can see how they are doing.
+**Simple:** A race car radioing its engine temperature and tire pressure to the pit crew.
+
+### distributed tracing
+**Meaning:** Recording a request's path across services as a tree of timed spans that share a trace ID. The ID travels with the request, often in a traceparent header, so you can see which hop is slow or failing.
+**Usage:** "Distributed tracing shows most of the time is spent waiting on the payment call."
+**Related:** span, root span and parent span, correlation ID (request ID), OpenTelemetry
+**Plain:** Following one user action through all the programs it passes, with the time each step took.
+**Simple:** Parcel tracking that shows every depot and how long the package sat in each.
+
+### span
+**Meaning:** One named, timed operation within a trace, such as an HTTP request or database query, with start and end time, status, attributes and a link to its parent.
+**Usage:** "Add a span around the cache lookup so it shows up in the trace."
+**Related:** distributed tracing, root span and parent span, trace ID, instrumentation
+**Plain:** A record of one step of a task: what it was, when it started, how long it took and whether it failed.
+**Simple:** One line on a timesheet inside a larger job.
+
+### root span and parent span
+**Meaning:** The root span is the first span of a trace, with no parent, and usually covers the whole request. A parent span is any span under which other spans were started, which gives the trace its tree shape.
+**Usage:** "The root span takes two seconds but its children only add up to half, something isn't instrumented."
+**Related:** span, distributed tracing, context propagation, waterfall view
+**Plain:** The main step that covers the whole task, and steps that contain smaller steps inside them.
+**Simple:** "Make dinner" is the top item. "Make sauce" sits under it and has "chop onions" under itself.
+
+### time series
+**Meaning:** A stream of timestamped values identified by a metric name and a set of labels. Every unique label combination is its own series, which determines memory use and cost in a monitoring system.
+**Usage:** "Adding a user ID label would create millions of time series."
+**Related:** metric label (label, dimension), cardinality, time series database (TSDB, InfluxDB), scrape interval
+**Plain:** One measurement recorded again and again over time, so you can draw it as a line.
+**Simple:** Your height marked on the door frame every birthday: one line of values for one person.
+
+### time series database (TSDB, InfluxDB)
+**Meaning:** A database optimized for appending timestamped measurements and querying them over time ranges, with compression, retention and downsampling. Prometheus has one built in, and InfluxDB is a standalone example.
+**Usage:** "Keep raw data in the TSDB for a couple of weeks and downsample the rest."
+**Related:** time series, Prometheus, retention policy, downsampling
+**Plain:** Storage made for huge numbers of readings that each have a time attached.
+**Simple:** A weather station's archive, arranged by time so that "last Tuesday" is quick to pull out.
+
+### metric label (label, dimension)
+**Meaning:** A key-value pair attached to a metric, such as status or region, that splits it into separate series you can filter and group. Labels with unbounded values, such as user IDs, overload the system.
+**Usage:** "Break the request counter down by a status label."
+**Related:** time series, cardinality, PromQL, log aggregation
+**Plain:** A tag on a measurement that lets you split it, for example successes and failures counted separately.
+**Simple:** Sorting receipts by store and by category so you can total any slice.
+
+### log aggregation
+**Meaning:** Shipping logs from many machines and containers into one central store with search, retention and access control. Agents collect and tag the lines, which keeps them available after a server or pod is gone.
+**Usage:** "The pod is deleted, but log aggregation still has its last messages."
+**Related:** log retention, ELK stack (Elasticsearch, Logstash, Kibana), Loki, Fluent Bit
+**Plain:** Gathering the diaries of all computers into one place where they can be searched together.
+**Simple:** Every branch sends its daybook to head office, so one search covers them all.
+
+### log level (debug, info, warn, error)
+**Meaning:** A severity mark on each log message that lets operators choose what to write and alert on. Running production at debug adds noise and cost and may expose data, so the level should be configurable at runtime or through settings.
+**Usage:** "Switch that service to debug for ten minutes, then back to info."
+**Related:** log line, log volume (log cost), syslog severity, structured logging
+**Plain:** A tag showing how serious a message is, used to decide which messages are kept.
+**Simple:** Sorting notes into "just so you know", "keep an eye on this" and "something broke".
+
+### log line
+**Meaning:** One entry in a log, typically with a timestamp, level, source and message. Structured formats such as JSON make fields searchable, while multi-line output like stack traces needs special handling by log collectors.
+**Usage:** "Give me the log line just before the crash."
+**Related:** log level (debug, info, warn, error), structured logging, log parsing (grok pattern), correlation ID (request ID)
+**Plain:** A single written note from a program saying what happened and when.
+**Simple:** One entry in a diary: date, time and what took place.
+
+### log parsing (grok pattern)
+**Meaning:** Turning free-text log lines into named fields for searching and graphing. Grok patterns are reusable named regular expressions used by Logstash and similar tools. A format change in the application can silently break them.
+**Usage:** "The grok pattern stopped matching after they changed the log format."
+**Related:** regular expression, structured logging, ELK stack (Elasticsearch, Logstash, Kibana), log line
+**Plain:** Cutting a text message into labeled pieces, such as time, address and result, so a computer can sort them.
+**Simple:** Reading handwritten order slips and typing each part into the right column of a spreadsheet.
+
+### log retention
+**Meaning:** The policy for how long logs are kept, often in tiers from fast searchable storage to cheap archive, then deleted. It balances debugging and audit needs against cost and data protection rules.
+**Usage:** "Log retention is two weeks, the incident was last month, it's gone."
+**Related:** log volume (log cost), log aggregation, log rotation, compliance
+**Plain:** The rule for how long records are stored before being thrown away.
+**Simple:** Keeping shop receipts for a set time, then shredding them.
+
+### log volume (log cost)
+**Meaning:** The amount of log data ingested per day, which often drives the bill for storage and indexing. It is controlled by log levels, dropping or sampling noisy lines and turning repetitive events into metrics.
+**Usage:** "One health check message makes up half our log volume, drop it at the collector."
+**Related:** log level (debug, info, warn, error), log retention, sampling, cardinality
+**Plain:** How much text the systems write each day. The more there is, the more it costs to store and search.
+**Simple:** Paying for a storage unit by the box: stop saving empty packaging.
+
+### correlation ID (request ID)
+**Meaning:** A unique value assigned to a request at the entry point, passed along in headers and written into every related log line. Searching for it gathers the whole story across services.
+**Usage:** "Send me the request ID from the error page and I'll pull all the logs."
+**Related:** distributed tracing, trace ID, structured logging, log aggregation
+**Plain:** A case number attached to one action, so all notes about it can be found together.
+**Simple:** The order number printed on the kitchen slip, the delivery bag and the receipt.
+
+### ELK stack (Elasticsearch, Logstash, Kibana)
+**Meaning:** A common log platform: Logstash ingests and transforms data, Elasticsearch stores and indexes it, and Kibana searches and visualizes it. Lightweight Beats or agents often ship the logs, and the vendor now calls the family the Elastic Stack.
+**Usage:** "Search Kibana first, every service ships its logs into the ELK stack."
+**Related:** log aggregation, log parsing (grok pattern), Loki, inverted index
+**Plain:** Three tools that work together: one collects and tidies records, one stores them for searching, one shows them on screen.
+**Simple:** A mailroom that opens and sorts letters, an archive with an index, and a reading desk with charts.
+
+### OpenSearch
+**Meaning:** An open-source search and analytics engine that began as a fork of Elasticsearch. Operations teams ship logs and other events into it, search them by text and fields, and build views in OpenSearch Dashboards. Running it means looking after nodes, shards and disk space.
+**Usage:** "The OpenSearch cluster turned yellow, some replica shards have no node to go to."
+**Related:** Elasticsearch, OpenSearch Dashboards, shard, log pipeline
+**Plain:** OpenSearch is free software that collects huge amounts of log messages from servers and lets you search them quickly, for example to find out why something broke last night.
+**Simple:** Like the search box in your email, but for millions of lines that your servers wrote about themselves.
+
+### Splunk
+**Meaning:** A commercial platform that collects logs and other machine data, indexes them and lets teams search them with its own query language, SPL. Infrastructure teams use it for troubleshooting, dashboards and alerts. Pricing tied to data volume or compute makes people careful about what they send.
+**Usage:** "Search Splunk for that request ID before you restart anything."
+**Related:** SPL, log aggregation, OpenSearch, forwarder
+**Plain:** Splunk is a paid product that gathers the records computers write about what they do, so people can search them and get warned about trouble.
+**Simple:** Like one giant, searchable diary that all the company's machines write into.
+
+### Datadog
+**Meaning:** A hosted monitoring service that receives metrics, logs and traces, usually through an agent installed on each host, and shows them in dashboards with alerts. The team doesn't run the monitoring servers itself, but pays by usage, so the number of hosts, custom metrics and log volume matters.
+**Usage:** "Someone added user IDs as a tag and our Datadog bill jumped."
+**Related:** agent, custom metrics, distributed tracing, cardinality
+**Plain:** Datadog is an online service that watches your servers and apps for you and tells you when something looks wrong. You pay for how much you watch.
+**Simple:** Like a security company that puts sensors in your building and runs the control room, so you don't staff your own.
+
+### New Relic and Dynatrace
+**Meaning:** Two commercial observability platforms best known for application performance monitoring. An agent inside or beside the application records response times, errors, database calls and service dependencies, so operations teams can see which part of a request is slow without writing all the instrumentation themselves.
+**Usage:** "Dynatrace shows the delay is in one database call, not in our code."
+**Related:** APM, instrumentation, distributed tracing, service map (service dependency graph)
+**Plain:** These are paid services that watch programs while they run and show where time is lost and where errors happen.
+**Simple:** Like a fitness tracker for software: it records while the program works and shows which part is struggling.
+
+### Sentry (error tracking)
+**Meaning:** An error tracking tool that receives exceptions from running applications, groups identical ones into one issue and stores the stack trace, release and context. Teams use it to notice new errors after a deployment and to see how many users they hit.
+**Usage:** "Sentry opened a new issue right after the release, with thousands of events from the checkout page."
+**Related:** stack trace, release, error rate, source map
+**Plain:** Sentry collects the crashes and errors a program runs into and sorts equal ones together, so developers see what breaks and how often.
+**Simple:** Like a help desk that puts a hundred complaints about the same broken elevator on one ticket with a counter.
+
+### Nagios and Zabbix
+**Meaning:** Two long-established monitoring systems for hosts, services and network devices. Nagios runs check plugins that report OK, warning, critical or unknown. Zabbix collects values through agents, SNMP and other methods, stores them and raises problems through triggers.
+**Usage:** "Zabbix says the backup server's disk is nearly full."
+**Related:** check plugin, SNMP monitoring (SNMP trap), Icinga and Checkmk, alert threshold
+**Plain:** These programs keep asking servers and devices whether they are fine, and send a warning when one is not.
+**Simple:** Like a night guard walking a fixed round, trying each door and reporting the one that is open.
+
+### Icinga and Checkmk
+**Meaning:** Monitoring systems with roots in the Nagios world. Icinga began as a Nagios fork and was later rewritten, and still uses Nagios-style check plugins. Checkmk grew up as an extension of Nagios and is known for discovering the services on a host automatically.
+**Usage:** "Run the service discovery in Checkmk, the new disk isn't monitored yet."
+**Related:** Nagios and Zabbix, check plugin, service discovery, alert routing and grouping
+**Plain:** Two tools that watch servers and services and warn you when one fails. Both grew out of an older, very widespread tool called Nagios.
+**Simple:** Like newer models of a proven smoke detector: same job, less fiddling to set up.
+
+### Uptime Kuma (uptime monitoring)
+**Meaning:** A self-hosted tool that checks at regular intervals whether websites, ports or hosts respond, records response times, sends notifications and can publish a status page. It should run somewhere other than the systems it watches, or it goes down with them.
+**Usage:** "Uptime Kuma pinged my phone before any user noticed the site was gone."
+**Related:** black-box monitoring, health endpoint (/healthz), status page, uptime
+**Plain:** A program you run yourself that keeps visiting your website and tells you the moment it stops answering.
+**Simple:** Like phoning a relative every minute and raising the alarm when nobody picks up.
+
+### Netdata
+**Meaning:** A monitoring agent that collects system and application metrics on a host at one-second resolution and shows them in ready-made dashboards with little setup. It is handy for watching a server live while a problem is happening, such as a short CPU or disk spike.
+**Usage:** "Open Netdata on that box, the spikes are too short for our one-minute graphs."
+**Related:** agent, CPU utilization (CPU usage), scrape interval, dashboard
+**Plain:** Netdata shows what a server is doing second by second, in charts that appear as soon as you install it.
+**Simple:** Like a slow-motion camera: it catches a quick stumble that a photo taken once a minute would miss.
+
+### SNMP monitoring (SNMP trap)
+**Meaning:** Using the Simple Network Management Protocol to read values from devices such as switches, printers and UPS units, which usually can't run a monitoring agent. The monitoring server polls them, and a device can also send a trap on its own when something happens.
+**Usage:** "The UPS sent an SNMP trap, we're running on battery."
+**Related:** MIB, OID, polling, community string
+**Plain:** SNMP, short for Simple Network Management Protocol, is a common language for asking office and network devices how they are doing. A trap is a warning the device sends by itself.
+**Simple:** Polling is the meter reader calling round. A trap is the alarm that rings without anyone asking.
+
+### black-box monitoring
+**Meaning:** Checking a system only from the outside, the way a user would: send a request and judge the answer, speed and certificate, without looking at internal metrics. It shows that something is broken for users but usually not why.
+**Usage:** "All the internal graphs look fine, but the black-box check can't log in."
+**Related:** white-box monitoring, synthetic monitoring, health endpoint (/healthz), symptom-based alerting
+**Plain:** Testing a service by using it like a customer, without looking inside.
+**Simple:** A mystery shopper walks into the store and tries to buy something, without ever seeing the stockroom.
+
+### latency
+**Meaning:** The time from sending a request to getting the response. In operations it is measured per service and endpoint, tracked as percentiles and used in alerts and service level objectives, ideally with successful and failed requests kept apart, since quick errors can make the numbers look good.
+**Usage:** "Latency on the API doubled right after we moved the database to another region."
+**Related:** percentile latency (p50, p95, p99), throughput (requests per second, RPS), tail latency, SLO
+**Plain:** Latency is how long you wait for a service to answer. Operations teams watch it closely, because a slow service feels broken.
+**Simple:** The wait between ordering a coffee and having it in your hand.
+
+### percentile latency (p50, p95, p99)
+**Meaning:** The response time that a given share of requests stay under. p50 is the median, while p95 and p99 mean 95 or 99 of every 100 requests were at least that fast. Dashboards and alerts use them to show the typical and the slow experience.
+**Usage:** "p50 is fine at 80 milliseconds, but p99 is over three seconds."
+**Related:** latency, tail latency, histogram_quantile, average hides outliers (mean vs percentile)
+**Plain:** If p95 is one second, 95 out of 100 visitors got an answer within one second and the other 5 waited longer.
+**Simple:** Line up 100 delivery times from fastest to slowest and read the 95th one.
+
+### tail latency
+**Meaning:** The response times of the slowest few requests, such as those beyond p99. It grows through queues, cold caches, pauses or one slow server, and it matters more when a single page needs many backend calls, because one slow call delays the whole page.
+**Usage:** "One node with a dying disk is causing all our tail latency."
+**Related:** percentile latency (p50, p95, p99), latency, hedged requests, bottleneck
+**Plain:** Tail latency is the waiting time of the unluckiest users. Most are served quickly, a few wait far longer.
+**Simple:** A group can only leave when the last friend arrives, so one late person delays everybody.
+
+### average hides outliers (mean vs percentile)
+**Meaning:** A mean response time can look healthy while a noticeable group of requests is very slow, because many fast ones pull the number down. That is why operations teams graph and alert on percentiles or full distributions instead of relying on the mean.
+**Usage:** "Don't show me the average, show me p99, the mean hides the timeouts."
+**Related:** percentile latency (p50, p95, p99), tail latency, heatmap panel
+**Plain:** An average can say everything is fine even though some people wait a very long time. Looking at the slowest group shows the truth.
+**Simple:** Nine guests get food in five minutes, one waits an hour. The average of about ten minutes describes nobody.
+
+### throughput (requests per second, RPS)
+**Meaning:** The amount of work a service finishes per unit of time, for web services usually counted in requests per second. It is used to size capacity and read load tests, and it stops rising once some resource is saturated, while latency keeps climbing.
+**Usage:** "We top out around 900 RPS, then the database connections run out."
+**Related:** latency, saturated resource (saturation), load test (k6, JMeter, Locust), headroom
+**Plain:** Throughput is how many requests a system gets done each second. RPS stands for requests per second.
+**Simple:** The number of cars a toll gate lets through each minute, no matter how long one car waited.
+
+### error rate
+**Meaning:** The share of requests that fail, for example with HTTP 5xx responses or timeouts, measured over a time window. It is one of the main signals for alerting and for judging whether a new deployment should be rolled back.
+**Usage:** "Error rate went from almost nothing to five percent after the rollout, roll it back."
+**Related:** error budget, latency, SLI (Service Level Indicator), rollback
+**Plain:** The error rate says how many attempts go wrong out of all attempts. A sudden rise means something broke.
+**Simple:** If 5 of every 100 letters come back undelivered, the error rate is 5 in 100.
+
+### saturated resource (saturation)
+**Meaning:** A CPU, disk, network link, connection pool or other resource that has more work than it can take right now, so requests queue or fail. Saturation is watched through signs such as queue length and waiting time, not only how busy the resource is.
+**Usage:** "The disk is saturated, the I/O queue just keeps growing."
+**Related:** CPU utilization (CPU usage), queue depth, bottleneck, headroom
+**Plain:** Something in the system is so full that new work has to wait in line.
+**Simple:** A parking garage with every space taken: the cars now queue at the entrance.
+
+### CPU utilization (CPU usage)
+**Meaning:** The share of time the processors spend doing work instead of idling, shown per core or for the whole machine. A high value isn't a problem by itself. It matters together with waiting tasks and rising latency, and one busy core can hide behind a low total.
+**Usage:** "CPU usage shows 12 percent overall, but one core is pinned at 100."
+**Related:** load average, saturated resource (saturation), CPU throttling, autoscaling
+**Plain:** CPU utilization says how busy a computer's processor, its central processing unit, is. It doesn't say on its own whether anyone has to wait.
+**Simple:** How much of the day a cashier is actually serving someone. Busy is fine until a line builds up.
+
+### metric baseline (normal level)
+**Meaning:** The usual range of a metric for a system, including daily and weekly patterns. Operators compare current values with it to judge whether a number is unusual, for instance after a deployment or during an incident.
+**Usage:** "Is that memory level bad, or is it just the baseline for this service?"
+**Related:** anomaly detection (metric anomalies), alert threshold, dashboard
+**Plain:** A baseline is what normal looks like. Without it, you can't tell whether a number is worrying.
+**Simple:** You only know you have a fever because you know your usual body temperature.
+
+### anomaly detection (metric anomalies)
+**Meaning:** Alerting on values that differ from a metric's learned or calculated normal pattern instead of crossing a fixed limit. It helps with traffic that changes by hour or weekday, but it can raise false alarms after legitimate changes such as a launch or a holiday.
+**Usage:** "The anomaly alert caught that night-time traffic had dropped to nearly zero."
+**Related:** metric baseline (normal level), alert threshold, false positive alert (noisy alert)
+**Plain:** The monitoring system learns what is usual and warns when something looks out of the ordinary.
+**Simple:** Your bank notices a purchase that doesn't fit your habits, even though the amount itself is small.
+
+### alert threshold
+**Meaning:** The limit a metric must cross, often for a set duration, before an alert fires, such as disk usage above 90 percent for ten minutes. Too tight a threshold creates noise, and too loose a one warns after users already feel the problem.
+**Usage:** "Raise the threshold or add a duration, this alert fires on every tiny spike."
+**Related:** flapping alert, false positive alert (noisy alert), metric baseline (normal level)
+**Plain:** A threshold is the line that, once crossed for long enough, makes the system send a warning.
+**Simple:** The fuel light that comes on when the tank drops below a certain mark.
+
+### alert routing and grouping
+**Meaning:** Rules that decide which team or channel receives an alert and bundle related alerts into one notification, for example by service or cluster. In Prometheus setups Alertmanager does this, and also removes duplicates and can mute alerts during known work.
+**Usage:** "Group by cluster, or one dead switch will page us forty times."
+**Related:** Alertmanager, alert silencing, pager (getting paged), on-call
+**Plain:** The warning system sends each alarm to the right people and combines related alarms, so one problem doesn't cause a flood of messages.
+**Simple:** A building alarm panel that calls the right caretaker once, instead of ringing everyone for every sensor.
+
+### symptom-based alerting
+**Meaning:** Paging people on what users actually experience, such as failed or slow requests, and not on every possible internal cause. Causes like high CPU stay visible on dashboards or become low-priority tickets. This cuts noise and still catches failures nobody predicted.
+**Usage:** "Page on checkout errors, not on CPU. Nobody cares about CPU if orders go through."
+**Related:** black-box monitoring, SLO, error rate, alert threshold
+**Plain:** Only wake someone when users are really affected, not every time a machine inside works hard.
+**Simple:** Call the doctor because the patient feels ill, not because their heart beat faster on the stairs.
+
+### flapping alert
+**Meaning:** An alert that keeps switching between firing and resolved in a short time, usually because the value hovers around the threshold or a component keeps restarting. Typical fixes are requiring a duration, using separate trigger and recovery levels, or repairing the unstable component.
+**Usage:** "That disk alert flapped all night, add some hysteresis."
+**Related:** alert threshold, hysteresis, false positive alert (noisy alert)
+**Plain:** A warning that keeps turning on and off, which annoys people and teaches them to ignore it.
+**Simple:** A porch light with a motion sensor that blinks all evening because a branch keeps swaying in front of it.
+
+### false positive alert (noisy alert)
+**Meaning:** An alert that fires although nothing needs human action. Frequent ones cause alert fatigue, so real problems get overlooked. Teams review pages regularly and tune, downgrade or delete the alerts that never led to anything.
+**Usage:** "We delete noisy alerts now; if nobody acted on it all month, it goes."
+**Related:** alert fatigue, alert threshold, flapping alert
+**Plain:** A false alarm from the monitoring system. Too many of them and people stop paying attention.
+**Simple:** A car alarm that goes off so often that the neighbors no longer look out of the window.
+
+### missing data (no data alert)
+**Meaning:** A metric or check result that stops arriving, which an ordinary threshold rule may silently treat as fine. The cause can be a crashed exporter, a network problem or a dead host, so important signals get their own rule that fires on absence.
+**Usage:** "The graph isn't flat at zero, there's no data at all, so the alert never fired."
+**Related:** Prometheus target down (up == 0), heartbeat, dead man's switch, alert threshold
+**Plain:** When a system stops sending measurements, silence can look like calm. A special warning reports that nothing is coming in.
+**Simple:** A hiker who agreed to text every evening: no message is itself the reason to worry.
+
+### rate() and increase()
+**Meaning:** PromQL functions for counters. rate() gives the average per-second growth over a time window, and increase() gives the total growth over it. Both adjust for counter resets and extrapolate to the window edges, so increase() can return fractions.
+**Usage:** "Don't graph the raw counter, wrap it in rate() over five minutes."
+**Related:** PromQL, counter, counter reset, instant vector and range vector
+**Plain:** Some measurements only count upward, like total requests. These two functions turn that total into speed per second or growth over a period.
+**Simple:** From a car's mileage counter you work out either your speed or how far you drove this week.
+
+### histogram_quantile
+**Meaning:** A PromQL function that estimates a percentile from histogram buckets, such as the 95th percentile of request duration. Because it interpolates within buckets, accuracy depends on how well the bucket boundaries fit the real values.
+**Usage:** "Use histogram_quantile on the rate of the buckets, and keep the le label when you sum."
+**Related:** PromQL, histogram, percentile latency (p50, p95, p99), rate() and increase()
+**Plain:** A calculation that estimates how fast most requests were, using only counts of how many fell into each time range.
+**Simple:** Knowing how many runners finished in each ten-minute block, you can estimate the time that beat 95 of every 100.
+
+### instant vector and range vector
+**Meaning:** The two main kinds of series selection in PromQL. An instant vector has one sample per series at a single moment. A range vector, written with a window such as [5m], has many samples per series and is the input for functions like rate().
+**Usage:** "You can't graph a range vector directly, put rate() around it."
+**Related:** PromQL, time series, rate() and increase()
+**Plain:** In the query language of the monitoring tool Prometheus, you can ask for the value now, or for all values collected over the last few minutes.
+**Simple:** One reading of a thermometer versus the list of readings from the last hour.
+
+### counter reset
+**Meaning:** The moment a counter starts again from zero, usually because the process restarted. Functions such as rate() and increase() detect the drop and compensate, which is why you apply them to each series before summing several of them.
+**Usage:** "Take the rate first and then sum, otherwise one restart looks like a huge spike."
+**Related:** counter, rate() and increase(), PromQL
+**Plain:** A running total goes back to zero when a program restarts. Monitoring tools have to notice this so the numbers don't come out wrong.
+**Simple:** A step counter that restarts at zero after a battery change: you didn't walk backwards.
+
+### downsampling (rollup)
+**Meaning:** Reducing old monitoring data to coarser intervals, such as hourly summaries, to save storage and speed up long-range queries. Short spikes disappear unless the rollup also keeps values like minimum and maximum.
+**Usage:** "We keep raw samples for two weeks and rollups for a year."
+**Related:** metrics retention (Prometheus retention), time series database, recording rule
+**Plain:** Old measurements are summarized, so they take less space. You keep the long-term picture but lose fine detail.
+**Simple:** Keeping monthly totals of your spending and throwing away the individual receipts.
+
+### metrics retention (Prometheus retention)
+**Meaning:** How long a monitoring system keeps samples before deleting them. A Prometheus server keeps data locally for a limited time, 15 days by default, set by time or size. Longer history usually goes to remote storage.
+**Usage:** "We can't compare with last quarter, our Prometheus retention is only two weeks."
+**Related:** downsampling (rollup), remote write, time series database
+**Plain:** Retention is how far back you can look. Older measurements are deleted to save disk space.
+**Simple:** A security camera that records over its oldest footage once the memory is full.
+
+### service discovery in Prometheus
+**Meaning:** The mechanism by which Prometheus finds its scrape targets automatically from sources such as Kubernetes, cloud provider APIs, DNS or files. Relabeling rules then filter targets and set their labels, so new instances are monitored without editing a static list.
+**Usage:** "The pod isn't scraped because the relabel rule drops everything without our annotation."
+**Related:** scrape target, relabeling, exporter, Prometheus target down (up == 0)
+**Plain:** The monitoring system finds out by itself which servers and programs exist right now, so nobody has to type them into a list.
+**Simple:** A class register that updates itself when pupils join or leave.
+
+### Prometheus target down (up == 0)
+**Meaning:** Prometheus records a metric called up for every target, with 1 for a successful scrape and 0 for a failed one. A 0 can mean the process is dead, but also a wrong port, a firewall rule, a timeout or a broken metrics endpoint.
+**Usage:** "Alert on up == 0 for five minutes, that catches crashed exporters."
+**Related:** scrape target, exporter, missing data (no data alert), service discovery in Prometheus
+**Plain:** The monitoring system tried to collect numbers from a program and got no usable answer. That is often the first sign that something is down.
+**Simple:** Taking attendance: a missing answer means either the pupil is absent or didn't hear you.
+
+### high churn (series churn)
+**Meaning:** A constant turnover of time series, where old ones stop and new ones appear, for example because labels contain pod names, build IDs or request IDs. It bloats the index and memory use of the metrics database even if the number of active series looks stable.
+**Usage:** "Every deploy creates a new set of series, the churn is eating Prometheus' memory."
+**Related:** cardinality, label, time series database, relabeling
+**Plain:** The monitoring database keeps getting brand-new measurement lines that live only briefly, which wastes memory.
+**Simple:** Opening a fresh folder for every single visit instead of one folder per customer fills the cabinet fast.
+
+### Prometheus federation
+**Meaning:** A setup where one Prometheus server scrapes selected series from other Prometheus servers through their /federate endpoint. It is typically used to collect aggregated metrics from several clusters into a global view, not to copy all raw data.
+**Usage:** "The global server only federates the recording rules, not every pod metric."
+**Related:** recording rule, remote write, scrape target, Thanos
+**Plain:** One central monitoring server collects summary numbers from several smaller ones.
+**Simple:** Each branch sends headquarters its daily totals, not every single receipt.
+
+### Grafana panel
+**Meaning:** One building block of a Grafana dashboard, such as a graph, single number, table or heatmap, with its own query and display settings. Panels can have units, thresholds and links that help whoever is on call read them quickly.
+**Usage:** "Add a panel for queue depth next to the error rate."
+**Related:** Grafana data source, Grafana variable (dashboard template variable), heatmap panel, dashboard
+**Plain:** One chart or number box on a monitoring screen.
+**Simple:** One gauge on a car's dashboard, showing just one thing such as speed or fuel.
+
+### Grafana variable (dashboard template variable)
+**Meaning:** A placeholder in a Grafana dashboard, shown as a dropdown for values such as environment, cluster or host. Queries refer to it, so choosing another value updates the panels that use it, and one dashboard can serve many systems.
+**Usage:** "Add a namespace variable instead of copying the dashboard for each team."
+**Related:** Grafana panel, Grafana data source, label
+**Plain:** A dropdown menu at the top of a monitoring screen that switches the charts to another server or environment.
+**Simple:** One world clock app where you pick the city, instead of a separate clock for each one.
+
+### Grafana data source
+**Meaning:** A configured connection from Grafana to a system it can query, such as Prometheus, Loki or a SQL database. Grafana doesn't store the measurements itself; each panel sends its query to a data source and draws the result.
+**Usage:** "The panels are empty because the dashboard points at the staging data source."
+**Related:** Grafana panel, Prometheus, Loki, provisioning
+**Plain:** The place Grafana, a tool for drawing charts, gets its numbers from.
+**Simple:** A screen shows nothing of its own; the cable you plug in decides what appears on it.
+
+### Grafana Alloy (Promtail successor)
+**Meaning:** Grafana's collector for telemetry, built as a distribution of the OpenTelemetry Collector. It gathers logs, metrics, traces and profiles, processes them and forwards them to backends such as Loki or Prometheus. It replaces older agents, including Promtail for shipping logs.
+**Usage:** "We're moving the Promtail configs over to Alloy."
+**Related:** OpenTelemetry Collector, Loki, Promtail, Vector (log pipeline)
+**Plain:** A small program installed on servers that picks up their messages and measurements and sends them to the monitoring system.
+**Simple:** A mail carrier who collects letters, parcels and postcards in one round instead of sending three people.
+
+### Vector (log pipeline)
+**Meaning:** An open-source tool written in Rust that collects logs and metrics, transforms them and ships them to one or more destinations. Pipelines are configured as sources, transforms and sinks, and are often used to filter or reshape data before paying to store it.
+**Usage:** "Drop the debug lines in Vector before they ever reach the index."
+**Related:** log aggregation, Grafana Alloy (Promtail successor), Fluent Bit, OpenTelemetry Collector
+**Plain:** A program that picks up log messages from servers, cleans them up and passes them on to where they are stored.
+**Simple:** A sorting belt that removes junk mail and puts the rest into the right bins.
+
+### flame graph
+**Meaning:** A chart of sampled stack traces where each box is a function, boxes above are the functions it called, and width shows how often it appeared in samples. In operations it is used to find what burns CPU time on a live server.
+**Usage:** "The flame graph shows half the CPU goes into JSON serialization."
+**Related:** profiling, perf, continuous profiling, stack trace
+**Plain:** A picture that shows which parts of a program use the most processing time. The wider a bar, the more time it took.
+**Simple:** A household budget drawn as stacked bars: the widest bar is where the money really goes.
+
+### service map (service dependency graph)
+**Meaning:** A diagram of which services, databases and external APIs call each other, often generated from traces and annotated with request rate, errors and latency. During an incident it helps find where a failure starts and who else it affects.
+**Usage:** "Check the service map, three things depend on that auth service."
+**Related:** distributed tracing, microservices, correlated failure
+**Plain:** A drawing that shows which parts of a system talk to which, and where trouble spreads.
+**Simple:** A subway map where a closed station lights up and you see which lines are cut off.
+
+### baggage (OpenTelemetry baggage)
+**Meaning:** Key-value pairs that travel with a request from service to service, usually in HTTP headers, so later services can read them, such as a tenant or test flag. Baggage isn't added to spans automatically, and since it may reach other systems it shouldn't hold secrets.
+**Usage:** "Put the tenant ID in baggage so every downstream service can tag its metrics."
+**Related:** context propagation, span, OpenTelemetry, trace ID
+**Plain:** Small notes attached to a request that go along as it passes from one program to the next.
+**Simple:** A luggage tag that every airport on the route can read, so nothing private belongs on it.
+
+### instrumentation
+**Meaning:** Adding the means for a running system to report on itself: code or libraries that emit metrics, logs and traces, or agents that attach automatically. Without it, operators can only guess what happens inside a service.
+**Usage:** "The new service has no instrumentation, we're flying blind."
+**Related:** OpenTelemetry, exporter, distributed tracing, observability
+**Plain:** Building measuring points into software, so you can see from outside how it is doing.
+**Simple:** Fitting a water meter and pressure gauges to pipes so you don't have to guess where the problem is.
+
+### health endpoint (/healthz)
+**Meaning:** A URL that a service answers to say whether it can work, polled by load balancers, orchestrators and monitors. A liveness check should stay simple. Making it depend on the database can restart every healthy instance when only the database is down.
+**Usage:** "The load balancer dropped the node because /healthz started returning 503."
+**Related:** liveness probe, readiness probe, load balancer, black-box monitoring
+**Plain:** A special web address where a program answers "I'm fine" or "I'm not", so other systems know whether to send it work.
+**Simple:** Knocking on a door and waiting for "come in" before sending a visitor through.
+
+### heatmap panel
+**Meaning:** A chart with time on one axis, value ranges such as latency buckets on the other and color for how many samples fall into each cell. It shows how a whole distribution changes, including a second slow group that averages and single percentile lines blur.
+**Usage:** "The latency heatmap has two bands, so some requests are taking a different path."
+**Related:** histogram, percentile latency (p50, p95, p99), Grafana panel
+**Plain:** A colored grid that shows over time how many requests were fast and how many were slow.
+**Simple:** A calendar where darker days mean more visitors, so busy patterns jump out at a glance.

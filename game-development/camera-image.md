@@ -179,3 +179,38 @@
 **Related:** radial blur, field of view (FOV), screen shake, juice (game juice)
 **Plain:** Lines and camera tricks that make the player feel they are going very fast, like streaks rushing past the edges of the screen.
 **Simple:** Like the streaks drawn behind a running cartoon character to show how fast they go.
+
+### LUT for color grading (color lookup table)
+**Meaning:** A small texture or table that maps each input color to an output color. Artists grade a screenshot in an image editor, export the result as a LUT and the game applies that look to every frame at low cost.
+**Usage:** "Swap the LUT when the player enters the cave to get that cold blue mood."
+**Related:** color grading, post-processing, tone mapping, color space
+**Plain:** A color translation chart. The game looks up every color in it and shows the replacement, which gives the whole picture a certain mood.
+**Simple:** A paint shop chart saying every warm red becomes dusty orange. The painter doesn't think about it, just looks it up.
+
+### post-processing (post effects)
+**Meaning:** Effects applied to the rendered frame before it is shown, such as bloom, color grading, ambient occlusion, depth of field and motion blur. They shape a game's look but cost GPU time, especially on weaker devices.
+**Usage:** "Turn off post-processing on the low preset and see how many frames we get back."
+**Related:** bloom, color grading, LUT for color grading, render pipeline
+**Plain:** Finishing touches added to each picture after the game has drawn it, like a filter on a phone photo.
+**Simple:** A bakery decorates the cake after it leaves the oven. The cake is done, but icing changes how it looks.
+
+### HDR display output (HDR10, paper white)
+**Meaning:** Sending a wider brightness and color range to HDR screens, often in the HDR10 format. Paper white sets how bright ordinary content such as menus appears, and games usually offer calibration screens for it and for peak brightness.
+**Usage:** "The HUD is blinding on HDR, lower the paper white value."
+**Related:** tone mapping, color space, calibration, peak brightness
+**Plain:** HDR means high dynamic range. Compatible screens can show brighter highlights and richer colors, and the player adjusts the game to suit their screen.
+**Simple:** A piano with more keys can play higher and lower, but you still decide how loud the normal melody should sound.
+
+### contrast and saturation
+**Meaning:** Contrast is the difference between dark and light areas, and saturation is how strong colors are. Games use them to set mood and to make players, enemies and items stand out from the background.
+**Usage:** "Desaturate the background a bit so the pickups actually pop."
+**Related:** color grading, readability, value, color theory
+**Plain:** How different the dark and bright parts look, and how vivid the colors are. Both affect how easily you spot important things.
+**Simple:** A yellow raincoat on a gray street is found at once. The same coat in a field of sunflowers gets lost.
+
+### washed-out colors (double gamma, wrong color space)
+**Meaning:** A pale or too dark image caused by a color conversion applied twice or skipped, for example sRGB textures treated as linear or gamma correction added again. Checking texture flags and the output color space usually fixes it.
+**Usage:** "Everything looks milky in the build, I think we're applying gamma twice."
+**Related:** linear color space, sRGB, gamma correction, color space
+**Plain:** The picture looks faded or murky because the game translated its colors once too often or not at all.
+**Simple:** Converting a price into another currency and then converting the result again: each step is valid, but doing it twice gives nonsense.

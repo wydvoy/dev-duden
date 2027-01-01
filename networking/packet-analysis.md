@@ -448,3 +448,178 @@
 **Related:** network automation, router, BGP, virtual switch
 **Plain:** A practice network that exists only as software, where mistakes hurt nobody.
 **Simple:** A model railway of the real line, where you test a new timetable without stranding passengers.
+
+### packet sniffer
+**Meaning:** A tool that captures traffic passing a network interface so it can be inspected, such as Wireshark or tcpdump. On switched networks it mostly sees its own host's traffic unless traffic is mirrored to it. Use it only where authorized.
+**Usage:** "Put a sniffer on the server and see whether the reply ever goes out."
+**Related:** Wireshark, tcpdump, promiscuous mode, port mirroring
+**Plain:** A program that records the data going over a network so you can look at it and find problems.
+**Simple:** A security camera for data: it records what passes so you can replay it later.
+
+### packet capture (trace)
+**Meaning:** A saved recording of network packets with timestamps, commonly in pcap or pcapng format. It can contain passwords, tokens and personal data, so filter it and share it with care.
+**Usage:** "Send me a packet capture from both ends taken at the same time."
+**Related:** pcap, capture filter, Wireshark, snapshot length
+**Plain:** A file holding a recording of network messages, which can be examined later.
+**Simple:** A recording of a phone call that you can rewind to find where the misunderstanding happened.
+
+### protocol dissector
+**Meaning:** A module in Wireshark that decodes the bytes of one protocol into named fields shown in the packet details. Custom protocols can get their own dissector, for example written in Lua.
+**Usage:** "Write a little Lua dissector, reading our protocol in hex is killing me."
+**Related:** Wireshark, Lua, Decode As, packet details pane
+**Plain:** The part of an analysis tool that translates raw bytes into labeled pieces a person can read.
+**Simple:** A form template laid over a string of digits, showing which ones are the date and which the amount.
+
+### hex dump
+**Meaning:** A display of raw packet bytes as hexadecimal numbers, usually with offsets and a text column beside them. It is used when a field is decoded wrongly or a custom protocol has no dissector.
+**Usage:** "Look at the hex dump, the length field is in the wrong byte order."
+**Related:** hexadecimal, byte order, protocol dissector, tcpdump
+**Plain:** The exact bytes of a network message written out as numbers and letters, with readable text next to them.
+**Simple:** Spelling out a word letter by letter when someone may have misheard it.
+
+### bad TCP (black packets in Wireshark)
+**Meaning:** Wireshark's default coloring rule that marks TCP analysis findings, such as retransmissions, duplicate acknowledgments and lost segments, as dark rows. They are hints to investigate, and some come from how or where the capture was taken.
+**Usage:** "There's a wall of black lines, mostly retransmissions, so something is dropping packets."
+**Related:** retransmission, duplicate ACK, coloring rules, Expert Information
+**Plain:** The dark lines in the analysis tool point to data that had to be resent or went missing.
+**Simple:** Red marks in a teacher's correction: look there first, though not every mark is a serious mistake.
+
+### Expert Information (Wireshark)
+**Meaning:** A Wireshark window that collects the anomalies it noticed in a capture, grouped by severity, such as retransmissions, resets, zero windows and malformed packets. Clicking an entry leads to the packets.
+**Usage:** "Open Expert Information first, it'll tell you if there are zero window warnings."
+**Related:** bad TCP, zero window, TCP reset, malformed packet
+**Plain:** A summary list of suspicious things the tool found in the recording, so you don't read every line.
+**Simple:** A car's diagnostic readout that lists the warnings instead of making you inspect every part.
+
+### I/O graph (Wireshark)
+**Meaning:** A Wireshark chart of packets or bytes over time, with optional filtered lines such as only retransmissions. It shows bursts, stalls and gaps that are hard to spot in the packet list.
+**Usage:** "The I/O graph shows throughput dropping to zero every thirty seconds."
+**Related:** throughput, retransmission, display filter, Wireshark
+**Plain:** A chart showing how much data flowed at each moment in the recording.
+**Simple:** A heart rate chart: the dips and spikes jump out at once.
+
+### decrypting TLS in Wireshark (SSLKEYLOGFILE)
+**Meaning:** Having a client you control write its TLS session secrets to the file named by SSLKEYLOGFILE, then pointing Wireshark's TLS settings at that file. Browsers such as Firefox and Chrome and some libraries support it. The file is sensitive and belongs in test setups only.
+**Usage:** "Set SSLKEYLOGFILE, reproduce the call and you can read the HTTP inside the capture."
+**Related:** TLS, session key, HTTPS, packet capture
+**Plain:** Your own test program saves the keys of its encrypted chats, so you can read your own recording.
+**Simple:** Keeping a copy of the key to your own locked box so you can check later what you put in.
+
+### remote capture (SSH to Wireshark)
+**Meaning:** Running tcpdump on a server over SSH and piping the packets into Wireshark on your own computer, or using Wireshark's sshdump. Exclude the SSH traffic itself in the capture filter, or the capture feeds on itself.
+**Usage:** "Just pipe tcpdump over SSH into Wireshark, no need to copy files around."
+**Related:** tcpdump, SSH, capture filter, sshdump
+**Plain:** Recording network traffic on a faraway server while watching it live on your own screen.
+**Simple:** A camera in another building with the monitor on your desk.
+
+### ring buffer capture
+**Meaning:** Recording into a fixed number of files of limited size or duration, overwriting the oldest. It can run for days to catch a rare fault without filling the disk, and you stop it soon after the problem shows.
+**Usage:** "Leave a ring buffer capture running and stop it when the timeout happens again."
+**Related:** tcpdump, dumpcap, capture filter, intermittent connection
+**Plain:** Recording that keeps only the most recent stretch, throwing away older parts as it goes.
+**Simple:** A dashboard camera that records over old footage until something worth keeping happens.
+
+### snapshot length (snaplen)
+**Meaning:** The maximum number of bytes saved from each packet during a capture. A short length keeps headers, saves space and exposes less content, but cut-off payloads cannot be decoded later.
+**Usage:** "Set a small snaplen, we only care about the TCP headers."
+**Related:** tcpdump, packet capture, payload, header
+**Plain:** A setting for how much of each message the recorder keeps.
+**Simple:** Photocopying only the envelope and first lines of each letter instead of every page.
+
+### payload vs metadata analysis
+**Meaning:** Payload analysis reads what was actually sent. Metadata analysis uses who talked to whom, when, how often and how much, which still works on encrypted traffic and raises fewer, though real, privacy concerns.
+**Usage:** "It's all TLS, so we'll work from metadata: endpoints, timing and volume."
+**Related:** flow records, NetFlow, TLS, packet capture
+**Plain:** Either you look inside the messages, or only at the outside facts such as sender, time and size.
+**Simple:** A mail carrier can tell who writes to whom and how often without opening a single envelope.
+
+### Zeek
+**Meaning:** An open source network monitoring framework that watches traffic and writes structured logs of connections, DNS queries, HTTP requests, certificates and more. Its scripting language allows custom detection.
+**Usage:** "Check the Zeek connection log, it shows who talked to that address last week."
+**Related:** packet capture, flow records, intrusion detection system, port mirroring
+**Plain:** A program that watches network traffic and writes a tidy diary of who did what.
+**Simple:** Instead of keeping all the video, a guard writes down each visit with time and destination.
+
+### ntopng
+**Meaning:** A web-based traffic monitoring tool that shows which hosts, protocols and connections are using the network, live and over time, from captured packets or flow data.
+**Usage:** "Open ntopng and see which host is pushing all that traffic."
+**Related:** top talkers, NetFlow, port mirroring, iftop
+**Plain:** A dashboard in the browser showing which devices are using the network and how much.
+**Simple:** An electricity meter for each appliance, so you see which one is drawing the power.
+
+### iftop and nethogs
+**Meaning:** Two Linux terminal tools for live bandwidth. iftop lists traffic between pairs of hosts on an interface, while nethogs groups it by process, showing which program uses the connection. Both usually need root.
+**Usage:** "Run nethogs and you'll see which process is hogging the upload."
+**Related:** bandwidth, top talkers, lsof, bmon
+**Plain:** Two live displays that show who is using the network right now, by destination or by program.
+**Simple:** One lists the phone numbers being called, the other which family member is on the line.
+
+### bmon and vnStat
+**Meaning:** bmon shows current receive and transmit rates per interface in the terminal. vnStat keeps lightweight long-term totals by hour, day and month from the system's interface counters, without capturing packets.
+**Usage:** "vnStat says we moved far more data this month, and bmon shows it's still going."
+**Related:** interface counters, bandwidth, data cap, iftop
+**Plain:** One tool shows how fast data is moving now, the other keeps count of how much moved over weeks.
+**Simple:** A car's speedometer and its mileage counter.
+
+### port scan
+**Meaning:** Sending connection attempts to a range of ports on a host to learn which services answer. Administrators use it to audit their own systems, and unexpected scans show up in firewall logs. Scan only with permission.
+**Usage:** "Do a port scan of the new server and make sure only 22 and 443 answer."
+**Related:** nmap, open port, firewall, intrusion detection system
+**Plain:** Checking which numbered doors on a computer have a program answering behind them.
+**Simple:** Walking down your own building's hallway and checking which doors were left unlocked.
+
+### nmap port states (open, closed, filtered)
+**Meaning:** Nmap's verdicts on a port. Open means a program accepted the probe, closed means the host answered that nothing listens, and filtered means a firewall or silence prevented a conclusion.
+**Usage:** "It says filtered, not closed, so a firewall is eating the packets."
+**Related:** nmap, TCP reset, firewall, port scan
+**Plain:** The scanner reports whether a door is open, clearly shut, or hidden behind something that stops it finding out.
+**Simple:** You knock: someone opens, someone says "nobody by that name", or there is only silence.
+
+### banner grabbing
+**Meaning:** Reading the greeting or headers a service sends on connection, which may name the software and version. Defenders use it for inventory and trim such details, though patching matters far more than hiding.
+**Usage:** "The banner still advertises an ancient SSH version, is that box really that old?"
+**Related:** port scan, service detection, netcat, vulnerability scanner
+**Plain:** Noting how a program introduces itself when you connect, which can reveal what it is and how old.
+**Simple:** A shop assistant's name badge that also lists where they trained.
+
+### network discovery scan (ping sweep)
+**Meaning:** Probing every address in a range to find which devices respond, with ping, ARP or TCP probes. It builds an inventory and reveals unknown devices, but hosts that ignore ping can be missed.
+**Usage:** "Do a ping sweep of the subnet and compare it with our asset list."
+**Related:** nmap, ARP, asset inventory, subnet
+**Plain:** Checking every address in a network to see which ones are in use.
+**Simple:** Ringing every doorbell on the street and noting who answers.
+
+### Angry IP Scanner and Fing
+**Meaning:** Easy graphical tools that list the devices on a local network with their addresses and often names, hardware vendors and open ports. Angry IP Scanner is a desktop program, Fing is best known as a phone app.
+**Usage:** "Open Fing and find out which IP the new camera got."
+**Related:** network discovery scan, MAC address, DHCP lease, nmap
+**Plain:** Simple apps that show everything currently connected to your network.
+**Simple:** A roll call that reads out who is in the room right now.
+
+### masscan and zmap
+**Meaning:** Scanners built to probe huge address ranges very quickly by sending packets without keeping full connection state. They serve research and inventory, and their rate can overload equipment, so scan only permitted ranges and throttle them.
+**Usage:** "Limit the rate in masscan, or you'll knock over the office firewall."
+**Related:** port scan, nmap, rate limiting, attack surface
+**Plain:** Very fast tools that check enormous numbers of addresses to see which ones respond.
+**Simple:** Dropping reply cards into thousands of mailboxes and only noting which ones write back.
+
+### Shodan
+**Meaning:** A search engine that scans the internet and indexes which devices and services answer, with their banners. Defenders search their own address ranges to find exposed databases, cameras or control systems they did not mean to publish.
+**Usage:** "Check Shodan for our address range, I want to know what's visible from outside."
+**Related:** banner grabbing, attack surface, port scan, exposed service
+**Plain:** A search site that lists devices reachable from the internet, not web pages.
+**Simple:** A list of which buildings have doors facing the street, where owners can look up their own.
+
+### top talkers
+**Meaning:** The hosts, conversations or applications producing the most traffic over a period, ranked from flow data or captures. It is the quick way to learn what is filling a link.
+**Usage:** "The top talkers report shows one backup server using most of the uplink."
+**Related:** NetFlow, ntopng, bandwidth, iftop
+**Plain:** A ranking of who uses the most of the network.
+**Simple:** The phone bill sorted by who talked the longest.
+
+### latency percentile (p95, p99)
+**Meaning:** The delay that a given share of measurements stays at or below: p95 of 80 ms means 95 percent took 80 ms or less. It reveals the slow tail that an average hides.
+**Usage:** "The average is 20 milliseconds, but p99 is over a second, someone is suffering."
+**Related:** tail latency, jitter, median, network baseline
+**Plain:** A way of saying how slow the slower cases are, not just the typical one.
+**Simple:** If 99 of 100 deliveries arrive within two days, p99 is two days. One still took longer.

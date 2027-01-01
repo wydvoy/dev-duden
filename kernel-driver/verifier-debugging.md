@@ -242,3 +242,157 @@
 **Related:** kernel debugger (KD), bcdedit debug settings (bcdedit /debug, /dbgsettings, testsigning), Live Kernel Debugging
 **Plain:** The cable or network connection used to link a debugging computer to the computer being tested.
 **Simple:** Like the phone line between a mechanic's laptop and a car: slow dial-up or fast cable, but it must be connected first.
+
+### kernel debugger (kd)
+**Meaning:** A debugger that controls a whole running operating system, usually from another machine. It can stop all processors, set breakpoints in drivers and inspect memory and kernel objects. kd is the Windows console version, sharing its engine with WinDbg.
+**Usage:** "Attach kd to the test box and break before the driver's start routine runs."
+**Related:** WinDbg, two-machine debugging (host and target), KGDB, breakpoint
+**Plain:** A tool that can freeze an entire computer system and let you look inside it.
+**Simple:** Pausing a whole movie set so you can walk around and check every prop in place.
+
+### Microsoft public symbol server
+**Meaning:** Microsoft's online service from which debuggers download public symbol files for Windows binaries, so addresses resolve to function names. It is configured in the symbol path, usually with a local cache folder.
+**Usage:** "The stack is just offsets, point your symbol path at the public server and reload."
+**Related:** PDB file, symbol path, WinDbg, .reload
+**Plain:** An online library that turns raw memory addresses in Windows into readable names.
+**Simple:** A phone directory that turns an unknown number on your screen into a name.
+
+### two-machine debugging (host and target)
+**Meaning:** Running the debugger on one computer, the host, while the system under test, the target, runs the driver. They connect over network, USB or serial. A breakpoint freezes the target without freezing your tools.
+**Usage:** "Set up network debugging from your host to the target and never debug the driver on your work PC."
+**Related:** kernel debugger (kd), KDNET, debugging in a virtual machine, bcdedit
+**Plain:** One computer watches and controls another, so you can still work when the tested one is frozen.
+**Simple:** A surgeon operates while a separate person reads the monitors, which keep working whatever happens on the table.
+
+### debugging in a virtual machine
+**Meaning:** Using a virtual machine as the target for driver development, with the debugger on the host. Crashes are harmless and snapshots make recovery quick. Real hardware behavior, such as power transitions and device timing, still needs testing on physical machines.
+**Usage:** "Do the first load tests in a VM, move to the lab machine once the card is involved."
+**Related:** VM snapshot before loading a driver, two-machine debugging (host and target), KDNET, PCI passthrough
+**Plain:** Testing a driver in a simulated computer, so a crash doesn't take down your real one.
+**Simple:** Practicing on a flight simulator: crashing is fine, though it never feels exactly like the real plane.
+
+### VM snapshot before loading a driver
+**Meaning:** Saving the virtual machine's state right before installing or loading an untested driver, so you can return to it after a crash, corrupted system or boot loop instead of reinstalling.
+**Usage:** "Take a snapshot first, this build might leave the guest stuck in a boot loop."
+**Related:** debugging in a virtual machine, boot-start driver, checkpoint
+**Plain:** A save point made before trying something risky, which you can jump back to.
+**Simple:** Saving your game just before the boss fight.
+
+### !irql, !irp and !devstack
+**Meaning:** WinDbg kernel debugger commands. !irql shows the saved interrupt request level, !irp displays a request packet and its stack locations, and !devstack shows the stack of device objects a request passes through.
+**Usage:** "Run !irp on the stuck one, then !devstack to see which filter is holding it."
+**Related:** IRP, IRQL, device stack, WinDbg
+**Plain:** Three debugger commands for checking urgency level, a pending request and the chain of drivers handling it.
+**Simple:** Asking how urgent a case is, reading its file and listing every desk it has to cross.
+
+### !locks and !deadlock
+**Meaning:** WinDbg commands for lock problems. !locks lists held ERESOURCE locks with owners and waiters. !deadlock shows lock hierarchy violations found by Driver Verifier's deadlock detection, which has to be enabled beforehand.
+**Usage:** "Everything hangs, !locks shows two threads each owning the resource the other wants."
+**Related:** ERESOURCE, Driver Verifier, deadlock, !thread
+**Plain:** Commands that show who holds which lock, to find parts waiting on each other forever.
+**Simple:** Drawing who is waiting for whom at a four-way stop where no car can move.
+
+### !drvobj and !object
+**Meaning:** WinDbg commands. !drvobj shows a driver object, its device objects and, with extra flags, its dispatch routines. !object looks up an object by address or name in the object manager namespace and shows its type and reference counts.
+**Usage:** "Use !drvobj with flag 2 to see which dispatch entries the driver actually filled."
+**Related:** driver object (DRIVER_OBJECT), object manager, dispatch routine, WinObj
+**Plain:** Debugger commands to look up a loaded driver and the named things the system keeps.
+**Simple:** Looking up a company's switchboard list to see which department answers which call.
+
+### ba (hardware breakpoint)
+**Meaning:** The WinDbg command that sets a processor breakpoint on access to an address: execute, write, or read and write, over a small size. It catches the exact instruction that changes a value. The processor offers only a few such breakpoints.
+**Usage:** "Set ba w8 on the field and see who overwrites it."
+**Related:** memory corruption, breakpoint, WinDbg, debug registers
+**Plain:** It stops the system the moment a particular spot in memory is touched.
+**Simple:** A motion sensor on one drawer that sounds the moment anybody opens it.
+
+### break on load (sxe ld)
+**Meaning:** A WinDbg setting that breaks into the debugger when a named module loads. With sxe ld:mydriver.sys you get control before the driver's entry point runs, so you can set breakpoints in its initialization.
+**Usage:** "Do sxe ld for the driver, otherwise DriverEntry is long gone before you set the breakpoint."
+**Related:** DriverEntry, WinDbg, deferred breakpoint (bu)
+**Plain:** An instruction to pause everything as soon as a certain driver appears, before it does anything.
+**Simple:** Asking the doorman to stop a particular visitor at the entrance so you can follow from the first step.
+
+### GDB with vmlinux
+**Meaning:** Source-level debugging of a Linux kernel with GDB using the uncompressed vmlinux file with debug info, connected through KGDB or an emulator's GDB stub. Module symbols must be loaded at their runtime addresses.
+**Usage:** "Start QEMU with the gdb stub, load vmlinux and break in your probe function."
+**Related:** KGDB, KASLR (kernel address space layout randomization), QEMU, lx-symbols
+**Plain:** Stepping through the Linux core line by line, using the build file that still holds the names.
+**Simple:** Following a route with the fully labeled map, not the blank one shipped in the glovebox.
+
+### addr2line (objdump on a module)
+**Meaning:** Tools that map an address or function offset from a crash trace back to source. addr2line prints the file and line from a binary with debug info, and objdump -dS shows the instructions of a module mixed with source.
+**Usage:** "The oops says myfunc plus 0x4c, feed that to faddr2line with the .ko to get the line."
+**Related:** kernel oops, debug symbols, decode_stacktrace.sh, GDB with vmlinux
+**Plain:** A way to turn a cryptic position in a crash report into the exact line of code.
+**Simple:** Turning map coordinates into a street address you can walk to.
+
+### DebugView
+**Meaning:** A Sysinternals tool that displays debug output from user programs and, with kernel capture enabled, messages drivers print with DbgPrint and related calls. DbgPrintEx messages may be hidden by the component's filter mask.
+**Usage:** "Nothing shows in DebugView until you enable kernel capture and set the print filter."
+**Related:** DbgPrintEx, debug print filter, WinDbg, logging level (pr_err, loglevel)
+**Plain:** A window that shows the notes drivers write while running, without a full debugger.
+**Simple:** A baby monitor: you hear what's going on inside without walking into the room.
+
+### Windows Performance Analyzer (WPA, xperf)
+**Meaning:** The tool for examining Windows event traces recorded with xperf or Windows Performance Recorder. For drivers it shows time spent in interrupt service routines and DPCs per module, with stacks, which reveals latency problems.
+**Usage:** "The WPA DPC table shows our module running for several milliseconds at a time."
+**Related:** ETW, DPC, LatencyMon, Windows Performance Recorder
+**Plain:** A program that draws graphs of where the computer's time went, based on a recording.
+**Simple:** Reviewing a stopwatch log of a relay race to see which runner held the baton too long.
+
+### LatencyMon
+**Meaning:** A third-party Windows utility that measures how long interrupt routines, DPCs and page faults delay other work, and names the drivers with the longest times. It is used to track down audio dropouts, then confirmed with proper tracing.
+**Usage:** "The user's LatencyMon screenshot points at our driver, take an ETW trace to verify."
+**Related:** DPC, Windows Performance Analyzer (WPA, xperf), interrupt service routine, audio glitch
+**Plain:** A tool that points to which driver is probably making sound stutter.
+**Simple:** Timing how long each person hogs the only phone, to find who makes others miss calls.
+
+### WinObj
+**Meaning:** A Sysinternals viewer for the Windows object manager namespace: device objects, symbolic links, events, sections and other named objects, with their security settings. Driver developers use it to confirm that a device name and link exist.
+**Usage:** "Open WinObj and check that the symbolic link under GLOBAL?? points to your device."
+**Related:** object manager, symbolic link, device object, security descriptor on a device object (SDDL)
+**Plain:** A browser for the named things that exist inside the Windows core.
+**Simple:** Walking through a building directory to check that your office sign is really on the wall.
+
+### Process Monitor (ProcMon)
+**Meaning:** A Sysinternals tool that records file, registry, process and network activity with results and stacks, captured by its own filter driver. It shows what reaches that level, including calls failing with access denied, and can log boot activity.
+**Usage:** "ProcMon shows the install failing on a registry write with ACCESS DENIED."
+**Related:** minifilter, filter altitude, DebugView, call stack
+**Plain:** A live diary of which programs open which files and settings, and whether it worked.
+**Simple:** A visitor log at every cabinet, noting who opened it, when and whether the lock refused them.
+
+### driver fuzzing (IOCTL fuzzing)
+**Meaning:** Feeding a driver large numbers of unusual or random requests, especially control codes with odd sizes and contents, to find crashes and memory bugs before others do. It runs on test systems with checkers enabled so faults surface immediately.
+**Usage:** "Fuzz the IOCTL interface overnight with Driver Verifier on and check for dumps in the morning."
+**Related:** IOCTL, Driver Verifier, syzkaller, input validation
+**Plain:** Throwing lots of strange input at a driver to see whether anything makes it crash.
+**Simple:** Pressing every button on a vending machine in odd orders to find the combination that jams it.
+
+### stress test for drivers (load, unload loop)
+**Meaning:** Repeatedly loading, using, unloading, suspending or unplugging a driver and device under parallel activity. It exposes races, leaks and cleanup bugs that a single successful run never shows, best with verification tools enabled.
+**Usage:** "Loop load and unload while two threads keep opening the device, it'll fail within an hour."
+**Related:** race condition, Driver Verifier, lockdep, memory leak
+**Plain:** Doing the same things over and over, many at once, until rare faults finally appear.
+**Simple:** Opening and slamming a car door thousands of times in the factory to find the hinge that fails.
+
+### fault injection in Linux (failslab)
+**Meaning:** A kernel facility that makes chosen operations fail on purpose. failslab fails slab allocations at a configurable rate, and related options fail page allocations or block I/O, so error handling paths get exercised.
+**Usage:** "Enable failslab for our module and see whether probe unwinds cleanly."
+**Related:** memory allocation failure (NULL check), KASAN, syzkaller, debugfs
+**Plain:** Deliberately pretending that things go wrong, to check that the code copes.
+**Simple:** A fire drill: you set off the alarm yourself to learn whether people find the exits.
+
+### kernel bisect (git bisect)
+**Meaning:** Finding the commit that introduced a bug by repeatedly building and testing a kernel halfway between a good and a bad version. git bisect picks each step, narrowing thousands of commits down in a handful of rounds.
+**Usage:** "Suspend broke between those two releases, I'll bisect it tonight."
+**Related:** regression rule (never break user space), git, revert, stable kernel
+**Plain:** Testing the version in the middle again and again until the exact change that broke something is found.
+**Simple:** Guessing a number by always asking whether it's higher or lower than the middle.
+
+### logging level (pr_err, loglevel)
+**Meaning:** The severity attached to each kernel message, from emergency to debug, set by calls such as pr_err, pr_info or dev_dbg. The console loglevel decides which are printed on the console, while dmesg keeps them in the ring buffer.
+**Usage:** "Make that dev_dbg, it's flooding the console at info level."
+**Related:** printk, dmesg, dynamic debug, printk_ratelimited
+**Plain:** Every system message has an importance rank, and you choose how important it must be to appear on screen.
+**Simple:** Setting your phone to ring only for urgent calls, while the others still land in the history.

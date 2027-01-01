@@ -242,3 +242,45 @@
 **Related:** Secure Boot, shim and MOK, option ROM, Certificate Revocation
 **Plain:** The keys computers use to check their startup software reached their end date and are replaced by new ones.
 **Simple:** Changing the locks on a building and making sure everyone gets the new key.
+
+### timestamping a signature (countersignature)
+**Meaning:** Having a trusted timestamp authority countersign a code signature to prove when it was made. Verification can then accept the signature after the signing certificate expires, because it was valid at signing time. It doesn't protect against every revocation.
+**Usage:** "The build skipped the timestamp, so the package stops validating when the certificate expires."
+**Related:** Authenticode, signtool, code signing certificate, certificate revocation
+**Plain:** A trusted third party notes when something was signed, so the signature stays believable later.
+**Simple:** A postmark proves a letter was sent before the deadline, even if someone checks it years later.
+
+### embedded signing and catalog signing
+**Meaning:** Two places a driver signature can live. An embedded signature sits inside the binary over a hash of its contents. A catalog file lists hashes of all package files and is signed once, which is how Windows verifies a driver package at install.
+**Usage:** "Embed-sign the boot-start driver too, the catalog alone isn't what we want at load time."
+**Related:** catalog file (CAT), Authenticode, signtool, Inf2Cat
+**Plain:** A digital seal can be put on the file itself, or on a list that records the fingerprint of every file.
+**Simple:** Either each box is sealed individually, or one signed packing list records exactly what every box contains.
+
+### certificate thumbprint
+**Meaning:** A hash computed over a certificate, shown as a hex string and used to pick one certificate unambiguously, for example with signtool's /sha1 option or in policy settings. It changes whenever the certificate is renewed.
+**Usage:** "The signing script fails since renewal because it still has the old thumbprint hardcoded."
+**Related:** signtool, certificate store, code signing certificate
+**Plain:** A short fingerprint that identifies exactly one digital certificate.
+**Simple:** Like a serial number on a banknote: two look alike, but the number tells you which one you hold.
+
+### unsigned driver error (Code 52)
+**Meaning:** The Device Manager problem reported when Windows can't verify the digital signature of a driver, so it isn't loaded. Causes include a missing or untrusted signature, a file changed after signing or test-signed code on a system without test mode.
+**Usage:** "Code 52 on the customer machine: we shipped the test-signed build by mistake."
+**Related:** device problem code (CM_PROB codes), test signing, attestation signing, HVCI
+**Plain:** Windows can't confirm who made a driver or that it is unchanged, so it refuses to use it.
+**Simple:** A parcel with a broken or missing seal is refused at the door, whatever is inside.
+
+### WDAC driver rules (App Control for Business)
+**Meaning:** Windows code integrity policies, now called App Control for Business, that allow or block kernel drivers by signer, file hash or file attributes. Organizations and Microsoft's vulnerable driver blocklist use such rules to keep risky drivers from loading.
+**Usage:** "Our driver is blocked by the customer's App Control policy, ask them to allow our signer."
+**Related:** vulnerable driver blocklist, HVCI, code integrity, event log
+**Plain:** A company list of which drivers a computer is allowed to run.
+**Simple:** A guest list at the door: names on it get in, known troublemakers are turned away even with a ticket.
+
+### driver vulnerability disclosure (PSIRT)
+**Meaning:** The process for reporting a security flaw in a driver to its vendor, usually through a product security incident response team, so it can be fixed, assigned a CVE and announced in coordination. Signed vulnerable drivers may also be reported for blocklisting.
+**Usage:** "A researcher emailed PSIRT about an unchecked IOCTL, we need a fix and an advisory."
+**Related:** coordinated disclosure, CVE, security advisory, vulnerable driver blocklist
+**Plain:** A proper channel for telling a maker about a security hole privately, so it can be fixed before details spread.
+**Simple:** Quietly telling the building manager about a broken lock instead of announcing it in the street.

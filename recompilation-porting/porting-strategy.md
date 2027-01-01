@@ -666,3 +666,542 @@ Terms for choosing and executing a port: wrapper, source port or rewrite, and th
 **Related:** memory model mapping, x86 TSO emulation, barrier translation, Apple Silicon transition
 **Plain:** A hidden error that appears only on processors that are freer in the order of their work steps.
 **Simple:** Your flatmate always buys milk before ticking it off the list. A new flatmate ticks first, and you find an empty fridge.
+
+### porting (port)
+**Meaning:** Changing existing software so it runs on a system it wasn't built for, while keeping what it does. The work covers compiling for the new processor and replacing platform libraries, graphics, sound, input and file handling. The result is called a port.
+**Usage:** "Porting the engine took two weeks, getting the controls to feel right took two months."
+**Related:** portability, target platform, source platform (original platform), platform-specific code
+**Plain:** Porting means adapting a program so it works on another kind of computer or device. It behaves the same but many inner parts change.
+**Simple:** Rebuilding a treehouse in a different tree: same house, but the supports must be cut to fit new branches.
+
+### portability
+**Meaning:** How easily code can be moved to another operating system, processor or compiler. Code with platform details kept in small, separate layers and no hidden assumptions about sizes or byte order is far cheaper to port.
+**Usage:** "Keeping all file access behind one interface helps portability a lot."
+**Related:** porting (port), platform-specific code, platform macro (_WIN32, __linux__, __APPLE__)
+**Plain:** A measure of how much effort it takes to make a program run somewhere new.
+**Simple:** A lamp with a removable plug travels easily. One wired into the wall has to be torn out first.
+
+### platform-specific code
+**Meaning:** Code that only works on one operating system, processor or device, such as direct system calls, vendor libraries or inline assembly. Porters locate it, isolate it behind an interface and write a replacement for each new target.
+**Usage:** "Most of the platform-specific code sits in two folders, that's our porting to-do list."
+**Related:** portability, platform macro (_WIN32, __linux__, __APPLE__), preprocessor maze (ifdef hell)
+**Plain:** The parts of a program that rely on one particular kind of machine. These are the parts that must be rewritten when moving.
+**Simple:** In a move, the books fit any home, but the curtains were cut for the old windows.
+
+### remaster versus remake
+**Meaning:** A remaster keeps the original code and design and improves resolution, assets or controls, while a remake rebuilds the game from scratch, often with changed design. The choice decides whether old behavior must be preserved or may be reinvented.
+**Usage:** "It's a remaster, so we keep the original physics even where they feel dated."
+**Related:** enhanced port, official port, porting (port)
+**Plain:** A remaster polishes the old game. A remake builds a new game based on the old one.
+**Simple:** Restoring an old painting versus painting the same scene again on a new canvas.
+
+### enhanced port
+**Meaning:** A port that keeps the original game but adds improvements such as higher resolution, widescreen, unlocked frame rate, remappable controls or faster loading. Each addition can disturb logic that assumed the old limits.
+**Usage:** "The enhanced port has widescreen support, with an option to turn everything back to original."
+**Related:** remaster versus remake, field of view scaling (FOV), frame rate dependent logic (physics tied to frame rate)
+**Plain:** The same game brought to a new machine, with some comforts and visual upgrades added.
+**Simple:** Moving a beloved old armchair into a new house and fitting it with fresh cushions.
+
+### unofficial port (fan port)
+**Meaning:** A port made by volunteers without the rights holder's involvement. Projects that want to last usually distribute only their own code and require players to provide game data from a copy they own, which lowers but does not remove legal risk.
+**Usage:** "The fan port won't start until you point it at a dump of your own disc."
+**Related:** official port, copyright in porting, cease and desist letter, piracy and ROM distribution
+**Plain:** Fans bring a game to a new device on their own. The company that owns the game didn't ask for it and may object.
+**Simple:** Building your own stand for a favorite appliance: your work is yours, but the appliance design isn't.
+
+### official port
+**Meaning:** A version for another platform released or licensed by the owner of the software. The team can usually work from original source and assets, and has to meet the platform holder's certification requirements.
+**Usage:** "The official port had the original source, so they didn't need to reverse engineer anything."
+**Related:** unofficial port (fan port), porting (port), remaster versus remake
+**Plain:** The company that owns a program, or a partner it chose, releases it for a new device.
+**Simple:** An author's own publisher producing a translation, with the original manuscript on the desk.
+
+### backport
+**Meaning:** Bringing a fix, feature or whole program from a newer version or platform to an older one. The older target often lacks libraries, language features or performance, so parts have to be reworked.
+**Usage:** "We backported the widescreen fix to the old release branch."
+**Related:** forward port, upstream and downstream, polyfill (compat shim)
+**Plain:** Taking something new and making it work on something older.
+**Simple:** Fitting a modern seat belt into a classic car that was never designed for one.
+
+### forward port
+**Meaning:** Moving changes written for an older code base onto a newer one. Forks and port projects do this to keep their own modifications while picking up later upstream work, resolving conflicts where the code has since changed.
+**Usage:** "Our input patches need a forward port, upstream rewrote that whole module."
+**Related:** backport, upstream and downstream, fork
+**Plain:** Carrying your older improvements over to the newest edition of a program.
+**Simple:** Copying your margin notes from an old cookbook edition into the new one, where some recipes have changed.
+
+### upstream and downstream
+**Meaning:** Upstream is the project that others build on, such as the decompilation repository, and downstream is a project that takes its code, such as a PC port. Downstream teams pull updates and ideally send general fixes back.
+**Usage:** "Fix that bug upstream in the decomp, then every downstream port gets it."
+**Related:** fork, vendoring, forward port
+**Plain:** Work flows from an original project to those built on it, like water down a river. Fixes are best made near the source.
+**Simple:** If the spring is cleaned, every village further down the stream gets clearer water.
+
+### legacy code
+**Meaning:** Old code that people still depend on but find risky to change, often because it has few tests, missing authors or ties to obsolete platforms. Porting it usually starts with recording how it behaves now.
+**Usage:** "Before we touch the legacy code, let's capture its outputs so we can compare later."
+**Related:** legacy system migration (modernization), regression test, strangler fig pattern
+**Plain:** Old program code that still does important work but that nobody feels comfortable changing.
+**Simple:** An old fuse box that powers the whole house, with half its labels faded.
+
+### legacy system migration (modernization)
+**Meaning:** Moving an old business system to a current language, database or platform while the business keeps running. Besides converting code, it means carrying over data, interfaces and undocumented rules that only the old system knows.
+**Usage:** "The modernization stalled when we found billing rules nobody had written down."
+**Related:** incremental migration, big-bang rewrite, COBOL modernization (mainframe migration), strangler fig pattern
+**Plain:** Replacing an aging computer system with a modern one without losing what it does or what it stores.
+**Simple:** Renovating a shop while it stays open, with every shelf item and unwritten habit moved over.
+
+### big-bang rewrite
+**Meaning:** Replacing an entire system with a newly written one in a single switch. Nothing is delivered until the end, hidden behavior of the old system surfaces late, and the two versions drift apart meanwhile, so it is considered risky.
+**Usage:** "A big-bang rewrite means a year without releases, I'd rather replace one module at a time."
+**Related:** incremental migration, strangler fig pattern, legacy system migration (modernization)
+**Plain:** Throwing out the old program and building a new one to swap in all at once.
+**Simple:** Tearing down your only bridge and hoping the new one is ready and correct on opening day.
+
+### incremental migration
+**Meaning:** Moving a program to a new language, framework or platform in small steps, with a working version after each one. Old and new code coexist for a while, which takes glue code but makes problems easier to find and undo.
+**Usage:** "We're doing an incremental migration, one screen per release."
+**Related:** strangler fig pattern, big-bang rewrite, feature flag
+**Plain:** Changing over bit by bit while the program keeps working the whole time.
+**Simple:** Replacing a fence one panel at a time, so the garden is never left open.
+
+### strangler fig pattern
+**Meaning:** A migration approach where new code gradually takes over functions of an old system, with calls routed to whichever side handles each one, until the old part can be removed. It is named after figs that grow around a host tree.
+**Usage:** "Put a router in front and apply the strangler fig pattern, endpoint by endpoint."
+**Related:** incremental migration, feature flag, legacy code
+**Plain:** The new system grows around the old one and takes over its jobs one by one, until the old one can be switched off.
+**Simple:** A new staff member takes on a retiring colleague's tasks one at a time until none are left.
+
+### lift and shift
+**Meaning:** Moving software to new infrastructure, such as from owned servers to a cloud, with as few code changes as possible. It is quick and preserves behavior, but old limits come along and later redesign may be needed.
+**Usage:** "For now we just lift and shift the old server into a virtual machine."
+**Related:** legacy system migration (modernization), incremental migration, framework migration
+**Plain:** Moving a program to a new home as it is, without redesigning it.
+**Simple:** Carrying a packed cupboard into the new apartment without sorting what's inside.
+
+### proof of concept port
+**Meaning:** A rough, quick attempt to get part of a program running on the new platform, to find out whether the full port is feasible and where the hard problems are. Its code is often thrown away.
+**Usage:** "Spend a week on a proof of concept port before we promise a release."
+**Related:** vertical slice port, first pixel (first frame), porting (port)
+**Plain:** A small experiment that shows whether moving a program is possible at all.
+**Simple:** Carrying one chair up the narrow staircase first, to see whether the furniture will fit.
+
+### vertical slice port
+**Meaning:** Porting one level or feature completely, with graphics, sound, input, saving and performance, before the rest. It exposes problems across all layers early and gives a realistic basis for estimating the remaining work.
+**Usage:** "The vertical slice port of level one showed that audio is the real bottleneck."
+**Related:** proof of concept port, playable state (in-game status), incremental migration
+**Plain:** One small part of a program is moved and finished fully, to learn what the whole job will involve.
+**Simple:** Completely finishing one room, paint and wiring included, before renovating the rest of the house.
+
+### first pixel (first frame)
+**Meaning:** The moment a port or emulator first shows real output from the program on screen. It proves that loading, code execution and a basic graphics path work together, although most of the work usually remains.
+**Usage:** "We got first pixel tonight, the logo shows up upside down but it's there."
+**Related:** proof of concept port, playable state (in-game status), graphics API
+**Plain:** The first time anything from the moved program appears on screen, a small but exciting milestone.
+**Simple:** The first green shoot in a garden bed: the seeds took, but harvest is far off.
+
+### playable state (in-game status)
+**Meaning:** The stage where a port or emulated program gets past menus and can be used in real play. Compatibility lists distinguish it from merely booting or being in-game with serious bugs, though the exact labels differ between projects.
+**Usage:** "It's in-game but not in a playable state, it crashes after the second level."
+**Related:** first pixel (first frame), playtesting a port (full playthrough), softlock
+**Plain:** The program runs well enough that someone can actually use it, not just watch it start.
+**Simple:** A car that starts is not yet one you can drive to work and back.
+
+### hardware-dependent code (hardware register access)
+**Meaning:** Code that talks directly to the original machine's chips, usually by reading and writing fixed memory addresses. A port has no such chips, so each access must be replaced with calls to a library or trapped and emulated.
+**Usage:** "This function writes straight to a video register, we need to replace the whole thing."
+**Related:** busy loop on hardware (polling loop), volatile access pattern, platform-specific code
+**Plain:** Parts of a program that push the buttons of one specific machine directly. On another machine those buttons don't exist.
+**Simple:** Instructions saying "flip the third switch by the door" make no sense in a different house.
+
+### busy loop on hardware (polling loop)
+**Meaning:** Code that repeatedly reads a status register or flag until a chip reports that it is done. In a port nothing ever sets the flag, so the program hangs unless the loop is replaced with a proper wait or simulated.
+**Usage:** "It freezes in a polling loop waiting for the disc drive, which the PC build doesn't have."
+**Related:** hardware-dependent code (hardware register access), volatile access pattern, softlock
+**Plain:** The program keeps asking "are you done yet?" to a part that isn't there anymore, and waits forever.
+**Simple:** Standing at a bus stop on a route that has been canceled, checking the road again and again.
+
+### game loop
+**Meaning:** The repeating cycle that reads input, updates the game and draws a frame. A port has to keep its order and pace, and on some targets, such as browsers, must restructure it so the platform calls it instead of it looping forever.
+**Usage:** "The web build froze the tab until we turned the game loop into a per-frame callback."
+**Related:** delta time, fixed timestep, WebAssembly port (browser port)
+**Plain:** A game repeats the same cycle many times a second: check the controls, move things, draw. A new system must run that cycle correctly.
+**Simple:** A lighthouse keeper's round that repeats all night, each step in the same order.
+
+### delta time
+**Meaning:** The time elapsed since the previous frame, used to scale movement so speed stays the same at any frame rate. Ports that remove an old frame limit often have to add it where the original moved a fixed amount per frame.
+**Usage:** "Multiply the turn speed by delta time or the camera spins twice as fast at 60."
+**Related:** frame rate dependent logic (physics tied to frame rate), fixed timestep, game loop
+**Plain:** The program measures how long the last picture took, so things move the same distance per second on fast and slow machines.
+**Simple:** A walker covers ground according to how long they've walked, not how many times someone looked at them.
+
+### frame rate dependent logic (physics tied to frame rate)
+**Meaning:** Game code that advances by a fixed amount each frame, so raising the frame rate makes movement, timers or physics run differently. It is a main obstacle to high frame rate support in ports of older games.
+**Usage:** "At high frame rates the jump is shorter, some of the physics is still tied to frame rate."
+**Related:** delta time, fixed timestep, PAL speed difference (50 Hz vs 60 Hz)
+**Plain:** The game counts pictures as if they were seconds. Draw more pictures and everything speeds up or behaves oddly.
+**Simple:** Flipping a flipbook faster makes the drawn runner sprint, whether you meant it or not.
+
+### fixed timestep
+**Meaning:** Running game logic in equal time steps, independent of how often frames are drawn. Ports use it to keep original behavior at its intended rate while rendering faster, often interpolating object positions between logic steps.
+**Usage:** "Keep the logic on a fixed timestep at the original rate and interpolate the rendering."
+**Related:** delta time, frame rate dependent logic (physics tied to frame rate), game loop
+**Plain:** The game's rules tick at a steady beat, while the screen may redraw more often in between.
+**Simple:** A clock's second hand ticks once a second however often you glance at it.
+
+### field of view scaling (FOV)
+**Meaning:** Adjusting how much of the 3D scene the camera shows to suit a new screen shape. Widening it sideways on wide displays avoids cropping, but may reveal objects popping in or areas the original never drew.
+**Usage:** "With the wider FOV you can see enemies spawning at the edges."
+**Related:** aspect ratio, ultrawide support, HUD scaling, overscan
+**Plain:** FOV means field of view, how wide the game's camera sees. A wider screen can show more, including things meant to stay hidden.
+**Simple:** Opening curtains wider than planned and catching a stagehand waiting in the wings.
+
+### aspect ratio
+**Meaning:** The proportion of screen width to height. Older games assume 4:3, so a port for 16:9 displays must add side bars, stretch the picture or change the camera, menus and culling to fill the width properly.
+**Usage:** "Don't stretch 4:3 to fill the screen, either add bars or fix the aspect ratio properly."
+**Related:** field of view scaling (FOV), HUD scaling, ultrawide support, integer scaling
+**Plain:** The shape of the screen, such as nearly square or wide. A picture made for one shape doesn't automatically fit the other.
+**Simple:** A square family photo in a wide frame needs borders, stretching or more scenery at the sides.
+
+### HUD scaling
+**Meaning:** Resizing and repositioning on-screen information such as health bars, maps and counters for new resolutions and screen shapes. Old games often use fixed pixel coordinates, so each element may need a new anchor.
+**Usage:** "The minimap sits in the middle of the screen at ultrawide, HUD scaling isn't anchoring it to the corner."
+**Related:** aspect ratio, ultrawide support, button prompts
+**Plain:** HUD means heads-up display, the info drawn over the game. It has to stay readable and in place on bigger or wider screens.
+**Simple:** Sticky notes placed for a small monitor end up in odd spots on a large one unless moved.
+
+### ultrawide support
+**Meaning:** Making a game work on very wide monitors, beyond the usual 16:9. It involves widening the camera view, fixing culling, moving interface elements and deciding how cutscenes and 2D backgrounds that were never drawn that wide should appear.
+**Usage:** "Ultrawide support works in gameplay, but the cutscenes still need side bars."
+**Related:** aspect ratio, field of view scaling (FOV), HUD scaling
+**Plain:** Letting an old game fill an extra wide screen without stretching or showing broken edges.
+**Simple:** Extending a stage on both sides means new scenery is needed where the audience can now see.
+
+### mouse look
+**Meaning:** Steering the camera directly with mouse movement, added to a game designed for a control stick. The port must feed raw movement into camera code without the stick's speed limits, acceleration or frame-based smoothing.
+**Usage:** "Mouse look feels sluggish because the input still goes through the stick's turn speed curve."
+**Related:** gyro aiming, dead zone, delta time
+**Plain:** You turn the view by moving the mouse. A game made for a thumbstick needs changes so this feels natural.
+**Simple:** Swapping a ship's slow wheel for a handlebar means removing the gears that slowed the turn.
+
+### dead zone
+**Meaning:** A range around a stick's center that is ignored so small drift doesn't move anything. Ports have to retune it, since original values suited different hardware and stacking them on a modern controller's settings feels unresponsive.
+**Usage:** "The original dead zone is huge on a new gamepad, make it a setting."
+**Related:** mouse look, SDL gamepad mapping (gamecontrollerdb), XInput and DirectInput
+**Plain:** A small area where pushing the stick does nothing, so a slightly loose stick doesn't move your character.
+**Simple:** A car's steering wheel has a little play before the wheels actually turn.
+
+### button prompts
+**Meaning:** On-screen icons telling the player which button to press. A port has to replace the original console's symbols with ones matching the connected controller or keyboard, ideally switching when the player changes input device.
+**Usage:** "The button prompts still show the console's buttons even when you play on a keyboard."
+**Related:** HUD scaling, SDL gamepad mapping (gamecontrollerdb), touch controls (virtual gamepad)
+**Plain:** Little pictures that say "press this". They should show the buttons you actually have in your hands.
+**Simple:** A sign saying "use the red handle" confuses people when the new door has a blue knob.
+
+### touch controls (virtual gamepad)
+**Meaning:** Buttons and sticks drawn on a touchscreen so a game built for a controller can be played on a phone. A good port lets players move and resize them, hides them when a real controller is connected and adapts menus to tapping.
+**Usage:** "The virtual gamepad covers the health bar, let people drag the buttons around."
+**Related:** mobile port, button prompts, gyro aiming
+**Plain:** Fake buttons shown on the glass, which you press with your thumbs instead of using a real controller.
+**Simple:** A cardboard piano keyboard drawn on a table: the layout is there, but your fingers feel no edges.
+
+### gyro aiming
+**Meaning:** Using a controller's or device's motion sensors for fine camera and aim adjustments, often together with a stick. Ports add it by converting rotation speed into camera movement, with calibration to stop drift.
+**Usage:** "The port adds gyro aiming, so you nudge the controller for the last bit of precision."
+**Related:** mouse look, dead zone, SDL gamepad mapping (gamecontrollerdb)
+**Plain:** You aim by tilting or turning the controller. Sensors inside notice the motion.
+**Simple:** Shifting a flashlight slightly with your wrist to hit exactly the spot you want.
+
+### SDL gamepad mapping (gamecontrollerdb)
+**Meaning:** SDL translates each controller's raw buttons and axes into one standard gamepad layout using mapping strings. The community-maintained gamecontrollerdb file adds entries for many devices, and ports ship it so unusual controllers work.
+**Usage:** "Update the gamecontrollerdb file and that off-brand pad should map correctly."
+**Related:** button prompts, XInput and DirectInput, dead zone
+**Plain:** SDL is a common library for games. It keeps a list that says which button is which on many different controllers.
+**Simple:** A phrasebook for controllers: whatever each calls its buttons, the game hears the same words.
+
+### Dear ImGui
+**Meaning:** A small open-source C++ library for building interfaces that are redrawn every frame. Ports and recompilation projects use it for settings menus, cheat panels and debug windows because it plugs into an existing renderer with little code.
+**Usage:** "Throw a Dear ImGui window on top so we can tweak the FOV while the game runs."
+**Related:** game loop, graphics API, HUD scaling
+**Plain:** A toolkit for quickly adding menus and control panels on top of a game.
+**Simple:** A clip-on tray of knobs and switches that attaches to a machine without rebuilding it.
+
+### graceful degradation
+**Meaning:** Keeping a program usable when the target offers less than it hoped for, by falling back to a simpler path. A port might drop an effect, lower a resolution or use a plainer renderer instead of crashing.
+**Usage:** "If the driver lacks that feature, degrade gracefully and use the slower blending path."
+**Related:** polyfill (compat shim), driver bug workaround, feature flag
+**Plain:** When a device can't do something fancy, the program does a simpler version and keeps going.
+**Simple:** An escalator that stops still works as a staircase.
+
+### polyfill (compat shim)
+**Meaning:** A piece of code that provides a function or interface the new platform lacks, implemented with what it does offer. In ports, shims let original calls stay unchanged while a thin layer redirects them.
+**Usage:** "Write a compat shim for the missing string function instead of editing two hundred call sites."
+**Related:** graceful degradation, platform-specific code, platform macro (_WIN32, __linux__, __APPLE__)
+**Plain:** A small stand-in that gives a program something it expects but the new system doesn't have.
+**Simple:** A folded napkin under a short table leg: the table behaves as if nothing were missing.
+
+### feature flag
+**Meaning:** A setting that switches between code paths without removing either. During a migration or port it lets the team enable a new implementation for some builds or users, compare behavior and switch back quickly if it fails.
+**Usage:** "The new audio mixer is behind a feature flag until we've compared the output."
+**Related:** incremental migration, strangler fig pattern, regression
+**Plain:** An on/off switch inside a program that chooses between the old way and the new way.
+**Simple:** Keeping the old key on your ring while trying the new lock, just in case.
+
+### platform macro (_WIN32, __linux__, __APPLE__)
+**Meaning:** A name the C or C++ compiler predefines to indicate the system it is building for. Porters test these in preprocessor conditions to include the right code, noting that _WIN32 is also defined on 64-bit Windows.
+**Usage:** "Guard the Windows header with the platform macro or the Linux build fails."
+**Related:** preprocessor maze (ifdef hell), platform-specific code, portability
+**Plain:** A built-in label the compiler sets so code can tell whether it is being built for Windows, Linux or Apple systems.
+**Simple:** A form that already says which country you're in, so you read only the section for it.
+
+### preprocessor maze (ifdef hell)
+**Meaning:** Code cluttered with nested conditional compilation for platforms, versions and options until it is hard to tell what actually gets built. Porting teams untangle it by moving differences into separate files behind a common interface.
+**Usage:** "Adding another console here is ifdef hell, let's split the backends into their own files."
+**Related:** platform macro (_WIN32, __linux__, __APPLE__), platform-specific code, region and revision differences (version differences)
+**Plain:** So many "only if" markers are stacked inside each other that nobody can easily read the code.
+**Simple:** A recipe where every line has exceptions for different ovens, until you can't find the actual steps.
+
+### fork
+**Meaning:** An independent copy of a project that develops on its own. Many ports are forks of a decompilation or source release, and they need a plan for pulling upstream changes or they drift apart.
+**Usage:** "The Android version is a fork, so fixes from the main repo have to be merged by hand."
+**Related:** upstream and downstream, forward port, vendoring
+**Plain:** Someone takes a copy of a project and takes it in their own direction.
+**Simple:** Photocopying a family recipe and then changing your copy, while the original keeps changing too.
+
+### vendoring
+**Meaning:** Copying a dependency's source into your own repository instead of fetching it at build time. Ports do it to pin a known version and carry platform patches, at the cost of updating and tracking those copies by hand.
+**Usage:** "We vendored the library because the console build needs two small patches."
+**Related:** fork, upstream and downstream, self-contained app bundle
+**Plain:** Keeping your own copy of other people's code inside your project, so it can't change or disappear unexpectedly.
+**Simple:** Keeping spare bulbs of the exact type at home instead of trusting the shop to still stock them.
+
+### abandonware
+**Meaning:** An informal label for software that is no longer sold or supported by its owner. It usually remains under copyright, so the label gives no legal right to copy it or to distribute its files with a port.
+**Usage:** "Calling it abandonware doesn't make it free, someone still owns the rights."
+**Related:** copyright in porting, software preservation (game preservation), piracy and ROM distribution
+**Plain:** Old software that seems forgotten by its maker. It still belongs to someone under the law.
+**Simple:** A parked car nobody has moved in years still isn't yours to drive away.
+
+### software preservation (game preservation)
+**Meaning:** Keeping old software usable and understandable after its media and hardware fail, through verified dumps, documentation, emulators and ports. Accuracy matters, since the goal is to keep how the original actually behaved.
+**Usage:** "For preservation we want the original bugs available too, not just the cleaned-up version."
+**Related:** abandonware, original hardware testing, decompilation project (decomp project)
+**Plain:** Making sure old programs and games can still be experienced when the machines they ran on are gone.
+**Simple:** A museum copying fragile film reels so people can watch them after the originals crumble.
+
+### Java to Kotlin conversion
+**Meaning:** Rewriting Java code in Kotlin, which interoperates with it on the same platform, so files can move one at a time. IDE converters do a first pass, and developers then fix nullability and make the result idiomatic.
+**Usage:** "Run the converter on that class, then clean up all the forced non-null operators."
+**Related:** incremental migration, JavaScript to TypeScript migration, framework migration
+**Plain:** Moving a program from one programming language to a related newer one, piece by piece, with a tool doing the rough first draft.
+**Simple:** Updating a club's rulebook page by page into plainer wording while both versions still apply together.
+
+### JavaScript to TypeScript migration
+**Meaning:** Adding static types to an existing JavaScript project, usually file by file with lenient compiler settings that are tightened later. The compiler can then catch many mistakes, and the output is still ordinary JavaScript.
+**Usage:** "We allow JS files for now and turn on strict mode once the migration is further along."
+**Related:** incremental migration, Java to Kotlin conversion, framework migration
+**Plain:** Adding labels that say what kind of data goes where, so mistakes are caught before the program runs.
+**Simple:** Labeling kitchen jars one shelf at a time, so nobody mistakes salt for sugar.
+
+### COBOL modernization (mainframe migration)
+**Meaning:** Moving business programs written in COBOL, often on mainframes, to newer platforms or languages. Teams must preserve exact decimal arithmetic, data layouts and batch schedules, and uncover rules that exist only in the code.
+**Usage:** "The totals are off by a cent because the rewrite used floats instead of decimal arithmetic."
+**Related:** legacy system migration (modernization), lift and shift, legacy code
+**Plain:** COBOL is an old language still running much business software. Modernizing means moving it without changing a single result.
+**Simple:** Transferring decades of handwritten ledgers into a new accounting system, where every cent must still add up.
+
+### VB6 migration
+**Meaning:** Moving applications written in Visual Basic 6 to a current platform such as .NET. Automatic converters rarely finish the job, because old controls, COM components and loose error handling have no direct equivalents.
+**Usage:** "The VB6 migration is blocked on a third-party grid control nobody sells anymore."
+**Related:** legacy system migration (modernization), framework migration, big-bang rewrite
+**Plain:** Many old Windows office programs were written in Visual Basic 6. Keeping them alive means rebuilding them with newer tools.
+**Simple:** Moving to a new house where half the old light fittings have no matching socket.
+
+### framework migration
+**Meaning:** Replacing the framework an application is built on, or moving to a very different major version. Since the framework shapes structure, routing and lifecycle, changes reach much of the code and are best done in stages.
+**Usage:** "The framework migration touches every screen, so we're running both routers side by side for now."
+**Related:** incremental migration, strangler fig pattern, feature flag
+**Plain:** Changing the foundation a program is built on while keeping what it does for users.
+**Simple:** Putting a new frame under a sofa: the cushions stay, but nearly every joint is touched.
+
+### 32-bit support removal
+**Meaning:** An operating system or chip dropping the ability to run 32-bit programs. Old software without a 64-bit build then needs recompiling, fixing pointer and size assumptions, or running through emulation or a compatibility layer.
+**Usage:** "The system update removed 32-bit support, so the old launcher won't even start."
+**Related:** porting (port), ARM64 port (native ARM build), compatibility layer
+**Plain:** Newer systems sometimes stop running older kinds of programs. Those programs must be updated or run through a helper.
+**Simple:** A station that removes the old narrow track leaves old trains needing new wheels.
+
+### ARM64 port (native ARM build)
+**Meaning:** Compiling software directly for 64-bit ARM processors instead of running its x86 build through emulation. It usually runs faster and saves power, but inline assembly, vector code, memory ordering assumptions and binary libraries may need work.
+**Usage:** "The native ARM build is much easier on the battery than running it under emulation."
+**Related:** platform-specific code, 32-bit support removal, mobile port
+**Plain:** Making a version of a program built for ARM chips, common in phones and many newer laptops.
+**Simple:** A book printed in your own language reads faster than one someone translates aloud as you go.
+
+### WebAssembly port (browser port)
+**Meaning:** Compiling native code such as C, C++ or Rust to WebAssembly so it runs in a browser. The port has to adapt the main loop, file access, threading, graphics and sound to what web pages are allowed to do.
+**Usage:** "The browser port loads the game files you pick and stores saves in browser storage."
+**Related:** WebGL and WebGPU, game loop, portability
+**Plain:** Turning a normal program into one that runs inside a web page, with no installation.
+**Simple:** Adapting a stage play for a puppet theater: same story, but everything must work within the small box.
+
+### mobile port
+**Meaning:** Adapting desktop or console software to phones and tablets. Beyond compiling for ARM, it means touch input, small screens, limited memory, heat and battery limits, interruptions by calls and app store rules.
+**Usage:** "The mobile port has to save whenever the app goes to the background."
+**Related:** touch controls (virtual gamepad), ARM64 port (native ARM build), HUD scaling
+**Plain:** Bringing a program to phones. It has to work with fingers, a small screen and a battery.
+**Simple:** Turning a full dining table meal into a lunch box: same food, packed to fit and travel.
+
+### Linux port (native Linux build)
+**Meaning:** A version compiled to run directly on Linux, as opposed to running the Windows build through Proton or Wine. It needs its own testing across distributions and libraries, which is why some teams rely on the compatibility layer.
+**Usage:** "The native Linux build broke after a library update, while the Windows one under Proton kept working."
+**Related:** compatibility layer, AppImage and Flatpak, self-contained app bundle
+**Plain:** A real Linux version of a program, not a Windows version running through a translator.
+**Simple:** A local branch of a shop, instead of ordering from abroad through a forwarding service.
+
+### Switch port
+**Meaning:** A version of software for the Nintendo Switch, a console used both handheld and docked. Compared with a desktop it has tight memory, processing and power budgets, so ports reduce assets and settings and handle both modes.
+**Usage:** "The Switch port drops the shadow resolution in handheld mode to hold the frame rate."
+**Related:** target platform, ARM64 port (native ARM build), graceful degradation
+**Plain:** Bringing a game to Nintendo's portable console, which has less power than a big computer.
+**Simple:** Packing for a trip with only a carry-on: everything must be trimmed to fit.
+
+### self-contained app bundle
+**Meaning:** A package that includes the program together with the libraries and resources it needs. Ports use it so users don't have to install dependencies, at the cost of larger downloads and updating the bundled libraries themselves.
+**Usage:** "Ship it as a self-contained bundle so nobody has to hunt for the right SDL version."
+**Related:** AppImage and Flatpak, vendoring, Linux port (native Linux build)
+**Plain:** One package that brings everything the program needs with it.
+**Simple:** A camping kit with its own stove and pots works at any site.
+
+### AppImage and Flatpak
+**Meaning:** Two ways of distributing Linux desktop programs across distributions. An AppImage is a single runnable file carrying most of its dependencies, while a Flatpak is installed with a shared runtime and runs in a sandbox.
+**Usage:** "The port ships as an AppImage, just make it executable and run it."
+**Related:** self-contained app bundle, Linux port (native Linux build)
+**Plain:** Two popular ways to package Linux programs so they work on many different Linux setups.
+**Simple:** One is a lunch box with everything inside, the other a meal served using a shared, standard tray.
+
+### copyright in porting
+**Meaning:** The rules on who owns the original code, art, music and names, which limit what a port may distribute. Decompiled code derives from the original, so even a port without assets can carry legal risk.
+**Usage:** "Don't commit any textures to the repo, copyright in porting is the reason players extract their own."
+**Related:** DMCA takedown, fair use and interoperability exceptions, unofficial port (fan port), open-source license of a port (GPL, MIT)
+**Plain:** The original work still belongs to its owner, even after someone makes it run elsewhere. That limits what may be shared.
+**Simple:** Building a new shelf for someone's record collection doesn't make you the owner of the records.
+
+### DMCA takedown
+**Meaning:** A notice under the US Digital Millennium Copyright Act asking a hosting service to remove material claimed to infringe. Port and emulator repositories can be taken offline this way, and owners of the project may file a counter notice.
+**Usage:** "The repo disappeared after a DMCA takedown, luckily people had local clones."
+**Related:** cease and desist letter, copyright in porting, source code leak
+**Plain:** A formal legal request telling a website to remove something because it is said to break copyright.
+**Simple:** A landlord of a notice board takes a poster down after someone says it copies their artwork.
+
+### fair use and interoperability exceptions
+**Meaning:** Legal limits on copyright that in some countries allow analyzing software, for example to make other programs work with it. Their scope differs widely and rarely covers redistributing the original, so projects should get legal advice.
+**Usage:** "An interoperability exception might cover the analysis, but not shipping their assets."
+**Related:** copyright in porting, DMCA takedown, reverse engineering
+**Plain:** Some laws let you study or use protected work for certain purposes without permission. What is allowed depends on where you are.
+**Simple:** You may often measure a part to make something that fits it, but not mass-copy the owner's product.
+
+### piracy and ROM distribution
+**Meaning:** Sharing copyrighted games or their ROM images without permission. Serious decompilation, emulator and port projects ban links and uploads of such files and require users to dump their own copies, partly to protect the project.
+**Usage:** "No ROM links in the chat, piracy gets the whole project shut down."
+**Related:** copyright in porting, unofficial port (fan port), abandonware
+**Plain:** Handing out copies of games that you don't have the right to share. A ROM is a file copy of a game's contents.
+**Simple:** Singing a song from memory for friends is one thing, handing out photocopies of the whole songbook to strangers is another.
+
+### cease and desist letter
+**Meaning:** A formal demand from a rights holder or its lawyers to stop an activity, with legal action implied otherwise. For a volunteer port it often ends development, and it should be discussed with a lawyer before replying.
+**Usage:** "The team got a cease and desist letter and pulled the downloads the same day."
+**Related:** DMCA takedown, copyright in porting, unofficial port (fan port)
+**Plain:** A written warning telling you to stop something or face legal trouble.
+**Simple:** A neighbor's formal letter saying to stop using their driveway before they take it further.
+
+### open-source license of a port (GPL, MIT)
+**Meaning:** The terms under which a port's own code may be used and shared. The GPL requires distributed derivatives to offer source under the same terms, while MIT is permissive. Neither can license the original game's content.
+**Usage:** "That renderer is GPL, so we can't copy it into our MIT project."
+**Related:** copyright in porting, vendoring, fork
+**Plain:** A license says what others may do with the code you wrote. It can't give away things that belong to someone else.
+**Simple:** You can let friends borrow the frame you built, but not claim rights to the painting inside it.
+
+### audio backend
+**Meaning:** The part of a port or emulator that delivers generated sound to the host's audio system. Keeping it behind a small interface lets one code base use different libraries or system APIs on each platform.
+**Usage:** "Switch the audio backend in settings if you hear crackling."
+**Related:** audio buffer size, SDL_mixer and miniaudio, XAudio2 and DirectSound replacement
+**Plain:** The piece that passes the program's sound on to your computer so you can hear it.
+**Simple:** The delivery driver between the bakery and your door: swap drivers and the bread stays the same.
+
+### audio buffer size
+**Meaning:** The amount of sound prepared ahead of playback. Small buffers keep delay low but run dry and crackle if the port stalls, while large ones are safer but make sounds lag behind the action.
+**Usage:** "Raise the audio buffer size a bit, the handheld can't keep up with such a tiny one."
+**Related:** audio crackling (buffer underrun), audio backend, audio synchronization (sync to audio)
+**Plain:** How much sound is lined up before it plays. Too little causes gaps, too much causes delay.
+**Simple:** A water tank over a tap: a tiny one runs dry, a huge one delivers yesterday's water.
+
+### audio synchronization (sync to audio)
+**Meaning:** Pacing an emulator or recompiled program by how fast the sound device consumes samples, so emulation waits when the audio queue is full. It gives smooth sound, though video can judder when audio and display rates disagree.
+**Usage:** "We sync to audio, so the game speed follows the sound card's clock."
+**Related:** audio buffer size, vsync and refresh rate, audio crackling (buffer underrun)
+**Plain:** The sound sets the tempo for the whole program, which keeps music free of breaks.
+**Simple:** Rowers keeping time with the drum: they wait for the beat instead of rowing ahead.
+
+### XAudio2 and DirectSound replacement
+**Meaning:** Swapping Microsoft's Windows audio interfaces, the older DirectSound or the newer XAudio2, for a portable layer when porting. The replacement must reproduce looping, streaming, volume and 3D positioning the game relies on.
+**Usage:** "The DirectSound replacement plays everything, but the looping points are slightly off."
+**Related:** OpenAL, SDL_mixer and miniaudio, audio backend
+**Plain:** Windows games often use Windows-only sound tools. To run elsewhere, those calls need stand-ins.
+**Simple:** Replacing a built-in speaker system with a portable one that must still answer the same buttons.
+
+### OpenAL
+**Meaning:** A cross-platform programming interface for positional 3D audio, with sources, a listener and distance effects. Ports use an implementation such as OpenAL Soft to replace platform-specific 3D sound on several systems at once.
+**Usage:** "We mapped the old 3D sound calls onto OpenAL, and footsteps pan correctly again."
+**Related:** audio backend, XAudio2 and DirectSound replacement, SDL_mixer and miniaudio
+**Plain:** A sound library that can make noises seem to come from a certain direction, on many kinds of computers.
+**Simple:** A stage manager who places each sound somewhere around you, whichever theater the show visits.
+
+### SDL_mixer and miniaudio
+**Meaning:** Two portable open-source audio libraries often used in ports. SDL_mixer adds channel mixing and music playback on top of SDL, while miniaudio is a compact single-file library for playback, capture and mixing.
+**Usage:** "For the port we dropped the vendor sound library and used miniaudio."
+**Related:** audio backend, OpenAL, XAudio2 and DirectSound replacement
+**Plain:** Ready-made tools that handle playing music and sound effects, so porters don't write that themselves.
+**Simple:** Buying a ready-made mixing box instead of soldering one for every new room.
+
+### XInput and DirectInput
+**Meaning:** Windows interfaces for game controllers. DirectInput is the older, generic one, and XInput is the newer one for Xbox-style pads. Ports replace them with a portable library or make old games see modern controllers properly.
+**Usage:** "The game only speaks DirectInput, so the triggers on this pad show up as one axis."
+**Related:** SDL gamepad mapping (gamecontrollerdb), button prompts, dead zone
+**Plain:** Two Windows methods for reading what you press on a controller. Older games may not understand newer pads without help.
+**Simple:** Two kinds of wall sockets from different decades: new devices may need an adapter for the old one.
+
+### networking replacement (online revival)
+**Meaning:** Rebuilding a game's online features after the official services have shut down, by redirecting the game to new servers or swapping its network code for peer-to-peer or modern libraries. The old protocol usually has to be reverse engineered.
+**Usage:** "The online revival works by patching the server address and reimplementing matchmaking."
+**Related:** private server (server emulator), rollback netcode, reverse engineering
+**Plain:** When a game's official online service closes, volunteers build another way for people to play together.
+**Simple:** The town's only phone exchange closes, so neighbors set up their own switchboard using the same telephones.
+
+### private server (server emulator)
+**Meaning:** Community-written server software that imitates a game's official server so the original client keeps working. It is built by studying the protocol and behavior, and running one may breach the game's terms or copyright.
+**Usage:** "The server emulator handles login and movement, but quests aren't implemented yet."
+**Related:** networking replacement (online revival), reverse engineering, copyright in porting
+**Plain:** A homemade stand-in for the company's game server. The game talks to it as if it were the real one.
+**Simple:** An understudy playing the other side of a phone call, having learned all the expected answers.
+
+### rollback netcode
+**Meaning:** An online technique that predicts the other player's input, continues immediately and, if wrong, rewinds and replays frames. Adding it to a port requires deterministic game logic and fast saving and restoring of the full state.
+**Usage:** "Rollback netcode is possible once we can snapshot the whole game state every frame."
+**Related:** desync, fixed timestep, networking replacement (online revival)
+**Plain:** The game guesses what the other player did so it feels instant, and quietly corrects itself if the guess was wrong.
+**Simple:** Penciling in your friend's likely chess move to think ahead, then erasing and redoing if they chose another.
+
+### Expansion Pak (N64 memory expansion)
+**Meaning:** A Nintendo 64 accessory that doubled the console's memory from 4 to 8 megabytes. Some games required it and others used it for higher resolution, so emulators, recompilations and mods must state which memory size they assume.
+**Usage:** "This mod needs the Expansion Pak, set the emulator to 8 MB."
+**Related:** Nintendo 64 (N64), Transfer Pak and Rumble Pak (controller accessories), native code mod (code mod)
+**Plain:** A plug-in that gave the old console more memory. Software has to know whether it is there.
+**Simple:** An extra table in a workshop: some projects only fit when it's set up.
+
+### native code mod (code mod)
+**Meaning:** A modification written as compiled code that a recompiled or ported game loads as a library, hooking or replacing its functions. It can change behavior far beyond asset swaps, and runs with the same access as the game.
+**Usage:** "The camera change ships as a code mod, drop it in the mods folder."
+**Related:** static recompilation, feature flag, enhanced port
+**Plain:** An add-on that contains real program code, so it can change how a game works. Only install ones you trust.
+**Simple:** Adding a new gear inside a clock rather than just painting its face.

@@ -487,3 +487,164 @@
 **Related:** MMIO (Memory-Mapped I/O), Memory Barrier, hardware register, PCI Express (PCIe)
 **Plain:** When the processor sends a setting to a device, it does not wait for it to arrive. Reading something back from the device makes sure the earlier message really got there.
 **Simple:** Dropping letters in a postbox, then phoning the recipient: once they answer, you know your letters arrived first.
+
+### streaming DMA mapping (dma_sync)
+**Meaning:** A Linux DMA mapping made for a particular transfer of an existing buffer and unmapped afterwards. While mapped, the buffer belongs to the device. To read or reuse it without unmapping, the driver passes ownership with the dma_sync calls for CPU and device.
+**Usage:** "Call dma_sync_single_for_cpu before parsing the packet, or ARM hands you stale cache data."
+**Related:** DMA direction (to device, from device), coherent DMA, DMA buffer alignment (cache line sharing), IOMMU
+**Plain:** A temporary permit for a device to use a piece of memory, with a clear handover each time the processor wants a look.
+**Simple:** A shared notebook passed back and forth: only whoever holds it may write, and you hand it over explicitly.
+
+### DMA direction (to device, from device)
+**Meaning:** The flag given when mapping or syncing a DMA buffer that says which way data flows. The kernel uses it to clean or invalidate CPU caches and to set IOMMU permissions, so a wrong value can corrupt data on some machines only.
+**Usage:** "The receive buffer is mapped to-device, that's why we read zeros on the ARM board."
+**Related:** streaming DMA mapping (dma_sync), IOMMU, cache coherence
+**Plain:** A label saying whether data goes from memory to the device or from the device into memory.
+**Simple:** A one-way sign on a loading ramp: set it wrong and goods get unloaded before the truck is even filled.
+
+### DMA buffer alignment (cache line sharing)
+**Meaning:** The rule that a DMA buffer should not share a CPU cache line with other data. On machines without hardware coherence, cache cleaning or invalidation works on whole lines, so a neighbor variable can be lost or stale data written over device results.
+**Usage:** "Give that status word its own kmalloc, it shares a cache line with the DMA buffer."
+**Related:** streaming DMA mapping (dma_sync), false sharing, cache coherence
+**Plain:** Memory a device writes into should not sit right next to other data, or they can overwrite each other.
+**Simple:** Two people's notes on one sheet of paper: when one sheet is replaced, the other person's notes vanish too.
+
+### hardware reset (function level reset, FLR)
+**Meaning:** Returning a device to a known state, by a device register, a bus reset or PCIe Function Level Reset, which resets one function without disturbing others. Drivers use it to recover hangs and before handing a device to a virtual machine, then reprogram it.
+**Usage:** "Do an FLR after the timeout and rebuild the rings, don't just retry the command."
+**Related:** device timeout (hung device), device passthrough (PCI passthrough), PCIe capability list
+**Plain:** A way to restart just one piece of hardware without restarting the whole computer.
+**Simple:** Flipping the breaker for one room instead of cutting power to the whole house.
+
+### register map
+**Meaning:** The table of a device's registers with their offsets, bit fields, access types and reset values. A driver is largely written against it, usually as named constants, and Linux's regmap helper can handle the access over MMIO, I2C or SPI.
+**Usage:** "Copy the offsets from the register map carefully, one wrong hex digit cost me a day."
+**Related:** datasheet (programming manual), bit field and mask (GENMASK, BIT), MMIO
+**Plain:** A list of the control points inside a device, saying where each one is and what it does.
+**Simple:** The labeled diagram of a mixing desk: which knob sits where and what turning it changes.
+
+### read-modify-write on a register
+**Meaning:** Changing some bits of a device register by reading it, altering the value and writing it back. If two threads or an interrupt do this at once, one change is lost, so drivers protect it with a lock and take care with self-clearing bits.
+**Usage:** "The ISR and the ioctl both do read-modify-write on CTRL without a lock."
+**Related:** race condition (driver race), write-1-to-clear bit (W1C), register map, KeAcquireSpinLock and KeReleaseSpinLock
+**Plain:** To flip one setting you copy the whole group of settings, change one and put it back. Two at once can undo each other.
+**Simple:** Two people photograph a whiteboard, each adds a line to their copy and redraws it. One line disappears.
+
+### write-1-to-clear bit (W1C)
+**Meaning:** A status bit that the hardware sets and software clears by writing a one to it, while writing zero leaves it alone. Writing back a whole read value can therefore clear other pending flags by accident.
+**Usage:** "It's W1C, so write only the bit you handled, not the whole status you read."
+**Related:** interrupt status register, read-modify-write on a register, register map
+**Plain:** A flag inside a device that you switch off by writing a one to it, which surprises many beginners.
+**Simple:** A row of "ticket waiting" lamps where pressing a lamp's button turns that one off. Pressing all turns all off.
+
+### interrupt status register
+**Meaning:** A device register whose bits say which events are pending. The interrupt handler reads it to learn whether its device raised the interrupt and why, acknowledges those bits and defers the remaining work.
+**Usage:** "Read the status register first, and return not-handled if none of our bits are set."
+**Related:** write-1-to-clear bit (W1C), shared interrupt, hard IRQ handler
+**Plain:** A small panel in a device that tells the system why it is asking for attention.
+**Simple:** Your phone buzzes, and you check the notification list to see whether it was a call, a message or nothing for you.
+
+### device timeout (hung device)
+**Meaning:** The case where hardware does not finish an operation or answer in the expected time. A driver must never wait forever: it bounds every poll and wait, then reports an error, resets the device and completes the outstanding requests.
+**Usage:** "That while loop has no timeout, so a hung device takes the whole CPU with it."
+**Related:** hardware reset (function level reset, FLR), busy waiting (polling loop, udelay), watchdog driver (/dev/watchdog)
+**Plain:** The hardware stops responding, and the software must notice, give up waiting and try to revive it.
+**Simple:** If a vending machine takes your coin and does nothing, you don't stand there all week. You press the refund.
+
+### PCI bridge and root port
+**Meaning:** A bridge connects one PCI bus to another. In PCIe a root port is the bridge at the processor side from which a link to a device or switch starts. Errors, power states and address windows at these points affect every device below.
+**Usage:** "The AER messages come from the root port, so look at the device behind it."
+**Related:** PCIe capability list, link training, IOMMU group
+**Plain:** Connection points inside a computer that link expansion devices to the processor.
+**Simple:** A junction on a water pipe: a problem there is felt at every tap further along.
+
+### PCIe capability list
+**Meaning:** A linked list in a device's configuration space where each entry describes an optional feature such as MSI-X, power management or error reporting. Drivers search it with helper functions rather than using fixed offsets, and broken hardware can loop or lie.
+**Usage:** "Walk the capability list to find MSI-X, don't hardcode the offset."
+**Related:** configuration space, MSI-X, hardware reset (function level reset, FLR)
+**Plain:** A chain of short records in a device that lists its extra features.
+**Simple:** A treasure hunt where each clue names one feature and points to where the next clue is.
+
+### link training
+**Meaning:** The automatic negotiation when a high speed link such as PCIe comes up, in which both ends synchronize and agree on speed and lane width. Signal problems can make a link train slower or narrower than expected, or not at all.
+**Usage:** "The card trained at x1 instead of x16, so reseat it before you profile the driver."
+**Related:** PCI bridge and root port, PCIe lane, hot plug
+**Plain:** Two connected parts test the line between them and settle on the fastest way both can reliably talk.
+**Simple:** Two people on a bad phone call try talking fast, then slow down until both understand each other.
+
+### GPIO pin
+**Meaning:** A general purpose input or output line on a chip. A driver can read its level, drive it high or low, or have it raise an interrupt on a change, typically to reset a device, enable power or detect a button.
+**Usage:** "Toggle the reset GPIO pin low for a moment before talking to the chip."
+**Related:** GPIO controller driver, edge-triggered vs level-triggered interrupt, device tree
+**Plain:** A single wire on a chip that software can switch on or off, or watch for a signal.
+**Simple:** A light switch and a doorbell button in one wire: you can flip it, or wait for someone to press it.
+
+### I2C (Inter-Integrated Circuit)
+**Meaning:** A two-wire serial bus with a data and a clock line, shared by a controller and several addressed chips. Drivers use it for sensors, power chips and other low speed parts. A missing acknowledgment usually means wrong address, no power or a wiring fault.
+**Usage:** "The chip doesn't ACK on I2C, check that its regulator is on first."
+**Related:** I2C bus driver (adapter), SPI (Serial Peripheral Interface), device tree
+**Plain:** A simple connection using two wires that lets a main chip talk to several small chips one at a time.
+**Simple:** A teacher calls a student by number, and only that one answers while everyone shares the same room.
+
+### SPI (Serial Peripheral Interface)
+**Meaning:** A synchronous serial bus with clock, data out, data in and a chip select line per device. It is full duplex and much faster than I2C, with no built-in acknowledgment, so a driver must verify that the chip is actually there, for example by reading an ID.
+**Usage:** "All reads come back as 0xFF over SPI, so nobody is driving the data line."
+**Related:** SPI controller driver, I2C (Inter-Integrated Circuit), DMA
+**Plain:** A fast wired connection between chips, where the main chip picks one partner and both send data at once.
+**Simple:** Two people pass notes both ways at the same moment, and a tap on the shoulder picks who takes part.
+
+### Thunderbolt and USB4
+**Meaning:** High speed external links that can tunnel PCIe, so a plugged-in device may behave like an internal card with DMA access. Drivers must survive surprise removal, where register reads return all ones, and systems use authorization and the IOMMU against hostile devices.
+**Usage:** "On a Thunderbolt dock, treat all-ones from a register as the card being gone."
+**Related:** Kernel DMA Protection, IOMMU group, hot plug
+**Plain:** Fast external ports that can connect devices almost as if they were inside the computer, which brings risks too.
+**Simple:** A side door that leads straight into the workshop: handy for big machines, so you check who comes through.
+
+### Kernel DMA Protection
+**Meaning:** A Windows feature that uses the IOMMU to stop externally connected PCIe devices, such as Thunderbolt ones, from reaching memory they were not given. Devices whose drivers do not support DMA remapping are blocked by default until an authorized user signs in or unlocks the screen.
+**Usage:** "Our Thunderbolt card only starts after login, because the driver doesn't declare DMA remapping support."
+**Related:** IOMMU, Thunderbolt and USB4, DMA remapping
+**Plain:** A guard in Windows that keeps plugged-in devices from reading memory they have no business reading.
+**Simple:** A delivery person may drop parcels at the one assigned shelf but cannot wander into the other rooms.
+
+### RDMA (remote direct memory access)
+**Meaning:** A technique where a network adapter moves data directly between application memory on two machines, bypassing the remote CPU and much of the kernel. The driver registers and pins memory regions and sets up queues, while the data path often runs from user space.
+**Usage:** "Registering memory is the expensive part of RDMA, so reuse the regions."
+**Related:** peer-to-peer DMA (P2PDMA), NIC driver (network adapter driver), InfiniBand
+**Plain:** One computer's network card writes data straight into another computer's memory without bothering its processor.
+**Simple:** A courier with a key to your pantry shelf who restocks it without ringing the bell.
+
+### device passthrough (PCI passthrough)
+**Meaning:** Giving a virtual machine direct control of a physical device, whose guest driver then talks to it without emulation. The IOMMU confines its DMA to the guest's memory, and on Linux the host binds the device to vfio-pci first.
+**Usage:** "Bind the card to vfio-pci on the host and pass it through, then test our driver in the guest."
+**Related:** IOMMU group, KVM (Kernel-based Virtual Machine), hardware reset (function level reset, FLR)
+**Plain:** A virtual computer gets one real piece of hardware all to itself, such as a graphics card.
+**Simple:** Lending one real kitchen stove to a single tenant instead of letting everyone share it through a helper.
+
+### IOMMU group
+**Meaning:** The smallest set of devices that the IOMMU can isolate from the rest. Devices that could reach each other's DMA without passing through the IOMMU share a group, and passthrough must hand over the whole group together.
+**Usage:** "The GPU shares an IOMMU group with its audio function, so both go to the guest."
+**Related:** device passthrough (PCI passthrough), IOMMU, PCI bridge and root port
+**Plain:** A bundle of devices that cannot be fenced off from each other, so they must be given away together.
+**Simple:** Rooms connected by an unlocked inner door can only be rented to the same tenant.
+
+### peer-to-peer DMA (P2PDMA)
+**Meaning:** A transfer in which one PCIe device reads or writes another's memory directly, without staging the data in system RAM, for example from a storage device to a GPU or NIC. It works only where the PCIe topology and IOMMU settings allow it.
+**Usage:** "P2PDMA only works here if both cards sit behind the same switch."
+**Related:** RDMA (remote direct memory access), PCI bridge and root port, IOMMU
+**Plain:** Two devices pass data straight to each other without stopping at the computer's main memory.
+**Simple:** Two neighbors hand a box over the fence instead of both driving to the post office.
+
+### JTAG (hardware debugger)
+**Meaning:** A hardware debug interface that lets an external probe halt processor cores, read memory and registers and set breakpoints, independent of the running software. It is used for bring-up and for hangs where no kernel debugger can respond, and production devices often disable it.
+**Usage:** "The board freezes before the console is up, so hook up the JTAG probe."
+**Related:** logic analyzer, early boot debugging (early printk), kernel debugger
+**Plain:** A special connector that lets engineers stop the processor and look inside it from outside.
+**Simple:** A surgeon's camera that can look inside even when the patient cannot say anything.
+
+### logic analyzer
+**Meaning:** An instrument that records digital signals on wires over time and can decode protocols such as I2C, SPI or UART. It shows what really happened on the bus, which settles whether the driver sent the wrong thing or the chip answered wrongly.
+**Usage:** "Put the logic analyzer on the SPI lines, the clock polarity looks wrong to me."
+**Related:** JTAG (hardware debugger), SPI (Serial Peripheral Interface), I2C (Inter-Integrated Circuit), oscilloscope
+**Plain:** A device that records the electrical signals between chips so you can see who said what and when.
+**Simple:** A recording of a phone call that ends the argument over who said the wrong number.

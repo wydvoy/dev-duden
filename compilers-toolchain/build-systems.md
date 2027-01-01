@@ -1292,3 +1292,444 @@
 **Related:** make, phony target, npm scripts, shell
 **Plain:** A tool that lets a team start long commands by a short name.
 **Simple:** Speed-dial buttons for commands nobody wants to type out.
+
+### build time (slow builds)
+**Meaning:** How long you wait from starting a build until the result is ready. It shapes daily work, so teams measure it and shorten it with caching, parallel jobs, incremental builds and fewer dependencies between files.
+**Usage:** "A one-line change costs six minutes of build time, that has to come down."
+**Related:** incremental build, build cache, make -j (parallel jobs), header dependency hell (include explosion)
+**Plain:** Build time is the wait while the computer turns program code into a working program. Long waits slow down every change a developer tries.
+**Simple:** If every taste test of a soup meant waiting an hour, a cook would adjust the seasoning far less often.
+
+### topological sort (build order)
+**Meaning:** An ordering of a dependency graph in which every target comes after everything it depends on. Build tools use it to decide what to compile first and which steps can run side by side. It only exists when the graph has no cycles.
+**Usage:** "The build system does a topological sort, so the generator is built before the code that needs its output."
+**Related:** dependency graph, circular dependency (dependency cycle), build tool (build system), make -j (parallel jobs)
+**Plain:** It is a way of putting tasks in order so that nothing starts before the things it needs are finished.
+**Simple:** When getting dressed, socks go on before shoes and a shirt before the jacket. Any order that respects this works.
+
+### circular dependency (dependency cycle)
+**Meaning:** A loop in the build graph where two or more targets or libraries need each other, directly or through others, so none can be built first. Build tools report it as an error. The usual fix is to move the shared part into a third target.
+**Usage:** "Core links to UI and UI links to core, so move the shared types into their own library."
+**Related:** topological sort (build order), dependency graph, target_link_libraries, forward declaration
+**Plain:** Two parts of a program each need the other to be finished first, so the computer cannot start with either one.
+**Simple:** A key to the shed is locked inside the shed. You need the shed open to get what opens it.
+
+### make install (install prefix, PREFIX)
+**Meaning:** A conventional make target that copies built programs, libraries, headers and documentation to where the system expects them. The prefix sets the root folder, often /usr/local by default, and can point to a directory in your home to avoid needing administrator rights.
+**Usage:** "Set PREFIX to a folder in your home directory, then make install won't need sudo."
+**Related:** ./configure && make && make install, DESTDIR, make clean (clean target), PATH (compiler lookup)
+**Plain:** After a program has been built, this step puts its files in the right places so you can run it from anywhere. The prefix is the main folder they go into.
+**Simple:** Flat-pack furniture is assembled in the hallway, then carried into the room where it belongs. The prefix is which room.
+
+### make clean (clean target)
+**Meaning:** A conventional make target that deletes generated files such as object files and binaries, so the next build starts from scratch. It exists only if the Makefile defines it, and it helps when stale outputs cause strange errors.
+**Usage:** "The struct changed but one object file didn't rebuild, so run make clean and try again."
+**Related:** incremental build, Nothing to be done (up to date), make install (install prefix, PREFIX), phony target
+**Plain:** This command throws away everything the computer produced earlier and keeps your own code, so it can all be built fresh.
+**Simple:** You wipe the whiteboard and redo the calculation because an old number might still be hiding somewhere.
+
+### make -j (parallel jobs)
+**Meaning:** The make option that runs several independent recipes at once, for example make -j8 for up to eight. It shortens builds on multi-core machines, but it can expose missing dependencies that a serial build hid, and too many jobs can exhaust memory.
+**Usage:** "It builds fine serially but fails with make -j, so a dependency is missing somewhere."
+**Related:** topological sort (build order), build time (slow builds), out of memory during build (killed compiler), distcc and Incredibuild
+**Plain:** The computer compiles several files at the same time instead of one after another. The number says how many at once.
+**Simple:** Four people peel potatoes instead of one. The mashing still has to wait until all the peeling is done.
+
+### make variables (CC, CXX, CFLAGS)
+**Meaning:** Named settings that Makefiles use in their recipes. By convention CC is the C compiler, CXX the C++ compiler, CFLAGS and CXXFLAGS their options and LDFLAGS linker options. They can be overridden from the environment or the command line, depending on how the Makefile assigns them.
+**Usage:** "Run make CC=clang CFLAGS=-g and see whether the warning shows up there too."
+**Related:** Makefile, cross compiler, LDFLAGS, compiler optimization (code optimization)
+**Plain:** These are adjustable slots in the build instructions. They say which translator program turns your code into a program and with which options.
+**Simple:** A recipe says 'use your oven at your setting'. Each cook fills in which oven and how hot without rewriting the recipe.
+
+### recursive make
+**Meaning:** A Makefile layout where a top-level make calls make again in each subfolder. Each run sees only its own part of the dependency graph, so cross-folder dependencies get missed, order has to be set by hand and parallel builds suffer.
+**Usage:** "With recursive make, editing the shared header doesn't rebuild the tools folder."
+**Related:** Makefile, dependency graph, make -j (parallel jobs), incremental build
+**Plain:** The main build script starts a separate build script in every folder, and none of them knows the whole picture.
+**Simple:** Each department plans its own schedule without seeing the others, so painters arrive before the walls are up.
+
+### CMakeLists.txt
+**Meaning:** The text file in which a CMake project declares its targets, source files, dependencies and compile settings. CMake reads it, including any in added subdirectories, and generates files for a build tool such as Ninja or Make.
+**Usage:** "Add the new source file to CMakeLists.txt or it won't be compiled."
+**Related:** add_executable and add_library, target_link_libraries, CMake generator (-G), CMakeCache.txt (CMake cache variables)
+**Plain:** This file is the description of your project that the CMake tool reads. It lists what to build and what it is built from.
+**Simple:** It is like the parts list and plan for a shed, which a builder turns into concrete work steps for the site.
+
+### CMakeCache.txt (CMake cache variables)
+**Meaning:** A file CMake writes in the build directory to remember settings such as found library paths, the compiler and user options. Later runs reuse these values, so changing a default in CMakeLists.txt may have no effect until the entry or the cache is removed.
+**Usage:** "It still finds the old library, delete CMakeCache.txt and configure again."
+**Related:** CMakeLists.txt, CMAKE_BUILD_TYPE, CMake generator (-G), out-of-source build
+**Plain:** CMake keeps notes about what it decided last time. If those notes are outdated, it keeps following them until you delete them.
+**Simple:** A phone remembers an old Wi-Fi password and keeps trying it, even after the router got a new one, until you make it forget.
+
+### CMAKE_BUILD_TYPE
+**Meaning:** A CMake variable that picks the build variant for single-configuration generators, commonly Debug, Release, RelWithDebInfo or MinSizeRel. It decides default optimization and debug flags. Multi-configuration generators such as Visual Studio ignore it and choose at build time.
+**Usage:** "You never set CMAKE_BUILD_TYPE, so this benchmark ran without optimization."
+**Related:** debug build vs release build, CMake generator (-G), CMakeCache.txt (CMake cache variables)
+**Plain:** This setting tells CMake whether you want a version that is easy to inspect for mistakes or one that runs fast.
+**Simple:** Like choosing draft or high quality when printing. The page is the same, but speed and result differ.
+
+### CMake generator (-G)
+**Meaning:** The part of CMake that decides which kind of build files get written, such as Ninja files, Unix Makefiles or a Visual Studio solution. You choose it with -G on the first configure, and changing it requires a fresh build directory.
+**Usage:** "Configure with -G Ninja, it's noticeably faster for incremental builds."
+**Related:** CMakeLists.txt, Ninja, CMakeCache.txt (CMake cache variables), Makefile
+**Plain:** CMake does not compile anything itself. The generator chooses which other build program it writes instructions for.
+**Simple:** One author writes a story, and you choose whether it is printed as a book, an e-book or an audiobook script.
+
+### add_executable and add_library
+**Meaning:** The two CMake commands that create build targets from source files. add_executable defines a program you can run, add_library defines a static, shared or other kind of library that further targets can link against.
+**Usage:** "Put the logic in add_library so both the app and the tests can link it."
+**Related:** target_link_libraries, CMakeLists.txt, static library, shared library
+**Plain:** One command tells the build tool to make a program you can start. The other makes a bundle of code that programs can borrow.
+**Simple:** One order to the workshop is for a finished bicycle, the other for a wheel that several bicycle models can use.
+
+### target_link_libraries
+**Meaning:** The CMake command that states which libraries a target uses. With PUBLIC, PRIVATE or INTERFACE it also controls whether include paths, definitions and further libraries pass on to targets that link against this one.
+**Usage:** "Make that dependency PRIVATE in target_link_libraries, users of our library never see it."
+**Related:** add_executable and add_library, transitive dependency, CMakeLists.txt, linker
+**Plain:** This line in a project file says which ready-made code a program needs, and whether others who use your code need it too.
+**Simple:** A cake shop lists flour as its own business, but a nut ingredient is declared to every customer who eats the cake.
+
+### ./configure && make && make install
+**Meaning:** The classic three steps for building Unix software from source. The configure script checks the system and writes Makefiles, make compiles, and make install copies the results into place. The && runs each step only if the one before succeeded.
+**Usage:** "There's no package for this version, so download the tarball and do configure, make, make install."
+**Related:** autoconf, make install (install prefix, PREFIX), Makefile, source vs binary package
+**Plain:** These are three commands in a row that prepare, build and install a program from its code on Unix-like systems such as Linux.
+**Simple:** First measure the room, then build the shelf to fit, then hang it on the wall. A failed step stops the rest.
+
+### libtool
+**Meaning:** A GNU script that wraps compiling and linking so a project can build static and shared libraries the same way on different Unix-like systems. It is usually used together with Autoconf and Automake and hides platform differences in flags and naming.
+**Usage:** "Don't run the file in the build folder directly, it's a libtool wrapper, not the real binary."
+**Related:** shared library, static library, autoconf, automake
+**Plain:** Systems differ in how they make shared bundles of code. This helper lets one set of build instructions work on all of them.
+**Simple:** A travel plug adapter lets the same charger work in sockets of different countries.
+
+### Xcode build settings (.xcconfig, xcodebuild)
+**Meaning:** Options that control how Apple targets are compiled, signed and packaged, set per project, target and configuration. They can be moved into text files ending in .xcconfig, and xcodebuild runs builds from the command line, for example on a build server.
+**Usage:** "Put the version settings in an .xcconfig file so they stop causing merge conflicts in the project file."
+**Related:** build configuration, code signing, Xcode Command Line Tools, continuous integration build (CI build)
+**Plain:** These are the switches for how an app for Apple devices gets built. They can be kept in a readable text file and run without opening the editor.
+**Simple:** A washing machine's program settings written on a card, so anyone can start the same wash without guessing.
+
+### NuGet
+**Meaning:** The package manager for .NET. A project file lists package references, and restore downloads those packages and their dependencies from a feed before the build, where they provide assemblies and sometimes extra build steps.
+**Usage:** "The build fails on the server because NuGet restore can't reach our private feed."
+**Related:** package manager, transitive dependency, MSBuild, dependency conflict (version conflict)
+**Plain:** NuGet fetches ready-made code that a .NET project needs, so developers do not have to download and copy it by hand.
+**Simple:** You write the ingredients on a list, and a delivery service brings them, plus whatever those ingredients themselves require.
+
+### pom.xml
+**Meaning:** The Project Object Model file of a Maven project. It declares the group, artifact and version, the dependencies, plugins and build settings, and can inherit from a parent POM or list modules of a larger project.
+**Usage:** "Bump the version in the parent pom.xml so every module gets the same one."
+**Related:** Maven local repository (.m2, Maven Central), build tool (build system), transitive dependency, fat JAR (uber JAR, shading)
+**Plain:** This file tells the Maven build tool what a Java project is called, what outside code it needs and how to build it.
+**Simple:** It is like a passport and packing list for the project: who it is and what it brings along.
+
+### build.gradle and Gradle wrapper (gradlew)
+**Meaning:** build.gradle, or build.gradle.kts in Kotlin, is the script that configures a Gradle build with plugins, dependencies and tasks. The wrapper is a small launcher in the repository that downloads and runs the Gradle version the project specifies.
+**Usage:** "Use ./gradlew instead of your installed Gradle so we all build with the same version."
+**Related:** build tool (build system), dependency resolution (version solver), pom.xml, incremental build
+**Plain:** One file describes how to build the project. A small starter program makes sure everyone uses the same version of the build tool.
+**Simple:** A board game box includes its own rulebook edition, so all players follow the same rules whatever they played before.
+
+### Maven local repository (.m2, Maven Central)
+**Meaning:** Maven stores downloaded libraries and locally installed builds under .m2/repository in your home folder. Maven Central is the main public server they come from. A damaged or stale file in the local cache can break a build.
+**Usage:** "Delete that artifact's folder under .m2 and let Maven download it again."
+**Related:** pom.xml, package manager, build cache, dependency resolution (version solver)
+**Plain:** Your computer keeps a copy of every outside code package it has downloaded for Java projects, so it does not fetch them again each time.
+**Simple:** A pantry at home stocked from the supermarket. If a jar in the pantry is spoiled, you throw it out and buy a new one.
+
+### fat JAR (uber JAR, shading)
+**Meaning:** A single Java archive that contains the application's classes together with those of its dependencies, so it runs on its own with java -jar. Shading also renames bundled packages to avoid clashes with other versions of the same library.
+**Usage:** "Build a fat JAR so ops only has to copy one file to the server."
+**Related:** JAR, dependency conflict (version conflict), pom.xml, static linking
+**Plain:** All the pieces a Java program needs are packed into one file, so there is nothing else to gather before running it.
+**Simple:** A boxed meal with food, sauce and cutlery together, instead of collecting each from a different shelf.
+
+### Cargo.toml and Cargo.lock
+**Meaning:** Cargo.toml is the manifest of a Rust package, with its name, features and allowed dependency version ranges. Cargo.lock records the exact versions Cargo resolved, so later builds use the same ones until you update them.
+**Usage:** "Commit Cargo.lock for the service so CI builds exactly what you tested."
+**Related:** crate (crates.io), semantic versioning (SemVer), dependency resolution (version solver), lock file
+**Plain:** One file says which outside code a Rust project wants. The other notes exactly which versions were picked.
+**Simple:** A shopping list says 'some apples'. The receipt shows exactly which kind you bought, so you can get the same again.
+
+### crate (crates.io)
+**Meaning:** A crate is the unit the Rust compiler compiles at once, producing a library or a program. The word also means a package shared through crates.io, the public registry from which Cargo downloads dependencies.
+**Usage:** "Split the parser into its own crate, then changes elsewhere won't recompile it."
+**Related:** Cargo.toml and Cargo.lock, rustc, translation unit, package manager
+**Plain:** A crate is one bundle of Rust code that is turned into a program or reusable part. Many are shared on a public website.
+**Simple:** A single module of a modular sofa: built as one piece, and you can order ready ones from a catalog.
+
+### cargo check
+**Meaning:** A Cargo command that type-checks and borrow-checks a Rust project without generating the final machine code. It reports most compile errors much faster than a full build, so it suits the edit and fix loop, though it produces nothing to run.
+**Usage:** "Run cargo check while refactoring and only do a real build when it's clean."
+**Related:** Cargo.toml and Cargo.lock, rustc, compiler error (compile error), build time (slow builds)
+**Plain:** This command looks for mistakes in Rust code without building the program, so you get feedback sooner.
+**Simple:** Proofreading a manuscript before printing it costs much less time than printing the whole book to find typos.
+
+### Cargo profile (dev, release)
+**Meaning:** A named set of compiler settings in Cargo, such as optimization level, debug info and link-time optimization. A plain cargo build uses the dev profile, which compiles quickly, while cargo build --release uses the release profile, which produces faster code.
+**Usage:** "It's only slow because you're on the dev profile, try it with --release."
+**Related:** debug build vs release build, link-time optimization, cargo check, debug info (debug symbols)
+**Plain:** A profile is a preset for building a Rust program: quick to build while you work, or fast to run when you ship it.
+**Simple:** A quick pencil sketch while trying ideas, and a careful ink drawing for the version you hang up.
+
+### go build
+**Meaning:** The Go command that compiles packages and their dependencies. For a main package it writes an executable, usually self-contained, and it caches compiled packages so unchanged code is not rebuilt.
+**Usage:** "Just go build it and copy the binary over, there's nothing to install on the server."
+**Related:** static linking, build cache, cross compiler, CGO_ENABLED (cgo)
+**Plain:** This command turns Go code into a program file that you can usually run on its own.
+**Simple:** Like packing a tent with its poles and pegs in one bag, so you need nothing else at the campsite.
+
+### CGO_ENABLED (cgo)
+**Meaning:** An environment setting that turns cgo, Go's bridge to C code, on or off. With 1, Go packages may call C and need a C compiler. With 0, the build is pure Go, which eases cross-compiling and static binaries.
+**Usage:** "Set CGO_ENABLED=0 so the binary runs in the minimal container image."
+**Related:** go build, static linking, cross compiler, foreign function interface (FFI)
+**Plain:** This switch decides whether a Go program may include code written in the C language. Without it the program is easier to move between systems.
+**Simple:** Cooking with only what is in your own kit works at any campsite. Needing a special local stove limits where you can cook.
+
+### npm, pnpm and Yarn
+**Meaning:** Three package managers for JavaScript projects. They read package.json, install dependencies, write a lock file and run named scripts. They differ in how they store and link packages, for example pnpm shares one content store between projects.
+**Usage:** "The repo has a pnpm lock file, so don't run npm install in it."
+**Related:** package.json, node_modules, lock file, dependency resolution (version solver)
+**Plain:** These tools download the outside code a JavaScript project needs and start its build commands. You normally pick one per project.
+**Simple:** Three different delivery services can bring the same shopping, but mixing their order lists causes confusion.
+
+### package.json
+**Meaning:** The manifest file of a JavaScript package. For building, its scripts section holds named commands such as build and test, and its dependency fields tell the package manager what to install and which version ranges are allowed.
+**Usage:** "Check the scripts in package.json to see what npm run build really does."
+**Related:** npm, pnpm and Yarn, node_modules, lock file, semantic versioning (SemVer)
+**Plain:** This file is the label of a JavaScript project. It lists what outside code it uses and which commands build and test it.
+**Simple:** The front page of a recipe binder listing the ingredients and which page to open for each dish.
+
+### node_modules
+**Meaning:** The folder where a package manager puts a JavaScript project's installed dependencies, which Node.js and bundlers search when resolving imports. It is generated from package.json and the lock file, so it is not committed and can be deleted and reinstalled.
+**Usage:** "Remove node_modules and reinstall before you blame the bundler."
+**Related:** package.json, npm, pnpm and Yarn, module not found (bundler error), transitive dependency
+**Plain:** This is the folder holding all the downloaded code a JavaScript project relies on. It is often very large and can always be fetched again.
+**Simple:** A rented tool shed filled from a list. If things get messy, you empty it and order the list again.
+
+### Webpack
+**Meaning:** A JavaScript module bundler that follows imports from entry points and emits bundles for the browser. Loaders transform files such as TypeScript or CSS, and plugins hook into the build to split code, minify or generate files.
+**Usage:** "Webpack needs a loader for that file type, that's why the import fails."
+**Related:** bundler loader and plugin, Vite, Rollup, code splitting
+**Plain:** Webpack gathers the many files of a web application and packs them into a few that a browser can load.
+**Simple:** Movers sort a houseful of items into a small number of labeled boxes, wrapping special things their own way.
+
+### Rollup
+**Meaning:** A JavaScript bundler built around ES modules, popular for publishing libraries. It removes unused exports through tree shaking, can emit several module formats from one source and is extended with plugins.
+**Usage:** "We build the library with Rollup so users get both ESM and CommonJS."
+**Related:** tree shaking, ES modules, Webpack, Vite
+**Plain:** Rollup combines JavaScript files into neat packages and leaves out parts nobody uses. Library authors often choose it.
+**Simple:** Packing for a trip, you lay out everything and only put into the suitcase what you will really wear.
+
+### Vite
+**Meaning:** A build tool for web projects. During development its server serves source files as native ES modules and transforms them on demand, so it starts quickly. For production it bundles and optimizes the application.
+**Usage:** "Switching to Vite cut our dev server startup to almost nothing."
+**Related:** ES modules, hot module replacement, Rollup, Webpack
+**Plain:** Vite is a tool that shows your website while you work on it and later packs it up for publishing.
+**Simple:** A food stall cooks each dish only when someone orders it during the day, and packs full boxes for the big delivery.
+
+### source vs binary package
+**Meaning:** A source package ships code and build instructions that you compile on your own machine, while a binary package ships files already compiled for a certain platform. Source adapts to more systems and options, binaries install much faster.
+**Usage:** "There's no binary package for this architecture, so pip is compiling it from source."
+**Related:** prebuilt binary, package manager, ./configure && make && make install, application binary interface (ABI)
+**Plain:** One kind of download gives you the instructions to make the program yourself. The other gives you the finished program.
+**Simple:** A bread mix you bake at home versus a baked loaf. The loaf is quicker, the mix lets you add seeds.
+
+### prebuilt binary
+**Meaning:** A library or program that someone else already compiled, downloaded instead of building it locally. It saves time and tool setup but only works on a matching processor, operating system and ABI, and you trust whoever built it.
+**Usage:** "Grab the prebuilt binary, compiling the whole compiler yourself takes forever."
+**Related:** source vs binary package, application binary interface (ABI), checksum, target triple
+**Plain:** This is a ready-made program file you download and use right away. It has to fit your kind of computer.
+**Simple:** Buying a finished key saves cutting one yourself, but it only helps if it matches your lock.
+
+### semantic versioning (SemVer)
+**Meaning:** A version scheme of major.minor.patch where a major change may break existing code, a minor one adds features compatibly and a patch fixes bugs. Package managers use it to decide which updates a build may pick up, though it relies on authors following it.
+**Usage:** "It's a major version bump under SemVer, so expect some call sites to stop compiling."
+**Related:** dependency resolution (version solver), lock file, dependency conflict (version conflict), API
+**Plain:** The three numbers of a version tell you how risky an update is. A change in the first number warns that things may stop working.
+**Simple:** A new first number is like a new shape of wall plug: your old devices may no longer fit.
+
+### dependency resolution (version solver)
+**Meaning:** The step where a package manager picks one version of each direct and indirect dependency so that all stated version ranges and platform conditions are met. If no combination works, it reports which requirements clash.
+**Usage:** "The solver is stuck backtracking, pin the version of that one package."
+**Related:** lock file, semantic versioning (SemVer), transitive dependency, dependency conflict (version conflict)
+**Plain:** The tool works out which versions of all the outside code pieces can live together before building.
+**Simple:** Finding one dinner date that suits every guest, where each guest has their own list of possible days.
+
+### dependency conflict (version conflict)
+**Meaning:** A situation where two parts of a project require versions of the same library that cannot both be satisfied, or where one replaces the other at build time. It shows up as a resolver error, a compile error or a missing method at runtime.
+**Usage:** "Two of our libraries want different major versions of the JSON package."
+**Related:** dependency resolution (version solver), transitive dependency, fat JAR (uber JAR, shading), semantic versioning (SemVer)
+**Plain:** Two pieces of outside code each insist on a different version of a third piece, and the project cannot please both.
+**Simple:** Two roommates share one thermostat. One needs it at 18 degrees, the other at 24, and it can only show one number.
+
+### continuous integration build (CI build)
+**Meaning:** A build that a server runs automatically for each pushed change or merge request, compiling from a clean checkout and running tests. It catches missing files, platform problems and broken code before they spread to the team.
+**Usage:** "It compiles for me, but the CI build fails because I forgot to commit the new header."
+**Related:** build agent (build machine, CI runner), build matrix (CI matrix), broken build (red build), pipeline
+**Plain:** Every time someone submits changed code, another computer builds and tests it to check that nothing broke. CI means continuous integration.
+**Simple:** A spell checker that runs on every draft handed in, so errors are found before the newspaper is printed.
+
+### nightly build
+**Meaning:** A build produced automatically on a schedule, usually once a day, from the latest code. It can run slow tests or optimizations that are too costly for every change, and compilers often publish nightlies with experimental features.
+**Usage:** "That feature only works on the nightly build of the compiler for now."
+**Related:** continuous integration build (CI build), release channel, regression test, build number (version stamping)
+**Plain:** Each night a computer builds the newest version of the program, so people can try fresh changes early.
+**Simple:** A bakery that bakes a test batch every night from the day's recipe changes, so problems show up by morning.
+
+### build agent (build machine, CI runner)
+**Meaning:** A physical or virtual machine, or a container, that takes build jobs from a CI system and runs them. Its installed tools, disk and memory affect the result, so teams keep agents consistent or create a fresh one per job.
+**Usage:** "Only one build agent has the old SDK, that's why it fails every third run."
+**Related:** continuous integration build (CI build), build container (Docker build image), build matrix (CI matrix), build cache
+**Plain:** It is a computer that does the building for the team, so nobody has to do it on their own machine.
+**Simple:** A shared copy shop where you send your files. If one of its printers is set up differently, some copies come out wrong.
+
+### broken build (red build)
+**Meaning:** The state where the shared branch no longer compiles or its tests fail, often shown as a red status in CI. It blocks others from trusting new changes, so teams usually fix or revert the cause first.
+**Usage:** "Main has been red since lunch, please revert that merge until it's fixed."
+**Related:** continuous integration build (CI build), revert, flaky test, works on my machine
+**Plain:** The team's common copy of the code currently does not work, and everyone who builds on it is affected.
+**Simple:** One blocked machine on an assembly line holds up everyone behind it until it is cleared.
+
+### works on my machine
+**Meaning:** The phrase for a build or program that succeeds for one developer but fails elsewhere. Typical causes are different compiler or library versions, environment variables, leftover files, uncommitted changes or case sensitivity of file names.
+**Usage:** "It works on my machine, so let's compare compiler versions with the CI runner."
+**Related:** build container (Docker build image), reproducible build, lock file, continuous integration build (CI build)
+**Plain:** The program runs on the author's computer but not on others, because the two computers are set up differently.
+**Simple:** A cake turns out fine in your oven but burns in a friend's, because their oven runs hotter than the dial says.
+
+### build container (Docker build image)
+**Meaning:** A container image holding the exact compiler, libraries and tools a project needs, used to run builds. Developers and CI get the same environment, as long as the image is pinned to a specific version or digest.
+**Usage:** "Don't install the toolchain locally, just build inside the build container."
+**Related:** Dockerfile multi-stage build, works on my machine, build agent (build machine, CI runner), reproducible build
+**Plain:** It is a sealed, ready-prepared workspace with all the building tools in it, identical for everyone.
+**Simple:** A mobile workshop with every tool in its place. Wherever you park it, you work with the same equipment.
+
+### Dockerfile multi-stage build
+**Meaning:** A Dockerfile with several FROM stages, where one image with compilers builds the software and a later, smaller image copies in only the results. The final image is smaller and does not carry source code or build tools.
+**Usage:** "Use a multi-stage build so the production image doesn't ship the whole compiler."
+**Related:** build container (Docker build image), container image, base image, static linking
+**Plain:** The program is built in one well-equipped box, and only the finished product is moved into a lean box for use.
+**Simple:** A table is made in a carpentry shop, and only the table is delivered to your home, not the saws and sawdust.
+
+### SOURCE_DATE_EPOCH
+**Meaning:** An environment variable holding a Unix timestamp that cooperating build tools use instead of the current time when they embed dates. Setting it, often to the last commit time, helps two builds of the same source give identical output.
+**Usage:** "Set SOURCE_DATE_EPOCH from the commit date so the package hashes match."
+**Related:** reproducible build, build number (version stamping), predefined macro (__FILE__, __LINE__, _WIN32), checksum
+**Plain:** It is a fixed date you hand to the build, so the finished files don't differ just because they were made at another moment.
+**Simple:** Stamping documents with the date of the contract, not the date you photocopy it, so all copies look alike.
+
+### SLSA (Supply-chain Levels for Software Artifacts)
+**Meaning:** A framework of levels that describes how well a build process is protected against tampering. It centers on provenance, a record of which source, builder and steps produced an artifact, with higher levels requiring stronger guarantees about that record.
+**Usage:** "To reach the next SLSA level our builds need signed provenance from the CI platform."
+**Related:** provenance, reproducible build, software supply chain, code signing
+**Plain:** SLSA is a rating scheme for how trustworthy the making of a piece of software was, including whether you can prove where it came from.
+**Simple:** Like a food label that traces which farm and factory the product passed through, with stricter labels checked more carefully.
+
+### distcc and Incredibuild
+**Meaning:** Tools that spread compilation across several machines on a network. distcc is an open source wrapper for C and C++ compilers, and Incredibuild is a commercial product for distributing builds. Both help large projects when local cores are not enough.
+**Usage:** "With distcc the office machines chip in and the full rebuild is far shorter."
+**Related:** make -j (parallel jobs), build cache, build time (slow builds), translation unit
+**Plain:** These tools let other computers help compile your program, so the work finishes sooner.
+**Simple:** Friends each take home a stack of envelopes to stuff, and you collect them all for one mailing.
+
+### Turborepo and Nx
+**Meaning:** Task runners for repositories holding many packages, common in JavaScript and TypeScript. They understand which projects depend on which, run only affected tasks, run them in parallel and reuse cached results locally or from a shared cache.
+**Usage:** "Nx only rebuilt the two packages I touched and took the rest from cache."
+**Related:** monorepo, build cache, dependency graph, npm, pnpm and Yarn
+**Plain:** When many small projects live in one place, these tools redo only the work that a change actually affects.
+**Simple:** Repainting only the room you scratched, not the whole house, while the other rooms stay as they were.
+
+### response file (@file)
+**Meaning:** A text file of command-line arguments that a compiler or linker reads when given @ followed by the file name. Build tools use it when hundreds of paths and flags would exceed the system's command length limit.
+**Usage:** "The link command is too long on Windows, turn on response files."
+**Related:** linker, build tool (build system), VERBOSE=1 (verbose build output), command line
+**Plain:** Instead of typing a very long list of options into a command, you put them in a file and point the program to it.
+**Simple:** Rather than reading a hundred names over the phone, you send a sheet and say 'use this list'.
+
+### build number (version stamping)
+**Meaning:** A counter, commit hash or similar identifier written into a binary during the build. With it, a crash report or bug can be traced to the exact source and debug symbols that produced the file.
+**Usage:** "Which build number is in that crash report? I need the matching symbols."
+**Related:** debug info (debug symbols), semantic versioning (SemVer), SOURCE_DATE_EPOCH, core dump (crash dump)
+**Plain:** Every built copy of a program gets a label, so you can later find out exactly which code it was made from.
+**Simple:** The batch code on a yogurt pot lets the dairy find the day and machine that made it.
+
+### VERBOSE=1 (verbose build output)
+**Meaning:** A switch that makes many Makefile based builds, including CMake's generated Makefiles, print the full compiler and linker commands instead of short progress lines. Other tools have their own option, such as -v for Ninja.
+**Usage:** "Run make VERBOSE=1 and check whether the include path is really passed."
+**Related:** Makefile, CMake generator (-G), response file (@file), make variables (CC, CXX, CFLAGS)
+**Plain:** This setting makes the build show every command it runs, which helps you find out why something goes wrong.
+**Simple:** Asking for an itemized bill instead of just the total, so you can spot the wrong line.
+
+### -ftime-trace (ClangBuildAnalyzer)
+**Meaning:** A Clang option that writes a JSON timeline per compiled file showing time spent on headers, templates and optimization. ClangBuildAnalyzer combines these files into a summary of the most expensive parts of a whole build.
+**Usage:** "Build with -ftime-trace, I bet one template header eats half the time."
+**Related:** build time (slow builds), header dependency hell (include explosion), template instantiation, precompiled header
+**Plain:** This makes the compiler keep a stopwatch log of where its time goes, so you know what to speed up.
+**Simple:** Wearing a step tracker for a day shows which errands took the most walking.
+
+### glob (source globbing)
+**Meaning:** Selecting source files with a wildcard pattern such as src/*.cpp instead of listing them. It is handy, but some build systems, CMake among them, may not notice added or removed files until they are reconfigured.
+**Usage:** "We glob the sources, so rerun CMake after adding a file."
+**Related:** CMakeLists.txt, Makefile, wildcard, incremental build
+**Plain:** Instead of naming each file, you tell the build to take all files that match a pattern. New files can be missed.
+**Simple:** A guest list saying 'everyone in the choir', written down once, leaves out whoever joins the choir later.
+
+### Visual Studio Build Tools
+**Meaning:** A Microsoft download with the MSVC compiler, linker, MSBuild and related SDK components, without the Visual Studio editor. It is used on build servers and by tools that need to compile native code on Windows.
+**Usage:** "The pip install fails on Windows because the Visual Studio Build Tools aren't there."
+**Related:** Developer Command Prompt (vcvarsall), MSBuild, build agent (build machine, CI runner), Xcode Command Line Tools
+**Plain:** This is the set of Microsoft programs that turn code into Windows software, without the large editing application.
+**Simple:** Buying just the engine workshop without the showroom, because you only need to get the work done.
+
+### Developer Command Prompt (vcvarsall)
+**Meaning:** A Windows shell in which environment variables such as PATH, INCLUDE and LIB are already set for the Microsoft toolchain. The vcvarsall.bat script sets them up for a chosen target architecture in an ordinary console.
+**Usage:** "cl isn't found because you're not in the Developer Command Prompt."
+**Related:** Visual Studio Build Tools, PATH (compiler lookup), command not found (compiler not installed), cross compiler
+**Plain:** It is a special command window on Windows that already knows where Microsoft's building tools are.
+**Simple:** A workbench where the tools are already laid out, instead of a table where you first have to fetch them.
+
+### PATH (compiler lookup)
+**Meaning:** The environment variable listing the folders searched when you type a command such as gcc or clang. The first match wins, so the order decides which of several installed compilers a build uses.
+**Usage:** "An old gcc comes first in your PATH, check with which gcc."
+**Related:** command not found (compiler not installed), make variables (CC, CXX, CFLAGS), toolchain, environment variable
+**Plain:** PATH is the list of places the computer looks for a program when you only type its name.
+**Simple:** You search the kitchen drawer, then the hall cupboard, and take the first pair of scissors you find.
+
+### setuptools and scikit-build-core
+**Meaning:** Two Python build backends that turn a project into installable packages. setuptools is the long-standing general one and can compile C extensions, while scikit-build-core drives CMake to build native extensions.
+**Usage:** "Our extension already has CMake files, so we switched to scikit-build-core."
+**Related:** pyproject.toml, wheel, CMakeLists.txt, prebuilt binary
+**Plain:** These tools package Python code so others can install it, including any parts written in faster languages such as C.
+**Simple:** Two packing services: one does everyday parcels, the other specializes in bulky machinery that needs assembly first.
+
+### build matrix (CI matrix)
+**Meaning:** A CI setup that runs the same job for every combination of chosen values, such as operating system, compiler and build type. It finds platform-specific breakage, at the cost of many more jobs.
+**Usage:** "Only the Windows plus Clang cell of the build matrix is failing."
+**Related:** continuous integration build (CI build), build agent (build machine, CI runner), cross compiler, portability
+**Plain:** The same code is built and tested on a whole grid of different setups, to make sure it works on all of them.
+**Simple:** Trying a new recipe in a gas oven and an electric oven, each with two kinds of flour: four bakes in total.
+
+### bundler loader and plugin
+**Meaning:** The two common ways to extend a JavaScript bundler. A loader or transform converts individual files, such as compiling TypeScript, while a plugin hooks into the wider build to emit files, change output or resolve imports. Exact terms vary by tool.
+**Usage:** "A loader handles the SVG import, but generating the HTML file needs a plugin."
+**Related:** Webpack, Rollup, Vite, SWC
+**Plain:** These are add-ons for the tool that packs a website's files. One kind converts single files, the other changes the packing process itself.
+**Simple:** One helper translates each letter before it goes in the box, another decides how all boxes are labeled and sealed.
+
+### building software (build, compiling a project)
+**Meaning:** Turning source files and dependencies into something runnable or shippable. Depending on the project it includes code generation, compiling, linking, bundling, copying resources and packaging, normally driven by one command.
+**Usage:** "Pull the latest changes and do a fresh build before you report the bug."
+**Related:** compiler, linker, build tool (build system), artifact
+**Plain:** Building means turning the text programmers wrote into a program people can actually run.
+**Simple:** Flour, eggs and a written recipe are not a cake yet. Building is everything between them and the cake on the plate.
+
+### build tool (build system)
+**Meaning:** A program that reads a description of targets and dependencies, works out which steps are out of date and runs them in a valid order. Make, Ninja, Gradle and Cargo are examples.
+**Usage:** "Which build tool does this repo use? I see both a Makefile and Gradle files."
+**Related:** dependency graph, incremental build, topological sort (build order), Makefile
+**Plain:** A build tool is the organizer that runs all the steps needed to make a program, and skips the ones already done.
+**Simple:** A kitchen manager who knows the sauce comes before the plating and doesn't remake stock that is still fresh.

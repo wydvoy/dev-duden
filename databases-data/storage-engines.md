@@ -346,3 +346,339 @@ How bytes are laid out, found, merged and made durable underneath the database: 
 **Related:** object storage, compute separation, LSM tree, cold cache
 **Plain:** The data sits in cheap cloud storage, and the computers in front can be swapped at any time.
 **Simple:** A shop with a small sales floor and a huge warehouse out of town.
+
+### datafile (data directory)
+**Meaning:** The files where a database stores tables, indexes and internal catalogs, kept in a data directory or assigned tablespaces. They are managed by the server and shouldn't be edited, or copied while running, without a supported method.
+**Usage:** "Don't just copy the data directory of a running server and call it a backup."
+**Related:** tablespace, transaction log, base backup, page
+**Plain:** The actual files on disk that hold everything in the database.
+**Simple:** The drawers behind an office counter: only the clerk handles them, and you ask through the counter.
+
+### segment and extent
+**Meaning:** An extent is a group of adjacent pages or blocks allocated in one go, and a segment is all the extents belonging to one object such as a table or index. Oracle and InnoDB use both terms, while SQL Server mainly speaks of extents.
+**Usage:** "The table's segment kept its extents after the delete, so the disk usage didn't drop."
+**Related:** page, tablespace, fragmentation, high water mark
+**Plain:** The database reserves disk space in bundles, and all bundles of one table together form its area.
+**Simple:** A gardener rents whole plots rather than single square feet, and all your plots together are your allotment.
+
+### slotted page
+**Meaning:** A page layout with a directory of slots at one end pointing to variable-length records stored from the other. Records can be moved within the page while outside references by slot number stay valid.
+**Usage:** "The row pointer names the page and slot, so compaction inside the slotted page doesn't break indexes."
+**Related:** page, row ID, item pointer, fragmentation
+**Plain:** A way of arranging a storage page so records can shift around without anyone losing track of them.
+**Simple:** A coat check numbers the tickets, not the hooks' positions, so staff can rearrange coats behind the counter.
+
+### null bitmap
+**Meaning:** A set of bits in a row or column block marking which values are NULL, so the missing values themselves need little or no space.
+**Usage:** "All those empty columns are cheap here, they're just bits in the null bitmap."
+**Related:** NULL, row header, sparse column, storage format
+**Plain:** A tiny checklist stored with a record that notes which fields are empty.
+**Simple:** A packing slip with boxes ticked for missing items, instead of sending empty cartons.
+
+### leaf node and internal node
+**Meaning:** In a B-tree, internal nodes hold separator keys that guide a search downward, and leaf nodes at the bottom hold the indexed keys with rows or row pointers. Leaves are often linked for range scans.
+**Usage:** "The range query finds the first leaf and then just walks the leaf chain."
+**Related:** B-tree, index depth, page split, range scan
+**Plain:** An index is shaped like an upside-down tree: upper parts point the way, and the bottom holds the actual entries.
+**Simple:** Signs in a parking garage lead you to a level and row, and the cars themselves stand at the end.
+
+### tree depth (index height)
+**Meaning:** The number of levels from an index's root to its leaves, which is how many pages a single key lookup reads. Because each page has many children, B-trees stay shallow even with millions of rows.
+**Usage:** "The index is only four levels deep, so the lookup isn't your problem."
+**Related:** B-tree, fan-out, leaf node, buffer cache
+**Plain:** How many steps it takes to get from the top of an index to the entry you want.
+**Simple:** Finding a street: country, city, district, street. Four choices cover an enormous number of places.
+
+### fan-out
+**Meaning:** The number of child pages an internal index page points to. Smaller keys and larger pages raise it, which keeps the tree shallow and lookups cheap.
+**Usage:** "Wide string keys lower the fan-out, so the index gets deeper and bigger."
+**Related:** B-tree, tree depth, page size, prefix compression
+**Plain:** How many directions one index page can point in. More means fewer steps to find something.
+**Simple:** A signpost with two hundred arrows gets you there in far fewer stops than one with two.
+
+### right-hand page contention (last page insert)
+**Meaning:** Slowdown when ever-increasing keys, such as sequence IDs or timestamps, send every concurrent insert to the last page of a B-tree, so sessions queue for that one page's latch.
+**Usage:** "All writers are fighting over the last index page, it's the classic sequential key hotspot."
+**Related:** latch contention, page split, sequential key, hash partitioning
+**Plain:** Everyone adding new entries crowds onto the same final page and has to take turns.
+**Simple:** One guest book open at the last page, with a line of people waiting to sign the next free line.
+
+### prefix compression
+**Meaning:** Saving space in sorted data by storing a shared leading part of neighboring keys once and only the differing endings for each. Used in B-tree indexes and in sorted files of LSM engines.
+**Usage:** "All keys start with the tenant ID, so prefix compression shrinks the index a lot."
+**Related:** compression, B-tree, SSTable, restart point
+**Plain:** When many entries start the same way, the common beginning is written only once.
+**Simple:** Writing "Baker Street: 1, 3, 5" instead of repeating the street name before each number.
+
+### delta encoding (frame of reference)
+**Meaning:** Storing values as differences from the previous value, or from a base value for a block, which is the frame of reference variant. Close values like timestamps then need far fewer bits.
+**Usage:** "Delta encoding on the timestamp column shrinks it to almost nothing."
+**Related:** column store, bit packing, compression, time series
+**Plain:** Instead of full numbers, save a starting point and the small steps from it.
+**Simple:** Noting "12:00, then plus 5, plus 5, plus 6 minutes" rather than writing each full time.
+
+### bit packing
+**Meaning:** Storing small integers with only as many bits as the largest value in a block needs, packed side by side. It is often combined with dictionary or delta encoding in columnar storage.
+**Usage:** "After dictionary encoding there are only eight codes, so bit packing uses three bits each."
+**Related:** dictionary encoding, delta encoding, column store, compression
+**Plain:** Small numbers get squeezed into just the space they need instead of a standard-sized slot.
+**Simple:** Packing rings in tiny boxes side by side rather than giving each one a shoebox.
+
+### LZ4, ZSTD and Snappy
+**Meaning:** General-purpose lossless compressors used for database pages, logs and network traffic. LZ4 and Snappy favor speed, while Zstandard (ZSTD) usually compresses smaller at somewhat more CPU cost and has adjustable levels.
+**Usage:** "Use LZ4 on the hot levels and ZSTD on the cold data."
+**Related:** compression, compaction, column store, CPU overhead
+**Plain:** Three common methods for making stored data smaller. Some are quicker, others squeeze harder.
+**Simple:** Stuffing clothes into a bag by hand is fast, while a vacuum bag takes longer and saves more room.
+
+### page size (4 KB, 8 KB, 16 KB)
+**Meaning:** The size of the unit a database moves between disk and memory. SQL Server always uses 8 KB, PostgreSQL defaults to 8 KB and InnoDB to 16 KB. Larger pages suit scans, while smaller ones waste less on single-row access.
+**Usage:** "InnoDB's page size is fixed when the server is initialized, so you can't just flip it later."
+**Related:** page, extent, buffer pool, write amplification
+**Plain:** How much data the database picks up or puts down in one go.
+**Simple:** A bigger bucket carries more per trip but is wasteful when you only need a cup.
+
+### clock sweep (page replacement)
+**Meaning:** A cache eviction method that moves a pointer around the buffers, lowering each one's usage count and reusing the first unpinned buffer that has reached zero. PostgreSQL uses it to approximate least recently used cheaply.
+**Usage:** "Frequently read pages survive the clock sweep because their usage count keeps getting bumped."
+**Related:** buffer pool, LRU, buffer pinning, cache hit ratio
+**Plain:** A way of choosing which stored page to remove from memory, favoring ones nobody has used lately.
+**Simple:** A librarian circles the return cart, giving borrowed-often books another round and reshelving the ignored ones.
+
+### buffer pinning
+**Meaning:** Marking a cached page as in use so it cannot be evicted while a process reads or changes it. The pin is released afterward, and a pin alone does not lock the page's contents.
+**Usage:** "Vacuum is waiting because some cursor still has that buffer pinned."
+**Related:** buffer pool, latch, clock sweep, page replacement
+**Plain:** A "don't remove this yet" mark on a page held in memory while someone is working with it.
+**Simple:** Keeping your finger on a page so nobody turns it while you're reading.
+
+### double buffering
+**Meaning:** The same data pages being cached twice, once by the database and once by the operating system's file cache, which wastes memory. Direct I/O avoids it in some databases, while PostgreSQL relies partly on the OS cache.
+**Usage:** "InnoDB uses O_DIRECT here to avoid double buffering."
+**Related:** buffer pool, page cache, direct I/O, shared_buffers
+**Plain:** Two parts of the computer each keep their own copy of the same data in memory.
+**Simple:** You and your assistant both print the same report and keep it on your desks, using twice the space.
+
+### steal and no-force
+**Meaning:** Two buffer policies. Steal lets uncommitted changes be written to data files, so recovery needs undo information. No-force means commit doesn't require writing changed pages, so it needs redo. Both improve performance.
+**Usage:** "It's steal and no-force, that's why crash recovery has both a redo and an undo phase."
+**Related:** write-ahead logging, ARIES, redo log, undo log
+**Plain:** The database may save pages early or late as it likes, and keeps notes to repeat or reverse changes after a crash.
+**Simple:** A painter may start before the order is final or finish later, as long as the notes say what to redo or undo.
+
+### LSN (log sequence number)
+**Meaning:** A steadily increasing position in the transaction log. It orders changes, shows which ones a page already contains and lets replication and recovery track how far they've got.
+**Usage:** "Compare the replica's replay LSN with the primary's to see the lag in bytes."
+**Related:** write-ahead log, checkpoint, replication lag, crash recovery
+**Plain:** A running number that marks each place in the database's record of changes.
+**Simple:** A bookmark in a very long diary that shows up to which entry you've copied.
+
+### log buffer (WAL buffer)
+**Meaning:** An area of memory where log records collect before being written to the log file. It is flushed at commit and when it fills, so many small records reach disk in fewer writes.
+**Usage:** "Big batch loads fill the WAL buffers, so a bit more of them can help."
+**Related:** write-ahead log, group commit, fsync, commit latency
+**Plain:** A short waiting area in memory for change notes before they are saved to disk.
+**Simple:** Collecting outgoing letters in a tray and taking them to the mailbox together.
+
+### log truncation (WAL recycling)
+**Meaning:** Freeing or reusing log space whose records are no longer needed for crash recovery, replication or archiving. It doesn't necessarily shrink files, and anything still needing old records holds it back.
+**Usage:** "The log can't truncate while that replication slot is still holding old WAL."
+**Related:** checkpoint, replication slot, WAL archiving, transaction log
+**Plain:** Reusing old parts of the change record once nothing depends on them anymore.
+**Simple:** Wiping the top of a whiteboard to write again, but only after everyone has copied those notes.
+
+### synchronous_commit
+**Meaning:** A PostgreSQL setting that controls how far a commit's log record must get, locally or on standbys, before success is reported. Turning it off speeds commits but a crash can lose the latest ones, without corrupting the database.
+**Usage:** "Set synchronous_commit off for the logging inserts only, losing a second of those is fine."
+**Related:** write-ahead log, fsync, synchronous replication, commit latency
+**Plain:** A choice between waiting until a save is safely on disk or answering right away and taking a small risk.
+**Simple:** Leaving the shop as soon as you drop the letter on the counter, versus waiting for the postal receipt.
+
+### commit latency
+**Meaning:** The time from asking to commit until the database confirms it, mostly spent flushing the log to durable storage and, with synchronous replication, waiting for replicas.
+**Usage:** "Commit latency jumped because the log volume's fsync got slow."
+**Related:** fsync, group commit, synchronous replication, write-ahead log
+**Plain:** How long you wait until the database says your change is safely saved.
+**Simple:** The pause at a card terminal between tapping and seeing "approved".
+
+### pg_wal filling the disk
+**Meaning:** PostgreSQL's log directory growing until the disk is full, often because of an abandoned replication slot, a failing archive command or a very high write rate. Find what retains the files and never delete them by hand.
+**Usage:** "pg_wal is at ninety percent, check for an inactive replication slot."
+**Related:** replication slot, archive_command, checkpoint, max_slot_wal_keep_size
+**Plain:** The database's change records pile up because something still claims to need them, until there's no room.
+**Simple:** Newspapers stack up in the hallway because one subscriber never collects their copies.
+
+### checkpoint spike
+**Meaning:** A burst of disk writes when a checkpoint flushes many changed pages, raising query latency for a while. Spreading checkpoints over a longer time and tuning their frequency smooths it.
+**Usage:** "Those latency peaks every few minutes line up with checkpoints."
+**Related:** checkpoint, dirty page, background writer, checkpoint_completion_target
+**Plain:** A short slowdown when the database saves a large pile of pending changes at once.
+**Simple:** Doing a whole week of dishes on Sunday blocks the kitchen, washing a few daily doesn't.
+
+### background writer
+**Meaning:** A database process that gradually writes dirty pages from memory to disk, so that queries more often find clean buffers to reuse and don't have to write pages themselves.
+**Usage:** "Backends are writing their own buffers, make the background writer more active."
+**Related:** checkpoint, dirty page, buffer pool, page replacement
+**Plain:** A helper that saves changed data bit by bit in the background.
+**Simple:** A busser clears tables throughout the evening so arriving guests don't have to clear their own.
+
+### write path and read path
+**Meaning:** The sequence of components data passes through when saved, such as log, memory structure and files, or when fetched, such as cache, filters, indexes and files. Tuning one often costs the other.
+**Usage:** "Walk me through the write path before we blame the disk."
+**Related:** write-ahead log, memtable, buffer pool, read amplification
+**Plain:** The route information takes on its way into the database and on its way back out.
+**Simple:** A returned library book goes through drop box, scanning and shelving, while borrowing starts at the catalog.
+
+### point lookup vs range scan
+**Meaning:** A point lookup fetches the entry for one exact key. A range scan reads keys in order between two bounds. B-trees serve both well, hash indexes only exact matches, and LSM trees may check several files.
+**Usage:** "Hash partitioning is great for point lookups but kills our date range scans."
+**Related:** B-tree, hash index, LSM tree, index seek
+**Plain:** Finding one particular entry, compared with reading a whole run of neighboring ones.
+**Simple:** Looking up one person in a phone book, versus reading everyone whose name starts with M.
+
+### compaction backlog (compaction debt)
+**Meaning:** Work piling up in an LSM engine when files are written faster than compaction can merge them. Reads check more files, space use grows and the engine may throttle writes.
+**Usage:** "Compaction debt is climbing since the bulk load, expect write stalls."
+**Related:** compaction, write stall, read amplification, LSM tree
+**Plain:** The database falls behind on tidying its files, so searching gets slower.
+**Simple:** Laundry arrives faster than you fold it, and soon finding one sock means digging through several baskets.
+
+### immutable file (immutability)
+**Meaning:** A file that is written once and never modified; changes produce new files and old ones are removed later. It simplifies concurrent reads, caching and backups, at the cost of rewriting data during merges.
+**Usage:** "SSTables are immutable, so the backup can just copy the finished files."
+**Related:** SSTable, compaction, snapshot, object storage
+**Plain:** A file that is never edited after it's written. Updates go into new files.
+**Simple:** A printed edition of a newspaper isn't corrected in place; the fix appears in the next one.
+
+### in-place update vs append
+**Meaning:** Updating in place overwrites data where it lies, as many B-tree engines do. Appending writes a new version elsewhere and cleans up the old one later, which favors writes but needs garbage collection or compaction.
+**Usage:** "It appends instead of updating in place, so heavy updates create a lot to clean up."
+**Related:** MVCC, LSM tree, B-tree, vacuum
+**Plain:** Either change the old entry itself, or write a new one and throw the old away later.
+**Simple:** Erasing a price on a chalkboard versus sticking a new price label over the pile of old ones.
+
+### value log separation (WiscKey, BlobDB)
+**Meaning:** An LSM design that keeps keys in the sorted tree and stores large values in separate log files, with pointers to them. Compaction then rewrites far less data, but scans need extra reads and dead values need collection.
+**Usage:** "Our values are huge, so turn on BlobDB and stop rewriting them at every level."
+**Related:** LSM tree, write amplification, compaction, RocksDB
+**Plain:** Big items are stored off to the side, and the sorted list only keeps a note saying where they are.
+**Simple:** A card catalog gets re-sorted often, while the heavy books it points to stay where they are.
+
+### LMDB
+**Meaning:** Lightning Memory-Mapped Database, a small embedded key-value store using a copy-on-write B+tree accessed through memory mapping. It allows many concurrent readers and one writer at a time.
+**Usage:** "LMDB fits here, it's read-heavy and we don't want a server process."
+**Related:** embedded database, memory-mapped file, B+tree, copy-on-write
+**Plain:** A tiny database that lives inside a program and is very fast at looking things up.
+**Simple:** A notebook in your own pocket that many can read over your shoulder while only one person writes.
+
+### LevelDB
+**Meaning:** An embedded key-value storage library from Google that keeps keys sorted using a log-structured merge tree. It runs inside one process, has no query language and inspired engines such as RocksDB.
+**Usage:** "The app keeps its local state in LevelDB, no SQL involved."
+**Related:** RocksDB, LSM tree, SSTable, embedded database
+**Plain:** A building block programmers add to their software to save and fetch items by name.
+**Simple:** A built-in drawer of labeled envelopes that only this one program opens.
+
+### SQLite WAL mode
+**Meaning:** A SQLite journal mode where changes are appended to a write-ahead log file and later checkpointed into the database. Readers can continue while one writer works, though all processes must be on the same machine.
+**Usage:** "Switch SQLite to WAL mode and the reads stop hitting database is locked during writes."
+**Related:** write-ahead log, checkpoint, journal mode, busy_timeout
+**Plain:** A SQLite setting that lets people keep reading while someone else is saving.
+**Simple:** New entries go on a side sheet while others read the main book, and the sheet gets copied in later.
+
+### database file header (magic bytes)
+**Meaning:** The opening bytes of a database file, identifying its format and recording details such as page size or version. A SQLite file, for example, begins with the text "SQLite format 3".
+**Usage:** "Check the file header, that .db file might not be SQLite at all."
+**Related:** magic number, file format, page size, corruption
+**Plain:** A label at the very start of the file saying what kind of database it is.
+**Simple:** The cover of a passport tells the officer which country issued it before any page is turned.
+
+### memory-mapped database file (mmap)
+**Meaning:** Mapping database files into a process's address space so the operating system loads pages when they are touched. It saves copying, but gives the database less control over eviction, write ordering and I/O errors.
+**Usage:** "With mmap the engine has no say in which pages get evicted."
+**Related:** page fault, page cache, LMDB, buffer pool
+**Plain:** The program treats a file as if it were already in memory, and the computer fetches the pieces as needed.
+**Simple:** A huge map where only the square you look at gets unfolded for you.
+
+### io_uring
+**Meaning:** A Linux interface that submits and completes I/O requests through shared ring queues, cutting system call overhead. Some databases use it to issue many disk reads or writes at once.
+**Usage:** "The newer version can use io_uring for reads, benchmark it on our scans."
+**Related:** asynchronous I/O, direct I/O, system call, NVMe
+**Plain:** A faster way on Linux for a database to ask for lots of disk work and collect results later.
+**Simple:** Handing the waiter your whole table's order on one slip instead of calling them back for each dish.
+
+### NVMe and SSD for databases
+**Meaning:** Solid-state drives, with NVMe as a fast way to attach them, give far higher random I/O than spinning disks. That changes tuning, such as planner cost settings for random reads, and makes write amplification matter for drive wear.
+**Usage:** "On NVMe, lower random_page_cost or the planner keeps choosing sequential scans."
+**Related:** IOPS, random_page_cost, write amplification, fsync
+**Plain:** Modern drives without moving parts that let a database jump to any piece of data quickly.
+**Simple:** Skipping to any track on a phone instead of winding a cassette to get there.
+
+### network-attached storage (EBS volume)
+**Meaning:** A disk provided over the network, such as a cloud block volume. It can be moved to a replacement server, but each I/O has network latency and throughput and IOPS are capped by the volume and instance.
+**Usage:** "The database isn't CPU bound, we're hitting the IOPS limit on the volume."
+**Related:** IOPS, throughput, fsync, local SSD
+**Plain:** A drive that sits elsewhere and is reached over a network, with limits on how fast it can be used.
+**Simple:** A storage unit across the street: safe if your house floods, but every trip takes a moment.
+
+### Parquet
+**Meaning:** An open columnar file format with compression and per-chunk statistics. Several databases and warehouses can import it, export it or query the files where they lie, reading only the needed columns.
+**Usage:** "Export the old partitions to Parquet and query them from object storage when needed."
+**Related:** column store, external table, data lake, predicate pushdown
+**Plain:** A compact file type that stores data column by column, handy for analysis.
+**Simple:** A spreadsheet saved so you can pull out just the price column without reading every name.
+
+### data skipping
+**Meaning:** Avoiding reads of blocks or files that cannot contain matching rows, based on stored summaries such as minimum and maximum values. It works best when data is physically sorted or clustered on the filtered column.
+**Usage:** "The table isn't sorted by date, so data skipping can't skip anything."
+**Related:** zone map, BRIN index, partition pruning, clustering key
+**Plain:** The database checks a short summary of each chunk and leaves out those that can't hold the answer.
+**Simple:** Boxes labeled "2019 to 2020" stay closed when you're looking for a bill from last month.
+
+### hybrid storage (HTAP, row and column store)
+**Meaning:** Keeping data in both row and columnar form, or moving it between them, so one system handles transactions and analytics. HTAP means hybrid transactional and analytical processing. It costs extra storage and synchronization.
+**Usage:** "The column store copy lets the dashboard run without slowing checkout."
+**Related:** column store, row store, OLTP, OLAP
+**Plain:** One database arranges data two ways, one good for everyday changes and one good for big reports.
+**Simple:** A shop keeps each receipt whole for returns and also a running sheet per product for stock totals.
+
+### ART index (adaptive radix tree)
+**Meaning:** An in-memory index that branches on successive bytes of the key and sizes each node to the number of children it has, saving space. It supports ordered scans. DuckDB is one database that uses it.
+**Usage:** "The primary key is backed by an ART index, so lookups are fast but it needs memory."
+**Related:** radix tree, trie, B-tree, in-memory database
+**Plain:** A space-saving way to find entries in memory by following the key piece by piece.
+**Simple:** Typing a contact's name letter by letter narrows the list with each keystroke.
+
+### skip list
+**Meaning:** A sorted linked list with extra randomly assigned upper levels that let searches jump ahead. It is used for the memtables of some LSM engines and inside Redis sorted sets.
+**Usage:** "The memtable is a skip list, so inserts stay sorted without rebalancing a tree."
+**Related:** memtable, linked list, sorted set, LSM tree
+**Plain:** A sorted chain with express lanes, so you don't have to pass every item to find one.
+**Simple:** An express train takes you near your stop, then you switch to the local one for the last bit.
+
+### R-tree
+**Meaning:** A tree index that groups nearby shapes inside bounding rectangles, nested level by level. It lets spatial queries such as "what lies within this area" skip most of the data.
+**Usage:** "Add a spatial index, it's an R-tree, or every map request scans all the shops."
+**Related:** spatial index, GiST, bounding box, geospatial query
+**Plain:** An index for places and areas that quickly narrows down what is near a spot.
+**Simple:** To find a café you check the right country, then city, then block, ignoring everything elsewhere.
+
+### Merkle tree
+**Meaning:** A tree of hashes where each parent summarizes its children. Two replicas compare root hashes and descend only into branches that differ, finding inconsistent data ranges with little data transfer.
+**Usage:** "Repair builds Merkle trees and only streams the ranges that don't match."
+**Related:** anti-entropy repair, hash function, replica, checksum
+**Plain:** A layered set of fingerprints that shows quickly where two copies of data differ.
+**Simple:** Compare chapter summaries of two books first, and only reread the chapter whose summary differs.
+
+### orphaned files (leftover data files)
+**Meaning:** Files in database or table storage that no table or catalog refers to anymore, left by crashes, failed loads or aborted jobs. They waste space and should be removed only with the system's own cleanup tools.
+**Usage:** "The failed rewrite left orphaned files, the disk is bigger than the sum of all tables."
+**Related:** crash recovery, garbage collection, vacuum, table format
+**Plain:** Leftover files that nothing uses anymore but still take up space.
+**Simple:** Moving boxes left in the hallway after a move that was called off, listed on nobody's inventory.
+
+### row ID (ctid, ROWID)
+**Meaning:** An internal locator for a row, such as ctid in PostgreSQL or ROWID in Oracle and SQLite. Physical ones can change after updates or maintenance, so they aren't a substitute for a primary key.
+**Usage:** "Don't store ctid anywhere, it changes on the next update."
+**Related:** primary key, heap table, slotted page, index pointer
+**Plain:** The database's own note of where a record sits. It can change, so don't rely on it as an ID.
+**Simple:** A seat number tells where someone sits today, not who they are.

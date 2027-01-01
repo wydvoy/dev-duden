@@ -447,3 +447,255 @@
 **Related:** Activity, ActivityManager / Task Stack, Tapjacking, Overlay Permission (Display Over Other Apps)
 **Plain:** An attack where a harmful app slips its own fake screen into a real app, so the user thinks they are still in the real one.
 **Simple:** Like a fake ATM front fitted over the real cash machine; it looks right, but captures your card.
+
+### APK signature
+**Meaning:** A cryptographic signature over an Android package, made with the developer's private key. Android installs an update only if its signing certificate matches the installed app, or a valid key rotation proves the link, and rejects altered files.
+**Usage:** "The update fails to install because this build has a different APK signature."
+**Related:** app signing, keystore, signing key loss, Play App Signing
+**Plain:** A digital seal on an app that shows it hasn't been changed and comes from the same maker as before.
+**Simple:** A wax seal only you can stamp. A letter with a different or broken seal is refused.
+
+### signing key loss
+**Meaning:** Losing the private key or password used to sign an app. Without it, updates signed the usual way can't be delivered and a new app may be needed. With Play App Signing, a lost upload key can be reset through the store.
+**Usage:** "Back up the keystore in the company vault, signing key loss would mean starting over with a new listing."
+**Related:** APK signature, keystore, Play App Signing, upload key
+**Plain:** If the secret that proves an app is yours disappears, you may not be able to update it anymore.
+**Simple:** Losing the only stamp your bank accepts. Unless someone else safely holds the master, your new letters are turned away.
+
+### debug keystore
+**Meaning:** A key file the Android tools create automatically to sign development builds, with well-known default passwords. Each machine has its own, and stores reject releases signed with it.
+**Usage:** "Google sign-in works for me but not for you because our debug keystore fingerprints differ."
+**Related:** APK signature, keystore, signing configuration, SHA-1 fingerprint
+**Plain:** A practice key used while building an app on your own computer. It is not the real key for publishing.
+**Simple:** A visitor badge that gets you around during a trial day but won't be accepted as real staff ID.
+
+### least privilege (app permissions)
+**Meaning:** The rule that a mobile app should request only the permissions and data access its features need, and only when needed. On phones this means fewer prompts, less damage if the app is compromised and easier store review.
+**Usage:** "We only need the photo the user picks, so drop the full library permission in the name of least privilege."
+**Related:** runtime permission, Android photo picker, one-time permission, data safety form
+**Plain:** An app should ask only for what it really uses. A flashlight app has no reason to read your contacts.
+**Simple:** You give a plumber access to the bathroom, not the keys to every room and your safe.
+
+### dangerous permission vs normal permission
+**Meaning:** Android protection levels. Normal permissions, such as internet access, are granted automatically at install. Dangerous permissions, such as camera or contacts, expose private data or device features and must be approved by the user at runtime.
+**Usage:** "INTERNET is a normal permission, but the microphone is dangerous and needs the runtime dialog."
+**Related:** runtime permission, signature permission, AndroidManifest.xml, least privilege (app permissions)
+**Plain:** Some things an app may do without asking. Others touch private matters, so the phone asks you first.
+**Simple:** A guest may use the doorbell freely, but has to ask before opening your photo albums.
+
+### signature permission
+**Meaning:** An Android permission that the system grants only to apps signed with the same certificate as the app that declared it. Developers use it to protect communication between their own apps without asking the user.
+**Usage:** "Protect the exported provider with a signature permission so only our two apps can read it."
+**Related:** APK signature, content provider, exported component, dangerous permission vs normal permission
+**Plain:** A door between apps that opens only for apps from the same maker.
+**Simple:** A family key. Anyone holding it can enter the shared shed, and copies are never handed to neighbors.
+
+### approximate location permission
+**Meaning:** The mobile choice to give an app only a coarse position instead of a precise one. On Android it is ACCESS_COARSE_LOCATION, and on iOS the user can turn off precise location, so apps must work with the rough value.
+**Usage:** "The store finder has to cope with approximate location, lots of people pick that option."
+**Related:** runtime permission, geofencing, one-time permission, privacy dashboard
+**Plain:** You can tell an app roughly which area you're in without revealing your exact spot.
+**Simple:** Saying you live in the north of town rather than giving your street and house number.
+
+### one-time permission
+**Meaning:** A grant that lasts only while the app is being used now and then expires, so the app must ask again next time. Android offers it for location, camera and microphone, and iOS offers a similar allow-once choice for location.
+**Usage:** "Don't cache the fact that location was granted, it may have been a one-time permission."
+**Related:** runtime permission, approximate location permission, privacy dashboard
+**Plain:** You let an app use something just this once. Later it has to ask again.
+**Simple:** Lending a pen for one signature and taking it back, instead of letting someone keep it.
+
+### privacy dashboard
+**Meaning:** An Android settings screen that shows a timeline of which apps recently used sensitive permissions such as location, camera and microphone. Users can check access there and revoke it. Developers can attribute and explain their own app's access.
+**Usage:** "A user saw background location in the privacy dashboard and wants to know which feature did it."
+**Related:** runtime permission, one-time permission, data access auditing, App Privacy Report
+**Plain:** A page on the phone listing which apps used your location, camera or microphone and when.
+**Simple:** The visitor log at a front desk, showing who entered which room and at what time.
+
+### Private Space and work profile
+**Meaning:** Two Android ways to separate apps and data using their own profile. Private Space is a user-locked hidden area for sensitive apps. A work profile is managed by an employer and keeps company apps apart from personal ones.
+**Usage:** "Test the login inside a work profile too, file sharing across the profile boundary behaves differently."
+**Related:** mobile device management, Android profile, app sandbox
+**Plain:** Separate compartments on one phone: one hidden for private things, one for your job.
+**Simple:** A bag with a zipped inner pocket for personal items and a separate sleeve for office papers.
+
+### Private DNS (Android)
+**Meaning:** An Android system setting that encrypts DNS lookups, mainly with DNS over TLS, automatically or with a provider the user names. It affects how apps resolve host names and can interfere with captive portals or local test setups.
+**Usage:** "The tester can't reach our internal host because Private DNS points to a public provider."
+**Related:** DNS over TLS, DNS, captive portal, VPN
+**Plain:** It hides which website names your phone looks up from others on the same network. DNS means the internet's address book.
+**Simple:** Asking an operator for a number over a private line, so people nearby can't hear whom you're looking for.
+
+### restricted settings (sideloaded app limits)
+**Meaning:** An Android protection that initially blocks apps installed from outside trusted stores from turning on sensitive access, such as accessibility or notification listening. It targets a common malware trick, and the user has to allow it deliberately.
+**Usage:** "The tester can't enable our accessibility service because restricted settings grays it out for sideloaded builds."
+**Related:** unknown sources (install unknown apps), accessibility service, sideloading, Android malware (banking trojan)
+**Plain:** Apps that didn't come from a normal store are kept away from powerful switches until you insist.
+**Simple:** A new contractor can work in the lobby but needs your explicit say-so before getting the master key.
+
+### unknown sources (install unknown apps)
+**Meaning:** The Android permission that lets a particular app, such as a browser or file manager, install packages from outside a store. It is granted per source app and is best left off when not needed.
+**Usage:** "To install the test APK, allow your browser under install unknown apps, then switch it off again."
+**Related:** sideloading, APK, restricted settings (sideloaded app limits), Play Protect
+**Plain:** A switch that lets your phone install apps that didn't come from the app store.
+**Simple:** Telling the doorman to accept parcels from a courier the building doesn't normally use.
+
+### Android malware (banking trojan)
+**Meaning:** A harmful app posing as something useful that steals logins or money, often by drawing fake screens over banking apps, reading text messages or abusing accessibility access. Warning signs include sideloading prompts and unexplained permission requests.
+**Usage:** "The banking app should block overlays, that's how this Android malware grabs passwords."
+**Related:** overlay attack, accessibility service, Play Protect, stalkerware
+**Plain:** A bad app disguised as a normal one that tries to get your bank details or money.
+**Simple:** A fake ATM front stuck over the real one. It looks right while it collects your card and code.
+
+### stalkerware
+**Meaning:** Software installed on a person's phone to secretly track location, messages or calls. Signs include unknown apps with device admin or accessibility access. Anyone at risk should get support before removing it, since removal can alert the person watching.
+**Usage:** "Our security app flags stalkerware, but shows safety advice before offering to uninstall it."
+**Related:** accessibility service, device administrator, Play Protect, privacy dashboard
+**Plain:** Hidden spying software that lets someone else follow what you do on your phone.
+**Simple:** A tracker sewn into a coat lining. The wearer goes about their day unaware that someone is following along.
+
+### adware (mobile adware)
+**Meaning:** A mobile app or bundled library that shows intrusive ads, for example full screen outside the app or on the lock screen, often draining battery and data. Stores ban such behavior, and developers need to vet the ad SDKs they include.
+**Usage:** "A third-party SDK turned our release into adware by popping ads over the home screen."
+**Related:** ad SDK, Google Play policy, overlay permission, Play Protect
+**Plain:** An app that keeps pushing ads at you, even when you aren't using it.
+**Simple:** A free pen that shouts an ad every few minutes, even while it lies in your drawer.
+
+### fake app (app clone)
+**Meaning:** An app that copies the name, icon or screens of a real one to get installs, steal credentials or show ads. Teams watch stores for copies, report them and have the backend check that requests come from a genuine app.
+**Usage:** "There's a fake app with our logo in a third-party store, file a takedown."
+**Related:** app repackaging check, Play Integrity API, App Attest, SMS phishing (smishing)
+**Plain:** A copycat app made to look like one you trust so that you install it by mistake.
+**Simple:** A stall selling bags with a famous logo. From a distance it looks real, but your money goes elsewhere.
+
+### SMS phishing (smishing)
+**Meaning:** Fraudulent text messages that push people to tap a link, call a number or install an app, often posing as a bank or delivery service. Defenses include not trusting links in texts, reporting them and apps never asking for codes by message.
+**Usage:** "Support is getting smishing reports, add a notice that we never send login links by text."
+**Related:** phishing, one-time password, Android malware (banking trojan), deep link
+**Plain:** Scam text messages. SMS is the phone's text message service, and the goal is to trick you into giving something away.
+**Simple:** A note under your door saying a parcel waits if you pay a small fee at an odd address.
+
+### SIM swapping
+**Meaning:** Fraud where an attacker persuades or bribes a carrier to move a victim's phone number to their own SIM, then receives texted login codes. Apps reduce the risk with passkeys or authenticator apps and extra checks after a SIM change.
+**Usage:** "Don't rely on SMS codes for account recovery, SIM swapping gets straight past them."
+**Related:** two-factor authentication, passkey, one-time password, eSIM
+**Plain:** A criminal gets your phone number moved to their phone, so your security texts go to them. A SIM is the chip that holds your number.
+**Simple:** Someone files a change of address in your name, and your letters with door codes start arriving at their apartment.
+
+### Android security patch level
+**Meaning:** A date reported by an Android device that shows which monthly security fixes its system includes. Apps can read it through Build.VERSION.SECURITY_PATCH, and company device policies often require a minimum level.
+**Usage:** "The device management policy blocks phones whose security patch level is too old."
+**Related:** monthly security bulletin, Project Mainline (Google Play system updates), mobile device management, OTA update
+**Plain:** A date in the phone's settings telling you how recently its safety holes were fixed.
+**Simple:** The sticker on a fire extinguisher showing when it was last inspected.
+
+### Project Mainline (Google Play system updates)
+**Meaning:** An Android design that splits parts of the system into modules Google can update through Google Play, without waiting for a full firmware update from the phone maker. It speeds up fixes for areas such as media and networking.
+**Usage:** "That media bug was fixed through Project Mainline, so even older phones got it without an OS update."
+**Related:** APEX, Android security patch level, OTA update, Google Play services (GMS)
+**Plain:** Some inner parts of Android can be repaired through Google's store, like updating an app.
+**Simple:** Replacing a leaky faucet part without waiting for the whole kitchen to be renovated.
+
+### seccomp filter (Android)
+**Meaning:** A Linux kernel mechanism Android applies to app processes to block system calls apps should not make. This shrinks what malicious or compromised native code can reach in the kernel. A blocked call typically kills the process.
+**Usage:** "The native library crashes with SIGSYS, it's making a syscall the seccomp filter forbids."
+**Related:** app sandbox, SELinux, system call, NDK
+**Plain:** A guard that only lets an app ask the core of the system for approved kinds of things.
+**Simple:** A vending machine that accepts only certain coins. Anything else is refused, however you push it in.
+
+### scudo and MTE (memory safety on Android)
+**Meaning:** Scudo is Android's hardened memory allocator, which detects some heap misuse. MTE, Arm's Memory Tagging Extension, is hardware on supported chips that tags memory and catches out-of-bounds and use-after-free accesses. Both help find and block native memory bugs.
+**Usage:** "Turn on MTE for our test build, it will point at the use-after-free in the C++ code."
+**Related:** use-after-free, buffer overflow, AddressSanitizer, NDK
+**Plain:** Built-in safety nets that catch an app mishandling its memory before it turns into a security hole.
+**Simple:** Hotel key cards and rooms with matching colors. An old or wrong card shows the wrong color, and the door stays shut.
+
+### factory reset protection (FRP)
+**Meaning:** An Android anti-theft feature that, after an unauthorized reset of a device with a Google account and screen lock, asks for the previous account or lock before setup can finish. It makes stolen phones less useful.
+**Usage:** "Remove the Google account before wiping the test phone, or factory reset protection will lock us out."
+**Related:** Find Hub (Find My Device), recovery mode (Android recovery), screen lock, Activation Lock
+**Plain:** A wiped phone still asks who owned it, so a thief can't simply start over.
+**Simple:** Changing a stolen bike's paint doesn't remove the serial number stamped in the frame that the shop checks.
+
+### Find Hub (Find My Device)
+**Meaning:** Google's service for finding, ringing, locking or erasing a lost Android device, formerly called Find My Device. It can also locate compatible tags and shared locations, using nearby Android devices for offline finding.
+**Usage:** "The demo phone went missing, lock it from Find Hub before anything else."
+**Related:** factory reset protection (FRP), remote wipe, Bluetooth Low Energy, Find My
+**Plain:** A tool that shows where your lost phone is and lets you ring it, lock it or clear it from elsewhere.
+**Simple:** Calling your own keys and hearing them jingle under the sofa cushion.
+
+### recovery mode (Android recovery)
+**Meaning:** A minimal environment separate from the normal Android system, entered with a key combination or a command, used to apply update packages or wipe user data. Developers can reach it with adb reboot recovery.
+**Usage:** "The update failed halfway, boot into recovery mode and sideload the package with adb."
+**Related:** bootloader, fastboot, adb, TWRP
+**Plain:** A small emergency screen the phone can start into for repairs, updates or a full clean-out.
+**Simple:** The spare key box and fuse panel by the back door, used when the front of the house won't work.
+
+### Odin and Heimdall
+**Meaning:** Tools that write firmware to Samsung phones in their download mode. Odin is an internal Samsung program, mostly used on Windows, whose public copies are believed to be leaks, and Heimdall is an open-source alternative for several desktop systems. Wrong files can leave a phone unable to boot.
+**Usage:** "Flash the stock firmware with Odin, and double-check the model number first."
+**Related:** download mode, firmware, brick, fastboot
+**Plain:** Computer programs that put system software onto Samsung phones, mostly for repair or modification.
+**Simple:** A workshop device that reprograms a car's control unit. The right file fixes it, the wrong one stops it starting.
+
+### TWRP
+**Meaning:** Team Win Recovery Project, a custom Android recovery with a touch interface that replaces the stock one. People use it to back up partitions and install modified systems. It needs an unlocked bootloader and a build that supports the device.
+**Usage:** "Make a full backup in TWRP before flashing anything on that old test phone."
+**Related:** recovery mode (Android recovery), bootloader unlock, GrapheneOS and LineageOS, fastboot
+**Plain:** A replacement repair screen with more tools than the one the phone came with.
+**Simple:** Swapping the small toolkit in your car's trunk for a full one with a jack and spare parts.
+
+### GrapheneOS and LineageOS
+**Meaning:** Two alternative operating systems based on the Android Open Source Project. GrapheneOS focuses on security and privacy hardening and supports a narrow set of devices. LineageOS targets broad device support, including older phones. Some apps behave differently on them.
+**Usage:** "A user on GrapheneOS says the integrity check rejects them, decide if we want to block that."
+**Related:** AOSP, bootloader unlock, Play Integrity API, custom ROM
+**Plain:** Other versions of Android that people install themselves, for more privacy or to keep an old phone going.
+**Simple:** Same house frame, different interior design: one fitted with extra locks, the other adapted to fit many old houses.
+
+### A/B partitions (seamless updates)
+**Meaning:** A layout with two slots for system partitions. An update is written to the unused slot while the phone runs, then a reboot switches to it, and the old slot can be used again if booting fails.
+**Usage:** "With A/B partitions the update installs in the background and only needs a quick restart."
+**Related:** OTA update, bootloader, rollback, fastboot
+**Plain:** The phone keeps two copies of its system. It updates the spare one while you keep working, then swaps.
+**Simple:** Painting the spare room first and moving in when it's dry, with the old room still there if something goes wrong.
+
+### init_boot and boot image
+**Meaning:** Partitions the bootloader reads to start Android. The boot image holds the kernel, and on newer device designs the generic ramdisk sits in a separate init_boot partition. Root tools such as Magisk patch whichever holds the ramdisk.
+**Usage:** "On this phone you patch init_boot, not the boot image, or Magisk won't start."
+**Related:** bootloader, ramdisk, Magisk, KernelSU and APatch
+**Plain:** The first files a phone reads when switching on. They contain the system's core and what it needs to get going.
+**Simple:** The starter motor and ignition instructions of a car, read before anything else can happen.
+
+### KernelSU and APatch
+**Meaning:** Two Android root solutions that work at kernel level. KernelSU usually runs as a module loaded into the kernel, while APatch patches the kernel image. Both require an unlocked bootloader, and app developers may meet them in integrity or root checks.
+**Usage:** "Our root detection looks for Magisk only and misses KernelSU and APatch."
+**Related:** Magisk, root detection, bootloader unlock, init_boot and boot image
+**Plain:** Tools that give a phone's owner full control by changing the core of the system.
+**Simple:** Adding a master override inside the building's control room, not a spare key at one door.
+
+### bootloop
+**Meaning:** A fault where a phone keeps restarting and never reaches a usable state, often after a bad update, a faulty root module or modified system files. Recovery mode, disabling the module or reflashing the stock image usually helps.
+**Usage:** "That module sent the test phone into a bootloop, disable it from safe mode."
+**Related:** recovery mode (Android recovery), brick, safe mode, A/B partitions (seamless updates)
+**Plain:** The phone starts, fails, starts again and keeps going round.
+**Simple:** A record stuck in a scratch, replaying the same opening seconds and never reaching the song.
+
+### brick
+**Meaning:** A phone that no longer starts or responds after a failed flash or update, as useless as a brick. A soft brick can be repaired with recovery or reflashing, while a hard brick may need special tools or new hardware.
+**Usage:** "Don't unplug during the flash unless you want to brick the device."
+**Related:** bootloop, firmware, fastboot, Odin and Heimdall
+**Plain:** A phone so broken by bad software that it just sits there doing nothing.
+**Simple:** Erasing the only instructions on how to open a safe, which were locked inside it.
+
+### Shizuku
+**Meaning:** An Android app and API that lets approved apps call system functions with adb shell level rights, without root. The user starts its service through wireless debugging, a computer or root, and grants each app access.
+**Usage:** "The app manager can freeze preinstalled apps through Shizuku, no root needed."
+**Related:** adb, wireless debugging, root access, runtime permission
+**Plain:** A helper app that lends other apps some extra powers that normally need a computer connection.
+**Simple:** A supervisor who signs in once, then lets chosen staff use a few restricted machines under that sign-in.
+
+### WebView security settings
+**Meaning:** Options that limit what pages in an embedded Android WebView can do, such as JavaScript, file access, mixed content and bridges to native code. Safe defaults mean loading only trusted content and enabling features only when needed.
+**Usage:** "Disable file access and don't expose a JavaScript interface to pages we don't control."
+**Related:** WebView, JavaScript interface, mixed content, Network Security Configuration
+**Plain:** Switches that restrict what a web page shown inside an app is allowed to touch.
+**Simple:** A visitor in your workshop may look around, but the power tools stay unplugged unless you trust them.

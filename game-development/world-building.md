@@ -207,3 +207,220 @@
 **Related:** gating, procedural dungeon generation, metroidvania, softlock and hardlock
 **Plain:** Planning which key opens which door first and only then building the random level around it.
 **Simple:** Like organising a treasure hunt: write the chain of clues first, then hide the envelopes.
+
+### terrain
+**Meaning:** The ground surface of a game world, usually built from a heightmap or mesh with textures, collision and level of detail. It shapes movement, sightlines and pacing as much as it provides scenery.
+**Usage:** "Flatten the terrain under the village before placing the houses."
+**Related:** heightmap, level of detail, splat map, navigation mesh
+**Plain:** The land in a game: its hills, valleys and ground you walk on.
+**Simple:** The model railway's landscape, where hills decide where the track can go.
+
+### level streaming (chunk streaming)
+**Meaning:** Loading and unloading parts of a game world while play continues, based on where the player is or is heading. It keeps memory within limits and avoids loading screens, provided the disk and loading work keep pace with movement.
+**Usage:** "The horse outruns streaming, start loading farther ahead or slow it down."
+**Related:** asset streaming, loading screen, multithreading, level of detail
+**Plain:** The game fetches the area ahead of you and drops the area behind, so you don't stop to load.
+**Simple:** Laying track in front of a toy train while picking up the pieces it has passed.
+
+### chunk (world chunk)
+**Meaning:** A fixed-size square or block of a large game world that is generated, saved, meshed and loaded as one unit. Voxel and survival games use chunks so that only nearby, changed areas need work.
+**Usage:** "Digging a block only rebuilds that chunk, plus its neighbor if it was on the edge."
+**Related:** voxel, chunk loading and unloading, chunk mesh building, seed
+**Plain:** One tile of a huge world that the game handles separately from the rest.
+**Simple:** One sheet of a large road atlas: you only open the pages around where you are.
+
+### chunk loading and unloading (render distance)
+**Meaning:** Deciding which chunks exist around the player: those within the render distance are loaded or generated, and farther ones are saved and freed. A slightly larger unload radius prevents constant reloading at a boundary.
+**Usage:** "Add a margin between load and unload distance, walking on the border thrashes the queue."
+**Related:** chunk, hysteresis, object pooling, draw distance
+**Plain:** The game keeps only the nearby pieces of the world alive and adds or removes them as you walk.
+**Simple:** A lantern's circle of light that travels with you: new ground appears ahead and fades behind.
+
+### chunk mesh building (voxel meshing)
+**Meaning:** Turning a chunk's block data into triangles for rendering and collision. Faces hidden between solid blocks are skipped, and greedy meshing can merge neighbors. It is often done on worker threads to avoid frame hitches.
+**Usage:** "Only emit faces that touch air and the triangle count drops massively."
+**Related:** greedy meshing, voxel, chunk, multithreading
+**Plain:** The game works out which block sides can actually be seen and builds only those.
+**Simple:** Painting only the outside of a stack of boxes, not the sides pressed against each other.
+
+### infinite terrain (endless world generation)
+**Meaning:** Terrain created on demand in every direction from deterministic rules and a seed, so only visited or nearby areas exist in memory. Player changes are stored separately, and very distant coordinates need care with floating-point precision.
+**Usage:** "Make height a pure function of seed and position so chunks always match at the edges."
+**Related:** procedural generation, seed, chunk, floating origin
+**Plain:** A world that keeps being made as you travel, so you never reach the edge in normal play.
+**Simple:** A storyteller who invents the next street only when you turn the corner, and remembers it the same way.
+
+### Perlin noise terrain (noise heightmap)
+**Meaning:** Ground shaped by sampling smooth random noise, such as Perlin or simplex, at each position and using the value as height. Neighboring points get similar values, which gives rolling hills instead of jagged spikes.
+**Usage:** "Scale the noise coordinates down, right now every meter is its own mountain."
+**Related:** Perlin noise, heightmap, octaves, seed
+**Plain:** The computer makes natural-looking hills from random numbers that change gently from place to place.
+**Simple:** A rumpled bedsheet: random bumps, yet each spot flows into the next.
+
+### octaves, lacunarity and persistence (noise layers)
+**Meaning:** Settings for layering noise. Octaves are the number of layers, lacunarity is how much frequency rises for each one, and persistence is how much its strength falls. Together they add small detail on top of large shapes.
+**Usage:** "Lower persistence if the mountains look like gravel."
+**Related:** fractal noise, Perlin noise terrain, frequency, amplitude
+**Plain:** Several layers of randomness are stacked: big ones make mountains, small ones add bumps.
+**Simple:** Drawing a coastline in broad strokes, then adding bays, then adding little rocks.
+
+### falloff map (island mask)
+**Meaning:** A grid of values that rises toward the map edges and is subtracted from the noise height, pushing the borders below sea level. The result is an island, and the curve controls how steep the coast is.
+**Usage:** "Apply the falloff map before the water level check so no land touches the edge."
+**Related:** heightmap, Perlin noise terrain, water level, mask
+**Plain:** It presses down the edges of a generated map so that water surrounds the land.
+**Simple:** A cake that is tall in the middle and trimmed low around the rim.
+
+### biome generation (temperature and moisture map)
+**Meaning:** Assigning regions such as desert, forest or tundra by sampling separate maps, often temperature and moisture noise, and looking up the combination. Blending near borders avoids hard lines between neighbors.
+**Usage:** "Blend the height settings across biomes or you get cliffs at every border."
+**Related:** biome, Perlin noise terrain, lookup table, procedural generation
+**Plain:** The game decides what kind of landscape grows where, based on how warm and wet each spot is.
+**Simple:** A gardener's chart: hot and dry means cactus, cool and wet means ferns.
+
+### cave generation (3D noise caves)
+**Meaning:** Carving underground space in generated worlds, for example by removing voxels where 3D noise passes a threshold, by worm-like tunnels or by cellular automata. Connectivity and entrances usually need extra rules.
+**Usage:** "Two noise fields near zero give long tunnels instead of round bubbles."
+**Related:** 3D noise, voxel, cellular automata, flood fill
+**Plain:** Rules that hollow out tunnels and caverns beneath the ground automatically.
+**Simple:** Holes in a block of cheese, with extra care taken so you can walk from one into another.
+
+### river and road carving
+**Meaning:** Adding paths to generated terrain by finding a route, often downhill for rivers and low-slope for roads, then lowering or flattening the ground along it and blending the banks. Props and vegetation are cleared from the corridor.
+**Usage:** "The river runs uphill here, force each point to be no higher than the previous one."
+**Related:** spline, pathfinding, heightmap, erosion simulation
+**Plain:** The game cuts riverbeds and smooths roadways into the land it has made.
+**Simple:** Dragging a spoon through mashed potatoes to make a gravy channel.
+
+### village and structure placement (structure generation)
+**Meaning:** Putting prebuilt or assembled structures into generated worlds using seeded spacing, biome and slope checks and overlap tests. The ground is adjusted or foundations added, and pieces must work across chunk borders.
+**Usage:** "Reject spots where the height varies too much, houses are floating."
+**Related:** procedural generation, Poisson disk sampling, prefab, chunk
+**Plain:** Rules that choose sensible spots for buildings, so they don't end up on cliffs or inside each other.
+**Simple:** A campsite planner looking for flat, dry ground with enough room between tents.
+
+### city generation (procedural buildings)
+**Meaning:** Creating streets, blocks and buildings from rules: a road network divides land into lots, and buildings are assembled from modular parts with varied height and style. Hand-placed landmarks help players find their way.
+**Usage:** "Generate the blocks, then hand-place a few towers so people can navigate."
+**Related:** modular assets, shape grammar, L-system, landmark
+**Plain:** The computer lays out roads and puts up many different buildings by following a set of rules.
+**Simple:** Building a toy town from the same bricks: a plan for the streets, then houses of different heights.
+
+### Voronoi map generation (region map)
+**Meaning:** Scattering seed points and giving each location to its nearest one, which yields irregular cells used for regions, biomes, territories or continents. Relaxing the points or distorting the borders with noise makes them look more natural.
+**Usage:** "Use Voronoi cells for the provinces and warp the borders with noise."
+**Related:** Voronoi diagram, Delaunay triangulation, Lloyd relaxation, biome
+**Plain:** A map is split into patches by dropping points and giving each spot to the closest point.
+**Simple:** Every house going to its nearest fire station draws the district borders by itself.
+
+### Delaunay triangulation (room connections)
+**Meaning:** A way of linking points, such as dungeon room centers, into triangles that avoid long thin slivers. It gives a network of sensible neighbor connections from which corridors can be chosen.
+**Usage:** "Triangulate the room centers, then prune the edges to get corridors."
+**Related:** minimum spanning tree, Voronoi map generation, dungeon generation, graph
+**Plain:** A method for joining scattered rooms to their natural neighbors, forming a web of possible paths.
+**Simple:** Stringing yarn between nearby pins on a board without strings crossing.
+
+### minimum spanning tree (dungeon corridors)
+**Meaning:** In dungeon generation, the cheapest set of connections that reaches every room without loops, usually chosen from a Delaunay graph. It guarantees nothing is cut off, and designers add a few extra edges back to create loops.
+**Usage:** "The tree alone is all dead ends, restore some edges so players can circle back."
+**Related:** Delaunay triangulation, graph, dungeon generation, Kruskal's algorithm
+**Plain:** The shortest set of corridors that still lets you reach every room.
+**Simple:** Laying just enough paths in a park to reach every bench with the least paving.
+
+### dual contouring (sharp voxel surfaces)
+**Meaning:** A method for building a mesh from voxel or density data that places one vertex inside each cell crossed by the surface, using intersection points and normals. It can keep sharp edges and corners that marching cubes rounds off.
+**Usage:** "Marching cubes melts our building corners, try dual contouring."
+**Related:** marching cubes, surface nets, signed distance field, voxel
+**Plain:** A way of turning block data into a surface that keeps crisp edges.
+**Simple:** Folding paper along creases instead of smoothing clay, so corners stay pointed.
+
+### surface nets
+**Meaning:** A simple meshing method for voxel density data that puts one vertex in each cell the surface crosses, often at the average of the edge crossings, and connects neighbors into faces. The result is smooth and fairly cheap, with rounded corners.
+**Usage:** "Surface nets gives us smooth digging with less code than marching cubes tables."
+**Related:** dual contouring, marching cubes, voxel, density field
+**Plain:** A method that stretches a smooth skin over 3D block data.
+**Simple:** Draping a net over a pile of rocks and letting it settle into a smooth shape.
+
+### sparse voxel octree (SVO)
+**Meaning:** A tree that divides space into eight parts again and again, storing detail only where voxels exist or differ. Empty or uniform regions take almost no memory, and rays can skip large volumes quickly.
+**Usage:** "An SVO is great for the static distant world, but frequent edits make it fiddly."
+**Related:** octree, voxel, ray marching, level of detail
+**Plain:** A compact way to store a huge block world by not wasting space on the empty parts.
+**Simple:** A map that shows open ocean as one blue square and zooms in only where there are islands.
+
+### run-length encoding for chunks (palette compression)
+**Meaning:** Two ways to shrink voxel chunk data. Run-length encoding stores repeats of the same block as a value and a count. A palette lists the block types present and stores small indexes into it. Both exploit that chunks hold few different blocks.
+**Usage:** "Palette first, then run-length encode the indexes before saving to disk."
+**Related:** chunk, voxel, lossless compression, save file
+**Plain:** Instead of writing "stone" thousands of times, the game writes it once with a count or a short code.
+**Simple:** A packing list that says "40 plates" rather than writing "plate" forty times.
+
+### destructible terrain (deformable terrain)
+**Meaning:** Ground that players can dig, blast or reshape during play, built on voxels, a changeable heightmap or mesh cutting. Rendering, collision, navigation, saving and network sync all have to be updated for each change.
+**Usage:** "The crater looks right but enemies still walk across it, rebuild the navmesh there."
+**Related:** voxel, navigation mesh, chunk mesh building, replication
+**Plain:** A world where you can blow holes in the ground or tunnel through it, and it stays that way.
+**Simple:** A sandbox rather than a painted floor: every scoop changes what others can walk on.
+
+### terrain holes (cave entrance in heightmap)
+**Meaning:** Marking parts of a heightmap terrain as removed, both visually and for collision, so a separate cave or tunnel mesh can be entered. A heightmap stores one height per point, so it cannot create overhangs by itself.
+**Usage:** "Paint a hole at the hillside and cover the ragged edge with rocks."
+**Related:** heightmap, terrain, modular cave meshes, collision
+**Plain:** An opening cut into the ground surface so a cave can be built behind it.
+**Simple:** Cutting a door in a painted stage hill and placing a tunnel set behind it.
+
+### planet generation (cube sphere)
+**Meaning:** Building a round world from the six faces of a cube, each a subdivided grid whose points are pushed out to sphere radius plus noise height. Each face can refine its detail as a quadtree, avoiding crowded poles.
+**Usage:** "Sample the noise in 3D, per-face 2D noise leaves visible seams on the planet."
+**Related:** quadtree, Perlin noise terrain, level of detail, floating origin
+**Plain:** A planet is made by puffing up a cube into a ball and then adding mountains.
+**Simple:** Inflating a box-shaped balloon until it is round, with the six sides still separate panels.
+
+### terrain LOD seams (cracks, skirts)
+**Meaning:** Gaps that appear where neighboring terrain pieces use different levels of detail and their edge vertices don't line up. Fixes include stitching the edges, limiting level differences or hanging a skirt of polygons down from each border.
+**Usage:** "You can see sky through the ground, add skirts to the terrain tiles."
+**Related:** level of detail, T-junction, geomorphing, chunk
+**Plain:** Thin cracks in the ground where a detailed piece meets a rougher one, and ways to hide them.
+**Simple:** Two tiles cut to slightly different shapes leave a gap, so you put a strip underneath.
+
+### foliage density and culling
+**Meaning:** The settings for how much grass and vegetation is placed and how far it is drawn. Distance culling, fading, instancing and lower detail keep it affordable, and dense overlapping leaves are a common source of overdraw.
+**Usage:** "Halve grass density on low settings, but don't hide the bushes players use for cover."
+**Related:** instancing, overdraw, cull distance, level of detail
+**Plain:** How thick the plants are and how far away the game still bothers to draw them.
+**Simple:** A film set with detailed flowers near the camera and fewer, simpler ones in the back.
+
+### layer-based level building (sublevels for teams)
+**Meaning:** Splitting one level into separate layers or sublevels, such as geometry, lighting, audio and gameplay, so several people can edit without locking or overwriting the same file, and so groups of content can be toggled.
+**Usage:** "Put your encounter triggers in the gameplay sublevel so art can keep dressing the map."
+**Related:** sublevel, level streaming, source control, file locking
+**Plain:** One game area is divided into separate files so a team can work on it at once.
+**Simple:** Transparent sheets stacked on a drawing: each artist draws on their own sheet.
+
+### interior and exterior transition (interior cells)
+**Meaning:** How a game moves players between the outside world and buildings: either seamlessly, with streaming and visibility culling, or by loading a separate interior cell behind a door. Lighting, audio and weather need to change with it.
+**Usage:** "Fade the rain sound and adjust exposure as the player walks through the doorway."
+**Related:** level streaming, occlusion culling, portal culling, loading screen
+**Plain:** What happens when you step indoors, whether it is instant or hides a short load.
+**Simple:** A theater set change hidden behind a closing door.
+
+### world scale and travel time
+**Meaning:** The design relation between a map's size and how long it takes to cross at the available speeds. Perceived size depends on landmarks, terrain and things to do, so a smaller dense world can feel larger than an empty one.
+**Usage:** "Adding mounts shrank the world, now the walk between towns is over before the dialogue ends."
+**Related:** pacing, fast travel, points of interest, level design
+**Plain:** How big a game world feels depends on how long it takes to get around and what you meet on the way.
+**Simple:** A short hike with twisting paths and sights can feel longer than a straight empty highway.
+
+### Infinigen (procedural nature generator)
+**Meaning:** An open-source research project built on Blender that generates natural scenes procedurally, including terrain, plants, creatures and materials. It is aimed largely at producing varied images and training data, so game use needs asset conversion and heavy optimization.
+**Usage:** "Infinigen rocks look great, but bake and decimate them before they go near the engine."
+**Related:** procedural generation, Blender, synthetic data, mesh decimation
+**Plain:** A free program that invents detailed landscapes and living things by rules instead of hand modeling.
+**Simple:** A recipe book for nature: each run cooks up a different forest.
+
+### World Creator
+**Meaning:** A commercial terrain design program that generates and edits landscapes in real time on the graphics card, with erosion, layered filters and texturing. Developers export heightmaps and masks from it into their game engine.
+**Usage:** "Export the heightmap and erosion masks from World Creator and drive the engine's ground material with them."
+**Related:** heightmap, erosion simulation, splat map, Gaea
+**Plain:** A program for quickly shaping realistic mountains and valleys to use in games.
+**Simple:** A sculpting studio for landscapes where rain erosion can be applied in seconds.

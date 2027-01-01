@@ -431,3 +431,115 @@
 **Related:** prefab, property grid, property binding, entity template
 **Plain:** One copy has its own setting that differs from the shared original. Later changes to the original no longer reach that setting.
 **Simple:** One office employee has a special contract, so the general pay rise doesn't apply to them.
+
+### game editor (engine editor)
+**Meaning:** The program that comes with an engine where developers build levels, set up objects, import assets and test the game. It runs engine code with extra tooling that is stripped from the shipped build.
+**Usage:** "It works in the editor but not in the packaged build, probably something editor-only."
+**Related:** level editor (map editor), play in editor (PIE, play mode), editor-only code (editor guards), asset browser
+**Plain:** The workshop program where a game is put together before players ever see it.
+**Simple:** A film editing suite: the makers arrange everything there, and the audience only gets the finished film.
+
+### play in editor (PIE, play mode)
+**Meaning:** Running the game inside the editor without building a standalone version, usually on a temporary copy of the scene. It shortens testing, but state left in memory between runs and editor-only differences can hide bugs that appear in packaged builds.
+**Usage:** "The second time you hit play the score isn't zero, a static variable survives between sessions."
+**Related:** simulation modes (edit vs play), iteration time (turnaround time), editor state persistence (session restore)
+**Plain:** Pressing play inside the development program to try the game right away.
+**Simple:** A cook tasting from the pot in the kitchen instead of plating a full meal and carrying it to the table.
+
+### level editor (map editor)
+**Meaning:** A tool for placing geometry, objects, lights and triggers to build the spaces of a game. It saves them as level data that the engine loads at runtime, and may be part of the engine editor or a separate program.
+**Usage:** "Designers can move the spawn points themselves in the level editor, no code change needed."
+**Related:** scene serialization format, snapping (grid snap), procedural placement tools, gizmo
+**Plain:** The program used to build the game's maps: walls, items, enemies and where the player starts.
+**Simple:** Arranging furniture in a dollhouse: you pick pieces, put them where you like and move them until it feels right.
+
+### terrain editor (landscape tools)
+**Meaning:** Editor tools that shape large ground surfaces with brushes that raise, lower and smooth, and paint material layers and foliage onto them. The ground is typically stored as a height map with weight maps, which limits caves and overhangs.
+**Usage:** "A height map can't do overhangs, place a rock mesh there instead of fighting the terrain tool."
+**Related:** level editor (map editor), procedural placement tools, Perlin and simplex noise (gradient noise)
+**Plain:** Digital sculpting for the ground: you brush hills and valleys into the world and paint grass or sand on top.
+**Simple:** Shaping sand in a sandbox with your hands, then sprinkling different colors where you want paths or meadows.
+
+### tilemap editor (tileset)
+**Meaning:** A tool for building 2D levels by painting small square or hexagonal images from a tileset onto a grid. Each tile can carry collision or gameplay data, and automatic rules can pick matching edge and corner pieces.
+**Usage:** "Add collision to the tile in the tileset once and every painted wall gets it."
+**Related:** texture atlas (packing), snapping (grid snap), level editor (map editor)
+**Plain:** A painting tool for flat game worlds where you stamp little picture squares next to each other.
+**Simple:** Laying bathroom tiles: a few designs, repeated in a grid, make up the whole floor.
+
+### material editor (shader graph)
+**Meaning:** A visual tool where artists define how a surface looks by connecting nodes for textures, math and lighting inputs. The engine generates shader code from the graph, so a complex graph costs GPU time and many options multiply shader variants.
+**Usage:** "That water material samples far too many textures, simplify the graph before it ships on handheld."
+**Related:** node graph editor (graph editor), shader permutation management (perm), shader compilation (DXC, SPIR-V)
+**Plain:** A tool where you plug boxes together to decide whether something looks like metal, wood or water, without writing code.
+**Simple:** Mixing paint with a flowchart: this color, plus that texture, made shinier by this knob, equals the final surface.
+
+### animation editor (state graph editor)
+**Meaning:** A tool for setting up how characters move: arranging states such as idle and run, the transitions and blends between them, and events on the timeline. The engine evaluates this data at runtime to pick and mix clips.
+**Usage:** "Add a footstep event on frame twelve in the animation editor and the sound syncs itself."
+**Related:** animation graph (anim graph evaluation), curve editor (animation curve editor), curve compression
+**Plain:** The tool that tells a game character when to walk, jump or wave, and how to change smoothly from one movement to another.
+**Simple:** A dance chart showing which step may follow which, and where to clap along the way.
+
+### particle editor
+**Meaning:** A tool for designing effects made of many small sprites or meshes, such as fire, smoke and sparks. Artists tune emission rate, lifetime, forces and color over time and see the result live, along with its performance cost.
+**Usage:** "Cut the spawn rate in the particle editor, that explosion is eating the frame."
+**Related:** curve editor (animation curve editor), object pooling (entity reuse), debug visualizers (debug draw)
+**Plain:** The tool for creating effects like flames or rain out of lots of tiny moving pictures.
+**Simple:** Adjusting a garden sprinkler: how much water, how high and how wide, while watching the spray change.
+
+### WYSIWYG editing (what you see is what you get)
+**Meaning:** Editing where the viewport shows the level with the same renderer, lighting and materials the game uses, so authors can judge results without a build. Platform differences and baked data can still make the shipped game look different.
+**Usage:** "The viewport isn't really WYSIWYG for mobile unless you switch on the device preview."
+**Related:** editor viewport (scene viewport), play in editor (PIE, play mode), viewport display modes
+**Plain:** What you see while building looks like what players will see. WYSIWYG means what you see is what you get.
+**Simple:** Decorating a cake directly, instead of writing instructions and only finding out later how it turned out.
+
+### constructive solid geometry (CSG, brushes)
+**Meaning:** Building shapes by adding, subtracting and intersecting simple solids such as boxes and cylinders. Level editors use it to rough out rooms, doorways and stairs quickly, and designers often replace the result with finished meshes later.
+**Usage:** "Subtract a box brush from the wall to get a doorway and we can test the route today."
+**Related:** greyboxing tools (blockout tools), level editor (map editor), binary space partitioning (BSP)
+**Plain:** Making rooms and objects by sticking simple blocks together or cutting one block out of another. CSG stands for constructive solid geometry.
+**Simple:** Using a cookie cutter: press a small circle out of a round cookie and you have a ring.
+
+### greyboxing tools (blockout tools)
+**Meaning:** Editor features for building a level from plain untextured shapes, so distances, sightlines and pacing can be tested before art exists. They include quick resizing, grid snapping and reference sizes for the player and jumps.
+**Usage:** "Block it out with the greybox tools first, no art until the jumps feel right."
+**Related:** constructive solid geometry (CSG, brushes), snapping (grid snap), vertical slice (engine side)
+**Plain:** Tools for making a rough version of a level out of simple gray boxes, to see whether it is fun before making it pretty.
+**Simple:** Marking out a new kitchen with cardboard boxes to check you can walk around, before ordering real cabinets.
+
+### iteration time (turnaround time)
+**Meaning:** The wait between changing code or content and seeing the effect in the running game, including compiling, cooking and loading. Engine and tools teams work to shorten it because it decides how many ideas can be tried in a day.
+**Usage:** "A one-line change takes eight minutes to test, fixing iteration time is worth more than any new feature."
+**Related:** hot reload (live reload), incremental cooking (cook cache), build caching (incremental build)
+**Plain:** How long you wait after making a change before you can try it out.
+**Simple:** Tuning a guitar where each turn of the peg is heard at once, compared with waiting ten minutes per note.
+
+### editor crash recovery (autosave backup)
+**Meaning:** Protection against lost work when the editor crashes: it periodically writes backup copies of unsaved changes and offers to restore them on the next start. Backups are kept apart from the real files so a damaged one doesn't overwrite good data.
+**Usage:** "The editor went down after an hour of placing props, thankfully autosave had everything but the last minute."
+**Related:** transactional editing, editor state persistence (session restore), crash handler
+**Plain:** The tool quietly keeps spare copies of your work, so a crash doesn't wipe out hours of effort.
+**Simple:** Photographing a jigsaw puzzle now and then, so if the table gets bumped you can rebuild it up to the last picture.
+
+### tools programmer
+**Meaning:** A developer who builds and maintains the software the rest of the team works in: editor features, importers, build pipelines and automation. Their users are the artists and designers in the same studio.
+**Usage:** "Ask the tools programmer for a batch rename button before you fix four hundred files by hand."
+**Related:** editor plugins (tool plugins), Python editor scripting, asset validation (content validation), engine programmer
+**Plain:** A programmer who makes the tools that help other people make the game.
+**Simple:** The person who builds jigs in a furniture workshop, so the carpenters can cut every piece faster and the same way.
+
+### technical artist (tech artist)
+**Meaning:** A team member who connects art and engineering: writes shaders and tool scripts, sets up rigs and content rules, and keeps assets within performance budgets. They translate what artists want into something the engine can run.
+**Usage:** "Have the tech artist look at the foliage shader, it looks great and runs terribly."
+**Related:** material editor (shader graph), asset validation (content validation), tools programmer
+**Plain:** Someone who understands both drawing and programming, and helps the two sides work together so the game looks good and still runs fast.
+**Simple:** A stage technician who knows what the director wants to see and which lamps and wiring can actually do it.
+
+### engine programmer
+**Meaning:** A developer who works on the core technology under the game, such as rendering, memory, threading, streaming and platform layers. Gameplay programmers build features on top of what this role provides.
+**Usage:** "That hitch is in the streaming code, it's one for an engine programmer."
+**Related:** tools programmer, game engine (engine), engine and game code separation (game module)
+**Plain:** A programmer who builds the foundation a game runs on, rather than the rules and features players notice directly.
+**Simple:** The person who builds the theater's stage and machinery, while others write the play performed on it.

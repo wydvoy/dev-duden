@@ -421,3 +421,213 @@ Terms for meshes, topology, UVs, baking and texturing in game art.
 **Related:** asset turntable, silhouette readability, digital sculpting, blockout
 **Plain:** A picture of a 3D model in plain grey, so only its shape can be judged.
 **Simple:** Like looking at a house before it's painted: every crooked wall shows.
+
+### 3D model (game model)
+**Meaning:** A digital object for use in a game, built from a mesh with UVs and materials, and often a skeleton and animations. Unlike film models it has to render in real time, so triangle, texture and bone counts are kept within budgets.
+**Usage:** "The model looks great but it's two million triangles, we need a game-ready version."
+**Related:** mesh, texture, rig
+**Plain:** An object with shape and surface inside the computer that the game can show from any side.
+**Simple:** A hollow paper sculpture: a folded frame for the shape, with colors painted on the outside.
+
+### pole (star vertex, E-pole and N-pole)
+**Meaning:** A vertex in a quad mesh where a number of edges other than four meet, commonly three (N-pole) or five (E-pole). Poles are needed to redirect edge flow, but placed on joints or strongly curved areas they cause pinching and poor deformation.
+**Usage:** "Move that five-edge pole off the elbow, it creases every time the arm bends."
+**Related:** edge flow, edge loop, retopology
+**Plain:** A point on a 3D surface where the grid of lines stops being a neat crossing. Artists put these where they won't show.
+**Simple:** On a stitched ball, most seams cross evenly, but here and there three or five meet in one spot.
+
+### mesh gap (crack between modular pieces)
+**Meaning:** A visible sliver between two meshes that should touch, such as modular wall segments, often letting light or background through. Causes include pieces not built to the grid, wrong pivots, unmatched border vertices and rounding at large distances from the origin.
+**Usage:** "There's light leaking between the wall modules, snap their edges to the grid and check the pivots."
+**Related:** modular kit, grid snapping, light leaking
+**Plain:** A thin crack where two parts of a 3D scene don't quite meet, so you can see through.
+**Simple:** Two floor tiles laid a hair apart: the dark line between them catches your eye at once.
+
+### t-junction (T-vertex)
+**Meaning:** A spot where one face's vertex lies on the middle of a neighboring face's edge without being connected to it. Rounding during rendering can open flickering pinholes there, and it also disturbs shading and subdivision.
+**Usage:** "Those sparkling dots along the floor are T-junctions, add a vertex on the big face and merge them."
+**Related:** watertight mesh, n-gon, mesh cleanup
+**Plain:** A corner that only leans against the side of the next shape instead of joining it, which can leave tiny holes.
+**Simple:** A third road that just touches the curb of a highway without a real junction: it looks joined but isn't.
+
+### texture (texture map)
+**Meaning:** An image mapped onto a model's surface through UV coordinates. In game art it can hold color or other surface data such as roughness or normals, and artists author it at sizes chosen to suit how close the camera gets.
+**Usage:** "The crate texture looks muddy up close, repaint it or give it more UV space."
+**Related:** UV mapping, material, texture set
+**Plain:** A picture wrapped around a 3D object to give it color and surface detail.
+**Simple:** The printed label around a tin can: the can is the shape, the label is what you see on it.
+
+### texture set (map set)
+**Meaning:** The group of textures that belong to one material on a model, such as base color, normal, roughness, metallic and ambient occlusion, all sharing the same UV layout. Several grayscale maps are often packed into the channels of one image.
+**Usage:** "The character has two texture sets, one for the body and one for the gear."
+**Related:** PBR, channel packing, material
+**Plain:** A bundle of matching pictures for one object, each describing a different thing such as color, shine or bumps.
+**Simple:** Transparent overlays of one city map: one shows streets, one hills, one water, all lining up.
+
+### texture resolution (512, 1K, 2K, 4K)
+**Meaning:** The pixel dimensions of a texture, where 1K usually means 1024x1024. Doubling width and height takes four times the memory, so the right size depends on how large the object appears on screen and on the platform's memory budget.
+**Usage:** "That pebble doesn't need a 4K map, 512 is plenty."
+**Related:** texel density, mipmap, texture compression
+**Plain:** How many dots the picture on an object is made of. Bigger is sharper up close but takes much more memory.
+**Simple:** A poster-size print is wasted on a postage stamp spot that nobody looks at closely.
+
+### material vs texture vs shader
+**Meaning:** A shader is the GPU program that calculates how a surface looks. A material is one configured use of a shader, with values and assigned images. A texture is one of those images, and many materials can share it or the shader.
+**Usage:** "Don't write a new shader for red metal, make another material and change the color."
+**Related:** material instance, texture, shader
+**Plain:** The shader is the method for painting, the material is the chosen settings, and the texture is a picture used in it.
+**Simple:** A cake recipe is the shader, one baker's chosen flavors are the material, and the printed sugar sheet on top is the texture.
+
+### metallic map (metalness map)
+**Meaning:** A grayscale texture in metal-roughness workflows that says which pixels are bare metal. White means metal and black means non-metal, and in-between values are mainly for transitions such as dust or thin grime over metal.
+**Usage:** "The painted door looks like chrome, the metallic map should be black everywhere the paint isn't scratched."
+**Related:** roughness map, base color, PBR
+**Plain:** A black and white picture that tells the game which parts of an object are made of metal, so they reflect like metal.
+**Simple:** Marking a drawing of a guitar: color in the strings and knobs, leave the wood blank.
+
+### opacity map (alpha mask)
+**Meaning:** A grayscale image or alpha channel that controls where a surface is see-through, used for leaves, hair cards, fences and decals. A hard cutout mask is cheaper and sorts more reliably than smooth blending.
+**Usage:** "Use a masked material with an opacity map for the leaves, translucency will wreck the frame rate."
+**Related:** alpha testing, transparency, overdraw
+**Plain:** A black and white picture that says which parts of a surface are solid and which are invisible.
+**Simple:** A stencil: paint appears only where the card is cut out, everything else stays empty.
+
+### ambient occlusion map (AO map)
+**Meaning:** A grayscale texture baked from a model that darkens creases, corners and contact areas where less surrounding light would reach. Engines apply it to indirect light, so it adds depth without casting real shadows.
+**Usage:** "Bake an AO map so the gaps between the planks don't look flat in the shade."
+**Related:** texture baking, ambient occlusion, channel packing
+**Plain:** A picture that marks the tucked-away spots of an object so they look a bit darker, as in real life.
+**Simple:** The corner of a room where two walls and the floor meet is always a little dimmer than the middle.
+
+### specular map
+**Meaning:** A texture that controls how strongly a surface reflects highlights, and in some workflows their color. It is central to older and specular-glossiness pipelines, while metal-roughness setups mostly replace it with roughness and metallic maps.
+**Usage:** "This old asset ships with a specular map, convert it before using our PBR material."
+**Related:** roughness map, metallic map, PBR
+**Plain:** A picture telling the game where an object should shine brightly and where it should stay dull.
+**Simple:** On a muddy car, the clean paint glints in the sun and the mud patches don't.
+
+### bump map
+**Meaning:** A grayscale height image used to tilt surface lighting so flat geometry appears to have small dents and ridges. It doesn't change the silhouette, and engines often convert it into a normal map.
+**Usage:** "The bump map is fine for the plaster, but the brick edges at the corner still look razor straight."
+**Related:** normal map, height map, displacement map
+**Plain:** A gray picture that makes a smooth surface look rough by changing how light falls on it, without changing its shape.
+**Simple:** A trick painting of a dented wall looks bumpy, but run your hand over it and it's flat.
+
+### texture atlas in games (packed textures)
+**Meaning:** One large image containing the textures of many sprites, icons or props, with each object's UVs pointing at its own region. Objects sharing it can use one material, which lets the engine batch them into fewer draw calls.
+**Usage:** "Put all the street clutter on one atlas so it batches."
+**Related:** draw call, batching, sprite padding
+**Plain:** Many small pictures arranged on one big sheet, so the computer can reuse the same sheet for many objects.
+**Simple:** One sticker sheet on the desk is quicker to work from than fetching a separate envelope for every sticker.
+
+### color palette texture (gradient atlas)
+**Meaning:** A tiny texture made of color swatches or gradient strips shared by many low-poly models. Each model's UVs are shrunk onto the wanted color, so one material covers them all and recoloring means editing one image.
+**Usage:** "Move that UV island onto the green strip, no new texture needed."
+**Related:** low poly, UV mapping, texture atlas
+**Plain:** A small picture of color samples that many objects pick their colors from.
+**Simple:** One shared paint box: every toy figure dips into the same pots, and swapping a pot recolors them all.
+
+### UV channel (UV set)
+**Meaning:** One of several independent UV layouts stored on a mesh. The first usually places the visible textures and may overlap or tile, while another, often without overlaps, serves lightmaps, decals or special masks.
+**Usage:** "The baked shadows are blotchy because the lightmap is using UV channel zero, point it at channel one."
+**Related:** UV mapping, lightmap UV, UV island
+**Plain:** A 3D object can carry more than one flat layout of its surface, each used for a different kind of picture.
+**Simple:** A shirt with two sewing patterns on file: one for where the print goes, one for where patches go.
+
+### unwrapping methods (planar, box, cylindrical projection)
+**Meaning:** Ways to lay a 3D surface out flat for texturing. Projections cast UVs from a plane, six box sides, a cylinder or a sphere, while seam-based unwrapping cuts the mesh and relaxes it, which suits complex shapes.
+**Usage:** "Box project the walls, but the character needs a proper unwrap with seams."
+**Related:** UV mapping, UV seam, texture stretching
+**Plain:** Different methods for flattening the skin of a 3D object so a picture can be drawn onto it. Simple shapes get simple methods.
+**Simple:** A soup can label peels off as one neat rectangle, but a glove has to be cut along its stitching.
+
+### LOD chain creation (manual LODs, auto LODs)
+**Meaning:** Producing a series of progressively lighter versions of a model for use at greater distances, by hand or with a reduction tool. Each step should lower triangles and often materials while keeping the silhouette, and switch distances need testing.
+**Usage:** "Auto-generate the LODs, then hand-fix LOD2 because the tool ate the antenna."
+**Related:** level of detail (LOD), decimation, impostor
+**Plain:** Making simpler copies of an object to show when it is far away, so the computer has less to draw.
+**Simple:** A caricature artist draws a distant person as a few strokes and a near one with eyes and buttons.
+
+### mesh cleanup (stray vertices, doubles)
+**Meaning:** Removing defects from a model before export: duplicate vertices, loose points and edges, zero-area or hidden faces, flipped normals and accidental non-manifold geometry. These cause shading errors, bad bakes and wasted data.
+**Usage:** "Run merge by distance and delete loose geometry before you send me the file."
+**Related:** non-manifold geometry, flipped normals, t-junction
+**Plain:** Tidying up a 3D shape by deleting leftover bits and joining points that sit on top of each other.
+**Simple:** Before framing a drawing, you erase the stray pencil marks and the lines drawn twice.
+
+### scale mismatch on import (100x too big)
+**Meaning:** A model arriving far too large or small because the modeling tool and engine use different units, such as meters and centimeters, or because object scale wasn't applied. Fix it in export settings, not by rescaling each placed copy.
+**Usage:** "The chair came in the size of a house, check the FBX unit scale and apply transforms."
+**Related:** apply transforms, FBX export, unit scale
+**Plain:** One program counts in meters and another in centimeters, so objects show up gigantic or tiny.
+**Simple:** A recipe meant in grams but read as kilograms gives you a cake for a whole town.
+
+### OBJ file (Wavefront OBJ)
+**Meaning:** A plain text 3D format holding vertices, UVs, normals and faces, with materials in a companion MTL file. Game artists use it to move static meshes between tools, but it carries no skeleton, skin weights or animation.
+**Usage:** "OBJ is fine for the rock sculpt, but send the character as FBX or glTF."
+**Related:** FBX, glTF, mesh
+**Plain:** A simple, widely readable file for a still 3D shape. It cannot store movement.
+**Simple:** Like a photo of a statue compared with a video of a dancer: you get the form but no motion.
+
+### STL vs game mesh
+**Meaning:** STL stores only triangles and their facet normals, made for 3D printing and CAD exchange. A game mesh also needs UVs, controlled vertex normals and sensible topology, so a downloaded STL usually needs retopology and unwrapping first.
+**Usage:** "That STL has half a million slivers and no UVs, treat it as a sculpt and retopo it."
+**Related:** retopology, UV mapping, OBJ file
+**Plain:** A file made for printing an object describes only its shape. Games also need information for color, shading and clean structure.
+**Simple:** A cookie cutter gives you the outline of a gingerbread man, but not the icing or the face.
+
+### Alembic (ABC file)
+**Meaning:** An open interchange format that stores baked geometry over time, with vertex positions per frame instead of a rig. Games use it mostly for cutscene cloth, fluids or destruction that bones can't reproduce well, and it is heavy on memory.
+**Usage:** "The collapsing banner comes in as an Alembic cache, keep it to the cutscene."
+**Related:** vertex animation, geometry cache, FBX
+**Plain:** A file that records the exact shape of an object at every moment, so complicated movement plays back just as it was made.
+**Simple:** Saving a photo of a sand castle every second as it crumbles, instead of describing how each grain should move.
+
+### body masking (hiding skin under clothes)
+**Meaning:** Hiding or removing the parts of a character's body covered by clothing or armor, through a texture mask, separate mesh sections or deleted faces. It stops skin poking through during animation and saves some drawing work.
+**Usage:** "Turn on the torso mask when the chest armor is equipped."
+**Related:** mesh clipping, modular character, opacity map
+**Plain:** The game hides the skin underneath an outfit so it can't peek through the cloth when the character moves.
+**Simple:** A shop mannequin needs no painted belly under its sweater, because nobody will see it.
+
+### mesh clipping (intersecting geometry)
+**Meaning:** Surfaces visibly passing through each other, such as a sword through a cape or a knee through a skirt. Artists reduce it with better weights, extra bones, collision on cloth, body masking or by adjusting the animation.
+**Usage:** "The hair clips through the shoulder pads on every head turn."
+**Related:** body masking, skin weights, cloth simulation
+**Plain:** One object sinks into another as if neither were solid, which breaks the illusion.
+**Simple:** A ghostly hand passing through a table, because nobody told the table to stop it.
+
+### NURBS vs polygon modeling
+**Meaning:** NURBS describe exact smooth curves and surfaces with control points, common in industrial design. Polygon modeling builds shapes from vertices and faces, which GPUs draw as triangles, so game art is mostly polygonal and NURBS data gets tessellated.
+**Usage:** "The car came from the design team as NURBS, we'll need to tessellate it."
+**Related:** tessellation, CAD to game conversion, mesh
+**Plain:** One way stores curves as exact math, the other builds them from many small flat pieces. Games use the flat pieces.
+**Simple:** A circle drawn with a compass versus one laid out with short straight matchsticks.
+
+### CAD to game conversion (tessellation of CAD data)
+**Meaning:** Turning precise engineering models into game-ready meshes. The surfaces are tessellated into triangles, then tiny hidden parts are removed, density is reduced, shading is fixed and UVs are added, since raw CAD exports are far too heavy.
+**Usage:** "The pump assembly has every screw thread modeled, strip those before it goes into the engine."
+**Related:** tessellation, decimation, mesh cleanup
+**Plain:** Factory design files are very detailed, so they are simplified before a game or training app can show them smoothly.
+**Simple:** Turning a full watch blueprint into a toy watch: the outside stays, the hundred tiny gears go.
+
+### 3D scan cleanup (scan to game asset)
+**Meaning:** Preparing a scanned object for games: removing noise and holes, retopologizing to a light mesh, unwrapping it, baking the scan's detail and color onto it and removing baked-in lighting from the color map.
+**Usage:** "The scanned boulder still has the afternoon sun painted into it, delight the albedo."
+**Related:** photogrammetry, retopology, texture baking
+**Plain:** A scan of a real object is messy and huge, so it is repaired and simplified before it can be used in a game.
+**Simple:** A flower picked from the garden needs the dirt brushed off and a trim before it goes in a vase.
+
+### texture upscaling (AI upscaled textures)
+**Meaning:** Raising the resolution of existing textures, often with a machine-learning model, for remasters and mods. The result needs review because models can invent wrong detail, smear lettering and break tiling or data maps such as normals.
+**Usage:** "The upscaled signs turned the text into gibberish, redraw those by hand."
+**Related:** texture resolution, remaster, tiling texture
+**Plain:** A program enlarges old pictures and guesses the missing fine detail. Sometimes it guesses wrong.
+**Simple:** Restoring a faded mural by painting in what was probably there: it looks sharp, but some of it is made up.
+
+### hard edge UV split rule
+**Meaning:** The baking guideline that every hard edge, where vertex normals are split, should also be a UV seam with padding between the islands. Otherwise a normal bake can leave visible lines along the edge. A seam doesn't require a hard edge.
+**Usage:** "You've got a hard edge inside one UV island, split it or the normal bake will show a line."
+**Related:** hard edge, normal map, UV seam
+**Plain:** Where a 3D object has a sharp crease, its flat layout should be cut there too, so the saved surface detail doesn't get smeared.
+**Simple:** Making a box from card is cleaner if you cut the printed sheet at a sharp fold, so neighboring colors can't bleed around it.

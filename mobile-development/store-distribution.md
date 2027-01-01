@@ -853,3 +853,437 @@
 **Related:** TestFlight, Internal Testing, Ad Hoc distribution, Firebase
 **Plain:** A service for sending unfinished versions of an app to a chosen group of testers.
 **Simple:** Handing sample dishes to friends before they go on the restaurant menu.
+
+### app store submission
+**Meaning:** Sending a signed build with its listing texts, screenshots, privacy answers and review information to a store for approval. Submission is done in App Store Connect or Play Console, and incomplete details delay it.
+**Usage:** "Submission is blocked until someone fills in the data safety form."
+**Related:** App Review (Apple), Google Play Console, build upload (Transporter, Play upload), app rejection
+**Plain:** Handing your finished app and its description to the store so it can be checked and published.
+**Simple:** Entering a cake in a show: the cake plus the filled-in entry card, or it isn't judged.
+
+### app rejection
+**Meaning:** A store refusing an app or update, citing the guideline or policy it breaks. The developer fixes the issue and resubmits, replies with clarification or files an appeal.
+**Usage:** "Rejected for no demo account, add credentials to the review notes and resubmit."
+**Related:** Review Guidelines (App Store Review Guidelines), Appeal (Store Appeal), Resolution Center, Review Notes (Notes for Review)
+**Plain:** The store says no to your app for now and tells you which rule it broke.
+**Simple:** A building inspector refuses sign-off and points at the missing handrail.
+
+### store review time
+**Meaning:** The wait between submitting a build and the store's decision. It ranges from hours to days or longer for new accounts and sensitive categories, so releases shouldn't depend on a fixed timing.
+**Usage:** "Don't promise Friday, leave buffer for review time."
+**Related:** app store submission, Expedited Review, Managed Publishing (Play), Release Train
+**Plain:** How long you wait for the store to check your app.
+**Simple:** Like waiting for a passport renewal: usually quick, now and then not, so don't book the flight for the next morning.
+
+### production release
+**Meaning:** A version made available to all users on the public store track, as opposed to internal or beta testing. It is often rolled out in stages, and a bad one is fixed by a new version, not by pulling it back from devices.
+**Usage:** "The build passed closed testing, promote it to production at ten percent."
+**Related:** Release Track (Play), Staged Rollout (Phased Release), beta version, Phased Rollout Monitoring
+**Plain:** The real, public version that everyone can download.
+**Simple:** The book is in the shops now, no longer a draft passed among friends.
+
+### beta version
+**Meaning:** A pre-release build given to a limited group or volunteers to find bugs and gather feedback before public launch. It is distributed through TestFlight, Play testing tracks or similar services.
+**Usage:** "The fix is in the beta version, ask them to try it before we ship."
+**Related:** beta tester, TestFlight (Distribution), Open Testing (Play), production release
+**Plain:** An early version of an app that may still have problems, offered to people willing to try it.
+**Simple:** A preview night at a theater, where a few things may still go wrong before opening.
+
+### soft launch
+**Meaning:** Releasing an app first in a few selected countries to measure retention, stability and revenue and fix problems before a wider launch. The markets chosen should behave somewhat like the main ones.
+**Usage:** "We're soft launching in two small markets until day 7 retention improves."
+**Related:** launch day, retention (day 1, day 7, day 30), Staged Rollout (Phased Release), Regional Pricing (Price Matrix)
+**Plain:** A quiet first release in a small area, to learn before telling the whole world.
+**Simple:** A restaurant opening to the neighbors for a few weeks before printing flyers.
+
+### app name, subtitle and keywords
+**Meaning:** The store text fields that strongly affect search visibility. Apple has a name, subtitle and hidden keyword field, while Google Play uses the title, short description and full description instead of a keyword field.
+**Usage:** "Don't repeat words from the title in the keyword field, it wastes characters."
+**Related:** App Store Optimization (ASO), Product Page (Store Listing), store listing localization, Spam Policy (Play)
+**Plain:** The words on the app's store page that help people find it when they search.
+**Simple:** The label and index words on a jar: without them it sits unnoticed at the back of the cupboard.
+
+### feature graphic
+**Meaning:** A wide banner image, 1024 by 500 pixels, required for a Google Play listing. It serves as the cover of the preview video and appears in promotional placements.
+**Usage:** "The feature graphic has tiny text that's unreadable on phones."
+**Related:** Product Page (Store Listing), Screenshot Requirements, Preview Video / App Preview, Featured / Editorial Featuring
+**Plain:** A wide promotional picture for an app in Google's store.
+**Simple:** The poster above a movie theater entrance that gives you the idea before you read anything.
+
+### store listing localization
+**Meaning:** Providing translated and culturally adapted names, descriptions and screenshots per language for the store page. It can improve search and installs in a market, and should match what the app itself supports.
+**Usage:** "The German listing shows English screenshots, regenerate them per locale."
+**Related:** Localization (Cross-Platform), App Store Optimization (ASO), Custom Product Page (Apple), app name, subtitle and keywords
+**Plain:** The app's store page written and illustrated in the local language.
+**Simple:** A menu translated for visitors, with photos of dishes you actually serve them.
+
+### store listing experiments (product page optimization)
+**Meaning:** Tests run by the store that show different icons, screenshots or texts to portions of visitors and compare install rates. Google calls them store listing experiments and Apple product page optimization.
+**Usage:** "Run the new icon as an experiment and let it collect enough traffic before deciding."
+**Related:** conversion rate (store conversion), A/B Testing (Experiments, Mobile), Product Page (Store Listing), Custom Product Page (Apple)
+**Plain:** Trying two versions of the store page to see which gets more downloads.
+**Simple:** A baker puts two different signs out on alternate halves of the street and counts who walks in.
+
+### app category ranking (top charts)
+**Meaning:** An app's position in a store's lists for free, paid or top-earning apps, overall or per category. Rankings are driven by recent downloads and other signals, and the exact formulas are not published.
+**Usage:** "The ad burst pushed us up the category chart for two days."
+**Related:** Category (Store Category), download (app install count), user acquisition (UA), Featured / Editorial Featuring
+**Plain:** The store's league table showing which apps are popular right now.
+**Simple:** A music chart: a sudden rush of buyers lifts a song, and it slides once they stop.
+
+### download (app install count)
+**Meaning:** The number of times an app was fetched or installed, as reported by stores or analytics. Definitions differ between first installs, reinstalls, updates and devices, so figures from different tools rarely match.
+**Usage:** "Are those downloads first-time installs or do they include reinstalls?"
+**Related:** active installs, organic install, CPI (cost per install), Sales and Trends (Reports)
+**Plain:** How many times people have put the app on their phone. It doesn't say whether they still use it.
+**Simple:** Counting gym sign-ups tells you nothing about who still shows up.
+
+### active installs
+**Meaning:** The number of devices that currently have the app installed, based on devices recently seen by the store. It is lower than total downloads and shows real reach better.
+**Usage:** "A hundred thousand downloads but only twenty thousand active installs."
+**Related:** download (app install count), uninstall rate, DAU and MAU, update adoption
+**Plain:** How many phones still have the app on them now.
+**Simple:** Not how many plants you ever bought, but how many are still on the windowsill.
+
+### DAU and MAU
+**Meaning:** Daily and monthly active users: the number of unique users who used the app within a day or a 30-day window. What counts as active must be defined, and background events shouldn't count.
+**Usage:** "DAU spiked because the silent push woke the app and we counted that as a session."
+**Related:** stickiness (DAU/MAU ratio), Analytics SDK (Mobile), Event Taxonomy (Mobile Analytics), retention (day 1, day 7, day 30)
+**Plain:** How many different people used the app today, and how many in the past month.
+**Simple:** A library counting today's visitors and, separately, everyone who came at least once this month.
+
+### stickiness (DAU/MAU ratio)
+**Meaning:** Daily active users divided by monthly active users, indicating how often monthly users come back on a given day. A higher value suggests habitual use, though a sensible level depends on the kind of app.
+**Usage:** "Stickiness is low, but it's a tax app, nobody needs it daily."
+**Related:** DAU and MAU, retention (day 1, day 7, day 30), churn (app churn)
+**Plain:** A measure of how often regular users return: every day or only now and then.
+**Simple:** Of all the people who visited the bakery this month, what share is in line this morning?
+
+### retention (day 1, day 7, day 30)
+**Meaning:** The share of a group of new users who open the app again a given number of days after install. Early drop-off usually points to onboarding, performance or unmet expectations.
+**Usage:** "Day 1 retention improved after we removed the forced sign-up."
+**Related:** cohort (user cohort), churn (app churn), funnel (app funnel), stickiness (DAU/MAU ratio)
+**Plain:** How many newcomers come back after one day, one week or one month.
+**Simple:** Of ten people who tried the dance class, how many turn up the following week?
+
+### churn (app churn)
+**Meaning:** The loss of users or subscribers over a period, through no longer opening the app, uninstalling or canceling. For subscriptions, voluntary cancellations and failed payments are tracked separately because they need different fixes.
+**Usage:** "A good part of our churn is just expired cards, turn on the grace period."
+**Related:** retention (day 1, day 7, day 30), billing grace period (subscription grace period), subscription cancellation and expiry, Win-Back Offer (Apple)
+**Plain:** People stopping using or paying for the app.
+**Simple:** A leaky bucket: new water pours in while some keeps running out of the holes.
+
+### uninstall rate
+**Meaning:** The proportion of installs or users that remove the app within a period. Neither platform tells the app directly, so it is read from store statistics or estimated from push delivery failures.
+**Usage:** "Uninstalls jumped right after we added the full-screen ads."
+**Related:** active installs, churn (app churn), notification fatigue, app size (download size vs install size)
+**Plain:** How many people delete the app after installing it.
+**Simple:** Counting how many free samples end up in the trash by the exit.
+
+### cohort (user cohort)
+**Meaning:** A group of users who share a starting point, such as installing in the same week or from the same campaign, followed over time. Comparing cohorts shows whether product changes actually improved behavior.
+**Usage:** "The cohort that got the new onboarding retains better at day 7."
+**Related:** retention (day 1, day 7, day 30), LTV (lifetime value), A/B Testing (Experiments, Mobile), mobile attribution (MMP)
+**Plain:** A batch of users who started around the same time, watched together.
+**Simple:** A school year group: you compare how this year's class does against last year's at the same age.
+
+### conversion rate (store conversion)
+**Meaning:** The share of people who see an app's store listing and then install it. It depends on icon, screenshots, ratings, price and where the visitors came from, so compare similar traffic sources.
+**Usage:** "New screenshots lifted store conversion for search traffic."
+**Related:** store listing experiments (product page optimization), App Store Optimization (ASO), funnel (app funnel), organic install
+**Plain:** Out of everyone who looks at the app's page, how many download it.
+**Simple:** Of the people who stop at a market stall, how many walk away with a bag.
+
+### funnel (app funnel)
+**Meaning:** An ordered series of steps, such as install, sign-up, first action and purchase, measured to see how many users reach each one. A sharp drop between steps shows where to look.
+**Usage:** "The funnel loses half the users at the notification permission screen."
+**Related:** conversion rate (store conversion), Tracking Plan (Analytics), retention (day 1, day 7, day 30), paywall
+**Plain:** A step-by-step count showing where people give up on the way to a goal.
+**Simple:** Runners passing checkpoints in a race: fewer at each one, and a big gap shows where the hill is.
+
+### user acquisition (UA)
+**Meaning:** The work of bringing in new users through paid ads, store search, referrals, content and partnerships. Teams compare what a user costs to acquire with what that user is expected to earn.
+**Usage:** "UA wants to scale the campaign, but the payback period is too long."
+**Related:** CPI (cost per install), LTV (lifetime value), mobile attribution (MMP), Google Ads (App Campaigns)
+**Plain:** Getting new people to install your app.
+**Simple:** A new shop handing out flyers, putting up signs and asking regulars to bring a friend.
+
+### organic install
+**Meaning:** An install not attributed to any paid ad, typically from store search, browsing, word of mouth or a website. Attribution tools count whatever they can't match to a campaign here, so some are actually paid.
+**Usage:** "Organic installs rise whenever the campaigns run, people see the ad and search later."
+**Related:** user acquisition (UA), mobile attribution (MMP), App Store Optimization (ASO), Install Referrer (Play)
+**Plain:** Someone found and installed the app on their own, without clicking a paid ad.
+**Simple:** A diner who wandered in because the smell was good, not because of a voucher.
+
+### CPI (cost per install)
+**Meaning:** Advertising spend divided by the number of installs it produced. A cheap install is only worthwhile if those users stay and earn more than they cost.
+**Usage:** "That network has a low CPI but almost nobody returns the next day."
+**Related:** user acquisition (UA), LTV (lifetime value), Google Ads (App Campaigns), retention (day 1, day 7, day 30)
+**Plain:** How much ad money it takes to get one new install.
+**Simple:** Spend 100 on flyers, 50 people join: each new member cost you 2.
+
+### LTV (lifetime value)
+**Meaning:** The total revenue, or better margin, one user is expected to bring over their whole time with the app. It is estimated from retention and spending, so early predictions are uncertain.
+**Usage:** "If LTV after store fees is below CPI, every install loses money."
+**Related:** CPI (cost per install), ARPU and ARPPU, cohort (user cohort), churn (app churn)
+**Plain:** What an average user is worth to the app in money over all the time they stay.
+**Simple:** A coffee regular isn't worth one cup but every cup until they move away.
+
+### ARPU and ARPPU
+**Meaning:** Average revenue per user divides income by all active users in a period, and average revenue per paying user divides it only by those who paid. Together they show whether to improve the paying share or the spend.
+**Usage:** "ARPPU is healthy, ARPU is tiny, so hardly anyone converts."
+**Related:** LTV (lifetime value), monetization (app monetization), paywall, MRR (monthly recurring revenue)
+**Plain:** The average money per user, and the average per user who actually pays.
+**Simple:** Splitting the tip jar over every customer, or only over those who dropped something in.
+
+### MRR (monthly recurring revenue)
+**Meaning:** The predictable subscription income per month, with annual or other plans converted to a monthly amount. It excludes one-off purchases and ad income, and teams track new, expanded, canceled and recovered parts.
+**Usage:** "Count the yearly plan as one twelfth per month in MRR."
+**Related:** Subscriptions (Auto-Renewable), churn (app churn), RevenueCat, LTV (lifetime value)
+**Plain:** The steady subscription money that comes in each month.
+**Simple:** A gym adding up its monthly memberships, not the water bottles sold at the desk.
+
+### free trial
+**Meaning:** A period of free subscription access that renews into paid billing unless canceled. Stores manage it, and the paywall must clearly state the length, the price afterwards and that it renews.
+**Usage:** "State the price after the free trial next to the button, review rejects it otherwise."
+**Related:** Introductory Offer / Promotional Offer, paywall, Subscriptions (Auto-Renewable), dark pattern
+**Plain:** Try the paid features free for a while. If you don't cancel, you start paying.
+**Simple:** A newspaper delivered free for a week, with the bill starting the week after unless you call.
+
+### monetization (app monetization)
+**Meaning:** The ways an app earns money: paid downloads, in-app purchases, subscriptions, ads or sales of physical goods and services. The choice affects design, store fees, privacy duties and which payment method is allowed.
+**Usage:** "Decide on monetization early, a paywall bolted on later feels like one."
+**Related:** in-app purchase (IAP), hybrid monetization, paywall, Revenue Share (Store Cut)
+**Plain:** The way an app makes money for its maker.
+**Simple:** A museum may charge at the door, sell guidebooks, offer a yearly pass or put sponsors' names on the wall.
+
+### in-app purchase (IAP)
+**Meaning:** Buying digital content or features inside an app through the store's billing system, such as coins, an unlock or a subscription. The store takes a share, and apps must deliver, record and restore what was bought.
+**Usage:** "Acknowledge the IAP on Android or Google refunds it automatically."
+**Related:** consumable and non-consumable purchase (in-app purchase types), Google Play Billing Library, StoreKit (StoreKit 2), Restore Purchases
+**Plain:** Paying for extras from within an app, with the money going through the app store.
+**Simple:** Buying more tokens at a counter inside the arcade, run by the landlord who keeps a cut.
+
+### hybrid monetization
+**Meaning:** Combining income sources in one app, usually ads for free users plus purchases or a subscription that unlocks extras or removes ads. The mix has to avoid ads putting off the people most likely to pay.
+**Usage:** "Subscribers see no ads, everyone else gets rewarded videos."
+**Related:** monetization (app monetization), banner, interstitial and rewarded ads, in-app purchase (IAP), paywall
+**Plain:** An app that earns in more than one way at once.
+**Simple:** A streaming service with a free plan that has commercials and a paid plan without.
+
+### banner, interstitial and rewarded ads
+**Meaning:** Three common formats: a banner is a strip that stays on screen, an interstitial fills the screen at a break, and a rewarded ad is watched by choice in exchange for something in the app.
+**Usage:** "Show the interstitial between levels, never while someone is mid-task."
+**Related:** mobile ads SDK (AdMob), eCPM and fill rate, ad mediation, monetization (app monetization)
+**Plain:** A small ad strip, a full-page ad between steps, or an ad you choose to watch to get a bonus.
+**Simple:** A poster along the wall, a commercial break, and a free snack for hearing a short pitch.
+
+### eCPM and fill rate
+**Meaning:** eCPM is the effective ad revenue per thousand impressions, and fill rate is the share of ad requests that actually receive an ad. Looking at only one misleads, since a high price with few filled requests earns little.
+**Usage:** "The new network has great eCPM but a terrible fill rate in our region."
+**Related:** ad mediation, banner, interstitial and rewarded ads, mobile ads SDK (AdMob), ARPU and ARPPU
+**Plain:** How much a thousand ad views earn, and how often there is actually an ad to show when asked.
+**Simple:** A taxi's fare per ride matters, and so does how often a passenger is waiting at all.
+
+### ad mediation
+**Meaning:** A layer that lets several ad networks compete for each ad slot, through ordered priority lists or real-time bidding. It aims to raise revenue and fill rate, at the cost of extra SDKs to maintain and declare.
+**Usage:** "Every mediation adapter adds to app size and to our privacy declarations."
+**Related:** eCPM and fill rate, mobile ads SDK (AdMob), SDK Inventory / SDK Declaration, app-ads.txt
+**Plain:** A go-between that asks several ad companies and picks the best offer.
+**Simple:** Getting quotes from several buyers before selling your old car to the highest.
+
+### app-ads.txt
+**Meaning:** A text file on the developer's website listing which ad companies are authorized to sell the app's ad inventory, following an IAB Tech Lab standard. Buyers use it to reject spoofed inventory, and a missing entry can reduce revenue.
+**Usage:** "Add the new network's line to app-ads.txt before turning it on."
+**Related:** ad mediation, mobile ads SDK (AdMob), eCPM and fill rate
+**Plain:** A public list saying who is really allowed to sell advertising space in your app.
+**Simple:** A list at the box office naming the official ticket resellers, so buyers can spot fakes.
+
+### GDPR consent in apps (consent management platform)
+**Meaning:** Asking users in the European Economic Area for permission before tracking or processing data that needs consent, usually through a consent SDK. Refusing must be as easy as accepting, and SDKs must wait for the answer.
+**Usage:** "The ad SDK initializes before the consent dialog, that's a problem."
+**Related:** App Tracking Transparency (ATT), Data Safety (Play), mobile ads SDK (AdMob), dark pattern
+**Plain:** The app asks before following you for ads. GDPR is the European data protection law.
+**Simple:** A photographer asks before taking your picture, and "no" gets the same friendly nod as "yes".
+
+### ATT opt-in rate
+**Meaning:** The share of users shown Apple's App Tracking Transparency prompt who allow tracking. It affects access to the advertising identifier and therefore ad revenue and attribution, and apps may not reward or pressure people to agree.
+**Usage:** "Opt-in rate went up when we asked after the first session instead of at launch."
+**Related:** App Tracking Transparency (ATT), IDFA (Identifier for Advertisers), SKAdNetwork, permission priming (pre-permission prompt, soft ask)
+**Plain:** How many iPhone users say yes when an app asks to track them across other apps.
+**Simple:** Out of everyone asked whether they'd like the loyalty card, the share who take it.
+
+### mobile attribution (MMP)
+**Meaning:** Determining which ad, link or channel led to an install or later action. A mobile measurement partner collects signals from its SDK, ad networks and platform frameworks and reports them in one place, within privacy limits.
+**Usage:** "The MMP and the ad network disagree because their attribution windows differ."
+**Related:** AppsFlyer, Adjust and Branch, SKAdNetwork, AdAttributionKit, Install Referrer (Play)
+**Plain:** Working out which ad brought a new user. MMP means mobile measurement partner, a company that does the counting.
+**Simple:** Asking new customers "how did you hear about us?", except software tries to answer it for them.
+
+### AppsFlyer, Adjust and Branch
+**Meaning:** Commercial services with SDKs for measuring which campaigns drive installs and in-app events, and for links that route users to the right screen, even after installing first. Each added SDK must be covered in privacy declarations.
+**Usage:** "Branch handles the referral link, so the friend lands on the invite screen after install."
+**Related:** mobile attribution (MMP), Deferred Deep Linking (Install Referrer), SDK Inventory / SDK Declaration, Deep Link / Universal Link
+**Plain:** Companies that help app makers see which ads work and make links that open the right place in an app.
+**Simple:** A coded voucher that tells the shop which leaflet you got and which shelf you wanted.
+
+### Google Advertising ID (GAID, AAID)
+**Meaning:** A resettable identifier on Android devices with Google Play services, used for advertising and measurement. Users can delete it, after which apps receive zeros, and apps targeting recent versions must declare a permission to read it.
+**Usage:** "Don't use the advertising ID as a user ID, it can vanish or change."
+**Related:** IDFA (Identifier for Advertisers), mobile attribution (MMP), Data Safety (Play), mobile ads SDK (AdMob)
+**Plain:** A number Android gives for ad purposes, which you can reset or remove.
+**Simple:** A nickname you give advertisers that you can change or take back whenever you like.
+
+### privacy policy (app privacy policy)
+**Meaning:** A public page stating what data the app and its SDKs collect, why, who receives it, how long it is kept and how to delete it. Both major stores require a link, and it must match their privacy declarations.
+**Usage:** "We added crash reporting, so the privacy policy and the store labels need updating."
+**Related:** Privacy Nutrition Label, Data Safety (Play), Account Deletion Requirement, Privacy Manifest (Required Reason APIs)
+**Plain:** A page explaining what the app learns about you and what it does with it.
+**Simple:** The notice at a building entrance saying cameras are recording, who sees the footage and how long it's kept.
+
+### COPPA and children's apps
+**Meaning:** COPPA is a US law requiring parental consent before collecting personal data from children under 13. Apps aimed at children also face stricter store rules on ads, tracking, external links and purchases, and other regions have their own laws.
+**Usage:** "This targets kids, so the analytics and ad SDKs have to be checked for COPPA."
+**Related:** Kids Category / Designed for Families, age signals (Declared Age Range API, Play Age Signals API), Age Rating (IARC / Apple Age Bands), GDPR consent in apps (consent management platform)
+**Plain:** Extra rules that protect children's information. COPPA stands for Children's Online Privacy Protection Act.
+**Simple:** A playground has stricter safety rules than a parking lot, because of who is playing there.
+
+### DMA (Digital Markets Act for apps)
+**Meaning:** An EU law placing duties on large gatekeeper platforms, including Apple and Google. For app developers it affects alternative app stores, sideloading and steering users to outside payment options, with platform-specific terms and fees that keep changing.
+**Usage:** "Check the current EU terms before we add an external payment link under the DMA."
+**Related:** Alternative Marketplace (EU DMA), install from web (Web Distribution in the EU), External Purchase Link (Store Rules Exception), Core Technology Commission (CTC, Apple EU fee)
+**Plain:** A European law that makes the biggest phone platforms allow more choice in where to get apps and how to pay.
+**Simple:** A mall owner who also runs the only cash register is told to let shops use their own.
+
+### F-Droid
+**Meaning:** A community-run app store and repository for free and open-source Android apps. It usually builds apps from their source code itself and labels features some users may dislike, and users can add other repositories.
+**Usage:** "To get into F-Droid we need a build without the proprietary SDKs."
+**Related:** Side-loading (Sideloading), APK (Android Package), Build Variants (Gradle build types, product flavors), Installer Verification
+**Plain:** An alternative Android app store that only offers apps whose code anyone can inspect.
+**Simple:** A community market where every jar comes with its full recipe.
+
+### Amazon Appstore, Galaxy Store and AppGallery
+**Meaning:** App stores run by Amazon, Samsung and Huawei as alternatives to Google Play. Amazon's now runs only on its own devices, such as Fire tablets, and each store has its own account, review and sometimes billing or services SDKs.
+**Usage:** "The AppGallery build can't use Google Play services, so maps and push need swapping."
+**Related:** Google Play Store (Google Play), Device Fragmentation (Android), Build Variants (Gradle build types, product flavors)
+**Plain:** Other shops for Android apps, run by device makers or Amazon.
+**Simple:** Selling your jam in three more shops, each with its own shelf rules and paperwork.
+
+### APKMirror
+**Meaning:** A website hosting APK files of Android apps, including older versions, and checking that their signatures match the original developer's. Installing from it is sideloading, and split APKs may need a companion installer.
+**Usage:** "Grab the previous release from APKMirror to reproduce the upgrade bug."
+**Related:** APK (Android Package), Side-loading (Sideloading), Split APK, Signature Scheme v2
+**Plain:** A website where you can download Android app files outside the official store.
+**Simple:** An archive of back issues, where each copy is checked to carry the publisher's genuine seal.
+
+### install from web (Web Distribution in the EU)
+**Meaning:** An Apple option in the European Union that lets eligible developers offer their own iOS apps for download from their registered website. Apps must be notarized, and a system sheet shows details of the app and its developer before the user installs it.
+**Usage:** "Web Distribution only covers EU users, so we still need the App Store release too."
+**Related:** DMA (Digital Markets Act for apps), Alternative Marketplace (EU DMA), Notarization (macOS), Side-loading (Sideloading)
+**Plain:** In the EU, some iPhone apps can be downloaded straight from the maker's website.
+**Simple:** Buying eggs at the farm gate, from a farm that has passed an inspection, instead of only at the supermarket.
+
+### bundletool
+**Meaning:** Google's command-line tool that builds Android App Bundles and turns them into the APK sets a device would receive. Developers use it to test splits locally before uploading.
+**Usage:** "Use bundletool to install the bundle on a real phone and check the language splits."
+**Related:** AAB (Android App Bundle), Split APK, ADB (Android Debug Bridge), Play Feature Delivery (dynamic feature module)
+**Plain:** A tool that turns the package meant for the store into installable files for a particular phone.
+**Simple:** Taking a whole furniture catalog order and packing just the parts one customer's room needs.
+
+### build upload (Transporter, Play upload)
+**Meaning:** Sending the signed package to the store's servers: an IPA to App Store Connect via Xcode, Transporter or CI tools, or a bundle to Play Console or its API. Each upload needs a new build number or version code.
+**Usage:** "Upload rejected, that version code was already used."
+**Related:** IPA (iOS App Store Package), AAB (Android App Bundle), versionCode and versionName, Fastlane (xcodebuild / gym / match)
+**Plain:** Transferring the finished app file to the store.
+**Simple:** Dropping a numbered envelope at the office: a second one with the same number is handed back.
+
+### pre-launch report
+**Meaning:** A Play Console feature that installs an uploaded testing build on real devices, crawls it automatically and reports crashes, performance, accessibility and security findings. A test login helps it get past sign-in screens.
+**Usage:** "The pre-launch report found a crash on a tablet nobody here owns."
+**Related:** Google Play Console, Firebase Test Lab, monkey test (UI Exerciser Monkey), Closed Testing (Play)
+**Plain:** Google automatically tries your app on several phones before release and tells you what broke.
+**Simple:** A trial run by a crew of robot shoppers who try every door before opening day.
+
+### 12 testers rule (closed testing requirement)
+**Meaning:** Google Play's requirement that newer personal developer accounts run a closed test with at least 12 testers opted in for 14 days in a row before they can apply for production access. Organization accounts are not subject to it.
+**Usage:** "Start the closed test now, we need twelve people opted in for two weeks."
+**Related:** Closed Testing (Play), tester feedback and invite link, Google Play Console, production release
+**Plain:** New individual developers must have a dozen people test their app for two weeks before Google lets them publish it.
+**Simple:** A new driver needs supervised practice hours before being allowed on the road alone.
+
+### tester feedback and invite link
+**Meaning:** The way people join a test, through an email invitation, public link or tester list, and send back screenshots and comments. TestFlight has built-in feedback, and Play shows private feedback in the console.
+**Usage:** "Send the opt-in link, installing from search won't give them the beta."
+**Related:** TestFlight (Distribution), Internal vs External Testers (TestFlight), Open Testing (Play), beta tester
+**Plain:** A link that lets chosen people try an unfinished app and report back.
+**Simple:** An invitation to a tasting evening, with comment cards on every table.
+
+### app transfer
+**Meaning:** Moving an app from one developer account to another while keeping its identity, ratings and users. Conditions apply, and things tied to the team, such as keychain access groups, push keys or integrations, may need rework.
+**Usage:** "Plan the app transfer carefully, the team ID changes and stored logins may be lost."
+**Related:** Team ID, Bundle ID, App Store Connect, Google Play Console
+**Plain:** Handing an app over to a new owner without users having to install a different one.
+**Simple:** A café changes owners but keeps its name and regulars; some locks and accounts still need changing.
+
+### account termination (developer ban)
+**Meaning:** A store permanently closing a developer account for serious or repeated violations, removing its apps and usually barring new or related accounts. Keeping policy notices answered and SDKs compliant helps avoid it.
+**Usage:** "Fix the policy strike today, repeated ones can end in account termination."
+**Related:** Policy Violation / Enforcement (Play), Appeal (Store Appeal), Developer Account Standing (Good Standing), unpublishing an app (removed from sale)
+**Plain:** The store shuts a developer out and takes their apps down.
+**Simple:** A stallholder who keeps breaking market rules loses the spot, and can't return under a cousin's name.
+
+### unpublishing an app (removed from sale)
+**Meaning:** Taking an app off the store so new users can't find or install it. People who already have it keep it and may be able to redownload or update it depending on the store, so the backend often has to keep running.
+**Usage:** "We unpublished it, but the old clients still hit the API every day."
+**Related:** Force Upgrade (Forced Update), active installs, subscription cancellation and expiry, Kill Switch
+**Plain:** Removing an app from the store. It doesn't vanish from phones that already have it.
+**Simple:** A book goes out of print, but the copies on people's shelves stay there.
+
+### update adoption
+**Meaning:** The speed and share at which users move to a new app version. Because old versions linger for months, servers must stay backward compatible or enforce a minimum version.
+**Usage:** "Adoption is slow, keep the old endpoint until the previous version is nearly gone."
+**Related:** API Versioning (Mobile Backends), Force Upgrade (Forced Update), in-app updates (Play In-App Updates API), automatic updates
+**Plain:** How quickly people get the newest version onto their phones.
+**Simple:** After a new bus timetable, some riders still show up with the old leaflet for weeks.
+
+### automatic updates
+**Meaning:** The store installing new app versions in the background without the user confirming each one, often only on Wi-Fi or while charging. Users can turn it off, so not everyone gets a release promptly.
+**Usage:** "Auto-update hasn't reached them yet, tell them to update manually from the store page."
+**Related:** update adoption, Phased Release (Apple), in-app updates (Play In-App Updates API), versionCode and versionName
+**Plain:** Your phone updates apps by itself.
+**Simple:** A magazine subscription that puts the new issue on your table without you going to the kiosk.
+
+### app portfolio
+**Meaning:** The whole set of apps one developer or company publishes. Shared code, accounts and cross-promotion help, but a policy problem on the account can affect all of them.
+**Usage:** "Move the login into a shared module, we have five apps in the portfolio."
+**Related:** account termination (developer ban), Monorepo (Mobile), user acquisition (UA), app transfer
+**Plain:** All the apps that one maker has out.
+**Simple:** A bakery chain's shops: one recipe book serves them all, and one scandal hurts every branch.
+
+### launch day
+**Meaning:** The day an app goes public, coordinated with marketing and support. Teams get approval in advance and release manually, watch crashes and server load and have fixes and kill switches ready.
+**Usage:** "Get it approved early and hold the release, so launch day is just a button press."
+**Related:** Phased Rollout Monitoring, Managed Publishing (Play), Pre-Register / Coming Soon (Play), Kill Switch
+**Plain:** The day the app first becomes available to everyone.
+**Simple:** Opening night: the rehearsals are done, and someone stands by the fuse box just in case.
+
+### chargeback and refund abuse
+**Meaning:** Users or fraudsters getting money back through the store or bank while keeping what they bought. Apps watch refund notifications and revoke entitlements or balances on the server.
+**Usage:** "They buy coins, spend them and request a refund, handle the refund notification."
+**Related:** Refund Handling (Store-Mediated), App Store Server Notifications (Apple), Real-Time Developer Notifications (RTDN), Receipt Validation (Server-Side)
+**Plain:** Someone gets their money back but tries to keep the goods.
+**Simple:** Returning a dress for a refund after wearing it to the party.
+
+### subscription cancellation and expiry
+**Meaning:** Canceling turns off auto-renewal, but access normally continues until the paid period ends, when the subscription expires. Apps should check the current expiry and state rather than lock users out at the moment of canceling.
+**Usage:** "They canceled yesterday, but they've paid until the end of the month, don't remove access."
+**Related:** Subscriptions (Auto-Renewable), billing grace period (subscription grace period), churn (app churn), Receipt Validation (Server-Side)
+**Plain:** Stopping the renewal isn't the same as losing access. You keep what you already paid for.
+**Simple:** Giving notice on a parking space: you may still park there until the month you paid for runs out.
+
+### upgrade, downgrade and crossgrade
+**Meaning:** Switching between subscription plans: to a higher tier, a lower one or an equivalent one with a different length. The store decides or lets you choose when it takes effect and how money is prorated.
+**Usage:** "The downgrade only applies at the next renewal, so keep premium until then."
+**Related:** Subscription Groups (Apple), Google Play Billing Library, StoreKit (StoreKit 2), Subscriptions (Auto-Renewable)
+**Plain:** Changing to a bigger, smaller or equally sized paid plan.
+**Simple:** Swapping seats at a season-ticket office: a better row, a cheaper one, or the same row on different days.

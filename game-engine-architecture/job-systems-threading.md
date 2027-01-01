@@ -417,3 +417,465 @@
 **Related:** task priorities, job granularity, async loading thread, job cancellation
 **Plain:** A task that takes much longer than a single picture. It should run separately so that it doesn't hold up the urgent work.
 **Simple:** A full trolley doesn't belong in the express checkout.
+
+### multithreading (threading, multi-threading)
+**Meaning:** Splitting a game's work across several CPU threads, for example physics, rendering preparation and asset loading, so it runs side by side on different cores. The difficulty is sharing data safely, since most engine objects may only be changed on the main thread.
+**Usage:** "World generation freezes the game, move it onto a worker thread and hand the finished chunk back to the main thread."
+**Related:** job system, main thread, race condition, dispatch to main thread (main thread queue, call deferred)
+**Plain:** The game does several pieces of work at the same time, so a slow task in the background doesn't freeze the picture.
+**Simple:** While one stagehand builds the next set backstage, the actors keep performing, instead of the show stopping.
+
+### thread (CPU thread)
+**Meaning:** A sequence of instructions inside the game process that the operating system schedules onto a processor core. Threads share the process's memory but each has its own stack, and engines typically keep a main thread, a render thread and workers.
+**Usage:** "The profiler shows the render thread waiting on the main thread every frame."
+**Related:** worker thread (worker pool), CPU core, context switch, main thread
+**Plain:** One stream of work inside a running game. A game usually has several, each busy with its own tasks.
+**Simple:** One pair of hands following its own to-do list in a shared workshop with shared tools.
+
+### single-threaded game loop
+**Meaning:** A loop where input, game logic, physics and rendering run one after another on a single thread each frame. It is simple to reason about and debug, but the frame takes the sum of all steps and other cores stay idle.
+**Usage:** "The prototype is single-threaded, which is fine until the enemy count triples."
+**Related:** frame loop (main loop), multithreading (threading, multi-threading), main thread stall (blocking the main thread), job system
+**Plain:** The game does one thing after another, over and over: read controls, update the world, draw.
+**Simple:** One person running a food stall takes the order, cooks and collects money in turn, so a slow dish holds up everyone.
+
+### CPU core
+**Meaning:** A physical processing unit in the CPU that executes instructions independently of the others. Engines spread frame work across cores through threads and jobs, and consoles may reserve some of them for the system.
+**Usage:** "We have eight cores and the game is pinned on one while the rest sleep."
+**Related:** hardware thread (logical core, hyper-threading, SMT), job system, CPU affinity (affinity mask), performance and efficiency cores (P-cores and E-cores, hybrid CPU, big.LITTLE)
+**Plain:** One of the separate workers inside a processor. More of them can do more things at the same time, if the game is written to use them.
+**Simple:** Stove burners: four pots can cook at once, but one pot doesn't boil faster because the other three exist.
+
+### hardware thread (logical core, hyper-threading, SMT)
+**Meaning:** One of the execution slots a core presents to the operating system, often two per core with simultaneous multithreading. Siblings share the core's execution units, so the second adds far less speed than a real core, which affects worker counts.
+**Usage:** "Spawning one worker per logical core made frame times worse, try physical cores."
+**Related:** CPU core, CPU affinity (affinity mask), oversubscription (too many threads), worker thread (worker pool)
+**Plain:** Some processor cores can juggle two streams of work, so the computer appears to have more cores than it really does. SMT means simultaneous multithreading.
+**Simple:** One cook with two cutting boards fills waiting moments on the other board, but is still only one cook.
+
+### concurrency
+**Meaning:** Several tasks being in progress over the same period, whether they truly run at once or take turns. In engines it covers loading, timers and network handling that overlap with the game loop, even on a single core with coroutines.
+**Usage:** "Coroutines give us concurrency, not extra speed, they still run on the main thread."
+**Related:** parallelism, coroutine, async/await, multithreading (threading, multi-threading)
+**Plain:** Having several jobs going and switching between them, so none has to finish before the next can start.
+**Simple:** One person doing laundry and cooking: start the washer, chop vegetables, check the washer. Both progress with one pair of hands.
+
+### parallelism
+**Meaning:** Work executing at the same instant on different cores or processors, such as animating many characters on several workers. It can shorten the frame, provided the pieces don't depend on each other or fight over the same data.
+**Usage:** "The skinning scales nicely with parallelism because each character is independent."
+**Related:** concurrency, data parallelism, task parallelism, Amdahl's law (serial fraction)
+**Plain:** Several pieces of work truly happening at the same time, which can finish the total sooner.
+**Simple:** Four people painting four walls at once finish much sooner than one person doing the walls in turn.
+
+### race condition
+**Meaning:** A bug where the outcome depends on the timing of threads or jobs, such as one reading an enemy list while another removes from it. It may appear only on some hardware or under load, which makes it hard to reproduce.
+**Usage:** "It only crashes on the eight-core test machine, smells like a race condition in the spawner."
+**Related:** data race, thread safety (thread-safe), lock (locking), thread sanitizer (TSan)
+**Plain:** Two parts of the game work at once and the result depends on which gets there first, so errors appear seemingly at random.
+**Simple:** Two people see the last chair free and both go to sit. Who ends up on the floor depends on a split second.
+
+### data race
+**Meaning:** Two threads accessing the same memory at the same time, at least one of them writing, with no synchronization between them. In C++ this is undefined behavior, even if tests seem to pass.
+**Usage:** "That bool flag is a data race, make it atomic or put it behind a lock."
+**Related:** race condition, atomic operation (atomics), memory barrier (memory fence), thread sanitizer (TSan)
+**Plain:** One part of the program changes a value while another is using it, with nothing to keep them apart. The result can be garbage.
+**Simple:** Reading a sign while someone is repainting it: you may see half the old words and half the new.
+
+### deadlock
+**Meaning:** A standstill where threads each hold something the others need and all wait forever, typically two locks taken in opposite order or a job waiting for the main thread while the main thread waits for that job.
+**Usage:** "The game hangs on level load, the loader waits for the main thread and the main thread waits for the loader."
+**Related:** livelock, lock (locking), sync point, thread watchdog (hang detection)
+**Plain:** Two parts of the game each wait for the other to finish first, so neither ever does and the game freezes.
+**Simple:** Two cars meet on a one-lane bridge, and each driver waits for the other to back up.
+
+### livelock
+**Meaning:** A situation where threads keep running and changing state in response to each other but make no progress, for example repeatedly backing off and retrying at the same moment. The CPU looks busy while the frame never completes.
+**Usage:** "Both jobs release and retry in lockstep, it's a livelock, add a random backoff."
+**Related:** deadlock, lock-free programming (lock-free), yield (thread yield, pause instruction), compare-and-swap (CAS)
+**Plain:** Parts of the program stay busy reacting to one another but never get anything done.
+**Simple:** Two people in a hallway keep stepping aside in the same direction, again and again, and neither gets past.
+
+### thread safety (thread-safe)
+**Meaning:** The property of code or data that can be used from several threads without corruption. In engines the documentation states which calls are safe off the main thread, and most scene object functions are not.
+**Usage:** "Is spawning thread-safe here, or do we have to queue it for the main thread?"
+**Related:** thread safety contract, dispatch to main thread (main thread queue, call deferred), race condition, lock (locking)
+**Plain:** Whether something can safely be used by several streams of work at once without breaking.
+**Simple:** A coat rack with separate hooks works for a crowd, while a single pair of scissors needs people to take turns.
+
+### lock (locking)
+**Meaning:** The general name for tools that make threads wait before touching shared engine data, including mutexes, spinlocks and reader-writer locks. Which kind fits depends on how long and how often it is held. Keeping the locked section short and taking multiple locks in a fixed order avoids stalls and deadlocks.
+**Usage:** "Don't load files while holding the lock, every worker queues behind you."
+**Related:** mutex (critical section), lock contention (contention), deadlock, spinlock
+**Plain:** A way of saying "in use, please wait", so only one part of the program changes something at a time.
+**Simple:** A fitting room curtain: while it's closed, others wait outside until the person comes out.
+
+### lock contention (contention)
+**Meaning:** Time lost when several threads want the same lock and have to wait for each other. Heavily contended locks can make parallel code run no faster than serial code, and profilers show it as idle or waiting workers.
+**Usage:** "All the workers log through one lock, that contention is why the jobs don't scale."
+**Related:** sharded lock (lock striping), lock-free programming (lock-free), job profiling (timing markers), false sharing
+**Plain:** Many workers queue up for the same thing, so much of their time goes into waiting.
+**Simple:** Twenty office workers sharing one printer spend the morning standing in line.
+
+### reader-writer lock (RW lock, shared mutex)
+**Meaning:** A lock that lets any number of threads read at once but gives a writer exclusive access. It suits data that is read far more than changed, such as an asset registry, though its overhead can outweigh the gain for tiny sections.
+**Usage:** "Lookups happen constantly and registration rarely, use a shared mutex for the registry."
+**Related:** mutex (critical section), lock contention (contention), immutable snapshot (read-only snapshot)
+**Plain:** Many may look at the same time, but whoever wants to change something must be alone.
+**Simple:** Visitors can all view a museum display together, but when staff rearrange it, the room is closed.
+
+### recursive mutex (reentrant lock)
+**Meaning:** A mutex that the owning thread may lock again without blocking itself, releasing only after the same number of unlocks. It helps when locked functions call each other, but often hides unclear ownership of the data.
+**Usage:** "The callback calls back into the manager, so a plain mutex deadlocks and a recursive one only papers over it."
+**Related:** mutex (critical section), deadlock, reentrancy guard
+**Plain:** A lock that doesn't shut out the one who already holds it.
+**Simple:** You turn the bathroom latch twice from inside. Nobody else gets in until you have turned it back twice.
+
+### semaphore
+**Meaning:** A synchronization counter that threads decrement to acquire and increment to release, blocking when it is zero. Engines use it to wake workers when jobs arrive or to limit how many loads or frames are in flight.
+**Usage:** "Use a semaphore to cap the loader at four files at once."
+**Related:** condition variable, thread event (manual-reset event, auto-reset event), worker wake-up (event signaling), backpressure
+**Plain:** A counter of free slots. When none are left, the next one waits until somebody gives one back.
+**Simple:** A parking garage sign showing free spaces: at zero, the barrier stays down until a car leaves.
+
+### condition variable
+**Meaning:** A tool that lets a thread sleep, releasing a mutex, until another thread signals that something changed. The woken thread must recheck the condition in a loop, because wakeups can happen spuriously or the work may already be taken.
+**Usage:** "Wake the loader with a condition variable instead of polling the queue in a loop."
+**Related:** mutex (critical section), semaphore, worker wait strategy (spin vs sleep), worker wake-up (event signaling)
+**Plain:** A worker goes to sleep until someone rings to say there is something to do.
+**Simple:** You nap until the oven timer rings, then still check whether the cake is actually done.
+
+### thread event (manual-reset event, auto-reset event)
+**Meaning:** A signal object that threads wait on until another thread sets it. An auto-reset event releases one waiter and clears itself, while a manual-reset event stays set and lets all through until reset.
+**Usage:** "Use a manual-reset event for load complete, several threads are waiting on it."
+**Related:** condition variable, semaphore, worker wake-up (event signaling), sync point
+**Plain:** A flag one part of the program raises to tell others they may continue.
+**Simple:** A turnstile lets one person through per ticket, while an opened gate lets everyone pass until it's closed again.
+
+### atomic operation (atomics)
+**Meaning:** A read, write or read-modify-write that other threads see as a single indivisible step. Engines use atomics for job counters, reference counts and flags, and memory ordering decides what other data becomes visible with them.
+**Usage:** "Decrement the pending counter atomically, whoever hits zero kicks off the next job."
+**Related:** compare-and-swap (CAS), memory ordering (acquire-release), job dependency counter (atomic wait counter), data race
+**Plain:** A tiny change that nobody else can interrupt halfway through.
+**Simple:** A hand tally clicker: each press adds exactly one, and no press can be half counted.
+
+### compare-and-swap (CAS)
+**Meaning:** An atomic instruction that writes a new value only if the current one still equals an expected value, and reports whether it did. Lock-free queues and allocators retry it in a loop, and must watch for the ABA problem.
+**Usage:** "If the CAS fails, someone else moved the head, so read it again and retry."
+**Related:** atomic operation (atomics), lock-free programming (lock-free), ABA problem, lock-free queue
+**Plain:** "Change this only if nobody else has changed it since I looked", done in one unbreakable step. CAS stands for compare-and-swap.
+**Simple:** You claim a sign-up slot only if it's still blank when your pen touches it. Otherwise you pick again.
+
+### lock-free programming (lock-free)
+**Meaning:** Coordinating threads with atomic operations so that a paused thread can never block all others and at least one always makes progress. It avoids lock stalls but is hard to get right, and is not automatically faster.
+**Usage:** "Use the tested lock-free queue from the library, don't write your own."
+**Related:** compare-and-swap (CAS), wait-free algorithm, memory ordering (acquire-release), lock contention (contention)
+**Plain:** Letting workers share data without anyone locking it, using very careful small steps instead.
+**Simple:** A roundabout instead of traffic lights: nobody holds the whole intersection, but every driver must follow the rules exactly.
+
+### wait-free algorithm
+**Meaning:** An algorithm where every thread finishes its operation in a bounded number of steps, no matter what the others do. It matters for real-time code such as audio callbacks, which cannot afford to wait or retry indefinitely.
+**Usage:** "The audio callback reads parameters through a wait-free ring buffer, never a mutex."
+**Related:** lock-free programming (lock-free), SPSC and MPMC queue (single-producer single-consumer queue, multi-producer multi-consumer queue), audio thread (audio mixing thread)
+**Plain:** A method that guarantees nobody ever gets stuck waiting: each worker is done within a fixed amount of effort.
+**Simple:** Every person at a buffet has their own serving spoon and path, so each finishes in a known time.
+
+### memory barrier (memory fence)
+**Meaning:** An instruction or atomic ordering that limits how the compiler and CPU may reorder memory accesses, so writes made before a signal are visible to the thread that sees it. It matters especially on weakly ordered processors such as ARM.
+**Usage:** "It works on PC and breaks on the phone, the ready flag is missing a release barrier."
+**Related:** memory ordering (acquire-release), atomic operation (atomics), lock-free programming (lock-free), data race
+**Plain:** A marker telling the computer not to shuffle certain steps, so other workers see things in the intended order.
+**Simple:** Put the letter in the envelope before raising the mailbox flag. The barrier stops the flag going up first.
+
+### volatile keyword misuse (volatile)
+**Meaning:** The mistake of using C or C++ volatile to share variables between threads. It stops the compiler from removing accesses but gives no atomicity and no general ordering between threads, so std::atomic or locks are needed.
+**Usage:** "Replace that volatile bool with an atomic, it only looks like it works."
+**Related:** atomic operation (atomics), data race, memory barrier (memory fence), thread sanitizer (TSan)
+**Plain:** A code word that looks like it makes sharing between workers safe, but doesn't.
+**Simple:** A sticky note saying "check this again" makes people look twice, yet stops nobody from changing it mid-read.
+
+### context switch
+**Meaning:** The operating system saving one thread's state and resuming another on the same core. It costs time directly and often more indirectly because the new thread finds cold caches, so engines try to keep busy threads at about the core count.
+**Usage:** "The trace is full of context switches, we have far too many threads fighting over six cores."
+**Related:** oversubscription (too many threads), thread (CPU thread), cache miss, fiber job (stackful coroutine)
+**Plain:** A processor core putting one task aside to pick up another, which costs a little time each time.
+**Simple:** Switching between two jigsaw puzzles on one small table means clearing one away and laying out the other.
+
+### oversubscription (too many threads)
+**Meaning:** Having more runnable threads than hardware threads, often because several libraries each create their own pool. The operating system then swaps them in and out, causing uneven frame times and stalled critical work.
+**Usage:** "Physics, audio and our job system all spawn a pool per core, that's heavy oversubscription."
+**Related:** context switch, thread pool, hardware thread (logical core, hyper-threading, SMT), priority inversion
+**Plain:** More workers than there are places to work, so they keep taking turns and get in each other's way.
+**Simple:** Twelve cooks and four stoves: most stand around, and swapping pans wastes time.
+
+### thread join (joining a thread)
+**Meaning:** Blocking until another thread has finished, which also releases its resources. Engines join threads before shutdown or before unloading data the thread uses, after first telling it to stop.
+**Usage:** "Set the quit flag, wake the loader and join it before you free its buffers."
+**Related:** thread lifetime, graceful shutdown, std::thread and std::jthread, deadlock
+**Plain:** Waiting for a background worker to finish before moving on or cleaning up.
+**Simple:** Before locking the office, you wait for the last colleague to come out.
+
+### thread creation cost (spawn overhead)
+**Meaning:** The time and memory needed to start a new thread, including operating system setup and a stack. Doing it during gameplay can cause hitches, so engines create workers at startup and feed them jobs.
+**Usage:** "We spawn a thread per pathfinding request, use the pool instead."
+**Related:** thread pool, job system, worker thread (worker pool), job granularity
+**Plain:** Starting a new stream of work takes some effort, so games set them up once and keep reusing them.
+**Simple:** A delivery firm keeps drivers on staff rather than hiring and training a new one for every parcel.
+
+### named threads (thread naming)
+**Meaning:** Giving each thread a readable name such as audio or loader so debuggers, crash reports and profilers show what it is. It is a small platform-specific call that saves a lot of guessing.
+**Usage:** "Name your worker threads, the crash dump just says thread 47."
+**Related:** thread watchdog (hang detection), job profiling (timing markers), crash handler
+**Plain:** Labeling each background worker so developers can tell them apart when something goes wrong.
+**Simple:** Name badges at a conference: you can say who did something instead of "the person in blue".
+
+### render hardware interface thread (RHI thread)
+**Meaning:** A separate thread, known from Unreal, that takes the render thread's platform-independent commands and translates them into graphics API calls. This lets scene traversal continue while the driver work happens.
+**Usage:** "The RHI thread is the long bar this frame, we're issuing too many draw calls."
+**Related:** RHI (render hardware interface), render thread, multithreaded command recording, pipelined rendering (frame pipelining, one frame behind rendering)
+**Plain:** A dedicated worker that turns the game's drawing instructions into the language of the graphics card's software.
+**Simple:** A director describes the shot, and an interpreter passes it on to a foreign camera crew while the director plans the next one.
+
+### audio thread (audio mixing thread)
+**Meaning:** A high-priority thread that mixes voices and effects into buffers the sound device needs on a strict schedule. Blocking it with locks, file reads or memory allocation causes crackles and dropouts.
+**Usage:** "Never allocate on the audio thread, that's where the popping comes from."
+**Related:** audio engine (audio subsystem), wait-free algorithm, thread priority, ring buffer (circular buffer memory)
+**Plain:** The part of the game that keeps feeding sound to the speakers. If it is ever late, you hear a click or a gap.
+**Simple:** A drummer must keep the beat without pause, so nobody hands them other chores mid-song.
+
+### physics thread (asynchronous physics)
+**Meaning:** Running the physics simulation on its own thread, usually at a fixed step, while the game thread continues. Results are exchanged at defined points, so gameplay may see them a step late and interpolate for display.
+**Usage:** "With async physics on, apply forces in the physics callback, not in the normal update."
+**Related:** fixed timestep, physics world sync (physics scene synchronisation), frame interpolation (interpolation), double buffering (state double buffering)
+**Plain:** The calculations for falling and colliding objects run separately, on their own steady rhythm.
+**Simple:** A metronome keeps its own even beat while the musician glances at it now and then.
+
+### network thread
+**Meaning:** A thread dedicated to receiving and sending packets so that socket work and timing don't depend on the frame rate. It passes messages to the game thread through queues, where they are applied at a safe point.
+**Usage:** "The network thread only fills the inbox, the game thread drains it at the start of each tick."
+**Related:** queue (work queue, FIFO), dispatch to main thread (main thread queue, call deferred), UDP in games (game transport), packet (network packet)
+**Plain:** A separate worker that handles online messages, even while the game is busy drawing.
+**Simple:** A mail room collects letters all day, and the manager reads the pile at set times.
+
+### future and promise (async result)
+**Meaning:** A pair of objects for delivering a value later: the producer fulfills the promise, and the consumer holds the future to check or wait for the result. Calling wait on the main thread stalls the frame, so games poll or attach a continuation.
+**Usage:** "The save function returns a future, don't block on it, check it next frame."
+**Related:** async/await, continuation, job handle, main thread stall (blocking the main thread)
+**Plain:** A placeholder for an answer that isn't ready yet but will arrive.
+**Simple:** A buzzer from a food counter stands in for your meal until it's ready to collect.
+
+### async/await
+**Meaning:** Language syntax that lets a function pause at a slow operation and continue when it completes, without blocking the caller. In game scripts it reads like straight code for loading or delays, but it does not by itself move work to another thread.
+**Usage:** "Await the scene load, but check the player object still exists afterwards."
+**Related:** coroutine, future and promise (async result), async scripts (coroutine scripting), continuation
+**Plain:** A way to write "wait for this, then carry on" without freezing the rest of the game.
+**Simple:** You put bread in the toaster, set the table, and return to the toast when it pops up.
+
+### fork-join (fork-join model)
+**Meaning:** A pattern where a step splits into independent tasks that run in parallel, and execution continues only after all have finished. Engines use it for per-frame work such as updating animations, where uneven task sizes leave cores waiting.
+**Usage:** "Fork the culling into one job per region, then join before building the draw list."
+**Related:** parallel-for, sync point, load balancing, frame barrier (job sync point)
+**Plain:** Split a job into pieces, hand them out, and wait until every piece is back before going on.
+**Simple:** Friends split up to shop for different items and meet at the checkout before paying.
+
+### job system
+**Meaning:** The engine component that runs many small units of work on a fixed set of worker threads, tracking which jobs depend on which. It lets frame work spread across however many cores the machine has.
+**Usage:** "Don't create your own thread for that, schedule it on the job system."
+**Related:** job scheduler, task graph, work stealing, worker thread (worker pool)
+**Plain:** A manager inside the engine that cuts work into small tasks and gives them to whichever worker is free.
+**Simple:** A shared pile of task cards: whoever finishes takes the next card, as long as the earlier steps are done.
+
+### job handle
+**Meaning:** A small value returned when a job is scheduled, used to check or wait for its completion or to make other jobs depend on it. Dropping it usually means losing the way to tell when the job is done.
+**Usage:** "Pass the animation handle into the skinning job as a dependency."
+**Related:** job system, dependency edge, sync point, fire-and-forget job (detached task)
+**Plain:** A receipt for a background task, which you can use to ask whether it's finished or to queue something after it.
+**Simple:** A dry cleaning ticket: you keep it to check on your clothes and collect them when ready.
+
+### fire-and-forget job (detached task)
+**Meaning:** A job that is launched without anyone waiting for its result or completion. It is handy for logging or telemetry, but dangerous if it still uses objects or memory that a level unload or shutdown has freed.
+**Usage:** "That detached save task is still running when we tear down the world, keep a handle and wait."
+**Related:** job handle, job cancellation, use-after-free, unload safety (unload dependencies)
+**Plain:** Starting a background task and never checking on it again.
+**Simple:** Asking someone to water the plants and then demolishing the house without telling them.
+
+### sync point
+**Meaning:** A place in the frame where one thread waits for scheduled jobs to finish before going on, for example before reading their results or changing entity structure. Each one can leave cores idle, so engines keep them few and wait as late as possible.
+**Usage:** "Calling complete right after scheduling creates a sync point and wastes the whole job."
+**Related:** job handle, frame barrier (job sync point), structural change (ECS), entity command buffer (ECB, deferred structural changes)
+**Plain:** A checkpoint where the game stops and waits for background work to catch up.
+**Simple:** A tour group pauses at the gate until the last member arrives before moving on.
+
+### main thread stall (blocking the main thread)
+**Meaning:** A delay where the main thread is busy or waiting, for instance on a synchronous file load, a lock or a network call. No input, logic or new frames happen meanwhile, and the operating system may report the program as not responding.
+**Usage:** "Opening the inventory stalls the main thread because it loads every icon synchronously."
+**Related:** async IO (background loading), frame pacing, thread watchdog (hang detection), dispatch to main thread (main thread queue, call deferred)
+**Plain:** The part of the game that keeps everything moving gets stuck on a slow task, so the picture freezes.
+**Simple:** The only cashier leaves to search the stockroom, and the whole line stands still.
+
+### dispatch to main thread (main thread queue, call deferred)
+**Meaning:** Handing a function or result from a background thread to the main thread, which runs it at a safe point in the frame. It is how workers update scene objects they must not touch directly, such as with call_deferred in Godot.
+**Usage:** "The worker built the mesh, now call_deferred the part that adds it to the scene tree."
+**Related:** main thread, thread safety (thread-safe), deferred commands (command queue), queue (work queue, FIFO)
+**Plain:** A background worker doesn't change the scene itself. It leaves a note for the main part of the game to do it.
+**Simple:** A kitchen helper never serves guests, but puts the finished plate on the counter for the waiter.
+
+### shared mutable state (shared state)
+**Meaning:** Data that more than one thread can access and at least one can change, such as a global entity list or a score counter. It is the source of most race conditions, and the usual fixes are to copy it, partition it, freeze it or guard it.
+**Usage:** "Give each job its own output array so there's no shared mutable state to lock."
+**Related:** data race, immutable snapshot (read-only snapshot), lock (locking), read-write sets (system dependency declaration)
+**Plain:** Information that several workers can reach and change, which is where things tend to go wrong.
+**Simple:** One shared notebook that everyone scribbles in causes more mix-ups than each person having their own page.
+
+### immutable snapshot (read-only snapshot)
+**Meaning:** A copy of game state that is never changed after creation, so render, AI or save threads can read it without locks while the game moves on. It costs memory and copy time, and readers see data slightly behind.
+**Usage:** "Snapshot the inventory and let the save job write that, the player can keep trading."
+**Related:** shared mutable state (shared state), double buffering (state double buffering), simulation and presentation separation (sim-view split), reader-writer lock (RW lock, shared mutex)
+**Plain:** A frozen copy of how things were at one moment, safe for others to read.
+**Simple:** A photo of the whiteboard: colleagues can study it while someone keeps writing on the board.
+
+### double-checked locking
+**Meaning:** A pattern that tests a condition without a lock, locks only if needed and tests again before initializing, often for lazy singletons. It is broken unless the flag is atomic with proper ordering, and language facilities such as C++ static locals are usually simpler.
+**Usage:** "Drop the hand-rolled double check, a function-local static is already initialized thread-safely."
+**Related:** manager class (GameManager, singleton manager), memory barrier (memory fence), atomic operation (atomics), lock contention (contention)
+**Plain:** Look first, and only lock the door and look again if the thing still needs to be set up. This avoids locking every single time.
+**Simple:** Check whether the coffee is made. If not, claim the machine, then check once more before brewing.
+
+### thread sanitizer (TSan)
+**Meaning:** A compiler instrumentation tool in Clang and GCC that detects data races while the program runs and reports both conflicting accesses. It slows execution considerably and only finds races on code paths that actually execute.
+**Usage:** "Run the level load under TSan overnight, it'll tell us which two threads touch that list."
+**Related:** data race, race condition, debug allocator (guard bytes)
+**Plain:** A checking tool that watches the running program and points out where two workers collide over the same data.
+**Simple:** A smoke detector for shared data: it warns you where there is trouble, but only in rooms where something is burning.
+
+### Amdahl's law (serial fraction)
+**Meaning:** The rule that the speedup from more cores is limited by the part of the work that must run serially. If half a frame is serial, the frame can never become more than twice as fast, however many workers exist.
+**Usage:** "More workers won't help, Amdahl says the serial gameplay update is the ceiling."
+**Related:** critical path, parallelism, sync point, job granularity
+**Plain:** Adding more workers only speeds up the parts that can be shared out. The rest sets a limit.
+**Simple:** Ten people can pack boxes faster, but the single delivery van still takes just as long to drive.
+
+### SIMD (vector instructions, SSE, AVX, NEON)
+**Meaning:** Processor instructions that apply one operation to several values at once, such as four or eight floats. Engines use them for math libraries, culling, skinning and particles, with SSE and AVX on x86 and NEON on ARM.
+**Usage:** "With the positions in separate arrays, SIMD can process eight particles per instruction."
+**Related:** SIMD intrinsics, auto-vectorization, struct of arrays (SoA), data parallelism
+**Plain:** The processor does the same calculation on several numbers in one go. SIMD means single instruction, multiple data.
+**Simple:** A stamp that prints four labels with one press instead of one label at a time.
+
+### auto-vectorization
+**Meaning:** A compiler optimization that turns ordinary loops into SIMD instructions on its own. It works best with simple loops over contiguous data and can silently fail because of branches, possible pointer aliasing or floating point ordering rules.
+**Usage:** "Check the compiler report, that loop didn't vectorize because the two pointers might overlap."
+**Related:** SIMD (vector instructions, SSE, AVX, NEON), SIMD intrinsics, Burst compiler (Unity Burst), data locality
+**Plain:** The tool that translates code notices it can do several steps at once and arranges that without being told.
+**Simple:** A helper sees you folding towels one by one and starts folding a whole stack at a time for you.
+
+### SIMD intrinsics
+**Meaning:** Functions built into the compiler that map closely to specific vector instructions, giving control in hot engine code without writing assembly. They are tied to an instruction set, so engines wrap them or keep versions per platform.
+**Usage:** "The culling is written with SSE intrinsics, we need a NEON path for the handheld."
+**Related:** SIMD (vector instructions, SSE, AVX, NEON), auto-vectorization, ISPC (Intel Implicit SPMD Program Compiler), alignment
+**Plain:** Special commands that let a programmer tell the processor exactly how to handle several numbers at once.
+**Simple:** Shifting gears by hand instead of using an automatic: more control, and more to get right for each car.
+
+### Burst compiler (Unity Burst)
+**Meaning:** Unity's compiler that turns a restricted subset of C#, typically jobs, into optimized native code with SIMD. Code has to avoid managed objects, and errors or unsupported features show up at Burst compile time.
+**Usage:** "Add the Burst attribute to that job and keep it free of managed types."
+**Related:** C# Job System safety system (job safety checks), NativeArray (native containers), SIMD (vector instructions, SSE, AVX, NEON), auto-vectorization
+**Plain:** A Unity tool that makes certain pieces of game code run much faster, if they stick to simple rules.
+**Simple:** A racing version of a car: much quicker, but you have to leave the bulky luggage at home.
+
+### NativeArray (native containers)
+**Meaning:** A Unity array backed by unmanaged memory, usable from jobs and Burst without garbage collection. You choose an allocator lifetime, and anything beyond the short-lived Temp kind must be disposed when done, or it leaks.
+**Usage:** "Dispose the NativeArray after the job completes, the console is warning about a leak."
+**Related:** Burst compiler (Unity Burst), C# Job System safety system (job safety checks), memory leak, per-frame allocation (GC pressure)
+**Plain:** A list stored outside Unity's automatic cleanup, which the programmer has to give back by hand.
+**Simple:** A rented trailer: very useful for hauling, but nobody collects it unless you return it.
+
+### Unreal Tasks System (UE Tasks)
+**Meaning:** Unreal Engine's API for launching functions as asynchronous tasks on worker threads, with prerequisites, results and waiting. It is a newer, simpler interface built on the same scheduler as the older Task Graph.
+**Usage:** "Launch it with UE::Tasks and list the mesh build as a prerequisite."
+**Related:** task graph, FRunnable (Unreal thread class), continuation, job handle
+**Plain:** Unreal's built-in way to hand a piece of work to a background worker and say what has to happen first.
+**Simple:** A to-do board where you pin a task and note "only after the delivery arrives".
+
+### FRunnable (Unreal thread class)
+**Meaning:** An Unreal interface with Init, Run, Stop and Exit methods for code that runs on its own thread, created through FRunnableThread. It suits long-running work, while short jobs belong in the task system.
+**Usage:** "Make the socket listener an FRunnable and have Stop set a flag that Run checks."
+**Related:** Unreal Tasks System (UE Tasks), thread join (joining a thread), thread lifetime, long-running job (long-running task, background job)
+**Plain:** A template in Unreal for a worker that gets its own stream of work for a long-lasting task.
+**Simple:** Hiring a dedicated night guard rather than asking whoever is free to glance at the door.
+
+### WorkerThreadPool (Godot)
+**Meaning:** A Godot singleton that runs callables on a shared set of worker threads, as single tasks or as group tasks spread over many elements. Every task should eventually be waited for, and scene tree changes must be deferred to the main thread.
+**Usage:** "Use WorkerThreadPool add_group_task for the chunk meshing, then call_deferred the results."
+**Related:** Godot Thread class, thread pool, parallel-for, dispatch to main thread (main thread queue, call deferred)
+**Plain:** Godot's ready team of background helpers that you can hand tasks to.
+**Simple:** A pool of movers on call: you give them boxes, and they share the carrying among whoever is free.
+
+### Godot Thread class
+**Meaning:** Godot's object for running a callable on a new thread, begun with start. The result is collected with wait_to_finish, which must be called before the thread object is discarded.
+**Usage:** "Call wait_to_finish in _exit_tree, or Godot complains when the scene closes."
+**Related:** WorkerThreadPool (Godot), thread join (joining a thread), thread creation cost (spawn overhead), dispatch to main thread (main thread queue, call deferred)
+**Plain:** The Godot tool for starting one extra worker for a specific task and collecting it when done.
+**Simple:** Sending a friend on an errand: you carry on, but you wait for them to return before leaving.
+
+### enkiTS (task scheduler library)
+**Meaning:** A small, permissively licensed C and C++ library that schedules task sets across worker threads, with priorities and dependencies. Custom engines embed it instead of writing their own job system.
+**Usage:** "We dropped enkiTS into the engine and had parallel culling running the same day."
+**Related:** job system, oneTBB (Threading Building Blocks), work stealing, job scheduler
+**Plain:** A free, compact piece of code that shares out work among the processor's cores for you.
+**Simple:** A ready-made duty roster you adopt instead of inventing your own system for who does what.
+
+### oneTBB (Threading Building Blocks)
+**Meaning:** An open-source C++ library, originally from Intel, with parallel loops and reductions, task graphs, concurrent containers and a work-stealing scheduler. Engines and tools use it to parallelize work without managing threads directly.
+**Usage:** "The cooker uses TBB parallel_for over the assets, it scales with the build machine."
+**Related:** enkiTS (task scheduler library), parallel-for, concurrent hash map (thread-safe map), work stealing
+**Plain:** A C++ toolbox that spreads a program's work over several processor cores.
+**Simple:** A catering service that brings its own staff rules: you say what needs doing, and it arranges who does it.
+
+### std::thread and std::jthread
+**Meaning:** The standard C++ classes for running a function on a new thread. A std::thread must be joined or detached before destruction, while std::jthread, added in C++20, requests stop and joins automatically.
+**Usage:** "Switch the loader to jthread so shutdown can't terminate the game on a forgotten join."
+**Related:** thread join (joining a thread), thread lifetime, thread creation cost (spawn overhead), RAII (scope-based cleanup)
+**Plain:** C++'s built-in ways of starting a second stream of work. The newer one tidies up after itself.
+**Simple:** One kettle must be switched off by hand, while the other switches itself off when you're done.
+
+### concurrent hash map (thread-safe map)
+**Meaning:** A key-value map that several threads can read and write safely, often by splitting it into independently locked parts or using atomics. Single operations are safe, but a check followed by an insert still needs a combined operation.
+**Usage:** "Two jobs loaded the same texture, use insert-if-absent instead of find then add."
+**Related:** sharded lock (lock striping), hash function (fast non-cryptographic hash, xxHash, FNV), race condition, lock contention (contention)
+**Plain:** A lookup list that many workers can use at once without garbling it.
+**Simple:** A library card catalog with many drawers: people search different drawers at the same time without bumping into each other.
+
+### sharded lock (lock striping)
+**Meaning:** Using several locks, each guarding part of a data structure chosen by a hash of the key, so threads working on different parts don't wait for each other. It reduces contention at the cost of harder whole-structure operations.
+**Usage:** "One lock per bucket group instead of one for the cache and the waiting mostly disappears."
+**Related:** lock contention (contention), concurrent hash map (thread-safe map), false sharing, deadlock
+**Plain:** Instead of one lock for everything, each section gets its own, so more workers can proceed at once.
+**Simple:** A supermarket opens several checkouts, each with its own line, instead of one for everyone.
+
+### blocked worker (blocking call in a job)
+**Meaning:** A worker thread stuck waiting on disk, network, a lock or another job while it still counts as busy. With a fixed pool this leaves cores idle and can deadlock if all workers wait for queued work.
+**Usage:** "Don't do synchronous file reads in a job, you're parking a worker for milliseconds."
+**Related:** thread pool starvation (worker starvation), async IO (background loading), fiber job (stackful coroutine), long-running job (long-running task, background job)
+**Plain:** A background helper that stands around waiting for something, so other tasks pile up.
+**Simple:** A taxi waiting outside a shop for an hour can't pick up anyone else.
+
+### heterogeneous jobs (GPU or DSP offload)
+**Meaning:** Sending suitable frame work to processors other than the main CPU cores, such as GPU compute for particles or a DSP for audio. Transfers and synchronization cost time, and results usually arrive later than from a CPU job.
+**Usage:** "Move the particle simulation to GPU compute, but keep anything gameplay needs on the CPU."
+**Related:** job system, data parallelism, pipeline parallelism, unified memory (shared memory)
+**Plain:** Giving parts of the work to specialized chips, such as the graphics chip or a sound processor. DSP means digital signal processor.
+**Simple:** A household sends laundry to the machine and dishes to the dishwasher instead of doing it all by hand.
+
+### yield (thread yield, pause instruction)
+**Meaning:** A way for a waiting thread to ease off: a yield offers the rest of its time slice to other threads, while a CPU pause instruction keeps the thread running but makes spinning gentler on the core and its sibling.
+**Usage:** "Spin with a pause a few times, then yield, and only then go to sleep."
+**Related:** spinlock, worker wait strategy (spin vs sleep), context switch, hardware thread (logical core, hyper-threading, SMT)
+**Plain:** A waiting worker steps back for a moment so others can use the processor.
+**Simple:** While waiting at a crowded counter, you let someone else go first and try again shortly.
+
+### time slicing (amortized update)
+**Meaning:** Spreading expensive work across several frames, such as updating a fraction of the AI agents each frame or building navigation data in small steps. It removes spikes, but some results are a few frames old.
+**Usage:** "Update a tenth of the enemies' perception per frame, nobody will notice the delay."
+**Related:** frame timing budget, coroutine, mass entity simulation (crowds, swarms), frame pacing
+**Plain:** Doing a big task a little at a time, so no single picture takes too long.
+**Simple:** Cleaning one room each day instead of the whole house in one exhausting afternoon.

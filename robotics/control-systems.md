@@ -740,3 +740,430 @@
 **Related:** Linear Quadratic Regulator, zero moment point, Stability, State Feedback
 **Plain:** Something that stands upright only because it is constantly corrected.
 **Simple:** Balancing a broomstick on your palm.
+
+### control loop
+**Meaning:** The cycle a robot controller repeats at a fixed rate: read the sensors, compare with the target, compute a correction and command the actuators. Late or irregular cycles degrade the motion and can make it unstable.
+**Usage:** "The control loop runs at 1 kHz, so no file logging inside it."
+**Related:** Closed Loop, Control Frequency, Setpoint, Error Signal
+**Plain:** The robot keeps checking where it is, comparing that with where it should be and adjusting, many times each second.
+**Simple:** Filling a glass, you watch the level and ease off as it nears the top.
+
+### gain (controller gain)
+**Meaning:** A number that sets how strongly a controller reacts to an error or a signal, such as the proportional gain of a joint position loop. Higher gains give a stiffer, faster response but amplify noise and can cause oscillation.
+**Usage:** "The wrist buzzes, drop the position gain on joint six a bit."
+**Related:** PID Tuning, Gain Scheduling, Gain Margin, oscillation
+**Plain:** A setting for how hard the robot pushes back when it is off target. Too low is sluggish, too high makes it jittery.
+**Simple:** A shower mixer that reacts strongly to a tiny twist makes it easy to swing between freezing and scalding.
+
+### tuning (controller tuning)
+**Meaning:** Adjusting controller gains and filters until the robot follows commands quickly without overshooting, vibrating or saturating the motors. It is done step by step on the real machine or a good model, and repeated when payload or mechanics change.
+**Usage:** "New gripper is twice as heavy, plan an afternoon for tuning the shoulder again."
+**Related:** PID Tuning, autotune (servo autotuning), Step Response, Overshoot
+**Plain:** Fiddling with the settings until the robot moves briskly but smoothly.
+**Simple:** Adjusting a new office chair: height, then backrest tension, trying it after each change until it feels right.
+
+### oscillation
+**Meaning:** A joint or whole robot swinging back and forth around its target instead of settling, often from too much gain, delay in the loop or a flexible structure. Growing oscillation means the system is unstable and should be stopped.
+**Usage:** "The heading oscillation started after we added the filter, probably the extra delay."
+**Related:** damping, Overshoot, Stability, gain (controller gain)
+**Plain:** The robot keeps overshooting one way, correcting, and overshooting the other way.
+**Simple:** A child pushed on a swing goes past the middle again and again. Push in rhythm and the swings grow.
+
+### hunting
+**Meaning:** A small, slow, never-ending movement of a drive around its setpoint, often because friction or backlash holds it until the integral term builds up enough to jump past the target. A deadband or friction compensation can reduce it.
+**Usage:** "The pan axis is hunting by a few encoder counts when it should sit still."
+**Related:** stiction (static friction, Stribeck effect), Backlash, Deadband, Limit Cycle
+**Plain:** A motor that never quite rests: it keeps creeping back and forth around the spot it should hold.
+**Simple:** Pushing a sticky drawer to an exact mark, it jumps too far, you pull back, and it jumps too far again.
+
+### chattering
+**Meaning:** Very fast back-and-forth switching of a control output, typical when sliding mode or on-off logic sits right at its switching point. It heats motors and wears gears. A boundary layer, hysteresis or smoother switching function reduces it.
+**Usage:** "You can hear the chattering, widen the boundary layer on the sliding mode controller."
+**Related:** sliding mode control, hysteresis, Deadband, Actuator Saturation
+**Plain:** The controller flips its command rapidly to and fro, which makes noise and wears out parts.
+**Simple:** Flicking a light switch on and off many times a second because you can't decide if it is dark enough.
+
+### damping
+**Meaning:** Anything that removes energy from motion so that swinging dies out, whether friction in the joints or a velocity term added by the controller. Too little lets the arm ring after a stop, too much makes it slow to respond.
+**Usage:** "Add some damping in the impedance controller, the end effector bounces on contact."
+**Related:** Damping Ratio, Derivative Term (D), oscillation, impedance control
+**Plain:** Resistance against motion that helps a wobbling robot come to rest.
+**Simple:** A door closer slows the door so it shuts quietly instead of banging and bouncing.
+
+### resonance
+**Meaning:** A frequency at which the arm, gearbox or frame vibrates strongly in response to small inputs. If the controller excites it, motion gets noisy or unstable, which limits how high gains and bandwidth can go.
+**Usage:** "There's a resonance in the long link, as soon as we raise the gain it starts to howl."
+**Related:** Natural Frequency, notch filter, Bandwidth, setpoint filter (input shaping)
+**Plain:** Every structure has a rhythm it likes to shake at. Pushing it in that rhythm makes the shaking large.
+**Simple:** Carrying a full bowl of soup, one walking pace makes it slosh wildly while others leave it calm.
+
+### notch filter
+**Meaning:** A filter that strongly weakens a narrow band of frequencies and passes the rest, placed in a motor command or feedback path so the controller stops exciting a known mechanical resonance. If the resonance shifts with payload or pose, the notch can miss it.
+**Usage:** "Put a notch filter at the measured peak and then you can raise the velocity gain."
+**Related:** resonance, Low-Pass Filter, Bode Plot, setpoint filter (input shaping)
+**Plain:** A filter that removes just one particular vibration from the signal driving a motor.
+**Simple:** Earplugs made to mute one annoying whistle while you still hear people talking.
+
+### noise (sensor noise)
+**Meaning:** Random variation in readings from encoders, IMUs or force sensors that does not reflect real motion. The controller must filter or tolerate it, because differentiating noisy signals or using high gains turns it into motor jitter.
+**Usage:** "The D term is amplifying sensor noise, you can hear it in the motors."
+**Related:** IMU Noise Density, derivative filter, Low-Pass Filter, Kalman Filter
+**Plain:** Small random errors in what a sensor reports, even when nothing is actually changing.
+**Simple:** A kitchen scale whose last digit flickers although the flour is sitting perfectly still.
+
+### hysteresis
+**Meaning:** Using different thresholds for switching on and switching off, so a noisy value near a limit does not toggle a behavior repeatedly. Robots use it for battery docking, obstacle stop distances and mode switches. The word also describes history-dependent error in actuators.
+**Usage:** "Stop at half a meter but resume only at 0.7, that hysteresis ends the stutter."
+**Related:** chattering, Deadband, Mode Switching
+**Plain:** Turning something on at one level and off at another, so it does not flicker in between.
+**Simple:** You put a sweater on when it feels cool and take it off only once you are clearly warm.
+
+### reference signal (reference trajectory)
+**Meaning:** The target values a controller should follow over time, such as the planned joint positions and velocities for each control cycle. Jumps or impossible accelerations in the reference cause jerks and large errors, however well the controller is tuned.
+**Usage:** "The tracking is fine, the reference trajectory itself has a step in velocity."
+**Related:** Setpoint, trajectory tracking control, tracking error (following error), Velocity Profile
+**Plain:** The plan of where the robot should be at every moment, which the controller tries to match.
+**Simple:** The bouncing dot on karaoke lyrics shows where your voice should be right now.
+
+### controller output (control effort)
+**Meaning:** The command a controller sends to the actuator each cycle, such as a torque, current, velocity or PWM duty cycle. Its size shows how hard the system is working, and hitting the limit means the controller can no longer do what it calculated.
+**Usage:** "Plot the control effort too, the error looks small but the shoulder is pinned at max current."
+**Related:** Actuator Saturation, Torque Limit, Integral Windup, cost weights (Q and R matrices)
+**Plain:** What the controller tells the motor to do right now, and how much push that takes.
+**Simple:** How far you press the pedal. Floored all the way up a hill means you have nothing left to give.
+
+### process variable
+**Meaning:** The measured quantity a control loop is trying to hold at its setpoint, such as wheel speed, joint angle or gripping force. The error is the difference between the setpoint and this value.
+**Usage:** "In the force loop the process variable is the load cell reading, not the motor position."
+**Related:** Setpoint, Error Signal, Plant, control loop
+**Plain:** The thing being controlled, as the sensor currently reads it.
+**Simple:** When you adjust an oven to reach 200 degrees, the temperature shown by its thermometer is the value being controlled.
+
+### tracking error (following error)
+**Meaning:** The difference between where the planned motion says an axis or robot should be and where it actually is at that moment. Servo drives stop with a fault when it exceeds a limit, which often points to a collision, overload or poor tuning.
+**Usage:** "Joint two faulted on following error right as it swung the part upward."
+**Related:** reference signal (reference trajectory), Servo Drive, Steady-State Error, on-target tolerance (settle tolerance)
+**Plain:** How far the robot lags behind or strays from where it should be right now.
+**Simple:** Walking a dog on a route, it is the gap between you and where the dog actually wandered.
+
+### steady state
+**Meaning:** The condition after start-up effects have faded, when the controlled value and the control effort no longer change in character. Any error that remains there, such as an arm sagging under gravity, is a steady-state error.
+**Usage:** "In steady state the elbow still sits one degree low, add gravity compensation."
+**Related:** Steady-State Error, transient response, Settling Time, Integral Term (I)
+**Plain:** What the system does once it has calmed down after a change.
+**Simple:** A car after it has finished speeding up and is cruising at an even pace.
+
+### transient response
+**Meaning:** How a controlled system behaves just after a command or disturbance changes, before it settles. Engineers describe it with rise time, overshoot and settling time, and read from it whether the loop is too sluggish or too aggressive.
+**Usage:** "The final position is fine, it's the transient response that knocks the cup over."
+**Related:** Step Response, Rise Time, Overshoot, steady state
+**Plain:** The short, lively phase right after something changes, before things calm down.
+**Simple:** The sway of a standing passenger just after the bus starts moving.
+
+### time constant
+**Meaning:** A measure of how fast a simple first-order system, such as a motor's speed after a voltage step, responds: after one time constant it has covered about 63 percent of the change. The control rate should be much faster than it.
+**Usage:** "The wheel motor's time constant is around 100 milliseconds, so a 100 Hz loop is comfortable."
+**Related:** Step Response, Rise Time, Bandwidth, dead time (transport delay)
+**Plain:** A number saying how quickly something catches up after you change what you ask of it.
+**Simple:** Hot coffee cools quickly at first, then ever more slowly. The time constant tells how fast that happens for your cup.
+
+### dead time (transport delay)
+**Meaning:** The delay between sending a command and seeing any effect at the sensor, caused by communication, processing or material traveling, as on a conveyor. It eats phase margin, so controllers must be gentler or predict ahead.
+**Usage:** "There's 80 milliseconds of dead time over Wi-Fi, no wonder the steering weaves."
+**Related:** Computational Delay, phase lag, Phase Margin, Model Predictive Control (MPC)
+**Plain:** The wait during which nothing visibly happens after you give a command.
+**Simple:** Turning the tap in an old building, the water takes a while to get warm, and it is easy to turn too far.
+
+### phase lag
+**Meaning:** How far a system's output trails its input for a periodic signal, measured as an angle of the cycle. Filters, motor dynamics and delays add it up, and once the total gets too large, feedback reinforces the motion instead of correcting it.
+**Usage:** "That heavy low-pass adds so much phase lag that the loop starts to ring."
+**Related:** Phase Margin, dead time (transport delay), Bode Plot, Low-Pass Filter
+**Plain:** The response comes behind the command. If it comes far too late, corrections push at the wrong moment.
+**Simple:** Talking over a laggy video call, both people start at once, pause at once and keep tripping over each other.
+
+### loop shaping
+**Meaning:** Designing a controller by adjusting how the loop gain varies with frequency: high gain at low frequencies for accuracy, low gain at high frequencies to ignore noise and resonances, and enough margin where it crosses over.
+**Usage:** "We did loop shaping with a lead compensator to get more bandwidth without losing margin."
+**Related:** Bode Plot, Lead Compensator, Lag Compensator, Phase Margin
+**Plain:** Designing the controller so it reacts strongly to slow changes and calmly to fast jitter.
+**Simple:** A sound equalizer: you raise some pitches and lower others until it sounds right.
+
+### root locus
+**Meaning:** A plot showing how the closed-loop poles move in the complex plane as one parameter, usually a gain, increases. It shows at which setting the response becomes oscillatory or unstable.
+**Usage:** "The root locus shows the poles crossing into the right half-plane if we double that gain."
+**Related:** Pole, gain (controller gain), Transfer Function, Stability
+**Plain:** A chart that shows how the robot's behavior changes as you turn one setting up.
+**Simple:** Like drawing the path a marker takes as you slowly turn a knob, with a line on the paper you must not cross.
+
+### nonlinear system
+**Meaning:** A system whose response is not proportional to its input and cannot be built by adding separate responses. Robot arms are nonlinear because gravity, inertia and friction change with pose and speed, so a controller tuned at one pose may behave differently at another.
+**Usage:** "It's a nonlinear system, gains that work folded up will not hold with the arm stretched out."
+**Related:** linearization (Jacobian linearization), Nonlinear MPC (NMPC), operating point, Gain Scheduling
+**Plain:** A system where doing twice as much does not give twice the result.
+**Simple:** Pushing a heavy box: a small push does nothing at all, then a bit more and it suddenly slides.
+
+### operating point
+**Meaning:** The particular state, such as a pose, speed and load, around which a model is linearized or a set of gains was tuned. The further the robot moves from it, the less the model and tuning can be trusted.
+**Usage:** "These gains were found at the hover operating point, expect trouble in fast forward flight."
+**Related:** linearization (Jacobian linearization), Gain Scheduling, nonlinear system
+**Plain:** The usual situation that the settings were designed for.
+**Simple:** A bicycle seat set for your height is right for you and gets worse the more the rider differs.
+
+### linear time-invariant system (LTI)
+**Meaning:** A model in which outputs scale and add with inputs and the behavior does not change over time. Transfer functions, Bode plots and LQR rest on it, and robot dynamics are often approximated this way around one operating point.
+**Usage:** "Treat the joint as LTI near this pose and the standard tools apply."
+**Related:** state-space model (state-space representation), Transfer Function, nonlinear system, operating point
+**Plain:** A simplified description where double the push gives double the response, today just as tomorrow.
+**Simple:** An ideal spring: twice the weight stretches it twice as far, every single time.
+
+### discrete-time control (digital control)
+**Meaning:** Control computed by a processor that samples sensors and updates outputs at separate instants instead of continuously. The sample time, delays and number resolution affect stability, so a design made in continuous time must be converted and checked.
+**Usage:** "It was stable in the continuous simulation, but not as digital control at 50 Hz."
+**Related:** Discretization, Sample Time, zero-order hold (ZOH), Quantization
+**Plain:** The computer looks and reacts in separate steps, not all the time.
+**Simple:** Driving while opening your eyes only once per second. Fine in a parking lot, risky at high speed.
+
+### zero-order hold (ZOH)
+**Meaning:** The behavior of keeping an output constant from one control update until the next, turning a series of computed values into a staircase signal. It is the usual assumption when discretizing a robot model and adds about half a sample of delay.
+**Usage:** "Discretize with zero-order hold, that's what the motor driver actually does between packets."
+**Related:** Discretization, Sample Time, discrete-time control (digital control), Computational Delay
+**Plain:** The last command stays in force until a new one arrives.
+**Simple:** A thermostat dial stays where you left it until you turn it again.
+
+### control horizon and prediction horizon
+**Meaning:** Two lengths set in model predictive control. The prediction horizon is how far ahead the model simulates the outcome, and the control horizon is how many future commands are optimized freely, usually fewer. Longer horizons see further but cost more computation.
+**Usage:** "Lengthen the prediction horizon so it brakes before the corner, but keep the control horizon short."
+**Related:** Model Predictive Control (MPC), receding horizon, cost weights (Q and R matrices)
+**Plain:** One says how far into the future the controller looks, the other how many moves it plans in detail.
+**Simple:** In chess you may imagine the next ten turns but only choose your own first three moves carefully.
+
+### cost weights (Q and R matrices)
+**Meaning:** The penalty settings in LQR and MPC: Q weighs how much state error matters and R how much control effort matters. Raising Q relative to R gives tighter, more aggressive motion, and raising R gives gentler motion.
+**Usage:** "The legs are slamming the motors, increase R in the cost weights."
+**Related:** Linear Quadratic Regulator (LQR), Model Predictive Control (MPC), Cost Function, controller output (control effort)
+**Plain:** Numbers that tell the controller what to care about more: being exact or going easy on the motors.
+**Simple:** Choosing a route, you decide how much a saved minute is worth compared with the extra fuel.
+
+### Riccati equation
+**Meaning:** A matrix equation whose solution gives the optimal feedback gains for LQR and, in its dual form, the steady gains of a Kalman filter. Libraries solve it numerically from the system model and the cost weights.
+**Usage:** "The Riccati solver fails to converge, check that the system is actually controllable."
+**Related:** Linear Quadratic Regulator (LQR), Kalman Filter, cost weights (Q and R matrices), controllability and observability
+**Plain:** A piece of math that works out the best controller settings from a model of the robot and your priorities.
+**Simple:** A recipe calculator: you enter ingredients and how sweet you like it, and it returns the right amounts.
+
+### quadratic program (QP controller)
+**Meaning:** An optimization with a quadratic cost and linear constraints, solved anew every control cycle to find joint commands or contact forces that best meet the goals while respecting limits. Legged and whole-body controllers rely on it because it solves fast.
+**Usage:** "The QP goes infeasible when the foot slips, relax the friction constraint with a slack variable."
+**Related:** whole-body control (operational space control), Model Predictive Control (MPC), control barrier function (CBF), friction cone
+**Plain:** A quick calculation, repeated constantly, that picks the best command allowed by the robot's limits.
+**Simple:** Packing a bag for the best use of space without exceeding the airline weight limit, redone many times a second.
+
+### receding horizon
+**Meaning:** The strategy of planning several steps ahead, executing only the first command, then planning again from the newly measured state. The planning window slides forward, so errors and new obstacles are corrected continually.
+**Usage:** "It's receding horizon, so don't worry that the end of the predicted path looks odd."
+**Related:** Model Predictive Control (MPC), control horizon and prediction horizon, replanning
+**Plain:** Plan a bit ahead, take one step, look again and plan once more.
+**Simple:** Night driving: your headlights show a stretch of road, and that stretch moves forward as you go.
+
+### soft start
+**Meaning:** Raising motor voltage, current or commanded torque gradually when a robot is enabled, instead of all at once. It avoids jerks, inrush current and gear shock, especially when the joint is not yet exactly at its commanded position.
+**Usage:** "Add a soft start on enable, the arm kicks when the gains come on at full strength."
+**Related:** Rate Limit, Current Limit, Jerk Limit, arming (motor arming)
+**Plain:** Powering the motors up gently so nothing jumps.
+**Simple:** Easing out the clutch slowly rather than dumping it, so the car does not lurch.
+
+### setpoint filter (input shaping)
+**Meaning:** Reshaping the commanded target before it reaches the controller so that the motion does not excite vibration. Input shaping splits a command into timed pulses that cancel a known oscillation, while a setpoint filter smooths sudden changes.
+**Usage:** "With input shaping the gantry stops without the camera wobbling for a second."
+**Related:** resonance, notch filter, Jerk Limit
+**Plain:** Softening or timing the orders to the robot so it does not start wobbling.
+**Simple:** A crane operator moves in two gentle nudges so the hanging load comes to rest instead of swinging.
+
+### derivative filter
+**Meaning:** A low-pass filter on the derivative term of a PID or PD controller that keeps rapid sensor noise from being amplified into large, jittery commands. Too much filtering adds lag and reduces the damping the term provides.
+**Usage:** "Lower the derivative filter cutoff a bit, the motor is whining from encoder noise."
+**Related:** Derivative Term (D), noise (sensor noise), Low-Pass Filter, phase lag
+**Plain:** Smoothing applied to the part of the controller that watches how fast the error changes, so random jitter does not upset it.
+**Simple:** Judging whether a line is moving faster by watching for a few seconds, not by each tiny shuffle.
+
+### on-target tolerance (settle tolerance)
+**Meaning:** The error band within which a controller or drive reports that a move has finished, often requiring the axis to stay inside it for a set time. Too tight and the program waits or times out, too loose and parts are misplaced.
+**Usage:** "The cycle stalls at every place move, relax the settle tolerance from 0.01 to 0.05 millimeters."
+**Related:** Settling Time, tracking error (following error), goal tolerance, Deadband
+**Plain:** How close is close enough before the robot says it has arrived.
+**Simple:** Parking: you stop adjusting once the car is within the lines, not exactly in the middle.
+
+### velocity feedforward
+**Meaning:** Adding the planned velocity directly to the command of an inner loop, so the drive moves at the right speed without first waiting for a position error to build up. It sharply reduces lag during steady motion.
+**Usage:** "Turn on velocity feedforward and the following error during the sweep almost disappears."
+**Related:** Feedforward Control, Cascade Control, tracking error (following error), Servo Drive
+**Plain:** The motor is told in advance how fast to go instead of only reacting once it has fallen behind.
+**Simple:** Running beside a friend, you match their pace from the start rather than sprinting each time a gap opens.
+
+### friction compensation
+**Meaning:** Adding extra motor torque, estimated from a friction model using the direction and speed of motion, to cancel friction in gears and bearings. It improves accuracy at low speed and makes hand guiding lighter. Overcompensating causes creeping or oscillation.
+**Usage:** "Friction compensation made the arm much easier to guide, but joint four now drifts."
+**Related:** stiction (static friction, Stribeck effect), Viscous Friction, Coulomb Friction, Hand Guiding
+**Plain:** Giving the motor a little extra push to make up for the rubbing inside the joint.
+**Simple:** Leaning slightly harder on a shopping cart with a sticky wheel so it rolls as smoothly as the others.
+
+### load torque
+**Meaning:** The torque that the payload, linkage, gravity and external forces require from a motor at its shaft, after accounting for the gear ratio. Motor and gearbox are sized so continuous and peak load torque stay within their ratings.
+**Usage:** "The load torque at full reach is above the continuous rating, it will overheat."
+**Related:** Gear Ratio, Stall Torque, Thermal Limit, inertia ratio (load-to-motor inertia)
+**Plain:** The twisting effort a motor has to deliver to move or hold what is attached to it.
+**Simple:** Holding a grocery bag close to your body is easy. With your arm stretched out, your shoulder must work far harder.
+
+### inertia ratio (load-to-motor inertia)
+**Meaning:** The moment of inertia of the load, as seen at the motor through the gearing, divided by the motor's own rotor inertia. A high ratio, especially with compliance or backlash, makes a servo axis harder to tune and slower to respond.
+**Usage:** "The inertia ratio is 30 to 1, add a gearbox before you try to raise the gains."
+**Related:** moment of inertia, Gear Ratio, tuning (controller tuning), resonance
+**Plain:** How hard the attached load is to set in motion compared with the motor's own spinning part.
+**Simple:** A small dog pulling a big sled has trouble both getting it going and stopping it neatly.
+
+### autotune (servo autotuning)
+**Meaning:** A drive or flight controller function that moves the axis with test signals, measures the response and calculates controller gains and filters itself. The result is a starting point, and it should be run with the real payload and enough free travel.
+**Usage:** "Run autotune with the gripper mounted, then soften the result if it still rings."
+**Related:** tuning (controller tuning), Relay Auto-Tuning, System Identification, Servo Drive
+**Plain:** The machine wiggles itself, watches what happens and picks its own control settings.
+**Simple:** Noise-canceling headphones play a test sound when you put them on and adjust to your ears.
+
+### electronic gearing (camming)
+**Meaning:** Making one axis follow another in software instead of through mechanical parts. Gearing keeps a fixed ratio between them, while camming maps the master position to follower positions through a table, copying the action of a mechanical cam.
+**Usage:** "The cutter is cammed to the conveyor encoder, so it stays in step at any line speed."
+**Related:** synchronized axes, Coordinated Control, conveyor tracking (line tracking), Servo Drive
+**Plain:** One motor copies the movement of another according to a rule set in software.
+**Simple:** On a tandem bike the pedals are tied by a chain. Here the link is a program, and you can change the rule.
+
+### synchronized axes
+**Meaning:** Several joints or linear axes planned so they start and finish together, with slower ones setting the pace and the others scaled down. In gantries with two motors on one beam, it also means keeping both sides aligned all the time.
+**Usage:** "With synchronized axes the tool goes in a clean line instead of one joint finishing early."
+**Related:** electronic gearing (camming), Time Parameterization, PTP and linear motion (MoveJ, MoveL), gantry robot (gantry system)
+**Plain:** Several motors move in step so they all reach their goals at the same moment.
+**Simple:** Two people carrying a long table walk at the slower one's pace so it does not twist.
+
+### jogging (jog mode)
+**Meaning:** Moving a single joint, axis or the tool in small increments or at low speed by pressing buttons or a joystick, used for setup, teaching points and recovering from faults. Motion stops when the control is released.
+**Usage:** "Jog the tool down in world Z until it just touches the fixture, then save the point."
+**Related:** Teach Pendant, hold-to-run control, touch-up (point teaching), manual mode T1 and T2
+**Plain:** Nudging the robot around by hand controls, a little at a time.
+**Simple:** Tapping the arrow keys to move a picture on screen into exactly the right spot.
+
+### homing switch (limit switch)
+**Meaning:** A sensor or switch at a known place on an axis. A homing switch gives the position reference after power-up, and a limit switch marks the end of travel and stops motion before hitting the mechanical stop. One device sometimes does both.
+**Usage:** "The printer grinds into the frame, check the wiring of that limit switch."
+**Related:** Homing, Zero Position, soft limits, Incremental Encoder
+**Plain:** A small switch that tells the machine it has reached a certain spot or the end of its path.
+**Simple:** Reversing until your tire gently touches the curb tells you exactly where you are.
+
+### soft limits
+**Meaning:** Position boundaries set in software that an axis or tool may not cross, checked before and during motion. They sit inside the hard stops and limit switches, are only valid after homing, and are not a certified safety function unless implemented as one.
+**Usage:** "The move was rejected because the goal is past the soft limits on joint five."
+**Related:** Joint Limit, homing switch (limit switch), Safely Limited Position (SLP), Virtual Barrier
+**Plain:** Invisible end points programmed into the robot so it turns back before hitting anything solid.
+**Simple:** You stop filling the tank a bit before the brim, by your own rule, long before it overflows.
+
+### balance control
+**Meaning:** Keeping a legged or two-wheeled robot upright by adjusting wheel motion, ankle torque, body posture or foot placement based on estimated tilt and motion. It runs fast, because an upright body starts falling on its own.
+**Usage:** "Balance control recovers from a shove by stepping, not just by stiffening the ankles."
+**Related:** inverted pendulum (cart-pole, self-balancing robot), zero moment point (ZMP), IMU (Inertial Measurement Unit), footstep planning
+**Plain:** What keeps a walking or two-wheeled robot from toppling over.
+**Simple:** Balancing a broom on your palm, you keep moving your hand under it as it starts to tip.
+
+### thrust vectoring
+**Meaning:** Steering a vehicle by changing the direction its thrust points, using tilting rotors, gimbaled nozzles or movable vanes. It lets some drones and underwater robots push sideways or turn without first tilting the whole body.
+**Usage:** "With tilting motors and thrust vectoring the drone can hover level while pushing against the wall."
+**Related:** motor mixing (control allocation), attitude control, overactuated robot
+**Plain:** Aiming the push of a propeller or jet in different directions to steer.
+**Simple:** Pointing a garden hose sideways pushes your hand the other way. Change the aim and the push changes.
+
+### altitude hold
+**Meaning:** A flight mode in which the drone keeps its height automatically, using a barometer, rangefinder or GNSS, while the pilot still controls the horizontal motion. It may drift sideways, and near the ground or indoors the height reading can be disturbed.
+**Usage:** "Altitude hold is jumping indoors, the barometer reacts to the prop wash."
+**Related:** position hold (loiter), barometer (barometric altimeter), flight controller (autopilot, PX4, ArduPilot)
+**Plain:** The drone stays at the same height by itself while you steer it around.
+**Simple:** Cruise control keeps a car's speed while you still turn the wheel. Here the height is what stays fixed.
+
+### position hold (loiter)
+**Meaning:** A flight mode that keeps a drone over one spot and at one height, correcting for wind using GNSS, optical flow or other position estimates. Moving the sticks shifts the target, and releasing them makes it hold again. Fixed-wing aircraft loiter by circling.
+**Usage:** "Switch to loiter if you lose orientation, it will just sit there."
+**Related:** altitude hold, Visual Odometry, RTK GNSS (real-time kinematic positioning), return to home (RTH)
+**Plain:** The drone stays put in the air even when the wind pushes it.
+**Simple:** A swimmer treading water in a river, constantly stroking just enough to stay next to the same tree.
+
+### stabilized mode (angle mode)
+**Meaning:** A flight mode where stick position sets the tilt angle of the drone, and releasing the sticks returns it to level. The controller limits the angle but does not hold position, so the drone still drifts with wind and momentum.
+**Usage:** "Start beginners in angle mode, letting go at least puts the quad flat again."
+**Related:** rate mode (acro mode), attitude control, position hold (loiter)
+**Plain:** The drone flattens itself out when you let go of the controls. It may still slide sideways.
+**Simple:** A rocking chair returns to upright when you stop leaning.
+
+### rate mode (acro mode)
+**Meaning:** A flight mode where the sticks command how fast the drone rotates about each axis, and it keeps whatever angle it has when the sticks are centered. There is no self-leveling, which allows flips and racing but needs practice.
+**Usage:** "In acro mode the quad stays tilted until you correct it yourself."
+**Related:** stabilized mode (angle mode), Gyroscope, yaw control
+**Plain:** The controls set how fast the drone turns, and it never straightens itself up for you.
+**Simple:** An office swivel chair: you spin it, and it stays facing wherever it stopped instead of turning back.
+
+### yaw control
+**Meaning:** Controlling a robot's rotation about its vertical axis, which is its heading. A multirotor does it by speeding up the rotors spinning one way and slowing the others, and a differential drive by running its wheels at different speeds.
+**Usage:** "Yaw control is drifting, recalibrate the magnetometer away from the steel table."
+**Related:** Roll Pitch Yaw (RPY), attitude control, Magnetometer, motor mixing (control allocation)
+**Plain:** Controlling which way the robot faces, turning left or right on the spot.
+**Simple:** Shaking your head to say no turns your face left and right without tilting it.
+
+### arming (motor arming)
+**Meaning:** A deliberate step that enables a drone's motors to spin, done by a switch or stick combination after pre-arm checks pass. While disarmed, throttle input does nothing. Treat an armed vehicle as live and keep people clear of the propellers.
+**Usage:** "It refuses arming because the compass check fails next to the car."
+**Related:** kill switch (RC kill), ESC (Electronic Speed Controller), flight controller (autopilot, PX4, ArduPilot), Power-On Self-Test (POST)
+**Plain:** An extra confirmation before the propellers are allowed to turn, so they do not start by accident.
+**Simple:** A gas stove knob you must push in before turning it, so a bump does not light the flame.
+
+### fault-tolerant control
+**Meaning:** Control that keeps a robot stable and useful after an actuator or sensor fails, by detecting the fault and redistributing the work or switching estimator or controller. A hexacopter, for example, may continue with reduced maneuverability after losing a motor.
+**Usage:** "The fault-tolerant controller gave up yaw so the drone could still land level."
+**Related:** fault detection and isolation (FDI), Fail-Operational, Redundancy, motor mixing (control allocation)
+**Plain:** The robot keeps itself under control even when one of its parts stops working.
+**Simple:** A rower with one broken oar adjusts the strokes to still reach the shore, just less gracefully.
+
+### event-triggered control
+**Meaning:** Control that computes or sends a new command only when a condition is met, such as the error growing past a threshold, instead of on a fixed clock. It saves computation and network traffic in multi-robot and wireless setups.
+**Usage:** "With event-triggered control the robots only transmit when their state actually changes enough."
+**Related:** control loop, Deadband, Sample Time, decentralized control (distributed coordination)
+**Plain:** The controller acts when something needs attention, not on a fixed schedule.
+**Simple:** You water a plant when the soil feels dry rather than every day at noon.
+
+### learning-based control
+**Meaning:** Control in which part of the controller or model is learned from data, such as a network that predicts unmodeled friction or a trained locomotion policy. It handles effects that are hard to model, but its behavior outside the training conditions is harder to guarantee.
+**Usage:** "Learning-based control fixed the slip on gravel, but we keep a hard torque limit around it."
+**Related:** residual policy learning, Simulation-to-Real Transfer (Sim2Real), Adaptive Control, Domain Randomization
+**Plain:** Instead of writing every rule by hand, parts of the robot's control are learned from examples or practice.
+**Simple:** You learn to ride a bike by trying and wobbling, not by solving the physics first.
+
+### Lyapunov function
+**Meaning:** A scalar function of the robot's state, like an energy, that is positive away from the goal and shown to keep decreasing under the controller. Finding one proves stability without solving the motion equations.
+**Usage:** "We can't find a Lyapunov function for the switching case, so that part is only tested, not proven."
+**Related:** Lyapunov Stability, Stability, control barrier function (CBF), sliding mode control
+**Plain:** A mathematical score of how far from rest a system is. If the score can only go down, the system will settle.
+**Simple:** A marble in a bowl keeps losing height as it rolls, so you know it will end up near the bottom.
+
+### minimum-phase (non-minimum phase)
+**Meaning:** A property of a system's zeros and delays. A non-minimum-phase system, such as one with a right half-plane zero, can first move the wrong way before heading to the target, which limits how aggressive the controller can be.
+**Usage:** "The balancing robot is non-minimum phase: to drive forward it first rolls back a little."
+**Related:** Zero, Transfer Function, Bandwidth, inverted pendulum (cart-pole, self-balancing robot)
+**Plain:** Some systems first go in the opposite direction before doing what you asked. That makes them harder to control.
+**Simple:** To turn a bicycle left, riders first nudge the handlebar slightly right so the bike leans into the turn.
+
+### separation principle
+**Meaning:** A result for linear systems stating that the state estimator and the state feedback can be designed independently and then combined, with stability preserved. In LQG it justifies pairing a Kalman filter with LQR. It does not generally hold for nonlinear robots.
+**Usage:** "By the separation principle we tune the filter and the regulator apart, then check the combined margins."
+**Related:** Observer, Linear Quadratic Gaussian (LQG), State Feedback, Kalman Filter
+**Plain:** In simple cases you can design the part that guesses the robot's state and the part that steers it separately.
+**Simple:** One person reads the map and another drives. Each can practice their job alone, then team up.
+
+### noise covariance tuning
+**Meaning:** Choosing the process and measurement noise matrices of a Kalman filter, which set how much it trusts its motion model versus each sensor. Wrong values make the estimate either jumpy or sluggish and overconfident.
+**Usage:** "The pose snaps to every GPS fix, that's noise covariance tuning, raise the measurement noise."
+**Related:** Extended Kalman Filter (EKF), Covariance, robot_localization (EKF node), noise (sensor noise)
+**Plain:** Telling the filter how much to believe each source of information.
+**Simple:** Asking for directions, you weigh a local's answer more heavily than a guess from another tourist.

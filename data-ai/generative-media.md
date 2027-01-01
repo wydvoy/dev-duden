@@ -671,3 +671,437 @@
 **Related:** watermarking, content credentials, deepfake, AI-generated content disclosure
 **Plain:** An invisible mark that shows a picture or sound was made with certain AI tools.
 **Simple:** The hidden thread in a banknote: you do not see it, but the machine does.
+
+### video generation (AI video)
+**Meaning:** Producing video clips with generative models from a text prompt, a starting image, reference material or existing footage. Keeping objects, faces and motion consistent across frames is the hard part, and longer clips cost much more compute.
+**Usage:** "Generate the still first and animate it, that's easier to control than pure text to video."
+**Related:** image-to-video, diffusion model, temporal consistency, prompt
+**Plain:** AI that makes short videos from a written description or a picture.
+**Simple:** Describe "a paper boat drifting down a rainy street" and get a moving clip of it without a camera.
+
+### prompt weighting (attention weighting)
+**Meaning:** Raising or lowering the influence of particular words in an image generation prompt, often written like (red scarf:1.3) in Stable Diffusion interfaces. The syntax depends on the tool, and extreme weights distort the image.
+**Usage:** "The hat keeps disappearing, bump its weight a little."
+**Related:** negative prompt, classifier-free guidance, text encoder, AUTOMATIC1111
+**Plain:** Telling an image maker which words in your description matter more.
+**Simple:** Like underlining "no nuts" on an order so the cook doesn't overlook it.
+
+### aspect ratio (image aspect ratio)
+**Meaning:** The proportion of width to height requested from an image or video generator, such as 1:1 or 16:9. Many models work best near the shapes they were trained on, and unusual ratios can cause repeated subjects or odd framing.
+**Usage:** "At that very wide ratio we get two heads, generate closer to square and outpaint."
+**Related:** resolution, outpainting, aspect ratio bucketing, latent space
+**Plain:** The shape of a picture, such as square, wide like a film screen or tall like a phone.
+**Simple:** A panorama and a passport photo show very different things, even of the same person.
+
+### CFG rescale (oversaturation fix)
+**Meaning:** A correction that rescales the guided prediction in a diffusion model so high classifier-free guidance doesn't inflate its variance. It reduces overexposed, oversaturated results, and is mainly used with models trained with v-prediction and zero terminal SNR.
+**Usage:** "At high guidance this v-prediction checkpoint gives blown-out highlights and neon colors, add CFG rescale."
+**Related:** classifier-free guidance, burnt image, diffusion model, v-prediction
+**Plain:** A setting that tames colors that become too strong when the AI is pushed hard to follow your description.
+**Simple:** Turning the volume up for clarity, then adding a limiter so the speakers don't distort.
+
+### burnt image (overcooked image)
+**Meaning:** A generated image with crushed contrast, neon colors and crunchy artifacts, typically from too high guidance, an adapter applied too strongly or a model overtrained during fine-tuning.
+**Usage:** "These look burnt, lower the guidance scale or the LoRA strength."
+**Related:** classifier-free guidance, CFG rescale, LoRA, overfitting
+**Plain:** An AI picture that looks harsh and overdone, with colors that are far too strong.
+**Simple:** Like a photo with every filter slider pushed to the maximum.
+
+### extra fingers (anatomy errors)
+**Meaning:** Typical defects in generated pictures of people, such as wrong finger counts, fused limbs or mismatched eyes. Small, complex body parts are hard for models, and inpainting, detail passes, pose guidance and newer models reduce the problem.
+**Usage:** "Great composition, but count the fingers before it goes on the landing page."
+**Related:** inpainting, ADetailer, ControlNet, artifacts
+**Plain:** Mistakes where AI draws hands or bodies wrongly, such as a hand with six fingers.
+**Simple:** An artist who has seen many hands but never counted them sketches one with an extra finger.
+
+### hires fix (two-pass generation)
+**Meaning:** Generating an image at the model's comfortable resolution, upscaling it, then running a second denoising pass at low to moderate strength to add detail. It avoids the duplicated subjects that direct high-resolution generation can produce.
+**Usage:** "Turn on hires fix with low denoising so the face doesn't change."
+**Related:** upscaling, denoising strength, image-to-image, resolution
+**Plain:** The picture is first made small, then enlarged and touched up with more detail.
+**Simple:** A painter sketches the whole scene small, copies it onto a big canvas and then paints the fine parts.
+
+### ADetailer (face detailer)
+**Meaning:** An extension for Stable Diffusion web UIs that detects faces, hands or people in a generated image, then inpaints each region at higher effective resolution and pastes it back. Other tools offer similar detailer nodes.
+**Usage:** "Faces in the crowd shots are mush, run them through ADetailer."
+**Related:** inpainting, object detection, AUTOMATIC1111, hires fix
+**Plain:** An add-on that finds faces or hands in an AI picture and redraws them more carefully.
+**Simple:** Like a retoucher who zooms in on each face, fixes it and zooms out again.
+
+### regional prompting
+**Meaning:** Assigning different prompts to different parts of an image using masks, boxes or columns, so attributes don't bleed between subjects. It is available through extensions and custom nodes in local tools.
+**Usage:** "Use regional prompting so the blue jacket stays on the left person."
+**Related:** inpainting, attention mask, attribute bleeding, ComfyUI
+**Plain:** Giving separate instructions for different areas of one picture.
+**Simple:** Telling a painter "castle on the left, forest on the right" by pointing at each half of the canvas.
+
+### LyCORIS (LoHa, LoKr)
+**Meaning:** A project and family of adapter methods for fine-tuning image models beyond plain LoRA. LoHa uses Hadamard products and LoKr Kronecker products to represent weight changes compactly, and tool support for them varies.
+**Usage:** "The LoKr file is tiny, but check that our inference tool can load it."
+**Related:** LoRA, adapter, fine-tuning, checkpoint
+**Plain:** Other kinds of small add-on files that teach an image model a new style or subject.
+**Simple:** Like different ways of zipping the same changes: one may pack smaller, but your program must be able to open it.
+
+### AUTOMATIC1111 (Stable Diffusion web UI, Forge)
+**Meaning:** A popular open-source browser interface for running Stable Diffusion locally, known by its author's username, with many extensions. Forge is a fork focused on better memory use and speed. Newer model families often get support elsewhere first.
+**Usage:** "The old workflow lives in A1111, but we're rebuilding it in ComfyUI."
+**Related:** Stable Diffusion, ComfyUI, checkpoint, LoRA
+**Plain:** A free program with a web page interface for making AI pictures on your own computer.
+**Simple:** A control panel with sliders and buttons for an image model that would otherwise need code.
+
+### Civitai
+**Meaning:** A community website where people share image and video models, LoRAs and other adapters with example outputs and prompts. Check each item's license and origin before use, and expect changing content rules.
+**Usage:** "I found a style LoRA on Civitai, but its license rules out our commercial project."
+**Related:** LoRA, checkpoint, safetensors, model license
+**Plain:** A website where people share add-ons and models for making AI pictures.
+**Simple:** Like a recipe sharing site: anyone can upload, so you read the notes and ratings before trying one.
+
+### Midjourney
+**Meaning:** A commercial, hosted image generation service known for a polished default look. People use it through its website or Discord, steering results with prompts, reference images and parameters, and it also offers short video generation.
+**Usage:** "We mocked up the mood board in Midjourney before briefing the illustrator."
+**Related:** text-to-image, prompt, style reference, diffusion model
+**Plain:** A paid online service that creates artistic pictures from written descriptions.
+**Simple:** Type "a lighthouse in a teacup, oil painting" and get several finished pictures to choose from.
+
+### DALL-E and GPT Image
+**Meaning:** OpenAI's image generation models. DALL-E was the earlier series and has been retired. The GPT Image models succeeded it, with stronger instruction following, editing from input images and better text rendering.
+**Usage:** "That script fails because it still calls DALL-E, switch it to a GPT Image model."
+**Related:** text-to-image, image editing, multimodal model, model deprecation
+**Plain:** AI picture makers from OpenAI, the company behind ChatGPT. GPT Image is the newer one that replaced DALL-E.
+**Simple:** Ask for a birthday card with a name written on it, then say "make the balloons green", and it edits the picture.
+
+### Imagen and Nano Banana (Google image models)
+**Meaning:** Google's image models. Imagen is the earlier text-to-image family, which Google has shut down in its APIs, and Nano Banana is the nickname of the Gemini image models that generate and edit pictures through conversation.
+**Usage:** "The Imagen calls stopped working, move them to a Gemini image model. The request format is different."
+**Related:** Gemini, text-to-image, image editing, model deprecation
+**Plain:** Google's AI picture tools. The newer one, nicknamed Nano Banana, lets you change a picture just by saying what you want.
+**Simple:** Upload a photo, say "put this sofa in a bright room", and get the edited picture back.
+
+### Adobe Firefly
+**Meaning:** Adobe's generative AI models and app for images, video and audio, also built into tools such as Photoshop for features like Generative Fill. Adobe markets its own models as trained on licensed and public domain content.
+**Usage:** "Use Generative Fill to extend the background, the banner needs to be wider."
+**Related:** inpainting, outpainting, text-to-image, Photoshop
+**Plain:** AI features from Adobe that create or change pictures inside its design programs.
+**Simple:** Circle an unwanted trash can in a photo and the program fills the spot with matching pavement.
+
+### Ideogram
+**Meaning:** A commercial image generator known for rendering readable text inside images, which makes it popular for posters, logos and layouts. It is used through a web app or an API.
+**Usage:** "Try Ideogram for the poster draft, the headline has to be spelled right."
+**Related:** text-to-image, text rendering, prompt, DALL-E and GPT Image
+**Plain:** An online AI picture maker that is good at putting correctly written words into images.
+**Simple:** Ask for a café sign saying "Open Late" and the letters actually spell it.
+
+### Sora
+**Meaning:** OpenAI's family of text-to-video models, which drew wide attention for realistic, coherent clips. A later version added sound and came with its own app. OpenAI discontinued both the Sora app and the API in 2026.
+**Usage:** "Our clip pipeline used the Sora API, so we had to move to another video model."
+**Related:** video generation, diffusion transformer, Veo, model deprecation
+**Plain:** OpenAI's AI that made videos from written descriptions. The company has since shut the service down.
+**Simple:** You typed "a dog surfing at sunset" and got a short film of it.
+
+### Veo
+**Meaning:** Google's family of video generation models, which create clips from text or images. Since Veo 3 they can also generate synchronized sound, including dialogue and effects. In the Gemini app, Google has moved to the newer Gemini Omni models for video.
+**Usage:** "Put the line of dialogue in the prompt, Veo generates the voice with the picture."
+**Related:** video generation, image-to-video, Gemini, lip sync
+**Plain:** Google's AI that makes short videos, with sound, from a description or a picture.
+**Simple:** Ask for a blacksmith at work and you see the sparks and hear the hammer.
+
+### Runway
+**Meaning:** A company and web platform offering its own video generation models and AI editing tools, aimed at creators and production teams. Users generate from text or images, and can transform existing footage.
+**Usage:** "We did the background replacement in Runway instead of reshooting."
+**Related:** video generation, image-to-video, video-to-video, visual effects
+**Plain:** An online service for making and editing videos with AI.
+**Simple:** An editing studio in the browser where you can ask for a sunny scene to become a snowy one.
+
+### Kling
+**Meaning:** A video generation model family and service from the Chinese company Kuaishou, offering text-to-video and image-to-video with controls such as start and end frames and motion guidance.
+**Usage:** "Give Kling the first and last frame and let it animate the transition."
+**Related:** video generation, image-to-video, keyframe, motion control
+**Plain:** A popular AI service that turns descriptions or pictures into short videos.
+**Simple:** Show it a closed flower and an open one, and it fills in the blooming.
+
+### Wan and HunyuanVideo (open video models)
+**Meaning:** Video generation model families from Alibaba (Wan) and Tencent (HunyuanVideo) with openly released weights for some versions, so they can run locally or be fine-tuned. Licenses differ, not every version is downloadable, and they need a capable GPU.
+**Usage:** "We run Wan in ComfyUI on our own card, so no footage leaves the building."
+**Related:** open-weight model, video generation, ComfyUI, LoRA
+**Plain:** AI video makers that you can download in some versions and run on your own powerful computer.
+**Simple:** Like owning the camera instead of booking a studio: more setup, but you control everything.
+
+### Suno and Udio
+**Meaning:** Commercial AI music services that generate songs with vocals and lyrics from text prompts. Record labels have sued both, and some labels have since settled and signed licensing deals. These deals can restrict downloads and usage rights, so check the current terms.
+**Usage:** "We used Suno for the placeholder track, but check the license before it ships in the game."
+**Related:** music generation, text-to-speech, model license, copyright
+**Plain:** Online services that make complete songs, singing included, from a short description.
+**Simple:** Type "cheerful folk song about a lost sock" and hear it sung a moment later.
+
+### ElevenLabs
+**Meaning:** A company offering AI voice services through a web app and API: text-to-speech, voice cloning, dubbing, speech-to-text, sound and music generation and conversational voice agents. Cloning a voice requires the speaker's consent.
+**Usage:** "Stream the ElevenLabs audio as it arrives so the agent starts talking sooner."
+**Related:** text-to-speech, voice cloning, latency, voice agent
+**Plain:** An online service that reads text aloud in very natural artificial voices and can copy a voice with permission.
+**Simple:** Paste in a script and get a narrator reading it, without booking a recording studio.
+
+### talking head (lip sync, AI avatar)
+**Meaning:** Generated or edited video of a face or presenter whose mouth and expressions match an audio track, driven from a photo, a clip or a digital avatar. Used for training videos and localization, with consent and disclosure concerns about deepfakes.
+**Usage:** "The avatar's lips lag behind the audio, re-run the lip sync step."
+**Related:** text-to-speech, deepfake, AI dubbing, video generation
+**Plain:** A video of a face that appears to speak the given words, made or altered by AI. Lip sync means the mouth matches the sound.
+**Simple:** A still portrait is made to read your announcement, with its mouth moving in time.
+
+### AI dubbing
+**Meaning:** Automatically translating the speech in audio or video into another language and voicing it, often keeping the original speaker's voice and timing. A pipeline typically does transcription, translation and speech synthesis, sometimes with lip sync, and benefits from human review.
+**Usage:** "AI dubbing got the tutorial into Spanish quickly, but a native speaker should check the product terms."
+**Related:** speech-to-text, machine translation, voice cloning, talking head
+**Plain:** AI replaces the spoken words in a video with another language, trying to sound like the same person.
+**Simple:** Your cooking video now speaks Japanese, still in a voice like yours and at the same moments.
+
+### motion transfer (motion control)
+**Meaning:** Generating a video in which a chosen character performs the movements from a separate driving clip. The model reads pose or motion from the clip and applies it to the character from a reference image, while trying to keep that character's looks.
+**Usage:** "Film yourself doing the wave, then use motion transfer to put it on the mascot."
+**Related:** video-to-video, reference image, pose estimation, ControlNet
+**Plain:** You record a movement once and an AI makes a different character do exactly that movement.
+**Simple:** A puppet copying your arm movements: you wave, and the cartoon fox in the picture waves the same way.
+
+### camera control (camera motion prompt)
+**Meaning:** Telling a video model how the viewpoint should move, such as a pan, zoom, orbit or slow push-in. This is done with words in the prompt or, in some tools, with preset moves or an explicit camera path.
+**Usage:** "Add a slow dolly in to the prompt, otherwise the camera just drifts around."
+**Related:** storyboard (shot list prompting), multi-shot generation, text-to-video
+**Plain:** You tell the video AI how the imaginary camera should move, for example closer to a face or around an object.
+**Simple:** Like directing a camera operator: "walk slowly toward the door" gives a different shot than "circle around the car".
+
+### storyboard (shot list prompting)
+**Meaning:** A plan that breaks a generated video into numbered shots, each with its own framing, action and length, often with a key image per shot. The plan is used as prompts or start frames so the pieces fit together.
+**Usage:** "Write the storyboard first, then we generate each shot from its own keyframe."
+**Related:** multi-shot generation, camera control (camera motion prompt), image-to-video
+**Plain:** Before making the video, you write down or sketch what each scene should show, in order.
+**Simple:** A comic strip drawn before filming: panel one shows the door, panel two the hand on the handle, panel three the dark room.
+
+### multi-shot generation
+**Meaning:** Producing a video with several cuts or scenes in one generation, where characters, setting and style should stay the same from shot to shot. Models differ widely in how well they hold that consistency.
+**Usage:** "Use multi-shot generation for the teaser so the hero doesn't change face between cuts."
+**Related:** storyboard (shot list prompting), character consistency, text-to-video
+**Plain:** The AI makes one video with several different camera shots, and the same person should still look the same in all of them.
+**Simple:** One request gives a short scene: a wide view of a street, then a close-up of the same woman in the same red coat.
+
+### video-to-video
+**Meaning:** Using a model to change existing footage, for example restyling it, replacing an object or changing the weather, while keeping the original timing and motion to some degree.
+**Usage:** "Run the phone clip through video-to-video and turn it into a clay animation."
+**Related:** image-to-image, motion transfer (motion control), temporal consistency
+**Plain:** You give the AI a video and ask it to change how it looks, while what happens in it stays roughly the same.
+**Simple:** Your dog running in the garden becomes a cartoon dog running in a cartoon garden, with the same jumps at the same moments.
+
+### latent interpolation (latent walk)
+**Meaning:** Moving in small steps between two points in a model's latent space, such as two noise seeds or two prompt embeddings, and generating an image at each step. The result is a gradual blend, useful for animations and for inspecting what the model has learned.
+**Usage:** "Interpolate between the two seeds and we get a smooth morph for the intro."
+**Related:** latent space, seed, embedding, VAE (variational autoencoder)
+**Plain:** The AI makes a series of in-between pictures that slowly turn one picture into another. Latent space is the model's internal map of possible images.
+**Simple:** Like a dimmer between two lamps: turn it slowly and one picture fades into a related one, with new in-between shapes.
+
+### feathering (mask blur)
+**Meaning:** Softening the edge of an inpainting or compositing mask so that changed pixels mix gradually with the original ones. Without it, edited areas often show a visible seam.
+**Usage:** "Bump the mask blur a bit, you can see a hard line around the new sky."
+**Related:** inpainting, mask, outpainting, background removal (matting)
+**Plain:** Making the border of an edited area soft, so you can't tell where the change starts.
+**Simple:** Blending a dab of paint with your finger, so the fresh color fades into the old one with no sharp edge.
+
+### alpha channel (transparent output)
+**Meaning:** A fourth value per pixel that stores how opaque it is. Many image models only output red, green and blue, so transparent assets need a model built for it or a separate background removal step.
+**Usage:** "The generator gave us a white box around the icon, there's no alpha channel."
+**Related:** background removal (matting), PNG, mask
+**Plain:** Extra information in an image that says which parts are see-through. Many AI image tools can't create it directly.
+**Simple:** A sticker with a clear backing versus a photo on white paper: only the sticker lets the surface behind show through.
+
+### background removal (matting)
+**Meaning:** Separating a subject from its background with a model that predicts, for every pixel, whether it belongs to the subject. Matting estimates partial transparency too, which matters for hair, fur, smoke and glass.
+**Usage:** "Run background removal on the product shots before we place them on the new template."
+**Related:** alpha channel (transparent output), image segmentation, mask
+**Plain:** Cutting the person or object out of a picture so you can put it somewhere else. Matting also handles half see-through edges like hair.
+**Simple:** Cutting a figure out of a magazine with scissors, except the software can also keep the single loose hairs.
+
+### Gaussian splatting (3DGS)
+**Meaning:** A way of representing a 3D scene as many soft, colored, semi-transparent ellipsoids optimized from photos or video frames. It renders new viewpoints quickly and is used to capture real places and objects.
+**Usage:** "Walk around the statue with your phone and we'll train a splat from the frames."
+**Related:** NeRF (neural radiance field), photogrammetry, 3D generation
+**Plain:** Software builds a 3D view of a real place from many photos, using lots of tiny soft colored blobs. You can then look around it from new angles.
+**Simple:** A scene painted with millions of fuzzy dots floating in space, which together look like your living room from any side.
+
+### waveform
+**Meaning:** Audio stored as a long series of amplitude values, one per sample, showing how air pressure changes over time. Speech and music models either work on it directly or first convert it into spectrograms or tokens.
+**Usage:** "Plot the waveform, I think the recording is clipping at the loud parts."
+**Related:** sample rate (audio sample rate), spectrogram, neural audio codec (audio tokens, EnCodec)
+**Plain:** The raw shape of a sound over time: how strong the signal is at each tiny moment.
+**Simple:** The wiggly line in a voice memo app, tall where you shout and nearly flat where you pause.
+
+### spectrogram
+**Meaning:** A two-dimensional view of audio showing how strong each frequency is at each moment. Many speech and sound models take a variant of it, such as the mel spectrogram, as input or predict it as output.
+**Usage:** "The model expects log-mel spectrograms, not raw audio."
+**Related:** waveform, sample rate (audio sample rate), speech-to-text (ASR)
+**Plain:** A picture of sound that shows which high and low pitches are present as time passes.
+**Simple:** Like sheet music drawn by a machine: left to right is time, bottom to top is pitch, and brighter spots are louder.
+
+### sample rate (audio sample rate)
+**Meaning:** The number of audio measurements taken per second, given in hertz. A speech or audio model is trained for a certain rate, so input at another rate must be resampled first or quality and transcripts suffer.
+**Usage:** "The phone audio is 8 kHz and the model wants 16, resample it before transcription."
+**Related:** waveform, spectrogram, voice activity detection (VAD)
+**Plain:** How many times per second a recording measures the sound. The AI needs the same number it learned with.
+**Simple:** A flipbook drawn at ten pages per second looks wrong if you flip it at twenty: everything runs twice as fast.
+
+### neural audio codec (audio tokens, EnCodec)
+**Meaning:** A neural network that compresses audio into a sequence of discrete codes and rebuilds sound from them. Generative speech and music models can then predict these codes the way a language model predicts text tokens. EnCodec is a well-known example.
+**Usage:** "The TTS model generates codec tokens, and the decoder turns them back into a waveform."
+**Related:** waveform, token, text-to-speech (TTS), autoencoder
+**Plain:** A tool that turns sound into a short list of numbers and back again, so an AI can write sound the way it writes text.
+**Simple:** Building blocks for sound: a recording becomes a row of numbered pieces, and snapping them together again replays it almost unchanged.
+
+### SSML (Speech Synthesis Markup Language)
+**Meaning:** An XML-based markup language for telling a speech synthesizer how to read text, with tags for pauses, emphasis, speed and pronunciation. Support for individual tags differs between voice providers.
+**Usage:** "Add a break tag after the order number so the voice doesn't rush on."
+**Related:** text-to-speech (TTS), grapheme-to-phoneme (G2P, phonemes), voice agent
+**Plain:** Little instructions written into the text that tell a computer voice where to pause or how to say a word.
+**Simple:** Like stage directions in a script: the actor reads the line and also sees "pause here" and "say this slowly".
+
+### grapheme-to-phoneme (G2P, phonemes)
+**Meaning:** Converting written letters into phonemes, the sound units of a language, before or inside speech synthesis. It decides how names, abbreviations and words with several readings are pronounced.
+**Usage:** "The voice mangles our product name, so add a phoneme override for G2P."
+**Related:** text-to-speech (TTS), SSML (Speech Synthesis Markup Language), pronunciation dictionary
+**Plain:** The step where a computer works out how a written word should sound.
+**Simple:** "Read" sounds different in "I will read" and "I have read". This step picks the right sound before the voice speaks.
+
+### mean opinion score (MOS)
+**Meaning:** The average of ratings, usually from 1 to 5, that human listeners give to audio samples for quality or naturalness. Scores from separate tests are hard to compare because listeners and instructions differ.
+**Usage:** "The new voice scores higher MOS than the old one in the same listening test."
+**Related:** text-to-speech (TTS), human evaluation, A/B testing
+**Plain:** People listen to samples and give grades, and the grades are averaged into one number.
+**Simple:** Ten listeners rate a computer voice from 1 to 5, like star reviews, and the average is its score.
+
+### voice activity detection (VAD)
+**Meaning:** Deciding which parts of an audio stream contain speech and which are silence or noise. It is used to cut audio before transcription and, in voice assistants, to notice when the user starts or stops talking.
+**Usage:** "Tune the VAD, the bot cuts people off whenever they pause to think."
+**Related:** speech-to-text (ASR), wake word (keyword spotting), turn detection
+**Plain:** Software that notices whether someone is talking right now or whether it's just silence or background noise.
+**Simple:** An automatic light that reacts to movement, but for voices: it switches on when you speak and off when you stop.
+
+### wake word (keyword spotting)
+**Meaning:** A short phrase that a small, always listening model detects on the device to start a voice assistant. Only after detection is the following audio processed by the larger speech system.
+**Usage:** "The wake word model fires on TV dialog, so we need more negative samples."
+**Related:** voice activity detection (VAD), on-device inference, speech-to-text (ASR)
+**Plain:** The special phrase that tells a voice assistant to start listening to your request.
+**Simple:** Like a dog that ignores all the chatter in a room but looks up as soon as it hears its name.
+
+### forced alignment (word timestamps)
+**Meaning:** Matching a known transcript to its audio to find when each word or sound starts and ends. It is used for subtitles, karaoke highlighting and for preparing speech training data.
+**Usage:** "Run forced alignment on the script and the voiceover so the captions land on the right words."
+**Related:** speech-to-text (ASR), speaker diarization, subtitles
+**Plain:** The computer already has the words and the recording, and works out at which second each word is said.
+**Simple:** Following a song's lyrics sheet with your finger and noting the time when each word is sung.
+
+### source separation (stem splitting, Demucs)
+**Meaning:** Splitting a mixed recording into its parts, such as vocals, drums, bass and other instruments, using a trained model. Demucs is a widely used open model for this.
+**Usage:** "Separate the stems first, the transcription gets confused by the music behind the speaker."
+**Related:** spectrogram, waveform, speech enhancement
+**Plain:** Software takes a finished song or recording and pulls the singing and the instruments apart again.
+**Simple:** Like getting the flour, eggs and sugar back out of a cake, which software can roughly do with a song.
+
+### echo cancellation
+**Meaning:** Removing the assistant's own played audio from the microphone signal, so a voice agent doesn't transcribe itself or think the user is interrupting. It compares what was sent to the speaker with what the microphone picks up.
+**Usage:** "Without echo cancellation the bot hears its own answer and starts replying to itself."
+**Related:** voice activity detection (VAD), voice agent, barge-in
+**Plain:** The system takes its own voice out of what the microphone hears, so it only reacts to you.
+**Simple:** You know what you just shouted into a canyon, so you can ignore it coming back and listen for your friend's answer.
+
+### FID (Fréchet inception distance)
+**Meaning:** A score for image generators that compares the statistics of features from many real and many generated images, taken from a pretrained vision network. Lower is better. It depends on sample size and preprocessing, so compare only runs set up the same way.
+**Usage:** "FID dropped after the longer run, but check the samples by eye too."
+**Related:** LPIPS (perceptual similarity), CLIP score, diffusion model
+**Plain:** A number showing how much a large batch of AI pictures resembles a large batch of real ones. Smaller means closer.
+**Simple:** Comparing two big photo piles by their overall mix of colors, shapes and subjects, not picture by picture.
+
+### LPIPS (perceptual similarity)
+**Meaning:** Learned Perceptual Image Patch Similarity, a distance between two images computed from the features of a neural network and calibrated on human judgments. Lower values mean the images look more alike to people.
+**Usage:** "LPIPS is a better check for the upscaler than pixel error, which rewards blur."
+**Related:** FID (Fréchet inception distance), PSNR, SSIM
+**Plain:** A measure of how different two pictures look to a person, not just how many dots differ.
+**Simple:** Shifting a photo by one pixel changes many dots but looks the same to you, and this measure mostly agrees with you.
+
+### training captions (image tagging)
+**Meaning:** The text paired with each image in a dataset for training or fine-tuning an image model, written as sentences or tag lists, by hand or with a captioning model. What the captions mention shapes what can later be controlled by prompts.
+**Usage:** "Caption the background in every shot, or the LoRA will think the beige wall is part of the character."
+**Related:** LoRA, fine-tuning, CLIP, regularization images (class images)
+**Plain:** Short descriptions attached to training pictures so the AI learns which words go with which things it sees.
+**Simple:** Labeling photos in an album: "red bike, in front of a brick wall" teaches that the bike and the wall are separate things.
+
+### regularization images (class images)
+**Meaning:** Extra images of the general class, such as many different dogs, trained alongside the few photos of one specific subject. They reduce the chance that the model forgets what the class looks like and turns every dog into yours.
+**Usage:** "Add class images, right now every man in the output has the client's face."
+**Related:** DreamBooth, overfitting, training captions (image tagging), LoRA
+**Plain:** Extra ordinary examples that remind the AI the special thing you taught it is only one of many.
+**Simple:** After teaching a child what your cat looks like, you keep showing other cats so they don't think all cats are orange.
+
+### dataset bucketing (aspect ratio bucketing)
+**Meaning:** Grouping training images of similar shape into buckets with a fixed resolution each, so every batch has one size. This avoids cropping everything to a square and cutting off heads or text.
+**Usage:** "Enable bucketing, half our photos are portrait and they're getting chopped."
+**Related:** batch size, data preprocessing, training captions (image tagging)
+**Plain:** Sorting pictures into groups by shape, such as tall, wide or square, and training on one group at a time.
+**Simple:** Packing boxes by size: tall books go in one box and wide ones in another, so nothing has to be cut to fit.
+
+### v-prediction (epsilon prediction)
+**Meaning:** Choices of what a diffusion model is trained to output. Epsilon prediction guesses the added noise, while v-prediction guesses a blend of noise and clean image that behaves better at very noisy steps. The sampler must be set to match the model.
+**Usage:** "The images come out gray and washed out because this is a v-prediction model sampled as epsilon."
+**Related:** diffusion model, noise schedule, sampler (scheduler), flow matching
+**Plain:** Two ways an image AI can be taught to clean up noise. Using the wrong setting for a model gives broken pictures.
+**Simple:** Restoring a dusty painting: you can learn to describe the dust, or describe a mix of dust and painting. The cleaner must know which.
+
+### flow shift (timestep shift)
+**Meaning:** A setting in flow-matching image and video models that redistributes sampling steps along the noise schedule. Raising it spends more steps at high noise, where layout and composition form, which often helps at higher resolutions.
+**Usage:** "Raise the shift a little for the larger renders, the compositions are falling apart."
+**Related:** flow matching, sampler (scheduler), noise schedule
+**Plain:** A dial that decides whether the AI spends more of its effort on the rough layout or on fine detail.
+**Simple:** With a fixed hour to draw, you choose to spend more on the sketch and less on the final touches.
+
+### MMDiT (multimodal diffusion transformer)
+**Meaning:** A diffusion transformer design in which text tokens and image patch tokens each have their own weights but attend to one another jointly. Information flows both ways, which helps the image follow the prompt. Several recent image models are built on it.
+**Usage:** "This checkpoint is an MMDiT, so the old U-Net adapters won't load."
+**Related:** diffusion transformer (DiT), cross-attention, U-Net, flow matching
+**Plain:** A kind of image AI that looks at your words and the picture being made together, so each can influence the other.
+**Simple:** A writer and a painter at one table who keep glancing at each other's work, instead of passing one note and never talking again.
+
+### autoregressive image generation
+**Meaning:** Creating an image as a sequence of tokens predicted one after another, or group by group, much as a language model writes text. The tokens are then decoded into pixels. It is an alternative to diffusion, and some systems combine both.
+**Usage:** "The autoregressive model handles text inside images well, but it's slower per picture."
+**Related:** diffusion model, tokenizer, transformer, multimodal model
+**Plain:** The AI builds a picture piece by piece, each new piece based on the ones before, the way it writes a sentence.
+**Simple:** Laying a mosaic tile by tile from one corner, choosing each tile after looking at those already placed.
+
+### prompt enhancer (prompt upsampling)
+**Meaning:** A step where a language model rewrites a short user prompt into a longer, more detailed one before it reaches the image or video model. It often improves results but can add things the user never asked for.
+**Usage:** "Turn off the prompt enhancer when the client wants exactly what they typed."
+**Related:** text-to-image, system prompt, training captions (image tagging)
+**Plain:** An AI that fills out your short request with more detail before the picture is made.
+**Simple:** You say "a cat", and the helper passes on "a fluffy gray cat on a windowsill in morning light".
+
+### AI-generated content label
+**Meaning:** A visible notice, and often also embedded metadata or a watermark, saying that media was made or substantially changed by AI. Platforms and some laws require it in certain cases.
+**Usage:** "The upload form needs a checkbox that adds the AI label to synthetic clips."
+**Related:** watermarking, content credentials (C2PA), deepfake
+**Plain:** A note on a picture, video or audio that tells you a computer made it.
+**Simple:** Like "dramatization" on a TV reenactment: viewers know it isn't a recording of the real event.
+
+### AI content detector
+**Meaning:** A classifier that estimates whether text, images, audio or video were generated by a model. It produces both false alarms and misses, especially after editing or with newer generators, so its score alone is weak evidence.
+**Usage:** "Don't reject the submission just because the detector says 80, have a person review it."
+**Related:** watermarking, false positive (false alarm), content credentials (C2PA)
+**Plain:** A tool that guesses whether something was made by AI. It is often wrong.
+**Simple:** A weather forecast, not a lie detector: "probably AI" can still be a person's own work.
+
+### style mimicry protection (Glaze, Nightshade)
+**Meaning:** Small, carefully chosen pixel changes that artists add to images to mislead models trained on them. Glaze aims to hide an artist's style and Nightshade to distort learned concepts. Their protection is limited and can be weakened by preprocessing or newer methods.
+**Usage:** "Some portfolio images are cloaked, so don't be surprised if the style LoRA learns them badly."
+**Related:** data poisoning, adversarial example, training data
+**Plain:** Tiny changes to artwork that people barely notice but that confuse AI trying to copy the artist. They don't give full protection.
+**Simple:** Like a banknote pattern that looks normal to you but comes out wrong when a copier tries to reproduce it.
+
+### likeness rights (voice and face consent)
+**Meaning:** A person's control over commercial and other use of their face, voice and identity. Cloning or generating someone realistically can require their permission, and the rules differ by country and state.
+**Usage:** "Get signed consent for the voice clone and record what it may be used for."
+**Related:** voice cloning, deepfake, AI-generated content label
+**Plain:** Your face and voice belong to you, so others usually need your permission before an AI copies them.
+**Simple:** Using a recording of your neighbor's voice to sell car insurance, without asking, could get you into legal trouble.

@@ -530,3 +530,178 @@
 **Related:** RenderDoc / PIX / Insights, profiler capture (frame capture analysis), GPU occupancy and utilization (GPU idle bubbles)
 **Plain:** A tool from a graphics card maker that lets developers pause a single frame of a game and see exactly what the graphics card did.
 **Simple:** Like freezing a film frame and checking every brushstroke the painter used.
+
+### optimization (performance optimization)
+**Meaning:** Making a game hit its frame rate, memory and loading targets on the chosen hardware while looking and playing as intended. The cycle is to measure, find the slowest part, change one thing and measure again, trading visual detail only where players barely notice.
+**Usage:** "We need an optimization pass before the demo, the forest level drops to half frame rate."
+**Related:** profiler, bottleneck, frame budget, premature optimization
+**Plain:** Making the game run more smoothly, ideally without it looking any worse.
+**Simple:** Packing a suitcase better: the same things go with you, just arranged so the lid actually closes.
+
+### premature optimization
+**Meaning:** Spending effort on speeding up code or assets before measurements show they matter. In games it often makes a prototype harder to change, while the real cost sits elsewhere. Choices that are expensive to change later, such as data layout, still deserve early thought.
+**Usage:** "Hand-tuning the inventory sort is premature optimization, it runs once when you open the bag."
+**Related:** optimization, profiler, bottleneck, prototype
+**Plain:** Working hard to make something faster before you know whether it is slow.
+**Simple:** Polishing the screws of a chair you might still redesign, while one leg is visibly too short.
+
+### profiler (game profiler)
+**Meaning:** A tool that records how long each system takes on the CPU and GPU within individual frames, often with memory allocations and draw statistics. Game developers use it to find what exceeds the frame budget, ideally while running on the target device.
+**Usage:** "Open the profiler and click the spike frame, I bet it's the save system."
+**Related:** frame time graph, frame budget, bottleneck, Frame Debugger
+**Plain:** A measuring tool that shows which parts of the game take the most time.
+**Simple:** A stopwatch on every station of a relay race, so you know which runner is slowing the team down.
+
+### profile a build, not the editor (editor overhead)
+**Meaning:** Advice to measure an exported build on the target device, because running inside the engine editor adds its own interface, checks and memory use. Editor numbers can show costs players never pay, or hide limits of the real hardware.
+**Usage:** "That allocation only happens in the editor, profile a build before you rewrite anything."
+**Related:** profiler, development build, target hardware, Unity Profiler
+**Plain:** Test the finished version of the game on the real device, not inside the tool used to make it.
+**Simple:** Timing your bike ride while a friend jogs alongside holding the saddle tells you little about how fast you really are.
+
+### FPS (frames per second, frame rate)
+**Meaning:** How many images the game renders each second. Higher and steadier rates feel smoother and respond faster: 60 FPS gives about 16.7 milliseconds per frame, 30 FPS about 33. In game talk FPS can also mean first-person shooter.
+**Usage:** "We average 60 FPS, but the dips to 35 during explosions are what players notice."
+**Related:** frame time, frame budget, V-Sync, frame pacing
+**Plain:** How many pictures the game shows you every second. More pictures make movement look smoother.
+**Simple:** A flip book: flip many pages a second and the drawing moves fluidly, flip slowly and it hops.
+
+### bottleneck
+**Meaning:** The part of the frame that currently limits performance, such as game logic on the CPU, draw call submission or pixel shading on the GPU. Speeding up anything else barely changes the frame rate. A quick test is lowering resolution: if FPS rises, the GPU was the limit.
+**Usage:** "Lowering the resolution changed nothing, so the bottleneck is on the CPU side."
+**Related:** CPU bound, GPU bound, profiler, frame budget
+**Plain:** The slowest step that holds everything else back.
+**Simple:** Four lanes of traffic squeeze into one bridge. Widening the road before or after it won't get anyone home sooner.
+
+### VRAM (video memory)
+**Meaning:** Memory used by the graphics card for textures, meshes, render targets and other data it draws with. When a game needs more than is available, data spills into slower system memory or loading fails, causing stutter, blurry textures or crashes.
+**Usage:** "High textures need more VRAM than this card has, add a quality setting that drops the top mip level."
+**Related:** texture streaming, mipmap, render target, texture compression
+**Plain:** VRAM means video memory, the graphics chip's own storage for the pictures and shapes it is drawing.
+**Simple:** A painter's table. What fits on it is within reach, and everything else means a walk to the cupboard.
+
+### cache (CPU cache in games)
+**Meaning:** Small, very fast memory inside the processor that keeps recently used data and its neighbors. Game loops run much faster when the data of thousands of units lies packed together in arrays than when the CPU follows pointers to objects scattered across memory.
+**Usage:** "Keep positions in one tight array so the update loop stays in cache."
+**Related:** cache miss, data-oriented design, ECS, memory layout
+**Plain:** A tiny, quick storage spot next to the processor. Games run faster when the data they need next is already there.
+**Simple:** Keeping the ingredients for one recipe on the counter together, instead of fetching each from a different room.
+
+### cache miss
+**Meaning:** A read where the data isn't in the processor cache, so the CPU waits for much slower main memory. Updating many entities spread across memory can miss on nearly every one, which costs far more than the arithmetic itself.
+**Usage:** "The loop does almost no math, it's all cache misses from chasing component pointers."
+**Related:** cache (CPU cache in games), data locality, data-oriented design, object pooling
+**Plain:** The processor looks for something close by, doesn't find it and has to wait while it is fetched from farther away.
+**Simple:** Reaching for the salt, finding the jar empty and walking down to the cellar while dinner waits.
+
+### caching references (cache component lookups)
+**Meaning:** Looking up an object or component once, storing the reference in a variable and reusing it, instead of searching for it every frame. It is a cheap, common fix, but the stored reference must be refreshed if the target is destroyed or replaced.
+**Usage:** "Cache the Rigidbody in Awake instead of calling GetComponent in Update."
+**Related:** GetComponent, Update loop, object pooling, profiler
+**Plain:** Remember where something is after finding it once, rather than searching again and again.
+**Simple:** You look up a friend's number once and save it, instead of leafing through the phone book for every call.
+
+### string garbage (string concatenation per frame)
+**Meaning:** Temporary objects created when code builds new text, for instance joining a label and a score every frame. In managed languages such as C# each result allocates memory that the garbage collector must later clean up. Update text only when the value changes.
+**Usage:** "The timer label creates string garbage sixty times a second although it only changes once."
+**Related:** GC spike, allocation, caching references, StringBuilder
+**Plain:** Building new text over and over leaves behind old copies that have to be thrown away later.
+**Simple:** Writing a fresh price tag every second instead of only when the price changes, and soon the floor is full of paper.
+
+### GC spike (garbage collection pause)
+**Meaning:** A sudden long frame caused by the garbage collector scanning memory and freeing unused objects. Games reduce it by allocating little during play, reusing objects, and triggering a collection at moments such as loading screens where a pause goes unnoticed.
+**Usage:** "We get a GC spike every few seconds because the enemy AI builds a new list each frame."
+**Related:** object pooling, incremental garbage collection, string garbage, frame pacing
+**Plain:** The game freezes for a blink while it tidies up memory it no longer needs.
+**Simple:** Letting trash pile up until you must stop dinner to take out five bags at once.
+
+### incremental garbage collection
+**Meaning:** A collector mode that splits the search for unused objects into small slices spread over several frames, as Unity offers. It turns one long pause into several short ones. It doesn't reduce the total work, so a game that allocates heavily still stutters.
+**Usage:** "Incremental garbage collection smoothed the spikes, but we should still cut the per-frame allocations."
+**Related:** GC spike, allocation, frame budget, object pooling
+**Plain:** The game cleans up memory a little at a time instead of all at once.
+**Simple:** Washing a few dishes during each ad break rather than facing the whole sink in the middle of the film.
+
+### physics optimization (simple colliders, fewer checks)
+**Meaning:** Cutting the time spent simulating collisions: primitive shapes instead of detailed meshes, a layer matrix so irrelevant pairs are skipped, sleeping resting bodies and a sensible fixed timestep. Moving static colliders and huge piles of touching objects are common costs.
+**Usage:** "Swap the mesh colliders on the crates for boxes, that's an easy physics optimization."
+**Related:** layer collision matrix, broad phase, sleeping rigidbody, fixed timestep
+**Plain:** Making the game's bumping and falling cheaper to calculate, mostly by using simpler invisible shapes.
+**Simple:** To check whether two parked cars touch, treating each as a box is enough. Nobody needs to trace every mirror and handle.
+
+### shadow cost (shadow casters count)
+**Meaning:** The performance price of real-time shadows: objects that cast them are drawn again from the light's point of view, once per cascade or light direction. Limiting casters, shadow distance, resolution and the number of shadowed lights, or baking static shadows, saves much time.
+**Usage:** "Turn off shadow casting on the grass and pebbles, our shadow cost is mostly tiny things."
+**Related:** shadow map, draw call, light baking, cascaded shadow maps
+**Plain:** Shadows are expensive because the computer has to look at the scene again from where the light is.
+**Simple:** Drawing a room and then redrawing all the furniture as the lamp sees it, just to know where it gets dark.
+
+### texture size and memory (oversized textures)
+**Meaning:** A texture's memory use grows with width times height, so doubling both sides takes about four times as much. A huge texture on a small or distant object wastes memory and bandwidth. Sizing by on-screen use, compression and mipmaps fix this.
+**Usage:** "That coffee mug has a 4096 texture, 512 would look the same at this camera distance."
+**Related:** VRAM, texture compression, mipmap, texture atlas
+**Plain:** Very large images take up a lot of memory, even when you can't see the extra detail.
+**Simple:** Printing a wall-sized poster to use as a postage stamp. Nobody sees the detail, but you still had to store the poster.
+
+### load time optimization (loading times)
+**Meaning:** Shortening the wait at startup and between levels by loading less up front, streaming or loading asynchronously, choosing fast compression, preparing data at build time and precompiling shaders. Measure on the slowest target storage, since a development PC hides the problem.
+**Usage:** "The load time is mostly the main menu pulling in every character model before anyone picks one."
+**Related:** asynchronous loading, asset streaming, loading screen, shader precompilation
+**Plain:** Making players wait less before they can play.
+**Simple:** For a day trip you pack only what that day needs instead of moving your whole wardrobe into the car.
+
+### build size reduction (app size)
+**Meaning:** Finding what takes up space in a game build, usually textures, audio, video and unused assets, then compressing, removing or downloading it later. Build reports list the biggest files. Small downloads matter most for mobile and web games.
+**Usage:** "The build report says uncompressed audio is a third of the app, that's the place to start."
+**Related:** texture compression, asset stripping, Addressables, web build
+**Plain:** Making the game smaller to download and store.
+**Simple:** Before a move you check which boxes are heaviest, and find that one is full of things you never use.
+
+### mobile game optimization
+**Meaning:** Tuning a game for phones and tablets, where heat, battery, limited memory and shared bandwidth matter as much as raw speed. Common measures are lower render resolution, fewer overlapping transparent layers, simple shaders, compressed textures and a capped frame rate.
+**Usage:** "It runs at 60 for five minutes, then the phone gets hot and throttles, so test longer sessions."
+**Related:** thermal throttling, fill rate, overdraw, texture compression
+**Plain:** Making a game run well on a phone without overheating it or draining the battery too fast.
+**Simple:** A runner on a hot day keeps a steady pace, because sprinting at the start means crawling later.
+
+### frame time graph
+**Meaning:** A running chart of how many milliseconds each frame took. A flat line means smooth play, tall spikes show hitches that an average FPS figure hides, and a line drawn at the target budget shows which frames missed it.
+**Usage:** "Average FPS looks fine, but the frame time graph has a spike every time a sound loads."
+**Related:** FPS, frame pacing, frame budget, 1% low
+**Plain:** A line that shows how long the game needed for each picture. Sudden peaks are the stutters you feel.
+**Simple:** A heartbeat monitor: a steady line is calm, and a sudden jump tells you exactly when something happened.
+
+### worst-case scene (stress scene)
+**Meaning:** A test level or setup that puts the heaviest expected load on the game at once, such as maximum enemies, effects, lights and players. Running it repeatably on target hardware shows whether the frame budget holds and whether a change helped.
+**Usage:** "Add all forty enemies and the weather to the stress scene and run it nightly."
+**Related:** profiler, benchmark, frame budget, target hardware
+**Plain:** A deliberately overcrowded test situation to see whether the game still runs smoothly at its busiest.
+**Simple:** Testing a new shelf by loading it with your heaviest books, not with one paperback.
+
+### minimum and recommended specs (system requirements)
+**Meaning:** The published hardware a PC game needs: processor, graphics card, memory, storage and operating system. Minimum means it runs acceptably at low settings, recommended targets a good experience. Both should come from testing on such machines, not guesses.
+**Usage:** "Before we print minimum specs on the store page, someone has to play on that old graphics card."
+**Related:** target hardware, graphics settings, benchmark, VRAM
+**Plain:** The list that tells buyers how strong their computer must be to run the game.
+**Simple:** A height line at a fairground ride: below it you can't go on, and a bit above it you enjoy it more.
+
+### Superluminal (CPU profiler)
+**Meaning:** A commercial CPU profiler, popular in game development, that combines frequent sampling with optional instrumentation events. It shows a timeline for every thread, including when and why a thread was waiting, which helps track down hitches in C++ and .NET code.
+**Usage:** "Superluminal shows the render thread sleeping while the main thread holds a lock."
+**Related:** profiler, sampling profiler, Tracy, thread contention
+**Plain:** A program that shows programmers what their game's code is busy with, moment by moment.
+**Simple:** A time-lapse video of a workshop showing who was working, who stood waiting and what they were waiting for.
+
+### Intel PresentMon
+**Meaning:** An open-source tool from Intel that measures how Windows games present frames. It records frame times, CPU and GPU busy time and related latency values across common graphics APIs, without changing the game, and underlies several overlay and benchmarking tools.
+**Usage:** "Capture a PresentMon log of both builds so we can compare frame times and not just averages."
+**Related:** frame time graph, input latency, benchmark, CapFrameX
+**Plain:** A free measuring tool that checks how quickly and evenly a game puts pictures on the screen.
+**Simple:** A judge with a stopwatch at the finish line, who notes when each runner arrives without running along.
+
+### MSI Afterburner (RivaTuner overlay)
+**Meaning:** A free Windows utility for graphics cards. With the bundled RivaTuner Statistics Server it draws an in-game overlay of FPS, frame times, temperatures, load and memory use, and can limit the frame rate. It also offers overclocking controls.
+**Usage:** "Run it with the Afterburner overlay and tell me whether the GPU sits near 100 percent."
+**Related:** frame time graph, GPU bound, thermal throttling, VRAM
+**Plain:** A tool that shows live numbers on top of your game, such as speed and how hot the graphics card is.
+**Simple:** The gauges a hobby mechanic clips onto an engine to watch temperature and speed while driving.

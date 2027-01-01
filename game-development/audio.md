@@ -594,3 +594,367 @@
 **Related:** Web Audio API, procedural audio, audio unlock, WebAssembly
 **Plain:** A way for web pages to create sound in a separate lane, so that it doesn't stutter.
 **Simple:** Like giving the drummer a separate room, so that arguments in the kitchen don't break the beat.
+
+### game audio
+**Meaning:** All sound in a game, including music, effects, ambience and voice, together with the systems that trigger, mix and position it in response to play. It is both a creative discipline and an implementation job.
+**Usage:** "Game audio isn't just making the files, someone has to wire every one to an event."
+**Related:** audio implementation, sound design, audio middleware
+**Plain:** Everything you hear while playing, and the machinery that decides when and how it plays.
+**Simple:** A live radio play where the sound crew must react to whatever the actors suddenly decide to do.
+
+### game music (soundtrack, OST)
+**Meaning:** Music written or licensed for a game. In play it often loops, layers and switches with the situation, while the original soundtrack (OST) is the version arranged for listening on its own.
+**Usage:** "The OST track is three minutes, but in game it needs to loop and drop to a calm version."
+**Related:** adaptive music, loop points, composer
+**Plain:** The songs and background music of a game, which often change with what you are doing.
+**Simple:** A pianist at a silent movie who plays softly in quiet scenes and hammers the keys during the chase.
+
+### composer
+**Meaning:** In game development, the person who writes the music, planning loops, layers and transitions so it can follow play. They work with audio designers or middleware and often deliver stems instead of only finished tracks.
+**Usage:** "Ask the composer for stems so we can bring the drums in when combat starts."
+**Related:** adaptive music, spotting session
+**Plain:** The person who creates a game's music and makes sure it can stretch and change as people play.
+**Simple:** Someone writing music for a dance with no fixed length, so each part must join cleanly to any other.
+
+### 2D vs 3D sound (non-spatial sound)
+**Meaning:** A 2D sound plays the same regardless of positions, suiting menus, music and narration. A 3D sound is attached to a point in the world and changes in volume and direction as source or listener moves.
+**Usage:** "The click is silent far from the origin because it's set to 3D, make it 2D."
+**Related:** spatialization, audio listener, attenuation
+**Plain:** Some sounds are simply played to you, others come from a spot in the game world and fade as you walk away.
+**Simple:** A voice in your headphones stays put, while a ringing phone on a desk gets louder as you approach.
+
+### footsteps (footstep sounds)
+**Meaning:** Walking sounds triggered by animation events or movement, varied by surface, speed and footwear. They give feedback about the ground and warn of nearby characters, so stealth and competitive games mix them carefully.
+**Usage:** "Raycast for the surface type and pick the footstep set from that."
+**Related:** animation event, sound variation, audio cue
+**Plain:** The sounds of walking, which change on wood, gravel or water and can reveal that someone is near.
+**Simple:** At home you can tell from the creak of the stairs that someone is coming up.
+
+### reverb
+**Meaning:** The tail of reflections that tells a listener about a space. Games apply it through zones or calculate it from geometry, so the same gunshot sounds dry in a field and long in a cave.
+**Usage:** "Put a reverb zone in the tunnel and fade it out near the exits."
+**Related:** audio zone, sound occlusion, spatialization
+**Plain:** The lingering echo that makes a sound feel like it is in a bathroom, a church or outdoors.
+**Simple:** Clap in an empty stairwell and then in a closet full of coats, and hear the difference.
+
+### low-pass filter
+**Meaning:** An effect that cuts frequencies above a set point, leaving the lows. Game audio uses it for sounds behind walls, far away or heard underwater, and to muffle the mix in a pause menu or near death.
+**Usage:** "Drive the low-pass cutoff from the occlusion check so the voice dulls behind the door."
+**Related:** sound occlusion, attenuation, audio mixer
+**Plain:** A filter that takes away the bright, high parts of a sound so it seems muffled.
+**Simple:** A neighbor's party through the wall: you hear the thumping bass but not the words.
+
+### volume (gain, decibel)
+**Meaning:** Volume is how loud audio plays, and gain is the factor applied to the signal. Decibels are a logarithmic scale: about minus 6 dB halves the amplitude, and roughly minus 10 dB sounds about half as loud.
+**Usage:** "Don't feed the slider straight into amplitude, convert it to decibels or the bottom half does nothing."
+**Related:** volume sliders, audio clipping, audio mixer
+**Plain:** How loud something is. It is often measured in decibels, a scale where equal steps feel more even to our ears.
+**Simple:** Going from one lamp to two is obvious, going from twenty to twenty-one is barely noticeable, and loudness behaves similarly.
+
+### volume sliders (audio settings)
+**Meaning:** Player controls for the loudness of categories such as master, music, effects and voice, usually mapped to mixer buses with a curve that feels even. The values are saved between sessions.
+**Usage:** "The music slider also lowers dialogue, those are routed to the same bus."
+**Related:** audio bus, audio mixer, volume
+**Plain:** Settings that let you turn music, sound effects and speech up or down separately.
+**Simple:** Separate taps for hot and cold water let you get just the mix you like.
+
+### panning (stereo panning)
+**Meaning:** Distributing a sound between the left and right channels to place it across the stereo field. In games it usually follows the source's position relative to the camera or listener, often keeping total loudness steady.
+**Usage:** "Pan the coin sound by its screen position, just don't go fully to one side."
+**Related:** spatialization, mono vs stereo files, attenuation
+**Plain:** Sending more of a sound to one ear or speaker so it seems to come from that side.
+**Simple:** Slide a singer across the stage and the voice seems to move from your left to your right.
+
+### mono vs stereo files
+**Meaning:** Mono files have one channel and stereo files two. Positioned effects are usually mono because the engine pans them from their location, while music, wide ambiences and interface sounds often stay stereo. Stereo takes twice the raw data.
+**Usage:** "That explosion ignores direction because it's a stereo file, downmix it to mono."
+**Related:** spatialization, panning, sound budget
+**Plain:** A mono sound is a single track, a stereo one has separate left and right. Sounds placed in the world work best as one track.
+**Simple:** A single firefly can be put anywhere in the garden, but a painted backdrop already has its own left and right.
+
+### audio clipping (distortion, peaking)
+**Meaning:** Harsh distortion when a signal exceeds the maximum level and its peaks are cut flat. In games it often comes from many sounds adding up at once, so mixes leave headroom and use limiters on the master bus.
+**Usage:** "Twenty explosions at once and the master clips, limit the voices and add a limiter."
+**Related:** headroom, limiter, voice limiting
+**Plain:** A crackly, harsh noise when sound is louder than the system can reproduce.
+**Simple:** A glass filled past the brim: whatever doesn't fit is simply lost off the top.
+
+### audio latency (sound delay)
+**Meaning:** The time between a game event and the player hearing it, from audio buffering, processing, the operating system and the output device. Wireless headphones can add a lot, which matters for rhythm and action games.
+**Usage:** "Hits sound late on Bluetooth, add a latency offset in the options."
+**Related:** audio buffer size, audio calibration, input lag
+**Plain:** The small wait between something happening on screen and its sound reaching your ears.
+**Simple:** You see a drummer far across a field hit the drum before you hear it.
+
+### audio buffer size
+**Meaning:** The number of samples prepared at a time for the sound device. A small buffer lowers delay but risks dropouts if the game can't refill it in time, while a large one is safer but later.
+**Usage:** "Raise the buffer size on low-end phones, the crackles matter more than a few milliseconds."
+**Related:** audio latency, audio crackling, sample rate
+**Plain:** How much sound the game prepares ahead. Less means quicker response, more means fewer glitches.
+**Simple:** Carrying water in a small cup gets the first sip there fast, but you must keep running back without ever being late.
+
+### audio crackling (pops, buffer underrun)
+**Meaning:** Clicks or stutter heard when the sound device runs out of prepared samples, typically from CPU spikes, slow streaming or too small a buffer. Pops can also come from sounds starting or stopping abruptly without a short fade.
+**Usage:** "The crackling lines up with the autosave hitch, the audio thread is starving."
+**Related:** audio buffer size, audio streaming, fade-in and fade-out
+**Plain:** Snaps and stutters in the sound, often because the computer couldn't keep up for a moment.
+**Simple:** A conveyor belt feeding a machine: if the parts arrive late, the machine bangs on empty.
+
+### WAV vs OGG vs MP3
+**Meaning:** WAV usually holds uncompressed audio, quick to play and good for short effects. Ogg Vorbis and MP3 are lossy and much smaller, suiting music. MP3 encoders add padding that can break loops, so games often prefer OGG.
+**Usage:** "Keep the gunshots as WAV and ship the music as OGG."
+**Related:** audio compression, audio streaming, loop points
+**Plain:** Three kinds of sound file. One keeps everything and is large, the other two shrink the sound by dropping detail you barely hear.
+**Simple:** A suitcase packed ready to wear versus vacuum-packed clothes that save space but need unpacking.
+
+### music crossfade (audio crossfade)
+**Meaning:** Lowering one track while raising another over a short time to change music or ambience smoothly. Equal-power curves avoid a dip in the middle, and timing the switch to the beat helps tracks fit.
+**Usage:** "Crossfade over two seconds when you walk from the village into the forest."
+**Related:** fade-in and fade-out, adaptive music, tempo
+**Plain:** One piece of music gently takes over from another instead of cutting off.
+**Simple:** Two dimmer switches turned in opposite directions, one lamp taking over from the other.
+
+### fade-in and fade-out
+**Meaning:** Gradually raising a sound from silence or lowering it to silence. Games use fades for scene changes, starting and stopping loops and removing clicks, usually with a curve instead of an instant volume change.
+**Usage:** "Give the engine loop a short fade-out, stopping it dead makes a pop."
+**Related:** music crossfade, volume, audio crackling
+**Plain:** Sound that slowly appears or slowly disappears.
+**Simple:** A car radio eased down with the knob instead of yanking out the plug.
+
+### battle music (combat music transition)
+**Meaning:** Music that takes over or intensifies when combat begins and relaxes afterwards. Transitions are often timed to beats or bars, with a delay before leaving combat so the track doesn't flip back and forth.
+**Usage:** "Wait a few seconds after the last enemy drops before leaving the battle music."
+**Related:** adaptive music, music crossfade, hysteresis
+**Plain:** The tense music that starts when a fight breaks out and calms down when it ends.
+**Simple:** A sports stadium organ that picks up when the home team attacks.
+
+### boss theme
+**Meaning:** A distinctive piece written for a major enemy encounter, often with an intro, a loop and new sections or layers for each phase of the fight. It signals stakes and gives the enemy an identity.
+**Usage:** "Cue the second section of the boss theme when the health bar hits half."
+**Related:** boss phase, adaptive music, leitmotif
+**Plain:** Special music for an important, tough opponent, which often changes as the fight goes on.
+**Simple:** A wrestler's entrance song: you know who has arrived before you see them.
+
+### victory and defeat jingles
+**Meaning:** Short musical phrases, often called stingers, played when a level or match is won or lost. They give instant emotional feedback and should cut or duck the background music cleanly.
+**Usage:** "Duck the level music and fire the win jingle on the same frame as the banner."
+**Related:** stinger, audio cue, ducking
+**Plain:** Brief tunes that tell you right away that you won or lost.
+**Simple:** The cheerful ding of a finished microwave, or the sad trombone after a joke falls flat.
+
+### diegetic music (in-world radio)
+**Meaning:** Music with a source inside the game world, such as a radio or street band, that characters could hear. It is usually positioned, filtered and affected by the room, unlike the background score.
+**Usage:** "Make the jukebox diegetic, muffle it when you step outside."
+**Related:** spatialization, low-pass filter, non-diegetic sound
+**Plain:** Music that actually plays inside the story, so the characters hear it too.
+**Simple:** A song from a café speaker in a film scene, not the soundtrack only the audience hears.
+
+### audio cue
+**Meaning:** A sound that tells the player something happened or is about to, such as low health, a cooldown ready or an attack from behind. Good cues are distinct, consistent and paired with a visual for accessibility.
+**Usage:** "There's no audio cue for the parry window, players keep missing it."
+**Related:** game feedback, sound signature, telegraphing
+**Plain:** A sound that gives you information, so you know something without having to look.
+**Simple:** A kettle whistles and you know the water is ready from the next room.
+
+### sound signature (audio identity)
+**Meaning:** A recognizable sonic character belonging to one weapon, character, ability or event, so players can identify it by ear. It relies on distinct pitch, rhythm and texture that survive a busy mix.
+**Usage:** "The sniper needs its own sound signature, right now it blends in with the rifles."
+**Related:** audio cue, readability, weapon sound design
+**Plain:** A sound so particular that you know who or what made it without seeing it.
+**Simple:** You can tell which family member is home by how they jingle their keys.
+
+### weapon sound design (gunshot layers)
+**Meaning:** Building a weapon's sound from layers such as the initial transient, low body, mechanical action and environmental tail, with variations per shot and distance so it feels powerful and doesn't repeat.
+**Usage:** "Swap the tail layer indoors and keep the punch and mechanism the same."
+**Related:** sound layering, reverb, sound variation
+**Plain:** A game gun's bang is put together from several sounds so it feels heavy and fits the place.
+**Simple:** A thunderclap has a sharp crack, a deep boom and a rumble that rolls away.
+
+### creature sounds (monster vocals)
+**Meaning:** Vocal sounds for invented beings, made by layering and processing recordings of animals, voices and objects. Sets for idle, alert, attack, pain and death share a character so the creature reads as one being.
+**Usage:** "Pitch the walrus down under the human snarl and you've got the ogre."
+**Related:** pitch shifting, sound layering, sound signature
+**Plain:** Growls and screeches for monsters, mixed together from real animals and people.
+**Simple:** A dragon drawing borrows a lizard, a bat and a snake, and sound designers do that with voices.
+
+### room tone
+**Meaning:** The faint background sound of an apparently silent space, used under indoor scenes and dialogue. It prevents dead digital silence and smooths gaps between edited voice lines.
+**Usage:** "Lay some room tone under the dialogue so the pauses don't drop to nothing."
+**Related:** soundscape, noise floor, voice recording session
+**Plain:** The soft hush every room has, which a game adds so quiet moments don't sound switched off.
+**Simple:** Even a "silent" kitchen has a fridge hum and a far-off street.
+
+### sound library (SFX pack)
+**Meaning:** A collection of ready-made sound effects sold or shared under a license. Teams should check what the license allows, and usually edit and layer the sounds so they don't sound like everyone else's.
+**Usage:** "That door creak is from a popular pack, layer something on it and check the license."
+**Related:** royalty-free music, sound layering, asset store
+**Plain:** A bundle of recorded sounds you can use in your game, following its rules for use. SFX means sound effects.
+**Simple:** A box of craft supplies: handy ready pieces, best cut and combined into something of your own.
+
+### field recording
+**Meaning:** Capturing sounds on location, such as forests, markets or machinery, for use as effects or ambience. Recordists record long takes, limit wind and handling noise and note where each came from.
+**Usage:** "We did field recording at a scrapyard and got all our metal impacts."
+**Related:** soundscape, sound library, Foley
+**Plain:** Going out with a microphone to record real sounds.
+**Simple:** A photographer collects views on a walk, and a recordist collects noises the same way.
+
+### sound budget (audio memory budget)
+**Meaning:** The limits set for audio on a target platform: memory for loaded sounds, simultaneous voices, CPU for effects and storage size. Teams meet them through compression, streaming, mono files and voice limits.
+**Usage:** "Music has to stream, it's blowing the whole audio memory budget on handheld."
+**Related:** voice limiting, audio streaming, memory budget
+**Plain:** A cap on how much sound the game may hold and play at once, so it still runs well.
+**Simple:** A small backpack forces you to pick which things come along and fold them tight.
+
+### audio implementation
+**Meaning:** Connecting sound assets to the game: defining events, choosing variations, setting attenuation and buses and passing values such as speed or health, in engine tools or middleware.
+**Usage:** "The sounds are delivered, implementation is what's left, nothing triggers them yet."
+**Related:** audio middleware, audio event, audio mixer
+**Plain:** The work of making the right sound play at the right moment in the right way.
+**Simple:** Having bells is not enough, someone has to wire each one to its own button.
+
+### audio bug (missing sound, stuck loop)
+**Meaning:** A fault in playback, such as a silent event, a loop that never stops, doubled triggers or sound cut off by voice limits. Logging events and an audio profiler show what played, where and why it stopped.
+**Usage:** "The chainsaw keeps buzzing after death, we never send the stop event."
+**Related:** audio profiler, voice limiting, audio event
+**Plain:** Something wrong with the sound: it doesn't play, plays twice or never stops.
+**Simple:** A doorbell button that sticks keeps ringing long after the visitor has gone.
+
+### spotting session
+**Meaning:** A review where audio designers, composer and directors go through footage or a build and decide where music and sound are needed, what they should convey and who delivers them.
+**Usage:** "Book a spotting session for level three before the composer starts writing."
+**Related:** composer, audio pass, asset list
+**Plain:** A meeting where the team walks through the game and notes where each sound or piece of music should go.
+**Simple:** Walking through a new house and marking on the walls where every light switch should be.
+
+### audio pass
+**Meaning:** A focused round of work that reviews and improves all sound in a level or scene, adding missing effects, balancing levels, placing ambience and fixing transitions.
+**Usage:** "The art is locked, so the cave is ready for an audio pass."
+**Related:** polish, mixing, spotting session
+**Plain:** A stage where the team goes over one part of the game just to make it sound right.
+**Simple:** Rereading a letter only to check the spelling, ignoring everything else for now.
+
+### voice recording session (voice booth)
+**Meaning:** A booked session where actors record lines in a treated space, following a script with context, line IDs and pronunciation notes. A director captures a few takes, and the chosen ones are cleaned and named for the game.
+**Usage:** "Put the context column in the script or the actor will whisper a line shouted across a battlefield."
+**Related:** voice-over, dialogue system, localization
+**Plain:** Actors read the game's lines into a microphone in a quiet booth while someone guides them.
+**Simple:** Like taking several photos of the same pose and keeping the best one.
+
+### voice line processing (radio voice effect)
+**Meaning:** Applying effects to recorded speech to fit a source: band limiting and distortion for radios, ring modulation for robots, pitch and reverb changes for ghosts or giants. It can be baked into files or applied at runtime.
+**Usage:** "Keep the clean take and add the radio filter at runtime, so it drops when he's in the room."
+**Related:** low-pass filter, pitch shifting, reverb
+**Plain:** Changing a recorded voice so it sounds like it comes through a walkie-talkie or from a monster.
+**Simple:** Talking into a tin can makes your voice sound hollow and strange.
+
+### gibberish speech (Simlish, text beeps)
+**Meaning:** Invented speech sounds or short blips that accompany dialogue instead of recorded words. They convey mood and who is talking, cost far less than full voice acting and need no dubbing, while text carries the meaning.
+**Usage:** "Give each villager a different beep pitch and we can skip voice-over entirely."
+**Related:** voice-over, dialogue system, pitch shifting
+**Plain:** Characters make nonsense sounds or beeps while their words appear as text.
+**Simple:** A muffled grown-up voice in a cartoon: no words, yet you know someone is being scolded.
+
+### dialogue priority (voice line queue)
+**Meaning:** Rules deciding which spoken line plays when several are requested: higher priority lines interrupt or come first, others wait briefly or are dropped. Stale barks are discarded instead of played late.
+**Usage:** "The reload bark is cutting off story dialogue, lower its priority."
+**Related:** barks, dialogue system, ducking
+**Plain:** The game decides who gets to speak so characters don't all talk at once.
+**Simple:** In a meeting, a fire warning interrupts anything, while small talk waits or gets forgotten.
+
+### repetition fatigue
+**Meaning:** The annoyance players feel when they hear the same line or effect over and over. Audio teams counter it with several variants, random pitch and volume, no immediate repeats and cooldowns on frequent lines.
+**Usage:** "One grunt for every hit causes repetition fatigue within minutes, record six."
+**Related:** sound variation, pitch shifting, cooldown
+**Plain:** Hearing the same sound too often becomes tiring and irritating.
+**Simple:** A favorite song set as your alarm soon stops being a favorite.
+
+### dynamic mixing
+**Meaning:** Changing levels and effects at runtime according to game state, such as ducking ambience during speech or boosting nearby threats in combat, through mixer snapshots, sidechains or priority rules.
+**Usage:** "Use dynamic mixing to pull the music back when the player is nearly dead."
+**Related:** ducking, mixer snapshot, audio mixer
+**Plain:** The game keeps adjusting which sounds are loud, so the important ones can be heard.
+**Simple:** At dinner you lower your voice and turn down the radio when someone takes a phone call.
+
+### focus mute (mute in background)
+**Meaning:** Silencing or pausing game audio when the window loses focus or the app goes to the background, often as a setting. Handling the focus events also means resuming sound cleanly on return.
+**Usage:** "Add a mute-in-background toggle, some players want to hear the queue pop while alt-tabbed."
+**Related:** window focus, pause menu, audio settings
+**Plain:** The game goes quiet when you switch to another program.
+**Simple:** A friend stops chatting while you answer the door and carries on when you come back.
+
+### licensed music (music licensing)
+**Meaning:** Using existing songs with permission from rights holders, typically both for the composition and the recording. Licenses limit platforms, territory, duration and streaming, and an expired one can force removing tracks from a game.
+**Usage:** "Add a streamer mode that swaps out the licensed music so videos don't get flagged."
+**Related:** royalty-free music, sync license, streamer mode
+**Plain:** To put a known song in a game you need permission from its owners, usually paid and with rules.
+**Simple:** Borrowing a painting for an exhibition: you may show it as agreed, for as long as agreed.
+
+### royalty-free music
+**Meaning:** Music licensed so you don't pay per copy sold or per play, usually after a one-time fee or under set terms. It isn't necessarily free or without restrictions, so read the license for games, trailers and streaming.
+**Usage:** "The track is royalty-free, but does the license cover use inside a game?"
+**Related:** licensed music, sound library, asset license
+**Plain:** Music you can use without paying again each time, though there are still rules and sometimes an upfront price.
+**Simple:** Buying a cookbook once and cooking from it for years, without being allowed to reprint it.
+
+### audio description
+**Meaning:** Spoken narration of important visual information, such as actions, settings and expressions in cutscenes or trailers, for blind and low-vision players. It is timed around dialogue and offered as an option.
+**Usage:** "The twist is purely visual, so the cutscene needs audio description."
+**Related:** accessibility, screen reader, cutscene
+**Plain:** A narrator says what is happening on screen for people who can't see it well.
+**Simple:** A friend at the movies whispers "she's hiding the letter in her coat".
+
+### audio game (sound-only game)
+**Meaning:** A game designed to be played entirely by ear, using spatial sound, speech and cues in place of graphics. Such games are playable by blind players and depend on very clear sound design.
+**Usage:** "In our audio game you aim by centering the enemy's growl in your headphones."
+**Related:** spatialization, audio cue, accessibility
+**Plain:** A game you play by listening, with no need to see a screen.
+**Simple:** Playing hide-and-seek blindfolded and finding your friend by their giggle.
+
+### beat detection (music sync)
+**Meaning:** Finding beats so gameplay can follow the music, either by analyzing the signal for onsets and tempo or, more reliably for known tracks, by authored markers or a fixed BPM timed against the audio clock.
+**Usage:** "Skip runtime beat detection for our own tracks, just store the BPM and first beat offset."
+**Related:** tempo, audio calibration, rhythm game
+**Plain:** The game works out where the beat falls so things can happen in time with the music.
+**Simple:** Tapping your foot along to a song, then clapping exactly when it lands.
+
+### audio calibration (rhythm offset)
+**Meaning:** A setting that shifts timing to compensate for delay from speakers, headphones and the display. Players tap along or adjust a slider, and the game applies the offset when judging hits and drawing notes.
+**Usage:** "Everyone's hits read late on TVs, run the calibration screen on first launch."
+**Related:** audio latency, input lag, beat detection
+**Plain:** A quick adjustment so the game's timing matches what you actually see and hear.
+**Simple:** Setting a watch that runs a bit behind, so it agrees with the station clock.
+
+### surround sound (5.1, 7.1)
+**Meaning:** Playback with several speakers around the listener, such as five or seven plus a low-frequency channel. Engines pan positioned sounds across them and often keep dialogue in the center, with a downmix for stereo.
+**Usage:** "Check the 5.1 downmix, the rear ambience is drowning dialogue on stereo."
+**Related:** spatialization, downmix, panning
+**Plain:** Speakers placed all around you, so sounds can come from behind as well as the front. The .1 is an extra bass speaker.
+**Simple:** Sitting in the middle of a circle of singers, you can tell which side each voice is on.
+
+### stereo widening
+**Meaning:** Processing that makes audio seem broader than the speaker spacing, by changing differences between the left and right channels. Overdoing it weakens the center and can cause cancellation when played in mono.
+**Usage:** "Widen the ambient pad a little, but check it in mono."
+**Related:** panning, mono vs stereo files, mixing
+**Plain:** An effect that makes sound feel more spread out around you.
+**Simple:** A choir shuffling further apart on stage sounds bigger, though the middle can start to feel thin.
+
+### pitch shifting
+**Meaning:** Raising or lowering how high a sound is. Games often do it by changing playback speed, which also changes length, for random variation, engine revs or slow motion, while other methods keep duration fixed.
+**Usage:** "Randomize the pitch a few percent on each pickup so it doesn't drill into your head."
+**Related:** repetition fatigue, sound variation, time stretching
+**Plain:** Making a sound higher or deeper.
+**Simple:** Play a recording too fast and voices turn squeaky, too slow and they boom.
+
+### MIDI
+**Meaning:** A standard for note events such as pitch, timing and velocity, not recorded sound. Game composers use it to write with virtual instruments, and some games use it for rhythm charts or music generated at runtime.
+**Usage:** "Export the MIDI too, we can spawn notes in the rhythm level from it."
+**Related:** composer, virtual instrument, beat detection
+**Plain:** A file of instructions saying which notes to play and when, without containing any actual sound. MIDI means Musical Instrument Digital Interface.
+**Simple:** Sheet music rather than a recording: it sounds different depending on who plays it.
+
+### tempo (BPM)
+**Meaning:** The speed of music in beats per minute. In games it sets the grid for beat-synced transitions and rhythm gameplay: at 120 BPM a beat lasts half a second and a four-beat bar two seconds.
+**Usage:** "Queue the switch to the next bar, the tempo's 140 so the wait is short."
+**Related:** beat detection, adaptive music
+**Plain:** How fast the music goes, counted in beats per minute (BPM).
+**Simple:** A marching band steps to the drum: faster drum, faster feet.

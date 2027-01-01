@@ -438,3 +438,164 @@
 **Related:** testing, DWARF, correctness
 **Plain:** Debug information verification means testing that the debug data a compiler produces is correct, such as line numbers and types matching the original code.
 **Simple:** A test builds a program, then compares its debug notes to the source. It flags a line number that points to the wrong line.
+
+### GDB (GNU Debugger)
+**Meaning:** The GNU debugger for C, C++, Rust and other compiled languages, used mainly from the command line. It sets breakpoints, steps through code, inspects memory and reads core dumps, using the debug info the compiler wrote.
+**Usage:** "Run it under gdb and type bt when it crashes."
+**Related:** LLDB, debug info (debug symbols), core dump (crash dump), remote debugging (gdbserver)
+**Plain:** GDB lets you pause a running program and look inside it to find out what went wrong.
+**Simple:** Pausing a film and stepping through it frame by frame to see exactly when the glass fell.
+
+### LLDB
+**Meaning:** The debugger of the LLVM project, the default in Xcode. It reuses Clang's parser to evaluate expressions and reads the usual debug formats, with commands similar in spirit to GDB but different in detail.
+**Usage:** "In LLDB use po to print the object's description."
+**Related:** GDB (GNU Debugger), debug info (debug symbols), dSYM, Debug Adapter Protocol (DAP)
+**Plain:** LLDB is a tool for pausing programs and examining them, common when building for Apple devices.
+**Simple:** A mechanic's diagnostic device that lets you stop the engine at any moment and read every value.
+
+### WinDbg
+**Meaning:** Microsoft's debugger for Windows applications, crash dumps and kernel drivers. It relies on PDB symbol files, often fetched from symbol servers, and has commands such as !analyze for a first diagnosis of a crash.
+**Usage:** "Open the dump in WinDbg and run !analyze -v."
+**Related:** minidump, PDB file, missing symbols (no symbols loaded), core dump (crash dump)
+**Plain:** WinDbg is a Windows tool for finding out why a program or the system itself crashed.
+**Simple:** An accident investigator examining the wreck and the records to reconstruct what happened.
+
+### Debug Adapter Protocol (DAP)
+**Meaning:** A standard message protocol between development tools and debuggers. An adapter translates it to a specific debugger, so one editor can support many languages without custom integration for each.
+**Usage:** "Any editor that speaks DAP can use our debugger once we write the adapter."
+**Related:** Language Server Protocol (LSP), GDB (GNU Debugger), LLDB, editor extension
+**Plain:** It is an agreed way for code editors and debugging tools to talk, so they can be mixed and matched.
+**Simple:** A standard headphone jack lets any headphones work with any player that has one.
+
+### debug info (debug symbols)
+**Meaning:** Data the compiler adds or stores separately that maps machine addresses to source files, lines, variables and types. Debuggers, profilers and crash reporters need it, in formats such as DWARF or PDB.
+**Usage:** "Build with -g, otherwise the stack trace has no line numbers."
+**Related:** DWARF, PDB file, missing symbols (no symbols loaded), strip
+**Plain:** It is a map that links the finished program back to the original code, so tools can say where something happened.
+**Simple:** The index of a book that tells you which page every name came from.
+
+### optimized out (variable optimized away)
+**Meaning:** A debugger message saying a variable's value cannot be shown at this point, because the optimizer kept it only briefly in a register, computed it away or never stored it. Lowering optimization usually makes it visible.
+**Usage:** "gdb says the index is optimized out, rebuild that file with -Og."
+**Related:** debug build vs release build, compiler optimization (code optimization), debug info (debug symbols), register allocation
+**Plain:** The debugger can't show a value because the compiler found a shortcut that never keeps it around.
+**Simple:** You add up prices in your head and write only the total, so nobody can later point to a subtotal.
+
+### core dump (crash dump)
+**Meaning:** A file with a process's memory, registers and thread state at the moment it crashed or was captured. Loaded into a debugger with the matching binary and symbols, it shows what the program was doing.
+**Usage:** "Enable core dumps on the server so we can look at the next crash."
+**Related:** post-mortem debugging, segmentation fault (segfault, SIGSEGV), GDB (GNU Debugger), minidump
+**Plain:** It is a snapshot of everything a program held in memory when it crashed, saved to study later.
+**Simple:** A photo of the whole desk at the moment of the accident, with every paper where it lay.
+
+### minidump
+**Meaning:** A compact Windows crash file format holding thread stacks, registers, loaded module lists and optionally selected memory. It is small enough to send from users' machines and is analyzed with matching binaries and symbols.
+**Usage:** "The customer sent a minidump, but we need the symbols from that exact build."
+**Related:** core dump (crash dump), WinDbg, PDB file, build number (version stamping)
+**Plain:** It is a small crash snapshot with just the most useful details, easy to send to the developers.
+**Simple:** Instead of shipping the whole damaged car, you send photos of the key parts and the dashboard readings.
+
+### post-mortem debugging
+**Meaning:** Finding the cause of a failure from a saved core dump, minidump or trace after the program has stopped. It needs the exact binary and symbols, and you can inspect state but not run the code further.
+**Usage:** "We can't reproduce it, so it's post-mortem debugging from the dump."
+**Related:** core dump (crash dump), minidump, debug info (debug symbols), time-travel debugging (rr, reverse debugging)
+**Plain:** You investigate a crash after it happened, using what the program left behind.
+**Simple:** A detective works from the scene afterwards and cannot ask events to happen again.
+
+### time-travel debugging (rr, reverse debugging)
+**Meaning:** Debugging from a recorded run that can be replayed deterministically, so you can step or continue backwards to where a value went wrong. rr does this on Linux, and WinDbg offers its own time travel tracing.
+**Usage:** "Record it with rr, set a watchpoint on the bad field and reverse-continue."
+**Related:** GDB (GNU Debugger), hardware breakpoint, WinDbg, heisenbug
+**Plain:** The program's run is recorded, so you can rewind and see how a mistake came about.
+**Simple:** Rewinding security camera footage from the spilled drink back to the moment someone bumped the table.
+
+### hardware breakpoint
+**Meaning:** A stop condition watched by dedicated processor debug registers, so the code is not modified. It can trigger on execution, or on reading or writing an address as a watchpoint, and only a few are available at once.
+**Usage:** "Set a hardware watchpoint on that field and see who overwrites it."
+**Related:** breakpoint, watchpoint, GDB (GNU Debugger), memory corruption
+**Plain:** The processor itself keeps an eye on a spot and pauses the program when it is touched.
+**Simple:** A motion sensor on one drawer rings the moment anyone opens it, without changing the drawer.
+
+### logpoint (tracepoint)
+**Meaning:** A breakpoint-like marker that logs a message or expression and lets the program continue. It adds output without editing or rebuilding code, though the exact name and overhead depend on the debugger.
+**Usage:** "Don't add a print and rebuild, just put a logpoint on that line."
+**Related:** breakpoint, watch expression, Debug Adapter Protocol (DAP), logging
+**Plain:** It writes a note each time the program passes a certain line, without stopping it.
+**Simple:** A counter at a shop door records each visitor without asking anyone to stop.
+
+### attach to process
+**Meaning:** Connecting a debugger to a program that is already running, typically by its process ID. The program pauses for inspection and can continue afterwards. Operating system permissions may block attaching to other processes.
+**Usage:** "The server is stuck, attach to the process and dump all thread stacks."
+**Related:** GDB (GNU Debugger), LLDB, deadlock, remote debugging (gdbserver)
+**Plain:** You connect the inspection tool to a program that is already working, without restarting it.
+**Simple:** A doctor listens to your heart while you're going about your day, without starting your day over.
+
+### remote debugging (gdbserver)
+**Meaning:** Debugging a program on one machine from a debugger on another. A small stub such as gdbserver controls the process on the target, while GDB on your computer holds the symbols and sources.
+**Usage:** "Start gdbserver on the board and connect with target remote."
+**Related:** GDB (GNU Debugger), cross compiler, attach to process, debug info (debug symbols)
+**Plain:** You examine a program running on another device from your own computer.
+**Simple:** A technician at a help desk guides and checks your machine from their own office.
+
+### debugger pretty printer (natvis)
+**Meaning:** Display rules that tell a debugger how to show complex types, such as listing a container's elements instead of raw pointers. Visual Studio uses .natvis XML files, GDB and LLDB use Python scripts or type summaries.
+**Usage:** "Add a natvis entry so our string type shows its text."
+**Related:** watch expression, GDB (GNU Debugger), LLDB, debug info (debug symbols)
+**Plain:** It teaches the debugger to show complicated data in a readable way.
+**Simple:** Instead of a list of warehouse shelf numbers, you get a list of the actual items stored there.
+
+### watch expression
+**Meaning:** A variable or expression you ask the debugger to evaluate and display each time the program stops or you step. It differs from a watchpoint, which stops the program when a value changes, and it may have side effects if it calls functions.
+**Usage:** "Add count times size as a watch and step through the loop."
+**Related:** watchpoint, breakpoint, stepping, side effect
+**Plain:** You pin a value to the screen so you can see it change as you walk through the program.
+**Simple:** Keeping an eye on the fuel gauge at every stop of a road trip.
+
+### call stack (stack frames view)
+**Meaning:** The chain of functions currently in progress, each with its own frame for locals and a return address. Debuggers show it as a list, newest on top, where you pick a frame to inspect its variables. Inlined functions may appear as extra virtual frames.
+**Usage:** "Look two frames up in the call stack, that's where the bad pointer came from."
+**Related:** stack frame, backtrace, stack unwinding, debug info (debug symbols)
+**Plain:** It shows the chain of which part of the program called which, leading to where you are now.
+**Simple:** A trail of open browser tabs, each opened from the one before, showing how you got to this page.
+
+### missing symbols (no symbols loaded)
+**Meaning:** A debugger state where it cannot find debug information for a module, so stacks show addresses or only exported names. The files may have been stripped, not shipped or built separately and not matched.
+**Usage:** "The trace is all hex, WinDbg says no symbols loaded for our DLL."
+**Related:** debug info (debug symbols), PDB file, dSYM, strip
+**Plain:** The tool lacks the map from the program back to its code, so it can only show raw numbers.
+**Simple:** A phone shows only a number because the caller isn't in your contacts.
+
+### dSYM
+**Meaning:** A bundle on Apple platforms holding the DWARF debug information separately from the shipped binary. It is matched by a unique identifier, so the dSYM of the exact build is needed to symbolicate crash reports.
+**Usage:** "The crash report is unreadable until you upload the dSYM for that build."
+**Related:** DWARF, debug info (debug symbols), symbolication, build number (version stamping)
+**Plain:** It is a separate file of clues that turns crash reports from Apple devices back into readable places in the code.
+**Simple:** The answer key printed on a separate sheet. It only works with the exact test it was made for.
+
+### CTF and BTF
+**Meaning:** Two compact formats for type information. CTF, the Compact C Type Format, originated in Solaris and is supported by GNU tools. BTF, the BPF Type Format, is used by the Linux kernel and eBPF programs. Both are far smaller than full DWARF.
+**Usage:** "The kernel needs BTF enabled before that eBPF tool will load."
+**Related:** DWARF, eBPF, debug info (debug symbols), binutils
+**Plain:** These are slim ways of describing a program's data layouts, small enough to keep available all the time.
+**Simple:** A pocket summary card of a thick manual, listing only what each part is made of.
+
+### DWARF version (DWARF 4, DWARF 5)
+**Meaning:** The revision of the DWARF debug format that a compiler emits. Newer versions are more compact and express more, but debuggers, profilers and other tools must understand them. A flag such as -gdwarf-4 selects an older one.
+**Usage:** "The old analyzer chokes on DWARF 5, build with -gdwarf-4."
+**Related:** DWARF, debug info (debug symbols), llvm-dwarfdump, compiler version
+**Plain:** The map format that debugging tools read has editions, and an old tool may not understand a new one.
+**Simple:** An old music player can't open a file saved in a newer format.
+
+### garbled backtrace (corrupt stack)
+**Meaning:** A stack trace with nonsense frames or one that stops early. Causes include overwritten stack memory, missing frame pointers or unwind data, mismatched binaries or a jump through a bad pointer.
+**Usage:** "The backtrace is garbage, run it with AddressSanitizer to find the overwrite."
+**Related:** call stack (stack frames view), frame pointer, stack unwinding, AddressSanitizer
+**Plain:** The list of steps leading to a crash makes no sense, often because the program damaged its own notes.
+**Simple:** Following breadcrumbs home after birds ate some and moved others.
+
+### llvm-dwarfdump
+**Meaning:** An LLVM tool that prints and checks the DWARF information in object files and binaries. It helps to see which source files, variables and line mappings were really recorded, and its verify option reports malformed data.
+**Usage:** "Use llvm-dwarfdump to check whether that function has line info at all."
+**Related:** DWARF, debug info (debug symbols), DWARF version (DWARF 4, DWARF 5), objdump
+**Plain:** It is a viewer that shows the hidden debugging notes inside a program.
+**Simple:** Holding a parcel up to a scanner to see what was actually packed inside.

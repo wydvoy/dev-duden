@@ -714,3 +714,507 @@
 **Related:** single sign-on, Kerberos, RADIUS and TACACS+, LDAP injection
 **Plain:** The way programs look up people and groups in a company's central directory.
 **Simple:** A staff phone book organised by site, department and team that every door system can consult.
+
+### HTTP request
+**Meaning:** A message from a client to a server made of a method such as GET or POST, a target path, headers and an optional body. In HTTP/1.1 it is readable text, while HTTP/2 and HTTP/3 send it as binary frames.
+**Usage:** "Capture the HTTP request and see which Host header the proxy actually forwards."
+**Related:** HTTP response, HTTP header, request body, HTTP method
+**Plain:** The message your browser or app sends to ask a server for something.
+**Simple:** An order slip: what you want done, which item, and some notes for the kitchen.
+
+### HTTP response
+**Meaning:** The server's answer to a request, consisting of a status code, headers and usually a body such as HTML, JSON or a file. Proxies in between may add headers or produce the response themselves.
+**Usage:** "That response didn't come from our app, the server header says it's the load balancer."
+**Related:** HTTP request, HTTP status code, HTTP header, caching proxy
+**Plain:** What the server sends back: whether it worked, some details, and the content.
+**Simple:** A parcel returned with a slip saying "done" or "not found", plus the item if there is one.
+
+### request body
+**Meaning:** The part of an HTTP message after the headers that carries data to the server, such as form fields, JSON or a file. Its length or framing must be declared, and servers and proxies often limit its size.
+**Usage:** "The upload gets a 413 because the proxy caps the request body size."
+**Related:** HTTP request, Content-Type, Content-Length, Transfer-Encoding
+**Plain:** The actual content you send to a server, such as what you typed into a form or the photo you upload.
+**Simple:** The contents of a package, while the label outside only says where it goes and what is inside.
+
+### HTTP header
+**Meaning:** A name and value field in a request or response that carries information about it, such as host, content type, caching rules or credentials. Names ignore letter case, and proxies can add, change or remove headers.
+**Usage:** "Check whether the CDN strips that HTTP header before it reaches the origin."
+**Related:** HTTP request, HTTP response, Cache-Control, reverse proxy
+**Plain:** Extra notes attached to a web message, saying things like what kind of content it is.
+**Simple:** The stickers on a parcel: "fragile", "from this sender", "keep cool".
+
+### HTTP status code
+**Meaning:** A three-digit number in every HTTP response that states the result, grouped by its first digit. It tells clients, proxies and monitoring whether to use the content, follow elsewhere, fix the request or treat the server as failing.
+**Usage:** "Return a proper status code, a 200 with an error message inside fools our health checks."
+**Related:** HTTP response, 404 Not Found, 502 Bad Gateway, redirect
+**Plain:** A number the server sends to say how your request went.
+**Simple:** The light at a checkout: green for paid, red for a problem, with the number telling which problem.
+
+### 1xx, 2xx, 3xx, 4xx and 5xx (status code classes)
+**Meaning:** The five groups of HTTP status codes: 1xx interim information, 2xx success, 3xx further action such as a redirect, 4xx a problem with the request, and 5xx a failure on the server side.
+**Usage:** "Alert on the share of 5xx, not 4xx, most of those are clients sending junk."
+**Related:** HTTP status code, redirect, error rate, monitoring
+**Plain:** The first digit of a web result number tells the kind of outcome before you look up the details.
+**Simple:** Folders for answered mail: "still working", "done", "go elsewhere", "you made a mistake" and "we made a mistake".
+
+### safe and idempotent methods
+**Meaning:** Safe HTTP methods such as GET and HEAD should not change anything on the server. Idempotent ones, which include safe methods, PUT and DELETE, have the same intended effect when repeated. Proxies and clients use this to decide what may be retried.
+**Usage:** "The proxy won't retry that POST on another backend, POST isn't idempotent."
+**Related:** HTTP method, retry, idempotency key, caching proxy
+**Plain:** Some requests only look, and some can be sent twice without doing the thing twice.
+**Simple:** Reading a notice changes nothing. Pressing an elevator button twice still calls one elevator, but ordering a pizza twice brings two.
+
+### redirect (HTTP redirect)
+**Meaning:** A 3xx response with a Location header telling the client to request another URL. 301 and 308 mark a permanent move, 302 and 307 a temporary one, and 307 and 308 keep the original method.
+**Usage:** "The load balancer redirects port 80 to HTTPS with a 301."
+**Related:** Location header, 301 Moved Permanently, redirect loop, HSTS
+**Plain:** The server says "not here, go to this address instead", and the browser goes there automatically.
+**Simple:** A sign on a shop door: "We moved two doors down."
+
+### redirect loop (ERR_TOO_MANY_REDIRECTS)
+**Meaning:** A chain of redirects that leads back to where it started, so the browser gives up. A common cause is a proxy that talks plain HTTP to a server which redirects every HTTP request to HTTPS.
+**Usage:** "ERR_TOO_MANY_REDIRECTS since we added the CDN, the origin doesn't know the client already uses HTTPS."
+**Related:** redirect, X-Forwarded-Proto, TLS termination, CDN
+**Plain:** The pages keep sending you to each other, so none of them ever opens.
+**Simple:** One office counter sends you to another, which sends you straight back.
+
+### URL path and fragment
+**Meaning:** The path is the part of a URL after the host that the server uses to select a resource. The fragment, after the # sign, stays in the browser and is not sent in the HTTP request.
+**Usage:** "The server log never shows the fragment, so route that page on the path instead."
+**Related:** URL, query string, client-side routing, HTTP request
+**Plain:** In a web address, one part tells the server what you want, and the part after # only tells your browser where to look.
+**Simple:** You ask the librarian for a book by title. Which page you then flip to is your own business.
+
+### percent-encoding (URL encoding)
+**Meaning:** Writing characters that are reserved or not allowed in a URL as a percent sign followed by two hexadecimal digits per byte, so a space becomes %20. Encoding twice or decoding inconsistently between proxy and server causes bugs.
+**Usage:** "The slash in the file name has to be percent-encoded or the proxy treats it as a path."
+**Related:** URL, query string, UTF-8, form encoding
+**Plain:** Special characters in web addresses are written as codes so they are not misread.
+**Simple:** Spelling out "dot" and "dash" when reading an address over the phone so nobody confuses them.
+
+### Header: Cache-Control
+**Meaning:** The HTTP header that says who may store a response and for how long. Common directives are max-age, s-maxage for shared caches, no-store to forbid storing, and no-cache to require checking with the server before reuse.
+**Usage:** "Set Cache-Control to private on anything personal so the CDN doesn't share it."
+**Related:** ETag, CDN, caching proxy, Vary header
+**Plain:** A note on a web answer saying whether copies may be kept and for how long.
+**Simple:** The label on food: eat within a day, keep for a week, or do not store at all.
+
+### Header: Vary
+**Meaning:** A response header listing request headers that influenced the content, such as Accept-Encoding. A cache must keep separate copies for different values of them. Listing something highly variable like User-Agent ruins the hit rate.
+**Usage:** "Add Vary: Origin, otherwise the cache hands one site's CORS answer to another."
+**Related:** Cache-Control, CDN, cache key, content negotiation
+**Plain:** It tells middle servers that the answer differs depending on what the visitor asked for.
+**Simple:** A baker labels cakes by allergy version, so nobody gets another customer's variant from the shelf.
+
+### Header: Connection
+**Meaning:** An HTTP/1.1 header controlling the current hop's connection, for example close to end it after the response, or upgrade to switch protocols. It is not forwarded end to end, and HTTP/2 and HTTP/3 do not allow it.
+**Usage:** "The backend sends Connection: close, so the proxy opens a new TCP connection every time."
+**Related:** HTTP keep-alive, Upgrade header, hop-by-hop header, persistent connection
+**Plain:** A note saying whether to hang up after this answer or stay on the line.
+**Simple:** Ending a phone call with "that's all" or "stay on, I have another question".
+
+### Header: Expires and Age
+**Meaning:** Expires gives the date after which a cached response counts as stale, and is overridden by Cache-Control max-age. Age is added by caches and shows how many seconds the response has spent since the origin produced or validated it.
+**Usage:** "The Age header says 3000, so this came from the CDN and not from our server."
+**Related:** Cache-Control, CDN, caching proxy, cache revalidation
+**Plain:** One note says until when a copy is good, the other how long it has already been sitting around.
+**Simple:** A best-before date on a carton, and a sticker saying how many days it has been on the shelf.
+
+### Header: Content-Encoding
+**Meaning:** The header naming the compression applied to a body, such as gzip, br or zstd, which the recipient must undo to get the content. The client announces what it accepts with Accept-Encoding.
+**Usage:** "The response has no Content-Encoding, the proxy isn't compressing JSON."
+**Related:** Accept-Encoding, gzip, Brotli, Content-Type
+**Plain:** It says how the content was squeezed to make it smaller, so the receiver can unpack it.
+**Simple:** A label on a vacuum-packed blanket telling you to open the valve before use.
+
+### Header: Transfer-Encoding
+**Meaning:** An HTTP/1.1 header describing how the body is framed for this hop, almost always chunked, which sends it in sized pieces when the total length is unknown. HTTP/2 and HTTP/3 use their own framing instead.
+**Usage:** "The server streams the report with Transfer-Encoding: chunked, so there's no Content-Length."
+**Related:** chunked transfer, Content-Length, Content-Encoding, request smuggling
+**Plain:** It says the content arrives in portions, because the sender doesn't know the full size yet.
+**Simple:** A kitchen brings dishes out one by one and announces when the meal is over.
+
+### Header: Range
+**Meaning:** A request header asking for only certain bytes of a resource. A server that supports it answers with 206 Partial Content. It enables resumed downloads, video seeking and parallel fetching.
+**Usage:** "The player sends a Range header to jump ahead, make sure the proxy passes it through."
+**Related:** 206 Partial Content, Accept-Ranges, resumable download, CDN
+**Plain:** The browser asks for just one slice of a file instead of all of it.
+**Simple:** Asking a library for a copy of pages 40 to 60 only.
+
+### Header: Server and Via
+**Meaning:** Server names the software that produced a response. Via lists the proxies or gateways a message passed through. Both help with debugging, and detailed version numbers in Server are often hidden to reveal less to attackers.
+**Usage:** "The Via header shows two proxies, I only expected one."
+**Related:** reverse proxy, HTTP response, banner grabbing, CDN
+**Plain:** One says which program answered, the other which middlemen handled the message.
+**Simple:** A parcel showing the sender's name and the stamps of each depot it passed.
+
+### Header: X-Real-IP
+**Meaning:** A non-standard request header in which a reverse proxy, often Nginx, passes the single client address to the backend. The backend should trust it only when it comes from its own proxy, because clients can send any value.
+**Usage:** "All our logs show the proxy's address, set X-Real-IP and read it in the app."
+**Related:** X-Forwarded-For, reverse proxy, PROXY protocol, rate limiting
+**Plain:** A note from the middle server saying who the visitor really was.
+**Simple:** A receptionist writes the caller's name on the message, since the call reaches you from the front desk's line.
+
+### Header: Content-Security-Policy
+**Meaning:** A response header that tells the browser which sources may load scripts, styles, images, frames and connections for a page. It limits the damage of injected code. A report-only variant logs violations without blocking.
+**Usage:** "The new analytics script is blocked by Content-Security-Policy, add its domain."
+**Related:** cross-site scripting, nonce, HTTP response, security headers
+**Plain:** A website's list of places your browser is allowed to fetch things from for that page.
+**Simple:** A venue's list of approved suppliers: deliveries from anyone else are turned away at the door.
+
+### Header: Access-Control-Allow-Origin
+**Meaning:** A response header naming which other origin may read the response from browser scripts. It takes one origin or *, and the wildcard is not allowed for requests with credentials. It does not protect the server from other clients.
+**Usage:** "Add Access-Control-Allow-Origin for the front-end's domain, not a blanket star."
+**Related:** CORS, same-origin policy, preflight request, Vary header
+**Plain:** The server's permission slip saying which other website may read its answer in your browser.
+**Simple:** A file carries a note saying which neighbor may read it, and the messenger checks that note before handing it over.
+
+### Header: WWW-Authenticate
+**Meaning:** A response header, sent with 401 Unauthorized, that tells the client which authentication scheme to use, such as Basic or Bearer, and may include details such as a realm or an error reason.
+**Usage:** "Look at WWW-Authenticate, it says the token is expired."
+**Related:** 401 Unauthorized, Authorization header, Bearer token, Basic authentication
+**Plain:** The server's hint about how you are expected to log in.
+**Simple:** A sign at a locked door: "Show your member card here."
+
+### Header: X-Request-ID (traceparent)
+**Meaning:** An identifier carried with a request and written to logs at every hop, so one call can be followed across proxies and services. X-Request-ID is a common convention, while traceparent is the W3C Trace Context standard.
+**Usage:** "Send me the X-Request-ID from the error and I'll find it in all the logs."
+**Related:** distributed tracing, correlation ID, W3C Trace Context, reverse proxy
+**Plain:** A tracking number for one web request as it passes through many computers.
+**Simple:** A parcel's tracking code, scanned at every station so you can see where it got stuck.
+
+### Method: TRACE
+**Meaning:** An HTTP method that asks the server to echo back the request it received, useful for seeing what proxies changed. It is usually disabled, because echoed headers can expose sensitive data.
+**Usage:** "The scan flags TRACE as enabled, turn it off in the web server."
+**Related:** HTTP method, Max-Forwards, reverse proxy, security hardening
+**Plain:** A test request that makes the server repeat what it heard. It is normally switched off for safety.
+**Simple:** Asking someone to read your message back so you can check what arrived.
+
+### Basic authentication (HTTP Basic Auth)
+**Meaning:** An HTTP login scheme where the client sends the user name and password, Base64-encoded, in the Authorization header on each request. Base64 is not encryption, so it is only acceptable over HTTPS.
+**Usage:** "The staging site is behind Basic Auth just to keep crawlers out."
+**Related:** Authorization header, WWW-Authenticate, HTTPS, Bearer token
+**Plain:** The simplest web login: your name and password travel along with every request.
+**Simple:** Saying your name and password at the counter every single time you order.
+
+### Bearer token
+**Meaning:** A credential sent in the Authorization header that grants access to whoever holds it, with no further proof of identity. It must travel over TLS, stay out of logs and URLs, and usually expires after a while.
+**Usage:** "Don't paste the Bearer token into the ticket, anyone can use it until it expires."
+**Related:** Authorization header, OAuth, JWT, token expiry
+**Plain:** A digital pass: whoever carries it gets in, so it must be guarded.
+**Simple:** A cinema ticket. The usher lets in whoever holds it and doesn't ask who bought it.
+
+### API key
+**Meaning:** A long fixed secret that a program sends, often in a header, so a gateway or service can identify the caller and apply access rules and rate limits. It stays valid until revoked, so rotate it and keep it out of URLs.
+**Usage:** "The gateway counts requests per API key, so give each integration its own."
+**Related:** API gateway, rate limiting, Bearer token, key rotation
+**Plain:** A secret code that tells a service which program is calling. API means application programming interface.
+**Simple:** A key fob for a shared garage: the system knows which fob entered and can switch it off.
+
+### CORS (cross-origin resource sharing)
+**Meaning:** The browser mechanism that lets a page read responses from another origin only if that server permits it with response headers. For some requests the browser first sends an OPTIONS preflight. Tools such as curl are not restricted by it.
+**Usage:** "It works in curl but not in the browser, so it's CORS, check the preflight response."
+**Related:** same-origin policy, preflight request, Access-Control-Allow-Origin, OPTIONS
+**Plain:** Browser rules about when one website's page may read data from a different website.
+**Simple:** A school only lets another school's student into the library if the library has that school on its list.
+
+### gzip, Brotli and Zstandard (HTTP compression)
+**Meaning:** Compression formats used to shrink HTTP bodies. gzip works almost everywhere, Brotli usually packs web text smaller, and Zstandard offers fast compression with good ratios. Client and server agree through Accept-Encoding. Already compressed files gain little.
+**Usage:** "Serve Brotli for the static assets and keep gzip as the fallback."
+**Related:** Content-Encoding, Accept-Encoding, CDN, page weight
+**Plain:** Ways of squeezing web content so it downloads faster.
+**Simple:** Three ways of folding clothes into a suitcase. Each saves space, some tighter and some quicker.
+
+### TTFB (time to first byte)
+**Meaning:** The time from starting a request, or navigating to a page, until the first byte of the response arrives. Depending on the tool it includes redirects, DNS, TCP and TLS setup as well as server processing.
+**Usage:** "TTFB is high only from far away, so it's the round trips, not the database."
+**Related:** round-trip time, waterfall, CDN, latency
+**Plain:** How long you wait before the server starts answering.
+**Simple:** The wait between ordering and the first plate reaching your table, however long the whole meal takes.
+
+### waterfall (network waterfall)
+**Meaning:** A chart that draws each request of a page as a bar on a timeline, split into phases such as DNS, connecting, waiting and downloading. It shows which requests block others and where time goes.
+**Usage:** "The waterfall shows the fonts only start after the CSS arrives."
+**Related:** TTFB, Network tab, HAR file, critical request chain
+**Plain:** A picture of what loaded when, so you can see what slowed a page down.
+**Simple:** A building schedule with one bar per job, showing who had to wait for whom.
+
+### Network tab (browser DevTools)
+**Meaning:** The developer tools panel that lists every request a page makes, with status, headers, size, protocol and timing. It helps find failing calls, CORS errors, caching behavior and slow connections as the browser sees them.
+**Usage:** "Open the Network tab, disable cache, reload and tell me which call is red."
+**Related:** waterfall, HAR file, HTTP status code, DevTools
+**Plain:** A built-in browser window showing everything a page asks the internet for.
+**Simple:** An itemized phone bill for one web page: every call, who answered and how long it took.
+
+### HAR file
+**Meaning:** HTTP Archive, a JSON file recording a browser session's requests, responses, headers and timings for later analysis. It can contain cookies, tokens and personal data, so sanitize it before sharing.
+**Usage:** "Send support a HAR file, but strip the session cookies first."
+**Related:** Network tab, waterfall, session cookie, Bearer token
+**Plain:** A saved diary of what your browser sent and received, which may include secrets.
+**Simple:** A recording of all your calls that may also capture the PIN you read out.
+
+### persistent connection (HTTP keep-alive)
+**Meaning:** Reusing one TCP connection for several HTTP requests instead of opening a new one each time. It saves handshakes and lets the congestion window grow. It is the default in HTTP/1.1, with idle timeouts on both sides.
+**Usage:** "The occasional 502 comes from the backend closing idle connections before the proxy does."
+**Related:** connection pooling, HTTP/2, idle timeout, TCP handshake
+**Plain:** The line stays open after one answer, so the next question is faster.
+**Simple:** Asking several questions in one phone call instead of redialing for each.
+
+### connection limit per host
+**Meaning:** The cap browsers put on parallel HTTP/1.1 connections to one host, commonly six. Further requests queue until a connection is free. HTTP/2 and HTTP/3 multiplex many requests over one connection, so the cap matters much less.
+**Usage:** "The requests sit in queue because long polling is eating the connection limit per host."
+**Related:** HTTP/2, domain sharding, persistent connection, head-of-line blocking
+**Plain:** A browser talks to one website through only a few lines at once, so other requests wait.
+**Simple:** A shop with six tills: the seventh customer waits until one is free.
+
+### domain sharding
+**Meaning:** An HTTP/1.1 era technique of serving files from several host names so the browser opens more parallel connections. With HTTP/2 and HTTP/3 it usually hurts, because it adds DNS lookups and handshakes and splits multiplexing.
+**Usage:** "Remove the domain sharding, on HTTP/2 it only costs us extra TLS handshakes."
+**Related:** connection limit per host, HTTP/2, multiplexing, CDN
+**Plain:** An old trick of spreading a website's files over several addresses to download more at once.
+**Simple:** Joining three queues by sending friends to each, which made sense only when each till served one item.
+
+### h2c (HTTP/2 cleartext)
+**Meaning:** HTTP/2 over plain TCP without TLS. Browsers do not support it, so it is used mainly between proxies and backends or between services on trusted networks, for example for gRPC.
+**Usage:** "The load balancer terminates TLS and speaks h2c to the gRPC service."
+**Related:** HTTP/2, gRPC, TLS termination, ALPN
+**Plain:** The newer web protocol used without encryption, mostly inside a company's own server room.
+**Simple:** Colleagues pass open folders across a locked office that would go in sealed envelopes outside.
+
+### HTTP/2 GOAWAY
+**Meaning:** An HTTP/2 frame announcing that a connection is shutting down. It names the last stream the sender may process, so the client can safely retry later requests on a new connection. It carries an error code.
+**Usage:** "During the deploy, each server sends GOAWAY and drains instead of cutting clients off."
+**Related:** RST_STREAM, graceful shutdown, connection draining, HTTP/2 multiplexing
+**Plain:** A polite notice: "I'm closing soon, send new requests over a fresh connection."
+**Simple:** "Last orders" at a café: those already served finish, new orders go elsewhere.
+
+### RST_STREAM
+**Meaning:** An HTTP/2 frame that ends a single stream at once, for example when the client cancels a download or a server rejects a request. The connection and its other streams continue.
+**Usage:** "The browser sends RST_STREAM when the user navigates away, so stop the backend work."
+**Related:** HTTP/2 multiplexing, HTTP/2 GOAWAY, TCP reset, request cancellation
+**Plain:** It cancels one request while everything else on the connection carries on.
+**Simple:** Crossing one dish off your order while the rest of the meal still comes.
+
+### 103 Early Hints
+**Meaning:** An interim HTTP response sent before the final one, listing resources such as stylesheets in Link headers so the browser can preload or connect early while the server is still building the page.
+**Usage:** "Send 103 Early Hints for the main CSS, the page takes a while to render on the server."
+**Related:** preload, preconnect, TTFB, HTTP status code
+**Plain:** The server says "start fetching these already" while it is still preparing the page.
+**Simple:** A friend texts the shopping list of basics while still deciding on the recipe, so you can start shopping.
+
+### Status: 402 Payment Required
+**Meaning:** An HTTP status code reserved for future use with no standard behavior. Some APIs and gateways use it to say that payment, credit or a subscription is needed before the request is served.
+**Usage:** "The provider answers 402 when the account runs out of credit."
+**Related:** HTTP status code, 429 Too Many Requests, quota, API key
+**Plain:** A number some paid services send to say "you need to pay first".
+**Simple:** A turnstile that stays locked because the card has no money on it.
+
+### Status: 406 Not Acceptable
+**Meaning:** The server cannot produce a response matching what the request's Accept headers allow, such as the media type or language, and chooses not to send another format.
+**Usage:** "We get 406 because the client only accepts XML and the API only returns JSON."
+**Related:** Accept header, content negotiation, 415 Unsupported Media Type, Content-Type
+**Plain:** The server has the thing but not in any form you said you could use.
+**Simple:** You will only read large print and the library has just the small print edition.
+
+### Status: 414 URI Too Long
+**Meaning:** The server or a proxy refuses a request because the target address is longer than it accepts. Large query strings, or a redirect loop that keeps appending parameters, are typical causes.
+**Usage:** "The filter puts hundreds of IDs in the URL and hits 414, send them in a POST body."
+**Related:** query string, request body, HTTP status code, 413 Content Too Large
+**Plain:** The web address is too long for the server to handle.
+**Simple:** An address so long that it does not fit on the envelope, so the post office sends it back.
+
+### Status: 501 Not Implemented
+**Meaning:** The server does not support the functionality needed for the request, typically because it does not recognize the method at all. A known method that a resource refuses gets 405 instead.
+**Usage:** "The old appliance returns 501 for PATCH."
+**Related:** 405 Method Not Allowed, HTTP method, 500 Internal Server Error, HTTP status code
+**Plain:** The server says it simply does not know how to do that kind of request.
+**Simple:** Asking a vending machine to give change for a note when it has no such function.
+
+### Status: 505 HTTP Version Not Supported
+**Meaning:** The server refuses to handle the major HTTP version used in the request. In practice it is rare and often points to a malformed request line or a confused client or proxy.
+**Usage:** "A 505 from that endpoint means the request line is broken, probably an unencoded space."
+**Related:** HTTP request, HTTP/1.1, ALPN, percent-encoding
+**Plain:** The server says it does not speak the edition of the web's rules you used.
+**Simple:** Sending a fax to an office that only accepts a different form of message.
+
+### Status: 520 to 526 (Cloudflare errors)
+**Meaning:** Non-standard codes Cloudflare returns when it cannot get a proper answer from the origin server. They cover unknown responses, refused or timed-out connections, unreachable hosts, slow replies, and TLS handshake or certificate failures.
+**Usage:** "It's a 522, Cloudflare can't even open a TCP connection to our origin."
+**Related:** origin server, CDN, 502 Bad Gateway, upstream timed out
+**Plain:** These numbers mean the protection service in front of a website could not reach the website itself.
+**Simple:** A receptionist tells you the office upstairs doesn't answer, answers nonsense or shows an expired pass.
+
+### Status: 499 Client Closed Request
+**Meaning:** A non-standard code Nginx writes to its log when the client closes the connection before a response is sent. It usually means users or upstream callers gave up, often because the backend was too slow.
+**Usage:** "Lots of 499s with long request times, the mobile app times out before we answer."
+**Related:** Nginx, client timeout, upstream timed out, latency
+**Plain:** A log note saying the visitor hung up before getting an answer.
+**Simple:** A customer walks out of the queue before their coffee is ready.
+
+### upstream (upstream server)
+**Meaning:** In proxy and load balancer configuration, the server or group of servers behind it that receives forwarded requests and produces the real answers. Nginx names such groups with an upstream block.
+**Usage:** "The proxy is fine, both upstreams are failing their health checks."
+**Related:** reverse proxy, backend, load balancer, health check
+**Plain:** The machine behind the middleman that actually does the work.
+**Simple:** The waiter takes your order, and the kitchen behind them is the one that cooks it.
+
+### upstream timed out
+**Meaning:** A proxy error, typically in Nginx logs, meaning the backend did not connect, accept the request or answer within the configured time. The client usually receives 504 Gateway Timeout.
+**Usage:** "The log says upstream timed out while reading the response header, that endpoint is too slow."
+**Related:** upstream server, 504 Gateway Timeout, proxy timeout, Nginx
+**Plain:** The middle server gave up waiting for the machine behind it.
+**Simple:** The waiter waits too long at the kitchen hatch and comes back to apologize.
+
+### Nginx
+**Meaning:** An open-source web server widely used as a reverse proxy, load balancer, TLS terminator and static file server. It handles many connections with a few event-driven worker processes and is configured through server and location blocks.
+**Usage:** "Put Nginx in front to handle TLS and forward the API paths to the app."
+**Related:** reverse proxy, Apache HTTP Server, upstream server, TLS termination
+**Plain:** A very common program that receives web visitors and hands them files or passes them on to other programs.
+**Simple:** A front desk that hands out brochures itself and sends harder questions to the right office.
+
+### Apache HTTP Server
+**Meaning:** A long-established open-source web server whose features are added through modules. It serves files, runs or proxies applications, hosts many sites by name and allows per-directory settings in .htaccess files.
+**Usage:** "That rewrite rule lives in .htaccess because the site runs on Apache."
+**Related:** Nginx, virtual host, .htaccess, mod_rewrite
+**Plain:** A veteran program that delivers websites, extendable with add-ons.
+**Simple:** A toolbox with swappable attachments: you fit the ones the job needs.
+
+### transparent proxy
+**Meaning:** A proxy that intercepts traffic redirected to it by the network, without any setting on the client. It is used for caching, filtering or monitoring. It can read plain HTTP, but reading HTTPS requires devices to trust its certificate.
+**Usage:** "Something is caching our HTTP responses, the provider runs a transparent proxy."
+**Related:** middlebox, forward proxy, TLS inspection, caching proxy
+**Plain:** A middle server that handles your traffic without you setting it up or noticing it.
+**Simple:** Mail rerouted through a sorting office you never chose and don't see.
+
+### PAC file (proxy auto-config)
+**Meaning:** A JavaScript file with a FindProxyForURL function that tells a browser or system, for each URL, whether to connect directly or through which proxy. It is distributed by URL, by policy or by auto-discovery.
+**Usage:** "The internal site goes through the proxy because the PAC file doesn't list it as direct."
+**Related:** forward proxy, WPAD, HTTP_PROXY and NO_PROXY, browser policy
+**Plain:** A small rule file telling your browser which websites to reach through a middle server.
+**Simple:** A route card for a driver: local stops drive straight there, distant ones go via the depot.
+
+### HTTP_PROXY and NO_PROXY
+**Meaning:** Environment variables that many command-line tools and libraries read to send traffic through a proxy. HTTPS_PROXY covers HTTPS, and NO_PROXY lists hosts to reach directly. Case and matching rules differ between programs.
+**Usage:** "Add the internal registry to NO_PROXY or the build tries to reach it through the proxy."
+**Related:** forward proxy, environment variable, PAC file, HTTP CONNECT
+**Plain:** Settings that tell programs to use a middle server, plus a list of exceptions.
+**Simple:** A note on the office wall: "Send all post via the mailroom, except letters to the room next door."
+
+### caching proxy (Squid, Varnish)
+**Meaning:** A server that stores responses and serves repeat requests from its copy, following caching rules. Squid is often used in front of clients, while Varnish is typically placed in front of web servers to take load off them.
+**Usage:** "Varnish answers most product pages, so the app only sees the cache misses."
+**Related:** Cache-Control, cache hit ratio, CDN, reverse proxy
+**Plain:** A middle server that keeps copies of popular answers so they can be handed out quickly.
+**Simple:** A teacher photocopies a popular worksheet once and keeps a stack, instead of writing it out for each student.
+
+### API gateway
+**Meaning:** A server that is the single entry point for a set of APIs. It routes requests to the right service and handles shared tasks such as authentication, rate limiting, TLS and logging.
+**Usage:** "The rate limit is enforced at the API gateway, the services never see the excess."
+**Related:** reverse proxy, rate limiting, API key, load balancer
+**Plain:** One front door that checks visitors and sends each request to the right program behind it.
+**Simple:** A building's security desk: it checks your pass, notes your visit and points you to the right floor.
+
+### request smuggling
+**Meaning:** An attack that exploits a front-end proxy and a back-end server disagreeing about where one request ends, so hidden data is treated as the next request. Prevent it by rejecting ambiguous length headers, patching, and using HTTP/2 to the backend.
+**Usage:** "Reject requests with both Content-Length and Transfer-Encoding, that closes a classic smuggling gap."
+**Related:** Transfer-Encoding, Content-Length, reverse proxy, web application firewall
+**Plain:** Two servers read the same message differently, which lets someone hide a second request inside it.
+**Simple:** Two clerks count pages differently, so a slipped-in sheet gets filed as part of the next customer's form.
+
+### WebSocket handshake (101 upgrade)
+**Meaning:** The HTTP exchange that opens a WebSocket. In HTTP/1.1 the client sends Upgrade: websocket with a key, and the server replies 101 Switching Protocols, after which the same connection carries two-way messages.
+**Usage:** "Nginx must forward the Upgrade and Connection headers, or the handshake never gets its 101."
+**Related:** WebSocket, Upgrade header, reverse proxy, persistent connection
+**Plain:** A normal web request that asks to keep the line open so both sides can talk at any time.
+**Simple:** Starting by post and then agreeing to switch to a phone call on the same matter.
+
+### WebSocket close codes (1006 abnormal closure)
+**Meaning:** Numbers that explain why a WebSocket ended, such as 1000 for normal closure or 1001 for going away. 1006 is never sent over the network: the client reports it when the connection dropped without a close message.
+**Usage:** "We see 1006 after exactly a minute of silence, a proxy idle timeout, so add pings."
+**Related:** WebSocket, idle timeout, ping and pong frames, reverse proxy
+**Plain:** Codes saying how a live connection ended. The 1006 one means it just broke off without a goodbye.
+**Simple:** A call can end with "bye", or the line can simply go dead with no reason given.
+
+### SMTP ports (25, 465, 587)
+**Meaning:** Port 25 carries mail between servers and is often blocked for end users. Port 587 is for authenticated submission, normally with STARTTLS. Port 465 is for submission over TLS from the first byte.
+**Usage:** "Send from the app on 587 or 465, our host blocks outbound 25."
+**Related:** SMTP, STARTTLS, mail submission, SMTP relay
+**Plain:** Email uses different numbered doors: one for mail servers talking to each other, others for you to hand in your mail.
+**Simple:** A post depot has a loading dock for other depots and a front counter for customers.
+
+### SMTP relay (smarthost)
+**Meaning:** A mail server that accepts messages from systems and forwards them toward recipients. A smarthost is the relay a server or device sends all outgoing mail to. An open relay that accepts anyone is abused for spam.
+**Usage:** "Point the printer at our smarthost instead of letting it deliver mail directly."
+**Related:** SMTP, open relay, SPF, mail submission
+**Plain:** A middle mail server that takes your email and passes it on.
+**Simple:** Instead of delivering letters yourself, you drop them all at one mailroom that knows how to send them.
+
+### email bounce (NDR)
+**Meaning:** A non-delivery report sent back when a message cannot be delivered, including a status code and reason. A hard bounce such as an unknown address is permanent, while a soft one such as a full mailbox may succeed later.
+**Usage:** "Stop sending to addresses with hard bounces, it hurts our reputation."
+**Related:** SMTP, mail queue, email deliverability, greylisting
+**Plain:** An automatic message telling you your email did not arrive and why.
+**Simple:** A letter returned with "no such person at this address" stamped on it.
+
+### email deliverability (mail IP reputation)
+**Meaning:** The ability of mail to reach inboxes rather than spam folders or rejection. Receivers judge the sending IP and domain by history, complaints and bounces, and check SPF, DKIM, DMARC and reverse DNS.
+**Usage:** "The new server's IP has no reputation yet, warm it up slowly or the mail lands in spam."
+**Related:** SPF, DKIM, DMARC, reverse DNS
+**Plain:** Whether your emails actually show up where people will see them. Mail services remember which senders behaved badly.
+**Simple:** A caller whose number has been reported often gets marked as spam before anyone answers.
+
+### greylisting
+**Meaning:** An anti-spam method where a mail server temporarily rejects a message from an unfamiliar sender, sender address and recipient combination. Proper servers retry later and are accepted, while much spam software never does. It delays first contact.
+**Usage:** "The confirmation mail took ten minutes because the recipient uses greylisting."
+**Related:** SMTP, temporary failure, spam filtering, mail queue
+**Plain:** A mail server tells new senders "try again later" to see whether they are serious.
+**Simple:** A shop asks an unknown salesperson to come back tomorrow. The genuine ones do.
+
+### WebDAV
+**Meaning:** An extension of HTTP for managing files on a server, with methods to list, upload, move, copy and lock them. It works over HTTPS and is used by some file shares, sync clients, calendars and contacts tools.
+**Usage:** "Mount the storage over WebDAV, port 443 gets through the customer's firewall."
+**Related:** HTTP method, SMB, SFTP, CalDAV
+**Plain:** A way to work with files on a server using the same channel as websites.
+**Simple:** A shared filing cabinet you can open, rearrange and lock through the web's front door.
+
+### SMB (network file share)
+**Meaning:** Server Message Block, the protocol behind Windows shared folders and printers, also offered by Samba and many storage devices. It normally uses TCP port 445. It should not be exposed to the internet, and old SMB1 disabled.
+**Usage:** "The share won't mount, check whether port 445 is reachable across the VPN."
+**Related:** Samba, NFS, file share, SMB signing
+**Plain:** The way computers in an office open folders and printers on other computers.
+**Simple:** A shared cupboard down the hall that appears as if it stood beside your own desk.
+
+### NFS (Network File System)
+**Meaning:** A protocol, common on Unix and Linux, that lets a machine mount a directory from a server and use it like a local one. NFSv4 uses TCP port 2049. Latency and server outages show up as slow or hanging file operations.
+**Usage:** "The process is stuck because the NFS server went away, the mount is hanging."
+**Related:** mount, SMB, network-attached storage, root squash
+**Plain:** A folder that lives on another computer but looks and behaves like one of your own.
+**Simple:** A bookshelf in the neighbor's house that you reach through a hatch. If their house is locked, your hand waits.
+
+### VNC (remote screen control)
+**Meaning:** Virtual Network Computing, a system using the RFB protocol to show a remote computer's screen and send it keyboard and mouse input, usually on TCP port 5900. Basic setups encrypt little, so tunnel it through SSH or a VPN.
+**Usage:** "Forward the VNC port over SSH, don't open it to the internet."
+**Related:** RDP, port forwarding, SSH, remote desktop
+**Plain:** Seeing and using another computer's screen from where you sit.
+**Simple:** Holding a remote control and watching a camera feed of the machine you are steering.
+
+### TFTP
+**Meaning:** Trivial File Transfer Protocol, a very simple file transfer over UDP, starting on port 69, with no login or encryption. It is used for network booting and for loading firmware and configuration on network devices.
+**Usage:** "Put the switch image on a TFTP server on the management network."
+**Related:** PXE boot, UDP, firmware upgrade, FTP
+**Plain:** A bare-bones way to send a file, used mainly when a device is too simple for anything more.
+**Simple:** A basket on a rope between windows: no lock, no paperwork, just up and down.
+
+### IRC and XMPP
+**Meaning:** Two open chat protocols. IRC is a simple text protocol built around channels on server networks. XMPP is an XML-based system with federation between servers, used for messaging and presence.
+**Usage:** "The old alert bot still posts to IRC."
+**Related:** federation, TCP, presence, chat server
+**Plain:** Two long-standing ways of chatting over the internet that anyone can run their own server for.
+**Simple:** Public party lines and a postal network of friendly mailrooms, both older than today's chat apps.
+
+### BitTorrent
+**Meaning:** A peer-to-peer protocol that splits files into pieces, which downloaders fetch from and upload to each other at once. Hashes verify each piece, and trackers or a distributed hash table help peers find one another.
+**Usage:** "The Linux image is faster over BitTorrent, every downloader also helps serve it."
+**Related:** peer-to-peer, distributed hash table, NAT traversal, seeding
+**Plain:** A way of sharing files where everyone receiving it also passes parts on to others.
+**Simple:** A class copying notes: each student gets some pages and swaps them until all have the full set.

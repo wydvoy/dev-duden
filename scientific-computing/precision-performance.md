@@ -678,3 +678,325 @@
 **Related:** profiling, hardware performance counters, roofline model, load imbalance
 **Plain:** Programs that measure which part of a calculation takes how long. They show where speeding things up is worthwhile.
 **Simple:** A stopwatch on every station of an assembly line, showing where the parts pile up.
+
+### mantissa (significand)
+**Meaning:** The part of a floating-point number that holds its significant digits. A 64-bit double has 53 bits of precision, 52 of them stored, which gives about 16 decimal digits.
+**Usage:** "A float32 only has a 24-bit significand, so integers above about 16 million start skipping."
+**Related:** exponent (floating-point exponent), machine epsilon, IEEE 754
+**Plain:** The part of a stored number that keeps the actual digits, which limits how precise it can be.
+**Simple:** In 6.02 times ten to the 23rd, the 6.02 is this part.
+
+### exponent (floating-point exponent)
+**Meaning:** The field of a floating-point number that sets its scale as a power of two, stored with an offset called the bias. Its width fixes the range: 11 bits in a double reach about 1e308, 8 bits in a float about 3e38.
+**Usage:** "bfloat16 keeps the float32 exponent range and gives up precision instead."
+**Related:** mantissa (significand), overflow and underflow, IEEE 754
+**Plain:** The part of a stored number that says how big or small it is, like where the decimal point goes.
+**Simple:** In 3 times ten to the 8th, the 8 tells you it is hundreds of millions.
+
+### overflow and underflow
+**Meaning:** Overflow happens when a result is too large for the number format and usually becomes infinity. Underflow happens when it is too close to zero and loses precision or becomes zero. Working with logarithms or rescaling often avoids both.
+**Usage:** "The product of all those probabilities underflows to zero, sum the logs instead."
+**Related:** exponent (floating-point exponent), subnormal numbers, floating-point exception (FPE trap)
+**Plain:** A number gets too big or too tiny for the computer to store properly.
+**Simple:** A car's distance counter that has too few digits for a huge trip, or a scale too coarse to notice a hair.
+
+### floating-point exception (FPE trap)
+**Meaning:** A hardware flag raised by invalid operations, division by zero or overflow. By default programs continue with NaN or infinity, but enabling a trap stops them at the first offending instruction, which is very useful for debugging.
+**Usage:** "Compile with -ffpe-trap=invalid,zero,overflow and you'll land right on the line that makes the NaN."
+**Related:** NaN propagation, overflow and underflow, debugger
+**Plain:** A setting that makes the program halt at the first impossible calculation instead of carrying on with garbage.
+**Simple:** A smoke alarm that goes off at the first spark, so you find where the fire started.
+
+### fixed-point arithmetic
+**Meaning:** Representing fractional values as integers with an agreed scale factor, such as counting in thousandths. Spacing between values is uniform and results are exactly repeatable, at the price of a limited range. It appears on FPGAs and in reduced-precision kernels.
+**Usage:** "On the FPGA the filter runs in fixed-point, floating-point units would eat all the logic."
+**Related:** floating-point arithmetic, quantization, overflow and underflow, mixed precision
+**Plain:** Storing decimals as whole numbers with a fixed number of places, like counting money in cents.
+**Simple:** A price of 4.25 is stored as 425, and everyone knows the last two digits are cents.
+
+### rational arithmetic (exact arithmetic)
+**Meaning:** Computing with fractions of arbitrary-size integers, so results carry no rounding error. Numerators and denominators can grow enormously, making it slow. It is used for checking results, computer algebra and robust geometric tests.
+**Usage:** "Check the small case with Python's Fraction to see whether the mismatch is just rounding."
+**Related:** arbitrary precision, computer algebra system, floating-point comparison
+**Plain:** Keeping numbers as exact fractions, so nothing gets rounded, though calculations become much slower.
+**Simple:** Writing one third as 1/3 instead of 0.333, so three of them add up to exactly 1.
+
+### error propagation
+**Meaning:** The way uncertainty or error in inputs carries through a calculation into the result. For small independent errors it is estimated from derivatives, and otherwise by Monte Carlo sampling of the inputs.
+**Usage:** "Do the error propagation, the 2 percent on the radius becomes about 6 percent on the volume."
+**Related:** uncertainty quantification, condition number, sensitivity analysis, Monte Carlo method
+**Plain:** Working out how small doubts about your measurements affect how sure you can be about the final answer.
+**Simple:** Measure a cube's side slightly wrong and its volume is off by about three times that percentage.
+
+### timer (wall time vs CPU time)
+**Meaning:** Wall time is the real time that passes while code runs, CPU time is the processor time consumed, summed over threads. CPU time far above wall time shows parallel work, far below it shows waiting on files, network or locks.
+**Usage:** "Use perf_counter for wall time, process time will look huge because it adds up all eight threads."
+**Related:** profiler, benchmarking, speedup, walltime limit
+**Plain:** One stopwatch measures how long you waited, another how much work the processor cores did altogether.
+**Simple:** Four painters working one hour: one hour on the clock, four hours of labor.
+
+### hotspot
+**Meaning:** A small part of a program, often one loop or function, where most of the run time is spent. Profiling finds it, and optimizing there pays off, while speeding up the rest hardly changes the total.
+**Usage:** "The profile shows one hotspot, the flux loop takes 80 percent of the run."
+**Related:** inner loop, sampling vs instrumentation profiler, flame graph, Amdahl's law
+**Plain:** The spot in a program where the computer spends most of its time.
+**Simple:** In a long commute with one huge traffic jam, fixing that jam matters more than any side street.
+
+### flame graph
+**Meaning:** A visualization of profiler stack samples where each box is a function, its width the share of samples and the stacking the call chain. In scientific code it shows at a glance whether time goes into kernels, Python overhead or communication.
+**Usage:** "The flame graph shows half the width is array allocation, not math."
+**Related:** sampling vs instrumentation profiler, hotspot, call stack
+**Plain:** A picture made of stacked bars showing which parts of a program take the most time. Wider means slower overall.
+**Simple:** A household budget drawn as blocks, where the widest block is where most money goes.
+
+### sampling vs instrumentation profiler
+**Meaning:** A sampling profiler interrupts the program at intervals and records where it is, with little overhead and statistical accuracy. An instrumentation profiler adds measurement code at calls or regions, giving exact counts but possibly distorting the timing of small functions.
+**Usage:** "Start with a sampling profiler like perf, instrumentation would slow these tiny functions tenfold."
+**Related:** line profiler, flame graph, profiling overhead, hotspot
+**Plain:** One method peeks at the program now and then, the other records every single time something happens.
+**Simple:** Glancing at what your coworker is doing every ten minutes versus making them log every action.
+
+### line profiler
+**Meaning:** A tool that reports run time for each line of chosen functions, such as line_profiler with kernprof in Python. It shows which statement inside a function is slow, at considerable overhead, so it is used after a coarser profile.
+**Usage:** "cProfile points at this function, now run the line profiler to see which line hurts."
+**Related:** sampling vs instrumentation profiler, hotspot, memory profiler
+**Plain:** A tool that tells you how long each single line of a program takes.
+**Simple:** Timing every step of a recipe separately to learn that chopping, not cooking, is what takes so long.
+
+### memory profiler
+**Meaning:** A tool that records which code allocates memory and how usage develops over a run. In array code it exposes hidden temporaries, unexpected copies and the peak that gets a job killed.
+**Usage:** "The memory profiler shows that one line doubles the peak with a temporary copy."
+**Related:** line profiler, out-of-memory kill (OUT_OF_MEMORY state), memory leak
+**Plain:** A tool that shows which parts of a program use up the computer's working memory, and when.
+**Simple:** Watching a kitchen counter to see which cooking step suddenly covers every free spot with bowls.
+
+### memory leak
+**Meaning:** Memory use that keeps growing because data no longer needed is never freed or is still referenced. In long simulations a small leak per time step, such as an ever-growing history list, eventually gets the job killed after hours.
+**Usage:** "It dies after nine hours every time, we're appending every snapshot to a list. That's our memory leak."
+**Related:** memory profiler, out-of-memory kill (OUT_OF_MEMORY state), checkpointing
+**Plain:** A program keeps holding on to memory it no longer needs, until there is none left.
+**Simple:** Never throwing away old mail until there is no room left on the desk to work.
+
+### cache
+**Meaning:** Small, very fast memory close to each CPU core, organized in levels, that holds recently used data in lines of typically 64 bytes. Numerical code runs fast when its working set fits in cache and data is reused before being evicted.
+**Usage:** "Once the grid no longer fits in L2 cache, the update rate per point drops sharply."
+**Related:** cache miss, cache blocking, cache-friendly code, memory wall
+**Plain:** A small, quick storage spot right next to the processor for data it is likely to need again.
+**Simple:** The tools on your workbench, compared with the ones in the shed across the yard.
+
+### cache miss
+**Meaning:** An access to data that is not in the cache, so the core has to wait for a slower level or main memory. Large strides and random access through big arrays cause many misses and can leave fast hardware mostly idle.
+**Usage:** "Swapping the loop order cut the cache misses and the run is five times faster."
+**Related:** cache, cache-friendly code, memory wall, stride
+**Plain:** The processor looks for data nearby, does not find it and has to wait while it is fetched from farther away.
+**Simple:** Reaching for a spice that is not on the shelf, so you walk to the cellar to get it.
+
+### cache-friendly code
+**Meaning:** Code that accesses memory in the order it is stored and reuses data while it is still cached, through contiguous arrays, correct loop nesting and blocking. It can be many times faster than code doing the same arithmetic in scattered order.
+**Usage:** "NumPy is row-major by default, so loop over the last index on the inside to stay cache-friendly."
+**Related:** cache, cache blocking, row-major order, structure of arrays
+**Plain:** Programs written to use data in the order it sits in memory, which lets the processor work much faster.
+**Simple:** Reading a book page after page instead of jumping to a random page for every sentence.
+
+### memory wall
+**Meaning:** The widening gap between how fast processors can compute and how fast main memory can supply data. Many scientific kernels, such as stencils and sparse matrix products, are limited by memory bandwidth rather than arithmetic.
+**Usage:** "More cores won't help this stencil, we've hit the memory wall."
+**Related:** memory bandwidth, roofline model, high-bandwidth memory (HBM), cache
+**Plain:** Processors can calculate faster than data can reach them, so they often sit waiting.
+**Simple:** A very fast worker on an assembly line fed by a slow conveyor belt.
+
+### branch prediction
+**Meaning:** The CPU's guess about which way a condition will go, made so it can keep executing ahead. A wrong guess discards that work and costs many cycles. Unpredictable ifs in inner loops can also block vectorization.
+**Usage:** "Replace the if in the inner loop with np.where style masking, the branch is basically random."
+**Related:** inner loop, out-of-order execution, SIMD vectorization, pipeline
+**Plain:** The processor guesses what comes next to save time. A wrong guess means throwing work away and starting again.
+**Simple:** A barista starts your usual drink as you walk in, and has to pour it out if you order something else.
+
+### inner loop
+**Meaning:** The most deeply nested loop, which runs the most times, such as the loop over grid points inside the loop over time steps. Small costs there multiply enormously, so it gets the attention in vectorizing and tuning.
+**Usage:** "Get that allocation out of the inner loop, it runs a billion times."
+**Related:** hotspot, SIMD vectorization, loop unrolling, branch prediction
+**Plain:** The part of a program that repeats inside other repetitions, so it runs far more often than anything else.
+**Simple:** Washing one fork takes seconds, but for a thousand guests that small step decides how long cleanup lasts.
+
+### premature optimization
+**Meaning:** Tuning code for speed before it is correct and before measurement shows where time goes. It adds complexity and bugs in places that hardly matter, and makes later changes to the science harder.
+**Usage:** "Hand-writing intrinsics before we've profiled anything is premature optimization."
+**Related:** sampling vs instrumentation profiler, hotspot, benchmarking
+**Plain:** Making a program faster before knowing which part is actually slow.
+**Simple:** Buying racing tires for a car whose real problem is that the engine will not start.
+
+### compiler optimization level (-O2, -O3)
+**Meaning:** A compiler switch that sets how aggressively code is transformed for speed. -O2 is a safe common choice, -O3 adds heavier inlining, loop and vectorization work, and in GCC and Clang neither relaxes floating-point rules the way -ffast-math does.
+**Usage:** "The benchmark was built with -O0, rebuild with -O3 before drawing conclusions."
+**Related:** march=native, link-time optimization (LTO), vectorization, debug build
+**Plain:** A setting telling the program builder how hard to work at making the finished program fast.
+**Simple:** Choosing between a quick rough route and spending longer planning a faster one you will drive many times.
+
+### march=native
+**Meaning:** A GCC and Clang option that lets the compiler use all instructions of the CPU it is building on, such as wide vector units. The binary can be much faster but may crash on nodes with an older or different processor.
+**Usage:** "We built with -march=native on the login node and it crashes on the older compute nodes."
+**Related:** illegal instruction, AVX-512, compiler optimization level (-O2, -O3), microarchitecture
+**Plain:** An option that tailors a program to the exact processor it is built on, which may make it fail on other machines.
+**Simple:** A key cut perfectly for your own lock that will not open your neighbor's.
+
+### illegal instruction
+**Meaning:** A crash, signal SIGILL, when a processor meets an instruction it does not support. On clusters the usual cause is a binary or library built for a newer CPU, such as one with AVX-512, running on an older node.
+**Usage:** "Illegal instruction on the old partition only, so something was compiled for the new CPUs."
+**Related:** march=native, AVX-512, core dump, architecture-specific build
+**Plain:** The program asks the processor to do something it does not know how to do, and stops.
+**Simple:** Giving a basic calculator a button press that only a scientific one has.
+
+### link-time optimization (LTO)
+**Meaning:** Optimizing across all source files at the linking stage, so the compiler can inline and simplify calls between separately compiled units. It is enabled with -flto, and can speed up code split into many files at the cost of longer builds.
+**Usage:** "The tiny property function lives in another file, LTO lets it get inlined into the loop."
+**Related:** inlining, compiler optimization level (-O2, -O3), linker, translation unit
+**Plain:** A last round of speed improvements once all parts of a program are put together.
+**Simple:** Editing a book chapter by chapter, then once more as a whole to cut what repeats between chapters.
+
+### AVX-512
+**Meaning:** An extension of the x86 instruction set with 512-bit vector registers, enough for eight double-precision or sixteen single-precision numbers per operation, plus mask registers. Support varies between processors, and dense math libraries gain the most.
+**Usage:** "The BLAS picks the AVX-512 kernels on the new nodes, so we get about eight doubles per instruction."
+**Related:** SIMD, march=native, vectorization, ARM SVE
+**Plain:** A feature in some processors that lets one instruction calculate many numbers at once.
+**Simple:** A stamp that prints eight labels with one press instead of one at a time.
+
+### ARM SVE
+**Meaning:** The Scalable Vector Extension for 64-bit Arm processors. The vector width is chosen by the chip designer, from 128 to 2048 bits, and the same binary adapts to it at run time, using predicate registers for partial vectors.
+**Usage:** "With SVE we write the loop once and it uses whatever vector width the node has."
+**Related:** SIMD, AVX-512, vectorization, intrinsics
+**Plain:** A way for some Arm processors to handle many numbers at once, without the program knowing in advance how many.
+**Simple:** Instructions that say "fill the tray" and work whether the tray holds four cups or sixteen.
+
+### memory alignment
+**Meaning:** Placing data at addresses that are multiples of a given size, such as 64 bytes. Aligned arrays let vector loads avoid crossing cache lines, and some instructions require it. Padding rows can keep each one aligned.
+**Usage:** "Allocate with aligned_alloc on 64 bytes so the vector loads don't straddle cache lines."
+**Related:** cache, AVX-512, padding, SIMD
+**Plain:** Storing data starting at tidy positions in memory, so the processor can grab it in whole blocks.
+**Simple:** Parking inside the marked spaces: a car across two spaces takes two operations to deal with.
+
+### pointer aliasing (restrict keyword)
+**Meaning:** The possibility that two pointers refer to overlapping memory, which forces a C or C++ compiler to reload values and can stop vectorization. The restrict keyword in C, or __restrict in many C++ compilers, promises no overlap.
+**Usage:** "Add restrict to the output array and the loop finally vectorizes."
+**Related:** vectorization, compiler optimization level (-O2, -O3), pointer, Fortran
+**Plain:** The program builder cannot tell whether two lists share the same memory, so it plays safe and slow unless you promise they do not.
+**Simple:** A clerk rechecks a form after each entry because another copy might be the very same sheet.
+
+### just-in-time compilation (JIT)
+**Meaning:** Compiling functions to machine code while the program runs, specialized to the argument types seen. Numba, JAX and Julia use it to make numerical loops fast. The first call pays the compilation cost.
+**Usage:** "Don't time the first call, that's mostly JIT compilation."
+**Related:** time to first plot (compilation latency), Numba, JAX, interpreted vs compiled language
+**Plain:** The computer translates parts of a program into its fast native language right when they are first needed.
+**Simple:** An interpreter who writes down a translation the first time a phrase comes up and reads it off instantly afterwards.
+
+### time to first plot (compilation latency)
+**Meaning:** The delay before the first result appears in a just-in-time compiled environment, named after the wait for a first figure in Julia. Code is compiled on first use, and precompiled packages or system images reduce the wait.
+**Usage:** "Keep the REPL session open, otherwise you pay the time to first plot on every run."
+**Related:** just-in-time compilation (JIT), precompilation, Julia
+**Plain:** The wait at the start while the computer prepares the program before it can show anything.
+**Simple:** An oven that needs preheating: the first tray takes long, the following ones go in straight away.
+
+### interpreted vs compiled language
+**Meaning:** Interpreted languages such as standard Python execute code through a runtime, which is flexible but slow for long loops over numbers. Compiled languages such as C++ or Fortran produce machine code ahead of time. Scientific Python bridges this with compiled libraries.
+**Usage:** "That's a Python loop over ten million elements, push it into NumPy or a compiled kernel."
+**Related:** just-in-time compilation (JIT), vectorization, two-language problem
+**Plain:** Some languages are translated as they run, which is easy but slower. Others are translated completely beforehand and run fast.
+**Simple:** Having a speech translated sentence by sentence while you listen, or reading a finished translation.
+
+### two-language problem
+**Meaning:** The situation where research code is prototyped in an easy language such as Python and then rewritten in C++ or Fortran for speed, leaving two versions to maintain. Julia, Numba and similar tools aim to reduce it.
+**Usage:** "The C++ port drifted from the Python prototype, that's the two-language problem for you."
+**Related:** interpreted vs compiled language, just-in-time compilation (JIT), foreign function interface (ctypes, cffi)
+**Plain:** Writing a program once in an easy language to try ideas, then again in a harder one to make it fast.
+**Simple:** Sketching a house on paper, then redrawing everything in professional software before anyone can build it.
+
+### foreign function interface (ctypes, cffi)
+**Meaning:** A mechanism for calling code compiled from another language. In Python, ctypes and cffi load a C shared library and call its functions, passing array memory directly. Wrong argument types can crash the interpreter.
+**Usage:** "No need to port the solver, wrap the shared library with ctypes and hand it the NumPy buffers."
+**Related:** shared library, Cython, pybind11, two-language problem
+**Plain:** A bridge that lets a program written in one language use code written in another.
+**Simple:** A travel plug adapter that lets your device use a socket from another country.
+
+### memory mapping (memmap)
+**Meaning:** Making a file on disk appear as an array in memory, so the operating system loads only the parts actually touched. NumPy's memmap uses it for large binary files. Scattered access over slow storage performs poorly.
+**Usage:** "Open it as a memmap and slice out one time step, no need to load all 50 GB."
+**Related:** NumPy file (.npy, .npz), out-of-core algorithm, virtual memory
+**Plain:** A way to use a huge file as if it were all in memory, while only the pieces you look at get loaded.
+**Simple:** A large wall map where you only read the area you are pointing at.
+
+### lazy evaluation
+**Meaning:** Delaying calculations until a result is requested. Array libraries such as Dask or Xarray with Dask first build a task graph of operations, which lets them fuse steps, read only needed data and run in parallel.
+**Usage:** "Nothing has run yet, it's lazy until you call compute."
+**Related:** task graph, Dask, out-of-core algorithm, expression templates
+**Plain:** The program notes what you want done and only does the work when you actually ask for the answer.
+**Simple:** Collecting errands on a list and then planning one efficient round trip.
+
+### memoization (result caching)
+**Meaning:** Storing the result of an expensive function for given inputs and returning it when the same inputs recur, for example with functools.lru_cache or joblib.Memory. It suits deterministic functions, and stored results go stale if the code or input files change.
+**Usage:** "Memoize the equation-of-state call, we hit the same temperatures thousands of times."
+**Related:** lookup table, dynamic programming, caching, pure function
+**Plain:** Remembering answers already worked out, so the same question does not have to be calculated again.
+**Simple:** Writing a hard sum's answer in the margin so you can copy it the next time.
+
+### lookup table
+**Meaning:** A table of precomputed values, often with interpolation between entries, that replaces a costly calculation during a run. It is used for material properties or reaction rates, trading memory and some accuracy for speed.
+**Usage:** "Tabulate the steam properties once and interpolate from the lookup table inside the loop."
+**Related:** linear interpolation, memoization (result caching), tabulated chemistry
+**Plain:** Working out many answers in advance and then just looking them up when needed.
+**Simple:** A printed conversion chart on the wall saves calculating Fahrenheit each time.
+
+### performance regression
+**Meaning:** A change that makes code measurably slower than an earlier version, for instance after a refactor, compiler update or new dependency. Running fixed benchmarks in continuous integration catches it, allowing for timing noise.
+**Usage:** "The nightly benchmark flagged a performance regression, the solve got 30 percent slower since Tuesday."
+**Related:** benchmarking, continuous integration, git bisect, profiling
+**Plain:** A new version of a program does the same job more slowly than the old one.
+**Simple:** Your usual ten-minute bike ride suddenly takes thirteen after a repair, so something changed.
+
+### CPU vs GPU for scientific code
+**Meaning:** The choice between a few powerful, flexible cores and thousands of simpler parallel ones. GPUs excel at large, uniform array work such as dense algebra and stencils. CPUs suit branchy, irregular or small problems and code not worth porting.
+**Usage:** "At this mesh size the transfer overhead eats the gain, so the CPU still wins."
+**Related:** PCIe bottleneck, CUDA, SIMD, GPU utilization
+**Plain:** A normal processor handles varied tasks well. A graphics chip does the same simple operation on huge amounts of data very fast.
+**Simple:** A few skilled chefs for varied dishes, or a large crew all peeling potatoes at once.
+
+### GPU utilization
+**Meaning:** A measure of how busy a GPU is. The figure from tools such as nvidia-smi is the share of time any kernel was running, not how much of the chip it used, so a high value can still hide poor efficiency.
+**Usage:** "GPU utilization is at 30 percent because it keeps waiting for the CPU to prepare data."
+**Related:** profiling, PCIe bottleneck, kernel, occupancy
+**Plain:** How much of the time the graphics chip is actually working instead of waiting.
+**Simple:** A taxi meter running shows the taxi is in use, not how many of its seats are filled.
+
+### high-bandwidth memory (HBM)
+**Meaning:** Memory made of stacked DRAM dies placed close to a processor on the same package, used on many GPUs and some CPUs. It moves far more data per second than ordinary system memory but offers less capacity.
+**Usage:** "The problem fits in HBM, so the stencil runs at full speed on the accelerator."
+**Related:** memory bandwidth, memory wall, accelerator, DRAM
+**Plain:** Very fast memory stacked right next to the calculating chip, but with limited room.
+**Simple:** A wide, short pipe from a small tank right beside you, instead of a narrow one from a big reservoir far away.
+
+### PCIe bottleneck
+**Meaning:** A slowdown caused by moving data between host memory and an accelerator over the PCI Express link, which is much slower than either side's own memory. Keeping data on the device and transferring rarely reduces it.
+**Usage:** "We copy the whole field back every step, it's a pure PCIe bottleneck."
+**Related:** CPU vs GPU for scientific code, high-bandwidth memory (HBM), data transfer, NVLink
+**Plain:** The connection between the main processor and the graphics chip is narrow, and constant copying across it slows everything.
+**Simple:** Two busy workshops joined by one small doorway, with parts queuing to get through.
+
+### register
+**Meaning:** One of the few storage slots inside a CPU core that instructions work on directly, the fastest level of memory. Vector registers hold several numbers at once, and fast kernels keep their working values in registers to avoid reloading.
+**Usage:** "The kernel keeps the whole tile in vector registers and only writes it out at the end."
+**Related:** microkernel (GEMM kernel), cache, AVX-512, assembly language
+**Plain:** A tiny, super fast storage spot inside the processor for the numbers it is working on right now.
+**Simple:** What you hold in your hands, as opposed to what lies on the table or sits in the cupboard.
+
+### out-of-order execution
+**Meaning:** A processor feature that runs instructions as soon as their inputs are ready rather than strictly in program order, while results still appear in order. Long chains of dependent operations, such as a running sum, limit it.
+**Usage:** "Split the reduction into four partial sums so out-of-order execution has independent work."
+**Related:** branch prediction, instruction-level parallelism, pipeline, loop unrolling
+**Plain:** The processor does whatever it can already do instead of waiting for a slow step, without changing the result.
+**Simple:** While the kettle boils, you slice the bread rather than standing and watching it.
+
+### energy to solution
+**Meaning:** The total energy needed to obtain one complete result, power multiplied over the run time. It is used to compare hardware and settings, since the fastest configuration or the most nodes is not always the most economical.
+**Usage:** "Eight nodes finish sooner, but energy to solution is lowest on four."
+**Related:** parallel efficiency, performance per watt, benchmarking, strong scaling
+**Plain:** How much electricity it takes to get one finished answer out of a computer.
+**Simple:** Comparing cars by the fuel used for the whole trip, not just by top speed.

@@ -256,3 +256,143 @@
 **Related:** room-based camera, loading screen optimization, mask texture, UI animation
 **Plain:** A short effect such as fading to black while the game switches from one place to another.
 **Simple:** Like a theatre curtain: nobody should see the furniture being moved.
+
+### particle (single particle)
+**Meaning:** One small element of a visual effect, usually a flat image or little mesh with its own position, velocity, size, color and lifetime. Alone it looks like little, but hundreds together read as smoke, sparks or rain.
+**Usage:** "Each spark particle lives about half a second and shrinks as it fades."
+**Related:** particle system, emitter, lifetime, billboard
+**Plain:** A tiny piece of an effect. Lots of them together make things like fire, dust or snow.
+**Simple:** One grain of confetti: easy to miss alone, a celebration by the handful.
+
+### emission rate (spawn rate)
+**Meaning:** How many new particles an emitter creates per second. Together with lifetime it sets how many are alive at once, which affects both the density of the effect and its performance cost.
+**Usage:** "Halve the spawn rate and make the particles bigger, it looks the same and costs less."
+**Related:** particle lifetime, burst emission, particle budget, overdraw
+**Plain:** It is how fast an effect produces its little pieces: a trickle or a flood.
+**Simple:** A tap: open it more and more water comes out each second.
+
+### emission shape (cone, sphere, mesh emitter)
+**Meaning:** The area or surface where particles appear, and often the direction they start moving. A cone suits jets and sprays, a sphere suits bursts, and a mesh shape lets particles rise from a character or object.
+**Usage:** "Emit from the sword mesh so the flames follow the whole blade."
+**Related:** emitter, particle velocity and gravity, emission rate, local vs world simulation space
+**Plain:** It decides where an effect's pieces are born, such as from a point, a ball or the outline of a figure.
+**Simple:** Different shower heads: one makes a narrow jet, another a wide round spray.
+
+### particle velocity and gravity (particle forces)
+**Meaning:** The motion settings of particles: a starting speed and direction, then forces that change it over time, such as gravity, drag and wind. Sparks arc and fall with gravity, while smoke is pushed upward and slowed.
+**Usage:** "Add some drag, the sparks fly off like they're in space."
+**Related:** emission shape, drag, noise and turbulence, particle collision
+**Plain:** These settings say how fast the pieces fly and what pulls or slows them afterwards.
+**Simple:** Throwing a handful of sand: it starts fast, then air slows it and it falls.
+
+### particle looping and prewarm
+**Meaning:** Looping makes an emitter repeat continuously, as for a torch or waterfall. Prewarm simulates one full cycle in advance, so the effect already looks filled when it first appears instead of starting from nothing.
+**Usage:** "Turn on prewarm for the chimney smoke, it starts empty every time you enter the room."
+**Related:** emitter, particle lifetime, burst emission, ambient effect
+**Plain:** An effect can repeat forever, and can be set to look as if it had been running for a while when you first see it.
+**Simple:** A fountain that was switched on before the guests walked in.
+
+### local vs world simulation space (particles)
+**Meaning:** A setting for which coordinates particles move in. In local space they stay attached to the emitter and move with it, as for a shield aura. In world space they stay where they were born, leaving a trail behind a moving object.
+**Usage:** "Set the exhaust to world space, right now the smoke sticks to the car."
+**Related:** emitter, particle trail, coordinate space, emission shape
+**Plain:** It chooses whether the pieces of an effect travel along with their source or are left behind.
+**Simple:** Passengers inside a moving bus travel with it, while the bus's exhaust stays on the road behind.
+
+### noise and turbulence (particle turbulence)
+**Meaning:** Smoothly varying random forces or offsets applied to particles so they swirl and wander instead of moving in straight lines. Strength and frequency control how far and how tightly they curl. It makes smoke, embers and magic feel alive.
+**Usage:** "A touch of curl noise and the embers stop looking like they're on rails."
+**Related:** curl noise, vector field, Perlin noise, particle velocity and gravity
+**Plain:** It adds gentle, irregular wobbling so effects don't look mechanical.
+**Simple:** Falling leaves drifting and spinning in gusts instead of dropping straight down.
+
+### vector field
+**Meaning:** In game effects, a 3D grid of directions and strengths that pushes particles as they pass through. Artists author or simulate it to make tornadoes, swirls and flowing streams that would be hard to animate by hand.
+**Usage:** "Feed the dust into a vortex vector field and the tornado shapes itself."
+**Related:** noise and turbulence, particle velocity and gravity, Niagara, flow map
+**Plain:** An invisible set of little arrows in space that tells the floating pieces which way to go.
+**Simple:** Wind patterns in a room: wherever a feather drifts, the air there decides its direction.
+
+### particle sorting (particle draw order)
+**Meaning:** Deciding the order in which see-through particles are drawn, usually far to near by distance from the camera, or by age. Wrong order makes smoke layers pop or look inside out. Additive effects don't depend on order.
+**Usage:** "The smoke flickers when I circle it, turn on sort by view depth."
+**Related:** alpha blending, additive blending, transparency sorting, overdraw
+**Plain:** The game has to paint the see-through bits in the right order, or the back ones look like they're in front.
+**Simple:** Stacking tinted glass panes: swapping which is on top changes what you see.
+
+### explosion effect
+**Meaning:** A layered game effect, typically a brief flash, an expanding fireball, lingering smoke, flying debris and a shockwave, often with light, camera shake and sound. Staggering the layers' timing sells the force more than adding particles does.
+**Usage:** "Make the flash two frames and let the smoke hang longer, it'll hit harder."
+**Related:** shockwave, camera shake, debris, flipbook
+**Plain:** A game explosion is several effects played together: a bright pop, fire, smoke and flying bits.
+**Simple:** A drum hit with a sharp strike first and a long rumble after.
+
+### smoke effect (smoke puffs)
+**Meaning:** Smoke built mostly from soft, semi-transparent sprites that drift, rotate, grow and fade. Flipbook textures and soft blending against geometry keep the sprites from looking like flat cards, and large overlapping ones can be costly to draw.
+**Usage:** "Use fewer, bigger puffs with a flipbook, the overdraw on this smoke is killing us."
+**Related:** flipbook, soft particles, overdraw, alpha blending
+**Plain:** Game smoke is many fuzzy pictures that slowly swell and disappear.
+**Simple:** Layers of thin cotton wool spreading apart until you can see through them.
+
+### fire effect (campfire, torch)
+**Meaning:** Flames made from animated sprites or shaders with scrolling noise, plus embers, smoke, heat distortion and a flickering light. The light on nearby surfaces does much of the work in making the fire feel real.
+**Usage:** "The torch looks pasted on, add a flickering point light that matches the flames."
+**Related:** flipbook, point light, heat distortion, emissive material
+**Plain:** A game fire combines moving flame pictures, little sparks and a light that wavers.
+**Simple:** A stage campfire: orange cloth, a fan and a flickering lamp together convince the audience.
+
+### magic effect (spell effect)
+**Meaning:** The visuals of an ability, built from glows, trails, particles and animated shapes in clear stages: wind-up, release, travel and impact. Color and shape language tell players which spell it is and where it will hit.
+**Usage:** "Give the cast a longer wind-up so enemies can read it before it lands."
+**Related:** telegraphing, anticipation, particle trail, VFX readability
+**Plain:** The lights and sparkles for a spell, designed to show when it starts, where it goes and what it hits.
+**Simple:** A magician's big arm movement before the trick: you know something is coming and where to look.
+
+### healing and buff effect (status effect visuals)
+**Meaning:** Visuals showing that a character is being healed or strengthened, such as rising particles, a ground ring or a soft glow. Lasting states should stay subtle and distinct from each other, often paired with an icon in the UI.
+**Usage:** "Keep the buff aura low around the feet so it doesn't hide the animation."
+**Related:** buff, status effect, aura, VFX readability
+**Plain:** Little visual signals that show a character is getting better or stronger.
+**Simple:** Green sparkles floating up say "recovering" the way a blanket and tea say someone is being looked after.
+
+### dash and landing dust (dust puff)
+**Meaning:** Small, short-lived clouds spawned when a character starts a dash, skids, jumps or lands. They add weight and make speed and timing easier to see, often with a few sprites and a color matched to the ground.
+**Usage:** "Add a dust puff on landing, the jump feels floaty without it."
+**Related:** game feel, squash and stretch, animation event, Physical Material
+**Plain:** Tiny dust clouds at the feet that make running and jumping feel solid.
+**Simple:** The cartoon puff left behind when a character sprints off.
+
+### blood and hit gore effects (gore toggle)
+**Meaning:** Splashes, decals and damage visuals that confirm hits, from stylized sparks to detailed gore. Many games offer a setting to reduce or recolor them, since age ratings and player preference differ by audience and region.
+**Usage:** "Route all blood through one system so the gore toggle catches every effect."
+**Related:** decal, age rating, hit feedback, accessibility settings
+**Plain:** What the game shows when someone is hurt, with an option to tone it down.
+**Simple:** A film with a family edit: the fight still happens, but the graphic parts are softened.
+
+### portal effect
+**Meaning:** The look of a gateway, usually a surface with a swirling or distorting shader, a glowing rim and particles pulled inward or thrown out. A portal that shows the other side also needs an extra camera rendering into a texture.
+**Usage:** "Start with a scrolling swirl on a disc, we can add the see-through view later."
+**Related:** distortion, UV scrolling, render target, emissive material
+**Plain:** The swirling doorway effect that shows you can step through to somewhere else.
+**Simple:** Water spinning down a drain, framed by a glowing ring.
+
+### laser beam effect
+**Meaning:** A visual line from a source to a hit point, usually a bright core inside a softer glow, with scrolling texture and sparks at the impact. The end point is updated from a raycast so the beam stops at whatever it strikes.
+**Usage:** "The beam goes through walls, set the end point from the trace hit."
+**Related:** raycast, beam weapon, bloom, line renderer
+**Plain:** The glowing line of a laser that ends in sparks where it touches something.
+**Simple:** A flashlight beam in fog that stops at the wall and makes a bright spot there.
+
+### freeze and burn overlay (status material)
+**Meaning:** A material layer blended over a character to show a status, such as frost spreading with an icy tint or glowing char lines for burning. A parameter drives the amount, so it can creep in and fade out.
+**Usage:** "Drive the frost amount from the freeze timer so players see it thawing."
+**Related:** status effect, Dynamic Material Instance, dissolve shader, noise texture
+**Plain:** A temporary coating on a character that shows at a glance they are frozen or on fire.
+**Simple:** Frost creeping across a car window and clearing again as it warms.
+
+### VFX readability (visual clutter in effects)
+**Meaning:** How easily players can still see enemies, dangers and their own character while effects are playing. Designers limit size, brightness and duration, give threats distinct colors and shapes, and tone down effects from allies in crowded fights.
+**Usage:** "In four-player fights nobody can see the boss slam, dim other players' effects."
+**Related:** telegraphing, visual hierarchy, particle budget, accessibility settings
+**Plain:** Effects should look exciting without hiding what you need to see to play.
+**Simple:** Confetti at a football match is fun until nobody can find the ball.

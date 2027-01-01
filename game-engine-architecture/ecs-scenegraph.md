@@ -606,3 +606,115 @@
 **Related:** zone-based streaming, level streaming, world partitioning, priority loading
 **Plain:** The spot in a game world around which everything must be loaded. Usually that is where the player stands.
 **Simple:** The circle of light around a person with a lantern: whatever is near them becomes visible.
+
+### entity component system (ECS architecture)
+**Meaning:** An architecture where an entity is only an ID, components are plain data attached to it, and systems are functions that process every entity with a given set of components. Keeping data grouped by component helps the CPU cache and makes it easier to run systems in parallel.
+**Usage:** "Bullets are just position and velocity components, one system moves all of them."
+**Related:** archetype, component-based architecture (GameObject-component), data-oriented design (DOD), system scheduler (sched)
+**Plain:** A way to organize a game where things are just numbers, their properties are stored in lists, and separate routines update everything that has certain properties. ECS stands for entity component system.
+**Simple:** A school keeps students as ID numbers, with separate lists for grades and bus routes. The bus planner reads only the bus list.
+
+### component-based architecture (GameObject-component)
+**Meaning:** A design where a game object is a container that gets its behavior from attached parts, such as a renderer, a collider or a health script. Unlike a full ECS, each component usually holds both its data and its logic and belongs to one object.
+**Usage:** "Don't subclass the door, just add the interactable and health components to it."
+**Related:** composition over inheritance, entity component system (ECS architecture), prefab
+**Plain:** Game objects are assembled from building blocks. Each block adds one ability, such as being visible, being solid or taking damage.
+**Simple:** A power drill with swappable heads. The same handle becomes a screwdriver or a sander depending on what you clip on.
+
+### root node (root object)
+**Meaning:** The topmost node of a scene or hierarchy, which has no parent inside it and from which every other node descends. Moving, hiding or removing the root affects the whole tree, and its position usually serves as the reference point when the scene is placed elsewhere.
+**Usage:** "The prefab spawns off-center because the meshes aren't at zero relative to the root."
+**Related:** scene graph node (scene node), prefab, local-to-world transform
+**Plain:** The one item at the top of a scene that everything else hangs from.
+**Simple:** The trunk of a tree: dig it up and replant it, and every branch and leaf goes with it.
+
+### dangling object reference (stale reference)
+**Meaning:** A stored pointer or handle to a game object that has since been destroyed. Using it can crash the game or silently act on an unrelated object that now occupies the same slot, which generation-checked handles or weak references are designed to detect.
+**Usage:** "The missile still holds its dead target, check that the handle is alive before reading the position."
+**Related:** generational index (handle versioning), weak reference (weak pointer), use-after-free, deferred destruction (destroy queue)
+**Plain:** Part of the game still remembers something that no longer exists and tries to use it. That often causes crashes or strange behavior.
+**Simple:** Calling a friend's old phone number after it was given to someone else. Somebody answers, but not the person you meant.
+
+### bundle (component bundle)
+**Meaning:** A named group of components that are added to an entity in one step because they belong together, such as everything a projectile needs. The term is used in some ECS libraries, and it saves repetition and avoids entities missing a required part.
+**Usage:** "Spawn it with the enemy bundle so nobody forgets the health component again."
+**Related:** tag component (marker component), entity template, archetype switching (migration)
+**Plain:** A ready-made set of properties that is handed to a new game object all at once.
+**Simple:** A first aid kit: you grab one box instead of collecting bandages, tape and scissors one by one.
+
+### ECS resource (global ECS data)
+**Meaning:** A single shared piece of data in an ECS world that belongs to no entity, such as the current time, input state or game settings. Systems declare whether they read or write it, so the scheduler knows which of them can safely run together.
+**Usage:** "Gravity doesn't need to be a component, put it in a resource."
+**Related:** singleton component, ECS world (world), read-write sets (system dependency declaration)
+**Plain:** Information that exists once for the whole game world, which any routine can look up.
+**Simple:** The single clock on a classroom wall: everyone reads the same one instead of each desk having its own.
+
+### ECS events (event reader, event writer)
+**Meaning:** Typed messages that one ECS system writes and other systems read later, such as a damage or collision notice. Readers keep track of what they have already seen, and events are usually kept only briefly, so the order of systems matters.
+**Usage:** "Collision writes a hit event, and the sound and score systems each read it on their own."
+**Related:** event bus (message bus), system ordering constraints, reactive systems (event-driven triggers)
+**Plain:** Short notes that one part of the game leaves for others: something happened, react if you care.
+**Simple:** A note on a shared whiteboard. Several people read it and act, and it gets wiped soon afterwards.
+
+### iteration order dependence
+**Meaning:** A bug or hidden rule where results change with the order in which entities or systems are processed. In an ECS that order can shift when components are added or removed or work runs in parallel, which breaks replays and lockstep multiplayer.
+**Usage:** "Whoever gets processed first wins the pickup, and after a respawn that order flips."
+**Related:** determinism, system order ambiguity (ambiguity detection), deterministic lockstep
+**Plain:** The outcome depends on which game object happened to be handled first, even though nobody decided that order on purpose.
+**Simple:** Handing out the last slice of cake to whoever stands first in a line that reshuffles itself every time.
+
+### array of structures of arrays (AoSoA)
+**Meaning:** A memory layout that splits data into small fixed-size blocks, often matching the SIMD width, and inside each block stores every field as its own short array. It combines easy vector loading with keeping one entity's fields close together.
+**Usage:** "We pack particles in blocks of eight, all the x values, then all the y values."
+**Related:** struct of arrays (SoA), array of structures (AoS), SIMD (vector instructions, SSE, AVX, NEON), data locality
+**Plain:** A way of arranging data so the processor can grab several similar numbers at once, without scattering the details of one object all over memory.
+**Simple:** Egg cartons in a crate: eggs are grouped by the dozen, which is easier to grab than loose eggs or one giant tray.
+
+### mass entity simulation (crowds, swarms)
+**Meaning:** Simulating thousands or more of simple units, such as pedestrians, birds or soldiers, usually with ECS or other data-oriented code. The engine processes them in batches across cores and gives distant ones fewer updates and simpler animation.
+**Usage:** "The crowd can't be individual actors, move it to the mass simulation and only promote the ones near the camera."
+**Related:** data-oriented design (DOD), LOD component, spatial hashing, time slicing (amortized update)
+**Plain:** Showing huge numbers of characters at once by giving each one very simple rules and handling them in bulk.
+**Simple:** A teacher doesn't give a stadium of people individual directions. Whole sections get one instruction, and only nearby faces get personal attention.
+
+### entity serialization (world save)
+**Meaning:** Writing the entities of a running world and their component data into a file or byte stream, and rebuilding them later. References between entities must be stored as stable IDs and remapped on load, and old saves need handling when components change.
+**Usage:** "After loading, the turrets aim at nothing because we saved raw entity IDs without remapping them."
+**Related:** entity remapping (entity reference remapping), serialized script state, scene serialization format
+**Plain:** Saving everything in the game world to disk so it can be put back exactly as it was.
+**Simple:** Photographing and labeling a half-built model before packing it away, so you can set it up again with the same pieces connected.
+
+### spatial query (radius query, nearest neighbor)
+**Meaning:** A question about location, such as which enemies are within ten meters or which pickup is closest. The engine answers it with a spatial index like a grid or tree, so only objects in nearby regions are checked instead of the whole world.
+**Usage:** "The explosion loops over every entity, use a radius query on the grid instead."
+**Related:** spatial partitioning (spatial index), uniform grid (spatial grid), k-d tree (k-dimensional tree), octree
+**Plain:** Asking the game "what is close to this spot?" and getting an answer without looking at everything.
+**Simple:** To find a nearby café on a map, you look at the squares around you, not at every street in the country.
+
+### chunk loading (voxel chunks)
+**Meaning:** Splitting a voxel world into blocks of fixed size and generating, loading and meshing only those around the player, while distant ones are saved and unloaded. The heavy work is usually done on worker threads to avoid hitches when moving.
+**Usage:** "Loading a chunk takes too long on the main thread, generate the data in a job and only upload the mesh there."
+**Related:** streaming source (streaming origin), level streaming, job (task), multithreading (threading, multi-threading)
+**Plain:** A block-based world is cut into pieces, and the game only keeps the pieces near you ready. New ones appear as you walk.
+**Simple:** Unrolling only the part of a long paper map you're looking at and rolling up what's behind you.
+
+### visibility flag (active state, enabled)
+**Meaning:** A switch on an object or component that stops it from being drawn or updated while it stays in memory. Engines often separate visible from active, so a hidden object may still run logic or collide, and a parent's state usually affects its children.
+**Usage:** "The door is invisible but still blocks the player, you hid the mesh and left the collider on."
+**Related:** enableable components (component enable bits), object pooling (entity reuse), spatial culling
+**Plain:** An on/off switch for a thing in the game. Switched off, it's still there in the background and can come back instantly.
+**Simple:** A stage prop behind the curtain: the audience can't see it, but it doesn't have to be built again.
+
+### scene dependency (cross-scene reference)
+**Meaning:** A link from an object in one scene or level to something in another, such as a switch that opens a door stored elsewhere. Because scenes load separately, the target may be missing, so engines use indirect IDs or events and check before use.
+**Usage:** "The lever points straight at a door in the other sublevel, it's null whenever that one isn't streamed in."
+**Related:** hard and soft asset references, level streaming, persistent level and sublevels (streaming levels)
+**Plain:** Something in one part of the world relies on something in another part that may not be loaded yet.
+**Simple:** A recipe that says "use the sauce from book two". If book two is still in the shop, you're stuck.
+
+### render layer (object layer)
+**Meaning:** A label or bit assigned to an object that decides which cameras draw it and which lights affect it. It is used to separate things such as first-person arms, minimap icons or editor helpers from the rest of the scene.
+**Usage:** "Put the minimap markers on their own layer so the main camera skips them."
+**Related:** bitmask (flags, layer mask), spatial culling, render pass (pass)
+**Plain:** A category tag that says who gets to see an object inside the game.
+**Simple:** Invisible ink that only shows under a special lamp: one viewer sees the marks, another sees a blank page.

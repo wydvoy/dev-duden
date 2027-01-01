@@ -790,3 +790,283 @@
 **Related:** IMF (Interoperable Master Format), mezzanine codec, MP4 (ISO base media file format, ISOBMFF), container
 **Plain:** A professional file wrapper used by TV broadcasters and studios to store high-quality video, sound and descriptive information together.
 **Simple:** Like the sturdy shipping crate used between factories, rather than the gift box sold in shops.
+
+### ffplay
+**Meaning:** The minimal media player that ships with FFmpeg. It opens files and network streams from the command line and applies FFmpeg filters live, which makes it handy for checking an input or a filter chain before committing to an encode.
+**Usage:** "Preview the crop with ffplay first, then run the full encode."
+**Related:** mpv, cropdetect (black bar detection), FFmpeg stream mapping (-map)
+**Plain:** A very basic video player you start by typing a command, used mostly to test things quickly.
+**Simple:** Tasting a spoonful of soup before serving the whole pot.
+
+### FFmpeg stream mapping (-map)
+**Meaning:** Using -map to choose exactly which input streams go into an output file. Without it FFmpeg picks a default set, usually one video and one audio track. For example, -map 0 takes everything from the first input, and -map 1:a takes the second input's audio.
+**Usage:** "The second audio track vanished because there's no -map, add -map 0."
+**Related:** FFmpeg stream specifier (-c:v, -c:a), container (media container), subtitles, passthrough
+**Plain:** FFmpeg is a command line video tool, and this option tells it which picture, sound and subtitle tracks to keep in the result.
+**Simple:** Packing a suitcase from two wardrobes: you point at each item that goes in, otherwise the packer grabs just one shirt and one pair.
+
+### FFmpeg stream specifier (-c:v, -c:a)
+**Meaning:** The suffix after an FFmpeg option that says which streams it applies to, such as v for video, a for audio or a:1 for the second audio stream. So -c:v picks the video codec and -c:a the audio codec.
+**Usage:** "Use -c:v libx264 -c:a copy so only the picture gets re-encoded."
+**Related:** FFmpeg stream mapping (-map), passthrough, encoder
+**Plain:** A small tag on a command setting that says whether it is meant for the picture, the sound or one particular track.
+**Simple:** Laundry instructions: "hot" for the towels, "cold" for the shirts, written next to each pile.
+
+### fast seek vs accurate seek (-ss position)
+**Meaning:** Placing -ss before -i makes FFmpeg jump to a keyframe before the start point and decode from there, which is fast. Placing it after -i decodes and discards everything up to the point, which is slow. When re-encoding, both land on the exact frame. Stream copy can only cut cleanly at keyframes.
+**Usage:** "Put -ss before the input, otherwise it decodes two hours just to grab one frame."
+**Related:** passthrough, FFmpeg stream mapping (-map), thumbnail, edit list (elst)
+**Plain:** Two ways to find a starting point in a video: skip straight there, or play through everything silently until you arrive.
+**Simple:** Opening a book at the chapter heading versus turning every page until you reach the sentence you want.
+
+### non-monotonous DTS warning
+**Meaning:** An FFmpeg message saying a packet's decoding timestamp is not higher than the one before it, so the muxer has to alter it. It is common after joining files or recording unstable live feeds, and can cause stutter or audio drift. Newer versions word it "non-monotonic".
+**Usage:** "The concat output spams non-monotonous DTS, regenerate the timestamps or re-encode the parts."
+**Related:** timestamp, audio out of sync (audio desync), compressed bitstream
+**Plain:** The video tool complains that the time labels on the pieces go backwards or repeat, when they should only count up.
+**Simple:** Queue tickets handed out as 41, 42, 40: the clerk has to scribble new numbers to keep the line in order.
+
+### moov atom not found
+**Meaning:** An error meaning an MP4 or MOV file lacks its moov box, the index that describes tracks and where every frame is. It typically follows a recording cut off by a crash or power loss, or an incomplete upload. Repair tools often need a healthy file from the same device.
+**Usage:** "OBS crashed and now it says moov atom not found, record to MKV next time and remux."
+**Related:** MP4 box (atom), sample table (stbl), container (media container), mdat and sidx boxes (MP4 boxes)
+**Plain:** The file has the picture and sound data but its table of contents was never written, so players can't read it.
+**Simple:** A thick binder of loose pages whose index was going to be typed last, and the power went out first.
+
+### subtitles
+**Meaning:** Timed text showing speech or its translation on screen. It can travel as a separate track or file that viewers switch on and off, or be burned into the picture, which works everywhere but can't be disabled, searched or changed without re-encoding.
+**Usage:** "Ship the subtitles as a separate track, burned in German text would annoy everyone else."
+**Related:** subtitle formats (SRT, VTT, ASS), SDH (subtitles for the deaf and hard of hearing), subtitle offset (subtitle sync)
+**Plain:** The lines of text at the bottom of a video showing what is being said.
+**Simple:** A name tag can be clipped on and taken off, or tattooed. Separate subtitles are the clip, burned-in ones the tattoo.
+
+### subtitle formats (SRT, VTT, ASS)
+**Meaning:** Text file types for timed captions. SRT is the simplest, numbered blocks with start and end times. WebVTT (.vtt) is the format browsers read in the track element and allows positioning and some styling. ASS offers detailed fonts, placement and effects.
+**Usage:** "The browser ignores your SRT, convert it to VTT for the track element."
+**Related:** ASS and SSA subtitles (Advanced SubStation Alpha), bitmap subtitles (PGS, VobSub, DVB), subtitles
+**Plain:** Different ways of writing down subtitle lines with their timing. Some are bare, some also describe the look.
+**Simple:** A shopping list on a sticky note, a typed list with headings, and a hand-lettered poster: same items, more styling each time.
+
+### ASS and SSA subtitles (Advanced SubStation Alpha)
+**Meaning:** SSA and its successor ASS are text subtitle formats with named styles, fonts, exact positions and animation tags. They are common for anime and karaoke. Browsers don't render them natively, so web players use a rendering library or burn them in.
+**Usage:** "The ASS file needs its fonts attached in the MKV, otherwise the signs look wrong."
+**Related:** subtitle formats (SRT, VTT, ASS), subtitles, container (media container)
+**Plain:** A fancy kind of subtitle file that controls where text sits, what it looks like and how it moves.
+**Simple:** Comic book lettering compared with a typewriter: words can sit on a shop sign, glow or bounce with a song.
+
+### SDH (subtitles for the deaf and hard of hearing)
+**Meaning:** Subtitles written for viewers who can't hear the audio. Besides dialogue they name who is speaking when it isn't obvious and describe meaningful sounds and music, such as a door slamming or tense music. They may be in the same language as the audio.
+**Usage:** "This is just a translation track, we still owe the client an SDH file."
+**Related:** subtitles, subtitle and audio menu, auto-generated captions
+**Plain:** Subtitles that also tell you about sounds, music and who is talking, for people who can't hear them.
+**Simple:** A friend beside you noting not only the words but also "phone ringing in the next room."
+
+### subtitle offset (subtitle sync)
+**Meaning:** Shifting every subtitle cue earlier or later by the same amount so text matches speech. If the gap grows over time instead, the cause is usually a frame rate mismatch, and the times must be scaled, not just shifted.
+**Usage:** "Apply a subtitle offset of minus two seconds, the intro was trimmed from this version."
+**Related:** subtitles, timestamp, audio out of sync (audio desync), 24p playback (cinema mode)
+**Plain:** Nudging all the subtitles forward or back in time until they appear when people actually speak.
+**Simple:** A clock that is five minutes fast: one turn of the dial fixes every reading at once.
+
+### bitmap subtitles (PGS, VobSub, DVB)
+**Meaning:** Subtitles stored as ready-drawn images with timing, as used on Blu-ray (PGS), DVD (VobSub) and digital broadcast (DVB). They keep their look everywhere they're supported, but turning them into editable text needs optical character recognition and proofreading.
+**Usage:** "Web players can't use these bitmap subtitles, run OCR or burn them in."
+**Related:** subtitle formats (SRT, VTT, ASS), subtitles, DCP (Digital Cinema Package)
+**Plain:** Subtitles saved as little pictures of words, not as letters a computer can read. OCR means software that reads text from pictures.
+**Simple:** A photo of a handwritten note: you can look at it, but you can't copy the words without typing them out.
+
+### speech-to-text for captions (ASR)
+**Meaning:** Running automatic speech recognition over a media file or live feed to produce timed caption text. The pipeline extracts audio, transcribes it, splits it into readable cues and writes a subtitle file. Noise, overlapping speakers and jargon lower accuracy, so a review step is normal.
+**Usage:** "Add an ASR step after upload and flag low-confidence lines for review."
+**Related:** auto-generated captions, subtitle formats (SRT, VTT, ASS), pipeline (media pipeline), SDH (subtitles for the deaf and hard of hearing)
+**Plain:** ASR means automatic speech recognition: a computer listens to the sound and types out what is said, with times.
+**Simple:** A very fast stenographer who never gets tired but sometimes hears "cash" when you said "cache".
+
+### cadence
+**Meaning:** The repeating pattern of how source frames are spread over video fields or output frames, such as 3:2 pulldown fitting 24 fps film into roughly 60 fields per second. Detecting it lets a converter recover the original frames, and edits that break it cause judder.
+**Usage:** "The cadence changes after every cut, so inverse telecine keeps losing its lock."
+**Related:** combing artifacts, yadif and bwdif, 24p playback (cinema mode), frame blending
+**Plain:** The regular rhythm in which film pictures are repeated to fit a screen that refreshes at a different speed.
+**Simple:** Dealing cards to two players as three, two, three, two: once you spot the rhythm you can rebuild the original deck.
+
+### combing artifacts
+**Meaning:** Jagged horizontal teeth along moving edges, seen when two interlaced fields captured at different moments are shown as one frame. It means the material needs deinterlacing or inverse telecine before scaling, since resizing first smears the lines into the picture.
+**Usage:** "See the combing artifacts on the runner's legs? Deinterlace before you scale."
+**Related:** yadif and bwdif, cadence, blocking artifact
+**Plain:** Moving things get zigzag edges like the teeth of a comb because two slightly different moments are woven together.
+**Simple:** Interleave the stripes of two photos of a waving hand and the fingers turn into a saw edge.
+
+### yadif and bwdif
+**Meaning:** Two FFmpeg deinterlacing filters that rebuild full frames from interlaced fields using neighboring lines and frames. bwdif builds on yadif's approach and usually gives cleaner edges. Both can output one frame per frame or one per field, which doubles the frame rate.
+**Usage:** "Use bwdif in field mode so the sports footage stays smooth at double rate."
+**Related:** combing artifacts, cadence, frame interpolation (optical flow), ffplay
+**Plain:** Two tools that turn old half-and-half TV pictures into complete ones for modern screens.
+**Simple:** Filling in every other missing row of a mosaic by looking at the tiles above, below and a moment before.
+
+### frame interpolation (optical flow)
+**Meaning:** Synthesizing new video frames between existing ones, to raise frame rate or make slow motion. Optical flow methods estimate how pixels move and shift them partway. Occlusions, fine patterns and fast motion can produce warping and halos that need checking.
+**Usage:** "Frame interpolation looks fine on the pan, but the spokes of the bike wheel turn to jelly."
+**Related:** frame blending, motion smoothing (soap opera effect), motion smoothness (24 vs 60 fps look)
+**Plain:** The computer invents in-between pictures by guessing where things moved, so motion looks smoother or can be slowed down.
+**Simple:** Seeing a ball on the left, then on the right, and drawing it in the middle for the missing moment.
+
+### frame blending
+**Meaning:** Making output frames during frame rate conversion by mixing neighboring source frames, without estimating motion. It is cheap and avoids warping, but moving objects show ghostly double images and look soft.
+**Usage:** "That ghosting is frame blending, drop or duplicate frames instead for this screen recording."
+**Related:** frame interpolation (optical flow), cadence, frame timing (frame pacing)
+**Plain:** Filling a gap by laying two neighboring pictures on top of each other, half see-through each.
+**Simple:** A double-exposed photo: both positions of the dancer are visible, faintly, at once.
+
+### cropdetect (black bar detection)
+**Meaning:** An FFmpeg filter that examines frames and suggests crop values excluding black borders. It is run on a sample of the video and its result passed to the crop filter, since dark scenes can fool it into cutting real picture.
+**Usage:** "Run cropdetect on a bright minute of the film, not on the black opening."
+**Related:** aspect ratio cropping (smart crop), ffplay, encoding (video encoding)
+**Plain:** It finds the black stripes around a picture so they can be trimmed off before the video is compressed.
+**Simple:** Checking where the white margin of a printed photo ends before you cut, on a picture bright enough to see the edge.
+
+### GPU transcoding (hardware transcode)
+**Meaning:** Decoding, scaling and encoding video on a graphics card's dedicated media engines instead of the CPU. It handles many streams in real time at low CPU load, usually with somewhat lower quality per bit than slow software encoders. Keeping frames in GPU memory avoids costly copies.
+**Usage:** "We moved the live ladder to GPU transcoding and one box now does eight channels."
+**Related:** AMF (AMD Advanced Media Framework, VCE), encoder session limit (NVENC session limit), ASIC transcoder (VPU), passthrough
+**Plain:** Converting video with the graphics chip, which has built-in hardware for it, so the main processor stays free. GPU means graphics processing unit.
+**Simple:** A dedicated bread machine beside the cook: it churns out loaves quickly, though a patient baker by hand may do slightly better.
+
+### AMF (AMD Advanced Media Framework, VCE)
+**Meaning:** AMD's programming interface for the fixed-function video encoders and decoders on its graphics chips. FFmpeg exposes it through encoders such as h264_amf and hevc_amf, and OBS offers it as a hardware option. VCE was the older name for the encode hardware, later folded into VCN.
+**Usage:** "On the Radeon machine pick the AMF encoder, x264 is stealing frames from the game."
+**Related:** GPU transcoding (hardware transcode), encoder session limit (NVENC session limit), encoder
+**Plain:** The way programs ask an AMD graphics card to compress video with its built-in video hardware.
+**Simple:** The order counter for one particular brand's video workshop inside the graphics card.
+
+### encoder session limit (NVENC session limit)
+**Meaning:** A cap on how many hardware encodes can run at once. NVIDIA applies one to its consumer GeForce cards through the driver, and professional cards are less restricted. Exceeding it makes opening a new encoder fail, even when the chip has spare capacity.
+**Usage:** "The fourth ladder won't start, we may be hitting the encoder session limit."
+**Related:** GPU transcoding (hardware transcode), AMF (AMD Advanced Media Framework, VCE), redundancy (stream redundancy)
+**Plain:** Some graphics cards only allow a certain number of video compression jobs at the same time.
+**Simple:** A laundromat rule of three machines per customer, even if others are standing idle.
+
+### ASIC transcoder (VPU)
+**Meaning:** A chip designed only for video processing, often sold as a video processing unit on an add-in card or in a data center. It encodes many streams with far less power per stream than CPUs, but supports only the codecs and tuning options built into it.
+**Usage:** "At this channel count the ASIC transcoder cards pay for themselves in electricity."
+**Related:** GPU transcoding (hardware transcode), encoding cost (cost per minute encoded), chunked encoding (parallel segment encoding)
+**Plain:** A special-purpose chip that does nothing but convert video, very efficiently. ASIC means application-specific integrated circuit.
+**Simple:** A toaster beats an oven at toast, using less electricity, but you can't bake a cake in it.
+
+### chunked encoding (parallel segment encoding)
+**Meaning:** Splitting a source video into pieces, usually at keyframes or scene changes, encoding them on many workers at once and joining the results. It cuts turnaround for long files, but rate control and audio need care so quality and sound don't jump at the seams.
+**Usage:** "With chunked encoding the two-hour film finishes in minutes instead of overnight."
+**Related:** watch folder (hot folder), encoding cost (cost per minute encoded), multithreading (threaded encoding and decoding)
+**Plain:** A long video is cut into parts that many computers compress at the same time, then the parts are glued back together.
+**Simple:** Ten painters each take one stretch of a long fence, and they agree on the shade so the joins don't show.
+
+### encoding cost (cost per minute encoded)
+**Meaning:** What it costs to turn a minute of source video into its renditions, whether billed by a service or spent on own machines. Resolution, frame rate, codec, number of renditions and encoder speed setting drive it. Slower encoding can pay off when heavy viewing saves delivery bandwidth.
+**Usage:** "AV1 raises our cost per minute encoded, so only use it for videos that get real traffic."
+**Related:** long-tail content, ASIC transcoder (VPU), storage cost (media storage tiers)
+**Plain:** The price of preparing video for viewing, counted for each minute of footage.
+**Simple:** A print shop charging per page, more for color and glossy paper, and again for every extra size you order.
+
+### audio ladder
+**Meaning:** The set of audio renditions offered alongside the video ladder, differing in bitrate, codec or channel layout, such as low-bitrate stereo and surround. Players pick audio separately from video, so one set of audio tracks serves every video quality.
+**Usage:** "Add a low rung to the audio ladder, on bad networks the sound matters more than the picture."
+**Related:** context-adaptive ladder (network-aware ladder), EXT-X-MEDIA, digital audio
+**Plain:** Several versions of the sound track, from small to rich, so each viewer gets one that fits their connection and speakers.
+**Simple:** The same album sold as a plain copy and a deluxe surround edition, and you take whichever your stereo and wallet can handle.
+
+### source quality passthrough (original rendition)
+**Meaning:** Offering the creator's incoming or uploaded video as the top quality without re-encoding it, only repackaging it. It saves compute and keeps quality, but irregular keyframes, unusual codecs or very high bitrates in the source can break smooth switching or playback.
+**Usage:** "Source passthrough stutters on switching because the streamer's keyframe interval is all over the place."
+**Related:** passthrough, transcoding options (quality options), bitrate cap (quality cap)
+**Plain:** The best quality on offer is exactly what was sent in, untouched.
+**Simple:** Serving the fruit as it came from the tree, which is fine unless it has a stone the guest can't handle.
+
+### watch folder (hot folder)
+**Meaning:** A directory or storage bucket monitored by an encoding system, where each newly arriving file starts a preset job automatically. The watcher must wait until a file has finished copying, and move or mark processed files so they aren't handled twice.
+**Usage:** "Editors just drop the export into the watch folder and the ladder shows up on its own."
+**Related:** webhook (encoding finished callback), idempotency (encode job retries), workflow (media workflow), preset (export preset)
+**Plain:** A special folder: put a video file in it and the converting starts without anyone pressing a button.
+**Simple:** A laundry chute that switches on the washer whenever something drops in, but only after the whole bundle has landed.
+
+### webhook (encoding finished callback)
+**Meaning:** An HTTP request a video service sends to your server when something changes, such as a job finishing, failing or a live stream going idle. It saves polling. Receivers check the signature, answer quickly and tolerate repeated or out-of-order deliveries.
+**Usage:** "Flip the video to ready when the encoding webhook arrives, don't poll every second."
+**Related:** idempotency (encode job retries), state (stream state), video processing (platform processing)
+**Plain:** The video service calls your program to say "done" instead of you asking over and over.
+**Simple:** The shop texts you when your glasses are ready, so you don't phone every hour.
+
+### idempotency (encode job retries)
+**Meaning:** Designing job submission so sending the same request again has the same effect as sending it once. A caller-chosen job key or a hash of input and settings lets the system return the existing job, and predictable output names stop retries from creating extra renditions.
+**Usage:** "The upload handler retried and we encoded it twice, add an idempotency key to the job request."
+**Related:** webhook (encoding finished callback), watch folder (hot folder), queue (media queue)
+**Plain:** Asking twice for the same video conversion still gives you only one result, and you pay only once.
+**Simple:** Pressing the elevator button five times still brings one elevator.
+
+### multipart upload for video (resumable upload, tus)
+**Meaning:** Sending a large video file in parts so that after a dropped connection only the missing data is sent again. Object storage offers multipart uploads, and tus is an open HTTP protocol for resumable uploads where the client asks how much has arrived and continues.
+**Usage:** "Phone users keep losing 3 GB uploads at the end, switch to resumable uploads with tus."
+**Related:** upload (video upload), upload speed (upstream bandwidth), video processing (platform processing)
+**Plain:** A big file goes up in pieces. If the internet drops, it carries on where it stopped instead of starting over.
+**Simple:** Moving house box by box: if the van breaks down, the boxes already delivered stay in the new home.
+
+### mezzanine file
+**Meaning:** A lightly compressed, high-quality version of a program, often ProRes or a high-bitrate intra codec, used as the input for making delivery renditions. It is far smaller than uncompressed footage yet good enough that re-encoding from it causes little visible loss.
+**Usage:** "Encode the ladder from the mezzanine file, not from last year's 1080p web copy."
+**Related:** master file (video master), storage cost (media storage tiers), content-aware encoding (CAE)
+**Plain:** A very good in-between copy of a video from which all the smaller versions are made.
+**Simple:** A large, clean photo print you make small copies from, so you never have to copy a copy.
+
+### master file (video master)
+**Meaning:** The final approved version of a program in the best quality kept, with its color, audio mix and timing signed off. All other versions are derived from it and it is archived, so later formats can be produced without returning to the edit project.
+**Usage:** "Don't delete the video master, we'll need it when we redo the catalog in a newer codec."
+**Related:** mezzanine file, render (video export), storage cost (media storage tiers), DCP (Digital Cinema Package)
+**Plain:** The one official, top-quality copy of a finished video that is kept safe for the future.
+**Simple:** The original recipe card locked in the drawer, while everyone cooks from photocopies.
+
+### content-aware encoding (CAE)
+**Meaning:** Choosing bitrates, resolutions or encoder settings from how hard each title or scene is to compress, often guided by quality metrics such as VMAF. A cartoon gets fewer bits and a noisy action scene more, for similar perceived quality.
+**Usage:** "With content-aware encoding the talk shows need half the bitrate the sports clips do."
+**Related:** context-adaptive ladder (network-aware ladder), encoding cost (cost per minute encoded), blocking artifact
+**Plain:** The compression looks at what is in the picture and spends more data only where it is needed.
+**Simple:** You pack a vase with lots of padding and a towel with none, instead of giving both the same box and filler.
+
+### context-adaptive ladder (network-aware ladder)
+**Meaning:** A bitrate ladder whose steps are chosen from data about the real audience, such as typical connection speeds, screen sizes and supported codecs, so rungs sit where viewers can use them. It complements content-aware encoding, which looks at the video itself.
+**Usage:** "Most of our viewers are on phones, a network-aware ladder needs more rungs below 2 Mbps."
+**Related:** content-aware encoding (CAE), audio ladder, streaming analytics
+**Plain:** The set of video qualities is designed around the phones, TVs and internet speeds your viewers actually have.
+**Simple:** A clothing shop orders sizes based on who really walks in, not on a standard chart.
+
+### AWS Elemental MediaConvert and MediaLive
+**Meaning:** Two managed Amazon Web Services for video. MediaConvert transcodes files into streaming and delivery formats as jobs, and MediaLive encodes live feeds in real time on running channels. Both usually feed storage, packaging and a CDN.
+**Usage:** "VOD goes through MediaConvert, but the match on Saturday needs a MediaLive channel."
+**Related:** Mux and Cloudflare Stream (video platforms), webhook (encoding finished callback), encoding cost (cost per minute encoded)
+**Plain:** Amazon's rentable video converters: one for saved files and one for broadcasts happening right now.
+**Simple:** One service is like dropping off film to be developed, the other like hiring a crew to process pictures while the match is on.
+
+### Mux and Cloudflare Stream (video platforms)
+**Meaning:** Hosted video services that take an upload or live feed through an API, handle encoding, storage and delivery and provide playback URLs and a player. Developers trade some control over encoding and CDN choices for much less pipeline to run.
+**Usage:** "We're two people, use Mux or Cloudflare Stream instead of building our own ladder."
+**Related:** video hosting, AWS Elemental MediaConvert and MediaLive, webhook (encoding finished callback), SDK (player SDK, streaming SDK)
+**Plain:** Companies that do the whole video job for your app: receive the file, prepare it and play it to your users.
+**Simple:** A catering firm for your party: you say what you want served, they bring kitchen, staff and plates.
+
+### AviSynth and VapourSynth
+**Meaning:** Frameservers where a script describes video processing, such as deinterlacing, denoising or repairing old transfers, and frames are produced on demand for an encoder. AviSynth uses its own scripting language, while VapourSynth scripts are written in Python.
+**Usage:** "FFmpeg's filters aren't enough for this VHS capture, write a VapourSynth script."
+**Related:** yadif and bwdif, cadence, combing artifacts
+**Plain:** Tools where you write a short program to clean up a video, often used to restore old or damaged recordings.
+**Simple:** A written restoration recipe for an old painting: every step is listed, repeatable and easy to adjust.
+
+### stride (pitch, line size)
+**Meaning:** The number of bytes from the start of one pixel row to the start of the next in memory. It is often larger than width times bytes per pixel because of padding. FFmpeg calls it linesize. Assuming no padding produces a slanted or striped picture.
+**Usage:** "The frame comes out skewed because you copy width bytes per row and ignore the stride."
+**Related:** frame buffer pool, pixel, resolution (video resolution), compressed bitstream
+**Plain:** How far apart the rows of a picture sit in the computer's memory, including any unused space at the end of each row.
+**Simple:** Seats in a hall are numbered with a few spare ones per row. Count without them and every row after shifts sideways.
+
+### frame buffer pool
+**Meaning:** A set of preallocated picture buffers that a decoder, filter or renderer borrows and returns, so memory isn't allocated and freed for every frame. A stage that holds on to buffers too long can drain the pool and stall the pipeline.
+**Usage:** "The decoder hangs after twenty frames, someone isn't returning surfaces to the frame buffer pool."
+**Related:** pipeline (media pipeline), stride (pitch, line size), queue (media queue)
+**Plain:** A stack of reusable blank spaces for pictures. Each one is used, emptied and used again.
+**Simple:** A coffee shop washing and reusing its cups: if customers take them home, the barista soon has nothing to pour into.

@@ -629,3 +629,311 @@
 **Related:** CSPM (Cloud Security Posture Management), CNAPP (CWPP), AWS CloudTrail (cloud audit logs), XDR (extended detection and response)
 **Plain:** Watching rented cloud systems for signs of an attack in progress, and reacting to it.
 **Simple:** A building inspector lists the weak windows; the night guard sees someone climbing through one.
+
+### detection (security detection)
+**Meaning:** Logic that looks for attacker behavior in telemetry, or the finding it produces when it matches. A detection is judged by what it catches, how much noise it makes and whether an analyst knows what to do with it.
+**Usage:** "We have a detection for log clearing, but nothing yet for new admin accounts."
+**Related:** detection logic (rule condition), rule severity and confidence, brittle detection
+**Plain:** An automatic check that raises a flag when something looks like an attack.
+**Simple:** A smoke alarm: a rule inside it watches for signs of fire and beeps so a person can go and check.
+
+### detection logic (rule condition)
+**Meaning:** The exact fields, values and combinations that must be true for a rule to fire, such as a certain parent process together with a certain command line. Small choices here decide what gets missed and what floods the queue.
+**Usage:** "Tighten the detection logic to require an Office parent, or every admin script will trigger it."
+**Related:** detection (security detection), wildcard matching (contains, startswith), field mapping (log field names)
+**Plain:** The precise "if this and that happen, raise an alarm" part of a security rule.
+**Simple:** A nightclub doorman's instruction: no entry if you wear sports shoes and have no invitation. Change one word and different people get in.
+
+### rule severity and confidence
+**Meaning:** Two separate ratings on a detection. Severity says how bad it would be if the finding is real, and confidence says how likely it is to be real. Together they decide the order analysts work alerts and whether anyone is woken up.
+**Usage:** "Keep the severity high but mark confidence low until we've seen how noisy it is."
+**Related:** base rate fallacy (rare attacks), alert throttling (rule suppression window), detection (security detection)
+**Plain:** One score for how serious a warning would be, another for how sure we are that it isn't a false alarm.
+**Simple:** A faint smell of gas rates high on danger but low on certainty, so you check quickly without calling everyone out.
+
+### allowlist (whitelist)
+**Meaning:** A list of known good programs, senders, hashes or addresses that rules or controls let through. In detections, every entry is a blind spot, so keep them narrow, give each an owner and a reason, and review them regularly.
+**Usage:** "Don't allowlist the whole folder, allowlist that signed backup tool run by its service account."
+**Related:** blocklist (denylist), application control (application allowlisting, WDAC, AppLocker), brittle detection
+**Plain:** A list of things that are trusted and don't set off the alarm.
+**Simple:** The guest list at a private party. Whoever is on it walks in, so a careless entry lets trouble in too.
+
+### blocklist (denylist)
+**Meaning:** A list of known bad hashes, domains, addresses or senders that tools reject or alert on. It is quick to apply during an incident, but attackers change these values cheaply, so it complements behavior detection and old entries need expiry.
+**Usage:** "Add both domains to the blocklist now, then write a detection that survives them changing domains."
+**Related:** allowlist (whitelist), sinkhole (DNS sinkhole), Summiting the Pyramid (robust detection)
+**Plain:** A list of things already known to be harmful, which get stopped on sight.
+**Simple:** Photos of banned shoplifters by the till. It works until one of them changes their appearance.
+
+### wildcard matching (contains, startswith)
+**Meaning:** Matching part of a value, such as any command line that contains a string, instead of the whole value. It catches more variants but also more harmless events, and leading wildcards can make searches slow in many log platforms.
+**Usage:** "Use endswith on the file path, because contains also matches every folder with that word in it."
+**Related:** case sensitivity in rules, detection logic (rule condition), evasion testing (rule bypass)
+**Plain:** Searching for a piece of text anywhere inside a longer one. Too loose and it grabs the wrong things, too strict and it misses.
+**Simple:** Searching your contacts for "ann" finds Ann, but also Joanna and Hannah.
+
+### case sensitivity in rules
+**Meaning:** Whether a rule treats uppercase and lowercase as different. Windows commands and paths usually ignore case, so attackers can vary it freely and a case-sensitive match misses them. Query languages differ, so test each operator.
+**Usage:** "The rule missed it because they typed PoWeRsHeLl and that operator is case-sensitive."
+**Related:** wildcard matching (contains, startswith), evasion testing (rule bypass), Linux forensics
+**Plain:** Whether "Virus" and "virus" count as the same word. A rule that says no can be fooled by odd capital letters.
+**Simple:** A guard looking for "Smith" on a badge who waves through "SMITH" because it looks different.
+
+### field mapping (log field names)
+**Meaning:** Translating the field names a rule expects into the names your log platform uses, such as for the process command line. A wrong mapping usually produces no error, only a rule that never fires, so test each one with real events.
+**Usage:** "The converted rule looks for a field we don't have, so fix the field mapping before enabling it."
+**Related:** logsource (Sigma logsource), pySigma (sigma-cli), test data (attack dataset, Mordor, Security Datasets)
+**Plain:** Different tools give the same piece of information different labels. The rule has to use the labels your system knows.
+**Simple:** A recipe asks for "cilantro" but your shelf says "coriander". Unless someone connects the two, you think you have none.
+
+### logsource (Sigma logsource)
+**Meaning:** The part of a Sigma rule that says what kind of logs it applies to, using keys such as product, category and service. Conversion tools use it to pick the right index, table or event type in your platform.
+**Usage:** "The logsource says process creation on Windows, so it needs Sysmon or 4688 events to work."
+**Related:** field mapping (log field names), pySigma (sigma-cli), SigmaHQ repository
+**Plain:** A line in a security rule telling which kind of records to look through. Sigma is a shared format for writing such rules.
+**Simple:** The note on a search request saying "check the guest register, not the parking records".
+
+### pySigma (sigma-cli)
+**Meaning:** pySigma is the Python library that turns Sigma rules into queries for a particular platform, and sigma-cli is its command line tool. Backends produce the query language and processing pipelines adjust field names and log sources.
+**Usage:** "Run sigma-cli with our pipeline and check what query comes out before deploying."
+**Related:** logsource (Sigma logsource), field mapping (log field names), CI pipeline for detections
+**Plain:** Tools that translate a security rule written once in a common format into the language of your own search system.
+**Simple:** A travel adapter: the same plug works in many countries once you pick the right piece.
+
+### SigmaHQ repository
+**Meaning:** The main public collection of Sigma detection rules, maintained by the community on GitHub. It is a large starting point, but each rule still needs review for your log sources, noise level and field names before it goes live.
+**Usage:** "Check SigmaHQ for an existing rule before writing one from scratch."
+**Related:** pySigma (sigma-cli), logsource (Sigma logsource), Elastic detection rules (elastic/detection-rules)
+**Plain:** A big free library of ready-made rules for spotting attacks, shared by security people.
+**Simple:** A shared recipe collection. Great to start from, but you still taste and adjust for your own kitchen.
+
+### Elastic detection rules (elastic/detection-rules)
+**Meaning:** Elastic's public repository of detection rules for its security product, with tests and command line tooling for managing them. Teams use it both for ready rules and as a model for running their own detections as code.
+**Usage:** "Their repo already has a rule for this, and it shows which integrations we need."
+**Related:** SigmaHQ repository, detection repository (rules in Git), Elastic Defend
+**Plain:** A published set of attack-spotting rules from the company behind the Elastic search platform, free to read.
+**Simple:** A manufacturer publishing the wiring diagrams for its alarm sensors, so customers can see exactly what each one reacts to.
+
+### Splunk Security Content (ESCU)
+**Meaning:** Splunk's published library of detections, analytic stories and response guidance, delivered to Splunk as the ES Content Update app. Each detection lists the data it needs, so check your data models and sources before enabling it.
+**Usage:** "Enable the ESCU story for ransomware, but only the searches we actually have data for."
+**Related:** Elastic detection rules (elastic/detection-rules), SigmaHQ repository, detection rule metadata (author, references, ATT&CK tags)
+**Plain:** A ready-made pack of security searches for the Splunk log analysis product, grouped by type of threat.
+**Simple:** An expansion pack of checklists for inspectors, sorted by problem: fire, flood, break-in.
+
+### Sentinel analytics rule
+**Meaning:** A rule in Microsoft Sentinel that runs a KQL query on a schedule or in near real time and creates alerts and incidents from the results. Entity mapping links users, hosts and addresses so analysts can investigate them.
+**Usage:** "Map the account and IP in that analytics rule, or the incident shows nothing to click on."
+**Related:** custom detection rule (Defender custom detection), lookback period (rule schedule overlap), alert throttling (rule suppression window)
+**Plain:** A saved search in Microsoft's security monitoring service that runs by itself and raises an alarm when it finds something.
+**Simple:** A standing order to a night watchman: every hour check the logbook for this, and ring me if you see it.
+
+### custom detection rule (Defender custom detection)
+**Meaning:** Your own advanced hunting query in Microsoft Defender, saved to run automatically and raise alerts. It can trigger response actions such as isolating a device, so confirm it is accurate before attaching any action.
+**Usage:** "That hunting query found it twice, so let's turn it into a custom detection."
+**Related:** Sentinel analytics rule, backtesting (historical rule test), Microsoft Defender for Endpoint (MDE)
+**Plain:** A search you write yourself that Microsoft's security product then repeats automatically and warns you about.
+**Simple:** Turning a check you once did by hand into a standing reminder that does it for you.
+
+### YARA-L (Google SecOps rule language)
+**Meaning:** The rule language of Google Security Operations for matching single events or patterns across several events within a time window. Despite the name, it is for log detection and differs from YARA, which matches file and memory contents.
+**Usage:** "Write it in YARA-L as a multi-event rule: failed logins and then a success for the same user."
+**Related:** correlation window (time window, sessionization), Sentinel analytics rule, logsource (Sigma logsource)
+**Plain:** A way of writing rules for Google's security monitoring service, describing which events in the records should raise an alarm.
+**Simple:** A form with blanks: who, did what, how often, within how long. Fill it in and the watcher follows it.
+
+### Suricata rule (Snort rule)
+**Meaning:** A one-line text signature with an action, a protocol, addresses, ports and match options that describes network traffic to alert on or block. The two engines share much of the syntax but not all of it. Encrypted traffic limits what content it can see.
+**Usage:** "Add a Suricata rule for that server name and see which hosts light up."
+**Related:** Emerging Threats ruleset (ET Open), Talos rules (Snort subscriber ruleset), beaconing
+**Plain:** A written description of suspicious network traffic that a monitoring program watches for.
+**Simple:** A customs officer's note: flag any parcel from this address to that one with this mark on it.
+
+### Emerging Threats ruleset (ET Open)
+**Meaning:** A free, frequently updated set of network signatures for Suricata and Snort, maintained by Proofpoint with community input. Enable categories that fit your environment and tune noisy rules, because loading everything floods analysts.
+**Usage:** "ET Open fired a policy rule on every gaming client, so disable that category."
+**Related:** Suricata rule (Snort rule), Talos rules (Snort subscriber ruleset), blocklist (denylist)
+**Plain:** A free, regularly updated collection of patterns that help spot harmful network traffic.
+**Simple:** A shared, updated book of wanted posters for the guard at the gate.
+
+### Talos rules (Snort subscriber ruleset)
+**Meaning:** Network signatures for Snort written by Cisco's Talos research group. Paying subscribers get new rules first, registered users receive them later, and a smaller community set is free.
+**Usage:** "We pay for the subscriber rules, so the signature for this flaw should already be on the sensors."
+**Related:** Suricata rule (Snort rule), Emerging Threats ruleset (ET Open), emergency patching (virtual patching)
+**Plain:** Attack-spotting patterns from Cisco's security researchers for a network monitoring program called Snort.
+**Simple:** A magazine that subscribers receive on release day, while other readers get it later.
+
+### correlation window (time window, sessionization)
+**Meaning:** The span within which events must occur to be counted or joined together, or the grouping of one actor's activity into sessions. Too short misses slow attacks, too long connects unrelated events and costs more to compute.
+**Usage:** "Widen the correlation window, because they wait twenty minutes between the login and the download."
+**Related:** lookback period (rule schedule overlap), late-arriving events (ingestion delay), YARA-L (Google SecOps rule language)
+**Plain:** How close in time things must happen for a rule to treat them as connected.
+**Simple:** Two charges on your card a minute apart in different cities look linked and odd. A month apart, they are just travel.
+
+### lookback period (rule schedule overlap)
+**Meaning:** How far back each scheduled rule run reads. Making it longer than the run interval creates overlap that catches events arriving late or near the boundary, and duplicate alerts then have to be suppressed.
+**Usage:** "The rule runs every five minutes with a fifteen minute lookback, so delayed logs still get checked."
+**Related:** late-arriving events (ingestion delay), alert throttling (rule suppression window), correlation window (time window, sessionization)
+**Plain:** How much past activity a repeating check reads each time. Reading a bit extra avoids gaps.
+**Simple:** Mopping in overlapping strokes so no stripe of floor is skipped between one pass and the next.
+
+### late-arriving events (ingestion delay)
+**Meaning:** Log records that reach the platform some time after they happened, because of batching, offline devices or slow cloud exports. A rule that filters only on event time can run before they arrive and never see them.
+**Usage:** "The audit logs lag by up to half an hour, which is why the rule missed that login."
+**Related:** lookback period (rule schedule overlap), correlation window (time window, sessionization), timestamps in UTC vs local time
+**Plain:** Records that show up late, after the automatic check has already looked and found nothing.
+**Simple:** A postcard dated Monday that lands on Friday. If you only checked the mail on Tuesday, you never saw it.
+
+### alert throttling (rule suppression window)
+**Meaning:** Holding back repeat alerts for the same user, host or other key for a set time after the first one. It keeps the queue usable, but a badly chosen key or long window can hide new activity.
+**Usage:** "Suppress by host and rule for an hour, not by rule alone, or a second victim stays hidden."
+**Related:** lookback period (rule schedule overlap), rule severity and confidence, base rate fallacy (rare attacks)
+**Plain:** After one warning about something, identical warnings are paused for a while.
+**Simple:** Your phone shows one notice for a chatty group instead of buzzing two hundred times.
+
+### detection rule metadata (author, references, ATT&CK tags)
+**Meaning:** Descriptive fields stored with a rule, such as its owner, purpose, links, mapped ATT&CK techniques, known false positives and triage steps. Analysts use it at alert time, and engineers use it for upkeep and coverage reporting.
+**Usage:** "The rule fired at night and had no description or owner, so please fill in the metadata."
+**Related:** rule versioning (change history), detection repository (rules in Git), threat-informed defense
+**Plain:** The notes attached to a security rule: who made it, why, and what to do when it goes off.
+**Simple:** The label on a fuse box switch saying which room it controls and whom to call.
+
+### detection repository (rules in Git)
+**Meaning:** A version-controlled store holding detection rules as files, where changes go through review and are deployed from there. It gives the team history, rollback and one source of truth instead of edits made directly in the console.
+**Usage:** "Don't edit it in the console, open a change in the detection repository."
+**Related:** CI pipeline for detections, rule versioning (change history), pySigma (sigma-cli)
+**Plain:** A shared folder with history where all security rules live, and changes are checked by a colleague first.
+**Simple:** One official recipe binder with every change dated and signed, instead of sticky notes on each cook's station.
+
+### CI pipeline for detections
+**Meaning:** Automated steps that run when a rule changes: check syntax and required fields, convert queries, test against sample events and deploy after approval. It stops broken rules from reaching production. CI means continuous integration.
+**Usage:** "The detection pipeline failed because the new rule doesn't match its own test event."
+**Related:** detection repository (rules in Git), test data (attack dataset, Mordor, Security Datasets), backtesting (historical rule test)
+**Plain:** An automatic assembly line that tests each changed security rule before putting it into use.
+**Simple:** A spell checker and test drive that every new rule must pass before it is allowed on the road.
+
+### rule versioning (change history)
+**Meaning:** Keeping a record of each version of a rule with who changed it, when and why. During an investigation it answers whether the rule that should have fired looked different at the time.
+**Usage:** "Check the change history, someone added that exclusion last month."
+**Related:** detection repository (rules in Git), detection rule metadata (author, references, ATT&CK tags), allowlist (whitelist)
+**Plain:** A diary of every change to a security rule, so mistakes can be traced and undone.
+**Simple:** Tracked changes in a contract: you can see who crossed out a line and bring it back.
+
+### backtesting (historical rule test)
+**Meaning:** Running a new or changed rule over past logs before enabling it, to see how often it would have fired and on what. It estimates noise and sometimes uncovers an earlier intrusion.
+**Usage:** "Backtest it on a month of data first, I don't want hundreds of alerts tonight."
+**Related:** test data (attack dataset, Mordor, Security Datasets), base rate fallacy (rare attacks), CI pipeline for detections
+**Plain:** Trying a new alarm on old records to see what it would have caught and how often it would have cried wolf.
+**Simple:** Before installing a motion light, you check last week's camera footage to see how often cats would set it off.
+
+### test data (attack dataset, Mordor, Security Datasets)
+**Meaning:** Recorded logs of simulated attacks used to check that rules fire and that parsing works. Security Datasets, formerly called Mordor, is a public collection of them. Your own field names and formats may differ from the recording.
+**Usage:** "Replay the sample events for that technique and confirm the rule catches them."
+**Related:** backtesting (historical rule test), evasion testing (rule bypass), CI pipeline for detections
+**Plain:** Saved records of practice attacks, used to prove that a security rule really notices them.
+**Simple:** A can of test smoke for a smoke alarm: spray it at the sensor and see if it beeps, with no real fire needed.
+
+### evasion testing (rule bypass)
+**Meaning:** Deliberately running variations of a behavior, such as renamed files, reordered arguments or another tool, in an authorized setting to see whether a detection still fires. Misses show where the logic depends on details an attacker controls.
+**Usage:** "We renamed the binary in the lab and the rule went silent, so it's matching the wrong thing."
+**Related:** brittle detection, Summiting the Pyramid (robust detection), case sensitivity in rules
+**Plain:** Testing your own alarms by trying slightly different versions of the bad behavior to see what slips through.
+**Simple:** Wearing a hat and glasses to check whether the door camera still recognizes you.
+
+### brittle detection
+**Meaning:** A rule that stops working when an attacker changes something trivial, such as a file name, hash, path or argument order. It may still be useful for a short-lived threat, but it should not be counted as real coverage.
+**Usage:** "Matching on that exact file name is brittle, key on what the process does instead."
+**Related:** Summiting the Pyramid (robust detection), evasion testing (rule bypass), blocklist (denylist)
+**Plain:** A security rule that is easy to get around because it looks for one small, changeable detail.
+**Simple:** A guard told to stop "the man in the red cap". He takes the cap off and strolls in.
+
+### Summiting the Pyramid (robust detection)
+**Meaning:** A research project from MITRE's Center for Threat-Informed Defense that scores how hard a detection is to evade, building on the Pyramid of Pain. It favors rules tied to behavior an attacker can't easily avoid over file names or tool-specific strings.
+**Usage:** "Score it with Summiting the Pyramid and you'll see it only catches the default tool."
+**Related:** brittle detection, threat-informed defense, evasion testing (rule bypass)
+**Plain:** A method for rating how easily a security rule can be fooled, and for writing ones that are harder to fool.
+**Simple:** Recognizing someone by their walk rather than their jacket, because swapping a jacket is easy.
+
+### threat-informed defense
+**Meaning:** Setting priorities for controls, detections and tests from knowledge of how real attackers behave, especially those likely to target you, often mapped with ATT&CK. Results from testing feed back into the next round of priorities.
+**Usage:** "Being threat-informed means we cover the techniques ransomware crews use before the exotic ones."
+**Related:** DeTT&CT, Summiting the Pyramid (robust detection), detection rule metadata (author, references, ATT&CK tags)
+**Plain:** Choosing what to protect against based on what attackers actually do, not on guesses.
+**Simple:** Reinforcing windows and side doors because local burglars use those, instead of guarding against tunnels.
+
+### DeTT&CT
+**Meaning:** An open source framework for scoring log source quality, visibility and detection coverage against MITRE ATT&CK, and comparing them with attacker behavior. It works from YAML files and can produce ATT&CK Navigator layers showing gaps.
+**Usage:** "Our DeTT&CT layer shows we have good Windows visibility and almost none for cloud."
+**Related:** threat-informed defense, field mapping (log field names), SigmaHQ repository
+**Plain:** A free tool that helps a security team see which kinds of attacks it could notice and where it is blind.
+**Simple:** A floor plan where you shade the areas your cameras can see, so the unshaded corners stand out.
+
+### base rate fallacy (rare attacks)
+**Meaning:** Forgetting that when real attacks are very rare among many events, even an accurate rule produces mostly false alarms. A tiny false positive rate applied to millions of events still buries the few true hits, so precision matters greatly.
+**Usage:** "The vendor says it's very accurate, but with our event volume that's still hundreds of false alerts a day."
+**Related:** rule severity and confidence, alert throttling (rule suppression window), backtesting (historical rule test)
+**Plain:** If real attacks are rare, most warnings will be wrong even when the checker is quite good.
+**Simple:** A test that wrongly flags one honest bag in a hundred, at an airport with one smuggler a month, mostly stops honest travelers.
+
+### identity detection (risky sign-in rule)
+**Meaning:** Rules that spot stolen accounts from identity provider logs: unusual locations or devices, impossible travel, many failures followed by success, new MFA methods or odd token use. Combining several weak signals works better than any one alone.
+**Usage:** "The identity rule flagged a new device and a new country in the same sign-in."
+**Related:** new country login (unfamiliar sign-in), account takeover (ATO), anonymous IP login (Tor exit node, VPN login)
+**Plain:** Checks that notice when a login looks unlike the real owner of the account.
+**Simple:** Your bank calling because your card was used somewhere and in a way you never use it.
+
+### cloud detection rule (CloudTrail alert)
+**Meaning:** A rule over cloud audit logs, such as AWS CloudTrail, that fires on risky API actions like disabling logging, creating access keys or making storage public. Who did it, from where and with which role decides whether it is normal.
+**Usage:** "Add a rule for anyone stopping CloudTrail, that should never happen quietly."
+**Related:** cloud account compromise, security tool disabled alert, leaked access key (exposed cloud credentials)
+**Plain:** An automatic warning when someone makes a dangerous change to the company's rented cloud services. CloudTrail is Amazon's activity record.
+**Simple:** The building's logbook triggers a call whenever someone cuts a new master key or switches off the cameras.
+
+### new country login (unfamiliar sign-in)
+**Meaning:** An alert for a successful sign-in from a country not seen before for that user or organization. Travel, mobile networks and VPNs cause many false positives, so check the device, MFA result and later activity before acting.
+**Usage:** "New country, but it's their enrolled laptop and they filed travel, so close it as expected."
+**Related:** identity detection (risky sign-in rule), anonymous IP login (Tor exit node, VPN login), account compromise investigation
+**Plain:** A warning that someone logged into an account from a country where that person has never been seen.
+**Simple:** A postcard signed by your neighbor arrives from a country they never visit. Maybe they're on holiday, maybe someone else wrote it.
+
+### anonymous IP login (Tor exit node, VPN login)
+**Meaning:** A sign-in from an address that hides the user's real origin, such as a Tor exit node or commercial VPN. Attackers use these often, and so do some staff, so combine it with device and behavior signals.
+**Usage:** "An admin login from a Tor exit node is an escalation, no matter what MFA said."
+**Related:** new country login (unfamiliar sign-in), identity detection (risky sign-in rule), blocklist (denylist)
+**Plain:** A login through a service that hides where the person really is. Tor and VPNs are such services.
+**Simple:** A caller who withholds their number. Not proof of anything, but you listen more carefully.
+
+### mass file download alert
+**Meaning:** A rule that fires when a user or app downloads far more files than usual from file shares or cloud storage. A new sync client can trigger it legitimately, so check the device, the location and whether the person is leaving.
+**Usage:** "Four thousand files in an hour from one account, is that a new laptop syncing or someone taking data?"
+**Related:** data exfiltration, data staging, insider incident (HR involvement)
+**Plain:** A warning when someone suddenly downloads a huge pile of documents.
+**Simple:** A library member who usually borrows two books wheels out a whole shelf.
+
+### mass file rename alert (encryption activity)
+**Meaning:** A rule that fires when one process or account renames or rewrites many files in a short time, often adding a new extension. It is a late sign of ransomware, so the response is to cut off the host or account at once.
+**Usage:** "One user session is renaming thousands of files on the share. Disconnect it now."
+**Related:** canary file (ransomware decoy file), shadow copy deletion (vssadmin), backup restore test
+**Plain:** A warning that many files are changing at once, which may mean they are being locked for ransom.
+**Simple:** Seeing every label in the archive room being swapped at high speed. You don't finish your coffee first.
+
+### security tool disabled alert
+**Meaning:** A detection that protection, logging or a sensor was turned off, excluded or stopped reporting. Maintenance causes some of these, so compare with planned changes, and treat an unexplained one as a sign that something is about to happen.
+**Usage:** "Antivirus was disabled on the domain controller and there's no change ticket, escalate."
+**Related:** defense evasion, EDR evasion (EDR killer), cloud detection rule (CloudTrail alert)
+**Plain:** A warning that one of the security guards, a program or a record, has been switched off.
+**Simple:** The light on the alarm panel goes out. Either a technician is working on it or someone wants it dark.
+
+### OAuth app detection (suspicious app consent)
+**Meaning:** Spotting applications newly granted access to mail or files, especially with broad rights, unknown publishers or consent right after a phishing mail. Such access survives password changes, so the grant itself has to be revoked.
+**Usage:** "A user consented to an unknown app that can read all their mail. Revoke it and check who else did."
+**Related:** token theft (stolen refresh token), account takeover (ATO), persistence
+**Plain:** Noticing when someone gives an unfamiliar app permission to read their email or files. OAuth is how such permission is granted.
+**Simple:** Handing a stranger's cleaning service a spare key. Changing your own password doesn't take that key back.
+
+### canary file (ransomware decoy file)
+**Meaning:** A bait file placed where no person or program should change it. Any edit, rename or deletion raises a high-confidence alert that something like ransomware is working through the folder. Backup and indexing tools may need exceptions.
+**Usage:** "The canary file on the finance share was just rewritten, so isolate whoever touched it."
+**Related:** mass file rename alert (encryption activity), allowlist (whitelist), security tool disabled alert
+**Plain:** A fake file left as bait. If anything changes it, you know something is wrong.
+**Simple:** A thread stretched across a doorway nobody should use. A broken thread means someone came through.

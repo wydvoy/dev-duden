@@ -760,3 +760,409 @@
 **Related:** rigid body, character controller, joints (articulation), physics engine (simulation engine)
 **Plain:** Settings that stop a physics object from moving or turning in certain directions, like keeping a character from falling over.
 **Simple:** A shopping trolley wheel locked so it can roll forward and back but never swivel sideways.
+
+### collision detection
+**Meaning:** Working out whether, where and how deeply game objects touch. Engines first discard distant pairs with a cheap broad phase, then test the exact shapes. Games use the result to stop movement, apply damage or trigger events, and fast objects need continuous checks.
+**Usage:** "The sword passes through enemies, collision detection only samples once per physics step."
+**Related:** collider, broad phase, continuous collision detection, hitbox
+**Plain:** How the game notices that two things bump into each other.
+**Simple:** Checking whether two people shook hands: first see who is even in the same room, then look at the hands.
+
+### physics engine (physics simulation)
+**Meaning:** The engine component that moves bodies under gravity and forces, finds contacts and resolves them with friction, bounce and joints in fixed time steps. It aims for results that look believable and stay stable, not for scientific accuracy. Examples include PhysX, Jolt and Box2D.
+**Usage:** "Let the physics engine handle the debris, but keep the player on a custom controller."
+**Related:** rigidbody, fixed timestep, constraint solver, collision detection
+**Plain:** The part of a game that makes things fall, roll, bounce and collide in a believable way.
+**Simple:** A stage crew that makes the tower topple convincingly when the ball hits it, so nobody has to animate each block by hand.
+
+### mass (body mass)
+**Meaning:** The property of a rigidbody that sets how strongly forces and impulses change its velocity and who gives way in a collision. Without air drag, heavy and light bodies fall equally fast. Very large mass differences make simulations unstable.
+**Usage:** "Give the crate more mass so the player can't fling it across the room just by walking into it."
+**Related:** rigidbody, force vs impulse, momentum, center of mass
+**Plain:** How heavy an object counts as in the game. Heavy things are harder to push.
+**Simple:** Flicking a ping-pong ball sends it flying, while the same flick hardly moves a bowling ball.
+
+### velocity (linear velocity)
+**Meaning:** A vector giving how fast and in which direction a body moves, in units per second. Game code reads it to drive animations or fall damage and may set it directly for instant, exact movement, which overrides whatever forces had built up.
+**Usage:** "Set the vertical velocity to zero before the double jump, or falling fast eats the whole boost."
+**Related:** acceleration, force vs impulse, rigidbody, delta time
+**Plain:** How fast something is going and which way.
+**Simple:** "Walking at two steps a second toward the door" tells you both the speed and the direction.
+
+### acceleration (change of velocity)
+**Meaning:** How much velocity changes each second, in size or direction. Games use it for gravity, thrust and for characters that take a moment to reach top speed or to stop. Tuning acceleration and deceleration separately strongly shapes how movement feels.
+**Usage:** "The character feels icy because the ground acceleration is low and the stopping value is even lower."
+**Related:** velocity, gravity scale, game feel, friction
+**Plain:** How quickly something speeds up, slows down or turns.
+**Simple:** A heavy shopping cart takes a few steps to get going, while a skipping child is at full speed at once.
+
+### force vs impulse (AddForce modes)
+**Meaning:** A force acts over time and is applied every physics step, like an engine. An impulse changes momentum at once, like a kick or a jump. Engines offer modes for both, some ignoring mass, and picking the wrong one gives results that are far too weak or strong.
+**Usage:** "The jump calls AddForce with the default force mode once, it should be an impulse."
+**Related:** rigidbody, mass, momentum, fixed timestep
+**Plain:** A force is a steady push, an impulse is one sharp hit.
+**Simple:** Leaning on a stalled car to get it rolling is a force. Kicking a football is an impulse.
+
+### momentum (mass times velocity)
+**Meaning:** The quantity of motion of a body, equal to its mass times its velocity. Collisions pass it between bodies, so a fast heavy object shoves others aside. Platformers also say momentum for keeping speed through jumps, slopes and swings.
+**Usage:** "Keep the momentum when leaving the rope, stopping dead mid-air feels awful."
+**Related:** mass, velocity, restitution, force vs impulse
+**Plain:** How hard it is to stop something that is moving. Heavier and faster means harder.
+**Simple:** You can catch a rolling marble with one finger, but a loaded cart rolling downhill at the same speed drags you along.
+
+### torque (rotational force)
+**Meaning:** The turning counterpart of force: it changes how fast a body spins around an axis. A push far from the center of mass produces more torque. Games apply it to wheels, rolling balls, spaceship turning and tumbling debris.
+**Usage:** "Apply torque to the ball instead of force, so it rolls rather than slides."
+**Related:** angular velocity, center of mass, inertia, joint motor
+**Plain:** A twisting push that makes something spin.
+**Simple:** Pushing a door near the handle swings it easily, pushing next to the hinge barely moves it.
+
+### center of mass (COM, center of gravity)
+**Meaning:** The point where a body's mass effectively balances. Forces through it move the body without spinning it. Engines compute it from the colliders, and developers often lower it on vehicles so they don't roll over in every turn.
+**Usage:** "The truck keeps flipping, move its center of mass down below the chassis."
+**Related:** torque, inertia, anti-roll bar, rigidbody
+**Plain:** The balance point of an object. Where it sits decides whether the object tips over easily.
+**Simple:** A toy that always stands up again has its weight hidden at the bottom, so it can't stay lying down.
+
+### collision vs trigger
+**Meaning:** A solid collider physically stops or pushes other bodies and reports the contact. A trigger lets them pass through and only reports the overlap. Triggers suit pickups, checkpoints and area effects, while walls and floors need real collisions.
+**Usage:** "The coin bumps the player backwards, it should be a trigger and not a solid collider."
+**Related:** collider, trigger volume, layer collision matrix, hitbox
+**Plain:** Some invisible shapes block you like a wall. Others just notice you passing through.
+**Simple:** A closed door stops you. A doorbell sensor beam lets you walk on but knows you came by.
+
+### layer collision matrix (collision matrix)
+**Meaning:** A settings table that decides which physics layers can collide or trigger each other, for example so that enemy bullets ignore enemies. It avoids special checks in code and saves performance by never testing pairs that don't matter.
+**Usage:** "Your pickup passes through the player because those two layers are unchecked in the collision matrix."
+**Related:** physics layer, collision mask, broad phase, physics optimization
+**Plain:** A checklist of which kinds of things can bump into which other kinds.
+**Simple:** A school timetable of who shares the playground: some groups meet, others never see each other.
+
+### shape cast (sphere cast, box cast, capsule cast)
+**Meaning:** A query that sweeps a volume such as a sphere or capsule along a path and returns what it would hit first. It catches things a thin ray slips past, and is used for ground checks, camera collision and character movement.
+**Usage:** "Use a sphere cast for the ground check, a single ray falls into every crack."
+**Related:** raycast, overlap query, continuous collision detection, character controller
+**Plain:** The game checks ahead of time what a shape would bump into if it moved in a certain direction.
+**Simple:** Before carrying a wide table through a hallway, you picture the whole table moving, not just a string stretched down the middle.
+
+### raycast all (multi-hit raycast)
+**Meaning:** A ray query that returns every collider along the line instead of stopping at the first, used for piercing shots or for checking what lies between two points. The results are not always sorted by distance, so sort them when order matters.
+**Usage:** "The sniper uses raycast all, then we sort the hits and stop at the first wall."
+**Related:** raycast, shape cast, non-alloc physics query, hitscan
+**Plain:** The game draws an invisible line and lists everything the line passes through.
+**Simple:** Pushing a skewer through a stack of food and then seeing every piece that ended up on it.
+
+### ray origin inside collider (raycast ignores self)
+**Meaning:** A common source of raycast surprises. A ray starting inside a shape usually doesn't report that shape, as with Unity's 3D raycasts, while other settings or engines can report an immediate hit on yourself. Fix it with layer masks or by moving the start point.
+**Usage:** "The ground ray starts at the feet, already inside the floor, so it detects nothing."
+**Related:** raycast, layer collision matrix, ground normal, shape cast
+**Plain:** Where an invisible test line begins matters. Starting inside an object can make the game miss it or only see yourself.
+**Simple:** Looking for your house from inside the living room: you never see the outer walls you are standing within.
+
+### non-alloc physics query (OverlapSphereNonAlloc, reused hit buffer)
+**Meaning:** A query that writes its results into an array you provide and returns how many it filled, instead of creating a new array each call. It avoids garbage in code that runs every frame. Results beyond the array's size are dropped.
+**Usage:** "Use OverlapSphereNonAlloc with a buffer of 32, and log a warning if it comes back full."
+**Related:** GC spike, overlap query, raycast all, object pooling
+**Plain:** The game reuses the same list for its search results instead of making a new one every time.
+**Simple:** Wiping one whiteboard and writing on it again, rather than taking a fresh sheet of paper for every note.
+
+### static and dynamic friction (coefficient types)
+**Meaning:** Static friction resists the start of sliding, dynamic friction slows a body that is already sliding and is usually lower. Engines let you set both on a physics material, which controls whether a crate stays put on a ramp and how far it slides.
+**Usage:** "Raise static friction so crates don't creep down the ramp, but keep dynamic lower so pushing feels smooth."
+**Related:** physics material, restitution, ground normal, slope
+**Plain:** It takes more effort to get something sliding than to keep it sliding. The game can imitate both.
+**Simple:** A heavy box refuses to budge, then suddenly gives way and is easier to keep pushing.
+
+### fixed joint (weld joint)
+**Meaning:** A physics constraint that keeps two bodies at the same relative position and rotation, as if welded. It is used to stick objects together at runtime. Under heavy load it can flex slightly, so permanent parts are better combined into one compound body.
+**Usage:** "Add a fixed joint when the sticky bomb lands, and remove it when it explodes."
+**Related:** breakable joint, compound collider, constraint solver, joint drift and stretch
+**Plain:** It glues two objects together so they move as one.
+**Simple:** Taping two boxes together: push one and the other comes along, though a hard enough jolt makes the tape give a little.
+
+### ball-and-socket joint (point joint, cone twist)
+**Meaning:** A constraint that holds two bodies together at one point while letting them rotate around it freely or within limits. A cone twist variant limits swing and twist separately, which suits ragdoll shoulders and hips.
+**Usage:** "The ragdoll arm spins all the way round, set cone and twist limits on the shoulder joint."
+**Related:** ragdoll, hinge joint, configurable joint, constraint solver
+**Plain:** A connection that lets one part swing in many directions while staying attached, like a shoulder.
+**Simple:** A desk lamp head on a round knob: you can tilt and turn it almost anywhere, but it stays on.
+
+### slider joint (prismatic joint)
+**Meaning:** A constraint that lets one body move only along a single axis relative to another, usually between set limits, without rotating against it. Games use it for sliding doors, elevators, pistons and drawers.
+**Usage:** "Put the drawer on a slider joint with limits so players can't pull it out of the desk."
+**Related:** hinge joint, joint motor, configurable joint, moving platform
+**Plain:** A connection that only lets something slide back and forth in a straight line.
+**Simple:** A curtain on its rail: it moves left or right, never forward and never upside down.
+
+### configurable joint (6DoF joint)
+**Meaning:** A general-purpose constraint where each of the three movement and three rotation axes can be locked, limited or left free, often with springs and motors. It can imitate most other joints, but its many settings make it harder to tune.
+**Usage:** "A hinge can't do that, use a configurable joint and lock everything except the two axes you need."
+**Related:** slider joint, ball-and-socket joint, joint motor, constraint solver
+**Plain:** A do-it-yourself connection where you choose exactly which ways the parts may move. 6DoF means six degrees of freedom.
+**Simple:** An office chair with levers for everything: height, tilt and swivel can each be locked or released separately.
+
+### joint motor (motorized hinge)
+**Meaning:** A joint setting that actively drives movement toward a target speed or position, limited by a maximum force. It powers wheels, automatic doors, turrets and active ragdolls, and stalls naturally when something heavier than its strength blocks it.
+**Usage:** "Lower the joint motor's maximum force so the door can't crush the player through the floor."
+**Related:** torque, slider joint, configurable joint, PD controller
+**Plain:** A small invisible engine that moves a connected part by itself.
+**Simple:** An electric window in a car: it drives the glass up, but only with limited strength.
+
+### breakable joint (break force)
+**Meaning:** A joint with a force or torque threshold at which the engine removes it, letting the parts separate. It makes bridges that collapse, doors that get ripped off and destructible structures. Thresholds need tuning, since impact spikes can break them unexpectedly.
+**Usage:** "Set a break force on each plank so the bridge snaps when the cart rolls on it."
+**Related:** fixed joint, destructible environment, impulse, joint drift and stretch
+**Plain:** A connection that snaps when it is pulled or twisted too hard.
+**Simple:** A paper chain holds its own weight happily, but one strong tug and a link gives way.
+
+### joint drift and stretch (joint instability)
+**Meaning:** Chains and ragdolls where joined bodies visibly separate, sag or shake because the solver can't satisfy all constraints in one step. More solver iterations, smaller time steps, similar masses and shorter chains help.
+**Usage:** "The wrecking ball chain stretches like rubber, even out the masses and raise the solver iterations."
+**Related:** constraint solver, mass ratio problem, fixed timestep, ragdoll
+**Plain:** Linked objects that should stay together start pulling apart or wobbling.
+**Simple:** A long line of children holding hands and running: the farther along the line, the harder it is to keep the grip.
+
+### mass ratio problem (heavy on light stacking)
+**Meaning:** Instability that appears when a very heavy body rests on or hangs from a much lighter one. The iterative solver converges poorly, so the light body sinks, jitters or shoots out. Keeping masses within a modest range avoids it.
+**Usage:** "A 500 kilo anvil on a 1 kilo shelf is a mass ratio problem, fake the weight instead."
+**Related:** mass, constraint solver, joint drift and stretch, stacking stability
+**Plain:** The physics gets confused when something very heavy presses on something very light.
+**Simple:** Stacking a brick on a sponge cake in the real world squashes it. In a game the cake may instead fly across the room.
+
+### stacking stability (box stack jitter)
+**Meaning:** How well piles of bodies stay still. Small errors in contact solving add up through a stack, so tall towers wobble or topple. Better solver settings, sleeping, contact caching and fewer layers keep them calm.
+**Usage:** "The crate tower falls over on its own after ten boxes, check the stacking stability settings."
+**Related:** constraint solver, sleeping rigidbody, warm starting, jittering bodies
+**Plain:** Whether a pile of things in the game stands quietly or shakes and falls by itself.
+**Simple:** A tower of wooden blocks on a trembling table: each block adds a little wobble to the ones above.
+
+### physics explosion (exploding ragdoll)
+**Meaning:** Bodies suddenly flying apart at huge speed, typically because they spawned overlapping, a joint limit conflicts or a collider passed deep into another. The solver pushes them out with large corrections. Capping depenetration speed and fixing the overlap helps.
+**Usage:** "The ragdoll explodes because the arm colliders start inside the torso."
+**Related:** ragdoll, constraint solver, joint drift and stretch, tunneling
+**Plain:** A glitch where objects or bodies suddenly shoot off in all directions.
+**Simple:** Squeezing two springs into the same tiny box: the moment it opens, both leap out.
+
+### jittering bodies (physics jitter)
+**Meaning:** Objects that tremble at rest or appear to stutter while followed by the camera. Shaking usually comes from solver corrections or overlaps. Visual stutter often comes from physics updating at a different rate than rendering, which interpolation fixes.
+**Usage:** "The car only jitters on screen, turn on interpolation for its rigidbody."
+**Related:** interpolation, fixed timestep, stacking stability, camera follow
+**Plain:** Things in the game shiver or stutter although they should move smoothly or lie still.
+**Simple:** Two clocks ticking at slightly different speeds: watch one by the beat of the other and it seems to hiccup.
+
+### moving a rigidbody by transform (teleporting physics objects)
+**Meaning:** Setting a physics body's position directly instead of through the physics API. The engine sees a teleport, so the body may end up inside walls, push others violently or skip contacts. It is fine for respawns, but not for continuous movement.
+**Usage:** "You're setting transform.position on a rigidbody every frame, that's why it walks through walls."
+**Related:** MovePosition and MoveRotation, kinematic body, rigidbody, tunneling
+**Plain:** Placing an object somewhere instantly, so the game never checks what was in the way.
+**Simple:** Picking up a chess piece and setting it down beyond a wall, compared with sliding it until it bumps into the wall.
+
+### MovePosition and MoveRotation (kinematic movement)
+**Meaning:** Unity rigidbody methods that move a body to a target during the next physics step. On a kinematic body this lets it push and carry dynamic objects properly, with interpolation intact. A kinematic body moved this way is still not stopped by walls.
+**Usage:** "Move the elevator with MovePosition in FixedUpdate so the crates ride along."
+**Related:** kinematic body, moving a rigidbody by transform, FixedUpdate, moving platform
+**Plain:** The proper way to steer a game object that moves by a set path, so that things it touches react to it.
+**Simple:** A train on its track shoves a balloon out of the way, but the balloon can never push the train off course.
+
+### ground normal (floor normal)
+**Meaning:** The direction pointing straight out of the surface under a character, taken from a contact or a cast. Its angle to up gives the slope, which decides whether the character may walk or slides, and movement is often projected along it.
+**Usage:** "Project the move direction onto the ground normal so running downhill doesn't launch you into little hops."
+**Related:** shape cast, slope limit, character controller, dot product
+**Plain:** An arrow sticking straight up out of the floor, which tells the game how steep the floor is.
+**Simple:** A flag planted upright in a hillside leans differently on a steep slope than on flat grass.
+
+### conveyor belt physics (surface velocity)
+**Meaning:** Making a surface carry objects while its collider stays in place, by giving contacts a tangential velocity. Some engines offer this directly, such as a constant linear velocity on static bodies in Godot, otherwise code adds velocity to whatever is touching.
+**Usage:** "Set a surface velocity on the belt instead of animating the collider forward and snapping it back."
+**Related:** friction, moving platform, kinematic body, static body
+**Plain:** A floor that moves things along even though the floor itself doesn't go anywhere.
+**Simple:** The belt at a supermarket checkout: the counter stays put while your shopping travels toward the till.
+
+### point gravity (planet gravity, gravity zones)
+**Meaning:** Gravity that pulls toward a point or a chosen direction inside an area, replacing or adding to the global downward pull. It can weaken with distance. Games use it for small planets, black holes, wall walking and low gravity rooms.
+**Usage:** "Give each moon its own gravity zone, and blend between them so the ship doesn't snap."
+**Related:** spherical world movement, gravity scale, magnet force, wind force
+**Plain:** Things fall toward a chosen spot, such as the middle of a tiny planet, instead of just downward.
+**Simple:** Ants on an orange: wherever they walk, "down" means toward the middle of the fruit.
+
+### spherical world movement (walking on planets)
+**Meaning:** Controlling a character on a round surface by treating the direction away from the planet's center as up. Each step the character and camera are rotated to match, and movement, jumping and ground checks all use that local up instead of the world axis.
+**Usage:** "On the planet level the camera flips at the south pole because it still assumes world up."
+**Related:** point gravity, quaternion, ground normal, character controller
+**Plain:** Letting a character walk all the way around a ball-shaped world without falling off or tipping over.
+**Simple:** People on opposite sides of the Earth both feel upright, because each one's "up" points away from the ground under them.
+
+### magnet force (attraction force)
+**Meaning:** A force that pulls chosen bodies toward a point, often growing stronger as they get closer, within a set radius. It drives coin magnets and gravity guns. Damping and a cap on speed stop objects from overshooting and orbiting forever.
+**Usage:** "The coin magnet makes coins circle the player, add damping or just steer them straight in."
+**Related:** explosion force, point gravity, PD controller, pickup
+**Plain:** An invisible pull that draws objects toward something.
+**Simple:** A vacuum cleaner nozzle near crumbs: the closer they are, the faster they jump in.
+
+### explosion force (radial impulse)
+**Meaning:** A one-time impulse applied to every body within a radius, directed away from the blast center and usually fading with distance. Adding some upward lift looks more dramatic, and a line-of-sight check stops the blast from reaching through walls.
+**Usage:** "Find everything in the radius and add a radial impulse, but raycast first so cover actually works."
+**Related:** force vs impulse, magnet force, overlap query, splash damage
+**Plain:** A sudden shove that throws nearby things away from a blast.
+**Simple:** Jumping into a pile of leaves: they scatter outward, the closest ones farthest.
+
+### wind force (force volume)
+**Meaning:** A region that applies a steady or gusting push to bodies, particles or cloth inside it. Games use it for fans, updrafts and storms. It is often scaled by exposed area or a per-object factor so light things react more than heavy ones.
+**Usage:** "The updraft is a force volume above the vent, and the glider gets a much bigger multiplier than the player."
+**Related:** trigger volume, drag, point gravity, cloth simulation
+**Plain:** An invisible zone that blows things in one direction.
+**Simple:** A fan in a doorway: a paper napkin flies across the room, a shoe stays where it is.
+
+### pendulum swing
+**Meaning:** The back-and-forth motion of a weight on a rope or rod, used for swinging traps, wrecking balls and grapple hooks. It can be simulated with a joint or computed from the angle, which is more predictable for timing puzzles and multiplayer.
+**Usage:** "Drive the blade trap with a sine of time so the pendulum swing stays identical for every player."
+**Related:** hinge joint, Verlet integration, grappling hook, damping
+**Plain:** The swaying of something hanging from a rope, and how a game recreates it.
+**Simple:** A child on a swing: fastest at the bottom, pausing for a moment at each high point.
+
+### trajectory formula (projectile motion equation)
+**Meaning:** Without air drag, position equals start plus velocity times time plus half gravity times time squared. Games use it to draw aiming arcs and predict landing spots. The physics engine moves in steps, so its path can differ slightly from the formula.
+**Usage:** "Plot the grenade arc with the trajectory formula and stop the line at the first raycast hit."
+**Related:** launch velocity to hit a target, gravity scale, raycast, physics scene
+**Plain:** A short calculation that tells where a thrown object will be at any moment.
+**Simple:** A stone tossed forward keeps moving ahead at a steady pace while gravity bends its path more and more downward.
+
+### launch velocity to hit a target (ballistic aiming)
+**Meaning:** Solving the projectile equations backwards: given start, target and gravity, find the velocity that lands the shot. With a fixed speed there can be a flat and a high arc, or none if out of range. Moving targets also need their future position estimated.
+**Usage:** "Compute the launch velocity from a chosen flight time, so the catapult always hits the marker."
+**Related:** trajectory formula, gravity scale, lead targeting, vector math
+**Plain:** Working out how hard and at what angle to throw so that something lands exactly where you want.
+**Simple:** Tossing paper into a bin: you can throw it flat and fast or high and gentle, and both can go in.
+
+### Magnus effect (curving ball)
+**Meaning:** The sideways force on a spinning object moving through air, which bends its flight. Physics engines usually don't simulate it, so sports games add a force based on the cross product of spin and velocity, with a strength tuned by feel.
+**Usage:** "The free kick doesn't bend, we need to add the Magnus force from the ball's angular velocity."
+**Related:** torque, angular velocity, cross product, drag
+**Plain:** A spinning ball curves in the air instead of flying straight.
+**Simple:** A table tennis ball hit with a brushing stroke dips or swerves just before it reaches the other player.
+
+### suspension (spring and damper wheel)
+**Meaning:** In game vehicles, each wheel is often a ray or shape cast downward with a spring that pushes the body up by how much it is compressed and a damper that stops bouncing. Stiffness, travel length and damping decide the ride.
+**Usage:** "The buggy keeps bouncing after a jump, raise the damper on the suspension."
+**Related:** raycast vehicle, damping, anti-roll bar, tire friction curve
+**Plain:** Invisible springs that let a car in a game soak up bumps and keep its wheels on the ground.
+**Simple:** Bending your knees when you land from a step, then settling instead of bouncing up and down.
+
+### tire friction curve (slip angle, slip ratio)
+**Meaning:** A curve giving tire grip as a function of how much the wheel slips, sideways as slip angle or lengthwise as slip ratio. Grip rises to a peak and then falls, and the shape of that drop decides whether a car drifts gently or spins out.
+**Usage:** "Flatten the tire friction curve after the peak so beginners can recover from a drift."
+**Related:** suspension, downforce, friction, drifting
+**Plain:** A rule for how well a game car's tires hold the road when they start to slide.
+**Simple:** Running on a smooth floor: a gentle turn holds, a sharp one makes your shoes skid and you lose grip.
+
+### anti-roll bar
+**Meaning:** In vehicle physics, a force that links the left and right wheels of an axle: when one suspension compresses much more than the other, it pushes to even them out. This reduces body lean and rolling over in corners, and changes how the car oversteers.
+**Usage:** "Add an anti-roll bar force per axle before you start faking the center of mass any lower."
+**Related:** suspension, center of mass, tire friction curve, torque
+**Plain:** A part that keeps a car from leaning too far and tipping in sharp turns.
+**Simple:** Two friends linking arms on a bumpy bus: when one starts to topple, the other holds them level.
+
+### downforce
+**Meaning:** A force pushing a vehicle toward the road that grows with speed, usually with its square in real aerodynamics. Games add it to give fast cars more grip and keep them from flying off small bumps, often beyond what would be realistic.
+**Usage:** "Scale downforce with speed, or the car floats over every crest at top speed."
+**Related:** tire friction curve, suspension, drag, velocity
+**Plain:** The faster the car goes, the harder it is pressed onto the road.
+**Simple:** A racing car wing works like an airplane wing turned upside down: the faster the car goes, the harder it gets pressed onto the track.
+
+### PD controller (proportional-derivative control)
+**Meaning:** A formula that applies force in proportion to the distance from a target, minus a term proportional to the current speed. The first part pulls, the second damps, so objects settle without endless wobble. Games use it for hovering, held objects and active ragdolls.
+**Usage:** "Hold the grabbed crate with a PD controller so it still collides instead of clipping through walls."
+**Related:** PID controller, damping, joint motor, spring
+**Plain:** A way to steer an object to a spot: pull harder when it is far, brake when it is moving fast.
+**Simple:** Parking a car: you roll briskly when the space is far and ease off as you approach, so you don't overshoot.
+
+### PID controller in games (hover and steering control)
+**Meaning:** A PD controller with an added integral term that sums up past error and removes a lasting offset, such as a hovercraft sinking under gravity. Games use it for drones, ships and autopilots. The integral needs a limit so it doesn't build up and overshoot.
+**Usage:** "The drone hovers a bit below the target, add some integral gain but clamp it."
+**Related:** PD controller, feedback loop, damping, fixed timestep
+**Plain:** A self-correcting rule that keeps adjusting until something stays where it should. PID stands for proportional, integral, derivative.
+**Simple:** Holding a shower at the right warmth: react to the current chill, how fast it changes and how long it has been too cold.
+
+### Verlet integration
+**Meaning:** A way of stepping motion that computes the new position from the current and previous positions plus acceleration, without storing velocity. Moving points to satisfy distance constraints then works naturally, which makes it popular for ropes, cloth and simple ragdolls.
+**Usage:** "The rope is just Verlet points with a few constraint passes, no rigidbodies at all."
+**Related:** explicit Euler integration, mass-spring system, constraint solver, cloth simulation
+**Plain:** A way to move points by looking at where they were a moment ago and continuing in that direction.
+**Simple:** From two snapshots of a rolling marble you can guess where it will be in the next one.
+
+### explicit Euler integration (forward Euler)
+**Meaning:** The simplest physics step: advance position using the current velocity, then update velocity from the current acceleration. It is easy but adds energy in oscillating systems such as springs, which can blow up. Updating velocity first, called semi-implicit Euler, behaves much better.
+**Usage:** "The spring explodes with explicit Euler, just update velocity before position."
+**Related:** Verlet integration, Runge-Kutta integration, fixed timestep, energy gain bug
+**Plain:** The most basic way to calculate movement in small steps. It is quick but can drift badly wrong.
+**Simple:** Walking a curved path blindfolded by taking each step in the direction you faced before, you slowly stray outward.
+
+### Runge-Kutta integration (RK4)
+**Meaning:** A method that samples the forces at several points within one time step and blends them into one update. The fourth order version is far more accurate than Euler for smooth motion such as orbits, at several times the cost, and handles sudden collisions no better.
+**Usage:** "Use RK4 for the orbit preview, otherwise the predicted path slowly spirals away from the planet."
+**Related:** explicit Euler integration, Verlet integration, fixed timestep, trajectory formula
+**Plain:** A more careful way to calculate movement: it looks ahead a few times before deciding each step.
+**Simple:** Before crossing a winding stretch you check the bend at the start, middle and end, then pick your direction.
+
+### energy gain bug (bouncing higher each time)
+**Meaning:** A simulation that adds energy it shouldn't, so balls bounce ever higher, springs swing wider or orbits spiral. Causes include crude integration, restitution above one, large time steps and depenetration pushes. Damping hides it, a better integration step fixes it.
+**Usage:** "Each bounce is a little higher than the last, that's an energy gain bug in our integration."
+**Related:** restitution, explicit Euler integration, damping, fixed timestep
+**Plain:** A glitch where something keeps getting faster or bouncing higher with nothing pushing it.
+**Simple:** A dropped ball that returns above your hand each time, until it finally hits the ceiling.
+
+### cloth self-collision
+**Meaning:** Preventing parts of a simulated fabric from passing through other parts of the same piece, by keeping particles or triangles a minimum distance apart. It is expensive, so games enable it only where folds are visible or fake thickness with simpler shapes.
+**Usage:** "The cape folds through itself when you spin, but cloth self-collision costs too much on mobile."
+**Related:** cloth simulation, mass-spring system, Verlet integration, clipping
+**Plain:** Stopping a game's cape or curtain from sinking through its own folds.
+**Simple:** A real tablecloth piles up in layers. Without this check, a virtual one would melt through itself.
+
+### mass-spring system
+**Meaning:** A soft object modeled as points with mass connected by springs with damping. It imitates cloth, jelly, hair and soft creatures cheaply. Stiff springs need small time steps or position-based methods, or the system becomes unstable.
+**Usage:** "The jelly enemy is a mass-spring system driving the vertices of its mesh."
+**Related:** soft body, Verlet integration, cloth self-collision, damping
+**Plain:** Many little weights joined by springs, which together wobble like something soft.
+**Simple:** A net of beads tied with rubber bands: poke it and it dents, let go and it wobbles back.
+
+### smoothed-particle hydrodynamics (SPH)
+**Meaning:** A fluid method that represents liquid as particles, each estimating density and pressure from its neighbors and pushing away when crowded. Games use simplified, often GPU-based versions for splashes and blood, tuned to look convincing more than to be accurate.
+**Usage:** "The slime puzzle uses SPH on the GPU, with a neighbor grid so each particle checks only nearby ones."
+**Related:** fluid simulation, compute shader, spatial hashing, falling sand simulation
+**Plain:** Faking water with lots of tiny dots that push each other apart when they get too close.
+**Simple:** A crowd in a small room: everyone shuffles away from the tightest spot, and together they seem to flow.
+
+### falling sand simulation (cellular automata physics)
+**Meaning:** A grid where each cell holds a material and follows local rules every step: sand falls and slides, water spreads, fire burns wood. Complex behavior emerges from simple rules. Updating only active chunks keeps large worlds fast.
+**Usage:** "In the falling sand layer, mark a cell as moved or it drops several rows in one update."
+**Related:** cellular automaton, voxel, chunk, emergent gameplay
+**Plain:** A world made of tiny squares, where each one follows easy rules like "fall if the space below is empty".
+**Simple:** A mosaic whose tiles shift by themselves: sand tiles drop into gaps, water tiles creep sideways.
+
+### 2D physics vs 3D physics (separate physics worlds)
+**Meaning:** Engines such as Unity and Godot run 2D and 3D physics as separate systems with their own bodies, colliders, queries and settings. A 2D collider never touches a 3D one, and calling the wrong raycast or callback silently finds nothing.
+**Usage:** "Your trigger never fires because the player has a Collider2D and the zone is a 3D box collider."
+**Related:** collider, Box2D, physics scene, raycast
+**Plain:** The flat physics and the deep physics of a game engine don't know about each other.
+**Simple:** A drawing of a ball can't knock over a real vase, however close you hold the paper.
+
+### edge collider and polygon collider (2D colliders)
+**Meaning:** Two Unity style 2D shapes. An edge collider is a line of connected segments with no inside, good for ground and borders. A polygon collider is a closed outline with an interior, which can follow irregular sprites but costs more than boxes or circles.
+**Usage:** "Use an edge collider for the level floor, the player can't get stuck inside a line."
+**Related:** collider, tilemap, composite collider, tunneling
+**Plain:** Invisible outlines in flat games: either just a line to stand on, or a full shape around an object.
+**Simple:** A clothesline is an edge. A cookie cutter is a polygon that encloses a space.
+
+### CharacterVirtual (Jolt character)
+**Meaning:** A character controller class in the Jolt physics library that is not a normal rigid body. It moves by running collision queries against the world, giving precise control over slopes, steps and moving ground. Pushing and being noticed by other bodies need extra handling.
+**Usage:** "With CharacterVirtual the enemies' sensors miss the player unless we give it an inner body."
+**Related:** Jolt Physics, character controller, shape cast, kinematic body
+**Plain:** A ready-made way to move a game character by checking the surroundings, rather than letting physics toss it around.
+**Simple:** A careful walker with a cane who feels for walls and steps, instead of a ball rolling into them.
+
+### physics scene (separate physics world)
+**Meaning:** An additional, isolated simulation that you can step by hand, separate from the main world. Copying the relevant colliders into it lets a game preview bounces and trajectories or resimulate a few objects without disturbing what players see.
+**Usage:** "Spawn copies of the walls in a second physics scene and step it ahead to draw the shot preview."
+**Related:** trajectory formula, fixed timestep, rollback netcode, 2D physics vs 3D physics
+**Plain:** A hidden practice copy of the game's physics, where things can be tried out without affecting the real game.
+**Simple:** A billiards player rehearsing a shot on an imaginary table before touching the real balls.

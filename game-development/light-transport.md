@@ -312,3 +312,66 @@
 **Related:** global illumination, spherical harmonics, reflective shadow maps, DDGI (dynamic diffuse global illumination)
 **Plain:** An older way for games to fake light bouncing around a room by spreading light step by step through a 3D grid.
 **Simple:** Like dye spreading through water from cell to cell in an ice cube tray.
+
+### rendering equation
+**Meaning:** The formula stating that light leaving a surface point equals the light it emits plus all incoming light from every direction, weighted by how the material reflects it and by the angle. Renderers approximate it in different ways.
+**Usage:** "Path tracing is basically estimating the rendering equation with random rays."
+**Related:** BRDF, path tracing, global illumination, Monte Carlo rendering (random light sampling)
+**Plain:** The basic math rule for how bright a point on an object should look, adding up all the light that reaches and leaves it.
+**Simple:** A white wall's brightness is its own glow plus light from the window, the lamp and the red rug, all added together.
+
+### Monte Carlo rendering (random light sampling)
+**Meaning:** Estimating the light at each pixel by following many randomly chosen light paths and averaging the results. The estimate gets closer to the right answer with more samples, and with too few it looks grainy.
+**Usage:** "It's Monte Carlo, so to halve the noise you need about four times the samples."
+**Related:** path tracing, importance sampling, noise in ray tracing (samples per pixel, spp), denoising
+**Plain:** The computer can't follow all light, so it tries many random rays and takes the average.
+**Simple:** To guess the average height in a crowd, you measure random people. The more you measure, the better the guess.
+
+### importance sampling
+**Meaning:** Choosing random ray directions more often where the light or the material contributes most, such as toward bright lamps or along a glossy reflection, and weighting each result so the average stays correct. It reduces noise for the same number of rays.
+**Usage:** "Importance sample the sun, random directions almost never hit it."
+**Related:** Monte Carlo rendering (random light sampling), BRDF, noise in ray tracing (samples per pixel, spp), path tracing
+**Plain:** The renderer spends more of its rays where they matter, which gives a cleaner picture with the same effort.
+**Simple:** Searching for lost keys, you check the table and coat pockets more often than the ceiling.
+
+### noise in ray tracing (samples per pixel, spp)
+**Meaning:** Grain in a ray-traced image caused by estimating each pixel from only a few random light paths. It falls as samples per pixel rise, and real-time games rely on denoisers and reuse over frames because they can afford very few.
+**Usage:** "At one spp the shadows are pure static, the denoiser has to do the heavy lifting."
+**Related:** denoising, Monte Carlo rendering (random light sampling), importance sampling, temporal accumulation
+**Plain:** A speckled, grainy picture because the computer tried too few light rays per dot on screen.
+**Simple:** A photo taken in a dim room looks grainy because too little light information was collected.
+
+### ray bounce count (max bounces)
+**Meaning:** The limit on how many times a traced ray may reflect or scatter before the renderer stops following it. More bounces add indirect light and correct glass and mirrors, at higher cost, with smaller visible gains after a few.
+**Usage:** "The inside of the lamp shade is black, raise the max bounces."
+**Related:** path tracing, global illumination, Russian roulette, noise in ray tracing (samples per pixel, spp)
+**Plain:** How many times the computer lets light jump from surface to surface before giving up.
+**Simple:** Two facing mirrors show reflections within reflections. The limit says how deep into that tunnel to look.
+
+### any-hit shader
+**Meaning:** A ray tracing shader that runs for candidate intersections with non-opaque geometry and can reject them, for example where a leaf texture is transparent. It can run many times per ray, so marking geometry opaque where possible saves time.
+**Usage:** "The foliage is killing ray performance, the any-hit shader runs on every leaf card."
+**Related:** closest-hit shader, ray tracing pipeline, alpha testing, shader
+**Plain:** A small program that decides whether a light ray really hit something or passed through a see-through part.
+**Simple:** A ball thrown at a chain link fence: you check whether it hit wire or flew through a gap.
+
+### real-time reflections (choosing a reflection method)
+**Meaning:** Picking how shiny surfaces mirror the scene: reflection probes are cheap but approximate, screen-space reflections only show what is on screen, planar reflections suit flat water or mirrors, and ray tracing is the most complete and costly.
+**Usage:** "Use probes as the fallback and add screen-space reflections on the wet floor."
+**Related:** reflection probe, screen space reflections (SSR), planar reflection, ray tracing
+**Plain:** There are several tricks for making mirrors and wet floors in games, each trading accuracy for speed.
+**Simple:** A painted backdrop in a mirror is cheap. A real mirror shows everything but, in a game, costs far more work.
+
+### cubemap (environment cubemap)
+**Meaning:** Six square images arranged as the faces of a cube, showing the surroundings in every direction from one point. Shaders look them up by direction for skies, reflections and ambient light.
+**Usage:** "Capture a new cubemap for this room, the helmet still reflects the sky."
+**Related:** skybox, reflection probe, image-based lighting, equirectangular texture
+**Plain:** A set of six pictures that surround a point like the inside of a box, used for skies and reflections.
+**Simple:** Stand inside a box whose walls, floor and ceiling are painted with the view. Look any way and you see scenery.
+
+### Ray Tracing in One Weekend
+**Meaning:** A free online book series that walks beginners through writing a small path tracer, usually in C++, starting from writing an image file and adding spheres, materials and a camera. Graphics programmers often use it as a first project.
+**Usage:** "I followed Ray Tracing in One Weekend and finally understood why the image is noisy."
+**Related:** path tracing, ray tracing, Monte Carlo rendering (random light sampling), C++
+**Plain:** A popular beginner book that teaches you to write a program that draws pictures by following light rays.
+**Simple:** Like a guided woodworking project: by the last page you have built a small working thing yourself.

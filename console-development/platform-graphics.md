@@ -601,3 +601,318 @@
 **Related:** compute unit and wavefront, wave intrinsics, GPU architecture, async compute
 **Plain:** The families of graphics chips inside most modern PlayStation and Xbox consoles.
 **Simple:** Two generations of buses: the older always waits for 64 passengers, the newer can leave with 32.
+
+### GPU (graphics processing unit)
+**Meaning:** The part of the console chip that draws images and runs parallel compute work. Because every unit of a model has the same GPU, teams can tune shaders, memory layout and settings precisely for it.
+**Usage:** "The GPU is maxed in the rain scene, lower the particle resolution on that platform."
+**Related:** GPU budget (graphics budget), shader, GPU profiling (GPU capture, graphics capture), GCN and RDNA (AMD GPU architectures)
+**Plain:** The GPU (graphics processing unit) is the part that paints the game's pictures.
+**Simple:** A large crew of painters who all work on different bits of the same mural at once.
+
+### shader
+**Meaning:** A small program that runs on the GPU to process vertices, pixels or general data. Console shaders are compiled ahead of time for the exact hardware, so they ship ready to run.
+**Usage:** "This water shader alone costs three milliseconds on the handheld."
+**Related:** vertex shader and pixel shader, shader compiler (platform shader compiler), shader permutation (shader variant), compute shader (compute pass)
+**Plain:** A shader is a mini program that tells the graphics chip how something should look.
+**Simple:** A recipe card for a painter: how shiny this surface is and how light falls on it.
+
+### vertex shader and pixel shader
+**Meaning:** Two basic GPU programs: the vertex shader positions the points of a mesh on screen, and the pixel shader computes the color of each covered pixel. Which one dominates tells you what to optimize.
+**Usage:** "Halving the resolution barely changed the GPU time, so it's the vertex shader, not the pixel shader."
+**Related:** shader, draw call, overdraw, fill rate
+**Plain:** One program works out where the corners of shapes go, the other colors in the dots in between.
+**Simple:** First you draw the outline of a coloring picture, then you fill each area with color.
+
+### draw call
+**Meaning:** A command from CPU or GPU telling the GPU to render a set of geometry with the current state. Each costs setup work, less on console APIs than on typical PC drivers, but thousands still add up.
+**Usage:** "Instance the fence posts, we're spending too much CPU on draw calls."
+**Related:** draw call overhead (command overhead), command buffer (command list, command stream), indirect drawing (GPU-driven rendering), vertex shader and pixel shader
+**Plain:** It is one order to the graphics chip: draw this now.
+**Simple:** A waiter carrying one plate per trip makes far more walking than one carrying a full tray.
+
+### variable refresh rate (VRR)
+**Meaning:** A display feature where the TV or handheld screen refreshes when the console delivers a frame, within a supported range. It hides tearing and small drops, but games still need to perform on fixed-rate screens.
+**Usage:** "With VRR on it looks smooth, check it on a 60 Hz TV before you sign off."
+**Related:** low framerate compensation (LFC), screen tearing, display refresh rate (refresh rate), frame pacing
+**Plain:** The screen waits for the console and updates when the next picture is ready, so motion looks smoother.
+**Simple:** An elevator door that closes when the last person steps in, not on a fixed timer.
+
+### screen tearing
+**Meaning:** A visible horizontal break where parts of two frames show at once, because the image changed during a screen refresh. Vsync or variable refresh prevents it; console games should not tear visibly by default.
+**Usage:** "Dynamic resolution dipped too late and we're seeing tearing at the top of the screen."
+**Related:** vsync (vertical synchronization), variable refresh rate (VRR), triple buffering, present (present frame, queue present)
+**Plain:** The picture looks cut in two, with the top and bottom slightly out of line.
+**Simple:** A poster swapped while you are looking at it: for a moment half is old and half is new.
+
+### triple buffering
+**Meaning:** Using three frame images so the GPU can start a new one while one is displayed and another waits. It smooths throughput when a frame runs slightly late, but queued frames can add input delay.
+**Usage:** "Triple buffering fixed the drops to 30, but the controls feel a frame heavier."
+**Related:** framebuffer (swap chain, back buffer), vsync (vertical synchronization), input latency (system latency), frame pacing
+**Plain:** The console keeps three pictures in rotation so the graphics chip rarely has to stand and wait.
+**Simple:** With a spare tray, the cook keeps plating while one tray is being served and one waits at the hatch.
+
+### upscaling (super resolution)
+**Meaning:** Rendering a frame below the output resolution and reconstructing a larger image. Console games use it to afford higher frame rates or richer effects, drawing the interface afterward at full resolution so text stays sharp.
+**Usage:** "We render at 1440p and upscale to 4K, then draw the HUD on top."
+**Related:** temporal upscaling, render resolution (internal resolution), dynamic resolution scaling (adaptive resolution), native resolution (native 4K)
+**Plain:** The console draws a smaller picture and then enlarges it cleverly to fill the screen.
+**Simple:** A small photo printed as a poster by software that sharpens it while enlarging.
+
+### temporal upscaling
+**Meaning:** Upscaling that combines the current low-resolution frame with earlier ones, using motion vectors and small camera jitter to recover detail. Wrong or missing motion data causes ghosting or shimmer.
+**Usage:** "The particles leave trails because they don't write motion vectors for the upscaler."
+**Related:** upscaling (super resolution), anti-aliasing (AA, temporal AA), FSR (FidelityFX Super Resolution), PSSR (PlayStation Spectral Super Resolution)
+**Plain:** The game builds a sharp picture by also using what it saw in the previous moments.
+**Simple:** Several slightly shifted glances through a fence together show you more than a single one.
+
+### checkerboard rendering
+**Meaning:** Shading about half the pixels each frame in an alternating checker pattern and reconstructing the rest from neighbors and the previous frame. It was widely used for 4K output on mid-generation consoles.
+**Usage:** "The old PS4 Pro mode is checkerboard, so check fine fences for flickering."
+**Related:** temporal upscaling, upscaling (super resolution), PlayStation 4 (PS4, PS4 Pro), variable rate shading (VRS)
+**Plain:** Each picture only half the dots are freshly painted, and the others are cleverly filled in.
+**Simple:** Repainting only the black squares of a chessboard today and the white ones tomorrow.
+
+### FSR (FidelityFX Super Resolution)
+**Meaning:** AMD's family of upscaling techniques, with spatial and temporal versions and frame generation in later ones. Its code can be integrated into games, so console teams use it across different hardware.
+**Usage:** "Use FSR on Xbox for the performance mode and compare it with our own temporal upscaler."
+**Related:** upscaling (super resolution), temporal upscaling, frame generation (frame interpolation), DLSS on Switch 2
+**Plain:** FSR is AMD's method for making a smaller game picture look sharp on a big screen.
+**Simple:** A skilled restorer enlarging a small painting so it still looks crisp on a wide wall.
+
+### DLSS on Switch 2
+**Meaning:** NVIDIA's neural network upscaling running on Switch 2's tensor hardware, letting games render fewer pixels and output a sharper image, docked or handheld. It takes frame time and memory, which must be budgeted.
+**Usage:** "DLSS costs us a slice of the frame on Switch 2, so measure before picking the input resolution."
+**Related:** upscaling (super resolution), Tegra X1 and T239, Nintendo Switch 2, temporal upscaling
+**Plain:** DLSS (Deep Learning Super Sampling) uses trained software on the chip to turn a smaller picture into a sharper, larger one.
+**Simple:** An artist who has studied many drawings fills in fine lines when copying a sketch at larger size.
+
+### frame generation (frame interpolation)
+**Meaning:** Creating extra images between rendered frames from motion data, so motion looks smoother. It doesn't make the game respond faster and adds some delay, so it works best from an already decent base rate.
+**Usage:** "Frame generation from a base of 30 looks fine but feels sluggish on a pad."
+**Related:** input latency (system latency), upscaling (super resolution), frame pacing, 120 Hz mode (high frame rate mode)
+**Plain:** The console invents in-between pictures to make movement look smoother.
+**Simple:** Adding drawn pages between two in a flip book: smoother to watch, though the story moves no sooner.
+
+### ray tracing (hardware ray tracing)
+**Meaning:** Following rays through a scene to compute reflections, shadows or indirect light, accelerated by dedicated GPU units. On consoles it is costly, so games trace a limited number of rays and denoise the result.
+**Usage:** "Ray traced reflections go in quality mode only, they don't fit the 60 fps budget."
+**Related:** performance mode vs quality mode (graphics modes), screen space effects cost (SSAO, SSR), GPU budget (graphics budget), upscaling (super resolution)
+**Plain:** The game works out how light would really bounce, for more lifelike reflections and shadows.
+**Simple:** Following where each beam from a lamp goes, instead of painting the shadow where you guess it falls.
+
+### asynchronous compute (async compute)
+**Meaning:** Running compute work on a separate GPU queue alongside graphics, so units left idle by one pass get used by another. Gains depend on pairing the right passes and careful synchronization.
+**Usage:** "Run the ambient occlusion on async compute while the shadow maps leave the shaders idle."
+**Related:** compute shader (compute pass), queue (graphics queue, submit queue), GPU synchronization (fence/event synchronization), render graph (frame graph)
+**Plain:** The graphics chip does a second kind of task during moments when part of it would otherwise wait.
+**Simple:** While the oven bakes, you use your free hands to wash the dishes.
+
+### variable rate shading (VRS)
+**Meaning:** Running the pixel shader once for a block of pixels in areas where detail matters less, such as fast motion or dark regions, while edges stay sharp. Support differs between console hardware.
+**Usage:** "Turn on VRS for the sky and motion-blurred edges and save a millisecond."
+**Related:** vertex shader and pixel shader, checkerboard rendering, fill rate, PlayStation VR2 (PS VR2)
+**Plain:** The graphics chip spends less effort on parts of the picture you won't look at closely.
+**Simple:** Painting the face in a portrait with a fine brush and the plain background with a broad one.
+
+### mesh shader (primitive shader)
+**Meaning:** A newer geometry stage that works like a compute shader on small clusters of triangles, culling or generating them before rasterization. Names and features differ; PlayStation documentation speaks of primitive shaders.
+**Usage:** "With mesh shaders we cull whole meshlets before they reach the rasterizer."
+**Related:** frustum culling, occlusion culling, indirect drawing (GPU-driven rendering), compute shader (compute pass)
+**Plain:** A newer kind of graphics program that handles shapes in small groups and can skip the ones not needed.
+**Simple:** Sorting mail by the bundle: a whole bundle for a closed office is set aside at once.
+
+### mipmap (mip level)
+**Meaning:** Precomputed smaller versions of a texture, each half the width and height of the previous one. The GPU samples a fitting level at distance, and console streaming loads or drops the largest levels to save memory.
+**Usage:** "The wall stays blurry because its top mip never streams in."
+**Related:** texture streaming, texture memory (texture budget), level of detail (LOD), sampler feedback streaming (SFS)
+**Plain:** The game keeps smaller copies of each image and uses them for things far away.
+**Simple:** A map printed at several scales: for a distant view you take the small one.
+
+### texture streaming
+**Meaning:** Loading and discarding texture detail during play, based on what the camera needs, within a fixed memory pool. Priorities and disk speed decide how soon sharp textures appear.
+**Usage:** "The streaming pool is full, so distant textures get evicted every time you turn around."
+**Related:** mipmap (mip level), streaming cache (streaming buffer), SSD streaming (NVMe asset streaming), GPU memory budget (video memory budget)
+**Plain:** The game loads detailed images only when they are needed and removes them to make room.
+**Simple:** Keeping on your small desk only the books you are reading, and fetching others from the shelf.
+
+### level of detail (LOD)
+**Meaning:** Swapping models, materials or effects for cheaper versions when they are small on screen or far away. Console ports adjust LOD distances per hardware to fit memory and GPU budgets.
+**Usage:** "On Switch the LODs switch earlier, just watch for visible popping."
+**Related:** draw distance (view distance), mipmap (mip level), scalable quality (quality scaling), overdraw
+**Plain:** Far-away objects are drawn more simply because you can't see their fine detail anyway.
+**Simple:** A distant house can be sketched as a box with a roof; up close you add the windows.
+
+### occlusion culling
+**Meaning:** Skipping objects hidden behind others before spending GPU work on them, using precomputed visibility, depth tests from earlier passes or software rasterization. The check itself has to cost less than it saves.
+**Usage:** "The whole city behind the wall is still being drawn, occlusion culling isn't catching it."
+**Related:** frustum culling, depth buffer (depth-stencil buffer), draw call, overdraw
+**Plain:** The game doesn't bother drawing things you can't see because something is in front of them.
+**Simple:** You don't paint the furniture behind a closed door in a stage set.
+
+### frustum culling
+**Meaning:** Discarding objects that lie outside the camera's viewing volume, usually by testing their bounding boxes. It is cheap and basic, and in split-screen it runs separately for each player's camera.
+**Usage:** "Frustum culling is using the first player's camera for both halves, objects vanish for player two."
+**Related:** occlusion culling, split-screen rendering cost, draw call, mesh shader (primitive shader)
+**Plain:** Anything outside the camera's view is left out of the drawing work.
+**Simple:** A photographer only tidies the part of the room that will be in the shot.
+
+### overdraw
+**Meaning:** Shading the same pixel several times in a frame, typically from layered transparent effects or badly ordered geometry. It costs GPU time and memory bandwidth, which hurts most on handheld chips.
+**Usage:** "The smoke stacks ten layers deep, that overdraw is killing handheld mode."
+**Related:** fill rate, memory bandwidth (bandwidth budget), occlusion culling, deferred rendering (tiler, tile-based GPU)
+**Plain:** The graphics chip paints the same spot again and again, which wastes time.
+**Simple:** Painting a wall in five colors, one over the other, when only the last is seen.
+
+### fill rate
+**Meaning:** How many pixels or texture samples a GPU can process per second. A game is fill-limited if lowering resolution speeds it up noticeably, as often happens with heavy effects on handhelds.
+**Usage:** "We're fill rate bound on the particles, drawing them at half resolution fixes it."
+**Related:** overdraw, render resolution (internal resolution), bottleneck, memory bandwidth (bandwidth budget)
+**Plain:** It is how fast the graphics chip can color in dots on the screen.
+**Simple:** A painter's speed in square meters per hour: a bigger wall or more coats takes longer.
+
+### teraflops (TFLOPS)
+**Meaning:** Trillions of floating point operations per second, a theoretical peak often quoted for console GPUs. It ignores memory, architecture and clock behavior, so it is a poor way to predict how a game runs.
+**Usage:** "Don't plan the port from the teraflops number, profile it on the actual hardware."
+**Related:** GPU (graphics processing unit), GCN and RDNA (AMD GPU architectures), bottleneck, sustained performance (sustained frame rate)
+**Plain:** TFLOPS counts how many trillion calculations per second a chip could do at best. Real games rarely reach it.
+**Simple:** The top speed printed for a car says little about how fast your commute through town will be.
+
+### native resolution (native 4K)
+**Meaning:** Rendering the image at the same pixel count as the output, such as 3840 by 2160 for 4K, without upscaling. On consoles it costs so much GPU time that many games render lower and reconstruct.
+**Usage:** "Native 4K only holds at 30, the 60 mode renders lower and upscales."
+**Related:** upscaling (super resolution), render resolution (internal resolution), performance mode vs quality mode (graphics modes), fill rate
+**Plain:** Every dot on the screen is calculated by the game itself, with no enlarging.
+**Simple:** A mural painted at full size, not a small drawing blown up on a copier.
+
+### 1080p, 1440p and 4K
+**Meaning:** Common output heights of about 1080, 1440 and 2160 lines that console games run on. Layout, text size and memory for render targets must work for each, whatever the internal rendering resolution is.
+**Usage:** "The subtitles look fine on 4K but break into three lines on the 1080p output."
+**Related:** display mode (resolution and refresh), native resolution (native 4K), display mode switching (resolution change), safe area (title-safe area)
+**Plain:** These numbers say how many dots make up the picture. Higher means finer detail, and 4K is the sharpest of the three.
+**Simple:** Mosaics of the same picture made with small, smaller and smallest tiles.
+
+### tone mapping
+**Meaning:** Converting the wide brightness range calculated by the renderer into what a particular screen can show. Console games tune it for both SDR and HDR, often using a player's calibration settings.
+**Usage:** "The HDR tone mapping crushes the clouds to white on the test TV."
+**Related:** HDR (High Dynamic Range), SDR (standard dynamic range), HDR calibration screen (brightness calibration), colour grading LUT (lookup table)
+**Plain:** The game squeezes very bright and very dark light into what your TV can actually display.
+**Simple:** A photo of a sunny window, adjusted so both the garden outside and the dim room stay visible.
+
+### Dolby Vision and HDR10
+**Meaning:** Two HDR formats for sending wider brightness and color to a TV. HDR10 uses static metadata and is the common base; Dolby Vision uses dynamic metadata and is supported for games on Xbox Series.
+**Usage:** "Calibrate for HDR10 first, then check the Dolby Vision path on Series X separately."
+**Related:** HDR (High Dynamic Range), HDR metadata (HDR signalling), tone mapping, HGiG (HDR Gaming Interest Group)
+**Plain:** HDR (high dynamic range) formats let a TV show brighter highlights and richer colors. These are two such standards.
+**Simple:** Two kinds of instruction sheet telling the TV how bright the scene is: one for the whole game, one updated as it goes.
+
+### SDR (standard dynamic range)
+**Meaning:** The conventional brightness and color range of video output. Many players still use it, so a console game must look right in SDR as well as HDR, including its screenshots and captures.
+**Usage:** "The HDR look is great, but the SDR version came out washed out and nobody checked."
+**Related:** HDR (High Dynamic Range), tone mapping, colour space (colour profile), display output (AV output, video output)
+**Plain:** SDR (standard dynamic range) is the normal TV picture, without the extra bright highlights of newer screens.
+**Simple:** A regular box of crayons next to a larger one: the drawing still has to look good with the regular set.
+
+### render graph (frame graph)
+**Meaning:** A description of a frame as passes with the resources they read and write. The engine derives order, barriers, async work and memory reuse from it, which is useful on consoles where those are controlled explicitly.
+**Usage:** "Declare the new pass in the render graph and let it place the barriers."
+**Related:** render pass (pass, GPU pass), resource barrier (resource transition), render target aliasing (memory aliasing), asynchronous compute (async compute)
+**Plain:** It is a plan of all the drawing steps for one picture, showing which step needs the result of which.
+**Simple:** A cooking schedule that shows the sauce needs the stock first and which pan becomes free when.
+
+### resource barrier (resource transition)
+**Meaning:** A command telling the GPU that a texture or buffer changes from one use to another, such as render target to shader input, so writes finish and caches are updated. Missing ones cause corruption.
+**Usage:** "The flickering tiles are a missing barrier before we sample the shadow map."
+**Related:** render graph (frame graph), GPU synchronization (fence/event synchronization), cache flush (CPU cache flush), render target (render target, colour buffer)
+**Plain:** It is a signal saying: finish writing this before anyone starts reading it.
+**Simple:** A "wet paint" pause: wait until it dries before hanging a picture on that wall.
+
+### descriptor (resource binding, descriptor heap)
+**Meaning:** A small block of data that tells a shader where a texture, buffer or sampler is and how to read it. Descriptors are gathered in heaps or tables, and stale ones cause wrong textures or GPU crashes.
+**Usage:** "We freed the texture but its descriptor is still in the heap, that's the GPU hang."
+**Related:** shader, constant buffer (uniform buffer), command buffer (command list, command stream), GPU crash (GPU hang, TDR)
+**Plain:** It is a little note that tells the graphics chip where to find an image or a piece of data.
+**Simple:** A library slip with the shelf number: if the book moved and the slip didn't, you grab the wrong one.
+
+### constant buffer (uniform buffer)
+**Meaning:** A small block of values, such as camera matrices or light settings, that shaders read but don't change during a draw. Code must respect the platform's alignment and not overwrite data the GPU still uses.
+**Usage:** "Keep one constant buffer copy per frame in flight, or the camera jitters."
+**Related:** shader, descriptor (resource binding, descriptor heap), alignment (data alignment), fence (GPU fence, synchronization primitive)
+**Plain:** It is a small set of numbers handed to the graphics programs, the same for everything in one drawing step.
+**Simple:** A note on the kitchen wall with today's oven temperature that all cooks read and none change.
+
+### render target aliasing (memory aliasing)
+**Meaning:** Letting temporary render targets that are never alive at the same time occupy the same GPU memory. It saves a lot of memory on consoles but needs correct barriers and initialization.
+**Usage:** "The bloom buffer aliases the depth target, and one frame they overlap, hence the garbage."
+**Related:** render target memory (surface budget), render graph (frame graph), resource barrier (resource transition), GPU memory pools (dedicated GPU memory)
+**Plain:** Two temporary pictures share one spot in memory, taking turns.
+**Simple:** One meeting room booked by two teams at different hours, so long as the bookings never overlap.
+
+### shader compilation stutter
+**Meaning:** A hitch when a shader or pipeline is compiled during play, a familiar PC problem. Consoles have fixed GPUs, so games compile shaders offline and prepare pipelines at load time to avoid it.
+**Usage:** "If the console build stutters on first use, some pipeline is still being created mid-game."
+**Related:** shader cache (shader precompilation), pipeline state (graphics pipeline state), pipeline cache (pipeline state cache), hitches (frame hitches, stalls)
+**Plain:** The game pauses briefly because it must prepare a graphics program at the last moment.
+**Simple:** A cook who only starts making the sauce after you order, instead of preparing it before opening.
+
+### shader permutation (shader variant)
+**Meaning:** A separately compiled version of a shader for one combination of features, such as fog or skinning. Combinations multiply quickly, costing build time, package size and memory on every platform.
+**Usage:** "One new keyword doubled our permutations and the console build now takes an extra hour."
+**Related:** shader, shader compilation (shader generation, shader build), build farm (build lab), install size limits
+**Plain:** The same graphics program is built in many slightly different versions for different situations.
+**Simple:** A sandwich menu listing every possible mix of fillings: each extra filling doubles the list.
+
+### indirect drawing (GPU-driven rendering)
+**Meaning:** Draw parameters come from GPU buffers, so compute shaders can decide what to draw without the CPU issuing each call. It reduces CPU load in large scenes but is harder to debug.
+**Usage:** "Move culling to compute and draw indirectly, the CPU can't feed this forest."
+**Related:** draw call, compute shader (compute pass), occlusion culling, mesh shader (primitive shader)
+**Plain:** The graphics chip writes its own to-do list of what to draw instead of waiting for the main processor.
+**Simple:** Warehouse workers picking their next job from a shared board, not waiting for the manager to call each one.
+
+### Direct3D 12 on Xbox (D3D12.X)
+**Meaning:** The Xbox variant of Direct3D 12, shipped with the GDK's Xbox extensions. It resembles the PC version but adds console-specific functions and gives closer control over memory and synchronization.
+**Usage:** "The PC D3D12 renderer compiles, now we switch to D3D12.X and handle the ESRAM and barrier differences."
+**Related:** GDKX (GDK with Xbox Extensions), graphics API (platform graphics API), command buffer (command list, command stream), AGC (PlayStation 5 graphics API)
+**Plain:** It is the Xbox version of Microsoft's toolkit that games use to talk to the graphics chip.
+**Simple:** The same family car sold in a track edition with extra controls you only get on that model.
+
+### AGC (PlayStation 5 graphics API)
+**Meaning:** The publicly known name of Sony's low-level interface for controlling the PS5 GPU, building command buffers and managing memory and synchronization with little driver work in between. Its documentation is available only to licensed developers.
+**Usage:** "The AGC backend lives in a separate repository that only approved accounts can read."
+**Related:** GNM and GNMX (PlayStation 4 graphics APIs), PSSL and HLSL, graphics API (platform graphics API), access-controlled repository (console source access)
+**Plain:** AGC is the set of commands PS5 games use to tell the graphics chip what to do.
+**Simple:** Driving with a manual gearbox: more to handle yourself, and more control over the engine.
+
+### Vulkan on consoles and handhelds
+**Meaning:** The open, low-level graphics API from Khronos. It is available on Nintendo Switch and native on Linux handhelds such as Steam Deck, while PlayStation and Xbox use their own interfaces.
+**Usage:** "Our Vulkan backend covers Steam Deck and helped the Switch port, but not PlayStation."
+**Related:** NVN (Nintendo Switch graphics API), graphics API (platform graphics API), SteamOS, platform abstraction layer
+**Plain:** Vulkan is a common language for talking to graphics chips that several devices understand.
+**Simple:** A plug type accepted in several countries, while two others insist on their own.
+
+### PSSL and HLSL
+**Meaning:** Shader languages: HLSL is Microsoft's, used for Xbox and Windows, and PSSL is Sony's closely related language for PlayStation. Engines often write once and map the differences with macros or translation.
+**Usage:** "The shader builds in HLSL, but PSSL rejects that line, so we need a platform macro."
+**Related:** shader, shader compiler (platform shader compiler), wave intrinsics (wave operations, subgroup operations), platform abstraction layer
+**Plain:** These are the programming languages for graphics effects on Xbox and PlayStation. They look very similar.
+**Simple:** British and American English: mostly the same sentences, with a few words you must change.
+
+### tiling mode (swizzled texture layout)
+**Meaning:** The arrangement of texture or render target data in memory so nearby pixels are stored close together. Consoles use hardware-specific modes, and assets are converted to them during cooking.
+**Usage:** "The texture looks like scrambled blocks, we uploaded linear data into a tiled surface."
+**Related:** texture compression format (platform texture format), cooking (content cooking), texture upload (texture initialisation), bandwidth (memory bandwidth)
+**Plain:** An image is stored in memory in small patches instead of long rows, so the graphics chip reads it faster.
+**Simple:** Packing a picture puzzle by neighboring pieces rather than by row, so what you need is in one bag.
+
+### screen space effects cost (SSAO, SSR)
+**Meaning:** The GPU time of effects computed from the visible image, such as ambient occlusion and reflections. It grows with resolution and sample count, so console modes often run them at reduced resolution.
+**Usage:** "Run SSR at half resolution in performance mode, it's eating two milliseconds."
+**Related:** ray tracing (hardware ray tracing), post-processing (post effects), GPU budget (graphics budget), scalable quality (quality scaling)
+**Plain:** SSAO and SSR are tricks for soft shadows and reflections using only what is already on screen, and they still take time.
+**Simple:** Painting reflections into a puddle using only what is already in the picture, brushstroke by brushstroke.
+
+### split-screen rendering cost
+**Meaning:** The extra CPU and GPU load of drawing a view for each local player. Total pixels may stay similar, but culling, draw calls, shadows and streaming grow with each camera, so detail is usually lowered.
+**Usage:** "Two players means two shadow passes, drop the foliage density in split-screen."
+**Related:** split-screen input routing, frustum culling, draw call, frame budget (frame time budget)
+**Plain:** Showing two or more players on one TV makes the console do much more work.
+**Simple:** One guide leading two tour groups to different rooms has to walk both routes.

@@ -890,3 +890,192 @@ Card compliance, tokenisation, strong customer authentication, payment lifecycle
 **Related:** interchange, scheme fee, merchant service charge, acquirer
 **Plain:** Paying the real card costs plus a known extra, instead of one flat fee.
 **Simple:** A builder who bills materials at cost and adds a stated fee for the work.
+
+### online payment (card payment on a website)
+**Meaning:** A customer pays on a website, usually through a payment provider. The card is authorized by the customer's bank, the money is captured, and the provider pays it out to the shop later, minus fees.
+**Usage:** "The payment shows as succeeded, but the money only hits our account with the next payout."
+**Related:** payment provider, authorization and capture, payout, webhook
+**Plain:** You type your card details on a site, your bank approves, and the shop receives the money some days later.
+**Simple:** A waiter notes your card and the till confirms it at once, but the restaurant's bank account is topped up later.
+
+### Stripe
+**Meaning:** A payment service that web apps integrate through an API and ready-made interface components to take payments, run subscriptions and send payouts. Card details go to Stripe, and webhooks tell your server what happened.
+**Usage:** "Don't mark the order paid from the browser, wait for the Stripe webhook."
+**Related:** payment provider, webhook, Stripe Checkout and Payment Element, test mode
+**Plain:** A company that handles the money side for websites, so they don't have to process card numbers themselves.
+**Simple:** A hired cashier who takes the money at your stall and tells you when each customer has paid.
+
+### PayPal
+**Meaning:** An online wallet and payment provider. On a website, shoppers approve the payment in a PayPal window or redirect using their account, and the shop's server then captures it through PayPal's API.
+**Usage:** "The user approved in the PayPal popup, but we never captured, so no money moved."
+**Related:** express checkout, authorization and capture, payment provider
+**Plain:** A service that lets you pay online from an account without typing your card details into every shop.
+**Simple:** A trusted go-between: you tell it to pay the shop, and the shop never sees your wallet.
+
+### Adyen and Mollie
+**Meaning:** Two payment providers based in the Netherlands and common in European web shops. Adyen mainly serves larger businesses across online and in-store payments, while Mollie focuses on simple setup for small and medium ones.
+**Usage:** "The client already has a Mollie account, so wire up their checkout instead of adding another provider."
+**Related:** payment provider, bank transfer and iDEAL (local payment methods), Stripe
+**Plain:** Companies that let online shops accept many ways of paying through a single connection.
+**Simple:** One adapter plug that fits many kinds of sockets, here many cards and local payment methods.
+
+### Stripe Checkout and Payment Element
+**Meaning:** Two ways to collect payment with Stripe. Checkout is a prebuilt payment page, hosted by Stripe or embedded in your site. Payment Element is a form component you place inside your own checkout, with more control and more code.
+**Usage:** "Start with Checkout and switch to the Payment Element only if design really needs it."
+**Related:** Stripe, hosted checkout, PCI DSS, webhook
+**Plain:** You can either use a finished payment page or build your own page with a secure card box dropped into it.
+**Simple:** Renting a ready-made market stall, or building your own stall and installing a rented cash register.
+
+### guest checkout
+**Meaning:** Letting a shopper buy without creating an account, usually with just an email and delivery details. It removes a step that drives people away, and an account can be offered after the purchase.
+**Usage:** "Add guest checkout, half the drop-off is at the sign-up screen."
+**Related:** abandoned cart email, conversion rate, shopping cart
+**Plain:** You can buy something without signing up or choosing a password first.
+**Simple:** Buying bread at a bakery without joining their loyalty club.
+
+### add to cart button
+**Meaning:** The control that puts a chosen product, variant and quantity into the shopping cart. It should give clear feedback, prevent accidental repeat clicks and check stock and price on the server.
+**Usage:** "Disable the add to cart button until a size is picked."
+**Related:** shopping cart, product variant, optimistic update
+**Plain:** The button that puts an item in your online basket so you can pay for it later.
+**Simple:** Dropping a can into your supermarket trolley: it's yours to carry, but not bought yet.
+
+### order confirmation page (thank-you page)
+**Meaning:** The page shown after checkout with the order summary. Reaching it doesn't prove payment, since the URL can be opened directly or the payment can still fail, so fulfillment should rely on the provider's webhook.
+**Usage:** "Never unlock the download just because someone loaded the thank-you page."
+**Related:** webhook, order status (pending, paid, shipped), redirect
+**Plain:** The "thank you for your order" page. It is a friendly message, not the shop's proof that money arrived.
+**Simple:** A "see you soon" sign at a shop's exit: walking past it doesn't show you paid at the till.
+
+### order status (pending, paid, shipped)
+**Meaning:** The field saying where an order is in its life, such as pending, paid, shipped, cancelled or refunded. Only allowed transitions should happen, usually triggered by payment webhooks and warehouse actions.
+**Usage:** "It jumped from cancelled to shipped, we need a check on status transitions."
+**Related:** state machine, webhook, fulfillment
+**Plain:** The label that tells where your order currently is, from waiting for payment to on its way.
+**Simple:** A parcel moves along stations, and it can't arrive at "delivered" before it has left the warehouse.
+
+### product variant
+**Meaning:** One specific version of a product, such as a blue shirt in size M, usually with its own SKU, stock count and sometimes price or image. The cart and order should reference the variant, not just the product.
+**Usage:** "Stock is tracked per variant, so small can be sold out while large is still available."
+**Related:** SKU, inventory, add to cart button
+**Plain:** The exact choice of an item, such as its size and color.
+**Simple:** "Ice cream" is the product, "two scoops of mango in a cone" is the exact variant you get handed.
+
+### overselling (stock race)
+**Meaning:** Selling more units than are in stock because two checkouts read the same count before either one updates it. Shops prevent it with an atomic database update or by reserving stock during payment.
+**Usage:** "Decrement the stock with a condition in the same query, or we'll oversell during the drop."
+**Related:** race condition, atomic operation, inventory reservation
+**Plain:** Two people buy the last item at the same moment and the shop promises it to both.
+**Simple:** Two ticket sellers see one free seat on their own screens and both sell it.
+
+### shipping rates at checkout
+**Meaning:** The delivery prices offered during checkout, calculated from destination, weight or size, order value and chosen speed, using fixed tables or a carrier's API. The server must recalculate them before charging.
+**Usage:** "Rates only load after the postcode is entered, show an estimate earlier."
+**Related:** checkout, carrier API, abandoned cart email
+**Plain:** How much delivery costs, which depends on where the parcel goes, how heavy it is and how fast it should arrive.
+**Simple:** Mailing a postcard across town costs less than sending a heavy box overseas by express.
+
+### sales tax and VAT calculation
+**Meaning:** Working out the tax on an order from the buyer's location, the seller's obligations, the product type and whether the buyer is a business. Rules differ by country and state and change, so shops often use a tax service.
+**Usage:** "The business customer gave a valid VAT ID, so the reverse charge applies on this invoice."
+**Related:** VAT ID, reverse charge, invoice, merchant of record
+**Plain:** Figuring out how much tax to add to a purchase, which depends on who buys what and where.
+**Simple:** The same chocolate bar can carry a different tax in two neighboring countries, so the till must know where it is.
+
+### double charge (duplicate payment)
+**Meaning:** A customer billed twice for one purchase, often after a double click, a retry after a timeout or a repeated request. An idempotency key makes the provider treat repeats as the same payment.
+**Usage:** "Send an idempotency key with the payment request, the mobile retry charged them twice."
+**Related:** idempotency key, retry, refund, webhook
+**Plain:** You pay once in your mind but your card is charged two times, usually because the request was sent again.
+**Simple:** Pressing the elevator button twice should still bring one elevator. Payments need the same rule built in.
+
+### insufficient funds
+**Meaning:** A card decline meaning the bank refused the payment because the balance or credit limit is too low. The shop should show a clear message and let the customer choose another payment method.
+**Usage:** "Subscription renewal failed with insufficient funds, the retry schedule will try again."
+**Related:** card decline, dunning, payment method
+**Plain:** The bank says there isn't enough money or credit available for this purchase.
+**Simple:** The card machine beeps "declined" because the account can't cover the bill.
+
+### subscription cancellation (cancel at period end)
+**Meaning:** Ending a recurring plan, either immediately or when the paid period runs out. With cancel at period end, access stays until that date and no further charge is made, and the user can often undo it before then.
+**Usage:** "They cancelled at period end, so keep Pro enabled until the renewal date."
+**Related:** subscription, entitlement (feature access by plan), MRR and churn, proration
+**Plain:** Stopping a monthly or yearly plan, often while still keeping what you already paid for until the time is up.
+**Simple:** You tell the gym you won't renew, and you can still train until the month you paid for ends.
+
+### upgrade and downgrade (plan change)
+**Meaning:** Moving a subscriber to a more or less expensive plan. The price difference is often prorated for the time left, upgrades usually apply at once, and downgrades often at the next renewal.
+**Usage:** "Preview the prorated amount before they confirm the upgrade."
+**Related:** proration, subscription, entitlement (feature access by plan)
+**Plain:** Switching to a bigger or smaller plan, with the price adjusted to match.
+**Simple:** Moving to a better train seat halfway: you pay the difference only for the rest of the ride.
+
+### customer portal (billing portal)
+**Meaning:** A self-service page where subscribers update payment methods, download invoices, change plans or cancel. Payment providers offer hosted versions that an app links to with a short-lived session.
+**Usage:** "Don't build card update forms, just redirect to the billing portal."
+**Related:** subscription, invoice, Stripe
+**Plain:** The page where you manage your own payments and bills without writing to support.
+**Simple:** An online counter for your membership where you can swap cards and print receipts yourself.
+
+### entitlement (feature access by plan)
+**Meaning:** A record of what a user or team may use based on what they pay for, such as features, seats or limits. The app checks it on the server and updates it when billing events arrive.
+**Usage:** "Gate the export on the entitlement, not on the plan name."
+**Related:** feature flag, subscription, paywall, webhook
+**Plain:** The list of things your payment allows you to do in an app.
+**Simple:** A festival wristband whose color decides which areas you can enter.
+
+### paywall
+**Meaning:** A barrier on a website that shows content only to paying users, either completely or after some free views. A paywall that only hides text with CSS or script can be bypassed, so the server should withhold it.
+**Usage:** "The full article is still in the HTML, that paywall is only cosmetic."
+**Related:** entitlement (feature access by plan), metered paywall, subscription, structured data
+**Plain:** A "pay to keep reading" barrier on a website.
+**Simple:** A magazine sealed in plastic at the kiosk, with only the cover and first teaser visible.
+
+### MRR and churn
+**Meaning:** MRR, monthly recurring revenue, is the subscription income expected per month. Churn is the share of customers or revenue lost in a period through cancellations or failed payments.
+**Usage:** "MRR is flat because new signups only just cover churn."
+**Related:** subscription, subscription cancellation (cancel at period end), dunning, LTV
+**Plain:** How much money subscriptions bring in each month, and how many paying customers drop away.
+**Simple:** A bathtub: new subscribers are the tap, churn is the drain, MRR is how much water is in it.
+
+### abandoned cart email
+**Meaning:** An automated message to a shopper who added items and entered an email but didn't finish checkout. Sending it is subject to consent and privacy rules, and it shouldn't go out if the order was completed.
+**Usage:** "Cancel the abandoned cart job as soon as the payment webhook arrives."
+**Related:** transactional email, conversion rate, background job, GDPR
+**Plain:** A reminder email that says you left something in your online basket.
+**Simple:** A shop assistant calling after you, "you left your things on the counter, still want them?"
+
+### e-commerce platform (online shop system)
+**Meaning:** Software that provides product catalog, cart, checkout, payments, orders and an admin area, either as a hosted service or self-hosted software, so a shop isn't built from scratch.
+**Usage:** "Use a shop platform for the catalog and write custom code only for the configurator."
+**Related:** headless commerce, CMS, checkout, plugin
+**Plain:** A ready-made system for running an online shop.
+**Simple:** Renting a fitted shop with shelves and a till instead of building the building yourself.
+
+### headless commerce
+**Meaning:** A setup where a commerce backend handles products, carts and orders through APIs, while the storefront is built separately with your own frontend. It gives design freedom at the cost of building and maintaining more.
+**Usage:** "We went headless, so the storefront is our own Next.js app talking to the shop API."
+**Related:** headless CMS, storefront API, e-commerce platform (online shop system)
+**Plain:** The shop's behind-the-scenes system and the pages customers see are built separately and talk to each other.
+**Simple:** A restaurant kitchen that cooks for a dining room someone else designed and furnished.
+
+### bank transfer and iDEAL (local payment methods)
+**Meaning:** Ways to pay without a card whose popularity differs by country, such as bank transfers or iDEAL in the Netherlands, which is moving to the European brand Wero. Some confirm at once, others take days, so the order flow must handle pending payments.
+**Usage:** "Bank transfers stay pending for days, don't cancel the order after an hour."
+**Related:** Wero, order status (pending, paid, shipped), webhook, SEPA
+**Plain:** People in different countries like to pay in different ways, often straight from their bank account.
+**Simple:** In one country everyone pays through their banking app, next door they prefer an invoice and transfer later.
+
+### pay button (express checkout)
+**Meaning:** A one-tap button such as Apple Pay or Google Pay that uses payment and address details stored in a wallet, skipping most checkout forms. It appears only on supported devices and browsers.
+**Usage:** "Put the express checkout button above the form on the product page."
+**Related:** digital wallet, guest checkout, conversion rate, tokenization
+**Plain:** A button that lets you pay with details your phone or browser already has, without typing them.
+**Simple:** Tapping a travel card at the gate instead of queuing to buy a ticket.
+
+### stablecoin payment
+**Meaning:** Paying with a crypto token meant to track a currency such as the US dollar, sent over a blockchain from the buyer's wallet. Confirmed transfers are hard to reverse, and the peg isn't guaranteed.
+**Usage:** "For stablecoin payments we wait for enough confirmations and check the exact token and network."
+**Related:** stablecoin, crypto wallet, payment provider, block confirmation
+**Plain:** Paying online with digital money designed to stay worth about the same as a normal currency.
+**Simple:** Paying with arcade tokens that are meant to be worth one dollar each, handed over directly and hard to get back.

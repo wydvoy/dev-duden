@@ -529,3 +529,409 @@
 **Related:** liquidation bot, relayer, idempotency, cron job
 **Plain:** A helper that wakes a contract at the right moment, since it cannot act by itself.
 **Simple:** A lamplighter: the lamps work fine, but somebody has to come by and light them.
+
+### state variable (contract storage variable)
+**Meaning:** A variable declared at contract level whose value persists in storage between transactions. Writing it is among the most expensive operations in Solidity, so contracts keep such writes small.
+**Usage:** "You're updating that state variable inside the loop, cache it locally and write it once."
+**Related:** storage slot, SSTORE, storage layout, Immutable / Constant
+**Plain:** It is a piece of information the program remembers permanently on the blockchain, such as who the owner is.
+**Simple:** A number carved on a plaque stays after everyone leaves the room, and changing it costs money each time.
+
+### struct (Solidity struct)
+**Meaning:** A custom type that groups related fields, such as a listing's seller, price and deadline. In storage, ordering small fields next to each other lets them share slots and saves gas.
+**Usage:** "Reorder the struct so the two uint128 fields pack into one slot."
+**Related:** mapping (Solidity), bytes32 slot packing, storage slot, array (Solidity array)
+**Plain:** It bundles several facts about one thing under one name, and in contracts the order of those facts affects the cost.
+**Simple:** A luggage tag with fields for name, flight and seat keeps everything about one bag together.
+
+### array (Solidity array)
+**Meaning:** A list of same-typed values, fixed or dynamic in size. Looping over an array that users can keep growing may eventually exceed the block gas limit and make the function impossible to call.
+**Usage:** "Don't loop over every holder in that array, it'll run out of gas once the list grows."
+**Related:** mapping (Solidity), out of gas error, denial of service (DoS) in contracts, struct (Solidity struct)
+**Plain:** An array is a numbered list. On a blockchain, going through a very long one can cost more than one transaction is allowed to spend.
+**Simple:** Calling every name on a list works for a class, but not for a whole stadium in one lesson.
+
+### enum (Solidity enum)
+**Meaning:** A user-defined type with a fixed set of named values, stored as a small integer, often used to track the phase of a sale, auction or escrow. Converting an out-of-range number to it reverts.
+**Usage:** "Add a Status enum so the escrow can't be released twice."
+**Related:** state machine (contract states), struct (Solidity struct), modifier, require, revert and custom errors (Solidity)
+**Plain:** It is a short list of allowed choices, such as open, paid or closed, so the program can't be in any other state.
+**Simple:** A dial with only three marked positions: off, low and high. There is no setting in between.
+
+### uint256
+**Meaning:** An unsigned integer of 256 bits, Solidity's default number type and the EVM's native word size. It cannot be negative or hold fractions, so token amounts are stored as whole numbers of the smallest unit.
+**Usage:** "Store it as a uint256 in wei and only format decimals in the frontend."
+**Related:** decimals (token decimals), integer overflow/underflow, checked arithmetic (SafeMath), wei and gwei (ether units)
+**Plain:** It is a very large whole number that is zero or higher. Contracts use it for balances and amounts.
+**Simple:** A shop counts everything in cents, so a price of two and a half is written as 250.
+
+### address and address payable
+**Meaning:** Solidity types for a 20-byte account identifier. A value of type address payable additionally offers transfer and send for paying ether, and a plain address must be converted with payable() before using them.
+**Usage:** "Cast the recipient with payable() or the compiler won't let you call transfer."
+**Related:** address (blockchain address), transfer and send (Solidity), payable (Solidity payable), msg.sender and msg.value
+**Plain:** An address is like an account number on the blockchain. One kind of it is marked in the code as able to be paid directly.
+**Simple:** Two contact cards look the same, but only one is stamped "payments go here", and the payment desk insists on the stamp.
+
+### bytes and string (Solidity)
+**Meaning:** Dynamic data types holding a byte sequence of any length, with string intended for UTF-8 text. String has no built-in length or indexing, and storing long values on chain costs a lot of gas.
+**Usage:** "Use bytes32 for that identifier, a string costs more gas and we never show it."
+**Related:** calldata, bytes32 slot packing, storage, memory and calldata (data locations), on-chain vs off-chain metadata (NFT metadata storage)
+**Plain:** They hold text or raw data of varying size. Saving a lot of it on a blockchain is expensive.
+**Simple:** A telegram charged by the letter: "meet at noon" is cheap, a whole novel is not.
+
+### function visibility (public, external, internal, private)
+**Meaning:** Keywords controlling who can use a function: public from anywhere, external from outside the contract, internal from it and its children, private from it alone. State variables can be public, internal or private.
+**Usage:** "That helper is public by mistake, make it internal before anyone calls it directly."
+**Related:** access control vulnerability, view and pure functions (Solidity), modifier, private variable (Solidity private)
+**Plain:** These labels decide who is allowed to press which buttons of a program. A wrong label can let strangers do things they shouldn't.
+**Simple:** A shop has a public entrance, a delivery hatch for outsiders, a staff room for the family firm and the owner's drawer.
+
+### private variable (Solidity private)
+**Meaning:** A state variable marked private cannot be accessed by other contracts, but its value is not secret. Anyone can read it from the chain's storage, so passwords, keys and hidden answers must never be stored this way.
+**Usage:** "Private doesn't mean hidden, anyone can read that slot with getStorageAt."
+**Related:** storage slot, commit-reveal scheme, function visibility (public, external, internal, private), on-chain randomness (weak randomness)
+**Plain:** "Private" only stops other programs from asking for the value. People can still look it up.
+**Simple:** A diary in a glass case: nobody else can write in it or pick it up, but anyone can read the open page.
+
+### interface (Solidity interface)
+**Meaning:** A declaration of external function signatures without implementations, used to call another contract in a type-safe way. It carries no code and does not check that the target address really behaves that way.
+**Usage:** "Import the IERC20 interface and call balanceOf on whatever address gets passed in."
+**Related:** abstract contract, ABI (Application Binary Interface), ERC-165 (interface detection, supportsInterface), external call (contract-to-contract call)
+**Plain:** It is a list of what another program claims it can do, so your program knows how to ask. It doesn't guarantee an honest answer.
+**Simple:** A restaurant menu tells you what to order, not how it's cooked or whether it will be any good.
+
+### abstract contract
+**Meaning:** A contract that cannot be deployed on its own because it is marked abstract, usually with at least one function left unimplemented. Child contracts inherit its shared logic and fill in the gaps.
+**Usage:** "Make the base vault abstract and let each strategy implement totalAssets."
+**Related:** interface (Solidity interface), inheritance (contract inheritance), override and virtual (Solidity)
+**Plain:** It is a half-finished blueprint. Other programs build on it and supply the missing parts.
+**Simple:** A form letter with blank lines: the standard text is done, but it can't be sent until someone fills the blanks.
+
+### library (Solidity library)
+**Meaning:** A unit of reusable functions with no state variables of its own. Internal functions are compiled into the calling contract, while external ones live in a separately deployed library reached by delegatecall.
+**Usage:** "Move the math into a library, we're close to the contract size limit."
+**Related:** delegatecall, contract size limit (EIP-170, 24 KB limit), OpenZeppelin Contracts, inheritance (contract inheritance)
+**Plain:** It is a shared toolbox of ready functions that several programs can use instead of each writing its own.
+**Simple:** Neighbors share one ladder kept in a common shed, and use it on their own houses.
+
+### inheritance (contract inheritance)
+**Meaning:** A contract declaring parents with the is keyword and receiving their state variables, functions and modifiers, all compiled into one deployed contract. With several parents, their order affects overrides and storage layout.
+**Usage:** "Don't reorder the parents in an upgrade, inheritance order shifts the storage layout."
+**Related:** inheritance linearization (C3), override and virtual (Solidity), storage layout, abstract contract
+**Plain:** A new program starts with everything an existing one has and then adds or changes things.
+**Simple:** You take over a family recipe with all its steps and add your own topping.
+
+### override and virtual (Solidity)
+**Meaning:** A function marked virtual may be replaced by a child contract, and the replacing function is marked override. The compiler rejects an override of a non-virtual function, and super calls the parent's version.
+**Usage:** "Override the transfer hook and call super first, or the balances never update."
+**Related:** inheritance (contract inheritance), abstract contract, inheritance linearization (C3)
+**Plain:** One keyword says "this behavior may be changed later", the other says "I am changing it".
+**Simple:** A recipe marks the sauce as "swap if you like", and your version notes "using my own sauce here".
+
+### constructor arguments
+**Meaning:** Values passed to a contract's constructor when it is deployed, ABI-encoded and appended to the init code. Explorers need them to verify the source, and they change the address computed by CREATE2.
+**Usage:** "Verification failed because the constructor arguments don't match what we deployed with."
+**Related:** constructor, init code (creation code), CREATE / CREATE2, contract verification (source code verification)
+**Plain:** These are the starting settings you give a program once, at the moment you publish it.
+**Simple:** When a trophy is ordered, the name is engraved as it is made, and it isn't asked again.
+
+### pragma solidity (compiler version pragma)
+**Meaning:** A line at the top of a Solidity file that states which compiler versions may build it, such as an exact version or a caret range. The compiler refuses the file if its own version falls outside.
+**Usage:** "The pragma says ^0.8.20, but the CI image only has an older solc."
+**Related:** solc (Solidity compiler), compiler version pinning (Solidity), SPDX license identifier
+**Plain:** It is a note in the code saying which versions of the translating program are acceptable.
+**Simple:** A game box says "ages eight and up", so a younger player is turned away before starting.
+
+### compiler version pinning (Solidity)
+**Meaning:** Fixing one exact solc version, plus optimizer and target EVM settings, in the source and build config. The same inputs then give the same bytecode, which makes audits and source verification match the deployment.
+**Usage:** "Pin the compiler in foundry.toml so CI and my laptop produce identical bytecode."
+**Related:** pragma solidity (compiler version pragma), solc (Solidity compiler), Solidity optimizer (optimizer runs, via-IR), contract verification (source code verification)
+**Plain:** Everyone agrees on exactly one version of the translating tool, so the published program matches what was checked.
+**Simple:** Baking with the same oven and settings every time, so each cake comes out like the one that was tasted and approved.
+
+### SPDX license identifier
+**Meaning:** A comment such as SPDX-License-Identifier: MIT at the top of a Solidity file that states its license in a machine-readable way. The compiler warns when it is missing and records it in the metadata.
+**Usage:** "Add the SPDX license identifier, the build is full of warnings without it."
+**Related:** pragma solidity (compiler version pragma), solc (Solidity compiler), contract verification (source code verification)
+**Plain:** SPDX is a standard set of short license names. This one line tells others what they are allowed to do with the code.
+**Simple:** A small label on a photo saying whether you may copy and reuse it.
+
+### solc (Solidity compiler)
+**Meaning:** The official compiler that turns Solidity source into EVM bytecode and an ABI, with options for the optimizer and target EVM version. Frameworks such as Foundry and Hardhat download and run it.
+**Usage:** "Which solc version is this project on? The error only shows up on the newer one."
+**Related:** bytecode, ABI (Application Binary Interface), pragma solidity (compiler version pragma), Solidity optimizer (optimizer runs, via-IR)
+**Plain:** It translates the contract code people write into the instructions the blockchain's computer can run.
+**Simple:** A translator turns your letter into the only language the recipient reads.
+
+### ABI (Application Binary Interface)
+**Meaning:** In Ethereum, the description, usually a JSON file, of a contract's functions, events and errors with their parameter types. Apps and other contracts use it to encode calls and decode results and logs.
+**Usage:** "Regenerate the ABI after that change or the frontend will call a function that no longer exists."
+**Related:** ABI encoding, function selector, ABI decoding (abi.decode), ethers.js / viem / web3.js (Ethereum JavaScript libraries)
+**Plain:** ABI, short for Application Binary Interface, is the instruction sheet telling an app which actions a contract offers and how to phrase them.
+**Simple:** A remote control's button map: without it you can't tell which signal turns on what.
+
+### ABI decoding (abi.decode)
+**Meaning:** Converting ABI-encoded bytes, such as return data or callback payloads, back into typed values by stating the expected types. Decoding reverts if the data is too short or malformed, but wrong types can yield nonsense values.
+**Usage:** "Use abi.decode on the return data to get the bool back, and check the length first."
+**Related:** ABI encoding, abi.encodePacked, call, staticcall and low-level calls, missing return value tokens (USDT quirk)
+**Plain:** A contract receives raw data and has to split it back into numbers, addresses and so on, knowing what to expect.
+**Simple:** A fixed-width form arrives as one long line, and you cut it at the agreed places to read each field.
+
+### abi.encodePacked
+**Meaning:** A Solidity function that concatenates values using as few bytes as possible, without the padding of standard ABI encoding. Adjacent dynamic values can produce identical bytes for different inputs, so hashing them invites collisions.
+**Usage:** "Don't hash two strings with encodePacked, use abi.encode so the boundary is preserved."
+**Related:** ABI encoding, keccak256 (hash function), signature replay, Merkle airdrop (Merkle distributor)
+**Plain:** It squeezes values together with no separators. Two different sets of text can then look exactly the same.
+**Simple:** Write "ab" and "c" without a space and you get "abc", the same as "a" and "bc".
+
+### block.timestamp and block.number
+**Meaning:** Global values giving the current block's timestamp in seconds and its height. Contracts use them for deadlines and schedules, but timestamps can be slightly influenced by producers on some chains, and block intervals differ between chains.
+**Usage:** "Use block.timestamp for the vesting, block.number would drift if we deploy on an L2."
+**Related:** block timestamp manipulation, block time, vesting, signature expiry (deadline parameter)
+**Plain:** A contract has no clock of its own. It reads the time and the page number from the block it is running in.
+**Simple:** A letter is dated by the postmark, not by a watch inside the envelope.
+
+### address(this).balance
+**Meaning:** The amount of ether, in wei, that the current contract holds. Ether can be forced into a contract, so logic that expects this value to equal tracked deposits exactly can be broken.
+**Usage:** "Never require address(this).balance to equal the total deposits, someone can force in one wei."
+**Related:** force send (ether forced transfer), msg.sender and msg.value, invariant (protocol invariant), receive function
+**Plain:** It is how much money the program itself is holding right now. Others can sometimes add to it uninvited.
+**Simple:** A tip jar on a counter: you can count what's inside, but anyone may drop in a coin you didn't record.
+
+### call, staticcall and low-level calls
+**Meaning:** Address methods that send raw calldata to another account and return a success flag plus return data. call may change state and send ether, staticcall forbids state changes, and failures don't revert unless the caller checks.
+**Usage:** "That's a low-level call and nobody checks success, so a failed payout passes silently."
+**Related:** unchecked external call (unchecked return value), delegatecall, external call (contract-to-contract call), reentrancy
+**Plain:** They are the most basic way one program asks another to do something. The caller must check whether it actually worked.
+**Simple:** Shouting a request through a door: you have to listen for the answer, or you won't know it was refused.
+
+### transfer and send (Solidity)
+**Meaning:** Older methods for sending ether that forward only a 2300 gas stipend. transfer reverts on failure and send returns false. Recipients needing more gas fail, so newer compilers mark both as deprecated and call with a value is preferred, with reentrancy protection.
+**Usage:** "Payouts to smart wallets fail with transfer, switch to call and guard against reentrancy."
+**Related:** gas stipend (2300 gas), call, staticcall and low-level calls, receive function, ReentrancyGuard (nonReentrant modifier)
+**Plain:** These are old ways to pay from a contract. They give the receiver so little room to react that some receivers fail.
+**Simple:** A courier who waits only three seconds at the door: fine for a mailbox, useless if someone has to come downstairs.
+
+### gas stipend (2300 gas)
+**Meaning:** The small fixed amount of gas a recipient gets when ether is sent with value, as used by transfer and send. It is enough to emit a simple event but not to write new storage.
+**Usage:** "The receive function writes a mapping, so it blows past the 2300 gas stipend."
+**Related:** transfer and send (Solidity), receive function, gas, reentrancy
+**Plain:** When money arrives at a contract, it may get only a tiny budget of computing to respond with.
+**Simple:** A coin for a very short phone call: enough to say "got it", not to hold a conversation.
+
+### 63/64 rule (EIP-150)
+**Meaning:** A gas rule under which a call can forward at most 63/64 of the caller's remaining gas, so the caller always keeps a little to continue after the subcall. It also limits how deep calls can usefully nest.
+**Usage:** "The inner call ran out of gas but the outer one carried on, thanks to the 63/64 rule."
+**Related:** gas, out of gas error, try/catch (Solidity), gas estimation (eth_estimateGas)
+**Plain:** When one program calls another, it must hold back a small share of its fuel so it can still act afterwards.
+**Simple:** Lending a friend your car, you keep just enough fuel in a can to get yourself home.
+
+### gas refund
+**Meaning:** A credit against a transaction's gas cost, mainly for setting a storage slot from nonzero to zero. It is applied at the end of the transaction and capped at a fraction of the gas used.
+**Usage:** "Clearing the old entries earns a gas refund, but the cap means it won't pay for the whole batch."
+**Related:** SSTORE, delete keyword (Solidity delete), storage slot, gas optimization (gas golfing)
+**Plain:** Freeing up stored data gives back part of the fee, though never all of it.
+**Simple:** Returning empty bottles gets you a little money off your shopping, but not a free basket.
+
+### out of gas error
+**Meaning:** A failure where execution needs more gas than the transaction or call provides. All state changes in that frame are rolled back, and the gas already consumed is still paid for.
+**Usage:** "Out of gas on the claim function, raise the limit or figure out why the loop got so long."
+**Related:** gas limit, gas estimation (eth_estimateGas), execution reverted, 63/64 rule (EIP-150)
+**Plain:** The action ran out of its computing budget halfway, so nothing happened, but the fee was still spent.
+**Simple:** A taxi runs out of the fare you paid before arriving and takes you back to the start, keeping the money.
+
+### execution reverted
+**Meaning:** The general error a node or wallet returns when a contract call hits a revert, such as a failed require. State changes are undone, and the return data may carry a reason or custom error explaining why.
+**Usage:** "All I get is execution reverted, simulate it with a trace to see which check failed."
+**Related:** revert reason (revert string), require, revert and custom errors (Solidity), transaction simulation (tx simulation, transaction preview), transaction trace (debug_traceTransaction, call trace)
+**Plain:** The contract refused the action and undid everything it had started. Usually some condition wasn't met.
+**Simple:** A card payment is declined and your basket goes back on the shelf, as if you never checked out.
+
+### revert reason (revert string)
+**Meaning:** The data a reverting contract returns to explain the failure, either a string from require or revert, or an encoded custom error. Tools decode it with the ABI, and unnamed reverts show no message.
+**Usage:** "The revert reason says insufficient allowance, you skipped the approve step."
+**Related:** execution reverted, require, revert and custom errors (Solidity), ABI decoding (abi.decode)
+**Plain:** It is the note a contract leaves saying why it turned you down.
+**Simple:** A returned form with "signature missing" written on it, so you know what to fix.
+
+### panic code (Solidity Panic)
+**Meaning:** A numeric code in the built-in Panic(uint256) error that compiler-generated checks raise for bugs, such as 0x01 for a failed assert, 0x11 for overflow, 0x12 for division by zero and 0x32 for an out-of-bounds index.
+**Usage:** "Panic 0x11 in the test means the subtraction underflowed."
+**Related:** checked arithmetic (SafeMath), require, revert and custom errors (Solidity), execution reverted
+**Plain:** It is a standard error number that points to a programming mistake rather than bad input from a user.
+**Simple:** A warning light on a dashboard has its own symbol for each kind of fault.
+
+### unchecked block (unchecked arithmetic)
+**Meaning:** A Solidity block where integer arithmetic wraps around instead of reverting on overflow or underflow. It saves gas and is only safe where the code already guarantees the values stay in range.
+**Usage:** "The loop counter can go in an unchecked block, but not the balance math."
+**Related:** checked arithmetic (SafeMath), integer overflow/underflow, gas optimization (gas golfing), panic code (Solidity Panic)
+**Plain:** It switches off the safety check on calculations to save fees. A mistake there produces wildly wrong numbers without warning.
+**Simple:** A car's trip meter rolls from 999 back to 000 without beeping, which is fine only if you never drive that far.
+
+### checked arithmetic (SafeMath)
+**Meaning:** Arithmetic that reverts when a result overflows or underflows. It has been built into Solidity since 0.8, replacing the SafeMath library that older contracts used for the same protection.
+**Usage:** "We're on 0.8, so drop SafeMath, checked arithmetic is the default."
+**Related:** unchecked block (unchecked arithmetic), integer overflow/underflow, uint256, panic code (Solidity Panic)
+**Plain:** The program stops the action if a sum would go past the largest or smallest number it can hold.
+**Simple:** A cash register refuses to ring up a refund bigger than the money in the drawer instead of showing a nonsense total.
+
+### try/catch (Solidity)
+**Meaning:** A Solidity statement that handles failure of an external function call or contract creation, so the caller can react instead of reverting. It cannot catch errors from internal code, and some failures while decoding results still revert.
+**Usage:** "Wrap the oracle read in try/catch and fall back to the cached price."
+**Related:** external call (contract-to-contract call), revert reason (revert string), 63/64 rule (EIP-150), execution reverted
+**Plain:** The program attempts something with another program and has a backup plan if that one refuses.
+**Simple:** You try the front door, and if it's locked you use the side entrance instead of going home.
+
+### delete keyword (Solidity delete)
+**Meaning:** An operator that resets a variable to its default value, such as zero or false. Deleting an array element leaves a gap without shortening the array, and deleting a struct does not clear mappings inside it.
+**Usage:** "delete only zeroes the slot in the array, swap with the last element and pop instead."
+**Related:** gas refund, array (Solidity array), mapping (Solidity), storage slot
+**Plain:** It wipes a stored value back to blank. It does not always remove the place where the value sat.
+**Simple:** Erasing a name from a numbered list leaves an empty line, and the numbers below stay where they are.
+
+### storage, memory and calldata (data locations)
+**Meaning:** Solidity keywords that say where an array, struct, string or bytes value lives: storage persists on chain, memory lasts for one call and calldata is read-only call input. Assigning between locations usually copies the data, while a local storage variable only points to the original.
+**Usage:** "Take the array as calldata, copying it into memory just wastes gas."
+**Related:** storage slot, memory expansion cost, calldata, state variable (contract storage variable)
+**Plain:** A contract can keep data permanently, hold it briefly while working, or just read what was sent in.
+**Simple:** A filing cabinet for keeping, a whiteboard you wipe after the meeting, and the visitor's letter that you may read but not edit.
+
+### stack too deep
+**Meaning:** A Solidity compiler error raised when a function needs to reach more stack items than the EVM instructions can access, usually from many local variables or parameters. Grouping values in structs, splitting functions or via-IR compilation helps.
+**Usage:** "Stack too deep again, bundle those parameters into a struct."
+**Related:** stack (EVM stack), struct (Solidity struct), Solidity optimizer (optimizer runs, via-IR), solc (Solidity compiler)
+**Plain:** One function is juggling more temporary values than the blockchain's computer can reach at once.
+**Simple:** You can only grab the top plates of a tall pile, so the one you need far below is out of reach.
+
+### memory expansion cost
+**Meaning:** The gas charged when a call uses more EVM memory than before. It grows linearly at first and then quadratically, so very large arrays or return data can become disproportionately expensive.
+**Usage:** "Copying the whole list into memory makes the expansion cost explode, paginate it."
+**Related:** memory (EVM memory), gas, storage, memory and calldata (data locations), out of gas error
+**Plain:** The more temporary workspace a contract uses, the more each extra bit costs.
+**Simple:** The first few storage boxes are cheap to rent, but each further one costs more than the last.
+
+### storage slot
+**Meaning:** One 32-byte entry in a contract's persistent storage, addressed by a 256-bit index. Solidity assigns variables to slots in declaration order, packs small ones together and hashes keys to place mapping and dynamic array data.
+**Usage:** "Both flags share a storage slot, so the second write is much cheaper."
+**Related:** storage layout, bytes32 slot packing, SLOAD, ERC-1967 (proxy storage slots)
+**Plain:** It is one numbered box where a contract permanently keeps a small piece of data.
+**Simple:** A wall of numbered lockers, all the same size, where a few small items can share one locker.
+
+### cold and warm access (EIP-2929)
+**Meaning:** A gas rule where the first read or call touching a storage slot or address in a transaction is charged a higher cold price, and later touches in the same transaction get a much lower warm price.
+**Usage:** "The second SLOAD is warm, so caching it saves less than you'd think."
+**Related:** SLOAD, access list (EIP-2930 access list), gas optimization (gas golfing), storage slot
+**Plain:** Looking something up the first time costs more. Looking it up again right after is cheap.
+**Simple:** Fetching a file from the basement takes a while, but once it's on your desk, reading it again is quick.
+
+### receive hook (onERC721Received)
+**Meaning:** A function a token standard calls on a recipient contract during a safe transfer. The contract must return a specific value to accept, and because it runs external code, the sender must guard against reentrancy.
+**Usage:** "Safe mint calls onERC721Received, so update the counter before that or someone can reenter."
+**Related:** ERC-721 (Non-Fungible Token), reentrancy attack, ERC-165 (interface detection, supportsInterface), checks-effects-interactions (CEI)
+**Plain:** Before tokens land in a program, the program is asked whether it can handle them. This prevents tokens from getting stuck.
+**Simple:** A courier rings and waits for a signature before leaving a parcel, and takes it back if nobody signs.
+
+### external call (contract-to-contract call)
+**Meaning:** A call from one contract to another, which hands control to code the caller may not control. That code can fail, consume gas or call back, so state should be updated before it.
+**Usage:** "Move the balance update above the external call."
+**Related:** checks-effects-interactions (CEI), reentrancy, call, staticcall and low-level calls, try/catch (Solidity)
+**Plain:** One contract asks another for something and waits. The other one might behave in unexpected ways while it has the turn.
+**Simple:** Handing your phone to a stranger to make a call: lock your banking app first.
+
+### internal transaction
+**Meaning:** Block explorer wording for a value transfer or call made by a contract while executing a transaction. It is not a separate signed transaction and has no hash of its own, and is reconstructed from execution traces.
+**Usage:** "The payout doesn't show in the token tab, look under internal transactions."
+**Related:** transaction trace (debug_traceTransaction, call trace), block explorer (blockchain explorer), external call (contract-to-contract call), event / log
+**Plain:** These are money movements that happen inside one action you started, shown separately so you can follow them.
+**Simple:** You pay a travel agent once, and behind the scenes the agent pays the hotel and the airline.
+
+### immutable contract (non-upgradeable contract)
+**Meaning:** A contract deployed without any mechanism to replace its code. Users get predictable behavior with no upgrade key to trust, but bugs can only be handled by deploying a new contract and moving users over.
+**Usage:** "The core is immutable, so a fix means a v2 deployment and a migration."
+**Related:** transparent proxy, UUPS proxy (Universal Upgradeable Proxy Standard), renounce ownership, immutable variables
+**Plain:** Once published, the program's rules can't be edited by anyone, for better or worse.
+**Simple:** A message set in dried concrete: nobody can secretly change it, and nobody can fix a typo either.
+
+### implementation contract (logic contract)
+**Meaning:** The deployed contract whose code a proxy runs through delegatecall, using the proxy's storage. Upgrading means pointing the proxy at a new implementation, and the implementation's own initializer should be disabled.
+**Usage:** "Verify the implementation contract too, or the explorer only shows the proxy."
+**Related:** delegatecall, transparent proxy, storage layout, beacon proxy
+**Plain:** It holds the instructions, while a separate front contract keeps the money and data and borrows those instructions.
+**Simple:** A scorekeeper holds the scores and swaps in a new rulebook when the rules change.
+
+### beacon proxy
+**Meaning:** A proxy pattern where each proxy asks a shared beacon contract for the implementation address on every call. Updating the beacon once upgrades all proxies together, which also makes the beacon's owner very powerful.
+**Usage:** "All user vaults are beacon proxies, one upgrade on the beacon patches every one."
+**Related:** implementation contract (logic contract), factory pattern, transparent proxy, ProxyAdmin (proxy admin)
+**Plain:** Many copies of a program all look at one shared pointer to find their instructions. Change the pointer and all change at once.
+**Simple:** Every branch of a chain follows the recipe pinned at head office, so one new sheet changes all their dishes.
+
+### ProxyAdmin (proxy admin)
+**Meaning:** The account or small contract with permission to change a proxy's implementation, in OpenZeppelin's transparent proxy a ProxyAdmin contract with its own owner. Whoever controls it controls the protocol's code.
+**Usage:** "Who owns the ProxyAdmin? It had better be the multisig behind a timelock."
+**Related:** transparent proxy, centralization risk (admin key), timelock (governance delay), implementation contract (logic contract)
+**Plain:** It is the holder of the keys that allow the program behind an app to be swapped.
+**Simple:** The person who can change the locks of a building has more power than any single tenant.
+
+### Ownable2Step
+**Meaning:** An OpenZeppelin access control contract where transferring ownership needs two transactions: the owner nominates an address, and that address accepts. A mistyped or unusable address therefore never becomes owner.
+**Usage:** "Use Ownable2Step so a typo in the new owner address doesn't brick the admin functions."
+**Related:** Ownable (onlyOwner), renounce ownership, OpenZeppelin Contracts, access control patterns
+**Plain:** Handing over control of a contract only counts once the new owner confirms they can receive it.
+**Simple:** You offer someone your house keys, and they only count as handed over when that person takes them.
+
+### renounce ownership
+**Meaning:** Setting a contract's owner to the zero address so that owner-only functions can never be called again. It removes admin risk but also the ability to fix settings, and other roles or proxy admins may still exist.
+**Usage:** "They renounced ownership, but the proxy admin can still upgrade the whole thing."
+**Related:** Ownable (onlyOwner), Ownable2Step, immutable contract (non-upgradeable contract), centralization risk (admin key)
+**Plain:** The creator permanently gives up special control over the program. It cannot be undone.
+**Simple:** Welding the control panel shut: nobody can tamper with the settings, including you.
+
+### salt (CREATE2 salt)
+**Meaning:** A 32-byte value chosen by the deployer that, with the factory address and init code hash, determines the address CREATE2 produces. Reusing the same combination fails while a contract already exists there.
+**Usage:** "Include the user's address in the salt so nobody can front-run their vault address."
+**Related:** CREATE / CREATE2, contract address (deterministic), factory pattern, CREATE3 (deterministic cross-chain deployment)
+**Plain:** It is a freely chosen number that helps decide where a new contract will live, so the address can be known in advance.
+**Simple:** Picking your own locker code word: the same word in the same building always leads to the same locker.
+
+### state machine (contract states)
+**Meaning:** A contract design with explicit phases, such as funding, active and closed, where each function is only allowed in certain phases and transitions follow fixed rules. It prevents actions happening out of order.
+**Usage:** "Model the auction as a state machine, so settle can't run while bidding is still open."
+**Related:** enum (Solidity enum), modifier, escrow contract, invariant (protocol invariant)
+**Plain:** The program moves through set stages and only permits what makes sense at the current one.
+**Simple:** A washing machine won't open the door during the spin, only once the cycle is done.
+
+### commit-reveal scheme
+**Meaning:** A two-step pattern where participants first submit a hash of their choice and a secret, and later reveal both. Others cannot see or copy the choice early, though someone may still refuse to reveal.
+**Usage:** "Bids go through commit-reveal so bots can't just outbid what they see in the mempool."
+**Related:** commitment scheme (cryptographic commitment), keccak256 (hash function), front-running, on-chain randomness (weak randomness)
+**Plain:** You first lock in your answer in a sealed form, and open it only after everyone has done the same.
+**Simple:** Players write their guesses in sealed envelopes and open them together, so nobody can copy.
+
+### escrow contract
+**Meaning:** A contract that holds funds or tokens and releases them only when defined conditions are met, such as delivery confirmation, a deadline passing or an arbiter's decision. The code replaces or limits a trusted middleman.
+**Usage:** "The escrow contract refunds the buyer automatically if the seller misses the deadline."
+**Related:** state machine (contract states), HTLC (hash time-locked contract), pull over push (withdrawal pattern), multisig (multi-signature)
+**Plain:** A program keeps the money safe in the middle until both sides have done what they promised.
+**Simple:** A friend holds the stakes of a bet and hands them over only when the result is clear.
+
+### invariant (protocol invariant)
+**Meaning:** A property of a protocol that should hold after every transaction, such as total shares being backed by enough assets. Teams write invariants down and test or verify them, since a broken one signals a bug or exploit.
+**Usage:** "The fuzzer broke the solvency invariant after a deposit, a donation and a withdraw."
+**Related:** invariant testing, formal verification (contracts), fuzzing (contract fuzzing), constant product (x*y=k)
+**Plain:** It is a rule that must always stay true, no matter what users do.
+**Simple:** In a board game bank, the money in the box plus the money with players should always add up to the same total.
+
+### PUSH0 opcode
+**Meaning:** An EVM instruction added by EIP-3855 that pushes zero onto the stack more cheaply than earlier methods. Newer compiler targets emit it, and chains that lack it cannot run such bytecode.
+**Usage:** "Deployment fails on that chain with invalid opcode, set the EVM version to paris so solc skips PUSH0."
+**Related:** opcodes, solc (Solidity compiler), EVM equivalence vs EVM compatibility, network upgrade (Ethereum hard fork names)
+**Plain:** It is a newer, cheaper instruction for "put a zero here". Some older blockchains don't understand it.
+**Simple:** A new shortcut key saves a keystroke, but an old keyboard doesn't have it.
+
+### Huff
+**Meaning:** A low-level language for writing EVM bytecode almost directly, with macros and manual stack handling. It is used for highly gas-optimized contracts and for learning how the EVM works, at the cost of safety checks.
+**Usage:** "The router is written in Huff, so budget extra audit time for the stack juggling."
+**Related:** assembly (Yul), opcodes, Vyper, gas optimization (gas golfing)
+**Plain:** It is a very bare programming language where the writer controls each tiny step the blockchain computer takes.
+**Simple:** Driving with a manual gearbox and no assistance: more control, and more ways to stall.

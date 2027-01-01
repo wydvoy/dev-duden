@@ -568,3 +568,423 @@ Terms for common game genres and the conventions behind them.
 **Related:** pacing, quick time event, core loop, party game
 **Plain:** A little game inside a bigger game, such as fishing or picking a lock.
 **Simple:** Like the crossword in a newspaper: a small break that isn't why you bought the paper.
+
+### action-adventure game
+**Meaning:** A broad genre that mixes real-time action with exploration, puzzles and a story, where the player gains items or abilities that open new areas. The balance varies widely, which makes the label useful on a store page but vague as a design guide.
+**Usage:** "Calling it action-adventure says little, the pitch needs to show how much is combat and how much is puzzles."
+**Related:** action RPG (ARPG), metroidvania, immersive sim (immersive simulation)
+**Plain:** A game where you explore a world, fight enemies and solve puzzles while following a story.
+**Simple:** Like a treasure hunt film that you steer yourself: some chasing, some fighting, some working out how to open the door.
+
+### casual game
+**Meaning:** A game that is quick to learn, forgiving and playable in short breaks, aimed at a wide audience including people who don't see themselves as gamers. It asks for clear onboarding, simple controls and little punishment for stopping at any moment.
+**Usage:** "It's a casual game, so if the tutorial needs more than two screens of text we've failed."
+**Related:** hyper-casual game, hybrid-casual game, puzzle game (match-3)
+**Plain:** An easy, relaxed game you can pick up for a few minutes without learning much.
+**Simple:** A quick card game at the kitchen table that anyone can join after one round of watching.
+
+### hybrid-casual game
+**Meaning:** A mobile design that keeps the instantly understandable core of a hyper-casual game but adds longer progression, such as upgrades and collections, and earns from both ads and in-app purchases. The aim is to keep players for much longer.
+**Usage:** "Our runner prototype has great installs but no retention, let's push it hybrid-casual with a base to upgrade."
+**Related:** hyper-casual game, casual game, monetization
+**Plain:** A very simple phone game with more to work toward, paid for by both ads and optional purchases.
+**Simple:** A lemonade stand that starts with one jug, then lets you buy a bigger table and new flavors to keep it interesting.
+
+### core and mid-core games
+**Meaning:** Audience labels for games that ask more of players than casual ones. Core games expect long sessions, skill and deep systems, while mid-core games keep much of that depth but fit shorter sessions and gentler learning, especially on mobile.
+**Usage:** "We're aiming mid-core: real team building, but a match has to finish in five minutes."
+**Related:** casual game, target audience, player motivation
+**Plain:** Core games are for people who play seriously and often. Mid-core games sit between those and simple pick-up games.
+**Simple:** A weekly sports club with matches is core, a lunch break pickup game with real rules is closer to mid-core.
+
+### mobile game
+**Meaning:** A game made for phones and tablets, designed around touch input, short interruptible sessions, a wide range of hardware, limited battery and app store distribution. It must survive calls and app switching and stay readable on a small screen.
+**Usage:** "It's a mobile game, so autosave after every move because people close it without warning."
+**Related:** hyper-casual game, casual game, monetization
+**Plain:** A game you play on your phone or tablet, usually by tapping and swiping, often for a few minutes at a time.
+**Simple:** A pocket travel chess set: made to be small, quick to set down and easy to pick up again.
+
+### single-player game
+**Meaning:** A game played by one person, with opponents and companions controlled by the computer. It can pause, save freely and script its pacing tightly, and it doesn't need matchmaking or a living player base to stay playable.
+**Usage:** "Since it's single-player only, we can pause during menus and skip all the netcode."
+**Related:** co-op (couch co-op, online co-op), AI navigation, PvP, PvE and PvPvE (player versus player, player versus environment)
+**Plain:** A game you play on your own, without other people.
+**Simple:** Solitaire with cards: nobody else has to show up, and you can leave it and come back whenever you like.
+
+### MUD (multi-user dungeon)
+**Meaning:** A text-based multiplayer world, first built in the late 1970s, where players connect to a server and type commands to explore, fight and chat. MUDs established ideas such as persistent shared worlds, classes and levels that later graphical MMOs adopted.
+**Usage:** "Building a small MUD is a nice way to learn server state without touching any graphics."
+**Related:** MMO (massively multiplayer online game, MMORPG), interactive fiction (text adventure, IF), RPG (role-playing game)
+**Plain:** An online adventure made only of text, where many people explore the same world by typing what they want to do.
+**Simple:** A group storytelling game over written notes: you write "open the gate" and everyone in the room reads what happens.
+
+### action roguelike
+**Meaning:** A game that combines real-time combat with roguelike structure: procedurally varied runs, random upgrades and a fresh start after death. Many add permanent unlocks between runs, which purists would call roguelite.
+**Usage:** "For the action roguelike, every run needs a build choice within the first two minutes."
+**Related:** roguelike and roguelite (permadeath), traditional roguelike (grid-based roguelike), procedural generation
+**Plain:** A fast fighting game where every attempt is laid out differently and dying sends you back to the start.
+**Simple:** An obstacle course that is rearranged every time, and one fall means starting over with new gear.
+
+### traditional roguelike (grid-based roguelike)
+**Meaning:** A dungeon crawler in the style of the 1980 game Rogue: random levels on a grid, turn-based movement where enemies act when you do, permanent death and items whose effects you discover by using them.
+**Usage:** "It's a traditional roguelike, so nothing moves until the player takes a step."
+**Related:** action roguelike, roguelike and roguelite (permadeath), dungeon crawler
+**Plain:** A turn-by-turn dungeon game on a square grid that is new every time, where dying ends your character for good.
+**Simple:** A board game where the map is shuffled each time and the monsters only move after you have moved.
+
+### card battler
+**Meaning:** A game where fights are decided by playing cards that attack, defend or summon units, often limited by an energy or mana cost each turn. The cards may come from a prebuilt collection or be gathered during a run.
+**Usage:** "Keep the card battler's hand at five, six doesn't fit on a phone screen."
+**Related:** collectible card game (CCG, TCG), deckbuilder (roguelike deckbuilder), auto battler (auto chess)
+**Plain:** A game where you fight by choosing cards, and each card does something like hit, block or call a helper.
+**Simple:** A playground card game where the dragon card beats the knight card, and you choose which one to lay down.
+
+### digital board game (board game adaptation)
+**Meaning:** A software version of a tabletop game, or a new game built like one. The program enforces the rules, handles setup and scoring, and often adds computer opponents and online or asynchronous play, which makes hidden information and turn timing important.
+**Usage:** "In the board game adaptation the server has to hold everyone's hand of cards, never send them to other clients."
+**Related:** turn-based vs real-time (game time model), collectible card game (CCG, TCG), party game
+**Plain:** A board game played on a screen, where the computer sets it up and makes sure everyone follows the rules.
+**Simple:** Playing your favorite family board game on a tablet, with no lost pieces and nobody miscounting their points.
+
+### turn-based strategy (TBS)
+**Meaning:** A strategy genre where players command armies, cities or nations in alternating turns, with time to think before acting. Core concerns are resources, positioning and long-term planning, plus keeping computer turns and multiplayer waiting short.
+**Usage:** "Late game AI turns take forty seconds, no TBS player will sit through that."
+**Related:** RTS and 4X (real-time strategy, explore expand exploit exterminate), grand strategy, tactics RPG (SRPG, turn-based tactics)
+**Plain:** A planning game where players take turns moving armies or building their country, with no clock rushing them.
+**Simple:** Like chess on a much bigger scale: you think, make your moves, then wait for the other side.
+
+### wargame
+**Meaning:** A game that simulates military conflict in detail, covering unit types, terrain, supply, morale and command limits. It favors plausible behavior over quick balance and often recreates historical battles on hex or map-based boards.
+**Usage:** "Wargame players will notice if tanks can refuel behind enemy lines, model the supply routes."
+**Related:** grand strategy, turn-based strategy (TBS), cube coordinates (axial hex coordinates)
+**Plain:** A serious strategy game about battles, where things like supplies, weather and ground matter as much as the soldiers.
+**Simple:** Moving model soldiers around a table map, where troops that run out of food can no longer fight well.
+
+### battle simulator (physics battle sandbox)
+**Meaning:** A game where the player places units, often within a budget, then watches them fight on their own with little or no direct control. The appeal is in experimenting with matchups and enjoying the physics chaos.
+**Usage:** "In the battle simulator, lock placement once the fight starts, watching is the whole point."
+**Related:** auto battler (auto chess), physics game (ragdoll game), sandbox game and creative mode
+**Plain:** You line up two armies, press start and watch what happens without steering anyone.
+**Simple:** Setting up two rows of dominoes in clever shapes, then pushing the first one and watching which side falls.
+
+### factory game (automation game)
+**Meaning:** A game about building machines, conveyors and logistics that turn raw resources into ever more complex goods. Players hunt for bottlenecks and redesign layouts, and developers must simulate thousands of moving items cheaply.
+**Usage:** "For the factory game we can't have one object per item on the belt, simulate belts as segments."
+**Related:** programming game (automation puzzle game), management sim (tycoon), survival game (crafting survival)
+**Plain:** A game where you build machines that make things on their own, then keep improving them so they make more.
+**Simple:** Setting up a marble run that sorts marbles by itself, then adding ramps so more get through each minute.
+
+### survival city builder
+**Meaning:** A city builder where keeping the settlement alive is the main challenge. Players manage food, fuel, shelter and workers against winter, disease or disasters, and poor planning can cause a chain of failures that ends the game.
+**Usage:** "The survival city builder needs a warning before winter, not a surprise wipe at year two."
+**Related:** city builder and colony sim, survival game (crafting survival), management sim (tycoon)
+**Plain:** You build a town and have to keep its people warm, fed and healthy while conditions work against you.
+**Simple:** Running a campsite where you must gather enough firewood before the cold night, or everyone freezes.
+
+### restaurant game (time management game)
+**Meaning:** A game where the player handles orders, preparation and customers against timers, with pressure rising as more arrive. The fun comes from planning an efficient order of actions, often with upgrades between shifts or chaotic co-op.
+**Usage:** "Customer patience drains too fast on level three, the time management curve needs a gentler step."
+**Related:** party game, co-op (couch co-op, online co-op), management sim (tycoon)
+**Plain:** A game where you serve people as fast as you can before they get tired of waiting.
+**Simple:** Making breakfast for five hungry relatives at once, each wanting something different, while the toast is about to burn.
+
+### job simulator (occupational simulation)
+**Meaning:** A game that recreates the tasks of a job, such as cleaning, repairing or running a shop, either for relaxed satisfaction or for comedy and realism. Clear tools and visible progress on each task carry most of the appeal.
+**Usage:** "In a job simulator the dirt has to come off exactly where the spray hits, that's the entire game."
+**Related:** management sim (tycoon), cozy game (life sim, farming sim), vehicle simulator (truck and train simulation)
+**Plain:** A game where you play at doing a job, like washing cars or fixing computers, for fun.
+**Simple:** A child playing shop with toy money and a pretend cash register, enjoying the tasks that adults get paid for.
+
+### space sim (space simulator)
+**Meaning:** A game about piloting spacecraft, with flying, trading, mining or combat across large regions. Developers choose between realistic momentum and plane-like handling, and often need special techniques because distances break ordinary coordinate precision.
+**Usage:** "Our space sim jitters far from the start, we need to shift the origin as the ship travels."
+**Related:** flight simulator (flight sim), large coordinate jitter (floating-point precision loss), sandbox game and creative mode
+**Plain:** A game where you fly a spaceship, visit distant places and trade or fight along the way.
+**Simple:** Playing truck driver, but your truck is a spaceship and the towns you deliver to are planets.
+
+### vehicle simulator (truck and train simulation)
+**Meaning:** A game that recreates operating a vehicle such as a truck, train or bus with its controls, handling and rules: signals, timetables, speed limits and fuel. Players value accuracy and long calm drives, often with steering wheel hardware.
+**Usage:** "The train sim crowd wants correct signal behavior more than prettier trees."
+**Related:** flight simulator (flight sim), job simulator (occupational simulation), racing game (kart racer, sim racing)
+**Plain:** A game that lets you drive a big vehicle the realistic way, following the same rules a real driver would.
+**Simple:** A learner's practice drive on your screen, with red signals to wait at and a delivery to get there on time.
+
+### extreme sports game (trick game)
+**Meaning:** A game built around skateboarding, snowboarding or bike stunts, where players chain tricks into combos for points. Score multipliers reward longer chains while a bad landing loses them, creating a constant choice between risk and safety.
+**Usage:** "In the trick game, let a manual keep the combo alive or players can't link two ramps."
+**Related:** sports game, racing game (kart racer, sim racing), number go up (visible growth)
+**Plain:** A stunt game where you pile up points by doing tricks one after another without crashing.
+**Simple:** Keeping a balloon off the ground with fancier taps each time, where one miss throws away the whole streak.
+
+### platform fighter
+**Meaning:** A fighting game on stages with platforms where the goal is to knock opponents out of bounds, usually with knockback that grows as damage builds up. Movement and recovering back onto the stage matter as much as attacks.
+**Usage:** "In a platform fighter, every character needs a recovery move or one hit off the ledge ends the match."
+**Related:** fighting game (versus fighter), knockback, arena fighter (3D arena fighting)
+**Plain:** A fighting game where you win by knocking others off the stage instead of draining a health bar.
+**Simple:** A pillow fight on a raft: the more tired someone gets, the easier it is to shove them into the water.
+
+### arena fighter (3D arena fighting)
+**Meaning:** A fighting game set in open 3D arenas where players move freely around each other, with a camera behind or between them. It leans on dashes, ranged attacks and spectacle, and camera and lock-on quality strongly affect how it plays.
+**Usage:** "The arena fighter's camera loses the opponent behind pillars, fade them out."
+**Related:** fighting game (versus fighter), platform fighter, lock-on targeting (target lock, Z-targeting)
+**Plain:** A fighting game where fighters can run anywhere in a wide space, not only left and right.
+**Simple:** A game of tag in an open yard, compared with one played along a narrow hallway.
+
+### run and gun
+**Meaning:** A 2D action style where the character runs and jumps through levels while shooting almost nonstop at waves of enemies. Levels are built from memorable enemy placements and bosses, and a single hit is often deadly.
+**Usage:** "It's run and gun, so let players aim in eight directions without stopping."
+**Related:** shoot 'em up (shmup, bullet hell), platformer (platform game), arcade game (arcade-style)
+**Plain:** A side-view game where you keep moving and firing at everything that comes at you.
+**Simple:** Running through a sprinkler field with a water pistol, squirting targets as they pop up without ever pausing.
+
+### cinematic platformer
+**Meaning:** A side-view genre with lifelike, deliberate movement, where jumps and turns have weight and commitment. Players solve environmental puzzles and survive sudden traps, usually with little on-screen interface and frequent checkpoints.
+**Usage:** "This is a cinematic platformer, the run-up before a long jump is intentional, don't make it snappy."
+**Related:** puzzle platformer, precision platformer, animation-driven vs code-driven movement
+**Plain:** A side-view adventure where the character moves like a real person and one careless step can be deadly.
+**Simple:** Crossing a stream on stones in heavy boots: you plan each step because you can't change direction in midair.
+
+### collectathon (3D platformer)
+**Meaning:** A 3D platformer where progress comes from gathering large numbers of items such as stars, notes or gems spread across open levels. Good ones use collectibles to guide exploration and track them clearly, while filler pickups feel like chores.
+**Usage:** "Put a trail of notes toward the tower, a collectathon should pull you with pickups, not arrows."
+**Related:** platformer (platform game), open-zone design (semi-open world), magnetism for pickups (item vacuum)
+**Plain:** A jumping and exploring game where you hunt for lots of hidden items to unlock new places.
+**Simple:** An egg hunt in a big garden, where finding enough eggs opens the gate to the next garden.
+
+### puzzle platformer
+**Meaning:** A platformer where the challenge is working out how to get through, using switches, blocks, cloning, time or gravity tricks, more than fast reflexes. Rooms usually introduce one idea, then combine it with others.
+**Usage:** "In a puzzle platformer the jump itself should be easy once you've figured out the solution."
+**Related:** platformer (platform game), puzzle game (match-3), Sokoban (box-pushing puzzle)
+**Plain:** A game of running and jumping where you have to think about how to reach the exit.
+**Simple:** The cat is on a high shelf and you must decide which boxes to stack, in what order, to reach it.
+
+### physics game (ragdoll game)
+**Meaning:** A game where the fun comes from simulated bodies, joints and objects behaving in unpredictable ways, often with deliberately awkward controls. Developers tune for funny but stable results and guard against exploding or tunneling simulations.
+**Usage:** "The ragdoll is hilarious until an arm goes through the wall, turn up the solver iterations."
+**Related:** active ragdoll (physical animation), friendslop (chaotic co-op game), physics toy (fiddle factor)
+**Plain:** A game where things wobble, fall and collide like in real life, and the chaos is what makes it funny.
+**Simple:** Trying to carry a floppy puppet through a doorway by pulling its strings.
+
+### bubble shooter
+**Meaning:** A puzzle game where the player fires colored balls from the bottom into a cluster, removing groups of three or more of one color and dropping anything left hanging. Wall bounces and the preview of the next ball add planning.
+**Usage:** "Show the bounce line in the bubble shooter, but cut it short on hard levels."
+**Related:** puzzle game (match-3), reflection vector (bounce direction), casual game
+**Plain:** You shoot colored balls upward and pop them by getting matching colors together.
+**Simple:** Tossing red marbles at a bunch hanging from the ceiling, where three reds touching fall off and take their neighbors.
+
+### merge game
+**Meaning:** A game where the player combines two or more identical items into a better one, climbing long upgrade chains on a limited board. Space management and unlocking the next item drive play, often with a light story or decorating layer.
+**Usage:** "The merge board fills up too fast, give players a bin or they'll just quit."
+**Related:** idle game (incremental game, clicker), hybrid-casual game, puzzle game (match-3)
+**Plain:** You join matching things to make a better thing, again and again.
+**Simple:** Two small seeds make a sprout, two sprouts make a bush, and your garden only has so many pots.
+
+### word game
+**Meaning:** A game where players form, guess or connect words from letters or clues. Quality depends on a carefully filtered word list, fair difficulty and per-language content, so localizing it often means redesigning puzzles rather than translating them.
+**Usage:** "We can't just translate the word game, German needs its own dictionary and letter values."
+**Related:** logic puzzle game (nonogram, sudoku), trivia game (quiz game), plural rules (grammar in variables)
+**Plain:** A game about finding or guessing words.
+**Simple:** Making as many words as you can from the letters on a cereal box.
+
+### trivia game (quiz game)
+**Meaning:** A game where players answer knowledge questions, often against a timer or each other. Most of the work is a large, fact-checked question pool with difficulty ratings, and preventing repeats and quick lookup cheating in online play.
+**Usage:** "The quiz game repeats questions by the third round, track what each player has already seen."
+**Related:** party game, word game, educational game (serious game, edutainment)
+**Plain:** A quiz you play as a game, scoring points for right answers.
+**Simple:** A pub quiz night, with your phone keeping the score and asking the questions.
+
+### logic puzzle game (nonogram, sudoku)
+**Meaning:** A game of grid or rule puzzles solved by pure deduction from given clues, without guessing. A generator needs a solver to confirm that each puzzle has exactly one solution and to rate how hard the required reasoning is.
+**Usage:** "Run every generated nonogram through the solver and drop the ones with two solutions."
+**Related:** puzzle game (match-3), word game, procedural generation
+**Plain:** A brain teaser where the clues are enough to work out the one right answer step by step.
+**Simple:** Working out who sits where at dinner from hints like "the aunt is not next to the window".
+
+### escape room game
+**Meaning:** A puzzle game about getting out of a locked room or space by searching objects, combining items, reading clues and opening locks. Readable clues, feedback on interaction and a hint system keep players from getting stuck for too long.
+**Usage:** "Add a hint after five minutes without progress, half the testers missed the key under the rug."
+**Related:** point-and-click adventure, hidden object game (HOG), stuck spot (stuck point)
+**Plain:** You are shut in a room and have to solve puzzles to find your way out.
+**Simple:** The diary needs a code, the code is on the back of a painting, and the diary says where the key is.
+
+### detective game (deduction game)
+**Meaning:** A game where the player investigates a case by examining scenes, questioning characters and connecting evidence into conclusions. The hard design problem is letting players prove they worked it out, without guessing from a short list of options.
+**Usage:** "Make them fill in the culprit, weapon and motive together, so they can't brute force the accusation."
+**Related:** point-and-click adventure, visual novel (dating sim), social deduction game
+**Plain:** A game where you play the investigator, collecting clues and deciding what really happened.
+**Simple:** Muddy paw prints, an open pantry and a guilty-looking dog: you put them together to name who ate the cake.
+
+### FMV game (full-motion video game)
+**Meaning:** A game built around filmed video with real actors, where player choices or searches decide which clip plays next. Costs sit in scripting, shooting and editing branches, and a scene can't be cheaply changed after filming.
+**Usage:** "In an FMV game every extra branch is another shooting day, so plan the tree before casting."
+**Related:** interactive drama (cinematic choice game), visual novel (dating sim), detective game (deduction game)
+**Plain:** A game made from real video footage, where what you choose decides which scene you see. FMV means full-motion video.
+**Simple:** A film that stops to ask whether the hero takes the stairs or the elevator, then plays that version.
+
+### interactive drama (cinematic choice game)
+**Meaning:** A story-driven game presented like a film, where dialogue choices, timed decisions and quick button prompts shape relationships and events. Because branching content is expensive, paths often rejoin while remembering what the player did.
+**Usage:** "The branches merge again in chapter four, but the character still brings up what you said."
+**Related:** visual novel (dating sim), FMV game (full-motion video game), narrative design
+**Plain:** A game that plays like a movie, where your decisions change how the characters act and how things turn out.
+**Simple:** A bedtime story where the child decides whether the fox shares the food, and later characters remember it.
+
+### psychological horror
+**Meaning:** Horror that frightens through doubt, dread and an unreliable sense of reality more than through monsters or gore. Games use quiet changes to familiar rooms, misleading perception and withheld information, and let the player's imagination do the work.
+**Usage:** "For psychological horror, move one chair while they're not looking instead of adding another jump scare."
+**Related:** survival horror, liminal space horror, asymmetrical horror (one versus many)
+**Plain:** A scary game that gets into your head by making you unsure what is real.
+**Simple:** Coming home to find a photo turned face down, when you are sure you live alone.
+
+### liminal space horror
+**Meaning:** Horror set in empty in-between places such as endless corridors, indoor pools or offices that look familiar but wrong. Unease comes from repetition, missing people and impossible layouts, which also makes modular level kits a natural fit.
+**Usage:** "Keep the liminal horror hallways almost identical, one wrong door is enough."
+**Related:** psychological horror, walking simulator (narrative exploration game), modular level design
+**Plain:** A scary game set in ordinary-looking places that feel wrong because they are empty and seem to go on forever.
+**Simple:** A school at night with every light on and nobody there, and the same hallway around every corner.
+
+### asymmetrical horror (one versus many)
+**Meaning:** A multiplayer horror format where one player controls a powerful hunter and several others play weaker survivors who hide and cooperate to escape. Both roles need separate controls, cameras and balance, and matchmaking must fill each side.
+**Usage:** "Queue times for survivors are long because nobody picks killer, add an incentive."
+**Related:** asymmetric gameplay (asymmetric multiplayer), survival horror, social deduction game
+**Plain:** A scary online game where one person is the monster and the others work together to get away.
+**Simple:** Hide and seek where the seeker is much faster, and the hiders must fix the back door to escape.
+
+### dance game
+**Meaning:** A game where players follow dance moves in time with music, using a floor pad, motion camera, controller or phone. Timing windows, audio latency calibration and clear advance display of the next move decide whether it feels fair.
+**Usage:** "The dance game marks good steps as late on TVs, we need a latency calibration screen."
+**Related:** rhythm game, fitness game (exergame), party game
+**Plain:** A game where you dance along to songs and score points for moving correctly and on time.
+**Simple:** Copying a friend's steps to a song, with a scoreboard that notices when you fall behind the beat.
+
+### fitness game (exergame)
+**Meaning:** A game where physical exercise is the input, through motion controllers, cameras, VR or special equipment. Designers must handle warm-up, safe movements, fatigue and tracking errors, and give reasons to return over weeks.
+**Usage:** "Add a cooldown stage to the fitness game, ending on squats feels awful."
+**Related:** dance game, VR locomotion and comfort (room-scale, teleport locomotion), haptics (rumble, vibration feedback)
+**Plain:** A game you play by actually moving your body, so you get exercise while having fun.
+**Simple:** Punching the air to knock down flying targets on the screen until you are out of breath.
+
+### location-based game (geolocation game)
+**Meaning:** A game that uses the device's real position, so players walk to places to collect, capture or compete. It depends on map data and GPS accuracy and has to deal with battery use, location spoofing, privacy and player safety.
+**Usage:** "GPS drifts indoors, so the location-based game needs a generous capture radius."
+**Related:** alternate reality game (ARG), mobile game, creature collector (monster taming, monster collector)
+**Plain:** A phone game where you have to go to real places to play. GPS is the satellite system that tells the phone where it is.
+**Simple:** A treasure hunt through your own town, where the map on your phone shows which park bench hides the next prize.
+
+### alternate reality game (ARG)
+**Meaning:** A story told through real-world channels such as websites, phone numbers, videos and hidden codes, which a community solves together while treating it as real. It is often used in marketing and needs clear safety limits about what players may do.
+**Usage:** "The ARG puzzle was cracked in two hours, have the next one ready before launch day."
+**Related:** location-based game (geolocation game), marketing, detective game (deduction game)
+**Plain:** A puzzle story that spills into real life, with clues on websites or in messages that people solve together.
+**Simple:** A mystery where a phone number printed on a poster really answers and gives you the next clue.
+
+### social casino game
+**Meaning:** A game with casino-style play such as slots or poker using virtual chips that can't be cashed out. Revenue comes from selling chips and ads, and age ratings, store rules and local gambling laws still apply.
+**Usage:** "Legal has to sign off on the social casino build for each region, even without real-money payouts."
+**Related:** monetization, collectible card game (CCG, TCG), mobile game
+**Plain:** A game that looks like gambling, but the chips are only part of the game and can't be turned back into money.
+**Simple:** Playing poker with buttons at home, except you can pay for more buttons and never sell them back.
+
+### .io game (io game)
+**Meaning:** A lightweight multiplayer game that runs instantly in the browser with no install or account, named after the .io web domain many used. Players join a shared arena, grow stronger and start over quickly after losing.
+**Usage:** "For the io game, a new player should be moving within three seconds of opening the page."
+**Related:** web games, Snake clone (growing trail game), multiplayer netcode
+**Plain:** A simple online game you play right away on a website with lots of other people.
+**Simple:** A pickup game at the park: walk up, join in, and if you're out you just jump back in.
+
+### voxel game (block-building game)
+**Meaning:** A game whose world is a 3D grid of blocks that players can remove and place. The world is stored and meshed in chunks, and only changed chunks are rebuilt, which keeps large editable terrain playable.
+**Usage:** "Only remesh the chunk you edited, plus the neighbor if the block sits on the border."
+**Related:** sandbox game and creative mode, survival game (crafting survival), multithreading (multi-threading, running code on several threads)
+**Plain:** A game where everything is made of little cubes that you can dig up and build with. A voxel is a pixel with depth.
+**Simple:** A huge box of building bricks shaped into hills, where you can pull out any brick and put it elsewhere.
+
+### virtual pet (pet simulator)
+**Meaning:** A game about looking after a digital creature that gets hungry, bored or dirty over real or game time and reacts to care. Persistence and time elapsed while the game is closed are central, and neglect penalties are usually kept gentle.
+**Usage:** "When the virtual pet app reopens, apply the hours that passed but cap it so it isn't starving after a vacation."
+**Related:** cozy game (life sim, farming sim), creature collector (monster taming, monster collector), idle game (incremental game, clicker)
+**Plain:** A make-believe animal on a screen that you feed and play with.
+**Simple:** A houseplant that droops if you forget it for a day and perks up once you water it.
+
+### dress-up game (fashion game)
+**Meaning:** A game about combining clothes, hair and accessories on a character, for free play or to match a theme that is scored or voted on. Layering order and fitting every item to every body shape are the main technical work.
+**Usage:** "The coat clips through the skirt, the dress-up game needs a proper layer order."
+**Related:** cozy game (life sim, farming sim), casual game, character customization
+**Plain:** A game where you pick outfits for a character and make them look the way you like.
+**Simple:** Paper dolls with fold-on clothes, where a coat has to go over the sweater and not under it.
+
+### open-zone design (semi-open world)
+**Meaning:** A world split into several large, separate areas that the player can explore freely, connected by transitions or a hub, instead of one continuous map. It allows denser content, tighter pacing and easier memory budgets.
+**Usage:** "Go open-zone with five regions, one seamless map is more than this team can fill."
+**Related:** level streaming, metroidvania, collectathon (3D platformer)
+**Plain:** A game world made of a few big areas you can roam, with doorways or loading points between them.
+**Simple:** A theme park with separate lands: you wander freely inside one, then walk through a gate into the next.
+
+### genre blending (genre mashup)
+**Meaning:** Combining the core rules of two or more genres, such as tower defense with deckbuilding, into one game. It works when each part feeds the other, and fails when players of both genres feel shortchanged.
+**Usage:** "The genre mashup only clicks if the cards you draft actually change how the towers behave."
+**Related:** genre conventions (player expectations), deckbuilder (roguelike deckbuilder), core loop
+**Plain:** Mixing two kinds of games to make something that feels new.
+**Simple:** Chess boxing is a blend: it is only interesting because getting tired in one half hurts you in the other.
+
+### genre conventions (player expectations)
+**Meaning:** Features and controls players assume a genre will have, such as a map in a metroidvania or a dodge in a soulslike. Following them lowers the learning effort, and breaking one works best as a deliberate, clearly taught choice.
+**Usage:** "Players of this genre expect to pause and check the map, if we remove it we need a good reason."
+**Related:** genre blending (genre mashup), onboarding, target audience
+**Plain:** The things people take for granted about a certain kind of game.
+**Simple:** Everyone expects a fridge light to come on when the door opens, and notices at once when it doesn't.
+
+### art game (experimental game)
+**Meaning:** A game made to express an idea, mood or critique, where challenge and winning are secondary or deliberately subverted. It may use unusual input, very short playtimes or broken conventions, and is often shown at festivals.
+**Usage:** "It's an art game, so the fact that you can't win is the point, not a bug."
+**Related:** walking simulator (narrative exploration game), game jam, tech demo
+**Plain:** A game made more like a piece of art, to make you feel or think something.
+**Simple:** A painting asks you to look and wonder, and this kind of game asks you to do the same while pressing buttons.
+
+### tech demo
+**Meaning:** A small playable or viewable piece that shows what a technique, engine or device can do, without aiming to be a full game. It often cuts corners that a shipping game couldn't, so its performance may not carry over.
+**Usage:** "The water looks great in the tech demo, but it eats half the frame budget on its own."
+**Related:** proof of concept, prototype (gameplay prototype, paper prototype), vertical slice
+**Plain:** A short showcase that proves a new visual effect or technology works. It isn't meant to be a complete game.
+**Simple:** A show kitchen in a store: it looks amazing, but nobody has to cook in it every day.
+
+### pinball (video pinball)
+**Meaning:** A digital version of the table game where flippers keep a ball in play and targets, ramps and bumpers score points. It needs stable fast-ball physics, small timesteps and very low input delay, or flippers feel wrong.
+**Usage:** "In video pinball the ball tunnels through the flipper unless we use continuous collision detection."
+**Related:** arcade game (arcade-style), physics game (ragdoll game), responsiveness (input responsiveness)
+**Plain:** The arcade game with a steel ball and flippers, played on a screen.
+**Simple:** Keeping a ball from rolling down a drain by batting it back up with two little paddles.
+
+### Snake clone (growing trail game)
+**Meaning:** A remake of the classic game where a line moves across a grid, grows when it eats and dies on hitting itself or a wall. It is a common first project for learning the game loop, grid logic and input timing.
+**Usage:** "In your Snake clone, queue the turns so two quick presses can't reverse the snake into itself."
+**Related:** Pong clone, brick breaker (Breakout clone), game loop (main loop)
+**Plain:** The well-known game of a snake that gets longer each time it eats, often the first game people program.
+**Simple:** A conga line that picks up one more dancer at each stop and must not bump into its own tail.
+
+### brick breaker (Breakout clone)
+**Meaning:** A game where a paddle bounces a ball to destroy rows of bricks without letting the ball fall. As a beginner project it teaches collision detection, bouncing, level layouts from data and simple power-ups.
+**Usage:** "In the brick breaker, change the bounce angle by where the ball hits the paddle so players can aim."
+**Related:** Pong clone, reflection vector (bounce direction), circle and sphere overlap test
+**Plain:** You move a bar to bounce a ball and knock out a wall of blocks.
+**Simple:** Throwing a ball at a stack of cans again and again, catching each rebound so you get another try.
+
+### one-button game
+**Meaning:** A game controlled by a single input, such as tapping to flap, jump or switch direction, with timing and hold length carrying all the depth. The limit keeps scope small, which suits first projects and game jams, and helps accessibility.
+**Usage:** "Make it a one-button game for the jam, then you only have to teach one thing."
+**Related:** endless runner (infinite runner), hyper-casual game, game jam
+**Plain:** A game you play with just one button or tap.
+**Simple:** Skipping rope: the only move is to jump, and the whole challenge is when.
+
+### Pong clone
+**Meaning:** A remake of the early arcade table tennis game with two paddles, a ball and a score. It is the traditional first project because it needs input, movement, collision, scoring and perhaps a simple computer opponent, and little art.
+**Usage:** "Start with a Pong clone, if you can finish that you've touched every part of a game loop."
+**Related:** brick breaker (Breakout clone), Snake clone (growing trail game), game loop (main loop)
+**Plain:** A very simple screen tennis game that many people build first when learning to make games.
+**Simple:** Learning to cook by making scrambled eggs: small, but you use the pan, the heat and the timing.
+
+### local multiplayer (same-screen play)
+**Meaning:** Several players sharing one device and screen, with separate controllers or parts of the keyboard or touchscreen. The game must map each input to a player, handle joining and disconnects, and fit everyone into a shared or split view.
+**Usage:** "Local multiplayer needs a press-to-join screen, don't assume controller one is player one."
+**Related:** co-op (couch co-op, online co-op), party game, input handling
+**Plain:** Friends playing together in the same room on the same screen, without going online.
+**Simple:** Two children on one couch, each with their own controller, looking at the same television.

@@ -657,3 +657,255 @@
 **Related:** PyInstaller, self-contained deployment, AOT Compilation, PySide6
 **Plain:** Turns a Python program into a normal application that runs without installing Python.
 **Simple:** Printing a translated book instead of posting the original with an interpreter.
+
+### setup program (setup.exe, installer)
+**Meaning:** A program that puts an application on a computer: copies files, installs prerequisites, creates shortcuts and registry entries, and registers an uninstaller. Deployment tools expect it to support silent installation too.
+**Usage:** "The setup program should check for the runtime before copying anything."
+**Related:** silent install, uninstaller, install directory (destination folder), code signing certificate
+**Plain:** The program you run once to get another program onto your computer properly.
+**Simple:** A furniture delivery crew that assembles the piece, places it and leaves a note on how to return it.
+
+### package manager (desktop apps)
+**Meaning:** A tool that installs, updates and removes applications by name from a repository, such as winget on Windows, Homebrew on macOS and apt, dnf or Flatpak on Linux. Publishing there means maintaining a manifest or package.
+**Usage:** "Submit a winget manifest so users can install and upgrade with one command."
+**Related:** winget, Homebrew cask, manifest (package manifest), auto-update
+**Plain:** A tool that fetches and updates programs for you when you ask for them by name.
+**Simple:** A grocery delivery list: write the item, and someone brings it and replaces it when it's old.
+
+### app store (store distribution)
+**Meaning:** A curated marketplace, such as the Microsoft Store, Mac App Store or Flathub, that reviews, hosts, installs and updates desktop apps. In return apps follow its rules on sandboxing, payments or packaging.
+**Usage:** "The Mac App Store build needs sandboxing, so the global plugin folder won't work there."
+**Related:** store review (certification), sandbox, sideloading (desktop), in-app purchase
+**Plain:** A shop built into the computer where you get programs that have been checked.
+**Simple:** A market with an inspector at the gate: stallholders follow the rules, and shoppers worry less.
+
+### store review (certification)
+**Meaning:** The automated and human checks a store performs before listing an app or update, covering crashes, security, permissions, metadata and policy. Rejections delay releases, so urgent fixes need extra time planned.
+**Usage:** "Certification rejected us for asking for a capability we don't use."
+**Related:** app store (store distribution), manifest (package manifest), permission (OS permission), staged rollout
+**Plain:** The store's inspection before your app is allowed on its shelves.
+**Simple:** A safety check on a toy before a shop is allowed to sell it.
+
+### sideloading (desktop)
+**Meaning:** Installing a packaged app from somewhere other than the official store, for example an MSIX file from a website or company share. The package must be signed with a certificate the machine trusts, and policy can block it.
+**Usage:** "We sideload the internal tool as a signed MSIX, no store needed."
+**Related:** app store (store distribution), Add-AppxPackage, code signing certificate, Microsoft Intune (endpoint management)
+**Plain:** Installing an app directly from a file instead of through the official shop.
+**Simple:** Buying vegetables straight from a farm rather than the supermarket: fine if you trust the farmer.
+
+### manifest (package manifest)
+**Meaning:** A file that describes an application package: identity, version, publisher, files or entry point, required capabilities and integrations. MSIX uses AppxManifest.xml, while Flatpak and winget have their own formats. For MSIX the system reads it to install and run the app correctly.
+**Usage:** "The file association goes in the manifest, not in registry code."
+**Related:** MakeAppx (MSIX Packaging Tool), permission (OS permission), file association, capability
+**Plain:** The app's information sheet that tells the computer what it is and what it needs.
+**Simple:** The packing slip in a parcel listing who sent it and what's inside.
+
+### install directory (destination folder)
+**Meaning:** The folder where a program's files are placed, such as under Program Files or a per-user programs folder. An app should treat it as read-only at runtime and write user data elsewhere.
+**Usage:** "We crash for standard users because we write the config into the install directory."
+**Related:** per-user install, ProgramData (shared app data), temp folder (TEMP variable, setup extraction), AppData
+**Plain:** The place on your disk where the program itself lives.
+**Simple:** A printed manual stays on the shelf unchanged, and your notes go in your own notebook.
+
+### custom install (feature selection)
+**Meaning:** A setup option that lets users choose which components, shortcuts or integrations to install and where. Each combination needs testing, so offer few choices and a sensible default.
+**Usage:** "Make the shell extension optional under custom install."
+**Related:** setup program (setup.exe, installer), component (MSI component, KeyPath), install directory (destination folder), silent install
+**Plain:** You pick which parts of the program to install instead of taking the standard set.
+**Simple:** Ordering a pizza and choosing toppings rather than taking the house special.
+
+### temp folder (TEMP variable, setup extraction)
+**Meaning:** The directory named by the TEMP variable where installers often unpack their payload before copying it into place. A full or restricted temp folder, or security software blocking execution there, can make setup fail.
+**Usage:** "Setup fails on their machine because policy blocks running executables from the temp folder."
+**Related:** setup program (setup.exe, installer), environment variable, WDAC and AppLocker (App Control for Business), install directory (destination folder)
+**Plain:** A scratch space where a setup program unpacks things for a short while.
+**Simple:** The hallway floor where you unpack boxes before putting everything in its cupboard.
+
+### reboot required (exit code 3010)
+**Meaning:** Windows Installer's code 3010 means the installation succeeded but a restart is needed to finish, often because a file was in use. Deployment scripts should treat it as success and schedule the reboot.
+**Usage:** "The pipeline marks it failed, but 3010 just means reboot required."
+**Related:** exit code, silent install, error 1603 (fatal error during installation), Microsoft Configuration Manager (SCCM, MECM)
+**Plain:** The program installed fine, but the computer must restart before everything is in place.
+**Simple:** New paint is on the wall, but the room is only ready after you close up and let it dry.
+
+### error 1603 (fatal error during installation)
+**Meaning:** A generic Windows Installer failure code with many possible causes, such as missing permissions, a failing custom action or files in use. A verbose log usually shows the real one near the first "Return value 3".
+**Usage:** "1603 tells us nothing, run msiexec with /l*v and search the log for Return value 3."
+**Related:** msiexec, MSI tables (InstallExecuteSequence), logging (app log file), custom action
+**Plain:** The installer's way of saying "something went badly wrong", without saying what.
+**Simple:** A car's single warning light: it tells you to look under the hood, not which part failed.
+
+### another installation is already in progress (error 1618)
+**Meaning:** Windows Installer runs only one installation transaction at a time, so a second MSI started meanwhile fails with code 1618. Waiting for the other setup or update to finish, or retrying later, resolves it.
+**Usage:** "The deployment hit 1618 because an update was installing, add a retry."
+**Related:** msiexec, silent install, exit code, reboot required (exit code 3010)
+**Plain:** Your computer is already installing something, so the new installation has to wait its turn.
+**Simple:** A single-lane car wash: the next car can't drive in until the one inside has left.
+
+### ProgramData (shared app data)
+**Meaning:** The Windows folder, usually C:\ProgramData, for data shared by all users, such as machine-wide settings or caches. Installers must set permissions deliberately, since loose ones let any user tamper with files a privileged service reads.
+**Usage:** "Put the shared license file in ProgramData and lock down who can modify it."
+**Related:** per-user install, install directory (destination folder), AppData, access control list
+**Plain:** A Windows folder for information that every account on the computer uses.
+**Simple:** The notice board in a shared house, as opposed to the drawer in your own room.
+
+### Orca (MSI editor)
+**Meaning:** A Microsoft tool from the Windows SDK that opens MSI files as tables so they can be inspected and edited, and can create transforms (MST files) that customize an installation without changing the original.
+**Usage:** "Open the MSI in Orca and check the Property table for the switch you need."
+**Related:** MSI tables (InstallExecuteSequence), transform file, Windows SDK, component (MSI component, KeyPath)
+**Plain:** A tool for looking inside a Windows install package and changing its settings.
+**Simple:** Opening the back of a clock to see the wheels and adjust one.
+
+### MSI tables (InstallExecuteSequence)
+**Meaning:** The database tables inside an MSI package that describe files, components, properties and actions. InstallExecuteSequence lists which actions run during the actual installation, in what order and under which conditions.
+**Usage:** "The custom action is scheduled too early in InstallExecuteSequence, the files aren't there yet."
+**Related:** Orca (MSI editor), component (MSI component, KeyPath), custom action, msiexec
+**Plain:** An MSI (Microsoft installer package) holds lists that tell Windows what to install and in which order.
+**Simple:** A moving company's spreadsheet: one sheet of items, one of rooms, one of the order of jobs.
+
+### component (MSI component, KeyPath)
+**Meaning:** The smallest unit Windows Installer installs, repairs and removes: a group of files or registry values with a GUID. Its KeyPath is the one resource checked to decide whether the component is present.
+**Usage:** "Don't share a component GUID between two files in different folders, repair and uninstall will misbehave."
+**Related:** MSI tables (InstallExecuteSequence), GUID, WiX Toolset, custom install (feature selection)
+**Plain:** One tracked bundle inside a Windows installer. One item in it stands for the whole bundle when Windows checks it's there.
+**Simple:** A first aid kit counted by its box: if the box is on the shelf, it's assumed the kit is there.
+
+### Advanced Installer (InstallShield)
+**Meaning:** Advanced Installer is a commercial tool with a graphical designer for building Windows installers such as MSI, EXE and MSIX, without writing all the authoring by hand. InstallShield is a long-established alternative in the same role.
+**Usage:** "The project file is from Advanced Installer, open it there instead of editing the MSI."
+**Related:** setup program (setup.exe, installer), WiX Toolset, Inno Setup, MSI tables (InstallExecuteSequence)
+**Plain:** Programs, mostly paid, that help developers create the setup file you run to install their app.
+**Simple:** A greeting card maker with templates and buttons, instead of drawing each card from scratch.
+
+### MakeAppx (MSIX Packaging Tool)
+**Meaning:** MakeAppx is a Windows SDK command-line tool that packs a folder with a manifest into an MSIX or unpacks one. The MSIX Packaging Tool is a separate app that converts existing installers by recording what they change.
+**Usage:** "Run MakeAppx on the staged folder, then sign the package with SignTool."
+**Related:** manifest (package manifest), Add-AppxPackage, SignTool, sideloading (desktop)
+**Plain:** Tools that wrap an app's files into Microsoft's modern package format.
+**Simple:** One tool boxes up items you've already laid out; the other watches someone set up a room and boxes that.
+
+### Add-AppxPackage
+**Meaning:** A PowerShell cmdlet that installs or updates an MSIX or APPX package for the current user. It fails if the signing certificate isn't trusted or a required dependency is missing.
+**Usage:** "Run Add-AppxPackage on the test build and check the error if the certificate isn't trusted."
+**Related:** sideloading (desktop), MakeAppx (MSIX Packaging Tool), manifest (package manifest), Get-AppxPackage
+**Plain:** A typed Windows command that installs an app package file.
+**Simple:** Telling a helper "put this one on my shelf", and they refuse if the seal looks wrong.
+
+### pkgbuild and productbuild
+**Meaning:** Apple's command-line tools for macOS installer packages. pkgbuild creates a component package from files and scripts, and productbuild combines packages into a distributable installer with requirements and screens. Both can sign with an installer certificate.
+**Usage:** "Build the component with pkgbuild, wrap it with productbuild and notarize the result."
+**Related:** PKG installer, notarization, Developer ID Installer certificate, hdiutil
+**Plain:** Two Apple tools that make the step-by-step installer files for Macs.
+**Simple:** One tool packs each box, the other puts the boxes into one delivery with a cover sheet.
+
+### create-dmg (drag to Applications window)
+**Meaning:** Scripts that build a macOS disk image with a styled window, typically showing the app icon beside a shortcut to Applications over a background picture. The finished image is then signed and notarized as needed.
+**Usage:** "Use create-dmg so the window shows the arrow to Applications."
+**Related:** hdiutil, Applications folder (/Applications), notarization, app bundle
+**Plain:** A helper that makes the familiar Mac download window where you drag the app into your apps folder.
+**Simple:** A gift box that opens with an arrow saying "put this over there".
+
+### hdiutil
+**Meaning:** The macOS command-line tool for disk images. It creates DMG files from folders, attaches and detaches them, and converts between formats, for example to a compressed read-only image for release.
+**Usage:** "Convert the writable image to compressed with hdiutil before signing."
+**Related:** create-dmg (drag to Applications window), DMG, codesign, pkgbuild and productbuild
+**Plain:** A built-in Mac command for making and opening the virtual disks that apps often come in.
+**Simple:** Packing files into a virtual USB stick you can send as a single file.
+
+### Applications folder (/Applications)
+**Meaning:** The standard location for installed Mac apps. Running an app from the disk image or Downloads can trigger app translocation, where macOS runs it from a temporary read-only path and self-updating fails, so apps prompt users to move it.
+**Usage:** "The updater fails because they never dragged it into Applications."
+**Related:** app bundle, Gatekeeper, app translocation, create-dmg (drag to Applications window)
+**Plain:** The main folder on a Mac where your programs belong.
+**Simple:** Unpack the new kettle onto the counter; used from inside the delivery box, it only gets in the way.
+
+### linuxdeploy (appimagetool)
+**Meaning:** linuxdeploy collects an application's binaries, libraries, icon and desktop file into an AppDir, and appimagetool turns an AppDir into a single AppImage. Building on an older distribution helps it run on more systems.
+**Usage:** "linuxdeploy missed the Qt plugins, add the Qt plugin to the build."
+**Related:** AppImage, AppDir, desktop entry file, glibc
+**Plain:** Tools that gather everything a Linux program needs into one file you can just run.
+**Simple:** Packing a picnic basket with your own plates and cutlery so it works wherever you sit down.
+
+### fpm (nfpm)
+**Meaning:** Tools that produce Linux packages such as deb and rpm from a set of files without writing full distribution packaging. fpm converts from many input types, and nfpm is a small Go tool driven by a YAML file.
+**Usage:** "Add an nfpm config and the pipeline emits both deb and rpm."
+**Related:** deb package, rpm package, package manager (desktop apps), release pipeline (build, sign, notarize, publish)
+**Plain:** Helpers that wrap your program into the package formats different Linux systems use.
+**Simple:** One batch of soup poured into jars for one shop and cartons for another.
+
+### unmet dependencies (broken packages)
+**Meaning:** A Linux package manager error meaning packages the app requires can't be installed in a compatible version, often because the package was built for another release or a third-party repository conflicts.
+**Usage:** "The deb fails with unmet dependencies on the older release, it wants a newer libc."
+**Related:** package manager (desktop apps), distro fragmentation (packaging for many distros), shared library, Flatpak
+**Plain:** The program needs other pieces that your system doesn't have in the right version.
+**Simple:** A lamp that needs a bulb type your local shops don't sell.
+
+### Flatpak permission override (Flatseal)
+**Meaning:** Changing what a Flatpak app may access, such as folders, devices or the network, beyond or below what its manifest requests. Users do it with the flatpak override command or the Flatseal app.
+**Usage:** "If it can't see your external drive, add a filesystem override in Flatseal."
+**Related:** Flatpak, sandbox, XDG Desktop Portal, permission (OS permission)
+**Plain:** You can loosen or tighten what a packaged Linux app is allowed to touch on your computer.
+**Simple:** Changing which rooms a house guest's key opens.
+
+### snapd (snap refresh)
+**Meaning:** The background service that installs snap packages and updates them automatically. snap refresh updates on demand or shows and changes refresh behavior, such as holding updates, so app makers can't assume users stay on one version.
+**Usage:** "The app updated itself overnight, snapd refreshed it from the stable channel."
+**Related:** Snap package, release channel, auto-update, daemon (background process)
+**Plain:** A helper on Linux that installs certain apps and keeps them up to date by itself.
+**Simple:** A milk delivery that swaps in fresh bottles without you ordering.
+
+### framework-dependent deployment
+**Meaning:** Publishing a .NET app without the runtime, so the target machine must have a compatible .NET runtime installed. Downloads are small and the runtime is serviced centrally, unlike self-contained deployment, which bundles it.
+**Usage:** "Ship it framework-dependent and let the installer check for the desktop runtime."
+**Related:** self-contained deployment, .NET Desktop Runtime, single-file publish, system requirements
+**Plain:** The app stays small because it relies on a shared component already on the computer.
+**Simple:** A toy sold without batteries: lighter box, but you need batteries at home.
+
+### trimming (IL trimming, PublishTrimmed)
+**Meaning:** A .NET publish step that removes code the app appears not to use, shrinking self-contained builds. Code reached only through reflection can be removed by mistake, and WPF and WinForms don't fully support it.
+**Usage:** "The settings fail to load after enabling PublishTrimmed, the serializer uses reflection."
+**Related:** framework-dependent deployment, self-contained deployment, reflection, Native AOT
+**Plain:** Leaving unused parts out of the program so the download is smaller.
+**Simple:** Packing only the tools this job needs, with the risk of leaving behind one you call for unexpectedly.
+
+### code obfuscation (.NET obfuscator)
+**Meaning:** Transforming a compiled app, by renaming symbols or encrypting strings, so decompiled code is harder to read. .NET assemblies decompile very readably, but obfuscation only slows people down and cannot protect secrets.
+**Usage:** "Obfuscate the licensing code if you like, but keep the keys on the server."
+**Related:** embedded secrets (API key in app), decompiler, software cracking (keygen, patched binary), trimming (IL trimming, PublishTrimmed)
+**Plain:** Scrambling a program's insides so others have a harder time understanding them.
+**Simple:** Writing a recipe with code names for ingredients: still cookable, just tedious to figure out.
+
+### deployment (software deployment)
+**Meaning:** In desktop work, getting an application and its updates onto many company computers, usually silently through a management tool. It relies on predictable command-line switches, exit codes and a reliable way to detect the installed version.
+**Usage:** "IT needs a silent switch and a detection rule before they can plan the deployment."
+**Related:** silent install, Microsoft Intune (endpoint management), Microsoft Configuration Manager (SCCM, MECM), golden image (reference image)
+**Plain:** Rolling a program out to all the computers in an organization without visiting each one.
+**Simple:** Sending the new staff handbook to every desk overnight instead of asking each person to fetch it.
+
+### Microsoft Configuration Manager (SCCM, MECM)
+**Meaning:** Microsoft's on-premises system for managing Windows computers, including pushing applications and updates to device groups. An app is packaged with install and uninstall commands and a detection method.
+**Usage:** "The SCCM package shows failed because the detection method looks for the old version."
+**Related:** Microsoft Intune (endpoint management), deployment (software deployment), silent install, golden image (reference image)
+**Plain:** A tool IT departments use to install and update software on many office PCs at once.
+**Simple:** A central heating control that sets every radiator in the building from one room.
+
+### Microsoft Intune (endpoint management)
+**Meaning:** Microsoft's cloud service for managing company devices. It enforces settings and deploys apps, including Win32 apps wrapped as .intunewin files with silent commands, return codes and detection rules.
+**Usage:** "Wrap the installer for Intune and map exit code 3010 to soft reboot."
+**Related:** Microsoft Configuration Manager (SCCM, MECM), deployment (software deployment), silent install, reboot required (exit code 3010)
+**Plain:** An online control center where a company sets up its computers and phones and sends them apps.
+**Simple:** A school office that can update every loaned tablet without collecting them.
+
+### golden image (reference image)
+**Meaning:** A prepared Windows installation with settings and common applications, captured and copied to many machines. Apps that create unique IDs or activate on first run must not bake that state into the image.
+**Usage:** "All the cloned PCs report the same machine ID, the app was launched before capturing the golden image."
+**Related:** Sysprep, deployment (software deployment), machine fingerprint (hardware ID, HWID), virtual machine snapshots (test VM)
+**Plain:** One carefully set up computer that is copied to all the others.
+**Simple:** A master key blank cut once, from which every office copy is made.
+
+### download page (OS detection)
+**Meaning:** The web page where users get the app, which guesses the visitor's system to highlight the matching installer while still listing all others. Processor type is often not reliably detectable, especially Apple silicon versus Intel.
+**Usage:** "Don't hide the other builds, the download page guesses wrong for ARM users."
+**Related:** user agent, CPU architecture, checksum, setup program (setup.exe, installer)
+**Plain:** The website where you fetch a program, which tries to offer the right version for your computer.
+**Simple:** A shoe shop clerk guessing your size on sight, but still letting you pick another.

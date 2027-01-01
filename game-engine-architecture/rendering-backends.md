@@ -676,3 +676,528 @@
 **Related:** graphics abstraction layer, bgfx, wgpu, command list
 **Plain:** A part of a popular free game library that draws modern graphics on many systems with much less preparation.
 **Simple:** A semi-automatic camera: more control than a phone, less fiddling than a studio setup.
+
+### renderer (rendering engine)
+**Meaning:** The engine subsystem that takes the camera, objects, materials and lights each frame, decides what is visible and issues GPU commands to produce the image.
+**Usage:** "The gameplay code only sets transforms, the renderer decides what actually gets drawn."
+**Related:** graphics API, shader, forward rendering (Forward+), deferred shading (deferred rendering)
+**Plain:** The part of a game that turns the description of the world into the picture on your screen, many times a second.
+**Simple:** A painter who gets a list of what is in the room and where you stand, and paints that view.
+
+### GPU (graphics processing unit)
+**Meaning:** In an engine, the processor that executes draw calls and compute work with thousands of parallel threads. It has its own command queue and often its own memory, and runs behind the CPU, so the renderer must manage uploads and synchronization.
+**Usage:** "The CPU finished the frame long ago, we're waiting on the GPU."
+**Related:** graphics API, shader, GPU timeline (fences, semaphores), CPU-bound and GPU-bound
+**Plain:** The graphics processing unit is a chip built to do many small calculations at once, such as coloring millions of dots on the screen.
+**Simple:** One expert solves hard problems one by one. A whole stadium of helpers can color one square each at the same moment.
+
+### graphics API
+**Meaning:** The programming interface an engine uses to drive the GPU, such as Direct3D, Vulkan, Metal or OpenGL. Engines usually hide the differences behind their own abstraction layer so one renderer can target several platforms.
+**Usage:** "The bug only shows up on the Vulkan backend, so compare it with the Direct3D path."
+**Related:** graphics driver (GPU driver), renderer (rendering engine), feature level (graphics feature tier), shader
+**Plain:** An API, or application programming interface, here is the agreed set of commands a game uses to ask the graphics chip to draw.
+**Simple:** A remote control: you press standard buttons and do not need to know the electronics inside the television.
+
+### graphics driver (GPU driver)
+**Meaning:** Software from the GPU vendor or platform that translates graphics API calls and shaders into what the hardware runs. Bugs and differences between versions cause many crashes and glitches that only some players see.
+**Usage:** "Log the driver version in crash reports, half of these come from one old release."
+**Related:** graphics API, driver shader cache, shader compilation stutter (PSO hitch), GPU (graphics processing unit)
+**Plain:** The translator program between the game and the graphics chip. An outdated one can cause strange pictures or crashes.
+**Simple:** An interpreter between two people: if they mistranslate a phrase, the instructions come out wrong even though both sides did fine.
+
+### shader
+**Meaning:** A small program that runs on the GPU, for example once per vertex, once per pixel or across a block of compute threads. Engines build materials and effects from shaders and compile them for each target platform.
+**Usage:** "The water looks flat because the shader ignores the normal map."
+**Related:** vertex shader, pixel shader (fragment shader), compute shader (GPU compute), material
+**Plain:** A small program on the graphics chip that decides how things look, such as shiny metal or rippling water.
+**Simple:** A recipe card followed by thousands of cooks at once, each finishing one tiny part of the picture.
+
+### vertex shader
+**Meaning:** The GPU program run for each vertex that transforms its position from model space toward the screen and passes values such as normals and UVs on. It also does skinning and wind sway.
+**Usage:** "Animate the grass in the vertex shader instead of updating the mesh on the CPU."
+**Related:** pixel shader (fragment shader), vertex, vertex layout (input layout, vertex format), rasterization
+**Plain:** A program that places every corner point of a 3D object where it should appear on screen.
+**Simple:** A tent crew putting each peg in the right spot before the fabric is stretched between them.
+
+### pixel shader (fragment shader)
+**Meaning:** The GPU program run for each fragment produced by rasterization, which computes its color and other outputs from textures, material values and lights. Its cost grows with the number of pixels covered.
+**Usage:** "Halving the resolution doubles the frame rate, so the pixel shader is the problem."
+**Related:** vertex shader, fragment (pixel candidate), fill rate (pixel-bound), overdraw
+**Plain:** A program that picks the color of each dot on the screen. More dots or fancier lighting means more work.
+**Simple:** Coloring a picture square by square, checking the light and the material for each one.
+
+### compute shader (GPU compute)
+**Meaning:** A GPU program outside the drawing stages that reads and writes buffers and textures freely. Engines use it for particles, culling, skinning, post-processing and other work that splits into many similar pieces.
+**Usage:** "Move the particle update to a compute shader and the CPU is off the hook."
+**Related:** compute dispatch (thread group, workgroup), GPU thread and wave (wavefront, warp, lane), shader
+**Plain:** A program that uses the graphics chip for general number crunching, not just drawing, such as moving millions of sparks.
+**Simple:** Borrowing the painters' large team to sort the mail, because sorting is also many small, similar jobs.
+
+### compute dispatch (thread group, workgroup)
+**Meaning:** The command that launches a compute shader over a 3D grid of thread groups (workgroups in Vulkan). The shader declares the group size, and threads within a group can share fast memory and synchronize.
+**Usage:** "Round up the dispatch count, or the last few rows of the image are never processed."
+**Related:** compute shader (GPU compute), GPU thread and wave (wavefront, warp, lane), GPU stall (pipeline bubble)
+**Plain:** The order that starts a job on the graphics chip, with the workers split into teams of a set size.
+**Simple:** A thousand exam papers handed out in bundles of sixty-four: you need enough bundles, even if the last one is partly empty.
+
+### GPU thread and wave (wavefront, warp, lane)
+**Meaning:** A GPU thread is one lane of work, and a wave (warp, wavefront) is the hardware group of lanes that execute the same instruction together. When lanes take different branches, both paths cost time, which is called divergence.
+**Usage:** "That branch splits the wave, so most lanes sit idle while a few run the expensive path."
+**Related:** compute dispatch (thread group, workgroup), compute shader (GPU compute), GPU (graphics processing unit)
+**Plain:** The graphics chip runs its workers in squads that move in step. If some need to do something different, the others wait.
+**Simple:** A rowing crew pulls together. If half must do another stroke first, the boat does one and then the other.
+
+### geometry and tessellation shaders
+**Meaning:** Optional pipeline stages after the vertex shader. Tessellation subdivides patches into finer triangles, and geometry shaders can emit or drop primitives. Geometry shaders perform poorly on much hardware, so modern renderers often use compute or mesh shaders.
+**Usage:** "Replace the geometry shader for the sparks, it's slow on half our target GPUs."
+**Related:** mesh shader (meshlet, task shader), vertex shader, compute shader (GPU compute)
+**Plain:** Extra steps on the graphics chip that can add detail or new shapes to a 3D object while it is being drawn.
+**Simple:** A sculptor receives a rough block shape and adds finer folds just before it goes on display.
+
+### mesh shader (meshlet, task shader)
+**Meaning:** A newer GPU stage that replaces the vertex and geometry stages with compute-like threads that output small batches of triangles. Meshes are pre-split into meshlets, and an optional task or amplification shader can cull them first.
+**Usage:** "With mesh shaders we cull meshlets on the GPU before any of their triangles are processed."
+**Related:** geometry and tessellation shaders, compute shader (GPU compute), Nanite (virtualized geometry), occlusion culling (Hi-Z culling)
+**Plain:** A newer way for the graphics chip to draw objects in small chunks, and to skip chunks that can't be seen.
+**Simple:** Packing for a trip in small pouches: you leave whole pouches at home instead of deciding sock by sock.
+
+### HLSL (High-Level Shader Language)
+**Meaning:** Microsoft's C-like shader language for Direct3D, also widely compiled to SPIR-V for Vulkan with the DirectX Shader Compiler. Many engines use it as their main shader source.
+**Usage:** "Write the shader once in HLSL and compile it for both the D3D12 and Vulkan builds."
+**Related:** GLSL (OpenGL Shading Language), shader cross-compilation (SPIRV-Cross), Slang (shader language), shader bytecode (compiled shader binary)
+**Plain:** A programming language for the graphics chip, short for High-Level Shader Language, used to describe how surfaces should look.
+**Simple:** Like sheet music: it was written for one orchestra, but others have learned to play from it too.
+
+### GLSL (OpenGL Shading Language)
+**Meaning:** The C-like shader language of OpenGL, OpenGL ES and WebGL, also compiled to SPIR-V for Vulkan. Versions and vendor compilers differ, so shaders need testing on several devices.
+**Usage:** "The GLSL compiles on desktop but fails on the phone because of a missing precision qualifier."
+**Related:** HLSL (High-Level Shader Language), shader cross-compilation (SPIRV-Cross), graphics API
+**Plain:** A programming language for telling the graphics chip how to draw, used with the OpenGL family of graphics commands.
+**Simple:** A recipe written with slightly different kitchens in mind: it usually works, but check it in each one.
+
+### shader bytecode (compiled shader binary)
+**Meaning:** The intermediate binary an engine ships instead of source, such as SPIR-V for Vulkan or DXIL for Direct3D 12. The driver still compiles it into machine code for the specific GPU.
+**Usage:** "We compile to SPIR-V at build time, so a syntax error never reaches the player."
+**Related:** HLSL (High-Level Shader Language), GLSL (OpenGL Shading Language), driver shader cache, shader compilation stutter (PSO hitch)
+**Plain:** A shader, already half translated into a compact form. The graphics driver finishes the translation on the player's machine.
+**Simple:** Flat-pack furniture: the parts are cut at the factory, and final assembly happens in your living room.
+
+### Slang (shader language)
+**Meaning:** An open-source shader language close to HLSL that adds modules, generics and interfaces and compiles to targets such as SPIR-V, DXIL, Metal and CUDA. It is hosted by the Khronos Group.
+**Usage:** "Slang modules let us share the lighting code instead of pasting it through include files."
+**Related:** HLSL (High-Level Shader Language), GLSL (OpenGL Shading Language), shader cross-compilation (SPIRV-Cross)
+**Plain:** A language for writing graphics chip programs that can be turned into versions for different systems and helps keep large projects tidy.
+**Simple:** One master manual, organized in chapters, that is printed in whatever language each customer needs.
+
+### shader cross-compilation (SPIRV-Cross)
+**Meaning:** Producing shader versions for several graphics APIs from one source. A common route compiles to SPIR-V and uses SPIRV-Cross to turn that into GLSL, HLSL or Metal Shading Language.
+**Usage:** "The Metal version comes out of SPIRV-Cross, so don't edit the generated file."
+**Related:** shader bytecode (compiled shader binary), HLSL (High-Level Shader Language), GLSL (OpenGL Shading Language), graphics API
+**Plain:** Writing a graphics program once and having tools rewrite it for each kind of device.
+**Simple:** A recipe converted automatically from cups to grams for a kitchen that only has a scale.
+
+### vertex
+**Meaning:** A single point of a mesh as the renderer sees it: a position plus attributes such as normal, texture coordinates, color and bone weights. A corner with two different normals or UVs is stored as two vertices.
+**Usage:** "The cube has 24 vertices, not 8, because every face needs its own normals."
+**Related:** triangle mesh (mesh, polygon mesh), buffer object (vertex/index buffers), vertex shader, UV coordinates (texture coordinates)
+**Plain:** A corner point of a 3D shape, with notes about its place, direction and where the picture on it belongs.
+**Simple:** A pin on a dressmaker's form: it marks a spot and records which part of the fabric goes there.
+
+### triangle mesh (mesh, polygon mesh)
+**Meaning:** A surface made of connected triangles, defined by vertices and the indices that join them. It is the standard form of geometry in games, because GPUs rasterize triangles and modeling polygons are split into them.
+**Usage:** "The mesh has two million triangles for a doorknob, decimate it before import."
+**Related:** vertex, buffer object (vertex/index buffers), level of detail (LOD), backface culling (winding order)
+**Plain:** The shell of a 3D object, built from many small triangles joined at their edges.
+**Simple:** A paper model folded from lots of little triangles: with enough of them, a ball looks round.
+
+### vertex layout (input layout, vertex format)
+**Meaning:** The description of how each vertex attribute is stored in a buffer: its type, offset, stride and which shader input receives it. A mismatch with the shader or data produces errors or exploded geometry.
+**Usage:** "The mesh turns into spikes because the vertex layout still says the UVs are floats."
+**Related:** buffer object (vertex/index buffers), vertex shader, PSO precaching (shader warmup)
+**Plain:** A map telling the graphics chip which numbers in a long list mean position, color and so on.
+**Simple:** A form with fixed boxes: if you read the phone number box as the age, the results make no sense.
+
+### rasterization
+**Meaning:** The fixed-function GPU step that takes projected triangles and finds which pixel samples each one covers, producing fragments with interpolated values. It is the basis of real-time rendering, often combined with ray tracing for some effects.
+**Usage:** "Tiny triangles waste work in rasterization, that's why the distant LOD matters."
+**Related:** fragment (pixel candidate), vertex shader, pixel shader (fragment shader), depth buffer (z-buffer)
+**Plain:** The step where flat triangles are turned into the colored dots that make up the screen.
+**Simple:** Filling in squares on graph paper to show where a drawn triangle lies.
+
+### fragment (pixel candidate)
+**Meaning:** A candidate value for one pixel or sample, generated when a triangle covers it. It may be discarded by depth, stencil or alpha tests, or blended with what is already there, before anything reaches the screen.
+**Usage:** "The foliage shader discards most fragments, which also hurts early depth testing."
+**Related:** rasterization, pixel shader (fragment shader), depth buffer (z-buffer), overdraw
+**Plain:** A possible color for one dot of the screen, offered by one shape. It only shows if nothing is in front of it.
+**Simple:** Several people apply for one seat, and only the one who passes the checks actually sits in it.
+
+### texture
+**Meaning:** Image-like data in GPU memory that shaders sample, holding colors or other values such as normals, roughness or lookup tables. Engines compress textures and stream their mip levels to fit memory budgets.
+**Usage:** "That rock texture is 8K and uncompressed, it's eating the whole memory budget."
+**Related:** mipmaps (mip levels), UV coordinates (texture coordinates), texture filtering (bilinear, anisotropic), material
+**Plain:** A picture wrapped onto a 3D object, or a grid of numbers that tells the graphics chip how each spot should look.
+**Simple:** Wallpaper on a plain wall: the wall stays flat, but it now looks like brick.
+
+### mipmaps (mip levels)
+**Meaning:** A chain of precomputed, successively half-sized copies of a texture. The GPU picks a level that matches the on-screen size, which reduces shimmering and memory bandwidth at about a third more storage.
+**Usage:** "The distant floor shimmers because that texture was imported without mipmaps."
+**Related:** texture, texture filtering (bilinear, anisotropic), level of detail (LOD), virtual texturing (sparse texture streaming)
+**Plain:** Smaller ready-made copies of a picture, used when an object is far away so it looks calm and loads faster.
+**Simple:** A large poster and a postcard of the same image: from across the street, the postcard's detail is all you could see anyway.
+
+### texture filtering (bilinear, anisotropic)
+**Meaning:** The rule for reading a texture between its texels. Bilinear blends four neighbors, trilinear also blends two mip levels, and anisotropic takes extra samples to keep surfaces seen at a steep angle sharp.
+**Usage:** "The road gets blurry toward the horizon, turn on anisotropic filtering."
+**Related:** texture, mipmaps (mip levels), UV coordinates (texture coordinates)
+**Plain:** How the game smooths a picture that is stretched or tilted, so it doesn't look blocky or blurry.
+**Simple:** Enlarging a small photo: you can show hard square blocks or blend the neighboring colors softly.
+
+### UV coordinates (texture coordinates)
+**Meaning:** Two-dimensional coordinates stored per vertex that map a point of the mesh to a point in a texture. They are interpolated across each triangle, and unwrapping a model creates them.
+**Usage:** "The logo is mirrored on the left sleeve because the UVs overlap."
+**Related:** texture, vertex, light baking (lightmap), triangle mesh (mesh, polygon mesh)
+**Plain:** Numbers that say which spot of a flat picture goes onto which spot of a 3D object.
+**Simple:** A sewing pattern: marks on the flat fabric show where each piece ends up on the finished shirt.
+
+### depth buffer (z-buffer)
+**Meaning:** A screen-sized buffer storing the depth of the closest surface so far at each pixel. A new fragment is kept only if it passes the depth test, so objects can be drawn in any order and still overlap correctly.
+**Usage:** "Transparent glass shouldn't write to the depth buffer, or things behind it vanish."
+**Related:** z-fighting (depth fighting), reversed-Z (reverse depth), depth prepass (early Z), fragment (pixel candidate)
+**Plain:** The game keeps a note for every screen dot of how near the thing drawn there is, so close things cover far ones.
+**Simple:** For each seat in a photo you remember only the nearest person, and anyone behind them stays hidden.
+
+### z-fighting (depth fighting)
+**Meaning:** Flickering stripes where two surfaces lie at almost the same depth, so limited depth precision makes either one win from pixel to pixel. Separating the surfaces, a depth bias, a farther near plane or reversed-Z help.
+**Usage:** "The road decal is z-fighting with the ground, give it a depth bias."
+**Related:** depth buffer (z-buffer), reversed-Z (reverse depth), depth prepass (early Z)
+**Plain:** Two overlapping surfaces flicker because the game can't decide which one is in front.
+**Simple:** Two stickers placed in exactly the same spot in a drawing program, each trying to be on top.
+
+### reversed-Z (reverse depth)
+**Meaning:** Mapping the near plane to depth 1 and the far plane to 0, usually with a floating point depth buffer. The float format's fine precision near zero then offsets the perspective crowding, greatly reducing z-fighting at distance.
+**Usage:** "After switching to reversed-Z we flipped the depth compare and cleared to zero."
+**Related:** depth buffer (z-buffer), z-fighting (depth fighting), depth prepass (early Z)
+**Plain:** A trick that counts distance backwards inside the graphics chip, which makes far objects sort much more accurately.
+**Simple:** A ruler with very fine marks at one end: you turn it around so the fine end measures where you struggle most.
+
+### depth prepass (early Z)
+**Meaning:** Drawing opaque geometry to the depth buffer first with cheap shaders, then shading only the fragments that match it. It cuts wasted pixel work but processes the geometry twice, so it pays off mainly with heavy shading and much overlap.
+**Usage:** "The depth prepass costs more than it saves in the desert level, there's hardly any overlap."
+**Related:** depth buffer (z-buffer), overdraw, pixel shader (fragment shader), occlusion culling (Hi-Z culling)
+**Plain:** The game first notes what is in front everywhere, and only then spends effort coloring those visible parts.
+**Simple:** Before painting a stage set, you check which boards the audience can see and paint only those.
+
+### overdraw
+**Meaning:** Shading the same screen pixel more than once in a frame because surfaces are layered on top of each other. Transparent effects such as smoke and foliage are typical causes, since they can't rely on the depth test to skip work.
+**Usage:** "The explosion tanks the frame rate because of overdraw from all those big smoke quads."
+**Related:** fill rate (pixel-bound), depth prepass (early Z), render queue (render order), pixel shader (fragment shader)
+**Plain:** The same spot on the screen gets painted again and again, which wastes time.
+**Simple:** Painting a wall blue, then green, then white: only the last coat is seen, but you paid for all three.
+
+### fill rate (pixel-bound)
+**Meaning:** How many pixels or samples a GPU can process and write per second. A frame is fill or pixel bound when its time grows with resolution and overlap rather than with the amount of geometry.
+**Usage:** "Lower the render scale, and if the frame time drops we're pixel-bound."
+**Related:** overdraw, render scale (internal resolution), CPU-bound and GPU-bound, pixel shader (fragment shader)
+**Plain:** There is a limit to how many screen dots the graphics chip can color each second. Big, layered images hit it.
+**Simple:** A house painter covers only so many square meters an hour, however simple the shape of the room.
+
+### back buffer and front buffer
+**Meaning:** The front buffer is the image the display is currently reading, and the back buffer is the one the renderer draws into. Swapping them after a frame is done keeps half-drawn pictures off the screen.
+**Usage:** "Don't read last frame from the back buffer, its contents aren't guaranteed."
+**Related:** present (buffer swap), screen tearing, render target (offscreen texture)
+**Plain:** The game paints the next picture out of sight while you look at the current one, then swaps them.
+**Simple:** A sign painter prepares the new board in the back room and hangs it only when it's finished.
+
+### present (buffer swap)
+**Meaning:** The call that hands a finished back buffer to the display system to be shown. Its sync mode decides whether it waits for the display's refresh, which affects tearing, latency and frame pacing.
+**Usage:** "Most of that CPU time in present is just waiting for vsync."
+**Related:** back buffer and front buffer, screen tearing, variable refresh rate (VRR, G-Sync, FreeSync)
+**Plain:** The moment the game says the picture is done and asks for it to appear on screen.
+**Simple:** A waiter lifts the finished plate onto the pass: cooking is over and it is on its way to the table.
+
+### screen tearing
+**Meaning:** A visible horizontal split where the display shows parts of two or more frames at once, because the buffer changed during a refresh. Vertical sync or variable refresh rate prevents it.
+**Usage:** "Players report tearing in fullscreen, so check that vsync is actually applied."
+**Related:** present (buffer swap), back buffer and front buffer, variable refresh rate (VRR, G-Sync, FreeSync)
+**Plain:** The picture looks cut and shifted in the middle, because the screen switched images while still drawing one.
+**Simple:** Someone swaps the page while you are photocopying it, so the copy's top and bottom don't match.
+
+### variable refresh rate (VRR, G-Sync, FreeSync)
+**Meaning:** Display technology where the screen refreshes when a new frame arrives, within a supported range, instead of at a fixed rate. It reduces tearing and stutter, but engines should still aim for even frame pacing and stay within the range.
+**Usage:** "With VRR on, the drop to 50 frames is barely noticeable."
+**Related:** screen tearing, present (buffer swap), frame generation (interpolated frames)
+**Plain:** The screen waits until the game's next picture is ready, which makes motion look smoother. G-Sync and FreeSync are brand names for it.
+**Simple:** A bus driver who leaves when the passenger is aboard, not strictly by the clock, within reasonable limits.
+
+### frame generation (interpolated frames)
+**Meaning:** A technique where the GPU creates extra frames from rendered ones, using motion vectors and optical flow, to raise the displayed frame rate. It does not make the game read input faster and can add latency and artifacts around the UI.
+**Usage:** "Draw the HUD after frame generation, otherwise the text warps."
+**Related:** motion vectors (velocity buffer), temporal anti-aliasing (TAA), ghosting (temporal artifact), render scale (internal resolution)
+**Plain:** The graphics chip invents in-between pictures to make motion look smoother. The game itself does not react any quicker.
+**Simple:** Adding drawn in-between pages to a flipbook: it flows better, but the story doesn't move ahead any sooner.
+
+### forward rendering (Forward+)
+**Meaning:** A rendering path that computes lighting while each object is drawn. Forward+ first assigns lights to screen tiles or clusters, so each pixel only loops over nearby lights. It handles MSAA and transparency more easily than deferred.
+**Usage:** "For the VR build we use Forward+, we want MSAA and we only have a few dozen lights."
+**Related:** deferred shading (deferred rendering), depth prepass (early Z), visibility buffer, material
+**Plain:** Each object is lit as it is painted. A smarter version first notes which lamps reach which part of the screen.
+**Simple:** A painter finishes each object with its light and shadow right away, checking only the lamps near it.
+
+### deferred shading (deferred rendering)
+**Meaning:** A rendering path that first writes surface data such as normals, color and roughness into a set of screen buffers (the G-buffer), then computes lighting per pixel. Many lights become cheaper, but transparency needs a separate pass.
+**Usage:** "The glass is drawn in a forward pass after the deferred lighting."
+**Related:** forward rendering (Forward+), visibility buffer, render target (offscreen texture), ambient occlusion (SSAO)
+**Plain:** The game first notes what each screen dot is made of, then adds the light in a second step.
+**Simple:** Sketch the whole scene with labels like wood or metal first, then shine the lamps over the finished sketch.
+
+### visibility buffer
+**Meaning:** A rendering approach that first stores only which triangle and instance covers each pixel. A later pass fetches the vertex data and evaluates materials once per visible pixel, which suits scenes full of tiny triangles.
+**Usage:** "With a visibility buffer the material cost no longer explodes on the dense foliage."
+**Related:** deferred shading (deferred rendering), Nanite (virtualized geometry), overdraw, material
+**Plain:** The game first notes only which shape is seen at each dot, and works out how it looks afterwards.
+**Simple:** At a crowded event you collect only name tags at the door and look up the details later, once per guest.
+
+### render queue (render order)
+**Meaning:** The order in which the renderer draws groups of objects, typically opaque first roughly front to back, then cut-outs, then sky, then transparent surfaces back to front, then UI.
+**Usage:** "The glass disappears behind the water, check which render queue each material uses."
+**Related:** overdraw, depth buffer (z-buffer), draw call batching (static and dynamic batching), material
+**Plain:** The game draws things in a set order, because see-through objects only look right if what is behind them is painted first.
+**Simple:** Stacking layers in a collage: background first, then the figures, and the clear film goes on top.
+
+### draw call batching (static and dynamic batching)
+**Meaning:** Combining many objects that share a material into fewer draw calls to save CPU time. Static batching merges fixed geometry ahead of time or at load, and dynamic batching merges small moving meshes each frame.
+**Usage:** "The fences share one material, so batching drops the draw calls from hundreds to a handful."
+**Related:** CPU-bound and GPU-bound, material, 2D renderer (sprite batcher), render queue (render order)
+**Plain:** Instead of asking the graphics chip to draw each item separately, the game sends similar items together.
+**Simple:** Taking all your parcels to the post office in one trip instead of one trip per parcel.
+
+### CPU-bound and GPU-bound
+**Meaning:** Which processor currently limits the frame rate. A CPU-bound game waits on game logic, physics or draw submission, and a GPU-bound one on rendering work. Profiling both timelines tells you where optimizing will actually help.
+**Usage:** "Resolution makes no difference, so we're CPU-bound."
+**Related:** fill rate (pixel-bound), GPU stall (pipeline bubble), draw call batching (static and dynamic batching), GPU timeline (fences, semaphores)
+**Plain:** Either the main processor or the graphics chip is the slower one and holds the game back. Speeding up the other one won't help.
+**Simple:** A bakery with a fast mixer and a slow oven: buying a faster mixer won't produce more bread.
+
+### GPU stall (pipeline bubble)
+**Meaning:** Time where the GPU or parts of it sit idle, waiting for the CPU to submit work, for memory, or for a barrier that forces earlier work to finish. Overly broad barriers are a common cause.
+**Usage:** "The GPU trace has a gap after the shadow pass, that barrier is waiting on far too much."
+**Related:** GPU timeline (fences, semaphores), CPU-bound and GPU-bound, compute dispatch (thread group, workgroup)
+**Plain:** The graphics chip is standing around waiting when it could be working, so frames take longer.
+**Simple:** A builder with nothing to do because the bricks haven't arrived or the mortar must dry first.
+
+### frustum culling
+**Meaning:** Skipping objects that lie entirely outside the camera's view volume, the frustum, by testing their bounding volumes before they are sent to be drawn. It is cheap and nearly always on.
+**Usage:** "The mesh vanishes at the screen edge because its bounds are wrong for frustum culling."
+**Related:** occlusion culling (Hi-Z culling), backface culling (winding order), bounding volume hierarchy (BVH), level of detail (LOD)
+**Plain:** The game doesn't bother drawing things that are out of the camera's view, such as anything behind you.
+**Simple:** A photographer only tidies what will be inside the frame and ignores the mess beside the camera.
+
+### occlusion culling (Hi-Z culling)
+**Meaning:** Skipping objects hidden behind other geometry. It can use precomputed visibility, GPU queries or a hierarchical depth buffer (Hi-Z) to test bounding boxes against what is already drawn.
+**Usage:** "Occlusion culling saves a lot indoors, the walls hide most of the building."
+**Related:** frustum culling, depth buffer (z-buffer), mesh shader (meshlet, task shader), overdraw
+**Plain:** The game skips drawing things you couldn't see anyway because something solid is in front of them.
+**Simple:** You don't need to set the table in a room whose door stays closed during the visit.
+
+### backface culling (winding order)
+**Meaning:** Discarding triangles that face away from the camera, judged by whether their vertices appear clockwise or counterclockwise on screen. It roughly halves pixel work on closed meshes, and a wrong winding order makes surfaces vanish.
+**Usage:** "The imported model looks inside out, the mirroring flipped its winding order."
+**Related:** frustum culling, triangle mesh (mesh, polygon mesh), rasterization
+**Plain:** The game skips the back sides of surfaces, which you can't see on a solid object.
+**Simple:** When you look at a closed box, there is no need to paint the inside faces.
+
+### level of detail (LOD)
+**Meaning:** Using simpler versions of a model, material or effect when it is small on screen or far away. Engines switch by screen size or distance, saving vertex, shading and memory cost with little visible difference.
+**Usage:** "The distant trees still use the full mesh, set up the LOD chain."
+**Related:** LOD popping (dithered LOD transition), impostor (billboard LOD), mipmaps (mip levels), Nanite (virtualized geometry)
+**Plain:** Faraway objects are drawn in less detail, because you couldn't tell the difference anyway.
+**Simple:** From a plane, a house is a small box. Only when you walk up do you see the window frames.
+
+### LOD popping (dithered LOD transition)
+**Meaning:** The visible jump when an object switches between detail levels. Engines hide it by tuning switch distances, adding hysteresis, or cross-fading both versions with a dither pattern that TAA smooths.
+**Usage:** "The rocks pop as you walk up, turn on the dithered transition."
+**Related:** level of detail (LOD), impostor (billboard LOD), temporal anti-aliasing (TAA)
+**Plain:** You notice an object suddenly change shape as you get closer. Games fade between the versions to hide it.
+**Simple:** A slideshow that fades from one photo to the next instead of jumping.
+
+### impostor (billboard LOD)
+**Meaning:** A flat card showing a pre-rendered picture of a 3D object, turned toward the camera and used at long distance. Better versions store views from several angles so lighting and shape still look plausible.
+**Usage:** "Beyond 300 meters the forest is just impostors."
+**Related:** level of detail (LOD), LOD popping (dithered LOD transition), texture
+**Plain:** A faraway 3D object is replaced by a flat picture of itself, which is much cheaper to draw.
+**Simple:** A painted backdrop of distant mountains on a theater stage: from the seats it looks deep.
+
+### material
+**Meaning:** A shader combined with its settings and textures that defines how a surface looks and is rendered, such as opacity and culling. Many material instances can share one shader with different values.
+**Usage:** "Make a material instance with a red tint instead of duplicating the shader."
+**Related:** shader, texture, physically based rendering (PBR), draw call batching (static and dynamic batching)
+**Plain:** The recipe for a surface's appearance, such as rusty metal or wet stone, that can be put on any object.
+**Simple:** Fabric choices for a sofa: the frame stays the same, and the cover decides whether it looks like leather or velvet.
+
+### physically based rendering (PBR)
+**Meaning:** Shading that follows how light behaves on real surfaces, conserving energy and using parameters such as base color, roughness and metalness. Assets then look consistent under different lighting.
+**Usage:** "The roughness map is inverted, that's why the PBR material looks wet."
+**Related:** material, global illumination (GI), texture, light probe (irradiance volume)
+**Plain:** A way of drawing surfaces that imitates real light, so metal looks like metal in sunshine and indoors.
+**Simple:** A real spoon reflects the room and a wool scarf doesn't. The game uses rules that produce that difference on its own.
+
+### global illumination (GI)
+**Meaning:** Lighting that includes light bouncing between surfaces, not just direct light from sources. Engines approximate it with baked lightmaps, probes, screen-space methods or ray tracing.
+**Usage:** "The room is pitch black under the table because we have no GI in this build."
+**Related:** light baking (lightmap), light probe (irradiance volume), ambient occlusion (SSAO), Lumen (Unreal global illumination)
+**Plain:** Light that bounces off walls and floors and brightens places the lamp doesn't reach directly.
+**Simple:** A white floor in sunlight brightens the ceiling, even though no sun shines up there.
+
+### light baking (lightmap)
+**Meaning:** Computing the lighting of static objects ahead of time and storing it in textures called lightmaps. It is cheap at runtime and can look very good, but moving lights and objects don't update it.
+**Usage:** "You moved the wall after the bake, rebuild the lightmaps."
+**Related:** global illumination (GI), light probe (irradiance volume), UV coordinates (texture coordinates), shadow map (cascaded shadow maps)
+**Plain:** The game calculates the light for scenery in advance and paints it on, so it doesn't have to work it out while you play.
+**Simple:** Painting shadows directly onto a model railway: it looks great until you move the lamp.
+
+### light probe (irradiance volume)
+**Meaning:** A point, or grid of points, that stores the light arriving from all directions, usually baked. Moving objects blend nearby probes to get indirect light that matches the static lightmapped scene.
+**Usage:** "The character stays bright in the cave, there are no light probes in there."
+**Related:** light baking (lightmap), global illumination (GI), physically based rendering (PBR)
+**Plain:** Invisible sample spots that remember how the light looks there, so a passing character is lit like its surroundings.
+**Simple:** Someone notes the brightness at spots around a house, and visitors are made up to match the nearest note.
+
+### shadow map (cascaded shadow maps)
+**Meaning:** A depth image rendered from a light's view; a pixel is in shadow if something is closer to the light than it is. Cascades use several maps at different distances so sun shadows stay sharp near the camera.
+**Usage:** "The blocky shadow edge is where the second cascade takes over."
+**Related:** depth buffer (z-buffer), ambient occlusion (SSAO), light baking (lightmap), render target (offscreen texture)
+**Plain:** The game first looks from the lamp's point of view to see what it can reach. Everything else is drawn in shadow.
+**Simple:** Stand where the lamp is: whatever you can't see from there is in the dark.
+
+### ambient occlusion (SSAO)
+**Meaning:** Darkening of creases, corners and contact areas where surrounding geometry blocks ambient light. Screen-space ambient occlusion (SSAO) estimates it from the depth buffer, so it misses things that are off screen.
+**Usage:** "Without SSAO the furniture looks like it's floating."
+**Related:** global illumination (GI), depth buffer (z-buffer), deferred shading (deferred rendering), ghosting (temporal artifact)
+**Plain:** Corners and gaps are made a bit darker, as in real life, which makes objects look like they touch the ground.
+**Simple:** The dust-colored shade in the corner of a room where walls and floor meet.
+
+### temporal anti-aliasing (TAA)
+**Meaning:** Smoothing jagged and shimmering edges by shifting the camera slightly each frame and blending with previous frames, reprojected using motion vectors. It is cheap and effective but can blur the image or leave trails.
+**Usage:** "TAA smears the thin wires, check that they write motion vectors."
+**Related:** motion vectors (velocity buffer), ghosting (temporal artifact), denoiser, render scale (internal resolution)
+**Plain:** The game smooths rough edges by mixing the current picture with the recent ones.
+**Simple:** Averaging several slightly shifted photos of a staircase edge gives a softer line than any single shot.
+
+### motion vectors (velocity buffer)
+**Meaning:** A per-pixel record of how far each visible surface moved on screen since the previous frame. TAA, upscalers, frame generation and motion blur use it to find where a pixel came from.
+**Usage:** "The animated flag ghosts because its shader doesn't output motion vectors."
+**Related:** temporal anti-aliasing (TAA), frame generation (interpolated frames), ghosting (temporal artifact)
+**Plain:** For each dot on screen, the game notes which way and how far it moved, so it can reuse the last picture correctly.
+**Simple:** Little arrows on a photo of a race showing where each runner was a moment ago.
+
+### ghosting (temporal artifact)
+**Meaning:** Faint copies or trails behind moving things, caused when an effect reuses history that no longer matches, through missing or wrong motion vectors or newly revealed areas. History rejection and clamping reduce it.
+**Usage:** "There's ghosting behind the sword swing, tighten the history clamp."
+**Related:** temporal anti-aliasing (TAA), motion vectors (velocity buffer), denoiser, frame generation (interpolated frames)
+**Plain:** A faint shadow of where something just was stays visible on screen.
+**Simple:** A long-exposure photo of a waving hand shows see-through copies trailing behind it.
+
+### acceleration structure (BLAS, TLAS)
+**Meaning:** The GPU tree that lets rays find triangles quickly. Bottom-level structures (BLAS) hold each mesh's geometry, and a top-level structure (TLAS) holds placed instances of them and is updated as objects move.
+**Usage:** "Skinned characters need their BLAS refit every frame, which is where the time goes."
+**Related:** bounding volume hierarchy (BVH), denoiser, global illumination (GI), triangle mesh (mesh, polygon mesh)
+**Plain:** A sorted index of all the shapes in a scene that helps the graphics chip find what a ray of light would hit.
+**Simple:** A building directory: first find the right floor, then the right office, instead of knocking on every door.
+
+### denoiser
+**Meaning:** A filter that turns the grainy result of ray tracing with very few samples per pixel into a clean image, using neighboring pixels, previous frames and hints such as normals and depth. It can blur detail or lag behind changes.
+**Usage:** "The reflections crawl in the corners, the denoiser isn't getting enough samples there."
+**Related:** acceleration structure (BLAS, TLAS), temporal anti-aliasing (TAA), ghosting (temporal artifact), global illumination (GI)
+**Plain:** A cleanup step that removes speckles from a picture made with only a little light calculation.
+**Simple:** Smoothing a grainy night photo taken on a phone, so faces look clear again.
+
+### shader compilation stutter (PSO hitch)
+**Meaning:** A frame hitch when the driver has to compile a new pipeline state object (PSO), the bundle of shaders and render settings, the first time it is used during play. Building pipelines ahead of time avoids it.
+**Usage:** "The first time each spell is cast the game hitches, that's shader compilation."
+**Related:** PSO precaching (shader warmup), driver shader cache, shader bytecode (compiled shader binary), graphics driver (GPU driver)
+**Plain:** The game freezes for a moment when it first needs a new visual effect, because that program is still being prepared.
+**Simple:** A band stops mid-concert to tune an instrument they only take out for one song.
+
+### PSO precaching (shader warmup)
+**Meaning:** Creating the needed pipeline state objects during loading or in the background before they are first drawn, based on recorded lists or on what the loaded assets require. It moves compile time out of gameplay.
+**Usage:** "Warm up the PSOs behind the loading screen so the first fight doesn't hitch."
+**Related:** shader compilation stutter (PSO hitch), driver shader cache, material, shader bytecode (compiled shader binary)
+**Plain:** The game prepares its visual effects in advance, so it doesn't pause to prepare them while you play.
+**Simple:** Laying out all the ingredients before guests arrive instead of shopping halfway through dinner.
+
+### driver shader cache
+**Meaning:** A store on disk where the graphics driver keeps compiled shader machine code for reuse in later runs. A driver update or a changed shader invalidates entries, so hitches can return.
+**Usage:** "Delete the driver shader cache before you test, or you won't see the first run stutter."
+**Related:** shader compilation stutter (PSO hitch), PSO precaching (shader warmup), graphics driver (GPU driver)
+**Plain:** The graphics software saves its prepared effect programs, so the next start is smoother.
+**Simple:** Keeping the notes from a translation so you don't translate the same letter twice.
+
+### feature level (graphics feature tier)
+**Meaning:** A defined set of GPU capabilities that a renderer can require or check for, such as Direct3D feature levels. Engines use tiers to pick fallback paths on older or weaker hardware.
+**Usage:** "That GPU only reports the lower feature level, so fall back to the simple shadow path."
+**Related:** graphics API, graphics driver (GPU driver), software renderer (WARP, CPU rasterizer)
+**Plain:** A grade that says which graphics abilities a device has, so the game knows what it can ask for.
+**Simple:** A driving license class: it tells you which kinds of vehicles you are allowed to drive.
+
+### software renderer (WARP, CPU rasterizer)
+**Meaning:** A renderer that draws entirely on the CPU. Microsoft's WARP implements Direct3D this way, and engines use such renderers for headless test machines, fallbacks and for learning how the pipeline works.
+**Usage:** "The build server has no graphics card, so run the screenshot tests on WARP."
+**Related:** rasterization, graphics API, feature level (graphics feature tier), GPU (graphics processing unit)
+**Plain:** The main processor draws the pictures itself, without a graphics chip. It works but is much slower.
+**Simple:** Calculating by hand what a calculator could do: fine for checking, too slow for heavy use.
+
+### 2D renderer (sprite batcher)
+**Meaning:** The part of an engine that draws sprites and shapes, collecting many quads that share a texture and state into one vertex buffer and one draw call. Texture atlases and stable sort order keep batches large.
+**Usage:** "Put the UI icons in one atlas so the sprite batcher doesn't break the batch every quad."
+**Related:** draw call batching (static and dynamic batching), texture, render queue (render order), text rendering (glyph atlas, SDF fonts)
+**Plain:** The part that draws flat pictures such as characters in a side-view game, and groups them to go faster.
+**Simple:** Printing many stickers on one sheet in a single pass instead of one pass per sticker.
+
+### text rendering (glyph atlas, SDF fonts)
+**Meaning:** Drawing text by laying out characters and rendering each glyph from a shared texture atlas. Signed distance field (SDF) fonts store the distance to the letter's edge, so text stays crisp when scaled and gets cheap outlines.
+**Usage:** "Use an SDF font for the damage numbers, they scale up without turning blurry."
+**Related:** 2D renderer (sprite batcher), texture, texture filtering (bilinear, anisotropic), Unreal Slate and UMG
+**Plain:** Game text is often drawn from one big sheet of letters. A clever kind of sheet keeps them sharp at any size.
+**Simple:** A set of letter stamps kept in one tray: you pick each letter and press it onto the page.
+
+### render target (offscreen texture)
+**Meaning:** A texture the GPU draws into instead of the screen, so a later pass can read it. Shadow maps, mirrors, minimaps and post-processing all work this way.
+**Usage:** "Render the security camera view into a render target and put it on the monitor mesh."
+**Related:** back buffer and front buffer, deferred shading (deferred rendering), shadow map (cascaded shadow maps), texture
+**Plain:** A hidden canvas the game paints on first and then uses as a picture inside the scene.
+**Simple:** Drawing a picture on a separate sheet and then sticking it into a frame on the wall of a bigger drawing.
+
+### render scale (internal resolution)
+**Meaning:** The factor between the resolution the 3D scene is rendered at and the output resolution. Lower values save GPU time and are upscaled to the display, higher values supersample, and UI is usually drawn at full resolution.
+**Usage:** "Drop the render scale to 80 percent on that laptop and keep the HUD sharp."
+**Related:** fill rate (pixel-bound), temporal anti-aliasing (TAA), frame generation (interpolated frames), render target (offscreen texture)
+**Plain:** The game can draw the world a bit smaller and stretch it to fit the screen, which runs faster.
+**Simple:** Print a small photo and enlarge it: quicker and cheaper, but a little softer than printing large.
+
+### split-screen rendering (multiple views)
+**Meaning:** Rendering two or more camera views into parts of the same frame for local multiplayer. Each view needs its own culling and draw work, so detail and effects are often reduced to keep the frame rate.
+**Usage:** "In four player split screen we shorten the draw distance and halve the shadow quality."
+**Related:** frustum culling, level of detail (LOD), render target (offscreen texture), stereo rendering (multiview, single-pass stereo)
+**Plain:** Two or more players share one screen, and the game has to draw the world once from each point of view.
+**Simple:** One artist painting four views of the same room at once has to keep each painting simpler.
+
+### stereo rendering (multiview, single-pass stereo)
+**Meaning:** Drawing a slightly different view for each eye in VR. Multiview or single-pass instanced techniques submit the scene once and have the GPU write both views, which saves much CPU and some geometry work.
+**Usage:** "That effect only shows in the left eye, its shader ignores the multiview index."
+**Related:** split-screen rendering (multiple views), forward rendering (Forward+), variable refresh rate (VRR, G-Sync, FreeSync)
+**Plain:** A virtual reality headset needs one picture per eye. Newer methods draw both without doing all the preparation twice.
+**Simple:** A stamp with two pads that prints the left and right picture in one press.
+
+### virtual texturing (sparse texture streaming)
+**Meaning:** Treating huge textures as small tiles and keeping only the ones visible at the needed mip level in GPU memory. A page table redirects lookups, and missing tiles appear blurry until they load.
+**Usage:** "The terrain is blurry for a second after teleporting, the virtual texture tiles are still streaming in."
+**Related:** mipmaps (mip levels), texture, World Partition (Unreal), Nanite (virtualized geometry)
+**Plain:** The game loads only the pieces of giant pictures that you can currently see, to save memory.
+**Simple:** You only unfold the part of a huge wall map that covers the street you are looking for.
+
+### Direct3D root constants and push constants
+**Meaning:** A few values written straight into the command stream and read by shaders without creating a buffer: root constants in Direct3D 12 and push constants in Vulkan. Space is very limited, so they suit indices and small per-draw data.
+**Usage:** "Pass the object index as a push constant instead of updating a uniform buffer per draw."
+**Related:** graphics API, shader, draw call batching (static and dynamic batching), GPU timeline (fences, semaphores)
+**Plain:** A very small note sent along with a drawing order, carrying a few numbers the graphics program needs.
+**Simple:** Writing the table number directly on the order slip instead of filing it in a separate folder.

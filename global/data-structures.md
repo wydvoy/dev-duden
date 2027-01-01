@@ -295,3 +295,80 @@ Common data structures and what they are good for.
 **Related:** trie, string matching, binary search, longest common subsequence
 **Plain:** A sorted list of all the endings of a text, used to find any piece quickly.
 **Simple:** A book index that lists every point in the text where you could start reading.
+
+### B-tree (B+ tree)
+**Meaning:** A balanced search tree where each node holds many sorted keys, so the tree stays very shallow and needs few disk reads. In a B+ tree the records sit in linked leaf nodes, which makes range scans fast.
+**Usage:** "The default index type is a B-tree, so range queries on dates are cheap."
+**Related:** database index, DAG (directed acyclic graph), spatial index, LRU cache
+**Plain:** A way of keeping sorted information so that any entry can be found in just a few steps, even among millions.
+**Simple:** Signs in a large car park lead you to a level, then a row, then your space, without walking past every car.
+
+### Bloom filter
+**Meaning:** A compact probabilistic structure that answers whether an item might be in a set or is definitely not. It uses a bit array and several hash functions, allows false positives but no false negatives, and saves expensive lookups.
+**Usage:** "A Bloom filter skips the disk read for keys that definitely aren't in that file."
+**Related:** database index, checksum, key-value store, LRU cache
+**Plain:** A tiny memory aid that can say "surely not there" or "maybe there", so the computer only searches when it has to.
+**Simple:** A guest list by initials only: no "K" means Kim wasn't invited, while a "K" means you still have to check.
+
+### ring buffer (circular buffer)
+**Meaning:** A fixed-size array used as if its end connected to its start, with positions for writing and reading that wrap around. When full it either overwrites the oldest entry or refuses new ones, without allocating memory.
+**Usage:** "Keep the last 500 log lines in a ring buffer and dump them on crash."
+**Related:** buffer, FIFO queue (first in, first out), LRU cache, logging
+**Plain:** A storage space of fixed size that starts over at the beginning when it reaches the end, replacing what is oldest.
+**Simple:** A security camera that records over last week's footage once the disk is full.
+
+### LRU cache (least recently used)
+**Meaning:** A cache with limited size that, when full, removes the entry that has gone unused the longest. A common implementation combines a hash map with a linked list so lookups and updates take constant time.
+**Usage:** "Wrap the thumbnail loader in an LRU cache with a few hundred entries."
+**Related:** stale data, key-value store, ring buffer, buffer
+**Plain:** A small quick store that throws out whatever you haven't touched for the longest time when it needs room.
+**Simple:** A small desk holds five books. Bringing a sixth, you put back the one you haven't opened for the longest.
+
+### DAG (directed acyclic graph)
+**Meaning:** A graph whose connections have a direction and never form a loop. It models dependencies, so a valid order of steps can always be worked out, as in build systems, data pipelines and commit histories.
+**Usage:** "The pipeline is a DAG, tests and lint run in parallel after the install step."
+**Related:** nested data, topological sort, Merkle tree, batch processing
+**Plain:** Points joined by one-way arrows where you can never follow the arrows back to where you started.
+**Simple:** Getting dressed: socks before shoes, shirt before jacket, and no step ever requires one that comes after it.
+
+### matrix (2D array, grid)
+**Meaning:** Values arranged in rows and columns and accessed by two indexes, often stored as one continuous block of memory row by row or column by column. Used for tables, images, game boards and math.
+**Usage:** "The seating plan is just a 2D array, row first, then seat."
+**Related:** sparse vs dense data, index out of range, database table, buffer
+**Plain:** A grid of values where each spot is found by its row and column.
+**Simple:** A chessboard: "row 2, column 5" points to exactly one square.
+
+### buffer
+**Meaning:** A region of memory that holds data temporarily while it moves between parts that work at different speeds or in different chunk sizes, such as a program and a disk. Writing past its end is a serious bug.
+**Usage:** "The output is still in the buffer, flush it before the process exits."
+**Related:** ring buffer, out of memory error (OOM), stream processing, FIFO queue (first in, first out)
+**Plain:** A waiting area for information that is on its way from one place to another.
+**Simple:** A laundry basket collects clothes until there are enough for one wash.
+
+### Merkle tree (hash tree)
+**Meaning:** A tree where each leaf is the hash of a data block and each parent is the hash of its children. One root hash covers everything, and differences or membership can be checked by following only a few branches.
+**Usage:** "Git compares trees by hash, that's the Merkle tree idea, so unchanged folders are skipped."
+**Related:** checksum, DAG (directed acyclic graph), data integrity, B-tree (B+ tree)
+**Plain:** A layered set of fingerprints where one top fingerprint shows whether anything underneath has changed.
+**Simple:** Each box in a warehouse has a seal, each shelf a seal made from its boxes. If the room's seal differs, you follow the mismatch down.
+
+### spatial index (quadtree, R-tree)
+**Meaning:** A structure that organizes points or shapes by location so that "what is near here" or "what overlaps this area" can be answered without checking everything. A quadtree keeps splitting space into four parts, an R-tree groups nearby bounding boxes.
+**Usage:** "Finding shops within two kilometers needs a spatial index, not a full table scan."
+**Related:** database index, B-tree (B+ tree), matrix, DAG (directed acyclic graph)
+**Plain:** A way of sorting things by where they are so nearby ones can be found fast.
+**Simple:** To find a café near you, you look only at your part of the town map, not at every café in the country.
+
+### nested data (nested object)
+**Meaning:** Data where objects or lists contain further objects or lists, as in a JSON document with an order holding several items, each with its own fields. Deep nesting makes access, validation and updates more awkward.
+**Usage:** "The city is nested three levels down, check each level before you read it."
+**Related:** NoSQL database, data transfer object (DTO), key error (missing key), data model
+**Plain:** Information packed inside other information, in layers.
+**Simple:** A moving box holds a toolbox, and the toolbox holds a tin of screws.
+
+### sparse vs dense data
+**Meaning:** Dense data has a value in most positions, sparse data is mostly empty or zero. Sparse data is often stored as only the filled entries with their positions, which saves memory but changes how it is accessed.
+**Usage:** "The user-by-product grid is 99 percent empty, store it sparse."
+**Related:** matrix, compression, key-value store, big data
+**Plain:** Some collections are nearly full, others are mostly blank. For mostly blank ones it is smarter to note only what is there.
+**Simple:** Instead of listing all 365 days with "no birthday", your calendar only marks the few days that have one.

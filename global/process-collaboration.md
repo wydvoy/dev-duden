@@ -533,3 +533,143 @@ Terms for how engineers plan, review and work together across teams.
 **Related:** tech lead, ADR, design review, mentorship
 **Plain:** A very experienced engineer who shapes work across several teams without being a boss.
 **Simple:** The master craftsman whom every workshop asks before cutting the expensive wood.
+
+### software development life cycle (SDLC)
+**Meaning:** The stages software passes through: planning, design, building, testing, release, operation and eventual retirement. Teams may run them in sequence or repeat them in short cycles.
+**Usage:** "Security checks need to happen throughout the SDLC, not the night before release."
+**Related:** agile, waterfall, release, maintenance
+**Plain:** The whole life of a program, from first idea to the day it is switched off.
+**Simple:** A house is planned, built, inspected, lived in, repaired and one day torn down.
+
+### code walkthrough
+**Meaning:** A session where the author talks others through a piece of code to explain how it works, share knowledge and collect feedback. It is usually less formal than an inspection and often more interactive than a written review.
+**Usage:** "Can you do a code walkthrough of the payment module before you go on leave?"
+**Related:** code review, pair programming, onboarding, documentation
+**Plain:** The writer of some code guides colleagues through it, step by step.
+**Simple:** Someone shows new flatmates around, pointing out where the fuse box is and which tap sticks.
+
+### definition of ready (DoR)
+**Meaning:** A team's agreed checklist a task must meet before work starts, such as a clear goal, acceptance criteria and known dependencies. It prevents half-understood tickets from entering a sprint.
+**Usage:** "This ticket isn't ready, there are no acceptance criteria."
+**Related:** definition of done, acceptance criteria, backlog refinement, sprint planning
+**Plain:** A short list that says when a task is clear enough to begin.
+**Simple:** Before painting a room you want the color chosen, the furniture moved and the paint bought.
+
+### milestone
+**Meaning:** A significant point in a project plan that marks something achieved, such as a working prototype or a launch. It has a clear condition for being reached and often a target date, and it takes no work time itself.
+**Usage:** "The next milestone is a beta that real users can log into."
+**Related:** roadmap, deadline, deliverable, release plan
+**Plain:** A checkpoint that shows how far a project has come.
+**Simple:** On a long hike, reaching the mountain hut is a clear sign that the first part is done.
+
+### backlog refinement (grooming)
+**Meaning:** A recurring activity where the team clarifies, splits, estimates and reorders upcoming work items and removes outdated ones, so that planning starts from tasks that are understood.
+**Usage:** "Let's move that epic to refinement, it's too vague to plan."
+**Related:** product backlog, sprint planning, story points, definition of ready
+**Plain:** Tidying the to-do list together so the next tasks are clear and in a sensible order.
+**Simple:** Going through the chores list, dropping old ones and breaking "fix the garage" into steps you can do.
+
+### technical writing
+**Meaning:** Writing that explains technology so a specific reader can understand and use it, as in guides, references, tutorials and error messages. It favors accuracy, plain language, structure and tested examples.
+**Usage:** "The setup guide needs some technical writing love, new people get stuck at step two."
+**Related:** documentation, README, tutorial, style guide
+**Plain:** Explaining how technical things work in a clear way that readers can follow.
+**Simple:** A good furniture manual: short steps, the right order and pictures where words would confuse.
+
+### release manager
+**Meaning:** The person who coordinates a release: what goes in, when it ships, which checks must pass and who is informed, including the decision to delay or roll back. In some teams the role rotates.
+**Usage:** "Ask the release manager whether your fix can still make today's build."
+**Related:** release, code freeze, rollback, changelog
+**Plain:** Someone who organizes the publishing of a new version so nothing important is forgotten.
+**Simple:** A stage manager who checks that everyone is ready before the curtain goes up.
+
+### feature request
+**Meaning:** A suggestion to add or change behavior, as opposed to a report that something is broken. A good one describes the problem and who has it, not only the proposed solution.
+**Usage:** "That's not a bug, it never did that, so file it as a feature request."
+**Related:** bug report, backlog, issue tracker, roadmap
+**Plain:** A wish for something new in a program, written down for the people who build it.
+**Simple:** Asking a café to add oat milk is a request. Telling them your coffee is cold is a complaint.
+
+### triage (bug triage)
+**Meaning:** Going through incoming reports to decide which are real, how urgent they are, who should handle them and which can be closed or need more information.
+**Usage:** "We triage new issues every Monday so nothing urgent sits unseen."
+**Related:** priority vs severity, bug report, issue tracker, backlog
+**Plain:** Sorting problems so the most important ones are handled first.
+**Simple:** In an emergency room a nurse sees the broken leg before the sore throat, whoever arrived first.
+
+### priority vs severity
+**Meaning:** Severity says how bad a problem's effect is, and priority says how soon the team will fix it. They often differ: a crash in a rarely used tool can be severe but low priority, a typo on the home page the reverse.
+**Usage:** "It's high severity but low priority, only one internal user ever hits it."
+**Related:** triage, bug report, incident, backlog
+**Plain:** How much damage something does is one question. How quickly to deal with it is another.
+**Simple:** A collapsed shed nobody uses can wait. A dripping tap over the expensive carpet gets fixed today.
+
+### issue template
+**Meaning:** A prefilled form or text that appears when someone opens an issue, asking for details such as steps to reproduce, expected behavior and version. It cuts down the back and forth.
+**Usage:** "Add a field for the app version to the bug issue template."
+**Related:** bug report, issue tracker, steps to reproduce, pull request template
+**Plain:** A ready-made form that makes sure people include the information needed to help them.
+**Simple:** A lost luggage form that asks for the color, size and flight so staff don't have to call you back.
+
+### code of conduct
+**Meaning:** A written statement of the behavior a project or community expects, what it won't accept and how to report problems and enforce the rules. Many open source projects include one in the repository.
+**Usage:** "Read the code of conduct and the contributing guide before you post your first issue."
+**Related:** contributing guide, open source, maintainer, moderation
+**Plain:** The house rules for treating each other decently in a group or project.
+**Simple:** The sign at a climbing gym that says how to behave and whom to tell if someone doesn't.
+
+### open source contribution
+**Meaning:** Giving work back to a publicly licensed project, such as code, tests, documentation, translations or well-written bug reports. Maintainers decide what gets merged, so it helps to discuss larger changes first.
+**Usage:** "My first open source contribution was fixing a broken example in the docs."
+**Related:** maintainer, pull request, contributing guide, open source license
+**Plain:** Helping improve a program whose code anyone can see, even by fixing a typo.
+**Simple:** Adding a missing path to a community trail map that everyone can use.
+
+### fork and pull request workflow
+**Meaning:** A way to contribute without write access: you copy the repository to your account, commit to a branch there and open a pull request asking the maintainers to merge it into the original.
+**Usage:** "Fork the repo, push your branch to your fork and open a pull request from there."
+**Related:** fork, pull request, upstream, branch
+**Plain:** You work on your own copy of a project and then ask the owners to take in your changes.
+**Simple:** You photocopy a shared cookbook, improve one recipe and hand the page to the keeper to add.
+
+### sprint review (sprint demo)
+**Meaning:** The meeting at the end of a sprint where the team shows finished work to stakeholders, collects feedback and discusses what to do next. It looks at the product, while the retrospective looks at how the team works.
+**Usage:** "Write down the feedback from the sprint review so it ends up in the backlog."
+**Related:** sprint, stakeholder, product backlog, retrospective
+**Plain:** Every few weeks the team shows what it built, and the people who care about it say what they think.
+**Simple:** Inviting the family to see the renovated room and noting their comments and what to change next.
+
+### DRI (directly responsible individual, single-threaded owner)
+**Meaning:** One named person who is clearly responsible for a result and keeps it moving, though others do parts of the work. The stricter term single-threaded owner implies that this is their only focus.
+**Usage:** "Who's the DRI for the migration? Right now everyone thinks someone else is."
+**Related:** ownership, stakeholder, RACI matrix, team lead
+**Plain:** One person whose job it is to make sure something gets done.
+**Simple:** At a group dinner, one named person books the table. Otherwise everyone assumes somebody else did.
+
+### business requirement
+**Meaning:** A statement of what the organization needs to achieve and why, such as reducing the time to process an order. It describes the goal, not the technical solution, which later requirements work out.
+**Usage:** "What's the business requirement here, or are we building this because it's fun?"
+**Related:** functional requirement, stakeholder, acceptance criteria, project scope
+**Plain:** What the company wants to get out of a piece of work and the reason for it.
+**Simple:** "Guests should not wait at the door" is the need. Online booking is one possible way to meet it.
+
+### project scope
+**Meaning:** The agreed boundary of a project: which features and results are included and which are not. Work that slips in without adjusting time or budget is called scope creep.
+**Usage:** "A mobile app is out of scope for this release, write that down."
+**Related:** scope creep, requirements, milestone, deliverable
+**Plain:** A clear line around what the project will do and what it won't.
+**Simple:** You agreed to paint the kitchen. Painting the hallway too is a new job, not a small extra.
+
+### permissive license
+**Meaning:** An open source license, such as MIT, BSD or Apache 2.0, that allows use, change and redistribution, including in closed products, with few duties, mainly keeping the copyright and license notices.
+**Usage:** "It's under a permissive license, so we can ship it, just include the notice."
+**Related:** open source license, copyleft, MIT License, attribution
+**Plain:** Rules that let almost anyone use the code for almost anything, as long as they keep the credit.
+**Simple:** A friend shares a recipe: sell cakes made with it if you like, just keep their name on the recipe card.
+
+### public domain and Creative Commons
+**Meaning:** Public domain works have no copyright restrictions. Creative Commons offers ready-made licenses for content such as images and text, where labels like BY, SA, NC and ND set conditions, and CC0 waives rights as far as the law allows.
+**Usage:** "Check the icon's license, that Creative Commons one is non-commercial only."
+**Related:** copyright, attribution, license, open source license
+**Plain:** Public domain means free for anyone. Creative Commons lets creators say how others may reuse their work.
+**Simple:** One photo says "take it", another says "use it if you name me, but don't sell it".
